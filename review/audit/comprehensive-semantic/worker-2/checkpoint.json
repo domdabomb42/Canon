@@ -1,7 +1,7 @@
 {
   "worker": 2,
-  "completed": 100,
-  "next_id": "CIC:684:p3@archive-be259afe3e25",
+  "completed": 150,
+  "next_id": "CIC:700:main@archive-be259afe3e25",
   "assigned": 1251,
   "verified_batches": [
     {
@@ -21,8 +21,19 @@
       "report": "batch-002-report.md",
       "regression_proofs": 282,
       "source_link_mappings": 138
+    },
+    {
+      "batch": 3,
+      "count": 50,
+      "start_id": "CIC:684:p3@archive-be259afe3e25",
+      "end_id": "CIC:700:main@CIC:700:whole:expedit_2023",
+      "report": "batch-003-report.md",
+      "regression_proofs": 455,
+      "source_link_mappings": 236,
+      "supplementary_source_link_mappings": 7,
+      "registered_source_rows_verified": 13
     }
   ],
-  "updated_at": "2026-12-20T15:08:43.831820+00:00",
+  "updated_at": "2026-12-20T16:16:00.761995+00:00",
   "pending_compile": 0
 }

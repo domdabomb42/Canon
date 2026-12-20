@@ -17,6 +17,7 @@ MIRROR = MAIN / REL / "worker-2"
 sys.path.insert(0, str(ROOT / "tools"))
 from source_parser import normalize
 from bs4 import BeautifulSoup
+from edition_registry import normalize as normalize_registered
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
@@ -30,10 +31,69 @@ def save(path, value):
 ROWS = [r for r in load(MAIN / REL / "inventory.json")["provisions"] if r["worker"] == 2]
 SOURCES = {s["url"]: s for s in load(ROOT / "data/processed/sources.json")}
 
+def registered_witness(row, source_field, text_field, expected):
+    registry = load(ROOT / "data/editions/registry.json")
+    version_id = row["source_version"]["id"]
+    version = next(v for v in registry["versions"] if v["id"] == version_id)
+    language = "la" if source_field == "source_witness" else "en"
+    witness = next((w for w in version["witnesses"] if w["language"] == language), None)
+    if witness is None:
+        return {"status": "registered translation unavailable", "witness": expected}
+    source = registry["sources"][witness["source_id"]]
+    raw = (MAIN / source["cache_path"]).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    blocks = [normalize_registered(block.get_text(" ", strip=True)) for block in
+              BeautifulSoup(raw.decode(source["encoding"]), "html.parser").select(source.get("block_selector", "p"))]
+    slices = []
+    positions = []
+    offset = 0
+    valid = digest == source["sha256"] == expected["source_sha256"]
+    for span in witness["slices"]:
+        piece = blocks[span["paragraph_index"]][span["start"]:span["end"]]
+        valid = valid and hashlib.sha256(piece.encode()).hexdigest() == span["sha256"]
+        slices.append(piece)
+        positions.append((offset, offset + len(piece), span))
+        offset += len(piece) + 1
+    registered_text = " ".join(slices)
+    valid = valid and hashlib.sha256(registered_text.encode()).hexdigest() == witness["text_sha256"]
+    clause = row.get(text_field)
+    if not clause:
+        return {"status": "registered translation unavailable", "witness": expected}
+    start = registered_text.find(clause)
+    valid = valid and start >= 0 and registered_text.count(clause) == 1
+    end = start + len(clause)
+    clause_segments = []
+    for first, last, span in positions:
+        left, right = max(first, start), min(last, end)
+        if left < right:
+            segment = registered_text[left:right]
+            clause_segments.append({"paragraph_index": span["paragraph_index"],
+                "start": span["start"] + left - first, "end": span["start"] + right - first,
+                "slice_sha256": hashlib.sha256(segment.encode()).hexdigest(), "excerpt": segment})
+    clause_hash = hashlib.sha256(clause.encode()).hexdigest()
+    valid = valid and " ".join(seg["excerpt"] for seg in clause_segments) == clause
+    if "clause_text_sha256" in expected:
+        valid = valid and expected["clause_text_sha256"] == clause_hash
+    if "paragraph_index" in expected:
+        valid = valid and len(clause_segments) == 1 and all(
+            expected[key] == clause_segments[0][key] for key in ("paragraph_index", "start", "end"))
+    if "slices" in expected:
+        valid = valid and len(expected["slices"]) == len(clause_segments) and all(
+            all(left[key] == right[key] for key in ("paragraph_index", "start", "end", "slice_sha256"))
+            for left, right in zip(expected["slices"], clause_segments))
+    return {"status": "exact registered source witness verified" if valid else "source witness mismatch",
+            "url": source["url"], "cache": source["cache_path"], "raw_sha256": digest,
+            "clause_sha256": clause_hash, "registered_version_id": version_id,
+            "registered_version_text_sha256": witness["text_sha256"], "registered_clause_segments": clause_segments,
+            "excerpt": clause}
+
+
 def witness(row, source_field, text_field):
     witness = row.get(source_field)
     if not witness:
         return {"status": "unavailable"}
+    if row.get("version_track") == "registered_amendment_witness":
+        return registered_witness(row, source_field, text_field, witness)
     if witness.get("coordinate") != "normalized_page_text":
         return {"status": "requires separate registered source verification", "witness": witness}
     source = SOURCES[witness["source_url"]]
@@ -81,7 +141,7 @@ def main():
                   translation_status=row.get("english_language_status"), mapping=row["lean_declarations"],
                   module=row["lean_module"], timestamp=datetime.now(timezone.utc).isoformat(),
                   law_in_force_certified=False)
-    if latin["status"] != "exact pinned source witness verified":
+    if latin["status"] not in {"exact pinned source witness verified", "exact registered source witness verified"}:
         assert record.get("registered_source_evidence") or record["final_severity"] == "UNRESOLVED"
     journal = HERE / "assessments.jsonl"
     with journal.open("a", encoding="utf-8") as f:

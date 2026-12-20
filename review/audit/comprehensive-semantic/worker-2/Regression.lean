@@ -1,5 +1,7 @@
 import CanonLaw.Stage4.ReligiousFormationAndProfession
 import CanonLaw.Stage4.ReligiousGovernanceAndTransfer
+import CanonLaw.Stage4.ReligiousSeparation
+import CanonLaw.Stage4.ReligiousDismissal
 
 open CanonLaw.Stage4.ReligiousFormationAndProfession
 
@@ -1810,3 +1812,897 @@ example (t : InstituteTransfer) (_probation : ProbationRequirementForAdmissionBy
     (notAdmitted : ¬ t.admittedToPerpetualProfessionInReceiving)
     (indult : t.memberObtainedIndultOfSecularization) : ProbationByCanon684p2 t :=
   ⟨fun h => False.elim (notAdmitted h.2), fun h => False.elim (h.2.2 indult)⟩
+
+-- Canon 684 paragraph 3 names confederation as well as institute and federation, and separate transfer authority.
+example (t : AutonomousMonasteryTransfer) (religious : t.transferSubjectIsReligious)
+    (autonomous : t.originMonasteryIsSuiIuris) (another : t.receivingMonasteryIsAnotherMonastery)
+    (confederation : t.sameConfederation) (origin : t.originMajorSuperiorConsents)
+    (receiving : t.receivingMajorSuperiorConsents) (chapter : t.receivingChapterConsents)
+    (proper : t.otherProperLawRequirementsObserved) : AutonomousMonasteryTransferAuthorizedByCanon684p3 t :=
+  ⟨⟨religious, autonomous, another, Or.inr (Or.inr confederation)⟩, origin, receiving, chapter, proper⟩
+
+example (t : AutonomousMonasteryTransfer) (occurs : t.autonomousMonasteryTransferOccurs)
+    (noChapter : ¬ t.receivingChapterConsents) : ¬ AutonomousMonasteryTransferByCanon684p3 t :=
+  fun h => noChapter (h.1 occurs).2.2.2.1
+
+example (t : AutonomousMonasteryTransfer) (occurs : t.autonomousMonasteryTransferOccurs)
+    (notProper : ¬ t.otherProperLawRequirementsObserved) : ¬ AutonomousMonasteryTransferByCanon684p3 t :=
+  fun h => notProper (h.1 occurs).2.2.2.2
+
+example (t : AutonomousMonasteryTransfer) (scope : AutonomousMonasteryTransferScopeByCanon684p3 t)
+    (professionRequired : t.newProfessionRequiredForThisTransfer) : ¬ AutonomousMonasteryTransferByCanon684p3 t :=
+  fun h => h.2 scope professionRequired
+
+-- Canon 684 paragraph 4 defines proper-law time and manner before profession where a new profession is required.
+example (t : AutonomousMonasteryTransfer) (route : t.transferRouteRequiresProfessionInNewInstitute)
+    (noManner : ¬ t.properLawDefinesProbationManner) : ¬ TransferProbationByCanon684p4 t :=
+  fun h => noManner (h route).2.1
+
+example (t : AutonomousMonasteryTransfer) (route : t.transferRouteRequiresProfessionInNewInstitute)
+    (profession : t.memberMakesProfessionInNewInstitute)
+    (notBefore : ¬ t.probationPrecedesProfessionInNewInstitute) : ¬ TransferProbationByCanon684p4 t :=
+  fun h => notBefore ((h route).2.2 profession)
+
+example (t : AutonomousMonasteryTransfer) (noRoute : ¬ t.transferRouteRequiresProfessionInNewInstitute) :
+    TransferProbationByCanon684p4 t :=
+  fun h => False.elim (noRoute h)
+
+-- Canon 684 paragraph 5 requires Holy See permission and observance of mandates in both directions,
+-- including a society of apostolic life.
+example (t : AutonomousMonasteryTransfer) (transfer : t.transferBetweenInstitutesOrSocietyOccurs)
+    (origin : t.transferOriginForm = .religiousInstitute)
+    (destination : t.transferDestinationForm = .societyOfApostolicLife)
+    (noPermission : ¬ t.holySeePermissionGranted) : ¬ CrossFormTransferByCanon684p5 t :=
+  fun h => noPermission (h ⟨transfer, Or.inl ⟨origin, Or.inr destination⟩⟩).1
+
+example (t : AutonomousMonasteryTransfer) (transfer : t.transferBetweenInstitutesOrSocietyOccurs)
+    (origin : t.transferOriginForm = .societyOfApostolicLife)
+    (destination : t.transferDestinationForm = .religiousInstitute)
+    (notObserved : ¬ t.holySeeMandatesObserved) : ¬ CrossFormTransferByCanon684p5 t :=
+  fun h => notObserved (h ⟨transfer, Or.inr ⟨Or.inr origin, destination⟩⟩).2
+
+example (t : AutonomousMonasteryTransfer) (origin : t.transferOriginForm = .religiousInstitute)
+    (destination : t.transferDestinationForm = .secularInstitute) : CrossFormTransferScopeByCanon684p5 t :=
+  Or.inl ⟨origin, Or.inl destination⟩
+
+example (t : AutonomousMonasteryTransfer) (origin : t.transferOriginForm = .secularInstitute)
+    (destination : t.transferDestinationForm = .religiousInstitute) : CrossFormTransferScopeByCanon684p5 t :=
+  Or.inr ⟨Or.inl origin, destination⟩
+
+-- Canon 685 paragraph 1 suspends former rights and obligations while vows remain,
+-- and binds the member to receiving proper law from probation's beginning.
+example (t : InstituteTransfer) (transferred : t.transferredMember)
+    (before : ¬ t.newProfessionInReceivingEmitted) (notSuspended : ¬ t.originRightsSuspended) :
+    ¬ InterimStatusByCanon685p1 t :=
+  fun h => notSuspended (h.1 ⟨transferred, before⟩).2.1
+
+example (t : InstituteTransfer) (transferred : t.transferredMember)
+    (before : ¬ t.newProfessionInReceivingEmitted) (notSuspended : ¬ t.originObligationsSuspended) :
+    ¬ InterimStatusByCanon685p1 t :=
+  fun h => notSuspended (h.1 ⟨transferred, before⟩).2.2
+
+example (t : InstituteTransfer) (transferred : t.transferredMember)
+    (before : ¬ t.newProfessionInReceivingEmitted) (vowsDoNotRemain : ¬ t.originVowsRemain) :
+    ¬ InterimStatusByCanon685p1 t :=
+  fun h => vowsDoNotRemain (h.1 ⟨transferred, before⟩).1
+
+example (t : InstituteTransfer) (transferred : t.transferredMember)
+    (started : t.probationStarted) (notObserved : ¬ t.memberObservesProperLawOfReceivingInstitute) :
+    ¬ InterimStatusByCanon685p1 t :=
+  fun h => notObserved (h.2 ⟨transferred, started⟩)
+
+-- Canon 685 paragraph 2 ties incorporation and all previous bonds' cessation to new profession.
+example (t : InstituteTransfer) (transferred : t.transferredMember) (profession : t.newProfessionInReceivingEmitted)
+    (rightsPersist : ¬ t.oldRightsCeaseOnNewProfession) : ¬ IncorporationByCanon685p2 t :=
+  fun h => rightsPersist (h ⟨transferred, profession⟩).2.2.1
+
+example (t : InstituteTransfer) (transferred : t.transferredMember) (profession : t.newProfessionInReceivingEmitted)
+    (obligationsPersist : ¬ t.oldObligationsCeaseOnNewProfession) : ¬ IncorporationByCanon685p2 t :=
+  fun h => obligationsPersist (h ⟨transferred, profession⟩).2.2.2
+
+example (t : InstituteTransfer) (noProfession : ¬ t.newProfessionInReceivingEmitted) :
+    IncorporationByCanon685p2 t :=
+  fun h => False.elim (noProfession h.2)
+
+open CanonLaw.Stage4.ReligiousSeparation
+
+-- Canon 686 paragraph 1 revised witness: the five-year boundary is inclusive only without residual duration.
+example (c : VoluntaryExclaustrationCase) (five : c.requestedYears = 5)
+    (residual : c.requestedResidualTimeAfterCompletedYears) :
+    ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c :=
+  revised_ordinary_exclaustration_excludes_five_years_with_residual_time c five residual
+
+example (c : VoluntaryExclaustrationCase) (conditions : CommonOrdinaryExclaustrationConditions c)
+    (five : c.requestedYears = 5) (noResidual : ¬ c.requestedResidualTimeAfterCompletedYears)
+    (initial : ¬ c.isExtension) : OrdinaryExclaustrationByCanon686p1Revised2022 c :=
+  ⟨conditions, ⟨by omega, fun _ => noResidual⟩, initial⟩
+
+example (c : VoluntaryExclaustrationCase) (five : c.requestedYears = 5)
+    (residual : c.requestedResidualTimeAfterCompletedYears)
+    (see : c.holySeeActs) : RevisedExtensionOrOverlimitByCanon686p1 c :=
+  ⟨Or.inr (Or.inr ⟨five, residual⟩), Or.inl see⟩
+
+example (c : VoluntaryExclaustrationCase) (cleric : c.cleric)
+    (noLocalConsent : ¬ c.ordinaryOfIntendedResidencePriorConsent) :
+    ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c :=
+  (cleric_without_prior_consent_has_no_ordinary_exclaustration_route c cleric noLocalConsent).2
+
+-- Canon 686 paragraph 1 archive witness: three-year boundary differs from the revised five-year rule.
+example (c : VoluntaryExclaustrationCase) (three : c.requestedYears = 3)
+    (residual : c.requestedResidualTimeAfterCompletedYears) :
+    ¬ OrdinaryExclaustrationByCanon686p1Archive c :=
+  archive_ordinary_exclaustration_excludes_three_years_with_residual_time c three residual
+
+example (c : VoluntaryExclaustrationCase) (conditions : CommonOrdinaryExclaustrationConditions c)
+    (three : c.requestedYears = 3) (noResidual : ¬ c.requestedResidualTimeAfterCompletedYears)
+    (initial : ¬ c.isExtension) : OrdinaryExclaustrationByCanon686p1Archive c :=
+  ⟨conditions, ⟨by omega, fun _ => noResidual⟩, initial⟩
+
+example (c : VoluntaryExclaustrationCase) (three : c.requestedYears = 3)
+    (residual : c.requestedResidualTimeAfterCompletedYears) (see : c.holySeeActs) :
+    ArchiveExtensionOrOverlimitByCanon686p1 c :=
+  ⟨Or.inr (Or.inr ⟨three, residual⟩), Or.inl see⟩
+
+example (c : VoluntaryExclaustrationCase) (ordinary : OrdinaryExclaustrationByCanon686p1Archive c)
+    (four : c.requestedYears = 4) : False := by
+  have limit := archive_ordinary_exclaustration_has_three_year_limit c ordinary
+  omega
+
+-- Canon 686 paragraph 2 reserves actual nun exclaustration grant to Apostolic See, without mandating grant.
+example (c : ExclaustrationCase) (nun : c.nun) (granted : c.indultOfExclaustrationGranted)
+    (wrongGrantor : ¬ c.exclaustrationIndultGrantorIsApostolicSee) :
+    ¬ NunExclaustrationByCanon686p2 c :=
+  fun h => wrongGrantor (h ⟨nun, granted⟩)
+
+example (c : ExclaustrationCase) (_nun : c.nun) (notGranted : ¬ c.indultOfExclaustrationGranted) :
+    NunExclaustrationByCanon686p2 c :=
+  fun h => False.elim (notGranted h.2)
+
+-- Canon 686 paragraph 3 distinguishes petition/council from imposed action and the two competent authorities.
+example (c : ExclaustrationCase) (member : c.subjectIsMemberOfInstitute)
+    (petition : c.supremeModeratorPetitionsImposedExclaustration)
+    (council : c.supremeModeratorsOwnCouncilConsentsToPetition) (cause : c.graveCausesForImposedExclaustration)
+    (equity : c.equityObservedInImposition) (charity : c.charityObservedInImposition)
+    (diocesan : c.subjectInstituteRight = .diocesan) :
+    ImposedExclaustrationAuthorizedByCanon686p3 c .diocesanBishop :=
+  ⟨member, petition, council, cause, equity, charity, Or.inr ⟨diocesan, rfl⟩⟩
+
+example (c : ExclaustrationCase) (imposed : c.imposedExclaustrationOccurs)
+    (pontifical : c.subjectInstituteRight = .pontifical) (bishop : c.imposingAuthority = .diocesanBishop) :
+    ¬ ImposedExclaustrationByCanon686p3 c := by
+  intro h
+  rcases (h imposed).2.2.2.2.2.2 with see | diocesan
+  · exact ExclaustrationImposingAuthority.noConfusion (bishop.symm.trans see.2)
+  · exact ReligiousInstituteRight.noConfusion (pontifical.symm.trans diocesan.1)
+
+example (c : ExclaustrationCase) (imposed : c.imposedExclaustrationOccurs)
+    (noPetition : ¬ c.supremeModeratorPetitionsImposedExclaustration) :
+    ¬ ImposedExclaustrationByCanon686p3 c :=
+  fun h => noPetition (h imposed).2.1
+
+example (c : ExclaustrationCase) (imposed : c.imposedExclaustrationOccurs)
+    (noCharity : ¬ c.charityObservedInImposition) : ¬ ImposedExclaustrationByCanon686p3 c :=
+  fun h => noCharity (h imposed).2.2.2.2.2.1
+
+example (c : ExclaustrationCase) (_authorized : ImposedExclaustrationAuthorizedByCanon686p3 c c.imposingAuthority)
+    (notImposed : ¬ c.imposedExclaustrationOccurs) : ImposedExclaustrationByCanon686p3 c :=
+  fun h => False.elim (notImposed h)
+
+-- Canon 687 releases each incompatible obligation, retains local ordinary dependency/care
+-- for all exclaustrated members, and removes active and passive voice.
+example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
+    (member : c.exclaustratedMember) (obligation : Obligation)
+    (incompatible : c.obligationIncompatibleWithNewLife obligation)
+    (notReleased : ¬ c.memberExoneratedFromObligation obligation) : ¬ ExclaustratedObligationsByCanon687 c :=
+  fun h => notReleased ((h member).1 obligation incompatible)
+
+example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
+    (member : c.exclaustratedMember) (noCare : ¬ c.memberRemainsUnderCareOfLocalOrdinary) :
+    ¬ ExclaustratedObligationsByCanon687 c :=
+  fun h => noCare (h member).2.2.2.2.1
+
+example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
+    (member : c.exclaustratedMember) (active : c.memberHasActiveVoice) :
+    ¬ ExclaustratedObligationsByCanon687 c :=
+  fun h => (h member).2.2.2.2.2.2.1 active
+
+example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
+    (member : c.exclaustratedMember) (passive : c.memberHasPassiveVoice) :
+    ¬ ExclaustratedObligationsByCanon687 c :=
+  fun h => (h member).2.2.2.2.2.2.2 passive
+
+example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
+    (member : c.exclaustratedMember) (noException : ¬ c.indultProvidesOtherwiseForHabit)
+    (notPermitted : ¬ c.memberMayWearInstituteHabit) : ¬ ExclaustratedObligationsByCanon687 c :=
+  fun h => notPermitted ((h member).2.2.2.2.2.1 noException)
+
+-- Canon 688 paragraph 1 permits voluntary post-expiry departure without a petition or compelled exercise.
+example (d : DepartureCase) (expired : d.temporaryProfessionExpired) (wishes : d.memberWishesToLeaveAfterExpiry)
+    (notLeft : ¬ d.memberLeavesUnderCanon688p1) :
+    TemporaryProfessionDepartureAuthorizedByCanon688p1 d ∧ TemporaryProfessionDepartureByCanon688p1 d :=
+  ⟨⟨expired, wishes⟩, fun leaves => False.elim (notLeft leaves)⟩
+
+example (d : DepartureCase) (left : d.memberLeavesUnderCanon688p1) (notExpired : ¬ d.temporaryProfessionExpired) :
+    ¬ TemporaryProfessionDepartureByCanon688p1 d :=
+  fun h => notExpired (h left).1
+
+-- Canon 688 paragraph 2 revised witness: a validity condition on an actual indult, rather than compulsory confirmation.
+example (d : TemporaryDepartureIndultCase) (monastery : d.autonomousMonasteryCanon615)
+    (granted : d.departureIndultGranted) (valid : d.grantedDepartureIndultValid)
+    (notConfirmed : ¬ d.bishopOfHouseAssignmentConfirms) : ¬ RevisedConfirmationConditionByCanon688p2 d :=
+  fun h => notConfirmed (h ⟨granted, valid, monastery⟩)
+
+example (d : TemporaryDepartureIndultCase) (_monastery : d.autonomousMonasteryCanon615)
+    (notGranted : ¬ d.departureIndultGranted) : RevisedConfirmationConditionByCanon688p2 d :=
+  fun h => False.elim (notGranted h.1)
+
+example (d : TemporaryDepartureIndultCase) (_granted : d.departureIndultGranted)
+    (notValid : ¬ d.grantedDepartureIndultValid) : RevisedConfirmationConditionByCanon688p2 d :=
+  fun h => False.elim (notValid h.2.1)
+
+example (d : TemporaryDepartureIndultCase) (granted : d.departureIndultGranted)
+    (noCouncil : ¬ d.supremeModeratorsOwnCouncilConsents) : ¬ RevisedDepartureGrantByCanon688p2 d :=
+  fun h => noCouncil (h granted).2.2
+
+-- Canon 688 paragraph 2 archive witness: confirmation for diocesan-right institutes or canon 615 monastery
+-- is a condition on a granted indult asserted valid.
+example (d : TemporaryDepartureIndultCase) (granted : d.departureIndultGranted)
+    (valid : d.grantedDepartureIndultValid) (diocesan : d.instituteOfDiocesanRight)
+    (notConfirmed : ¬ d.bishopOfHouseAssignmentConfirms) : ¬ ArchiveConfirmationConditionByCanon688p2 d :=
+  fun h => notConfirmed (h ⟨granted, valid, Or.inl diocesan⟩)
+
+example (d : TemporaryDepartureIndultCase) (granted : d.departureIndultGranted)
+    (valid : d.grantedDepartureIndultValid) (monastery : d.autonomousMonasteryCanon615)
+    (notConfirmed : ¬ d.bishopOfHouseAssignmentConfirms) : ¬ ArchiveConfirmationConditionByCanon688p2 d :=
+  fun h => notConfirmed (h ⟨granted, valid, Or.inr monastery⟩)
+
+example (d : TemporaryDepartureIndultCase) (notGranted : ¬ d.departureIndultGranted) :
+    ArchiveConfirmationConditionByCanon688p2 d :=
+  fun h => False.elim (notGranted h.1)
+
+example (d : TemporaryDepartureIndultCase) (granted : d.departureIndultGranted)
+    (pontifical : d.instituteOfPontificalRight) (noCouncil : ¬ d.supremeModeratorsOwnCouncilConsents) :
+    ¬ ArchiveDepartureGrantByCanon688p2 d :=
+  fun h => noCouncil ((h granted).2 pontifical).2.2.2
+
+-- Canon 689 paragraph 1 permits exclusion from a subsequent profession after expiry, with just causes and own council hearing.
+example (c : TemporaryProfessionContinuation) (authorized : ExclusionAuthorizedByCanon689p1 c)
+    (notExcluded : ¬ c.excludedFromSubsequentProfession) :
+    ExclusionAuthorizedByCanon689p1 c ∧ ExclusionByCanon689p1 c :=
+  ⟨authorized, fun actual => False.elim (notExcluded actual)⟩
+
+example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfession)
+    (notHeard : ¬ c.competentMajorSuperiorsOwnCouncilHeard) : ¬ ExclusionByCanon689p1 c :=
+  fun h => notHeard (h excluded).2.2.2
+
+example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfession)
+    (notCompleted : ¬ c.temporaryProfessionCompleted) : ¬ ExclusionByCanon689p1 c :=
+  fun h => notCompleted (h excluded).1
+
+-- Canon 689 paragraph 2 says qualifying illness constitutes a cause, not mandatory nonadmission;
+-- the negligence and work exceptions constrain only the illness-specific ground.
+example (c : TemporaryProfessionContinuation) (ground : IllnessGroundConstitutedByCanon689p2 c)
+    (notExcluded : ¬ c.excludedFromSubsequentProfessionOnIllnessGround) :
+    IllnessGroundConstitutedByCanon689p2 c ∧ IllnessExclusionByCanon689p2 c :=
+  ⟨ground, fun h => False.elim (notExcluded h)⟩
+
+example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfessionOnIllnessGround)
+    (negligence : c.instituteNegligenceCausedIllness) : ¬ IllnessExclusionByCanon689p2 c :=
+  fun h => (h excluded).2.2.2.1 negligence
+
+example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfessionOnIllnessGround)
+    (work : c.workPerformedInInstituteCausedIllness) : ¬ IllnessExclusionByCanon689p2 c :=
+  fun h => (h excluded).2.2.2.2 work
+
+example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfessionOnIllnessGround)
+    (notExpert : ¬ c.expertJudgmentUnsuitableForInstituteLife) : ¬ IllnessExclusionByCanon689p2 c :=
+  fun h => notExpert (h excluded).2.2.1
+
+-- Canon 689 paragraph 3 protects the religious becoming amens during temporary vows,
+-- without limiting the asserted bar to dismissal named as incapacity-based.
+example (c : TemporaryProfessionContinuation) (amens : c.religiousBecameAmensDuringTemporaryVows)
+    (dismissed : c.memberDismissedFromInstitute) : ¬ IncapacityProtectionByCanon689p3 c :=
+  fun h => h amens dismissed
+
+example (c : TemporaryProfessionContinuation) (amens : c.religiousBecameAmensDuringTemporaryVows)
+    (h : IncapacityProtectionByCanon689p3 c) (canMakeProfession : Prop)
+    (_cannot : ¬ canMakeProfession) : ¬ c.memberDismissedFromInstitute :=
+  h amens
+
+-- Canon 690 paragraph 1 identifies discretionary readmission without repeat novitiate and the same moderator's determinations.
+example (c : TemporaryProfessionContinuation) (authorized : ReadmissionAuthorizedByCanon690p1 c)
+    (notReadmitted : ¬ c.readmittedUnderCanon690p1) :
+    ReadmissionAuthorizedByCanon690p1 c ∧ ReadmissionByCanon690p1 c :=
+  ⟨authorized, fun h => False.elim (notReadmitted h)⟩
+
+example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p1)
+    (noConsent : ¬ c.supremeModeratorsOwnCouncilConsentsToReadmission) :
+    ¬ ReadmissionByCanon690p1 c :=
+  fun h => noConsent (h actual).1.2.2.2
+
+example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p1)
+    (repeatRequired : c.newNovitiateRequiredForThisReadmission) : ¬ ReadmissionByCanon690p1 c :=
+  fun h => (h actual).2.1 repeatRequired
+
+example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p1)
+    (notSet : ¬ c.sameModeratorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657) :
+    ¬ ReadmissionByCanon690p1 c :=
+  fun h => notSet (h actual).2.2.2
+
+-- Canon 690 paragraph 2 extends the same faculty to autonomous monastery superior with own council consent.
+example (c : TemporaryProfessionContinuation) (authorized : MonasteryReadmissionAuthorizedByCanon690p2 c)
+    (notReadmitted : ¬ c.readmittedUnderCanon690p2) :
+    MonasteryReadmissionAuthorizedByCanon690p2 c ∧ ReadmissionByCanon690p2 c :=
+  ⟨authorized, fun h => False.elim (notReadmitted h)⟩
+
+example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p2)
+    (noConsent : ¬ c.monasterySuperiorsOwnCouncilConsentsToReadmission) : ¬ ReadmissionByCanon690p2 c :=
+  fun h => noConsent (h actual).1.2.2.2.2
+
+example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p2)
+    (notLegitimate : ¬ c.legitimatelyDepartedFromInstitute) : ¬ ReadmissionByCanon690p2 c :=
+  fun h => notLegitimate (h actual).1.2.1
+
+example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p2)
+    (notSet : ¬ c.sameMonasterySuperiorSetsAppropriateProbationBeforeTemporaryProfession) :
+    ¬ ReadmissionByCanon690p2 c :=
+  fun h => notSet (h actual).2.2.1
+
+-- Canon 691 paragraph 1 constrains member's petition and then moderator's transmission, with opinions not consent.
+example (d : DepartureCase) (perpetual : d.perpetuallyProfessed)
+    (petition : d.perpetuallyProfessedMemberPetitionsDepartureIndult)
+    (notWeighed : ¬ d.causesWeighedBeforeLord) : ¬ PerpetualDeparturePetitionByCanon691p1 d :=
+  fun h => notWeighed (h.1 ⟨perpetual, petition⟩).2.1
+
+example (d : DepartureCase) (perpetual : d.perpetuallyProfessed)
+    (petition : d.perpetuallyProfessedMemberPetitionsDepartureIndult)
+    (notPresented : ¬ d.petitionPresentedToInstituteSupremeModerator) :
+    ¬ PerpetualDeparturePetitionByCanon691p1 d :=
+  fun h => notPresented (h.1 ⟨perpetual, petition⟩).2.2
+
+example (d : DepartureCase) (perpetual : d.perpetuallyProfessed)
+    (presented : d.petitionPresentedToInstituteSupremeModerator)
+    (noCouncilOpinion : ¬ d.moderatorsOwnCouncilOpinionAccompaniesPetition) :
+    ¬ PerpetualDeparturePetitionByCanon691p1 d :=
+  fun h => noCouncilOpinion (h.2 ⟨perpetual, presented⟩).2.2
+
+example (d : DepartureCase) (perpetual : d.perpetuallyProfessed)
+    (presented : d.petitionPresentedToInstituteSupremeModerator)
+    (h : PerpetualDeparturePetitionByCanon691p1 d) :
+    d.sameModeratorTransmitsPetitionToCompetentAuthority :=
+  (h.2 ⟨perpetual, presented⟩).1
+
+-- Canon 691 paragraph 2 reserves authority for pontifical institutes and adds the assignment-house bishop for diocesan institutes.
+example (d : DepartureCase) (diocesan : d.instituteRightForDeparture = .diocesan) :
+    PerpetualDepartureGrantorAuthorizedByCanon691p2 d .apostolicSee ∧
+      PerpetualDepartureGrantorAuthorizedByCanon691p2 d .bishopOfAssignmentHouseDiocese :=
+  ⟨Or.inr ⟨diocesan, Or.inl rfl⟩, Or.inr ⟨diocesan, Or.inr rfl⟩⟩
+
+example (d : DepartureCase) (perpetual : d.perpetuallyProfessed) (granted : d.indultGranted)
+    (pontifical : d.instituteRightForDeparture = .pontifical)
+    (bishop : d.perpetualDepartureGrantor = .bishopOfAssignmentHouseDiocese) :
+    ¬ PerpetualDepartureAuthorityByCanon691p2 d := by
+  intro h
+  rcases h ⟨perpetual, granted⟩ with see | other
+  · exact PerpetualDepartureGrantor.noConfusion (bishop.symm.trans see.2)
+  · exact ReligiousInstituteRight.noConfusion (pontifical.symm.trans other.1)
+
+example (d : DepartureCase) (notGranted : ¬ d.indultGranted) :
+    PerpetualDepartureAuthorityByCanon691p2 d :=
+  fun h => False.elim (notGranted h.2)
+
+-- Canon 692 conditions automatic dispensation on legitimate grant and notification without rejection at that act.
+example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
+    (notified : ¬ d.memberNotifiedOfIndult) : ¬ IndultDispensationConditionsByCanon692 d :=
+  fun h => notified h.2.1
+
+example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
+    (notGrantedLegitimately : ¬ d.departureIndultLegitimatelyGranted) :
+    ¬ IndultDispensationConditionsByCanon692 d :=
+  fun h => notGrantedLegitimately h.1
+
+example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
+    (rejected : d.memberRejectsIndultInActOfNotification) : IndultEffectByCanon692 d :=
+  fun h => False.elim (h.2.2 rejected)
+
+example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
+    (conditions : IndultDispensationConditionsByCanon692 d)
+    (notDispensed : ¬ d.memberDispensedFromVowsByOperationOfLaw) : ¬ IndultEffectByCanon692 d :=
+  fun h => notDispensed (h conditions).1
+
+example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
+    (conditions : IndultDispensationConditionsByCanon692 d) (obligation : Obligation)
+    (arises : d.obligationArisesFromProfession obligation)
+    (notDispensed : ¬ d.memberDispensedFromObligationByOperationOfLaw obligation) :
+    ¬ IndultEffectByCanon692 d :=
+  fun h => notDispensed ((h conditions).2 obligation arises)
+
+-- Canon 693 requires a bishop found before grant and fixes five-year incorporation in the same receiving diocese.
+example (d : DepartureCase) (cleric : d.memberIsCleric) (granted : d.indultGranted)
+    (noPriorIncardination : ¬ d.bishopFoundBeforeGrantWhoIncardinatesMemberInHisDiocese)
+    (noPriorAcceptance : ¬ d.bishopFoundBeforeGrantWhoReceivesMemberAdExperimentum) :
+    ¬ ClericDepartureByCanon693 d :=
+  fun h => (h ⟨cleric, granted⟩).elim noPriorIncardination noPriorAcceptance
+
+example (d : DepartureCase) (cleric : d.memberIsCleric) (received : d.bishopReceivesMemberAdExperimentum)
+    (fiveYears : 5 ≤ d.experimentCompletedYears)
+    (notRefused : ¬ d.receivingBishopRefusedMemberByEndOfFiveYears)
+    (notIncardinated : ¬ d.incardinatedByOperationOfLawInReceivingBishopsDioceseAtFiveYearMark) :
+    ¬ AdExperimentumIncardinationByCanon693 d :=
+  fun h => notIncardinated (h ⟨cleric, received, fiveYears, notRefused⟩)
+
+example (d : DepartureCase) (short : d.experimentCompletedYears < 5) :
+    AdExperimentumIncardinationByCanon693 d :=
+  fun h => False.elim (Nat.not_lt_of_ge h.2.2.1 short)
+
+example (d : DepartureCase) (refused : d.receivingBishopRefusedMemberByEndOfFiveYears) :
+    AdExperimentumIncardinationByCanon693 d :=
+  fun h => False.elim (h.2.2.2 refused)
+
+open CanonLaw.Stage4.ReligiousDismissal
+
+-- Canon 694 registered 2019 whole witness: three grounds, declaration of fact and confirmation of item 3 declaration.
+example (c : C694Case) (member : c.memberOfInstitute)
+    (defection : c.notoriouslyDefectedFromCatholicFaith) (notHeldDismissed : ¬ c.memberHeldDismissedIpsoFacto) :
+    ¬ C694AutomaticDismissalBy2019Witness c :=
+  fun h => notHeldDismissed (h ⟨member, Or.inl defection⟩)
+
+example (c : C694Case) (marriage : c.contractedMarriage) : C694AutomaticGround c :=
+  Or.inr (Or.inl (Or.inl marriage))
+
+example (c : C694Case) (civilAttempt : c.attemptedMarriageOnlyCivilly) : C694AutomaticGround c :=
+  Or.inr (Or.inl (Or.inr (Or.inr civilAttempt)))
+
+example (c : C694Case) (short : c.continuousAbsenceCompletedMonths < 12) : ¬ C694AbsenceGround c :=
+  fun h => Nat.not_lt_of_ge h.2.1 short
+
+example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
+    (delay : ¬ c.declarationIssuedWithoutDelay) : ¬ C694Declaration c :=
+  fun h => delay (h ⟨member, ground⟩).2.2.1
+
+example (c : C694Case) (member : c.memberOfInstitute) (absence : C694AbsenceGround c)
+    (established : c.declarationJuridicallyEstablished)
+    (notConfirmed : ¬ c.declarationActuallyConfirmed) : ¬ C694p3Confirmation c :=
+  fun h => notConfirmed (h ⟨member, absence, established⟩).1
+
+example (c : C694Case) (diocesan : c.instituteOfDiocesanRight)
+    (see : c.declarationConfirmingAuthority = .holySee) : ¬ C694p3ConfirmationCompetence c := by
+  intro h
+  rcases h with first | second
+  · exact first.1 diocesan
+  · exact C694ConfirmationAuthority.noConfusion (see.symm.trans second.2)
+
+-- Canon 694 paragraph 1 lead-in concerns members and the status they must be held to have.
+example (c : C694Case) (notMember : ¬ c.memberOfInstitute) :
+    C694AutomaticDismissalBy2019Witness c :=
+  fun h => False.elim (notMember h.1)
+
+example (c : C694Case) (member : c.memberOfInstitute) (h : C694AutomaticDismissalBy2019Witness c)
+    (absence : C694AbsenceGround c) : c.memberHeldDismissedIpsoFacto :=
+  h ⟨member, Or.inr (Or.inr absence)⟩
+
+-- The pinned archive lead-in has the same three-ground context as the registered 2019 witness.
+example (c : C694Case) (noGround : ¬ C694AutomaticGround c) :
+    C694AutomaticDismissalBy2019Witness c :=
+  fun h => False.elim (noGround h.2)
+
+-- Canon 694 item 1 is the notorious Catholic-faith-defection ground.
+example (c : C694Case) (defection : c.notoriouslyDefectedFromCatholicFaith) :
+    C694AutomaticGround c :=
+  canon694p1i1_notorious_defection_is_a_dismissal_ground c defection
+
+example (c : C694Case) (notNotorious : ¬ c.notoriouslyDefectedFromCatholicFaith)
+    (noMarriage : ¬ C694MarriageGround c) (noAbsence : ¬ C694AbsenceGround c) :
+    ¬ C694AutomaticGround c :=
+  fun h => h.elim notNotorious (fun other => other.elim noMarriage noAbsence)
+
+-- Canon 694 item 2 is disjunctive: contracted marriage, attempted marriage, even civil-only attempt.
+example (c : C694Case) (attempt : c.attemptedMarriage) : C694MarriageGround c :=
+  Or.inr (Or.inl attempt)
+
+example (c : C694Case) (noContract : ¬ c.contractedMarriage) (noAttempt : ¬ c.attemptedMarriage)
+    (noCivilAttempt : ¬ c.attemptedMarriageOnlyCivilly) : ¬ C694MarriageGround c :=
+  fun h => h.elim noContract (fun attempts => attempts.elim noAttempt noCivilAttempt)
+
+-- Canon 694 item 3 uses twelve continuous completed months, the c665(2) absence and required unlocatability assessment.
+example (c : C694Case) (absence : c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2)
+    (exactlyTwelve : c.continuousAbsenceCompletedMonths = 12)
+    (unlocatableCondition : c.sameMemberUnlocatabilityConditionEstablishedAsRequired) :
+    C694AbsenceGround c :=
+  ⟨absence, by omega, unlocatableCondition⟩
+
+example (c : C694Case) (notIllegitimate : ¬ c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2) :
+    ¬ C694AbsenceGround c :=
+  fun h => notIllegitimate h.1
+
+example (c : C694Case) (conditionNotEstablished : ¬ c.sameMemberUnlocatabilityConditionEstablishedAsRequired) :
+    ¬ C694AbsenceGround c :=
+  fun h => conditionNotEstablished h.2.2
+
+-- Canon 694 paragraph 2 requires the fact declaration for juridical establishment after evidence, without delay.
+example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
+    (noProofs : ¬ c.proofsCollectedBeforeDeclaration) : ¬ C694Declaration c :=
+  fun h => noProofs (h ⟨member, ground⟩).2.1
+
+example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
+    (noDeclaration : ¬ c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil) : ¬ C694Declaration c :=
+  fun h => noDeclaration (h ⟨member, ground⟩).1
+
+example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
+    (notJuridicalPurpose : ¬ c.declarationForJuridicalEstablishmentOfDismissal) : ¬ C694Declaration c :=
+  fun h => notJuridicalPurpose (h ⟨member, ground⟩).2.2.2
+
+-- Canon 694 paragraph 3 requires confirmation to juridically establish the item-3 declaration.
+example (c : C694Case) (diocesan : c.instituteOfDiocesanRight)
+    (bishop : c.declarationConfirmingAuthority = .bishopOfPrincipalSee) :
+    C694p3ConfirmationCompetence c :=
+  Or.inr ⟨diocesan, bishop⟩
+
+example (c : C694Case) (notDiocesan : ¬ c.instituteOfDiocesanRight)
+    (see : c.declarationConfirmingAuthority = .holySee) : C694p3ConfirmationCompetence c :=
+  Or.inl ⟨notDiocesan, see⟩
+
+example (c : C694Case) (notItem3 : ¬ C694AbsenceGround c) : C694p3Confirmation c :=
+  fun h => False.elim (notItem3 h.2.1)
+
+example (c : C694Case) (notEstablished : ¬ c.declarationJuridicallyEstablished) : C694p3Confirmation c :=
+  fun h => False.elim (notEstablished h.2.2)
+
+-- Canon 695 paragraph 1 revised source, individual delict grounds and delict-specific exception.
+example {Delict : Type} (c : C695Case Delict) (excepted other : Delict)
+    (_exception : C695NarrowException c excepted)
+    (established : c.delictOfMemberEstablished other) (kind : c.delictKind other = .canon1397) :
+    C695MandatoryDismissal c := by
+  refine ⟨other, established, ?_, ?_⟩
+  · simp [C695CitedDelict, kind]
+  · intro exception
+    have eligible := exception.1
+    simp [C695ExceptionEligibleDelict, kind] at eligible
+
+example {Delict : Type} (c : C695Case Delict) (delict : Delict)
+    (noJustice : ¬ c.majorSuperiorJudgesOtherMeansSufficeForRestorationOfJustice delict) :
+    ¬ C695NarrowException c delict :=
+  fun h => noJustice h.2.2.2.1
+
+example {Delict : Type} (c : C695Case Delict) (delict : Delict)
+    (eligible : c.delictKind delict = .canon1398Paragraph1)
+    (notNecessary : c.majorSuperiorJudgesDismissalNotAbsolutelyNecessary delict)
+    (amendment : c.majorSuperiorJudgesOtherMeansSufficeForMembersAmendment delict)
+    (justice : c.majorSuperiorJudgesOtherMeansSufficeForRestorationOfJustice delict)
+    (scandal : c.majorSuperiorJudgesOtherMeansSufficeForRepairOfScandal delict) :
+    C695NarrowException c delict :=
+  ⟨Or.inr (Or.inr eligible), notNecessary, amendment, justice, scandal⟩
+
+example {Delict : Type} (c : C695Case Delict) (delict : Delict)
+    (kind : c.delictKind delict = .canon1398OtherParagraph) :
+    ¬ C695NarrowException c delict := by
+  intro exception
+  have eligible := exception.1
+  simp [C695ExceptionEligibleDelict, kind] at eligible
+
+example {Delict : Type} (c : C695Case Delict) (member : c.memberOfInstitute)
+    (ground : C695MandatoryDismissal c) (noDuty : ¬ c.memberRequiredToBeDismissedUnderCanon695p1) :
+    ¬ C695DismissalDutyByCanon695p1 c :=
+  fun h => noDuty (h ⟨member, ground⟩)
+
+-- The later-worded pinned c695 paragraph 1 includes both paragraphs 2 and 3 of canon 1395.
+example : C695ExceptionEligibleDelict .canon1395Paragraph2 := Or.inl rfl
+example : C695ExceptionEligibleDelict .canon1395Paragraph3 := Or.inr (Or.inl rfl)
+example : ¬ C695ExceptionEligibleDelict .canon1397 := by
+  simp [C695ExceptionEligibleDelict]
+
+-- Canon 695 paragraph 2 requires proofs of facts and imputability, communication and defense,
+-- and every signed act and response transmitted in one packet.
+example {Act Response : Type} (p : C695DefenseProceeding Act Response)
+    (inScope : p.memberCaseUnderCanon695p1ForDismissal)
+    (noImputabilityProofs : ¬ p.majorSuperiorCollectedProofsRegardingImputability) :
+    ¬ C695DefenseProcess p :=
+  fun h => noImputabilityProofs (h inScope).2.1
+
+example {Act Response : Type} (p : C695DefenseProceeding Act Response)
+    (inScope : p.memberCaseUnderCanon695p1ForDismissal)
+    (noProofCommunication : ¬ p.majorSuperiorCommunicatesProofsToMemberAfterProofCollection) :
+    ¬ C695DefenseProcess p :=
+  fun h => noProofCommunication (h inScope).2.2.2.1
+
+example {Act Response : Type} (p : C695DefenseProceeding Act Response)
+    (inScope : p.memberCaseUnderCanon695p1ForDismissal) (act : Act) (included : p.actOfProceeding act)
+    (noNotarySignature : ¬ p.notarySignedAct act) : ¬ C695DefenseProcess p :=
+  fun h => noNotarySignature ((h inScope).2.2.2.2.2.2.1 act included).2.1
+
+example {Act Response : Type} (p : C695DefenseProceeding Act Response)
+    (inScope : p.memberCaseUnderCanon695p1ForDismissal) (response : Response)
+    (included : p.responseOfMember response) (notSent : ¬ p.responseIncludedInSameTransmittedPacket response) :
+    ¬ C695DefenseProcess p :=
+  fun h => notSent ((h inScope).2.2.2.2.2.2.2 response included).2.2
+
+-- Canon 696 paragraph 1 explicitly enumerates source causes with separate, same-cause qualification.
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (neglect : c.habitualNeglectOfConsecratedLifeObligations cause) : C696p1ListedOrProperLawCause c cause :=
+  Or.inl neglect
+
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (proper : c.otherCauseOfSimilarGravityDeterminedByInstituteProperLaw cause) :
+    C696p1ListedOrProperLawCause c cause := by
+  simp [C696p1ListedOrProperLawCause, proper]
+
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (notImputable : ¬ c.causeImputable cause) : ¬ C696p1Ground c cause :=
+  fun h => notImputable h.2.2.1
+
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (notProven : ¬ c.causeJuridicallyProven cause) : ¬ C696p1Ground c cause :=
+  fun h => notProven h.2.2.2.1
+
+example {Cause : Type} (c : C696CauseCase Cause) (ground : C696p1OtherGroundForPermittedDismissal c)
+    (notDismissed : ¬ c.dismissalUnderCanon696p1Occurred) :
+    C696p1OtherGroundForPermittedDismissal c ∧ C696p1DismissalGroundRequirement c :=
+  ⟨ground, fun h => False.elim (notDismissed h)⟩
+
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (short : c.absencePeriodCompletedMonths cause < 6) : ¬ C696p1AbsenceCause c cause :=
+  fun h => Nat.not_lt_of_ge h.2 short
+
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (absence : c.illegitimateAbsenceUnderCanon665p2 cause)
+    (six : c.absencePeriodCompletedMonths cause = 6) : C696p1AbsenceCause c cause :=
+  ⟨absence, by omega⟩
+
+-- Canon 696 paragraph 2 accepts lesser-gravity causes only on its temporary-vow proper-law route.
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (member : c.memberOfInstitute) (temporary : c.memberInTemporaryVows)
+    (lesser : c.causeOfLesserGravity cause) (proper : c.causeEstablishedInInstituteProperLaw cause) :
+    C696p2TemporaryVowCause c cause :=
+  ⟨member, temporary, lesser, proper⟩
+
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (notTemporary : ¬ c.memberInTemporaryVows) : ¬ C696p2TemporaryVowCause c cause :=
+  fun h => notTemporary h.2.1
+
+example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
+    (noProperLaw : ¬ c.causeEstablishedInInstituteProperLaw cause) : ¬ C696p2TemporaryVowCause c cause :=
+  fun h => noProperLaw h.2.2.2
+
+-- Canon 697 lead-in defines the c696 scope, preceding council hearing and major superior's decision.
+example (c : C697Proceeding) (initiated : c.dismissalProcessInitiatedUnderCanon697)
+    (notHeard : ¬ c.majorSuperiorsOwnCouncilHeardBeforeDecision) : ¬ C697ProcessInitiationByCanon697 c :=
+  fun h => notHeard (h initiated).2.1
+
+example (c : C697Proceeding) (initiated : c.dismissalProcessInitiatedUnderCanon697)
+    (not696 : ¬ c.caseUnderCanon696) : ¬ C697ProcessInitiationByCanon697 c :=
+  fun h => not696 (h initiated).1
+
+example (c : C697Proceeding) (scope : C697ProcessScope c)
+    (_notInitiated : ¬ c.dismissalProcessInitiatedUnderCanon697)
+    (notCollected : ¬ c.majorSuperiorCollectedProofs)
+    (notCompleted : ¬ c.majorSuperiorCompletedProofs) : ¬ C697p1ProofCollection c :=
+  fun h => (h scope).elim notCollected notCompleted
+
+-- Canon 697 item 1 permits either collection or completion of the proofs.
+example (c : C697Proceeding) (collected : c.majorSuperiorCollectedProofs) : C697p1ProofCollection c :=
+  fun _ => Or.inl collected
+
+example (c : C697Proceeding) (completed : c.majorSuperiorCompletedProofs) : C697p1ProofCollection c :=
+  fun _ => Or.inr completed
+
+-- Canon 697 item 2 requires written or two-witness warning, explicit threat unless reform,
+-- clear cause and full defense; futile first warning entails second after at least fifteen days.
+example (w : C697WarningRecord) (notWritten : ¬ w.issuedInWriting)
+    (oneWitness : w.witnessesPresent < 2) : ¬ C697WarningComplies w :=
+  fun h => h.2.1.elim notWritten (fun many => Nat.not_lt_of_ge many oneWitness)
+
+example (c : C697Proceeding) (scope : C697ProcessScope c)
+    (noThreat : ¬ c.firstWarning.explicitlyThreatensSubsequentDismissalUnlessMemberReforms) :
+    ¬ C697p2Warnings c :=
+  fun h => noThreat (h scope).1.2.2.1
+
+example (c : C697Proceeding) (scope : C697ProcessScope c)
+    (futile : c.firstWarningProvesFutile) (short : c.completeDaysBetweenWarnings < 15) :
+    ¬ C697p2Warnings c :=
+  fun h => Nat.not_lt_of_ge ((h scope).2 futile).2 short
+
+example (c : C697Proceeding) (first : C697WarningComplies c.firstWarning)
+    (second : C697WarningComplies c.secondWarning) (exactlyFifteen : c.completeDaysBetweenWarnings = 15) :
+    C697p2Warnings c :=
+  fun _ => ⟨first, fun _ => ⟨second, by omega⟩⟩
+
+-- Canon 697 item 3 referral needs both warnings futile, major superior with council judgments,
+-- fifteen days elapsed after last warning and complete signed acts and responses sent together.
+example {Act Response : Type} (p : C697ReferralProceeding Act Response)
+    (sent : p.packetTransmittedByMajorSuperiorToSupremeModerator)
+    (short : p.completeDaysElapsingFromLastFutileWarning < 15) : ¬ C697p3Referral p :=
+  fun h => Nat.not_lt_of_ge (h.2 sent).2.2.2.2.2 short
+
+example {Act Response : Type} (p : C697ReferralProceeding Act Response)
+    (sent : p.packetTransmittedByMajorSuperiorToSupremeModerator)
+    (noJudgment : ¬ p.majorSuperiorWithOwnCouncilJudgesMemberDefensesInsufficient) :
+    ¬ C697p3Referral p :=
+  fun h => noJudgment (h.2 sent).2.2.2.2.1
+
+example {Act Response : Type} (p : C697ReferralProceeding Act Response)
+    (conditions : C697ReferralConditions p) (act : Act) (included : p.actOfProceeding act)
+    (noNotarySignature : ¬ p.notarySignedAct act) : ¬ C697p3Referral p :=
+  fun h => noNotarySignature ((h.1 conditions).2.1 act included).2.1
+
+example {Act Response : Type} (p : C697ReferralProceeding Act Response)
+    (conditions : C697ReferralConditions p) (response : Response) (included : p.responseOfMember response)
+    (missingResponse : ¬ p.responseIncludedInSameTransmittedPacket response) : ¬ C697p3Referral p :=
+  fun h => missingResponse ((h.1 conditions).2.2 response included).2
+
+example {Act Response : Type} (p : C697ReferralProceeding Act Response)
+    (conditions : C697ReferralConditions p) (notSent : ¬ p.packetTransmittedByMajorSuperiorToSupremeModerator) :
+    ¬ C697p3Referral p :=
+  fun h => notSent (h.1 conditions).1
+
+-- Canon 698 preserves both rights for every 695 or 696 case, without requiring actual exercise.
+example (c : C698DefenseCase) (case695 : c.memberCaseUnderCanon695)
+    (noDirectDefense : ¬ c.membersRightToPresentDefensesDirectlyToSupremeModeratorRemainsIntact) :
+    ¬ C698DefenseRight c :=
+  fun h => noDirectDefense (h (Or.inl case695)).2
+
+example (c : C698DefenseCase) (case696 : c.memberCaseUnderCanon696)
+    (noCommunication : ¬ c.membersRightToCommunicateWithSupremeModeratorRemainsIntact) :
+    ¬ C698DefenseRight c :=
+  fun h => noCommunication (h (Or.inr case696)).1
+
+example (c : C698DefenseCase) (communication : c.membersRightToCommunicateWithSupremeModeratorRemainsIntact)
+    (defense : c.membersRightToPresentDefensesDirectlyToSupremeModeratorRemainsIntact)
+    (actuallyCommunicates : Prop) (_notExercised : ¬ actuallyCommunicates) : C698DefenseRight c :=
+  fun _ => ⟨communication, defense⟩
+
+-- Canon 699 paragraph 1 distinguishes council composition, collegial review, ballot decision and decree validity.
+example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
+    (valid : c.collegialDecisionAssertedValid) (short : c.supremeModeratorsCouncilMemberCount < 4) :
+    ¬ C699p1Decision c :=
+  fun h => Nat.not_lt_of_ge ((h inScope).2.2.2.2.2.2.1 (Or.inl valid)) short
+
+example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
+    (valid : c.dismissalDecreeAssertedValid) (noFacts : ¬ c.decreeStatesReasonsInFactAtLeastSummarily) :
+    ¬ C699p1Decision c :=
+  fun h => noFacts ((h inScope).2.2.2.2.2.2.2 valid).2.2
+
+example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
+    (issued : c.dismissalDecreeIssued) (noBallot : ¬ c.dismissalDecidedBySecretBallot) :
+    ¬ C699p1Decision c :=
+  fun h => noBallot ((h inScope).2.2.2.2.2.1 issued).1
+
+example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
+    (noReview : ¬ c.defensesAccuratelyConsidered) : ¬ C699p1Decision c :=
+  fun h => noReview (h inScope).2.2.2.1
+
+example (c : C699p1Case) (four : c.supremeModeratorsCouncilMemberCount = 4) :
+    C699p1CouncilCompositionRequirement c := by
+  unfold C699p1CouncilCompositionRequirement
+  omega
+
+example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
+    (valid : c.dismissalDecreeAssertedValid) (noDecree : ¬ c.dismissalDecreeIssued) :
+    ¬ C699p1Decision c :=
+  fun h => noDecree ((h inScope).2.2.2.2.2.2.2 valid).1
+
+-- Canon 699 paragraph 2 revised witness: the major superior of a c615 monastery
+-- with own-council consent has decision competence for a professed member.
+example (c : C699p2RevisedCase) (authority : C699p2RevisedAuthority c)
+    (notDecided : ¬ c.dismissalDecisionMadeUnderRevisedCanon699p2) :
+    C699p2RevisedAuthority c ∧ C699p2RevisedDecision c :=
+  ⟨authority, fun h => False.elim (notDecided h)⟩
+
+example (c : C699p2RevisedCase) (decided : c.dismissalDecisionMadeUnderRevisedCanon699p2)
+    (noConsent : ¬ c.majorSuperiorsOwnCouncilConsents) : ¬ C699p2RevisedDecision c :=
+  fun h => noConsent (h decided).2.2.2
+
+example (c : C699p2RevisedCase) (decided : c.dismissalDecisionMadeUnderRevisedCanon699p2)
+    (notProfessed : ¬ c.memberProfessed) : ¬ C699p2RevisedDecision c :=
+  fun h => notProfessed (h decided).2.1
+
+-- Canon 699 paragraph 2 archive witness: the diocesan bishop decides and superior submits own council's reviewed acts.
+example (c : C699p2ArchiveCase) (decided : c.dismissalDecisionMadeUnderArchiveCanon699p2)
+    (notBishop : ¬ c.decisionAuthorityIsDiocesanBishop) : ¬ C699p2ArchiveDecision c :=
+  fun h => notBishop (h.2 decided).1.2
+
+example (c : C699p2ArchiveCase) (monastery : c.monasterySuiIurisUnderCanon615)
+    (inScope : c.dismissalCaseUnderArchiveCanon699p2)
+    (notReviewed : ¬ c.superiorsOwnCouncilReviewedActsBeforeSubmission) : ¬ C699p2ArchiveDecision c :=
+  fun h => notReviewed (h.1 ⟨monastery, inScope⟩).1
+
+example (c : C699p2ArchiveCase) (decided : c.dismissalDecisionMadeUnderArchiveCanon699p2)
+    (notSubmitted : ¬ c.superiorSubmittedReviewedActsToSameDiocesanBishop) : ¬ C699p2ArchiveDecision c :=
+  fun h => notSubmitted (h.2 decided).2.2
+
+example (c : C699p2ArchiveCase) (authority : C699p2ArchiveAuthority c)
+    (notDecided : ¬ c.dismissalDecisionMadeUnderArchiveCanon699p2)
+    (noCase : ¬ c.dismissalCaseUnderArchiveCanon699p2) :
+    C699p2ArchiveAuthority c ∧ C699p2ArchiveDecision c :=
+  ⟨authority, ⟨fun h => False.elim (noCase h.2), fun h => False.elim (notDecided h)⟩⟩
+
+-- Supplementary c699 paragraph 2 faculty under the 25 March 2026 rescript.
+-- The dicastery may authorize the competent bishop for a professed major superior's dismissal;
+-- the bishop's source-specific route requires that actual authorization.
+example (c : C699p2Rescript2026Case) (scope : C699p2Rescript2026DicasteryFaculty c)
+    (grant : c.competentDicasteryGrantedFacultyToThatBishop) :
+    C699p2Rescript2026BishopFaculty c :=
+  ⟨scope, grant⟩
+
+example (c : C699p2Rescript2026Case) (issued : c.bishopIssuesDismissalDecreeUnderRescript)
+    (noGrant : ¬ c.competentDicasteryGrantedFacultyToThatBishop) :
+    ¬ C699p2Rescript2026DecreeRequirement c :=
+  fun h => noGrant (h issued).2
+
+example (c : C699p2Rescript2026Case) (grant : c.competentDicasteryGrantedFacultyToThatBishop)
+    (notMajor : ¬ c.professedMemberIsMajorSuperiorOfSameMonastery) :
+    ¬ C699p2Rescript2026DicasteryGrantRequirement c :=
+  fun h => notMajor (h grant).2.2.1
+
+example (c : C699p2Rescript2026Case) (scope : C699p2Rescript2026DicasteryFaculty c)
+    (noGrant : ¬ c.competentDicasteryGrantedFacultyToThatBishop)
+    (noDecree : ¬ c.bishopIssuesDismissalDecreeUnderRescript) :
+    C699p2Rescript2026DicasteryFaculty c ∧ C699p2Rescript2026DicasteryGrantRequirement c ∧
+      C699p2Rescript2026DecreeRequirement c :=
+  ⟨scope, fun grant => False.elim (noGrant grant), fun decree => False.elim (noDecree decree)⟩
+
+-- Canon 700 Competentias 2022 witness: notification effect, ten-day indication and suspension of timely actual recourse.
+example (c : C700NotificationCase) (eleven : c.legallyCountedDaysSinceReceiptAtRecourse = 11) :
+    ¬ C700RecourseWindow2022 c := by
+  intro h
+  have limit := h.2.2
+  omega
+
+example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
+    (received : c.memberReceivedNotification) (ten : c.legallyCountedDaysSinceReceiptAtRecourse = 10) :
+    C700RecourseWindow2022 c :=
+  ⟨issued, received, by omega⟩
+
+example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
+    (valid : c.decreeAssertedValid) (notIndicated : ¬ c.decreeIndicatesTenDayDeadlineFromReceiptOfNotification) :
+    ¬ C700RecourseBy2022 c :=
+  fun h => notIndicated (h.2.1 ⟨issued, valid⟩).2
+
+example (c : C700NotificationCase) (effective : c.decreeEffectiveFromNotificationUnderCanon700)
+    (notNotified : ¬ c.decreeNotifiedToMemberConcerned) : ¬ C700NotificationEffect c :=
+  fun h => notNotified (h.2 effective)
+
+example (c : C700NotificationCase) (window : C700RecourseWindow2022 c)
+    (filed : c.recourseFiledToCompetentAuthority) (notSuspensive : ¬ c.recourseHasSuspensiveEffect) :
+    ¬ C700RecourseBy2022 c :=
+  fun h => notSuspensive (h.2.2 ⟨window, filed⟩)
+
+example (c : C700NotificationCase) (effect : C700NotificationEffect c)
+    (indicated : c.decreeIndicatesRightOfRecourseToCompetentAuthority)
+    (deadline : c.decreeIndicatesTenDayDeadlineFromReceiptOfNotification)
+    (notFiled : ¬ c.recourseFiledToCompetentAuthority) : C700RecourseBy2022 c :=
+  ⟨effect, fun _ => ⟨indicated, deadline⟩, fun h => False.elim (notFiled h.2)⟩
+
+-- Canon 700 Expedit 2023 witness: thirty-day term and no prior c1734(1) petition requirement.
+example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
+    (received : c.memberReceivedNotification) (eleven : c.legallyCountedDaysSinceReceiptAtRecourse = 11) :
+    C700RecourseWindow2023 c ∧ ¬ C700RecourseWindow2022 c := by
+  refine ⟨⟨issued, received, by omega⟩, ?_⟩
+  intro old
+  have limit := old.2.2
+  omega
+
+example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
+    (received : c.memberReceivedNotification) (thirty : c.legallyCountedDaysSinceReceiptAtRecourse = 30) :
+    C700RecourseWindow2023 c :=
+  ⟨issued, received, by omega⟩
+
+example (c : C700NotificationCase) (thirtyOne : c.legallyCountedDaysSinceReceiptAtRecourse = 31) :
+    ¬ C700RecourseWindow2023 c := by
+  intro h
+  have limit := h.2.2
+  omega
+
+example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
+    (required : c.priorCanon1734p1PetitionRequiredForRecourse) : ¬ C700RecourseBy2023 c :=
+  fun h => h.2.2.1 issued required
+
+example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
+    (valid : c.decreeAssertedValid)
+    (notIndicated : ¬ c.decreeIndicatesRecourseWithoutPriorCanon1734p1Petition) :
+    ¬ C700RecourseBy2023 c :=
+  fun h => notIndicated (h.2.1 ⟨issued, valid⟩).2.2
+
+example (c : C700NotificationCase) (window : C700RecourseWindow2023 c)
+    (filed : c.recourseFiledToCompetentAuthority) (noSuspension : ¬ c.recourseHasSuspensiveEffect) :
+    ¬ C700RecourseBy2023 c :=
+  fun h => noSuspension (h.2.2.2 ⟨window, filed⟩)
