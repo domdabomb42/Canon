@@ -1,0 +1,43 @@
+{
+  "generation": "six-worker-v2-20261220",
+  "assignment_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6",
+  "verified_at_utc": "2026-12-20T21:51:56.847699+00:00",
+  "checks": {
+    "exact_3770_partition": true,
+    "unique_ownership": true,
+    "assessed_ownership_preserved": true,
+    "receipt_prefix_bytes_unchanged": true,
+    "remaining_workload_difference_at_most_one": true,
+    "all_existing_integrated_batches_retained": true,
+    "all_six_worktrees_present": true,
+    "unresolved_new_worker_policy_enforced_from_receipt_one": true,
+    "receipt_sequence_negative_cases": true,
+    "tests": {
+      "result": "passed",
+      "count": 76,
+      "failures": 0,
+      "command": "python -X utf8 -m pytest -q tests/test_comprehensive_semantic_assignment_v2.py tests/test_source_parser.py tests/test_stage4_book2_inventory.py tests/test_stage4_book3_inventory.py tests/test_stage4_declaration_provenance.py tests/test_stage4_reconciliation.py tests/test_stage5_applicability_review.py tests/test_worker2_composite_aas_erratum.py"
+    },
+    "cli": [
+      {
+        "script": "review_batch.py",
+        "six_worker_choices_verified": true
+      },
+      {
+        "script": "audit_batch_proofs.py",
+        "six_worker_choices_verified": true
+      },
+      {
+        "script": "verify_integration.py",
+        "six_worker_choices_verified": true
+      }
+    ],
+    "consolidation": {
+      "assessed": 929,
+      "pending": 0,
+      "integrated": 800,
+      "remaining": 2841
+    }
+  }
+}
