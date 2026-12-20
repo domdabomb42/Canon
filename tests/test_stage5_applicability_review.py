@@ -227,28 +227,33 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 self.assertFalse(mismatched["mechanically_assessed"])
                 self.assertEqual(mismatched["source_witness_status"], "pinned_pdf_clause_text_mismatch")
 
-    def test_book_two_corrective_witness_preserves_original_html_identity(self):
+    def test_book_two_corrective_witnesses_preserve_original_html_identity(self):
         corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
-        correction = next(row for row in corrections if row["id"] == "WEB-659-P2")
         coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]
-        original = next(row for row in coverage if row["canon"] == 659 and row["clause"] == "p2")
-        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))[658]
-        row = {
-            **original,
-            "source_correction_id": correction["id"],
-            "controlling_latin_text": correction["controlling_witness_latin_text"],
-            "controlling_source_witness": correction["controlling_witness_coordinates"],
-            "source_anomaly": correction["review_limit"],
-        }
-        reviewed = assess_clause(row, roster, 2)
-        self.assertEqual(reviewed["stable_id"], original["stable_id"])
-        self.assertEqual(reviewed["source_witness_status"], "exact_clause_span_verified_in_locked_pdf")
-        self.assertEqual(reviewed["source"]["source_text_sha256"], correction["controlling_witness_coordinates"]["clause_text_sha256"])
-        raw_provenance = reviewed["editorial_source_correction"]["raw_web_provenance"]
-        self.assertEqual(raw_provenance["raw_web_witness"], original["source_witness"])
-        self.assertEqual(raw_provenance["raw_web_latin_sha256"], hashlib.sha256(original["latin_text"].encode()).hexdigest())
-        self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
-        self.assertFalse(reviewed["fully_integrated"])
+        roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
+        for correction in corrections:
+            canon = int(correction["canon"])
+            if not correction.get("controlling_witness_coordinates") or book_of(canon) != 2:
+                continue
+            with self.subTest(canon=canon, clause=correction["provision"]):
+                original = next(row for row in coverage if row["canon"] == canon and row["clause"] == correction["provision"]
+                                and row["version_track"] == "pinned_archive_page_witness")
+                row = {
+                    **original,
+                    "source_correction_id": correction["id"],
+                    "controlling_latin_text": correction["controlling_witness_latin_text"],
+                    "controlling_source_witness": correction["controlling_witness_coordinates"],
+                    "source_anomaly": correction["review_limit"],
+                }
+                reviewed = assess_clause(row, roster[canon - 1], 2)
+                self.assertEqual(reviewed["stable_id"], original["stable_id"])
+                self.assertEqual(reviewed["source_witness_status"], "exact_clause_span_verified_in_locked_pdf")
+                self.assertEqual(reviewed["source"]["source_text_sha256"], correction["controlling_witness_coordinates"]["clause_text_sha256"])
+                raw_provenance = reviewed["editorial_source_correction"]["raw_web_provenance"]
+                self.assertEqual(raw_provenance["raw_web_witness"], original["source_witness"])
+                self.assertEqual(raw_provenance["raw_web_latin_sha256"], hashlib.sha256(original["latin_text"].encode()).hexdigest())
+                self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
+                self.assertFalse(reviewed["fully_integrated"])
 
     def test_parent_canon_span_is_recovered_as_unique_clause_span_from_locked_page(self):
         source = json.loads((ROOT / "data/processed/reconciled-candidate-inventory.json")

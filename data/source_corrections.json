@@ -173,6 +173,32 @@
         "end": 1700,
         "clause_text_sha256": "db825ce275b882122ba4f3dd4c1bc6225679bdf80fb0164fed3bd8adf1259b7a"
       }
+    },
+    {
+      "id": "WEB-667-P2",
+      "canon": "667",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "in monsteriis",
+      "editorial_reading": "in monasteriis",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 123, PDF page index 153",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "AAS OCR rendered page and English witness corroborate the monastery spelling. The existing substantive source meaning is unaffected by this lexical correction. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Strictior disciplina clausurae in monasteriis ad vitam contemplativam ordinatis servanda est.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 153,
+        "page_text_sha256": "9abc9e1f94ad64bea48f526304bbc55b8318c276e59b3b8cb5cb7332b969cf83",
+        "start": 5,
+        "end": 98,
+        "clause_text_sha256": "1a7ce39531354a0229d70537e29dcc185f2cb073ae94c388b9fc80a70992978e"
+      }
     }
   ]
 }
