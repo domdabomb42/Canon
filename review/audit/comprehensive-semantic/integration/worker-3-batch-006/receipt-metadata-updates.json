@@ -1,0 +1,521 @@
+{
+  "worker": 3,
+  "batch": 6,
+  "source_commit": "f15790a518b1f79d8008c8e6f826ad2537ba12b5",
+  "purpose": "Record post-repair source/declaration mapping fields added to already assessed W3 receipt rows during batch 006 source-link regeneration. The original grade fields were preserved. These metadata additions are later audit work, not assignment redistribution.",
+  "previous_central_mirror_receipt_count": 288,
+  "current_receipt_count": 300,
+  "modified_prior_receipts": 38,
+  "grade_changes": 0,
+  "previous_central_prefix_sha256": "bdaf672dc707b93b0ffa02a987e4f5af6984ca15812153154b392c05182ec699",
+  "current_prefix_sha256": "264caf88bd64057ef912b169c83eb680239c0b55bb088e6552d94a411d347e9c",
+  "changed_rows": [
+    {
+      "stable_id": "CIC:1348:main@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1348:main@CIC:1348:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1349:main@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1349:main@CIC:1349:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1350:p1@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1350:p1@CIC:1350:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1350:p2@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1350:p2@CIC:1350:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1351:main@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1351:main@CIC:1351:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1352:p1@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1352:p1@CIC:1352:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1352:p2@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1352:p2@CIC:1352:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1353:main@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1353:main@CIC:1353:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1354:p1@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1354:p1@CIC:1354:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_latin_text",
+        "post_repair_mapping",
+        "post_repair_source_anomaly",
+        "post_repair_source_mapping_verification",
+        "post_repair_source_witness",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1354:p2@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1354:p2@CIC:1354:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1354:p3@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_latin_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_source_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1354:p3@CIC:1354:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p1@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p1@CIC:1355:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p1i1@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p1i1@CIC:1355:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p1i2@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p1i2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_latin_text",
+        "post_repair_mapping",
+        "post_repair_source_anomaly",
+        "post_repair_source_mapping_verification",
+        "post_repair_source_witness",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p2@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p2i1@CIC:1355:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p2i2@CIC:1355:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1355:p2i3@CIC:1355:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1356:p1@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1356:p1@CIC:1356:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1356:p1i1@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_latin_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_source_witness",
+        "related_repair_ids"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1356:p1i1@CIC:1356:whole:pascite_gregem_dei_2021",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_english_text",
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification",
+        "post_repair_translation_witness"
+      ],
+      "removed_fields": []
+    },
+    {
+      "stable_id": "CIC:1356:p1i2@1983-aas-85cd71a9fcf1",
+      "old_initial_severity": "MAJOR",
+      "new_initial_severity": "MAJOR",
+      "old_final_severity": "PASS",
+      "new_final_severity": "PASS",
+      "added_fields": [
+        "post_repair_mapping",
+        "post_repair_source_mapping_verification"
+      ],
+      "removed_fields": []
+    }
+  ]
+}

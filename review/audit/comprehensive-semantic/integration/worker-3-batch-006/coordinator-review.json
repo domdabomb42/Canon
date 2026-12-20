@@ -187,5 +187,14 @@
   "independent_390_item_validation_completed": false,
   "assignment_generation": "six-worker-v2-20261220",
   "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
-  "frozen_inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6"
+  "frozen_inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6",
+  "receipt_history": {
+    "previous_central_mirror_commit": "f15790a518b1f79d8008c8e6f826ad2537ba12b5",
+    "previous_central_mirror_count": 288,
+    "current_count": 300,
+    "prior_rows_with_added_post_repair_metadata": 38,
+    "initial_or_final_grade_changes": 0,
+    "details_file": "receipt-metadata-updates.json",
+    "explanation": "Batch 006 added source/declaration mapping and alternate-witness metadata to 38 already assessed rows. This is a documented audit update, not a redistribution edit; the v2 cutover test report records byte-preservation passing at assignment creation."
+  }
 }
