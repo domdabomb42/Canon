@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "source_url": "https://press.vatican.va/roman_curia/pontifical_councils/intrptxt/documents/rc_pc_intrptxt_doc_20020604_interpretationes-authenticae_lt.html",
+  "source_sha256": "1e7a0aaa2e36e4fc2bdfcb18032fcf09bac98269b9c75b3c2830ae2c0234264b",
+  "source_cache_path": "data/raw/instruments/interpretationes_authenticae_compilation_2002.html",
+  "normalized_page_text_sha256": "3962c4f0a81cc7a35c57066d6b6a6fd02757c4644d599be4346ba53b0d35e3f5",
+  "scope": "Direct AAS-cited headings in the official 2002 compilation; later interpretations require separate discovery",
+  "interpretations": [
+    {
+      "heading": "Can. 87, § 1 (cf. AAS , LXXVII, 1985, 771)",
+      "heading_sha256": "f5722cc7314665a315b036a4b381ecbac544349ccea336edd4a7d19e743f09ec",
+      "start": 1109,
+      "end": 1151,
+      "affected_cic_canons": [
+        87
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS , LXXVII, 1985, 771",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 119, 1º (cf. AAS , LXXXII, 1990, 845)",
+      "heading_sha256": "de374b5ba9f35010729b09065be0fe45ffbfe851da32a7081c3ee007fd77b289",
+      "start": 1810,
+      "end": 1852,
+      "affected_cic_canons": [
+        119
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS , LXXXII, 1990, 845",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 127, § 1 (cf. AAS , LXXVII, 1985, 771)",
+      "heading_sha256": "63382253e75615c1af51b8166f2d6657d6fa0e73b4c73c2bdbcd1136b4f9f642",
+      "start": 2525,
+      "end": 2568,
+      "affected_cic_canons": [
+        127
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS , LXXVII, 1985, 771",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 230, § 2 (cf. AAS , LXXXVI, 1994, 541-542)",
+      "heading_sha256": "d132e8b3b57d6cfe2942cf270448aa7ddc080bf898a59129324e16fc73f77471",
+      "start": 3288,
+      "end": 3335,
+      "affected_cic_canons": [
+        230
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS , LXXXVI, 1994, 541-542",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Cann. 434 e 452 (cf. AAS, LXXXI, 1989, 388)",
+      "heading_sha256": "5e18786a15d14fe342afcfd291dd67ccb8d6e919ca0046ff917bfda733b3fc65",
+      "start": 6746,
+      "end": 6789,
+      "affected_cic_canons": [
+        434,
+        452
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS, LXXXI, 1989, 388",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 455, § 1 (cf. AAS, LXXVII 1985, 771)",
+      "heading_sha256": "6a73739d73ccc0834a54b696c74aad14995e639ccee9d87b77b044a39bb68c68",
+      "start": 7434,
+      "end": 7475,
+      "affected_cic_canons": [
+        455
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS, LXXVII 1985, 771",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 502, § 1 (cf. AAS , LXXVI, 1984, 746-747)",
+      "heading_sha256": "9ca453637c18e3c39b52ef335a25cb18b4cfc028e64547a8fba126db5dfb13dd",
+      "start": 8104,
+      "end": 8150,
+      "affected_cic_canons": [
+        502
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS , LXXVI, 1984, 746-747",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 509, § 1 (cf. AAS , LXXXI, 1989, 991)",
+      "heading_sha256": "febfc142e309a185ad504832894e49e1868d16f9c6252631de3c6ae1cc1e15dc",
+      "start": 9065,
+      "end": 9107,
+      "affected_cic_canons": [
+        509
+      ],
+      "assigned_worker": 1,
+      "aas_citation_as_compiled": "AAS , LXXXI, 1989, 991",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 684, § 3 (cf. AAS , LXXIX, 1987, 1249)",
+      "heading_sha256": "615bcae67d8581682e6c4d8dfcd8df98a21fbf246bb16f9213f0a656a5e85325",
+      "start": 9634,
+      "end": 9677,
+      "affected_cic_canons": [
+        684
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , LXXIX, 1987, 1249",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 700 (cf. AAS, LXXVIII, 1986, 1323-1324)",
+      "heading_sha256": "7475217024760383e55f8c174682a77658da7447935b843ee0bb9a3d5b2a84b6",
+      "start": 10296,
+      "end": 10340,
+      "affected_cic_canons": [
+        700
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS, LXXVIII, 1986, 1323-1324",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Cann. 705 - 707 (cf. AAS , LXXVIII, 1986, 1323-1324)",
+      "heading_sha256": "6528dda9533721f8a9381d2c58b9a1dd10e63af07c23e6ddda6302d9272e5e55",
+      "start": 11283,
+      "end": 11335,
+      "affected_cic_canons": [
+        705,
+        706,
+        707
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , LXXVIII, 1986, 1323-1324",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 767, § 1 (cf. AAS , LXXIX, 1987,1249)",
+      "heading_sha256": "d6868b28bb9676b888668e64480e7ef3a5341b5697b1d2b9f255ba0f7b474993",
+      "start": 12625,
+      "end": 12667,
+      "affected_cic_canons": [
+        767
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , LXXIX, 1987,1249",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 830, § 3 (cf. AAS , LXXIX, 1987,1249)",
+      "heading_sha256": "787e59eb731be3f1098819050fb54daf797aba8e4ab1f975979f8d11a4995207",
+      "start": 13219,
+      "end": 13261,
+      "affected_cic_canons": [
+        830
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , LXXIX, 1987,1249",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 910, § 2 (cf. AAS , LXXX, 1988,1373)",
+      "heading_sha256": "d67e7e20c28acc356d49a176b3d52d5c501a6425efd2eff9b9065d590ed2a038",
+      "start": 13843,
+      "end": 13884,
+      "affected_cic_canons": [
+        910
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , LXXX, 1988,1373",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 917 (cf. AAS , LXXVI, 1984, 746-747)",
+      "heading_sha256": "feeec9332d0f49966d5f12666cf82c0859b138967dc85086c7c8ced7721ac506",
+      "start": 14579,
+      "end": 14620,
+      "affected_cic_canons": [
+        917
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , LXXVI, 1984, 746-747",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 951, § 1 (cf. AAS, LXXIX, 1987,1132)",
+      "heading_sha256": "641f054506481b8dd56a84e07e59454577136fe86efe3c7405636502b65cb659",
+      "start": 15308,
+      "end": 15349,
+      "affected_cic_canons": [
+        951
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS, LXXIX, 1987,1132",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 964, § 2 (cf. AAS , XC, 1998, p. 711)",
+      "heading_sha256": "5a0ef001cc9435d3120f651ec65a2c8f9e19e8c7e85e74c22cf2e91bd0b4a6be",
+      "start": 16073,
+      "end": 16115,
+      "affected_cic_canons": [
+        964
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , XC, 1998, p. 711",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 1103 (cf. AAS , LXXIX, 1987, 1132)",
+      "heading_sha256": "6570b355f3252bbfee66beaa6d521d3b7b13d8220e61c746c2d15176e29cdacb",
+      "start": 16858,
+      "end": 16897,
+      "affected_cic_canons": [
+        1103
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , LXXIX, 1987, 1132",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 1263 (cf. AAS , LXXXI, 1989, 991)",
+      "heading_sha256": "0ed86c52c8c7ec626bde2fece0ec75822204cf6dc810538e5363cc52b9a07abf",
+      "start": 17433,
+      "end": 17471,
+      "affected_cic_canons": [
+        1263
+      ],
+      "assigned_worker": 2,
+      "aas_citation_as_compiled": "AAS , LXXXI, 1989, 991",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 1367 CIC et 1442 CCEO (cf. AAS , XCI, 1999, p. 918)",
+      "heading_sha256": "4e1b18ae228159da94e6365ff30f74f5fc0b5837f171d661b0d4e7c4470720df",
+      "start": 18089,
+      "end": 18145,
+      "affected_cic_canons": [
+        1367
+      ],
+      "assigned_worker": 3,
+      "aas_citation_as_compiled": "AAS , XCI, 1999, p. 918",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 1398 (cf. AAS , LXXX, 1988, 1818-1819)",
+      "heading_sha256": "b5ac1fa9747e8e987788ddcdf0cc5faf828ffd5ddca9f2cf6a53573f312465f9",
+      "start": 32600,
+      "end": 32643,
+      "affected_cic_canons": [
+        1398
+      ],
+      "assigned_worker": 3,
+      "aas_citation_as_compiled": "AAS , LXXX, 1988, 1818-1819",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Cann. 1522 et 1525 (cf. AAS , LXXVIII, 1986, 1324)",
+      "heading_sha256": "643bc2ee155992911656f54fc12ef11cdf23bd086006b1b929e8052f43552ed0",
+      "start": 33320,
+      "end": 33370,
+      "affected_cic_canons": [
+        1522,
+        1525
+      ],
+      "assigned_worker": 3,
+      "aas_citation_as_compiled": "AAS , LXXVIII, 1986, 1324",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 1673, 3º (cf. AAS , LXXVIII, 1986, 1323-1324)",
+      "heading_sha256": "82e1e9fd55347f88e6463da6221b6312ba4e58da021543bdaf566dcb285828c4",
+      "start": 34110,
+      "end": 34160,
+      "affected_cic_canons": [
+        1673
+      ],
+      "assigned_worker": 3,
+      "aas_citation_as_compiled": "AAS , LXXVIII, 1986, 1323-1324",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 1686 (cf. AAS , LXXVI, 1984, 746-747)",
+      "heading_sha256": "09a5032bcfb5f5fe6eb7293d99b7f540b39fa2feb8a37d8ca252c277e4671480",
+      "start": 34924,
+      "end": 34966,
+      "affected_cic_canons": [
+        1686
+      ],
+      "assigned_worker": 3,
+      "aas_citation_as_compiled": "AAS , LXXVI, 1984, 746-747",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    },
+    {
+      "heading": "Can. 1737 (cf. AAS , LXXX, 1988, 1818)",
+      "heading_sha256": "ef2ce93c7a2472ed8154ed8e74218110c949cf1442d6d21464dac21439d68940",
+      "start": 35771,
+      "end": 35809,
+      "affected_cic_canons": [
+        1737
+      ],
+      "assigned_worker": 3,
+      "aas_citation_as_compiled": "AAS , LXXX, 1988, 1818",
+      "status": "discovered_not_yet_individually_collated_or_applied",
+      "law_in_force_certified": false
+    }
+  ],
+  "legal_or_effective_date_conclusion": false
+}
