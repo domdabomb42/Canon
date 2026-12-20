@@ -20501,6 +20501,411 @@
     "verification_output": "'worker1_c179p2_eligible_found_suitable_actual_lawful_election_prohibits_denial' does not depend on any axioms\n'worker1_c179p2_actual_same_candidate_denial_while_prohibited_violates' does not depend on any axioms\n'worker1_c179p2_abstract_suitability_without_actual_finding_insufficient' does not depend on any axioms\n'worker1_c179p2_later_finding_cannot_make_prior_denial_violate' does not depend on any axioms\n'worker1_c179p2_other_result_or_office_denial_not_same_case' does not depend on any axioms\n"
   },
   {
+    "worker": 1,
+    "stable_id": "CIC:179:p4@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c179p4-actual-intimation-office-administration-prohibition-nullity",
+    "semantic_comparison": "Latin before intimated confirmation no administration of office spiritual or temporal and acts placed by electee null. English aligns. Previous selected notification tuple and generic confirms/written/actor relations admitted unrelated or nonactual confirmation and notices, absence of modeled written notice alone incorrectly sufficient for pre-intimation nullity, no actual actor/event of administration, and MayAdminister name conflated notice barrier with global power. Revised actual same-result confirmation from c179 §3 and actual notice occurrence to exact electee, same office, same act and legally recognized intimation (independently established). Canon 10 and c179 §3 writing requirement distinguished from specific legal validity of intimation, so absence of evidence of writing is not alone proof of no intimation. Separate pre-notice prohibition (requires recognized lawful office election, elapsed acceptance, complete relevant notice review and no earlier/equal recognized intimation), actual same electee’s administration act-event and actor, same office and spiritual/temporal subject, and explicit nullity consequence. Identified notice proof and local post-intimation barrier removal align; generic group candidate selection does not establish office administration. Qualified legal recognition of actual confirmation/notice remains a case-specific input. Effects under alternative office title or other law not inferred.",
+    "boundary_case": "Without any act of administration, prohibition can hold but no actual null act follows. Actual spiritual or temporal administrative act before legally recognized notice is null if specific survey complete. Notice at the same instant ends local prior-notice prohibition; other candidate/office/confirmation notice does not. Unknown notice review blocks affirmative nullity; unproved writing need not be treated as absence of actual legally recognized notice. Local removal of notice bar does not establish independent competence or office possession.",
+    "regression": "open CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p4_actual_spiritual_or_temporal_administration_before_notice_null\n    (c : ConfirmationCase) act time\n    (actual : ActualAdministrationByCanon179p4 c act time)\n    (forbidden : AdministrationForbiddenByCanon179p4 c time) :\n    NullAdministrationByCanon179p4 c act time :=\n  administration_before_confirmation_notice_is_null c act time actual forbidden\n#print axioms worker1_c179p4_actual_spiritual_or_temporal_administration_before_notice_null\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p4_forbidden_without_actual_act_has_no_null_act\n    (c : ConfirmationCase) act time\n    (forbidden : AdministrationForbiddenByCanon179p4 c time)\n    (noAct : ¬ ActualAdministrationByCanon179p4 c act time) :\n    AdministrationForbiddenByCanon179p4 c time ∧ ¬ NullAdministrationByCanon179p4 c act time := by\n  refine ⟨forbidden,?_⟩\n  intro nullAct\n  cases nullAct with\n  | beforeNotice actual _ => exact noAct actual\n#print axioms worker1_c179p4_forbidden_without_actual_act_has_no_null_act\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p4_actual_notice_at_same_instant_blocks_prior_notice_prohibition\n    (c : ConfirmationCase) time\n    (title : c.accepted.canonicalOfficeElection c.accepted.resultEvent c.accepted.office c.accepted.person)\n    (notice : NotifiedConfirmationByCanon179 c time) :\n    MayAdministerByCanon179p4 c time ∧ ¬ AdministrationForbiddenByCanon179p4 c time :=\n  ⟨⟨title,time,notice,Nat.le_refl _⟩,fun forbidden => forbidden.2.2.2.2 ⟨time,notice,Nat.le_refl _⟩⟩\n#print axioms worker1_c179p4_actual_notice_at_same_instant_blocks_prior_notice_prohibition\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p4_no_proof_of_writing_does_not_defeat_actual_legally_recognized_notice\n    (c : ConfirmationCase) act decisionTime event noticeTime\n    (title : c.accepted.canonicalOfficeElection c.accepted.resultEvent c.accepted.office c.accepted.person)\n    (notice : ActualNotificationByCanon179 c act decisionTime event noticeTime)\n    (_noWrittenProof : ¬ WrittenFormOfConfirmationByCanon179p3 c act decisionTime) :\n    MayAdministerByCanon179p4 c noticeTime :=\n  ⟨title,noticeTime,⟨act,decisionTime,event,notice⟩,Nat.le_refl _⟩\n#print axioms worker1_c179p4_no_proof_of_writing_does_not_defeat_actual_legally_recognized_notice\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p4_incomplete_review_blocks_nullity\n    (c : ConfirmationCase) act time (incomplete : ¬ c.confirmationNoticeReviewComplete time) :\n    ¬ NullAdministrationByCanon179p4 c act time := by\n  intro nullAct\n  cases nullAct with\n  | beforeNotice _ forbidden => exact incomplete forbidden.2.2.2.1\n#print axioms worker1_c179p4_incomplete_review_blocks_nullity\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p4_wrong_candidate_or_office_notice_has_no_effect_here\n    (c : ConfirmationCase) time\n    (wrong : ∀ event act, ¬ c.noticeOfConfirmationFor event c.accepted.person act c.accepted.resultEvent c.accepted.office) :\n    ¬ NotifiedConfirmationByCanon179 c time := by\n  rintro ⟨act,decisionTime,event,notice⟩\n  exact wrong event act notice.2.2.1\n#print axioms worker1_c179p4_wrong_candidate_or_office_notice_has_no_effect_here",
+    "canon": 179,
+    "clause": "p4",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionConfirmation",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionConfirmation.NotifiedConfirmationByCanon179",
+      "CanonLaw.Stage4.ElectionConfirmation.NullAdministrationByCanon179p4",
+      "CanonLaw.Stage4.ElectionConfirmation.MayAdministerByCanon179p4",
+      "CanonLaw.Stage4.ElectionConfirmation.absence_of_notice_blocks_administration_permission",
+      "CanonLaw.Stage4.ElectionConfirmation.IdentifiedAdministrationNoticeByCanon179p4",
+      "CanonLaw.Stage4.ElectionConfirmation.identified_written_confirmation_notice_opens_administration_route",
+      "CanonLaw.Stage4.ElectionConfirmation.identified_canon179_notice_matches_existing_administration_prerequisite"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 56391,
+        "end": 57142
+      },
+      "exact_span": "Can. 179 — § 1. Electus, si electio confirmatione indigeat, intra octiduum utilea die acceptatae electionis confirmationem ab auctoritate competenti petere per se vel per alium debet; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse. § 2. Competens auctoritas, si electum repperit idoneum ad normam can. 149, § 1, et electio ad normam iuris fuerit peracta, confirmationem denegare nequit. § 3. Confirmatio in scriptis dari debet. § 4. Ante intimatam confirmationem, electo non licet sese immiscere administrationi officii sive in spiritualibus sive in temporalibus et actus ab eo forte positi nulli sunt. § 5. Intimata confirmatione, electus pleno iure officium obtinet, nisi aliud iure caveatur. ",
+      "text": "Ante intimatam confirmationem, electo non licet sese immiscere administrationi officii sive in spiritualibus sive in temporalibus et actus ab eo forte positi nulli sunt."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 12198,
+        "end": 13160
+      },
+      "exact_span": "Can. 179 §1. If the election requires confirmation, the person elected must personally or through another seek confirmation from the competent authority within eight useful days from the day of acceptance of election; otherwise, the person is deprived of every right unless it has been proved that the person was prevented from seeking confirmation by a just impediment. §2. The competent authority cannot deny confirmation if the person elected has been found suitable according to the norm of can. 149, §1, and the election was conducted according to the norm of law. §3. Confirmation must be given in writing. §4. Before being notified of confirmation, the person elected is not permitted to become involved in the administration of the office, whether in matters spiritual or temporal, and acts possibly placed by the person are null. §5. Once notified of the confirmation, the one elected obtains the office in full right unless the law provides otherwise. ",
+      "text": "Before being notified of confirmation, the person elected is not permitted to become involved in the administration of the office, whether in matters spiritual or temporal, and acts possibly placed by the person are null."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T22:02:38.216298+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c179p4_actual_spiritual_or_temporal_administration_before_notice_null' does not depend on any axioms\n'worker1_c179p4_forbidden_without_actual_act_has_no_null_act' does not depend on any axioms\n'worker1_c179p4_actual_notice_at_same_instant_blocks_prior_notice_prohibition' does not depend on any axioms\n'worker1_c179p4_no_proof_of_writing_does_not_defeat_actual_legally_recognized_notice' does not depend on any axioms\n'worker1_c179p4_incomplete_review_blocks_nullity' does not depend on any axioms\n'worker1_c179p4_wrong_candidate_or_office_notice_has_no_effect_here' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:179:p5@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c179p5-first-intimation-office-title-and-exact-contrary-law",
+    "semantic_comparison": "Latin upon intimation confirmation elected obtains office pleno iure unless law provides otherwise; English agrees. Prior FullOfficeByCanon179p5 admitted selected notice and simple contraryLaw none, lacking actual office-election title versus candidate designation, surviving right and first receipt timing, and independent survey of scope. Revised actual legally recognized notification tied to same confirmation result/act/person/office, complete relevant notice review and earliest actual intimation, accepted lawful canonical office-election title from c178, subsisting right to office at notice (positive external legal condition respecting c179 §1 deprivation rather than mere absence of a loss proof), exact operative contrary law scope by result/person/office/time and complete survey. Positive full-right effect occurs at first actual recognized notification if no applicable contrary law. A group designation confirmation alone cannot establish acquisition; no other title or general administration permission asserted. A contrary law may prescribe another result but this local clause cannot infer it without the law itself.",
+    "boundary_case": "Actual confirmation without intimation cannot confer this full-right effect. Actual first recognized notice plus surviving office-election right and complete no-contrary-law survey confers full office then. A second duplicate notice does not newly confer title. Other applicable contrary rule or incomplete review blocks default, while law for unrelated candidate or office does not automatically do so. Confirmation of a presented candidate cannot replace actual canonical institution. Previously lost right, absent title, or unproved confirmation legally recognized is insufficient.",
+    "regression": "open CanonLaw.Stage4.ElectionConfirmation CanonLaw.Stage4.ElectionAcceptance in\n theorem worker1_c179p5_first_actual_notice_subsisting_title_default_gives_full_office\n    (c : ConfirmationCase) time\n    (first : FirstConfirmationNoticeByCanon179p5 c time)\n    (title : AcceptedElectionTitleByCanon178 c.accepted)\n    (right : c.rightToOfficeSubsistsAt c.accepted.resultEvent c.accepted.office c.accepted.person time)\n    (review : c.contraryLawSurveyComplete time)\n    (none : ¬ ∃ source, c.contraryOfficeAcquisitionLaw source c.accepted.resultEvent c.accepted.office c.accepted.person time) :\n    FullOfficeByCanon179p5 c time :=\n  notified_confirmation_confers_full_office_by_default c time first title right ⟨review,none⟩\n#print axioms worker1_c179p5_first_actual_notice_subsisting_title_default_gives_full_office\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p5_applicable_contrary_rule_blocks_default_office_effect\n    (c : ConfirmationCase) time source\n    (rule : c.contraryOfficeAcquisitionLaw source c.accepted.resultEvent c.accepted.office c.accepted.person time) :\n    ¬ FullOfficeByCanon179p5 c time := by\n  intro acquired\n  cases acquired with\n  | afterNotice _ _ _ default => exact default.2 ⟨source,rule⟩\n#print axioms worker1_c179p5_applicable_contrary_rule_blocks_default_office_effect\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p5_second_actual_notice_does_not_newly_confer\n    (c : ConfirmationCase) earlier later (first : NotifiedConfirmationByCanon179 c earlier)\n    (before : earlier.tick < later.tick) : ¬ FullOfficeByCanon179p5 c later := by\n  intro acquired\n  cases acquired with\n  | afterNotice notice _ _ _ => exact (Nat.not_le_of_gt before) (notice.2.2 earlier first)\n#print axioms worker1_c179p5_second_actual_notice_does_not_newly_confer\n\nopen CanonLaw.Stage4.ElectionConfirmation CanonLaw.Stage4.ElectionAcceptance in\n theorem worker1_c179p5_group_designation_without_office_election_cannot_confer\n    (c : ConfirmationCase) time (noTitle : ¬ c.accepted.canonicalOfficeElection c.accepted.resultEvent c.accepted.office c.accepted.person) :\n    ¬ FullOfficeByCanon179p5 c time := by\n  intro acquired\n  cases acquired with\n  | afterNotice _ title _ _ => exact noTitle title.1\n#print axioms worker1_c179p5_group_designation_without_office_election_cannot_confer\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p5_no_subsisting_election_right_blocks_acquisition\n    (c : ConfirmationCase) time\n    (noRight : ¬ c.rightToOfficeSubsistsAt c.accepted.resultEvent c.accepted.office c.accepted.person time) :\n    ¬ FullOfficeByCanon179p5 c time := by\n  intro acquired\n  cases acquired with\n  | afterNotice _ _ right _ => exact noRight right\n#print axioms worker1_c179p5_no_subsisting_election_right_blocks_acquisition\n\nopen CanonLaw.Stage4.ElectionConfirmation in\n theorem worker1_c179p5_confirmation_unnotified_does_not_confer\n    (c : ConfirmationCase) time\n    (noNotice : ¬ NotifiedConfirmationByCanon179 c time) :\n    ¬ FullOfficeByCanon179p5 c time :=\n  unnnoticed_confirmation_cannot_confer_by_canon179p5 c time noNotice\n#print axioms worker1_c179p5_confirmation_unnotified_does_not_confer",
+    "canon": 179,
+    "clause": "p5",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionConfirmation",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionConfirmation.FullOfficeByCanon179p5",
+      "CanonLaw.Stage4.ElectionConfirmation.notified_confirmation_confers_full_office_by_default",
+      "CanonLaw.Stage4.ElectionConfirmation.unnnoticed_confirmation_cannot_confer_by_canon179p5"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 56391,
+        "end": 57142
+      },
+      "exact_span": "Can. 179 — § 1. Electus, si electio confirmatione indigeat, intra octiduum utilea die acceptatae electionis confirmationem ab auctoritate competenti petere per se vel per alium debet; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse. § 2. Competens auctoritas, si electum repperit idoneum ad normam can. 149, § 1, et electio ad normam iuris fuerit peracta, confirmationem denegare nequit. § 3. Confirmatio in scriptis dari debet. § 4. Ante intimatam confirmationem, electo non licet sese immiscere administrationi officii sive in spiritualibus sive in temporalibus et actus ab eo forte positi nulli sunt. § 5. Intimata confirmatione, electus pleno iure officium obtinet, nisi aliud iure caveatur. ",
+      "text": "Intimata confirmatione, electus pleno iure officium obtinet, nisi aliud iure caveatur."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 12198,
+        "end": 13160
+      },
+      "exact_span": "Can. 179 §1. If the election requires confirmation, the person elected must personally or through another seek confirmation from the competent authority within eight useful days from the day of acceptance of election; otherwise, the person is deprived of every right unless it has been proved that the person was prevented from seeking confirmation by a just impediment. §2. The competent authority cannot deny confirmation if the person elected has been found suitable according to the norm of can. 149, §1, and the election was conducted according to the norm of law. §3. Confirmation must be given in writing. §4. Before being notified of confirmation, the person elected is not permitted to become involved in the administration of the office, whether in matters spiritual or temporal, and acts possibly placed by the person are null. §5. Once notified of the confirmation, the one elected obtains the office in full right unless the law provides otherwise. ",
+      "text": "Once notified of the confirmation, the one elected obtains the office in full right unless the law provides otherwise."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T22:03:51.938859+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c179p5_first_actual_notice_subsisting_title_default_gives_full_office' does not depend on any axioms\n'worker1_c179p5_applicable_contrary_rule_blocks_default_office_effect' does not depend on any axioms\n'worker1_c179p5_second_actual_notice_does_not_newly_confer' does not depend on any axioms\n'worker1_c179p5_group_designation_without_office_election_cannot_confer' does not depend on any axioms\n'worker1_c179p5_no_subsisting_election_right_blocks_acquisition' does not depend on any axioms\n'worker1_c179p5_confirmation_unnotified_does_not_confer' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:181:p1@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c181p1-complete-scrutiny-tally-conditional-denominator",
+    "semantic_comparison": "Latin at least two thirds of votes for postulation to have force. Vatican English matches. Old tally allBallots and postulationBallots arbitrary lists only included membership and election ID, could omit actual nonpostulating ballots or mix scrutinies/candidates, and implicitly assumed denominator all cast; no verification of actual legal effect of each recorded postulating vote. Revised identified single actual scrutiny within same election, exact complete cast vote roster from actual cast acts, exact valid subset and effective same candidate/office postulating votes, all rosters distinct and independently reviewed; nonempty denominator and exact integer threshold 2*d ≤3*n. Explicit conditional castVotes versus validVotes denominator with legal reading independently established per scrutiny; no default selection. C171 §2 calls invalid vote suffragium, giving textual support to counting all actually cast votes as opposed to valid only; OFM Statutes for Canonical Visitation EN 2022 §VI.5 uses valid votes within its own order, paras 3–4 acknowledge differing ordinary counting rules under c119 particular statutes. C181 p1 does not explicitly say valid, cast, present or all eligible; not legal determination whether all cast means invalid cast votes included in universal default. Same scoped later c181p2 formula classifications still to be assessed. Arithmetic and roster structure verified; lawful denominator needs independent qualified source review.",
+    "boundary_case": "Two valid postulating votes out of three valid but four actual cast votes meets two thirds when denominator valid, fails if all four cast votes count. Exactly 2/3 qualifies, one less does not; zero denominator cannot pass. Vote counted for different candidate/office or different scrutiny cannot enter numerator; no complete reviewed roster or established legal reading cannot produce positive force. No legal office right or admission inferred.",
+    "specific_reason": "The universal c181 §1 denominator is ambiguous between all actual cast votes and valid cast votes; evidence of particular order valid-votes rule cannot independently resolve universal default where invalid votes occurred.",
+    "supporting_evidence": [
+      "Latin c181 §1 and c171 §2 distinguish suffragia and a null suffragium; c119 n1 expressly addresses present members and contrary law/statutes.",
+      "OFM Statutes for the Canonical Visitation EN 2022, §VI.3–5, exact hash-locked normalized page33 slices: supplemental-sources/ofm-c181-counting.json",
+      "Canonical arithmetic and single-scrutiny complete roster tests prove both conditional branches."
+    ],
+    "attempted_repairs": [
+      "Compared both pinned Latin and English, neighboring cc119,171,172,173 and OFM particular statutes, and searched for direct authoritative universal authentic interpretation; 2002/current discovery list has no c181 entry.",
+      "Modeled both denominator readings with explicit per-case legal establishment; removed arbitrary list and cross-scrutiny omissions."
+    ],
+    "recommended_resolution": "Coordinator independently assess whether this is a residual canonical interpretation fork or whether authoritative universal legal source resolves the denominator; where applicable proper law establishes denominator, supply that reading. No default case inferred.",
+    "regression": "open CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c181p1_exact_two_thirds_in_reviewed_tally\n    (c : PostulationTally) (review : c.tallyReviewComplete)\n    (reading : c.readingEstablished c.reading c.election.college c.scrutiny c.office)\n    (nonempty : 0 < c.denominator c.reading)\n    (exactVotes : 2 * c.denominator c.reading = 3 * c.postulationBallots.length) :\n    Canon181PostulationHasForce c :=\n  exact_two_thirds_suffices_for_postulation c review reading nonempty exactVotes\n#print axioms worker1_c181p1_exact_two_thirds_in_reviewed_tally\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c181p1_two_of_three_valid_but_four_cast_conditional_result\n    (c : PostulationTally) (cast : c.castBallots.length = 4)\n    (valid : c.validBallots.length = 3) (postulated : c.postulationBallots.length = 2) :\n    Canon181ThresholdByReading c .validVotes ∧ ¬ Canon181ThresholdByReading c .castVotes := by\n  unfold Canon181ThresholdByReading PostulationTally.denominator\n  rw [cast,valid,postulated]\n  decide\n#print axioms worker1_c181p1_two_of_three_valid_but_four_cast_conditional_result\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c181p1_all_cast_route_exact_boundary\n    (c : PostulationTally) (cast : c.castBallots.length = 3)\n    (postulated : c.postulationBallots.length = 2) :\n    Canon181ThresholdByReading c .castVotes := by\n  change 0 < c.castBallots.length ∧ 2 * c.castBallots.length ≤ 3 * c.postulationBallots.length\n  rw [cast,postulated]\n  decide\n#print axioms worker1_c181p1_all_cast_route_exact_boundary\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c181p1_below_two_thirds_fails\n    (c : PostulationTally)\n    (below : 3 * c.postulationBallots.length < 2 * c.denominator c.reading) :\n    ¬ Canon181PostulationHasForce c :=\n  below_two_thirds_cannot_force_postulation c below\n#print axioms worker1_c181p1_below_two_thirds_fails\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c181p1_zero_denominator_does_not_have_force\n    (c : PostulationTally) (zero : c.denominator c.reading = 0) :\n    ¬ Canon181PostulationHasForce c := by\n  intro force\n  have positive := force.2.2.1\n  rw [zero] at positive\n  exact (Nat.lt_irrefl 0) positive\n#print axioms worker1_c181p1_zero_denominator_does_not_have_force\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c181p1_actual_vote_for_other_candidate_cannot_enter_numerator\n    (c : PostulationTally) ballot\n    (wrong : ¬ c.effectivePostulationVoteFor ballot c.scrutiny c.office c.candidate) :\n    ballot ∉ c.postulationBallots :=\n  fun member => wrong ((c.postulationExactly ballot).mp member).2\n#print axioms worker1_c181p1_actual_vote_for_other_candidate_cannot_enter_numerator\n\nopen CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c181p1_unknown_reading_cannot_assert_legal_force\n    (c : PostulationTally)\n    (unknown : ¬ c.readingEstablished c.reading c.election.college c.scrutiny c.office) :\n    ¬ Canon181PostulationHasForce c := fun force => unknown force.2.1\n#print axioms worker1_c181p1_unknown_reading_cannot_assert_legal_force",
+    "canon": 181,
+    "clause": "p1",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.ElectionBasics",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ElectionBasics.PostulationTally",
+      "CanonLaw.Stage4.ElectionBasics.Canon181PostulationHasForce",
+      "CanonLaw.Stage4.ElectionBasics.exact_two_thirds_suffices_for_postulation",
+      "CanonLaw.Stage4.ElectionBasics.below_two_thirds_cannot_force_postulation"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 57502,
+        "end": 57805
+      },
+      "exact_span": "Can. 181 — § 1. Ut postulatio vim habeat, requiruntur saltem duae tertiae partes suffragiorum. § 2. Suffragium pro postulatione exprimi debet per verbum: postulo , aut aequivalens; formula: eligo vel postulo , aut aequipollens, valet pro electione, si impedimentum non exsistat, secus pro postulatione. ",
+      "text": "Ut postulatio vim habeat, requiruntur saltem duae tertiae partes suffragiorum."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 13611,
+        "end": 13937
+      },
+      "exact_span": "Can. 181 §1. At least two-thirds of the votes are required for a postulation to have force. §2. A vote for postulation must be expressed by the words, I postulate, or the equivalent. The formula, I elect or I postulate, or the equivalent is valid for election if there is no impediment; otherwise it is valid for postulation. ",
+      "text": "At least two-thirds of the votes are required for a postulation to have force."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T22:09:38.946737+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c181p1_exact_two_thirds_in_reviewed_tally' does not depend on any axioms\n'worker1_c181p1_two_of_three_valid_but_four_cast_conditional_result' does not depend on any axioms\n'worker1_c181p1_all_cast_route_exact_boundary' does not depend on any axioms\n'worker1_c181p1_below_two_thirds_fails' does not depend on any axioms\n'worker1_c181p1_zero_denominator_does_not_have_force' does not depend on any axioms\n'worker1_c181p1_actual_vote_for_other_candidate_cannot_enter_numerator' does not depend on any axioms\n'worker1_c181p1_unknown_reading_cannot_assert_legal_force' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:182:p1@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c182p1-postulation-actual-president-submission-and-higher-authority-duty",
+    "semantic_comparison": "Latin postulation within eight useful days sent by president to competent confirming authority, which grants dispensation or if lacking power seeks it from superior; if no confirmation needed, send to competent dispensing authority. English aligns. Prior selected submission tuple, unscoped transmitsPostulation, static competence, arbitrary integer usefulDays<=8, absent complete confirmation survey, and confirming-recipient qualification depended on whether authority itself had already sought dispensation. Revised actual postulation act/event and same candidate/office/scrutiny c181 tally, actual president role and duty independent of transmission, actual matching sent act-event recipient/candidate/office and role at send. Applicable confirmation requirement indexed legal source and scope; when needed actual competent confirmer is correct recipient even if lacking dispensing power; when reviewed no requirement, actual dispensing competence for exact impediment/person/office necessary. Independent subsequent superior dispensation-petition duty on lack of dispensing power with complete competence survey and actual petition fulfillment recipient hierarchy/competence/same identified postulation. Calibrated useful-time clock from actual postulation, case-specific awareness and ability of body holding right, elapsed boundary. This does not itself establish actual dispensation or admission; c182 §2 separately covers president excuse and forfeiture.",
+    "boundary_case": "Duty exists without actual transmission. Actual timely submission to lawful confirmer is sufficient for president route even if that authority lacks dispensing power and has yet to petition superior, which triggers separate responsibility. No confirmation required with complete scope survey implies direct competent dispensing authority route. Wrong recipient, wrong candidate/office/transmission, wrong president, missing event or prior-to-postulation send fails. Full eight elapsed not timely; no implicit numerical conversion without calibrated useful-time evidence.",
+    "regression": "open CanonLaw.Stage4.PostulationProcedure CanonLaw.Stage4.ElectionBasics in\n theorem worker1_c182p1_actual_postulation_triggers_duty_without_submission\n    (c : PostulationCase) (tally : Canon181PostulationHasForce c.tally)\n    (role : c.presiderAt c.presider c.election.college c.postulationAt)\n    (none : ∀ act time receiver, ¬ ActualSubmissionByCanon182p1 c act receiver time) :\n    PostulationSubmissionDutyByCanon182p1 c ∧ ¬ TimelySubmissionByCanon182p1 c := by\n  refine ⟨⟨tally,role⟩,?_⟩\n  rintro ⟨act,time,receiver,actual,_,_⟩\n  exact none act time receiver actual\n#print axioms worker1_c182p1_actual_postulation_triggers_duty_without_submission\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p1_confirming_authority_without_dispensing_power_separate_duty\n    (c : PostulationCase) act time receiver\n    (actual : ActualSubmissionByCanon182p1 c act receiver time)\n    (required : ConfirmationRequiredForPostulation c time)\n    (canConfirm : c.competentToConfirm receiver c.office c.election.event.id time)\n    (review : c.dispensationCompetenceReviewComplete receiver time)\n    (cannotDispense : ¬ c.competentToDispense receiver c.impediment c.candidate c.office time)\n    (within : c.submissionClock.withinDays time 8)\n    (notYet : ¬ SuperiorDispensationPetitionFulfilledByCanon182p1 c receiver time) :\n    TimelySubmissionByCanon182p1 c ∧ SuperiorDispensationPetitionDutyByCanon182p1 c receiver time ∧\n    ¬ SuperiorDispensationPetitionFulfilledByCanon182p1 c receiver time :=\n  ⟨⟨act,time,receiver,actual,Or.inl ⟨required,canConfirm⟩,within⟩,⟨⟨act,actual⟩,required,canConfirm,review,cannotDispense⟩,notYet⟩\n#print axioms worker1_c182p1_confirming_authority_without_dispensing_power_separate_duty\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p1_no_confirmation_direct_dispensing_authority\n    (c : PostulationCase) receiver time (review : c.confirmationRequirementReviewComplete)\n    (notRequired : ¬ ConfirmationRequiredForPostulation c time)\n    (canDispense : c.competentToDispense receiver c.impediment c.candidate c.office time) :\n    CorrectRecipientByCanon182p1 c receiver time :=\n  Or.inr ⟨review,notRequired,canDispense⟩\n#print axioms worker1_c182p1_no_confirmation_direct_dispensing_authority\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p1_wrong_receiver_cannot_be_timely\n    (c : PostulationCase)\n    (wrong : ∀ act time receiver, ActualSubmissionByCanon182p1 c act receiver time → ¬ CorrectRecipientByCanon182p1 c receiver time) :\n    ¬ TimelySubmissionByCanon182p1 c := wrong_recipient_blocks_canon182_submission c wrong\n#print axioms worker1_c182p1_wrong_receiver_cannot_be_timely\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p1_late_actual_submission_does_not_satisfy\n    (c : PostulationCase)\n    (late : ∀ act receiver time, ActualSubmissionByCanon182p1 c act receiver time →\n      8 * 24 * c.submissionClock.ticksPerHour ≤ c.submissionClock.counted time) :\n    ¬ TimelySubmissionByCanon182p1 c := by\n  rintro ⟨act,time,receiver,actual,_,within⟩\n  exact (Nat.not_lt_of_ge (late act receiver time actual)) within.2.2.2\n#print axioms worker1_c182p1_late_actual_submission_does_not_satisfy\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p1_actual_wrong_presider_no_submission\n    (c : PostulationCase) act receiver time\n    (wrong : ¬ c.presiderAt c.presider c.election.college time) :\n    ¬ ActualSubmissionByCanon182p1 c act receiver time :=\n  fun actual => wrong actual.2.2.1\n#print axioms worker1_c182p1_actual_wrong_presider_no_submission",
+    "canon": 182,
+    "clause": "p1",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.PostulationProcedure",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.PostulationProcedure.CorrectRecipientByCanon182p1",
+      "CanonLaw.Stage4.PostulationProcedure.TimelySubmissionByCanon182p1",
+      "CanonLaw.Stage4.PostulationProcedure.wrong_recipient_blocks_canon182_submission"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 57805,
+        "end": 58720
+      },
+      "exact_span": "Can. 182 — § 1. Postulatio a praeside intra octiduum utile mitti debet ad auctoritatem competentem ad quam pertinet electionem confirmare cuius est dispensationem de impedimento concedere, aut si hanc potestatem non habeat, eandem ab auctoritate superiore petere; si non requiritur confirmatio, postulatio mitti debet ad auctoritatem competentem ut dispensatio concedatur. § 2. Si intra praescriptum tempus postulatio missa non fuerit, ipso facto nulla est, et collegium vel coetus pro ea vice privatur iure eligendi aut postulandi nisi probetur praesidem a mittenda postulatione iusto fuisse detentum impedimento aut dolo vel neglegentia ab eadem tempore opportuno mittenda abstinuisse. § 3. Postulato nullum ius acquiritur ex postulatione; eam admittendi auctoritas competens obligatione non tenetur. § 4. Factam auctoritati competenti postulationem electores revocare non possunt, nisi auctoritate consentiente. ",
+      "text": "Postulatio a praeside intra octiduum utile mitti debet ad auctoritatem competentem ad quam pertinet electionem confirmare cuius est dispensationem de impedimento concedere, aut si hanc potestatem non habeat, eandem ab auctoritate superiore petere; si non requiritur confirmatio, postulatio mitti debet ad auctoritatem competentem ut dispensatio concedatur."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 13937,
+        "end": 14963
+      },
+      "exact_span": "Can. 182 §1. A postulation must be sent within eight useful days by the one presiding to the authority competent to confirm the election, to whom it pertains to grant the dispensation from the impediment, or, if the authority does not have this power, to petition the dispensation from a higher authority. If confirmation is not required, a postulation must be sent to the authority competent to grant the dispensation. §2. If a postulation has not been sent within the prescribed time, by that fact it is null, and the college or group is deprived of the right of electing or postulating for that occasion unless it is proved that the one presiding had been prevented from sending the postulation by a just impediment or had refrained from sending it at the opportune time by malice or negligence. §3. The person postulated acquires no right by postulation; the competent authority is not obliged to admit the postulation. §4. Electors cannot revoke a postulation made to a competent authority unless the authority consents. ",
+      "text": "A postulation must be sent within eight useful days by the one presiding to the authority competent to confirm the election, to whom it pertains to grant the dispensation from the impediment, or, if the authority does not have this power, to petition the dispensation from a higher authority. If confirmation is not required, a postulation must be sent to the authority competent to grant the dispensation."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T22:13:24.192271+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c182p1_actual_postulation_triggers_duty_without_submission' does not depend on any axioms\n'worker1_c182p1_confirming_authority_without_dispensing_power_separate_duty' does not depend on any axioms\n'worker1_c182p1_no_confirmation_direct_dispensing_authority' does not depend on any axioms\n'worker1_c182p1_wrong_receiver_cannot_be_timely' does not depend on any axioms\n'worker1_c182p1_late_actual_submission_does_not_satisfy' does not depend on any axioms\n'worker1_c182p1_actual_wrong_presider_no_submission' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:182:p2@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c182p2-elapsed-transmission-nullity-and-scoped-forfeiture-excuses",
+    "semantic_comparison": "Latin if postulation not sent within prescribed period it is ipso facto null, and college/group for that occasion deprived of right electing or postulating unless it is proved president prevented from sending by just impediment or refrained at proper time by dolus or negligence. Vatican English malice, professional CLSGBI deceit at p32 exact [693,1064) SHA deea46fc476c37932fd643a742f1064802b934fa8e99aee9a105420d181e7bad. Preserve source dolus as legally classified causal omission, neither mere hostility nor added specific deception target. Prior nullity defined absence of timely submission alone, allowing nullity before expiry and incomplete evidence; forfeiture used three generic falsehoods without proof review or same body/occasion. Revised actual duty from c182p1, full elapsed useful deadline, complete transmission and recipient classification review and no timely correct actual submission. Separate nullity unaffected by any proved excuse; forfeiture only when actual nullity and proof survey complete, no proved just impediment/dolus/negligence for actual same presider, postulation, body, election occasion, office and actual proof event. Both rights scoped to original body and one occasion. No positive eligibility for a different office or subsequent election inferred.",
+    "boundary_case": "If period not expired, no timely transmission yet does not establish nullity or forfeiture. After full elapsed clock and complete surveys, failure to send correctly establishes nullity. Each separately proved just impediment, dolus or negligence protects the college against deprivation but cannot restore null postulation. Unrelated omission proof or incomplete review cannot establish absence of excuse. Any deprivation for this occasion cannot automatically deprive a different group or subsequent election.",
+    "translation_semantic_discrepancy": {
+      "status": "english_malice_vs_deceit_in_presider_omission",
+      "source_based_reading": "dolo as legally relevant culpable intentional cause of the failure to transmit, distinct from neglegentia; exact causal proof of same president and postulation",
+      "english_reading": "Vatican English malice; separately locked CLSGBI English deceit",
+      "qualification": "No inference of dolus from hostility, and no invented requirement of specific deceptive target for this omission; qualified legal classification external."
+    },
+    "regression": "open CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p2_still_open_deadline_prevents_nullity\n    (c : PostulationCase) (openPeriod : c.submissionClock.withinDays c.assessmentAt 8) :\n    ¬ NullPostulationByCanon182p2 c :=\n  fun nullPostulation => (Nat.not_lt_of_ge nullPostulation.2.1.2.2.2) openPeriod.2.2.2\n#print axioms worker1_c182p2_still_open_deadline_prevents_nullity\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p2_full_elapsed_reviewed_no_correct_submission_null_and_forfeiture\n    (c : PostulationCase) (duty : PostulationSubmissionDutyByCanon182p1 c)\n    (elapsed : c.submissionClock.elapsedDays c.assessmentAt 8)\n    (review : c.submissionReviewComplete) (competenceReview : c.recipientClassificationComplete)\n    (none : ¬ TimelySubmissionByCanon182p1 c)\n    (proofReview : c.failureProofReviewComplete) (noExcuse : ¬ ∃ cause, PresiderFailureProvedByCanon182p2 c cause) :\n    NullPostulationByCanon182p2 c ∧ CollegeLosesRightByCanon182p2 c :=\n  ⟨⟨duty,elapsed,review,competenceReview,none⟩,⟨⟨duty,elapsed,review,competenceReview,none⟩,proofReview,noExcuse⟩⟩\n#print axioms worker1_c182p2_full_elapsed_reviewed_no_correct_submission_null_and_forfeiture\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p2_all_three_proved_excuses_exclude_forfeiture_not_nullity\n    (c : PostulationCase) cause (nullPostulation : NullPostulationByCanon182p2 c)\n    (proved : PresiderFailureProvedByCanon182p2 c cause) :\n    NullPostulationByCanon182p2 c ∧ ¬ CollegeLosesRightByCanon182p2 c :=\n  ⟨late_postulation_remains_null_despite_proved_excuse c nullPostulation ⟨cause,proved⟩,\n    fun lost => lost.2.2 ⟨cause,proved⟩⟩\n#print axioms worker1_c182p2_all_three_proved_excuses_exclude_forfeiture_not_nullity\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p2_incomplete_excuse_survey_does_not_deprive_college\n    (c : PostulationCase) (incomplete : ¬ c.failureProofReviewComplete) :\n    ¬ CollegeLosesRightByCanon182p2 c := fun lost => incomplete lost.2.1\n#print axioms worker1_c182p2_incomplete_excuse_survey_does_not_deprive_college\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p2_deprivation_both_rights_only_same_body_and_occasion\n    (c : PostulationCase) (lost : CollegeLosesRightByCanon182p2 c) :\n    CollegeLosesSpecifiedRightByCanon182p2 c c.election.college c.election.event.id .election ∧\n    CollegeLosesSpecifiedRightByCanon182p2 c c.election.college c.election.event.id .postulation :=\n  ⟨⟨lost,rfl,rfl⟩,⟨lost,rfl,rfl⟩⟩\n#print axioms worker1_c182p2_deprivation_both_rights_only_same_body_and_occasion\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p2_other_occasion_does_not_lose_right\n    (c : PostulationCase) body occasion kind (other : occasion ≠ c.election.event.id) :\n    ¬ CollegeLosesSpecifiedRightByCanon182p2 c body occasion kind :=\n  fun loss => other loss.2.2\n#print axioms worker1_c182p2_other_occasion_does_not_lose_right",
+    "canon": 182,
+    "clause": "p2",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.PostulationProcedure",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.PostulationProcedure.NullPostulationByCanon182p2",
+      "CanonLaw.Stage4.PostulationProcedure.CollegeLosesRightByCanon182p2",
+      "CanonLaw.Stage4.PostulationProcedure.proved_presider_negligence_avoids_college_forfeiture",
+      "CanonLaw.Stage4.PostulationProcedure.late_postulation_remains_null_despite_proved_excuse"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 57805,
+        "end": 58720
+      },
+      "exact_span": "Can. 182 — § 1. Postulatio a praeside intra octiduum utile mitti debet ad auctoritatem competentem ad quam pertinet electionem confirmare cuius est dispensationem de impedimento concedere, aut si hanc potestatem non habeat, eandem ab auctoritate superiore petere; si non requiritur confirmatio, postulatio mitti debet ad auctoritatem competentem ut dispensatio concedatur. § 2. Si intra praescriptum tempus postulatio missa non fuerit, ipso facto nulla est, et collegium vel coetus pro ea vice privatur iure eligendi aut postulandi nisi probetur praesidem a mittenda postulatione iusto fuisse detentum impedimento aut dolo vel neglegentia ab eadem tempore opportuno mittenda abstinuisse. § 3. Postulato nullum ius acquiritur ex postulatione; eam admittendi auctoritas competens obligatione non tenetur. § 4. Factam auctoritati competenti postulationem electores revocare non possunt, nisi auctoritate consentiente. ",
+      "text": "Si intra praescriptum tempus postulatio missa non fuerit, ipso facto nulla est, et collegium vel coetus pro ea vice privatur iure eligendi aut postulandi nisi probetur praesidem a mittenda postulatione iusto fuisse detentum impedimento aut dolo vel neglegentia ab eadem tempore opportuno mittenda abstinuisse."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 13937,
+        "end": 14963
+      },
+      "exact_span": "Can. 182 §1. A postulation must be sent within eight useful days by the one presiding to the authority competent to confirm the election, to whom it pertains to grant the dispensation from the impediment, or, if the authority does not have this power, to petition the dispensation from a higher authority. If confirmation is not required, a postulation must be sent to the authority competent to grant the dispensation. §2. If a postulation has not been sent within the prescribed time, by that fact it is null, and the college or group is deprived of the right of electing or postulating for that occasion unless it is proved that the one presiding had been prevented from sending the postulation by a just impediment or had refrained from sending it at the opportune time by malice or negligence. §3. The person postulated acquires no right by postulation; the competent authority is not obliged to admit the postulation. §4. Electors cannot revoke a postulation made to a competent authority unless the authority consents. ",
+      "text": "If a postulation has not been sent within the prescribed time, by that fact it is null, and the college or group is deprived of the right of electing or postulating for that occasion unless it is proved that the one presiding had been prevented from sending the postulation by a just impediment or had refrained from sending it at the opportune time by malice or negligence."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T22:15:49.270194+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c182p2_still_open_deadline_prevents_nullity' does not depend on any axioms\n'worker1_c182p2_full_elapsed_reviewed_no_correct_submission_null_and_forfeiture' does not depend on any axioms\n'worker1_c182p2_all_three_proved_excuses_exclude_forfeiture_not_nullity' does not depend on any axioms\n'worker1_c182p2_incomplete_excuse_survey_does_not_deprive_college' does not depend on any axioms\n'worker1_c182p2_deprivation_both_rights_only_same_body_and_occasion' does not depend on any axioms\n'worker1_c182p2_other_occasion_does_not_lose_right' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:182:p4@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c182p4-actual-made-postulation-same-authority-consent-and-electors-revocation",
+    "semantic_comparison": "Latin electors may not revoke postulation made to competent authority unless that authority consents. English aligns. Prior optional selected send/revocation act and unscoped consent of c.authority (not necessarily original recipient), no actual act occurrence, chronological relation, original group scope or independent consent permission. Revised actual same postulation sent to competent recipient and actual legally recognized presentation to that authority (not mere selected tuple), exact consent act-event by actual same authority competent at time and same postulation/electoral body/occasion/office, separate prospective permission and explicit prohibition after presentation with complete consent review before query. Actual lawful revocation requires the original electoral body act and actual event, consent no later than act, and presentation no later than consent. Identified witness equivalent to permission, not assertion of actual revocation. Actual legal presentation is external classification (can be established via recognized presentation procedure), not extra condition of physical receipt alone. No conclusion regarding revocation before presentation or rights under separate law.",
+    "boundary_case": "Actual made postulation and no consent under complete review create prohibition, even if electors have not actually revoked. Positive consent by same competent authority permits route, not actual revoked act. Consent by another authority, for other office/election, or after actual revocation cannot fulfill the source gate. Mere dispatch without established legal presentation does not establish this specific restriction. Actual unauthorized collective act cannot be treated as completed lawful revocation.",
+    "regression": "open CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p4_actual_same_authority_consent_permits_without_revocation\n    (c : PostulationCase) send sentAt receiver presentation presentedAt consent consentedAt\n    (made : PostulationMadeToAuthorityByCanon182p4 c send sentAt receiver presentation presentedAt)\n    (given : ActualRevocationConsentByCanon182p4 c receiver consent consentedAt)\n    (after : presentedAt.tick ≤ consentedAt.tick)\n    (none : ∀ act time, ¬ ActualConsentedRevocationByCanon182p4 c act time) :\n    RevocationPermittedByCanon182p4 c ∧ ¬ ∃ act time, ActualConsentedRevocationByCanon182p4 c act time :=\n  ⟨⟨send,sentAt,receiver,presentation,presentedAt,consent,consentedAt,made,given,after⟩,by\n    rintro ⟨act,time,actual⟩\n    exact none act time actual⟩\n#print axioms worker1_c182p4_actual_same_authority_consent_permits_without_revocation\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p4_postulation_made_no_consented_revocation_prohibited\n    (c : PostulationCase) send sentAt receiver presentation presentedAt time\n    (made : PostulationMadeToAuthorityByCanon182p4 c send sentAt receiver presentation presentedAt)\n    (before : presentedAt.tick ≤ time.tick) (review : c.consentReviewComplete time)\n    (assessed : time.tick ≤ c.assessmentAt.tick)\n    (none : ¬ ∃ consent consentedAt, ActualRevocationConsentByCanon182p4 c receiver consent consentedAt ∧ consentedAt.tick ≤ time.tick) :\n    RevocationWithoutConsentForbiddenByCanon182p4 c receiver time :=\n  ⟨⟨send,sentAt,presentation,presentedAt,made,before⟩,review,assessed,none⟩\n#print axioms worker1_c182p4_postulation_made_no_consented_revocation_prohibited\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p4_consent_for_wrong_postulation_not_legal_route\n    (c : PostulationCase)\n    (wrong : ∀ consent receiver, ¬ c.authorityConsentsToRevocation consent receiver c.postulationAct c.election.college c.election.event.id c.office) :\n    ¬ RevocationPermittedByCanon182p4 c := by\n  apply unconsented_postulation_revocation_is_unavailable\n  intro receiver consent time actual\n  exact wrong consent receiver actual.2.2.2.1\n#print axioms worker1_c182p4_consent_for_wrong_postulation_not_legal_route\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p4_consent_after_revocation_cannot_validate_same_act\n    (c : PostulationCase) act time\n    (later : ∀ receiver consent consentedAt, ActualRevocationConsentByCanon182p4 c receiver consent consentedAt → time.tick < consentedAt.tick) :\n    ¬ ActualConsentedRevocationByCanon182p4 c act time := by\n  intro actual\n  obtain ⟨send,sentAt,receiver,presentation,presentedAt,consent,consentedAt,made,given,after,before⟩ := actual.2.2.2.2\n  exact (Nat.not_le_of_gt (later receiver consent consentedAt given)) before\n#print axioms worker1_c182p4_consent_after_revocation_cannot_validate_same_act\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c182p4_unauthorized_electoral_body_act_cannot_revoke\n    (c : PostulationCase) act time\n    (wrong : ¬ c.authorizedElectoralBodyAct act c.election.college c.election.event.id time) :\n    ¬ ActualConsentedRevocationByCanon182p4 c act time := fun actual => wrong actual.2.1\n#print axioms worker1_c182p4_unauthorized_electoral_body_act_cannot_revoke",
+    "canon": 182,
+    "clause": "p4",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.PostulationProcedure",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.PostulationProcedure.RevocationPermittedByCanon182p4",
+      "CanonLaw.Stage4.PostulationProcedure.unconsented_postulation_revocation_is_unavailable",
+      "CanonLaw.Stage4.PostulationProcedure.IdentifiedRevocationByCanon182p4",
+      "CanonLaw.Stage4.PostulationProcedure.identified_submission_and_consented_revocation_enters_canon182_route",
+      "CanonLaw.Stage4.PostulationProcedure.identified_canon182_revocation_matches_existing_permission"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 57805,
+        "end": 58720
+      },
+      "exact_span": "Can. 182 — § 1. Postulatio a praeside intra octiduum utile mitti debet ad auctoritatem competentem ad quam pertinet electionem confirmare cuius est dispensationem de impedimento concedere, aut si hanc potestatem non habeat, eandem ab auctoritate superiore petere; si non requiritur confirmatio, postulatio mitti debet ad auctoritatem competentem ut dispensatio concedatur. § 2. Si intra praescriptum tempus postulatio missa non fuerit, ipso facto nulla est, et collegium vel coetus pro ea vice privatur iure eligendi aut postulandi nisi probetur praesidem a mittenda postulatione iusto fuisse detentum impedimento aut dolo vel neglegentia ab eadem tempore opportuno mittenda abstinuisse. § 3. Postulato nullum ius acquiritur ex postulatione; eam admittendi auctoritas competens obligatione non tenetur. § 4. Factam auctoritati competenti postulationem electores revocare non possunt, nisi auctoritate consentiente. ",
+      "text": "Factam auctoritati competenti postulationem electores revocare non possunt, nisi auctoritate consentiente."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 13937,
+        "end": 14963
+      },
+      "exact_span": "Can. 182 §1. A postulation must be sent within eight useful days by the one presiding to the authority competent to confirm the election, to whom it pertains to grant the dispensation from the impediment, or, if the authority does not have this power, to petition the dispensation from a higher authority. If confirmation is not required, a postulation must be sent to the authority competent to grant the dispensation. §2. If a postulation has not been sent within the prescribed time, by that fact it is null, and the college or group is deprived of the right of electing or postulating for that occasion unless it is proved that the one presiding had been prevented from sending the postulation by a just impediment or had refrained from sending it at the opportune time by malice or negligence. §3. The person postulated acquires no right by postulation; the competent authority is not obliged to admit the postulation. §4. Electors cannot revoke a postulation made to a competent authority unless the authority consents. ",
+      "text": "Electors cannot revoke a postulation made to a competent authority unless the authority consents."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T22:18:35.970356+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c182p4_actual_same_authority_consent_permits_without_revocation' does not depend on any axioms\n'worker1_c182p4_postulation_made_no_consented_revocation_prohibited' does not depend on any axioms\n'worker1_c182p4_consent_for_wrong_postulation_not_legal_route' does not depend on any axioms\n'worker1_c182p4_consent_after_revocation_cannot_validate_same_act' does not depend on any axioms\n'worker1_c182p4_unauthorized_electoral_body_act_cannot_revoke' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:183:p2@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c183p2-actual-admission-first-notice-and-c177p1-response",
+    "semantic_comparison": "Latin admitted postulation is to be signified to candidate, who must respond according to norm c177 §1. English conforms. Prior optional selected decision/notice/response and generic result relations lacked actual admission disposition, actual recipient and same postulation/admission/office identity, actual communicated response to original president, first receipt timing, calibrated useful clock and no-response effect. Revised actual competent legally pending admission act-event from shared c183 §1 disposition, independent notice duty, actual notification to candidate of exact admission and postulation after decision, response duty independent actual reply, first received actual notice across all documented same postulation admitted events (complete survey), actual same candidate reply communicated to original college/group presider, same admission/postulation/office, eight useful days from first receipt via calibrated clock and exact awareness/ability. Any timely reply satisfies response; acceptance separate. Elapsed full eight and complete response review without any timely reply establishes local lack-of-effect under c177 §1; c177 §2 independent conditions not imported wholesale. Stage4 bridge remains conditional and source-scoped, not false assertion actual admission constitutes prior election.",
+    "boundary_case": "Actual admission with no notice creates obligation to notify but no response clock expiry. Notice to wrong person or different admission/office cannot start it. First actual receipt, never duplicate subsequent notice, starts eight useful days including positive final tick before elapsed and no extension at full eight. Timely refusal is a response but not affirmative acceptance. Silence with incomplete review or period still open cannot establish loss of effect. Actual reply to unrelated presider or postulation does not satisfy.",
+    "regression": "open CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p2_admission_without_notice_has_duty_but_no_loss_effect\n    (c : PostulationCase) (admitted : AdmittedByCanon183p2 c)\n    (none : ¬ AdmittedAndNotifiedByCanon183p2 c) :\n    AdmissionNotificationDutyByCanon183p2 c ∧ ¬ AdmittedPostulationWithoutEffectByCanon183p2 c := by\n  refine ⟨admitted,?_⟩\n  rintro ⟨⟨admission,atTime,notice,noticeTime,first,_,_⟩,_,_⟩\n  exact none ⟨admission,atTime,notice,noticeTime,first.1⟩\n#print axioms worker1_c183p2_admission_without_notice_has_duty_but_no_loss_effect\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p2_timely_refusal_is_response_not_silence\n    (c : PostulationCase) admission act time\n    (refused : TimelyPostulationResponseActByCanon183p2 c admission act .rejects time) :\n    TimelyResponseByCanon183p2 c ∧ ¬ AdmittedPostulationWithoutEffectByCanon183p2 c :=\n  ⟨⟨admission,act,.rejects,time,refused⟩,fun ineffective => ineffective.2.2 ⟨admission,act,.rejects,time,refused⟩⟩\n#print axioms worker1_c183p2_timely_refusal_is_response_not_silence\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p2_eight_useful_days_still_open_no_ineffectiveness\n    (c : PostulationCase) (within : c.responseClock.withinDays c.assessmentAt 8) :\n    ¬ AdmittedPostulationWithoutEffectByCanon183p2 c := by\n  rintro ⟨⟨admission,admittedAt,notice,receipt,first,start,elapsed⟩,_,_⟩\n  exact (Nat.not_lt_of_ge elapsed.2.2.2) within.2.2.2\n#print axioms worker1_c183p2_eight_useful_days_still_open_no_ineffectiveness\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p2_elapsed_complete_silence_no_effect\n    (c : PostulationCase) admission admittedAt notice receipt\n    (first : FirstReceivedAdmissionNoticeByCanon183p2 c admission admittedAt notice receipt)\n    (start : c.responseClock.start = receipt) (elapsed : c.responseClock.elapsedDays c.assessmentAt 8)\n    (complete : c.responseSurveyComplete) (silent : ¬ TimelyResponseByCanon183p2 c) :\n    AdmittedPostulationWithoutEffectByCanon183p2 c :=\n  ⟨⟨admission,admittedAt,notice,receipt,first,start,elapsed⟩,complete,silent⟩\n#print axioms worker1_c183p2_elapsed_complete_silence_no_effect\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p2_repeat_notice_cannot_reset_response_clock\n    (c : PostulationCase) firstAdmission firstDecision earlier earlierTime nextAdmission nextDecision later laterTime\n    (received : ActualReceivedAdmissionNoticeByCanon183p2 c firstAdmission firstDecision earlier earlierTime)\n    (laterDate : earlierTime.tick < laterTime.tick) :\n    ¬ FirstReceivedAdmissionNoticeByCanon183p2 c nextAdmission nextDecision later laterTime := by\n  intro first\n  exact (Nat.not_le_of_gt laterDate) (first.2.2 firstAdmission firstDecision earlier earlierTime received)\n#print axioms worker1_c183p2_repeat_notice_cannot_reset_response_clock\n\nopen CanonLaw.Stage4.PostulationProcedure in\n theorem worker1_c183p2_wrong_presider_response_no_timely_acceptance\n    (c : PostulationCase)\n    (wrong : ∀ admission act chair time,\n      c.communicatesPostulationResponse act admission c.postulationAct c.candidate chair c.office .accepts →\n      ¬ c.presiderAt chair c.election.college time) :\n    ¬ TimelyAcceptanceByCanon183p2 c := by\n  rintro ⟨admission,act,time,actual,clock⟩\n  obtain ⟨event,chair,_,_,_,role,communicated,_⟩ := actual\n  exact wrong admission act chair time communicated role\n#print axioms worker1_c183p2_wrong_presider_response_no_timely_acceptance",
+    "canon": 183,
+    "clause": "p2",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.PostulationProcedure",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.PostulationProcedure.AdmittedByCanon183p2",
+      "CanonLaw.Stage4.PostulationProcedure.AdmittedAndNotifiedByCanon183p2",
+      "CanonLaw.Stage4.PostulationProcedure.TimelyResponseByCanon183p2",
+      "CanonLaw.Stage4.PostulationProcedure.TimelyAcceptanceByCanon183p2",
+      "CanonLaw.Stage4.PostulationProcedure.notification_without_timely_response_does_not_establish_acceptance"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 58720,
+        "end": 59023
+      },
+      "exact_span": "Can. 183 — § 1. Non admissa ab auctoritate competenti postulatione, ius eligendi ad collegium vel coetum redit. § 2. Quod si postulatio admissa fuerit, id significetur postulato, qui respondere debet ad normam can. 177, § 1. § 3. Qui admissam postulationem acceptat, pleno iure statim officium obtinet. ",
+      "text": "Quod si postulatio admissa fuerit, id significetur postulato, qui respondere debet ad normam can. 177, § 1."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 14963,
+        "end": 15364
+      },
+      "exact_span": "Can. 183 §1. If a postulation has not been admitted by the competent authority, the right of electing reverts to the college or group. §2. If a postulation has been admitted, however, this is to be made known to the person postulated, who must respond according to the norm of can. 177, §1. §3. A person who accepts a postulation which has been admitted acquires the office in full right immediately. ",
+      "text": "If a postulation has been admitted, however, this is to be made known to the person postulated, who must respond according to the norm of can. 177, §1."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T22:26:31.172516+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c183p2_admission_without_notice_has_duty_but_no_loss_effect' does not depend on any axioms\n'worker1_c183p2_timely_refusal_is_response_not_silence' does not depend on any axioms\n'worker1_c183p2_eight_useful_days_still_open_no_ineffectiveness' does not depend on any axioms\n'worker1_c183p2_elapsed_complete_silence_no_effect' does not depend on any axioms\n'worker1_c183p2_repeat_notice_cannot_reset_response_clock' does not depend on any axioms\n'worker1_c183p2_wrong_presider_response_no_timely_acceptance' does not depend on any axioms\n"
+  },
+  {
     "worker": 2,
     "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
     "meaning": "Admission is invalid for someone currently bound by a sacred bond to an institute of consecrated life or already incorporated in a society of apostolic life, subject to preservation of canon 684. Both branches independently trigger the rule, with the transfer context affecting its application.",

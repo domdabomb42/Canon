@@ -1,0 +1,150 @@
+{
+  "worker": 2,
+  "batch": 7,
+  "worker_commit": "c190e5bbd7771e708b18f63a18c45f62e61617e3",
+  "parent": "7c8b6a417263e2e4f2bd71f26d82eae98614d697",
+  "receipt_range": {
+    "start_inclusive": 300,
+    "end_exclusive": 350,
+    "count": 50
+  },
+  "batch_receipt_ids_sha256": "250c11ca13642d24ff1a7bad9ce2ed70d0702e83a11f050d99b25f8a7d927aa1",
+  "patch_sha256": "9b63b50f4de4bf22e2890c9afc18ac85e676dea5f28f671c76020bd84bb3ea37",
+  "decision": "accepted_for_central_integration",
+  "reviewer": "primary_coordinator",
+  "reviewed_at_utc": "2026-12-20T22:55:37+00:00",
+  "verification": {
+    "passed": true,
+    "steps": [
+      {
+        "name": "lake-build",
+        "exit_code": 0,
+        "log_sha256": "51031947a04c2b04244a7efd11ea5a89ea81313ebd65a23ebf4376d68b8ae20c"
+      },
+      {
+        "name": "proof-audit",
+        "exit_code": 0,
+        "log_sha256": "df880bf6fd088d48d9c5b2fd135057717382c5c202e75b59a3d4b9934b2df10a"
+      },
+      {
+        "name": "regression-01",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "regression-02",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "book-3-coverage",
+        "exit_code": 0,
+        "log_sha256": "824dbcf844b3f5088bb2bab98ffdce21f8e867ebc620b3419cdc7c10b1e5c433"
+      },
+      {
+        "name": "reconciliation",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "seven-book-assessment",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "python-tests",
+        "exit_code": 0,
+        "log_sha256": "5a900cf8e3c3e69af556cf2a0146bee21afd27a5b459b6ff7a15833cc5869801"
+      }
+    ],
+    "main_proof_declarations": 20818,
+    "main_proof_theorems": 9766,
+    "main_proof_violations": 0,
+    "main_focused_python_tests": 21,
+    "additional_focused_python_tests": 0
+  },
+  "independent_reviews": [
+    {
+      "stable_id": "CIC:787:p1@archive-9184880a33a2",
+      "issue_id": "W2-WEB-787-P1",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Coordinator verified the exact registered AAS slice and SHA-256 in the locked 1983 AAS PDF; verified the corrected archive mapping and successful regeneration/build/proof/regression gates. Correction WEB-787-P1 addresses source transcription only; no physical-print, current-law, or canonical-interpretation claim."
+    },
+    {
+      "stable_id": "CIC:793:p1@archive-9184880a33a2",
+      "issue_id": "W2-WEB-793-P1",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Coordinator verified the exact registered AAS slice and SHA-256 in the locked 1983 AAS PDF; verified the corrected archive mapping and successful regeneration/build/proof/regression gates. Correction WEB-793-P1 addresses source transcription only; no physical-print, current-law, or canonical-interpretation claim."
+    },
+    {
+      "stable_id": "CIC:793:p2@archive-9184880a33a2",
+      "issue_id": "W2-WEB-793-P2",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Coordinator verified the exact registered AAS slice and SHA-256 in the locked 1983 AAS PDF; verified the corrected archive mapping and successful regeneration/build/proof/regression gates. Correction WEB-793-P2 addresses source transcription only; no physical-print, current-law, or canonical-interpretation claim."
+    },
+    {
+      "stable_id": "CIC:797:main@archive-9184880a33a2",
+      "issue_id": "W2-WEB-797-MAIN",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Coordinator verified the exact registered AAS slice and SHA-256 in the locked 1983 AAS PDF; verified the corrected archive mapping and successful regeneration/build/proof/regression gates. Correction WEB-797-MAIN addresses source transcription only; no physical-print, current-law, or canonical-interpretation claim."
+    },
+    {
+      "stable_id": "CIC:806:p1@archive-9184880a33a2",
+      "issue_id": "W2-WEB-806-P1",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Coordinator verified the exact registered AAS slice and SHA-256 in the locked 1983 AAS PDF; verified the corrected archive mapping and successful regeneration/build/proof/regression gates. Correction WEB-806-P1 addresses source transcription only; no physical-print, current-law, or canonical-interpretation claim."
+    },
+    {
+      "stable_id": "CIC:811:p2@archive-9184880a33a2",
+      "issue_id": "W2-WEB-811-P2",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Coordinator verified the exact registered AAS slice and SHA-256 in the locked 1983 AAS PDF; verified the corrected archive mapping and successful regeneration/build/proof/regression gates. Correction WEB-811-P2 addresses source transcription only; no physical-print, current-law, or canonical-interpretation claim."
+    },
+    {
+      "stable_id": "CIC:813:main@archive-9184880a33a2",
+      "issue_id": "W2-WEB-813-MAIN",
+      "category": "CATEGORY_2",
+      "decision": "resolved",
+      "rationale": "Coordinator verified the exact registered AAS slice and SHA-256 in the locked 1983 AAS PDF; verified the corrected archive mapping and successful regeneration/build/proof/regression gates. Correction WEB-813-MAIN addresses source transcription only; no physical-print, current-law, or canonical-interpretation claim."
+    }
+  ],
+  "semantic_review": {
+    "primary_receipts_reviewed": 50,
+    "all_ids_in_assigned_prefix": true,
+    "all_final_grades": "PASS",
+    "new_category_1_proposals": 0,
+    "material_source_issue": "CIC:813:main restores AAS etiam non catholicas; omission changed explicit university scope. Exact AAS p147 normalized slice verified; English witness agrees.",
+    "implementation_review": "Reviewed worker batch report, all 50 receipt IDs, source-to-declaration map evidence and the revised education/mission rule definitions. Code separates duties, conditions, alternatives and actual events for cc. 787-815; final compilation, cumulative examples and source omission regressions passed.",
+    "historical_errata": "c790p2 and c804p2 AAS errata slices verified; archive already matches the corrected text, so no redundant source rewrite.",
+    "print_variants": "c803p3 and c810p1 source variants retained and documented; no semantic correction or unverified erratum inferred."
+  },
+  "source_registry": {
+    "registered_and_hash_verified": 7,
+    "source_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "exact_slice_verification": "all seven page text, clause text and clause SHA-256 values independently matched local locked PDF",
+    "source_transcription_limit": "OCR-retypeset AAS evidence; physical print, effective-date and law-in-force not certified"
+  },
+  "main_commit": "b017de15a107fa6694603fbd5e0ed80a2ad44833",
+  "stage4_coverage_regenerated": true,
+  "stage5_stage4_metadata_synced": true,
+  "open_category_1_uncertainties": [
+    "CIC:765:main@archive-9184880a33a2",
+    "prior unresolved proposals remain under review"
+  ],
+  "open_category_2_blockers": [
+    "CIC:705:main@archive-be259afe3e25",
+    "CIC:745:main@archive-be259afe3e25"
+  ],
+  "open_category_3_blockers": "Existing technical findings remain under retrospective remediation; no global closure inferred.",
+  "completion_gates_satisfied": false,
+  "global_blockers": "This batch decision is not corpus completion. The c705 audience-date conflict and unavailable primary c745 reply remain BLOCKED_SOURCE; other pending Category 1/3 reviews, remaining primary records, final Stage 4-8 rebuild, 30 scenarios, and independent 390-item audit remain.",
+  "assignment_generation": "six-worker-v2-20261220",
+  "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "frozen_inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6"
+}

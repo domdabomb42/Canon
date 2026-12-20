@@ -1,0 +1,2686 @@
+diff --git a/CanonLaw/Stage4/EducationAndPublication.lean b/CanonLaw/Stage4/EducationAndPublication.lean
+index a03fbf1..2c22de4 100644
+--- a/CanonLaw/Stage4/EducationAndPublication.lean
++++ b/CanonLaw/Stage4/EducationAndPublication.lean
+@@ -10,65 +10,90 @@ inductive EducationProvider where
+   deriving DecidableEq, Repr
+ 
+ structure EcclesialHigherEducationRight where
+-  churchMayEstablishAndGovernUniversities : Prop
+-  universitiesServeHumanLearningAndChurchMission : Prop
++  churchHasRightToErectUniversities : Prop
++  churchHasRightToDirectUniversities : Prop
++  universitiesAimAtDeeperHumanCulture : Prop
++  universitiesAimAtFullerDevelopmentOfHumanPerson : Prop
++  universitiesAimAtFulfillingChurchTeachingFunction : Prop
+ 
+ def EcclesialHigherEducationByCanon807 (u : EcclesialHigherEducationRight) : Prop :=
+-  u.churchMayEstablishAndGovernUniversities ∧
+-  u.universitiesServeHumanLearningAndChurchMission
++  u.churchHasRightToErectUniversities ∧ u.churchHasRightToDirectUniversities ∧
++  u.universitiesAimAtDeeperHumanCulture ∧ u.universitiesAimAtFullerDevelopmentOfHumanPerson ∧
++  u.universitiesAimAtFulfillingChurchTeachingFunction
+ 
+ theorem ecclesial_university_right_has_church_mission_purpose
+-    (u : EcclesialHigherEducationRight) (h : EcclesialHigherEducationByCanon807 u) :
+-    u.universitiesServeHumanLearningAndChurchMission := h.2
++    (u : EcclesialHigherEducationRight) (rule : EcclesialHigherEducationByCanon807 u) :
++    u.universitiesAimAtDeeperHumanCulture ∧ u.universitiesAimAtFullerDevelopmentOfHumanPerson ∧
++      u.universitiesAimAtFulfillingChurchTeachingFunction := rule.2.2
+ 
+ structure EcclesiasticalUniversityPurposeCase where
+-  universityOrFacultyForChurch : Prop
+-  teachesRevealedTruth : Prop
+-  cultivatesEcclesiasticalSciences : Prop
++  ecclesiasticalUniversity : Prop
++  ecclesiasticalFaculty : Prop
++  properToChurchByItsFunctionOfProclaimingRevealedTruth : Prop
++  discipline : Type
++  sacredDiscipline : discipline → Prop
++  disciplineConnectedToSacred : discipline → Prop
++  institutionAimsAtResearchingDiscipline : discipline → Prop
++  institutionAimsAtScientificallyInstructingStudentsInDiscipline : discipline → Prop
+ 
+ def EcclesiasticalUniversityPurpose (u : EcclesiasticalUniversityPurposeCase) : Prop :=
+-  u.universityOrFacultyForChurch ∧ u.teachesRevealedTruth ∧
+-  u.cultivatesEcclesiasticalSciences
++  (u.ecclesiasticalUniversity ∨ u.ecclesiasticalFaculty) →
++    u.properToChurchByItsFunctionOfProclaimingRevealedTruth ∧
++    (∀ d, (u.sacredDiscipline d ∨ u.disciplineConnectedToSacred d) →
++      u.institutionAimsAtResearchingDiscipline d ∧ u.institutionAimsAtScientificallyInstructingStudentsInDiscipline d)
+ 
+ theorem ecclesiastical_higher_institute_has_both_named_purposes
+-    (u : EcclesiasticalUniversityPurposeCase) (h : EcclesiasticalUniversityPurpose u) :
+-    u.teachesRevealedTruth ∧ u.cultivatesEcclesiasticalSciences := ⟨h.2.1, h.2.2⟩
++    (u : EcclesiasticalUniversityPurposeCase) (rule : EcclesiasticalUniversityPurpose u)
++    (scope : u.ecclesiasticalUniversity ∨ u.ecclesiasticalFaculty) (d : u.discipline)
++    (sacredOrConnected : u.sacredDiscipline d ∨ u.disciplineConnectedToSacred d) :
++    u.institutionAimsAtResearchingDiscipline d ∧ u.institutionAimsAtScientificallyInstructingStudentsInDiscipline d :=
++  (rule scope).2 d sacredOrConnected
+ 
+ structure ParentSchoolPlacement where
+-  catholicSchoolAvailable : Prop
+-  enrolledInCatholicSchool : Prop
+-  suitableAlternativeChosen : Prop
++  parentOfChild : Prop
++  canEntrustChildToSchoolProvidingCatholicEducation : Prop
++  dutyToEntrustChildToSchoolProvidingCatholicEducation : Prop
++  dutyToEnsureDueCatholicEducationOutsideSchool : Prop
+ 
+ def ParentPlacementByCanon798 (p : ParentSchoolPlacement) : Prop :=
+-  (p.catholicSchoolAvailable → p.enrolledInCatholicSchool) ∧
+-  (¬ p.catholicSchoolAvailable → p.suitableAlternativeChosen)
+-
+-theorem available_catholic_school_is_the_normative_placement
+-    (p : ParentSchoolPlacement) (rule : ParentPlacementByCanon798 p)
+-    (available : p.catholicSchoolAvailable) : p.enrolledInCatholicSchool := rule.1 available
+-
+-theorem unavailable_catholic_school_requires_suitable_alternative
+-    (p : ParentSchoolPlacement) (rule : ParentPlacementByCanon798 p)
+-    (unavailable : ¬ p.catholicSchoolAvailable) : p.suitableAlternativeChosen := rule.2 unavailable
+-
+-theorem failure_to_enroll_when_catholic_school_is_available_violates_model
+-    (p : ParentSchoolPlacement) (available : p.catholicSchoolAvailable)
+-    (notEnrolled : ¬ p.enrolledInCatholicSchool) : ¬ ParentPlacementByCanon798 p := by
+-  intro h
+-  exact notEnrolled (h.1 available)
++  p.parentOfChild →
++    (p.canEntrustChildToSchoolProvidingCatholicEducation →
++      p.dutyToEntrustChildToSchoolProvidingCatholicEducation) ∧
++    (¬ p.canEntrustChildToSchoolProvidingCatholicEducation →
++      p.dutyToEnsureDueCatholicEducationOutsideSchool)
++
++theorem canon798_ability_to_entrust_to_school_providing_catholic_education_triggers_duty
++    (p : ParentSchoolPlacement) (rule : ParentPlacementByCanon798 p) (parent : p.parentOfChild)
++    (able : p.canEntrustChildToSchoolProvidingCatholicEducation) :
++    p.dutyToEntrustChildToSchoolProvidingCatholicEducation := (rule parent).1 able
++
++theorem canon798_inability_triggers_due_catholic_education_outside_school
++    (p : ParentSchoolPlacement) (rule : ParentPlacementByCanon798 p) (parent : p.parentOfChild)
++    (unable : ¬ p.canEntrustChildToSchoolProvidingCatholicEducation) :
++    p.dutyToEnsureDueCatholicEducationOutsideSchool := (rule parent).2 unable
++
++theorem canon798_ability_without_placement_duty_fails_model
++    (p : ParentSchoolPlacement) (parent : p.parentOfChild)
++    (able : p.canEntrustChildToSchoolProvidingCatholicEducation)
++    (noDuty : ¬ p.dutyToEntrustChildToSchoolProvidingCatholicEducation) : ¬ ParentPlacementByCanon798 p :=
++  fun rule => noDuty ((rule parent).1 able)
+ 
+ structure SchoolAidToParents where
+   school : Prop
+-  schoolAssistsParentsInEducation : Prop
+-  faithfulValueSchoolAsEducationalAid : Prop
++  schoolIsPrincipalAidToParentsInFulfillingEducation : Prop
++  faithful : Type
++  christianFaithful : faithful → Prop
++  faithfulBoundToEsteemSchoolAmongEducationMeans : faithful → Prop
+ 
+ def SchoolAidByCanon796 (s : SchoolAidToParents) : Prop :=
+-  s.school ∧ s.schoolAssistsParentsInEducation ∧ s.faithfulValueSchoolAsEducationalAid
++  s.school → s.schoolIsPrincipalAidToParentsInFulfillingEducation ∧
++    (∀ person, s.christianFaithful person → s.faithfulBoundToEsteemSchoolAmongEducationMeans person)
+ 
+ theorem school_is_formalized_as_aid_to_parental_education
+-    (s : SchoolAidToParents) (h : SchoolAidByCanon796 s) :
+-    s.schoolAssistsParentsInEducation ∧ s.faithfulValueSchoolAsEducationalAid :=
+-  ⟨h.2.1, h.2.2⟩
++    (s : SchoolAidToParents) (rule : SchoolAidByCanon796 s) (school : s.school) :
++    s.schoolIsPrincipalAidToParentsInFulfillingEducation ∧
++    (∀ person, s.christianFaithful person → s.faithfulBoundToEsteemSchoolAmongEducationMeans person) :=
++  rule school
+ 
+ structure EducationCase where
+   provider : EducationProvider
+@@ -86,23 +111,137 @@ structure EducationCase where
+   religionTeacherApproved : Prop
+   particularLawRespected : Prop
+ 
+-def ParentEducationRightAndDuty (x : EducationCase) : Prop :=
+-  x.provider = .parent ∧ x.child ∧ x.parentalConsentOrChoice
+-
+-def EcclesialEducationMission (x : EducationCase) : Prop :=
+-  x.provider = .particularChurch ∧ x.ecclesiasticalMission ∧
+-  x.wholePersonFormation
+-
+-def CatholicSchoolStatus (x : EducationCase) : Prop :=
+-  x.provider = .catholicSchool ∧ x.competentEcclesiasticalAuthority ∧
+-  x.ecclesiasticalJuridicPerson ∧ x.catholicDoctrineBasis ∧
+-  x.teacherCatholicCompetence ∧ x.competentAuthorityConsentToName
+-
+-def CatholicSchoolTitlePermitted (x : EducationCase) : Prop :=
+-  x.competentAuthorityConsentToName
+-
+-def DiocesanSchoolSupervisionSatisfied (x : EducationCase) : Prop :=
+-  x.diocesanOversight ∧ x.religionTeacherApproved
++structure ParentEducationCase where
++  parentOfChild : Prop
++  takesPlaceOfParentOfChild : Prop
++  catholicParentOfChild : Prop
++  rightToEducateChild : Prop
++  dutyToEducateChild : Prop
++  rightToChooseMeansForMoreSuitableCatholicEducationGivenLocalCircumstances : Prop
++  rightToChooseInstitutionsForMoreSuitableCatholicEducationGivenLocalCircumstances : Prop
++  dutyToChooseMeansForMoreSuitableCatholicEducationGivenLocalCircumstances : Prop
++  dutyToChooseInstitutionsForMoreSuitableCatholicEducationGivenLocalCircumstances : Prop
++
++def ParentEducationRightAndDuty (x : ParentEducationCase) : Prop :=
++  ((x.parentOfChild ∨ x.takesPlaceOfParentOfChild ∨ x.catholicParentOfChild) →
++    x.rightToEducateChild ∧ x.dutyToEducateChild) ∧
++  (x.catholicParentOfChild →
++    x.rightToChooseMeansForMoreSuitableCatholicEducationGivenLocalCircumstances ∧
++    x.rightToChooseInstitutionsForMoreSuitableCatholicEducationGivenLocalCircumstances ∧
++    x.dutyToChooseMeansForMoreSuitableCatholicEducationGivenLocalCircumstances ∧
++    x.dutyToChooseInstitutionsForMoreSuitableCatholicEducationGivenLocalCircumstances)
++
++theorem canon793p1_parent_or_substitute_has_education_right_and_duty
++    (x : ParentEducationCase) (rule : ParentEducationRightAndDuty x)
++    (scope : x.parentOfChild ∨ x.takesPlaceOfParentOfChild ∨ x.catholicParentOfChild) :
++    x.rightToEducateChild ∧ x.dutyToEducateChild := rule.1 scope
++
++theorem canon793p1_catholic_parent_has_right_and_duty_of_suitable_local_choice
++    (x : ParentEducationCase) (rule : ParentEducationRightAndDuty x) (catholic : x.catholicParentOfChild) :
++    x.rightToChooseMeansForMoreSuitableCatholicEducationGivenLocalCircumstances ∧
++      x.rightToChooseInstitutionsForMoreSuitableCatholicEducationGivenLocalCircumstances ∧
++      x.dutyToChooseMeansForMoreSuitableCatholicEducationGivenLocalCircumstances ∧
++      x.dutyToChooseInstitutionsForMoreSuitableCatholicEducationGivenLocalCircumstances := rule.2 catholic
++
++structure ParentCivilEducationAssistanceCase where
++  parent : Prop
++  assistance : Type
++  needsAssistanceToSecureCatholicEducationOfChild : assistance → Prop
++  civilSocietyToProvideAssistance : assistance → Prop
++  parentHasRightToBenefitFromAssistance : assistance → Prop
++
++def ParentalCivilAssistanceByCanon793p2 (x : ParentCivilEducationAssistanceCase) : Prop :=
++  x.parent → ∀ assistance, x.needsAssistanceToSecureCatholicEducationOfChild assistance →
++    x.civilSocietyToProvideAssistance assistance ∧ x.parentHasRightToBenefitFromAssistance assistance
++
++theorem canon793p2_parent_has_right_to_needed_civil_assistance
++    (x : ParentCivilEducationAssistanceCase) (rule : ParentalCivilAssistanceByCanon793p2 x)
++    (parent : x.parent) (assistance : x.assistance)
++    (needed : x.needsAssistanceToSecureCatholicEducationOfChild assistance) :
++    x.civilSocietyToProvideAssistance assistance ∧ x.parentHasRightToBenefitFromAssistance assistance :=
++  rule parent assistance needed
++
++structure EcclesialEducationMissionCase where
++  churchHasSpecialDutyToEducate : Prop
++  churchHasSpecialRightToEducate : Prop
++  churchMissionDivinelyEntrusted : Prop
++  person : Type
++  missionToAssistPersonTowardsFullnessOfChristianLife : person → Prop
++
++def EcclesialEducationMission (x : EcclesialEducationMissionCase) : Prop :=
++  x.churchHasSpecialDutyToEducate ∧ x.churchHasSpecialRightToEducate ∧
++  x.churchMissionDivinelyEntrusted ∧
++  ∀ person, x.missionToAssistPersonTowardsFullnessOfChristianLife person
++
++theorem canon794p1_church_has_special_education_right_and_duty
++    (x : EcclesialEducationMissionCase) (rule : EcclesialEducationMission x) :
++    x.churchHasSpecialDutyToEducate ∧ x.churchHasSpecialRightToEducate := ⟨rule.1, rule.2.1⟩
++
++theorem canon794p1_divinely_entrusted_mission_assists_person_towards_christian_fullness
++    (x : EcclesialEducationMissionCase) (rule : EcclesialEducationMission x) (person : x.person) :
++    x.churchMissionDivinelyEntrusted ∧ x.missionToAssistPersonTowardsFullnessOfChristianLife person :=
++  ⟨rule.2.2.1, rule.2.2.2 person⟩
++
++structure CatholicSchoolClassificationCase where
++  directedByCompetentEcclesiasticalAuthority : Prop
++  directedByPublicEcclesiasticalJuridicPerson : Prop
++  recognizedAsCatholicByEcclesiasticalAuthorityInWrittenDocument : Prop
++
++def CatholicSchoolStatus (x : CatholicSchoolClassificationCase) : Prop :=
++  x.directedByCompetentEcclesiasticalAuthority ∨ x.directedByPublicEcclesiasticalJuridicPerson ∨
++    x.recognizedAsCatholicByEcclesiasticalAuthorityInWrittenDocument
++
++structure CatholicSchoolFormationCase where
++  classification : CatholicSchoolClassificationCase
++  instructionMustBeGroundedInCatholicDoctrine : Prop
++  educationMustBeGroundedInCatholicDoctrine : Prop
++  teacher : Type
++  teachesAtThisSchool : teacher → Prop
++  teacherMustExcelInCorrectDoctrine : teacher → Prop
++  teacherMustExcelInIntegrityOfLife : teacher → Prop
++
++def CatholicSchoolFormationByCanon803p2 (x : CatholicSchoolFormationCase) : Prop :=
++  CatholicSchoolStatus x.classification →
++    x.instructionMustBeGroundedInCatholicDoctrine ∧ x.educationMustBeGroundedInCatholicDoctrine ∧
++    (∀ t, x.teachesAtThisSchool t →
++      x.teacherMustExcelInCorrectDoctrine t ∧ x.teacherMustExcelInIntegrityOfLife t)
++
++theorem canon803p2_catholic_school_formation_and_teacher_qualities
++    (x : CatholicSchoolFormationCase) (rule : CatholicSchoolFormationByCanon803p2 x)
++    (status : CatholicSchoolStatus x.classification) (teacher : x.teacher) (teaches : x.teachesAtThisSchool teacher) :
++    x.instructionMustBeGroundedInCatholicDoctrine ∧ x.educationMustBeGroundedInCatholicDoctrine ∧
++      x.teacherMustExcelInCorrectDoctrine teacher ∧ x.teacherMustExcelInIntegrityOfLife teacher :=
++  ⟨(rule status).1, (rule status).2.1, (rule status).2.2 teacher teaches⟩
++
++structure CatholicSchoolNamingCase where
++  classification : CatholicSchoolClassificationCase
++  actuallyBearsNameCatholicSchool : Prop
++  competentEcclesiasticalAuthorityConsentsToName : Prop
++
++def CatholicSchoolTitleByCanon803p3 (x : CatholicSchoolNamingCase) : Prop :=
++  x.actuallyBearsNameCatholicSchool → x.competentEcclesiasticalAuthorityConsentsToName
++
++structure DiocesanCatholicSchoolSupervisionCase where
++  diocesanBishop : Prop
++  classification : CatholicSchoolClassificationCase
++  schoolInBishopTerritory : Prop
++  foundedByReligiousInstituteMembers : Prop
++  directedByReligiousInstituteMembers : Prop
++  bishopHasRightToOverseeThisSchool : Prop
++  bishopHasRightToVisitThisSchool : Prop
++  bishopHasCompetenceToIssueGeneralSchoolPrescripts : Prop
++  prescript : Type
++  issuedGeneralSchoolPrescriptByThisBishop : prescript → Prop
++  prescriptAppliesToThisSchool : prescript → Prop
++  religiousDirectorsInternalSchoolAutonomyPreserved : prescript → Prop
++
++def DiocesanSchoolSupervisionByCanon806p1 (x : DiocesanCatholicSchoolSupervisionCase) : Prop :=
++  (x.diocesanBishop ∧ CatholicSchoolStatus x.classification ∧ x.schoolInBishopTerritory) →
++    x.bishopHasRightToOverseeThisSchool ∧ x.bishopHasRightToVisitThisSchool ∧
++    x.bishopHasCompetenceToIssueGeneralSchoolPrescripts ∧
++    (∀ prescript, x.issuedGeneralSchoolPrescriptByThisBishop prescript →
++      x.prescriptAppliesToThisSchool prescript ∧
++      (x.directedByReligiousInstituteMembers → x.religiousDirectorsInternalSchoolAutonomyPreserved prescript))
+ 
+ structure EducationPolicy where
+   parentalRightAndDuty : Prop
+@@ -135,12 +274,64 @@ structure EducationPolicy where
+   diocesanBishopProvidesTechnicalSchoolWhenUseful : Prop
+   conferenceCanPromoteCatholicUniversity : Prop
+ 
+-def ParentalEducationGuarantee (e : EducationPolicy) : Prop :=
+-  e.parentalRightAndDuty ∧ e.civilAssistanceAvailable ∧ e.schoolChoiceFree ∧ e.parentsMaySelectSchool
+-
+-def EcclesialEducationProvision (e : EducationPolicy) : Prop :=
+-  e.churchMissionToEducate ∧ e.pastorsEnsureCatholicEducationAccess ∧
+-  e.integralPersonFormation ∧ e.supernaturalEndRespected
++structure ParentSchoolFreedomCase where
++  parent : Type
++  isParent : parent → Prop
++  parentHasTrueFreedomToChooseSchools : parent → Prop
++  faithful : Type
++  isChristianFaithful : faithful → Prop
++  faithfulMustSeekCivilRecognitionOfParentalSchoolFreedom : faithful → parent → Prop
++  faithfulMustSeekCivilSupportEvenBySubsidies : faithful → parent → Prop
++  faithfulMustSeekSupportWithDistributiveJusticePreserved : faithful → parent → Prop
++
++def ParentalEducationGuarantee (x : ParentSchoolFreedomCase) : Prop :=
++  ∀ p, x.isParent p →
++    x.parentHasTrueFreedomToChooseSchools p ∧
++    (∀ f, x.isChristianFaithful f →
++      x.faithfulMustSeekCivilRecognitionOfParentalSchoolFreedom f p ∧
++      x.faithfulMustSeekCivilSupportEvenBySubsidies f p ∧
++      x.faithfulMustSeekSupportWithDistributiveJusticePreserved f p)
++
++structure IntegralEducationCase where
++  educationAimsAtIntegralHumanFormation : Prop
++  educationAimsAtPersonsFinalEnd : Prop
++  educationAimsAtCommonGoodOfSocieties : Prop
++  learner : Type
++  child : learner → Prop
++  youth : learner → Prop
++  learnerWithinEducationalScope : learner → Prop
++  nurturingAimsAtHarmoniousPhysicalDevelopment : learner → Prop
++  nurturingAimsAtHarmoniousMoralDevelopment : learner → Prop
++  nurturingAimsAtHarmoniousIntellectualDevelopment : learner → Prop
++  nurturingAimsAtDevelopingResponsibility : learner → Prop
++  nurturingAimsAtRightUseOfFreedom : learner → Prop
++  nurturingAimsAtActiveSocialParticipation : learner → Prop
++
++def IntegralEducationByCanon795 (x : IntegralEducationCase) : Prop :=
++  x.educationAimsAtIntegralHumanFormation ∧ x.educationAimsAtPersonsFinalEnd ∧
++  x.educationAimsAtCommonGoodOfSocieties ∧
++  (∀ learner, x.learnerWithinEducationalScope learner →
++    (x.child learner ∨ x.youth learner) →
++    x.nurturingAimsAtHarmoniousPhysicalDevelopment learner ∧
++    x.nurturingAimsAtHarmoniousMoralDevelopment learner ∧
++    x.nurturingAimsAtHarmoniousIntellectualDevelopment learner ∧
++    x.nurturingAimsAtDevelopingResponsibility learner ∧
++    x.nurturingAimsAtRightUseOfFreedom learner ∧ x.nurturingAimsAtActiveSocialParticipation learner)
++
++theorem canon795_education_has_integral_final_and_common_good_aims
++    (x : IntegralEducationCase) (rule : IntegralEducationByCanon795 x) :
++    x.educationAimsAtIntegralHumanFormation ∧ x.educationAimsAtPersonsFinalEnd ∧
++      x.educationAimsAtCommonGoodOfSocieties := ⟨rule.1, rule.2.1, rule.2.2.1⟩
++
++theorem canon795_each_child_or_youth_has_six_development_aims
++    (x : IntegralEducationCase) (rule : IntegralEducationByCanon795 x)
++    (p : x.learner) (scope : x.learnerWithinEducationalScope p) (young : x.child p ∨ x.youth p) :
++    x.nurturingAimsAtHarmoniousPhysicalDevelopment p ∧
++    x.nurturingAimsAtHarmoniousMoralDevelopment p ∧
++    x.nurturingAimsAtHarmoniousIntellectualDevelopment p ∧
++    x.nurturingAimsAtDevelopingResponsibility p ∧
++    x.nurturingAimsAtRightUseOfFreedom p ∧ x.nurturingAimsAtActiveSocialParticipation p :=
++  rule.2.2.2 p scope young
+ 
+ def CatholicSchoolCooperation (e : EducationPolicy) : Prop :=
+   e.parentsCooperateWithTeachers ∧ e.catholicSchoolPreferredWhenAvailable ∧
+@@ -150,78 +341,236 @@ def ChurchSchoolGovernance (e : EducationPolicy) : Prop :=
+   e.churchMayEstablishAndGovernSchools ∧ e.instituteEducationCharismPreserved ∧
+   e.diocesanProfessionalAndTechnicalSchools ∧ e.diocesanVisitAndOversight
+ 
+-def SchoolChoiceAndCooperation (e : EducationPolicy) : Prop :=
+-  e.parentsMaySelectSchool ∧ e.schoolTeacherCooperation
+-
+-def CatholicSchoolSupportByFaithful (e : EducationPolicy) : Prop :=
+-  e.faithfulSupportCatholicSchools
+-
+-def CivilEducationProtection (e : EducationPolicy) : Prop :=
+-  e.civilLegislationSupportsChristianEducation
+-
+-def ChurchEstablishesSchools (e : EducationPolicy) : Prop :=
+-  e.churchSchoolEstablishmentRight
+-
+-def ReligiousInstituteEducation (e : EducationPolicy) : Prop :=
+-  e.religiousInstituteEducationMission
+-
+-def DiocesanSchoolGapResponse (e : EducationPolicy) : Prop :=
+-  e.missingChristianSchoolProvision ∧ e.diocesanBishopProvidesCatholicSchoolWhenNeeded ∧
+-  e.diocesanProfessionalAndTechnicalSchools ∧ e.diocesanBishopProvidesTechnicalSchoolWhenUseful
+-
+-def ConferenceCatholicUniversityProvision (e : EducationPolicy) : Prop :=
+-  e.conferenceCanPromoteCatholicUniversity → e.conferencePromotesCatholicUniversities
++structure SchoolParentCooperationCase where
++  school : Prop
++  parent : Type
++  teacher : Type
++  parentEntrustedChildToThisSchool : parent → Prop
++  teacherOfThisSchool : teacher → Prop
++  teacherFulfillingEducationalDuty : teacher → Prop
++  parentMustCooperateCloselyWithTeacher : parent → teacher → Prop
++  teacherMustCollaborateVeryCloselyWithParent : teacher → parent → Prop
++  parentToBeHeardWillingly : parent → Prop
++  parentAssociationsToBeEstablished : Prop
++  parentAssociationsToBeHighlyEsteemed : Prop
++  parentMeetingsToBeEstablished : Prop
++  parentMeetingsToBeHighlyEsteemed : Prop
++
++def SchoolParentCooperationByCanon796p2 (x : SchoolParentCooperationCase) : Prop :=
++  x.school →
++    (∀ p, x.parentEntrustedChildToThisSchool p →
++      x.parentToBeHeardWillingly p ∧
++      (∀ t, x.teacherOfThisSchool t →
++        x.parentMustCooperateCloselyWithTeacher p t ∧
++        (x.teacherFulfillingEducationalDuty t → x.teacherMustCollaborateVeryCloselyWithParent t p))) ∧
++    ((x.parentAssociationsToBeEstablished ∧ x.parentAssociationsToBeHighlyEsteemed) ∨
++      (x.parentMeetingsToBeEstablished ∧ x.parentMeetingsToBeHighlyEsteemed))
++
++theorem canon796p2_parent_and_teacher_mutual_cooperation_and_willing_hearing
++    (x : SchoolParentCooperationCase) (rule : SchoolParentCooperationByCanon796p2 x)
++    (school : x.school) (p : x.parent) (entrusted : x.parentEntrustedChildToThisSchool p)
++    (t : x.teacher) (teacher : x.teacherOfThisSchool t) (fulfilling : x.teacherFulfillingEducationalDuty t) :
++    x.parentMustCooperateCloselyWithTeacher p t ∧
++      x.teacherMustCollaborateVeryCloselyWithParent t p ∧ x.parentToBeHeardWillingly p :=
++  ⟨(((rule school).1 p entrusted).2 t teacher).1,
++    (((rule school).1 p entrusted).2 t teacher).2 fulfilling,
++    ((rule school).1 p entrusted).1⟩
++
++theorem canon796p2_establish_and_esteem_parent_associations_or_meetings
++    (x : SchoolParentCooperationCase) (rule : SchoolParentCooperationByCanon796p2 x)
++    (school : x.school) :
++    (x.parentAssociationsToBeEstablished ∧ x.parentAssociationsToBeHighlyEsteemed) ∨
++      (x.parentMeetingsToBeEstablished ∧ x.parentMeetingsToBeHighlyEsteemed) :=
++  (rule school).2
++
++structure CatholicSchoolSupportCase where
++  faithful : Type
++  christianFaithful : faithful → Prop
++  school : Type
++  catholicSchool : school → Prop
++  faithfulMustFosterSchool : faithful → school → Prop
++  faithfulMustAssistEstablishmentAccordingToMeans : faithful → school → Prop
++  faithfulMustAssistMaintenanceAccordingToMeans : faithful → school → Prop
++
++def CatholicSchoolSupportByFaithful (x : CatholicSchoolSupportCase) : Prop :=
++  ∀ person, x.christianFaithful person → ∀ school, x.catholicSchool school →
++    x.faithfulMustFosterSchool person school ∧
++    x.faithfulMustAssistEstablishmentAccordingToMeans person school ∧
++    x.faithfulMustAssistMaintenanceAccordingToMeans person school
++
++structure CivilEducationProtectionCase where
++  person : Type
++  christianFaithful : person → Prop
++  legislation : Type
++  civilLawRegulatingYouthFormation : legislation → Prop
++  faithfulMustSeekReligiousEducationInSchools : person → legislation → Prop
++  faithfulMustSeekMoralEducationInSchools : person → legislation → Prop
++  faithfulMustSeekRespectForParentalConscience : person → legislation → Prop
++
++def CivilEducationProtection (x : CivilEducationProtectionCase) : Prop :=
++  ∀ person, x.christianFaithful person → ∀ law, x.civilLawRegulatingYouthFormation law →
++    x.faithfulMustSeekReligiousEducationInSchools person law ∧
++    x.faithfulMustSeekMoralEducationInSchools person law ∧
++    x.faithfulMustSeekRespectForParentalConscience person law
++
++structure ChurchSchoolRightCase where
++  discipline : Type
++  kind : Type
++  level : Type
++  rightToEstablishSchool : discipline → kind → level → Prop
++  rightToDirectSchool : discipline → kind → level → Prop
++
++def ChurchEstablishesSchools (x : ChurchSchoolRightCase) : Prop :=
++  ∀ discipline kind level,
++    x.rightToEstablishSchool discipline kind level ∧ x.rightToDirectSchool discipline kind level
++
++structure ReligiousInstituteEducationCase where
++  religiousInstitute : Prop
++  educationIsProperMission : Prop
++  instituteBoundToRetainMissionFaithfully : Prop
++  instituteBoundToStriveForCatholicEducationIncludingThroughOwnSchools : Prop
++  school : Type
++  schoolActuallyEstablishedByInstitute : school → Prop
++  diocesanBishopConsentsToEstablishment : school → Prop
++
++def ReligiousInstituteEducation (x : ReligiousInstituteEducationCase) : Prop :=
++  (x.religiousInstitute ∧ x.educationIsProperMission) →
++    x.instituteBoundToRetainMissionFaithfully ∧
++    x.instituteBoundToStriveForCatholicEducationIncludingThroughOwnSchools ∧
++    (∀ school, x.schoolActuallyEstablishedByInstitute school → x.diocesanBishopConsentsToEstablishment school)
++
++structure DiocesanOtherSchoolsCase where
++  diocesanBishop : Prop
++  proposedSchool : Type
++  professionalSchool : proposedSchool → Prop
++  technicalSchool : proposedSchool → Prop
++  otherSchoolRequiredBySpecialNeeds : proposedSchool → Prop
++  establishmentExpedient : proposedSchool → Prop
++  bishopBoundToProvideForEstablishment : proposedSchool → Prop
++
++def DiocesanSchoolGapResponse (x : DiocesanOtherSchoolsCase) : Prop :=
++  x.diocesanBishop → ∀ school,
++    (x.professionalSchool school ∨ x.technicalSchool school ∨ x.otherSchoolRequiredBySpecialNeeds school) →
++    x.establishmentExpedient school → x.bishopBoundToProvideForEstablishment school
++
++structure ConferenceHigherEducationProvisionCase where
++  conferenceOfBishops : Prop
++  provisionPossible : Prop
++  provisionExpedient : Prop
++  chargedToEnsureUniversitiesOrAtLeastFaculties : Prop
++  chargedToEnsureTheirSuitableDistributionInConferenceTerritory : Prop
++  discipline : Type
++  disciplineInProvidedUniversitiesOrFaculties : discipline → Prop
++  disciplineToBeResearched : discipline → Prop
++  disciplineToBeTaught : discipline → Prop
++  academicAutonomyOfDisciplineToBePreserved : discipline → Prop
++  researchAndTeachingToTakeAccountOfCatholicDoctrine : discipline → Prop
++
++def ConferenceCatholicUniversityProvision (x : ConferenceHigherEducationProvisionCase) : Prop :=
++  (x.conferenceOfBishops ∧ x.provisionPossible ∧ x.provisionExpedient) →
++    x.chargedToEnsureUniversitiesOrAtLeastFaculties ∧
++    x.chargedToEnsureTheirSuitableDistributionInConferenceTerritory ∧
++    (∀ d, x.disciplineInProvidedUniversitiesOrFaculties d →
++      x.disciplineToBeResearched d ∧ x.disciplineToBeTaught d ∧
++      x.academicAutonomyOfDisciplineToBePreserved d ∧ x.researchAndTeachingToTakeAccountOfCatholicDoctrine d)
++
++structure PastorCatholicEducationCase where
++  pastorOfSouls : Prop
++  faithful : Type
++  faithfulWithinPastoralScope : faithful → Prop
++  pastorBoundToArrangeEverythingForCatholicEducation : faithful → Prop
++
++def PastoralCatholicEducationByCanon794p2 (x : PastorCatholicEducationCase) : Prop :=
++  x.pastorOfSouls → ∀ faithful, x.faithfulWithinPastoralScope faithful →
++    x.pastorBoundToArrangeEverythingForCatholicEducation faithful
+ 
+ theorem ecclesial_pastors_must_ensure_access_to_catholic_education
+-    (e : EducationPolicy) (h : EcclesialEducationProvision e) :
+-    e.pastorsEnsureCatholicEducationAccess := h.2.1
++    (x : PastorCatholicEducationCase) (rule : PastoralCatholicEducationByCanon794p2 x)
++    (pastor : x.pastorOfSouls) (faithful : x.faithful) (scope : x.faithfulWithinPastoralScope faithful) :
++    x.pastorBoundToArrangeEverythingForCatholicEducation faithful := rule pastor faithful scope
+ 
+-theorem parent_cooperation_and_school_choice_are_both_retained
+-    (e : EducationPolicy) (h : SchoolChoiceAndCooperation e) :
+-    e.parentsMaySelectSchool ∧ e.schoolTeacherCooperation := h
+ 
+ theorem catholic_school_support_is_a_faithful_responsibility
+-    (e : EducationPolicy) (h : CatholicSchoolSupportByFaithful e) :
+-    e.faithfulSupportCatholicSchools := h
+-
+-theorem civil_legislation_should_protect_christian_formation
+-    (e : EducationPolicy) (h : CivilEducationProtection e) :
+-    e.civilLegislationSupportsChristianEducation := h
+-
+-theorem church_school_right_is_distinct_from_school_title
+-    (e : EducationPolicy) (h : ChurchEstablishesSchools e) :
+-    e.churchSchoolEstablishmentRight := h
++    (x : CatholicSchoolSupportCase) (rule : CatholicSchoolSupportByFaithful x)
++    (person : x.faithful) (faithful : x.christianFaithful person)
++    (school : x.school) (catholic : x.catholicSchool school) :
++    x.faithfulMustFosterSchool person school ∧ x.faithfulMustAssistEstablishmentAccordingToMeans person school ∧
++      x.faithfulMustAssistMaintenanceAccordingToMeans person school := rule person faithful school catholic
++
++theorem canon799_faithful_seek_school_religious_moral_education_respecting_parental_conscience
++    (x : CivilEducationProtectionCase) (rule : CivilEducationProtection x)
++    (person : x.person) (faithful : x.christianFaithful person)
++    (law : x.legislation) (scope : x.civilLawRegulatingYouthFormation law) :
++    x.faithfulMustSeekReligiousEducationInSchools person law ∧
++    x.faithfulMustSeekMoralEducationInSchools person law ∧
++    x.faithfulMustSeekRespectForParentalConscience person law := rule person faithful law scope
++
++theorem canon800p1_church_may_establish_and_direct_schools_of_each_discipline_kind_level
++    (x : ChurchSchoolRightCase) (rule : ChurchEstablishesSchools x)
++    (discipline : x.discipline) (kind : x.kind) (level : x.level) :
++    x.rightToEstablishSchool discipline kind level ∧ x.rightToDirectSchool discipline kind level :=
++  rule discipline kind level
+ 
+ theorem religious_institute_education_mission_is_retained
+-    (e : EducationPolicy) (h : ReligiousInstituteEducation e) :
+-    e.religiousInstituteEducationMission := h
++    (x : ReligiousInstituteEducationCase) (rule : ReligiousInstituteEducation x)
++    (scope : x.religiousInstitute ∧ x.educationIsProperMission) :
++    x.instituteBoundToRetainMissionFaithfully ∧ x.instituteBoundToStriveForCatholicEducationIncludingThroughOwnSchools :=
++  ⟨(rule scope).1, (rule scope).2.1⟩
++
++theorem canon801_institute_school_establishment_requires_diocesan_bishop_consent
++    (x : ReligiousInstituteEducationCase) (rule : ReligiousInstituteEducation x)
++    (scope : x.religiousInstitute ∧ x.educationIsProperMission)
++    (s : x.school) (established : x.schoolActuallyEstablishedByInstitute s) :
++    x.diocesanBishopConsentsToEstablishment s := (rule scope).2.2 s established
+ 
+ theorem diocesan_gap_response_includes_vocational_education
+-    (e : EducationPolicy) (h : DiocesanSchoolGapResponse e) :
+-    e.diocesanProfessionalAndTechnicalSchools ∧ e.diocesanBishopProvidesTechnicalSchoolWhenUseful :=
+-  ⟨h.2.2.1, h.2.2.2⟩
++    (x : DiocesanOtherSchoolsCase) (rule : DiocesanSchoolGapResponse x)
++    (bishop : x.diocesanBishop) (school : x.proposedSchool)
++    (kind : x.professionalSchool school ∨ x.technicalSchool school ∨ x.otherSchoolRequiredBySpecialNeeds school)
++    (expedient : x.establishmentExpedient school) : x.bishopBoundToProvideForEstablishment school :=
++  rule bishop school kind expedient
++
++structure DiocesanChristianSchoolGapCase where
++  diocesanBishop : Prop
++  schoolsOfferingEducationImbuedWithChristianSpiritAvailable : Prop
++  bishopBoundToEnsureEstablishmentOfSuchSchools : Prop
++
++def ChristianSchoolGapByCanon802p1 (x : DiocesanChristianSchoolGapCase) : Prop :=
++  x.diocesanBishop → ¬ x.schoolsOfferingEducationImbuedWithChristianSpiritAvailable →
++    x.bishopBoundToEnsureEstablishmentOfSuchSchools
+ 
+ theorem diocesan_gap_response_includes_christian_school
+-    (e : EducationPolicy) (h : DiocesanSchoolGapResponse e) :
+-    e.missingChristianSchoolProvision ∧ e.diocesanBishopProvidesCatholicSchoolWhenNeeded :=
+-  ⟨h.1, h.2.1⟩
++    (x : DiocesanChristianSchoolGapCase) (rule : ChristianSchoolGapByCanon802p1 x)
++    (bishop : x.diocesanBishop) (gap : ¬ x.schoolsOfferingEducationImbuedWithChristianSpiritAvailable) :
++    x.bishopBoundToEnsureEstablishmentOfSuchSchools := rule bishop gap
+ 
+ theorem conference_promotes_catholic_universities
+-    (e : EducationPolicy) (h : ConferenceCatholicUniversityProvision e)
+-    (can : e.conferenceCanPromoteCatholicUniversity) :
+-    e.conferencePromotesCatholicUniversities := h can
++    (x : ConferenceHigherEducationProvisionCase) (rule : ConferenceCatholicUniversityProvision x)
++    (scope : x.conferenceOfBishops ∧ x.provisionPossible ∧ x.provisionExpedient) :
++    x.chargedToEnsureUniversitiesOrAtLeastFaculties ∧ x.chargedToEnsureTheirSuitableDistributionInConferenceTerritory :=
++  ⟨(rule scope).1, (rule scope).2.1⟩
+ 
+-theorem parental_choice_is_not_erased_by_catholic_school_preference
+-    (e : EducationPolicy) (right : ParentalEducationGuarantee e) :
+-    e.schoolChoiceFree := right.2.2.1
++theorem canon809_academic_autonomy_and_catholic_doctrine_in_research_and_teaching
++    (x : ConferenceHigherEducationProvisionCase) (rule : ConferenceCatholicUniversityProvision x)
++    (scope : x.conferenceOfBishops ∧ x.provisionPossible ∧ x.provisionExpedient)
++    (d : x.discipline) (within : x.disciplineInProvidedUniversitiesOrFaculties d) :
++    x.disciplineToBeResearched d ∧ x.disciplineToBeTaught d ∧
++      x.academicAutonomyOfDisciplineToBePreserved d ∧ x.researchAndTeachingToTakeAccountOfCatholicDoctrine d :=
++  (rule scope).2.2 d within
+ 
+-theorem parent_school_choice_is_an_express_education_guarantee
+-    (e : EducationPolicy) (right : ParentalEducationGuarantee e) : e.parentsMaySelectSchool :=
+-  right.2.2.2
+ 
+-theorem ecclesial_education_includes_integral_and_supernatural_ends
+-    (e : EducationPolicy) (h : EcclesialEducationProvision e) :
+-    e.integralPersonFormation ∧ e.supernaturalEndRespected := ⟨h.2.2.1, h.2.2.2⟩
++theorem parent_school_choice_is_an_express_education_guarantee
++    (x : ParentSchoolFreedomCase) (rule : ParentalEducationGuarantee x)
++    (p : x.parent) (parent : x.isParent p) :
++    x.parentHasTrueFreedomToChooseSchools p := (rule p parent).1
++
++theorem canon797_faithful_seek_civil_recognition_support_and_distributive_justice
++    (x : ParentSchoolFreedomCase) (rule : ParentalEducationGuarantee x)
++    (p : x.parent) (parent : x.isParent p) (f : x.faithful) (faithful : x.isChristianFaithful f) :
++    x.faithfulMustSeekCivilRecognitionOfParentalSchoolFreedom f p ∧
++      x.faithfulMustSeekCivilSupportEvenBySubsidies f p ∧
++      x.faithfulMustSeekSupportWithDistributiveJusticePreserved f p :=
++  (rule p parent).2 f faithful
+ 
+ theorem school_governance_model_requires_visit_authority
+     (e : EducationPolicy) (h : ChurchSchoolGovernance e) : e.diocesanVisitAndOversight :=
+@@ -230,35 +579,43 @@ theorem school_governance_model_requires_visit_authority
+ structure ReligiousInstructionCase where
+   school : Prop
+   schoolIsNonCatholic : Prop
+-  religionCourse : Prop
+-  religiousInstructionThroughSocialMedia : Prop
+-  ecclesiasticalAuthoritySupervisesContent : Prop
+-  episcopalConferenceIssuesGeneralNorms : Prop
+-  diocesanBishopOrganizesAndOversees : Prop
+-  teacherDesignatedForReligionInstruction : Prop
+-  ordinaryEnsuresTeacherExcellence : Prop
+-  teacherHasCorrectDoctrine : Prop
+-  teacherWitnessesChristianLife : Prop
+-  teacherHasPedagogicalSkill : Prop
++  catholicReligiousInstructionOrEducation : Prop
++  deliveredInThisSchool : Prop
++  deliveredThroughInstrumentOfSocialCommunication : Prop
++  subjectToChurchAuthority : Prop
++  conferenceCompetentAndChargedToIssueGeneralNorms : Prop
++  diocesanBishopCompetentAndChargedToRegulate : Prop
++  diocesanBishopCompetentAndChargedToOversee : Prop
++  localOrdinary : Prop
++  teacherDesignatedForCatholicReligionInstruction : Prop
++  ordinaryChargedToEnsureTeacherExcelsInCorrectDoctrine : Prop
++  ordinaryChargedToEnsureTeacherExcelsInChristianLifeWitness : Prop
++  ordinaryChargedToEnsureTeacherExcelsInPedagogicalSkill : Prop
+   teacherOfReligionInOrdinaryDiocese : Prop
+-  ordinaryHasRightToAppointOrApproveReligionTeacher : Prop
+-  religionOrMoralsRequireTeacherRemoval : Prop
+-  ordinaryHasRightToRemoveOrRequireRemoval : Prop
++  ordinaryHasAppointmentCompetenceForReligionTeacher : Prop
++  ordinaryHasApprovalCompetenceForReligionTeacher : Prop
++  reasonOfReligionRequiresTeacherRemoval : Prop
++  reasonOfMoralsRequiresTeacherRemoval : Prop
++  ordinaryHasRemovalCompetenceForReligionTeacher : Prop
++  ordinaryHasCompetenceToRequireRemovalOfReligionTeacher : Prop
+ 
+ def ReligiousInstructionAuthorityByCanon804p1 (r : ReligiousInstructionCase) : Prop :=
+-  ((r.school ∧ r.religionCourse) ∨ r.religiousInstructionThroughSocialMedia) →
+-    (r.ecclesiasticalAuthoritySupervisesContent ∧ r.episcopalConferenceIssuesGeneralNorms ∧
+-      r.diocesanBishopOrganizesAndOversees)
++  r.catholicReligiousInstructionOrEducation →
++    ((r.school ∧ r.deliveredInThisSchool) ∨ r.deliveredThroughInstrumentOfSocialCommunication) →
++    r.subjectToChurchAuthority ∧ r.conferenceCompetentAndChargedToIssueGeneralNorms ∧
++      r.diocesanBishopCompetentAndChargedToRegulate ∧ r.diocesanBishopCompetentAndChargedToOversee
+ 
+ def ReligionTeacherExcellenceByCanon804p2 (r : ReligiousInstructionCase) : Prop :=
+-  (r.school ∧ r.teacherDesignatedForReligionInstruction) →
+-    (r.ordinaryEnsuresTeacherExcellence ∧ r.teacherHasCorrectDoctrine ∧
+-      r.teacherWitnessesChristianLife ∧ r.teacherHasPedagogicalSkill)
++  (r.localOrdinary ∧ r.school ∧ r.teacherDesignatedForCatholicReligionInstruction) →
++    r.ordinaryChargedToEnsureTeacherExcelsInCorrectDoctrine ∧
++    r.ordinaryChargedToEnsureTeacherExcelsInChristianLifeWitness ∧
++    r.ordinaryChargedToEnsureTeacherExcelsInPedagogicalSkill
+ 
+ def LocalOrdinaryTeacherCompetenceByCanon805 (r : ReligiousInstructionCase) : Prop :=
+-  r.teacherOfReligionInOrdinaryDiocese →
+-    (r.ordinaryHasRightToAppointOrApproveReligionTeacher ∧
+-      (r.religionOrMoralsRequireTeacherRemoval → r.ordinaryHasRightToRemoveOrRequireRemoval))
++  (r.localOrdinary ∧ r.teacherOfReligionInOrdinaryDiocese) →
++    r.ordinaryHasAppointmentCompetenceForReligionTeacher ∧ r.ordinaryHasApprovalCompetenceForReligionTeacher ∧
++    ((r.reasonOfReligionRequiresTeacherRemoval ∨ r.reasonOfMoralsRequiresTeacherRemoval) →
++      r.ordinaryHasRemovalCompetenceForReligionTeacher ∧ r.ordinaryHasCompetenceToRequireRemovalOfReligionTeacher)
+ 
+ def ReligiousInstructionGovernance (r : ReligiousInstructionCase) : Prop :=
+   ReligiousInstructionAuthorityByCanon804p1 r ∧ ReligionTeacherExcellenceByCanon804p2 r ∧
+@@ -266,22 +623,27 @@ def ReligiousInstructionGovernance (r : ReligiousInstructionCase) : Prop :=
+ 
+ theorem canon804p1_religious_instruction_under_ecclesial_control_and_norms
+     (r : ReligiousInstructionCase) (rule : ReligiousInstructionAuthorityByCanon804p1 r)
+-    (scope : (r.school ∧ r.religionCourse) ∨ r.religiousInstructionThroughSocialMedia) :
+-    r.ecclesiasticalAuthoritySupervisesContent ∧ r.episcopalConferenceIssuesGeneralNorms ∧
+-      r.diocesanBishopOrganizesAndOversees := rule scope
++    (catholic : r.catholicReligiousInstructionOrEducation)
++    (scope : (r.school ∧ r.deliveredInThisSchool) ∨ r.deliveredThroughInstrumentOfSocialCommunication) :
++    r.subjectToChurchAuthority ∧ r.conferenceCompetentAndChargedToIssueGeneralNorms ∧
++      r.diocesanBishopCompetentAndChargedToRegulate ∧ r.diocesanBishopCompetentAndChargedToOversee :=
++  rule catholic scope
+ 
+ theorem canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy
+     (r : ReligiousInstructionCase) (rule : ReligionTeacherExcellenceByCanon804p2 r)
+-    (school : r.school) (designated : r.teacherDesignatedForReligionInstruction) :
+-    r.ordinaryEnsuresTeacherExcellence ∧ r.teacherHasCorrectDoctrine ∧
+-      r.teacherWitnessesChristianLife ∧ r.teacherHasPedagogicalSkill := rule ⟨school, designated⟩
++    (ordinary : r.localOrdinary) (school : r.school) (designated : r.teacherDesignatedForCatholicReligionInstruction) :
++    r.ordinaryChargedToEnsureTeacherExcelsInCorrectDoctrine ∧
++    r.ordinaryChargedToEnsureTeacherExcelsInChristianLifeWitness ∧
++    r.ordinaryChargedToEnsureTeacherExcelsInPedagogicalSkill := rule ⟨ordinary, school, designated⟩
+ 
+ theorem canon805_local_ordinary_has_appointment_and_removal_competence
+     (r : ReligiousInstructionCase) (rule : LocalOrdinaryTeacherCompetenceByCanon805 r)
+-    (teacher : r.teacherOfReligionInOrdinaryDiocese) :
+-    r.ordinaryHasRightToAppointOrApproveReligionTeacher ∧
+-      (r.religionOrMoralsRequireTeacherRemoval → r.ordinaryHasRightToRemoveOrRequireRemoval) :=
+-  rule teacher
++    (ordinary : r.localOrdinary) (teacher : r.teacherOfReligionInOrdinaryDiocese) :
++    r.ordinaryHasAppointmentCompetenceForReligionTeacher ∧ r.ordinaryHasApprovalCompetenceForReligionTeacher ∧
++    ((r.reasonOfReligionRequiresTeacherRemoval ∨ r.reasonOfMoralsRequiresTeacherRemoval) →
++      r.ordinaryHasRemovalCompetenceForReligionTeacher ∧ r.ordinaryHasCompetenceToRequireRemovalOfReligionTeacher) :=
++  rule ⟨ordinary, teacher⟩
++
+ 
+ structure AcademicCooperation where
+   university : Prop
+@@ -417,32 +779,57 @@ theorem prayer_book_publication_requires_local_ordinary_license
+     (prayerBook : c.work = .prayerBook) : c.prayerBookHasOrdinaryLicense := rule prayerBook
+ 
+ theorem catholic_title_requires_competent_consent
+-    (x : EducationCase) (h : CatholicSchoolTitlePermitted x) :
+-    x.competentAuthorityConsentToName := h
+-
+-theorem catholic_school_definition_requires_juridic_person_and_doctrinal_basis
+-    (x : EducationCase) (h : CatholicSchoolStatus x) :
+-    x.ecclesiasticalJuridicPerson ∧ x.catholicDoctrineBasis := ⟨h.2.2.1, h.2.2.2.1⟩
++    (x : CatholicSchoolNamingCase) (rule : CatholicSchoolTitleByCanon803p3 x)
++    (named : x.actuallyBearsNameCatholicSchool) : x.competentEcclesiasticalAuthorityConsentsToName :=
++  rule named
+ 
+-theorem catholic_school_status_includes_teacher_competence
+-    (x : EducationCase) (h : CatholicSchoolStatus x) : x.teacherCatholicCompetence :=
+-  h.2.2.2.2.1
++theorem canon803p1_catholic_school_status_has_three_alternative_routes
++    (x : CatholicSchoolClassificationCase) :
++    CatholicSchoolStatus x ↔
++      x.directedByCompetentEcclesiasticalAuthority ∨ x.directedByPublicEcclesiasticalJuridicPerson ∨
++      x.recognizedAsCatholicByEcclesiasticalAuthorityInWrittenDocument := Iff.rfl
+ 
+ theorem catholic_school_without_title_consent_is_not_modeled_as_named_catholic
+-    (x : EducationCase) (noConsent : ¬ x.competentAuthorityConsentToName) :
+-    ¬ CatholicSchoolStatus x := by
+-  intro h
+-  exact noConsent h.2.2.2.2.2
+-
+-theorem oversight_does_not_follow_from_school_status_alone
+-    (x : EducationCase) (noOversight : ¬ x.diocesanOversight) :
+-    ¬ DiocesanSchoolSupervisionSatisfied x := by
+-  intro h
+-  exact noOversight h.1
+-
+-theorem diocesan_school_supervision_has_oversight_and_teacher_approval
+-    (x : EducationCase) (h : DiocesanSchoolSupervisionSatisfied x) :
+-    x.diocesanOversight ∧ x.religionTeacherApproved := h
++    (x : CatholicSchoolNamingCase) (rule : CatholicSchoolTitleByCanon803p3 x)
++    (noConsent : ¬ x.competentEcclesiasticalAuthorityConsentsToName) :
++    ¬ x.actuallyBearsNameCatholicSchool := fun named => noConsent (rule named)
++
++theorem canon806p1_bishop_has_oversight_visitation_and_general_prescript_competence
++    (x : DiocesanCatholicSchoolSupervisionCase) (rule : DiocesanSchoolSupervisionByCanon806p1 x)
++    (scope : x.diocesanBishop ∧ CatholicSchoolStatus x.classification ∧ x.schoolInBishopTerritory) :
++    x.bishopHasRightToOverseeThisSchool ∧ x.bishopHasRightToVisitThisSchool ∧
++      x.bishopHasCompetenceToIssueGeneralSchoolPrescripts :=
++  ⟨(rule scope).1, (rule scope).2.1, (rule scope).2.2.1⟩
++
++theorem canon806p1_prescripts_apply_to_religious_directed_schools_preserving_internal_autonomy
++    (x : DiocesanCatholicSchoolSupervisionCase) (rule : DiocesanSchoolSupervisionByCanon806p1 x)
++    (scope : x.diocesanBishop ∧ CatholicSchoolStatus x.classification ∧ x.schoolInBishopTerritory)
++    (directed : x.directedByReligiousInstituteMembers)
++    (n : x.prescript) (issued : x.issuedGeneralSchoolPrescriptByThisBishop n) :
++    x.prescriptAppliesToThisSchool n ∧ x.religiousDirectorsInternalSchoolAutonomyPreserved n :=
++  ⟨((rule scope).2.2.2 n issued).1, ((rule scope).2.2.2 n issued).2 directed⟩
++
++structure CatholicSchoolAcademicQualityCase where
++  classification : CatholicSchoolClassificationCase
++  directorOfSchool : Prop
++  localOrdinaryChargedToWatchOverAcademicInstruction : Prop
++  comparisonSchool : Type
++  otherSchoolOfThisRegion : comparisonSchool → Prop
++  directorChargedToEnsureInstructionAtLeastAsAcademicallyExcellent : comparisonSchool → Prop
++
++def CatholicSchoolAcademicQualityByCanon806p2 (x : CatholicSchoolAcademicQualityCase) : Prop :=
++  (CatholicSchoolStatus x.classification ∧ x.directorOfSchool) →
++    x.localOrdinaryChargedToWatchOverAcademicInstruction ∧
++    (∀ school, x.otherSchoolOfThisRegion school →
++      x.directorChargedToEnsureInstructionAtLeastAsAcademicallyExcellent school)
++
++theorem canon806p2_director_ensures_regional_academic_standard_under_ordinary_watchfulness
++    (x : CatholicSchoolAcademicQualityCase) (rule : CatholicSchoolAcademicQualityByCanon806p2 x)
++    (scope : CatholicSchoolStatus x.classification ∧ x.directorOfSchool)
++    (school : x.comparisonSchool) (regional : x.otherSchoolOfThisRegion school) :
++    x.localOrdinaryChargedToWatchOverAcademicInstruction ∧
++      x.directorChargedToEnsureInstructionAtLeastAsAcademicallyExcellent school :=
++  ⟨(rule scope).1, (rule scope).2 school regional⟩
+ 
+ structure UniversityCase where
+   provider : EducationProvider
+@@ -475,9 +862,15 @@ structure UniversityCase where
+   bishopProvidesHigherInstitutesWhenFeasible : Prop
+   theologicalLecturesTreatFaithOrMorals : Prop
+ 
+-def CatholicUniversityTitle (u : UniversityCase) : Prop :=
+-  u.provider = .catholicUniversity ∧ u.catholicIdentity ∧
+-  u.catholicTitleUsed ∧ u.consentToTitle
++structure CatholicUniversityNamingCase where
++  inFactCatholicUniversity : Prop
++  actuallyBearsTitleCatholicUniversity : Prop
++  actuallyBearsNameCatholicUniversity : Prop
++  competentEcclesiasticalAuthorityConsentsToTitleOrName : Prop
++
++def CatholicUniversityTitle (u : CatholicUniversityNamingCase) : Prop :=
++  (u.actuallyBearsTitleCatholicUniversity ∨ u.actuallyBearsNameCatholicUniversity) →
++    u.competentEcclesiasticalAuthorityConsentsToTitleOrName
+ 
+ def EcclesiasticalUniversityValidlyErected (u : UniversityCase) : Prop :=
+   u.provider = .ecclesiasticalUniversity ∧ u.ecclesiasticalErectionByApostolicSee ∧
+@@ -490,33 +883,126 @@ def EcclesiasticalUniversityFormationPlan (u : UniversityCase) : Prop :=
+ def EcclesiasticalDegreeAuthority (u : UniversityCase) : Prop :=
+   u.ecclesiasticalDegrees ∧ u.degreeAuthorityByApostolicSee
+ 
+-def TheologyTeacherMandate (u : UniversityCase) : Prop :=
+-  u.theologicalTeachersMandated ∧ u.ecclesiasticalAuthorityMandate
++structure TheologyTeacherMandateCase where
++  instituteOfHigherStudies : Prop
++  teachesTheologicalDisciplines : Prop
++  hasMandateFromCompetentEcclesiasticalAuthority : Prop
++
++def TheologyTeacherMandate (u : TheologyTeacherMandateCase) : Prop :=
++  (u.instituteOfHigherStudies ∧ u.teachesTheologicalDisciplines) →
++    u.hasMandateFromCompetentEcclesiasticalAuthority
+ 
+-def CatholicUniversityGovernance (u : UniversityCase) : Prop :=
+-  u.catholicUniversity ∧ u.qualifiedProfessors ∧
+-  u.professorAppointmentByCompetentAuthority ∧
+-  u.academicFreedomWithinCatholicDoctrine
++structure CatholicUniversityTeacherQualifications where
++  scientificSuitability : Prop
++  pedagogicalSuitability : Prop
++  integrityOfDoctrine : Prop
++  probityOfLife : Prop
++
++def CatholicUniversityTeacherQualified (q : CatholicUniversityTeacherQualifications) : Prop :=
++  q.scientificSuitability ∧ q.pedagogicalSuitability ∧ q.integrityOfDoctrine ∧ q.probityOfLife
++
++structure CatholicUniversityGovernanceCase where
++  catholicUniversity : Prop
++  authorityCompetentAccordingToStatutes : Prop
++  authorityChargedToProvideQualifiedAppointments : Prop
++  teacher : Type
++  appointedByThisAuthorityAtIssue : teacher → Prop
++  qualificationsAtAppointment : teacher → CatholicUniversityTeacherQualifications
++  currentlyInTeachingOffice : teacher → Prop
++  currentQualifications : teacher → CatholicUniversityTeacherQualifications
++  authorityChargedToEnsureRemovalWithStatutoryProcedure : teacher → Prop
++  actualRemovalForQualificationDeficiency : teacher → Prop
++  statutoryRemovalProcedureObserved : teacher → Prop
++
++def CatholicUniversityGovernance (u : CatholicUniversityGovernanceCase) : Prop :=
++  (u.catholicUniversity ∧ u.authorityCompetentAccordingToStatutes) →
++    u.authorityChargedToProvideQualifiedAppointments ∧
++    (∀ t, u.appointedByThisAuthorityAtIssue t → CatholicUniversityTeacherQualified (u.qualificationsAtAppointment t)) ∧
++    (∀ t, u.currentlyInTeachingOffice t → ¬ CatholicUniversityTeacherQualified (u.currentQualifications t) →
++      u.authorityChargedToEnsureRemovalWithStatutoryProcedure t) ∧
++    (∀ t, u.actualRemovalForQualificationDeficiency t → u.statutoryRemovalProcedureObserved t)
++
++structure CatholicUniversityTheologyProvisionCase where
++  catholicUniversity : Prop
++  competentEcclesiasticalAuthority : Prop
++  authorityChargedToEnsureTheologyFaculty : Prop
++  authorityChargedToEnsureTheologyInstitute : Prop
++  authorityChargedToEnsureAtLeastTheologyChair : Prop
++  theologyUnit : Type
++  theologyUnitEstablishedAtUniversity : theologyUnit → Prop
++  classesForLayStudentsAlsoToBeProvided : theologyUnit → Prop
++
++def HigherTheologicalFormation (u : CatholicUniversityTheologyProvisionCase) : Prop :=
++  (u.catholicUniversity ∧ u.competentEcclesiasticalAuthority) →
++    (u.authorityChargedToEnsureTheologyFaculty ∨ u.authorityChargedToEnsureTheologyInstitute ∨
++      u.authorityChargedToEnsureAtLeastTheologyChair) ∧
++    (∀ unit, u.theologyUnitEstablishedAtUniversity unit → u.classesForLayStudentsAlsoToBeProvided unit)
+ 
+-def HigherTheologicalFormation (u : UniversityCase) : Prop :=
+-  u.theologicalFacultyOrInstitute ∧ u.suitableStudentsAdmitted
+ 
+ def InteruniversityCooperation (u : UniversityCase) : Prop :=
+   u.ecclesiasticalAuthorityCooperation
+ 
+-def StudentPastoralCare (u : UniversityCase) : Prop := u.pastoralCareForStudents
++structure StudentPastoralCareCase where
++  diocesanBishop : Prop
++  bishopChargedWithEarnestPastoralCareOfStudents : Prop
++  bishopToProvideCareByUniversityParish : Prop
++  bishopToProvideCareByStablePriestDesignation : Prop
++  university : Type
++  universityWithinDiocesanPastoralScope : university → Prop
++  nonCatholicUniversity : university → Prop
++  bishopChargedToEnsureCatholicUniversityCenter : university → Prop
++  centerPurposeToAssistYouth : university → Prop
++  centerPurposeToAssistYouthEspeciallySpiritually : university → Prop
++
++def StudentPastoralCare (x : StudentPastoralCareCase) : Prop :=
++  x.diocesanBishop →
++    x.bishopChargedWithEarnestPastoralCareOfStudents ∧
++    (x.bishopToProvideCareByUniversityParish ∨ x.bishopToProvideCareByStablePriestDesignation) ∧
++    (∀ u, x.universityWithinDiocesanPastoralScope u →
++      x.bishopChargedToEnsureCatholicUniversityCenter u ∧
++      x.centerPurposeToAssistYouth u ∧ x.centerPurposeToAssistYouthEspeciallySpiritually u)
+ 
+ def HigherInstituteProvisionWhenFeasible (u : UniversityCase) : Prop :=
+   u.conferenceProvidesHigherInstitutesWhenFeasible ∧ u.bishopProvidesHigherInstitutesWhenFeasible
+ 
+-def OtherHigherInstituteRespectsParticularLaw (u : UniversityCase) : Prop :=
+-  u.particularLawRespected ∧ u.ecclesiasticalUniversityNormsApplyToOtherInstitutes
++structure OtherHigherInstituteUniversityPrescriptCase where
++  institute : Type
++  otherInstituteOfHigherStudies : institute → Prop
++  prescript : Type
++  establishedPrescriptConcerningUniversities : prescript → Prop
++  prescriptAppliesByEqualReasonToInstitute : prescript → institute → Prop
+ 
+-def BishopSupervisesCatholicUniversity (u : UniversityCase) : Prop :=
+-  u.bishopSupervisesCatholicUniversity
++def OtherHigherInstituteUniversityPrescriptsByCanon814 (x : OtherHigherInstituteUniversityPrescriptCase) : Prop :=
++  ∀ institute, x.otherInstituteOfHigherStudies institute →
++    ∀ prescript, x.establishedPrescriptConcerningUniversities prescript →
++      x.prescriptAppliesByEqualReasonToInstitute prescript institute
+ 
+-def TheologyLecturesInCatholicUniversity (u : UniversityCase) : Prop :=
+-  u.theologyLecturesInCatholicUniversity ∧ u.theologicalLecturesTreatFaithOrMorals
++structure CatholicUniversityDoctrinalOversightCase where
++  catholicUniversity : Prop
++  authority : Type
++  concernedConferenceOfBishops : authority → Prop
++  concernedDiocesanBishop : authority → Prop
++  authorityHasRightToWatchForFaithfulCatholicDoctrineObservance : authority → Prop
++  authorityHasDutyToWatchForFaithfulCatholicDoctrineObservance : authority → Prop
++
++def BishopSupervisesCatholicUniversity (u : CatholicUniversityDoctrinalOversightCase) : Prop :=
++  u.catholicUniversity →
++    ∀ authority, (u.concernedConferenceOfBishops authority ∨ u.concernedDiocesanBishop authority) →
++      u.authorityHasRightToWatchForFaithfulCatholicDoctrineObservance authority ∧
++      u.authorityHasDutyToWatchForFaithfulCatholicDoctrineObservance authority
++
++structure CatholicUniversityTheologyLecturesCase where
++  university : Type
++  catholicUniversity : university → Prop
++  lecturesToBeProvided : university → Prop
++  theologicalQuestion : Type
++  questionConnectedWithDisciplineOfUniversityFaculty : university → theologicalQuestion → Prop
++  lecturesToTreatQuestionWithPriority : university → theologicalQuestion → Prop
++
++def TheologyLecturesInCatholicUniversity (x : CatholicUniversityTheologyLecturesCase) : Prop :=
++  ∀ u, x.catholicUniversity u →
++    x.lecturesToBeProvided u ∧
++    (∀ q, x.questionConnectedWithDisciplineOfUniversityFaculty u q → x.lecturesToTreatQuestionWithPriority u q)
+ 
+ def EcclesiasticalUniversityObservesCatholicNorms (u : UniversityCase) : Prop :=
+   u.ecclesiasticalUniversityAppliesCanons810812813
+@@ -561,21 +1047,25 @@ theorem interuniversity_cooperation_requires_ecclesiastical_support
+     (u : UniversityCase) (h : InteruniversityCooperation u) :
+     u.ecclesiasticalAuthorityCooperation := h
+ 
+-theorem other_higher_institute_retains_particular_law
+-    (u : UniversityCase) (h : OtherHigherInstituteRespectsParticularLaw u) :
+-    u.particularLawRespected := h.1
+-
+-theorem other_higher_institute_applies_named_teaching_and_care_norms
+-    (u : UniversityCase) (h : OtherHigherInstituteRespectsParticularLaw u) :
+-    u.ecclesiasticalUniversityNormsApplyToOtherInstitutes := h.2
++theorem canon814_each_university_prescript_applies_by_equal_reason_to_other_higher_institutes
++    (x : OtherHigherInstituteUniversityPrescriptCase) (rule : OtherHigherInstituteUniversityPrescriptsByCanon814 x)
++    (i : x.institute) (higher : x.otherInstituteOfHigherStudies i)
++    (n : x.prescript) (university : x.establishedPrescriptConcerningUniversities n) :
++    x.prescriptAppliesByEqualReasonToInstitute n i := rule i higher n university
+ 
+-theorem bishops_have_oversight_of_catholic_universities
+-    (u : UniversityCase) (h : BishopSupervisesCatholicUniversity u) :
+-    u.bishopSupervisesCatholicUniversity := h
++theorem canon810p2_concerned_conference_and_bishop_have_oversight_right_and_duty
++    (u : CatholicUniversityDoctrinalOversightCase) (rule : BishopSupervisesCatholicUniversity u)
++    (scope : u.catholicUniversity) (a : u.authority)
++    (concerned : u.concernedConferenceOfBishops a ∨ u.concernedDiocesanBishop a) :
++    u.authorityHasRightToWatchForFaithfulCatholicDoctrineObservance a ∧
++    u.authorityHasDutyToWatchForFaithfulCatholicDoctrineObservance a := rule scope a concerned
+ 
+ theorem theology_lectures_are_provided_in_catholic_universities
+-    (u : UniversityCase) (h : TheologyLecturesInCatholicUniversity u) :
+-    u.theologyLecturesInCatholicUniversity ∧ u.theologicalLecturesTreatFaithOrMorals := h
++    (x : CatholicUniversityTheologyLecturesCase) (rule : TheologyLecturesInCatholicUniversity x)
++    (u : x.university) (catholic : x.catholicUniversity u) :
++    x.lecturesToBeProvided u ∧
++    (∀ q, x.questionConnectedWithDisciplineOfUniversityFaculty u q → x.lecturesToTreatQuestionWithPriority u q) :=
++  rule u catholic
+ 
+ theorem ecclesiastical_university_observes_catholic_university_rules
+     (u : UniversityCase) (h : EcclesiasticalUniversityObservesCatholicNorms u) :
+@@ -586,17 +1076,47 @@ theorem higher_study_candidates_must_have_aptitude
+     u.studentsHaveRequiredAptitude := h
+ 
+ theorem catholic_university_governance_requires_qualified_teachers_and_authority
+-    (u : UniversityCase) (h : CatholicUniversityGovernance u) :
+-    u.qualifiedProfessors ∧ u.professorAppointmentByCompetentAuthority := ⟨h.2.1, h.2.2.1⟩
+-
+-theorem higher_theological_formation_includes_suitable_students
+-    (u : UniversityCase) (h : HigherTheologicalFormation u) : u.suitableStudentsAdmitted := h.2
++    (u : CatholicUniversityGovernanceCase) (rule : CatholicUniversityGovernance u)
++    (scope : u.catholicUniversity ∧ u.authorityCompetentAccordingToStatutes)
++    (t : u.teacher) (appointed : u.appointedByThisAuthorityAtIssue t) :
++    CatholicUniversityTeacherQualified (u.qualificationsAtAppointment t) := (rule scope).2.1 t appointed
++
++theorem canon810p1_current_deficiency_requires_removal_observing_statutes
++    (u : CatholicUniversityGovernanceCase) (rule : CatholicUniversityGovernance u)
++    (scope : u.catholicUniversity ∧ u.authorityCompetentAccordingToStatutes)
++    (t : u.teacher) (incumbent : u.currentlyInTeachingOffice t)
++    (deficient : ¬ CatholicUniversityTeacherQualified (u.currentQualifications t)) :
++    u.authorityChargedToEnsureRemovalWithStatutoryProcedure t := (rule scope).2.2.1 t incumbent deficient
++
++theorem canon810p1_actual_deficiency_removal_observes_statutory_procedure
++    (u : CatholicUniversityGovernanceCase) (rule : CatholicUniversityGovernance u)
++    (scope : u.catholicUniversity ∧ u.authorityCompetentAccordingToStatutes)
++    (t : u.teacher) (removed : u.actualRemovalForQualificationDeficiency t) :
++    u.statutoryRemovalProcedureObserved t := (rule scope).2.2.2 t removed
++
++theorem canon811p1_theology_unit_provision_includes_classes_for_lay_students
++    (u : CatholicUniversityTheologyProvisionCase) (rule : HigherTheologicalFormation u)
++    (scope : u.catholicUniversity ∧ u.competentEcclesiasticalAuthority)
++    (unit : u.theologyUnit) (established : u.theologyUnitEstablishedAtUniversity unit) :
++    u.classesForLayStudentsAlsoToBeProvided unit := (rule scope).2 unit established
+ 
+ theorem ecclesial_student_pastoral_care_is_explicitly_modeled
+-    (u : UniversityCase) (h : StudentPastoralCare u) : u.pastoralCareForStudents := h
++    (x : StudentPastoralCareCase) (rule : StudentPastoralCare x) (bishop : x.diocesanBishop) :
++    x.bishopChargedWithEarnestPastoralCareOfStudents ∧
++      (x.bishopToProvideCareByUniversityParish ∨ x.bishopToProvideCareByStablePriestDesignation) :=
++  ⟨(rule bishop).1, (rule bishop).2.1⟩
++
++theorem canon813_catholic_centers_in_all_universities_assist_youth_especially_spiritually
++    (x : StudentPastoralCareCase) (rule : StudentPastoralCare x) (bishop : x.diocesanBishop)
++    (u : x.university) (scope : x.universityWithinDiocesanPastoralScope u) :
++    x.bishopChargedToEnsureCatholicUniversityCenter u ∧
++      x.centerPurposeToAssistYouth u ∧ x.centerPurposeToAssistYouthEspeciallySpiritually u :=
++  (rule bishop).2.2 u scope
+ 
+ theorem catholic_university_name_needs_consent
+-    (u : UniversityCase) (h : CatholicUniversityTitle u) : u.consentToTitle := h.2.2.2
++    (u : CatholicUniversityNamingCase) (rule : CatholicUniversityTitle u)
++    (named : u.actuallyBearsTitleCatholicUniversity ∨ u.actuallyBearsNameCatholicUniversity) :
++    u.competentEcclesiasticalAuthorityConsentsToTitleOrName := rule named
+ 
+ theorem unerected_institution_cannot_satisfy_ecclesiastical_university_model
+     (u : UniversityCase) (notErected : ¬ u.ecclesiasticalErectionByApostolicSee) :
+@@ -614,10 +1134,9 @@ theorem ecclesiastical_degrees_need_see_authority
+     u.degreeAuthorityByApostolicSee := h.2
+ 
+ theorem theology_teaching_without_mandate_fails
+-    (u : UniversityCase) (noMandate : ¬ u.ecclesiasticalAuthorityMandate) :
+-    ¬ TheologyTeacherMandate u := by
+-  intro h
+-  exact noMandate h.2
++    (u : TheologyTeacherMandateCase) (scope : u.instituteOfHigherStudies ∧ u.teachesTheologicalDisciplines)
++    (noMandate : ¬ u.hasMandateFromCompetentEcclesiasticalAuthority) : ¬ TheologyTeacherMandate u :=
++  fun rule => noMandate (rule scope)
+ 
+ structure PublicationCase where
+   work : PrintedWork
+diff --git a/CanonLaw/Stage4/TeachingAuthority.lean b/CanonLaw/Stage4/TeachingAuthority.lean
+index aacd49c..a9b2459 100644
+--- a/CanonLaw/Stage4/TeachingAuthority.lean
++++ b/CanonLaw/Stage4/TeachingAuthority.lean
+@@ -849,32 +849,53 @@ theorem broadcast_doctrinal_participation_requires_conference_norm
+     b.conferenceHasEstablishedRequirements ∧ b.participantMeetsConferenceRequirements :=
+   h ⟨participant, program, subject⟩
+ 
+-structure MissionGovernance where
+-  churchMissionaryByNature : Prop
+-  evangelizationFundamentalDuty : Prop
+-  supremeDirectionByApostolicSee : Prop
+-  supremeCoordinationOfMissionaryInitiatives : Prop
+-  particularChurchParticipates : Prop
+-  diocesanBishopCoordinates : Prop
+-  missionaryInstituteAgreements : Prop
+-  dedicatedToChurchServiceByConsecration : Prop
+-  consecratedMembers : Prop
+-  missionaryActionUndertakenInInstituteSpecificManner : Prop
+-  missionVocationsPromoted : Prop
+-  diocesanPriestForMissionWorks : Prop
+-  trainedLayCatechists : Prop
+-  catechistSchoolOrMissionaryFormation : Prop
+-  annualMissionDay : Prop
+-  missionOfferingTransferredToApostolicSee : Prop
+-  bishopsSupportMissionChurches : Prop
+-  bishopSponsorshipOfMissionaryWork : Prop
+-  allMissionariesBoundByDiocesanMissionNorms : Prop
+-  conferenceMissionInstitute : Prop
+-  missionaryFromMissionTerritory : Prop
+-  instituteProvidesMissionPreparation : Prop
+-
+-def DiocesanMissionGovernance (x : MissionGovernance) : Prop :=
+-  x.diocesanBishopCoordinates ∧ x.missionaryInstituteAgreements
++structure DiocesanMissionJurisdictionCase where
++  diocesanBishop : Prop
++  territoryOfMission : Prop
++
++def MissionTerritoryDiocesanBishopScope (x : DiocesanMissionJurisdictionCase) : Prop :=
++  x.diocesanBishop ∧ x.territoryOfMission
++
++theorem canon790p1_applies_to_diocesan_bishop_of_mission_territory
++    (x : DiocesanMissionJurisdictionCase) :
++    MissionTerritoryDiocesanBishopScope x ↔ x.diocesanBishop ∧ x.territoryOfMission := Iff.rfl
++
++structure DiocesanMissionWorkCase where
++  jurisdiction : DiocesanMissionJurisdictionCase
++  undertaking : Type
++  missionaryInitiativeInTerritory : undertaking → Prop
++  missionaryWorkInTerritory : undertaking → Prop
++  bishopChargedToPromote : undertaking → Prop
++  bishopChargedToDirect : undertaking → Prop
++  bishopChargedToCoordinate : undertaking → Prop
++
++def DiocesanMissionWorkByCanon790p1i1 (x : DiocesanMissionWorkCase) : Prop :=
++  MissionTerritoryDiocesanBishopScope x.jurisdiction →
++    ∀ undertaking, (x.missionaryInitiativeInTerritory undertaking ∨ x.missionaryWorkInTerritory undertaking) →
++      x.bishopChargedToPromote undertaking ∧ x.bishopChargedToDirect undertaking ∧
++      x.bishopChargedToCoordinate undertaking
++
++theorem canon790p1i1_bishop_promotes_directs_coordinates_each_mission_undertaking
++    (x : DiocesanMissionWorkCase) (rule : DiocesanMissionWorkByCanon790p1i1 x)
++    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
++    (undertaking : x.undertaking)
++    (mission : x.missionaryInitiativeInTerritory undertaking ∨ x.missionaryWorkInTerritory undertaking) :
++    x.bishopChargedToPromote undertaking ∧ x.bishopChargedToDirect undertaking ∧
++      x.bishopChargedToCoordinate undertaking :=
++  rule scope undertaking mission
++
++structure DiocesanMissionAgreementCase where
++  jurisdiction : DiocesanMissionJurisdictionCase
++  institute : Type
++  instituteDedicatedToMissionaryWorkInScope : institute → Prop
++  bishopChargedToEnsureDueAgreementsWithModerators : institute → Prop
++  bishopChargedToEnsureRelationsWithModeratorsServeGoodOfMission : institute → Prop
++
++def DiocesanMissionGovernance (x : DiocesanMissionAgreementCase) : Prop :=
++  MissionTerritoryDiocesanBishopScope x.jurisdiction →
++    ∀ institute, x.instituteDedicatedToMissionaryWorkInScope institute →
++      x.bishopChargedToEnsureDueAgreementsWithModerators institute ∧
++      x.bishopChargedToEnsureRelationsWithModeratorsServeGoodOfMission institute
+ 
+ structure MissionCatechistFormationCase where
+   missionCatechistInScope : Prop
+@@ -933,9 +954,90 @@ def ConsecratedMissionService (x : ConsecratedMissionCase) : Prop :=
+     x.obligatedToPerformMissionaryActionInSpecialManner ∧
+     x.obligatedToPerformMissionaryActionInMannerProperToInstitute
+ 
+-def MissionPromotionInEachDiocese (x : MissionGovernance) : Prop :=
+-  x.missionVocationsPromoted ∧ x.diocesanPriestForMissionWorks ∧
+-  x.annualMissionDay ∧ x.missionOfferingTransferredToApostolicSee
++structure DiocesanMissionCooperationContext where
++  diocese : Type
++  isDiocese : diocese → Prop
++  missionaryCooperationIsToBeFostered : diocese → Prop
++
++def MissionaryCooperationPurposeByCanon791 (x : DiocesanMissionCooperationContext) : Prop :=
++  ∀ diocese, x.isDiocese diocese → x.missionaryCooperationIsToBeFostered diocese
++
++theorem canon791_every_diocese_has_missionary_cooperation_purpose
++    (x : DiocesanMissionCooperationContext) (rule : MissionaryCooperationPurposeByCanon791 x)
++    (diocese : x.diocese) (scope : x.isDiocese diocese) :
++    x.missionaryCooperationIsToBeFostered diocese := rule diocese scope
++
++structure DiocesanMissionVocationCase where
++  context : DiocesanMissionCooperationContext
++  missionaryVocationsToBePromoted : context.diocese → Prop
++
++def MissionVocationsByCanon791i1 (x : DiocesanMissionVocationCase) : Prop :=
++  ∀ d, x.context.isDiocese d → x.missionaryVocationsToBePromoted d
++
++theorem canon791i1_each_diocese_promotes_mission_vocations
++    (x : DiocesanMissionVocationCase) (rule : MissionVocationsByCanon791i1 x)
++    (d : x.context.diocese) (scope : x.context.isDiocese d) :
++    x.missionaryVocationsToBePromoted d := rule d scope
++
++structure DiocesanMissionPriestCase where
++  context : DiocesanMissionCooperationContext
++  person : Type
++  dioceseChargedToDesignatePriestForMissionPromotion : context.diocese → Prop
++  actuallyDesignatedForMissionPromotion : context.diocese → person → Prop
++  priest : person → Prop
++  designatedToPromoteMissionEndeavorsEffectively : context.diocese → person → Prop
++  especiallyDesignatedToPromotePontificalMissionaryWorks : context.diocese → person → Prop
++
++def MissionPromotionPriestByCanon791i2 (x : DiocesanMissionPriestCase) : Prop :=
++  ∀ d, x.context.isDiocese d →
++    x.dioceseChargedToDesignatePriestForMissionPromotion d ∧
++    (∀ p, x.actuallyDesignatedForMissionPromotion d p →
++      x.priest p ∧ x.designatedToPromoteMissionEndeavorsEffectively d p ∧
++      x.especiallyDesignatedToPromotePontificalMissionaryWorks d p)
++
++theorem canon791i2_designated_priest_promotes_missions_effectively_with_special_priority
++    (x : DiocesanMissionPriestCase) (rule : MissionPromotionPriestByCanon791i2 x)
++    (d : x.context.diocese) (scope : x.context.isDiocese d)
++    (p : x.person) (designated : x.actuallyDesignatedForMissionPromotion d p) :
++    x.priest p ∧ x.designatedToPromoteMissionEndeavorsEffectively d p ∧
++      x.especiallyDesignatedToPromotePontificalMissionaryWorks d p := (rule d scope).2 p designated
++
++structure DiocesanMissionDayCase where
++  context : DiocesanMissionCooperationContext
++  year : Type
++  annualPeriodInScope : context.diocese → year → Prop
++  missionDayToBeCelebrated : context.diocese → year → Prop
++
++def AnnualMissionDayByCanon791i3 (x : DiocesanMissionDayCase) : Prop :=
++  ∀ d, x.context.isDiocese d → ∀ y, x.annualPeriodInScope d y → x.missionDayToBeCelebrated d y
++
++theorem canon791i3_each_diocese_each_year_has_mission_day_duty
++    (x : DiocesanMissionDayCase) (rule : AnnualMissionDayByCanon791i3 x)
++    (d : x.context.diocese) (scope : x.context.isDiocese d)
++    (y : x.year) (period : x.annualPeriodInScope d y) : x.missionDayToBeCelebrated d y :=
++  rule d scope y period
++
++structure AnnualMissionOfferingCase where
++  dayContext : DiocesanMissionDayCase
++  offering : Type
++  suitableAnnualMissionOfferingToBePaid : dayContext.context.diocese → dayContext.year → Prop
++  annualMissionOfferingToBeSentToHolySee : dayContext.context.diocese → dayContext.year → Prop
++  actuallyPaidAsAnnualMissionOffering : dayContext.context.diocese → dayContext.year → offering → Prop
++  amountSuitableForMissionOffering : offering → Prop
++  actualOfferingRequiredToBeTransmittedToHolySee : offering → Prop
++
++def AnnualMissionOfferingByCanon791i4 (x : AnnualMissionOfferingCase) : Prop :=
++  ∀ d, x.dayContext.context.isDiocese d → ∀ y, x.dayContext.annualPeriodInScope d y →
++    x.suitableAnnualMissionOfferingToBePaid d y ∧ x.annualMissionOfferingToBeSentToHolySee d y ∧
++    (∀ o, x.actuallyPaidAsAnnualMissionOffering d y o →
++      x.amountSuitableForMissionOffering o ∧ x.actualOfferingRequiredToBeTransmittedToHolySee o)
++
++theorem canon791i4_each_diocese_pays_annual_suitable_offering_and_sends_to_holy_see
++    (x : AnnualMissionOfferingCase) (rule : AnnualMissionOfferingByCanon791i4 x)
++    (d : x.dayContext.context.diocese) (scope : x.dayContext.context.isDiocese d)
++    (y : x.dayContext.year) (period : x.dayContext.annualPeriodInScope d y) :
++    x.suitableAnnualMissionOfferingToBePaid d y ∧ x.annualMissionOfferingToBeSentToHolySee d y :=
++  ⟨(rule d scope y period).1, (rule d scope y period).2.1⟩
+ 
+ structure BishopMissionSolicitudeCase where
+   individualBishop : Prop
+@@ -970,21 +1072,56 @@ theorem canon782p2_bishop_initiates_fosters_sustains_mission_in_own_church
+       x.boundToSustainMissionaryEndeavorsIn church :=
+   (rule bishop).2.2.2 church own
+ 
+-def MissionariesObserveDiocesanNorms (x : MissionGovernance) : Prop :=
+-  x.allMissionariesBoundByDiocesanMissionNorms
++structure DiocesanMissionPrescriptCase where
++  jurisdiction : DiocesanMissionJurisdictionCase
++  person : Type
++  prescript : Type
++  livesInBishopJurisdiction : person → Prop
++  missionary : person → Prop
++  religiousMissionary : person → Prop
++  assistantOfMissionary : person → Prop
++  prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 : prescript → Prop
++  subjectToPrescript : person → prescript → Prop
++
++def MissionariesObserveDiocesanNorms (x : DiocesanMissionPrescriptCase) : Prop :=
++  MissionTerritoryDiocesanBishopScope x.jurisdiction →
++    ∀ person, x.livesInBishopJurisdiction person →
++      (x.missionary person ∨ x.religiousMissionary person ∨ x.assistantOfMissionary person) →
++      ∀ prescript, x.prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 prescript →
++        x.subjectToPrescript person prescript
+ 
+ theorem mission_norms_bind_all_missionaries_in_scope
+-    (x : MissionGovernance) (h : MissionariesObserveDiocesanNorms x) :
+-    x.allMissionariesBoundByDiocesanMissionNorms := h
+-
+-def ConferenceMissionInstitute (x : MissionGovernance) : Prop := x.conferenceMissionInstitute
+-
+-def ConferenceMissionInstituteProvision (x : MissionGovernance) : Prop :=
+-  x.conferenceMissionInstitute ∧ x.missionaryFromMissionTerritory ∧
+-  x.instituteProvidesMissionPreparation
+-
+-def DiocesanMissionCooperation (x : MissionGovernance) : Prop :=
+-  x.annualMissionDay ∧ x.missionOfferingTransferredToApostolicSee
++    (x : DiocesanMissionPrescriptCase) (rule : MissionariesObserveDiocesanNorms x)
++    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
++    (person : x.person) (resident : x.livesInBishopJurisdiction person)
++    (missionary : x.missionary person ∨ x.religiousMissionary person ∨ x.assistantOfMissionary person)
++    (prescript : x.prescript) (issued : x.prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 prescript) :
++    x.subjectToPrescript person prescript :=
++  rule scope person resident missionary prescript issued
++
++structure ConferenceMissionReceptionCase where
++  conferenceOfBishops : Prop
++  chargedToEstablishWorksForMissionLandArrivals : Prop
++  chargedToPromoteWorksForMissionLandArrivals : Prop
++  person : Type
++  arrivesFromMissionLandsIntoConferenceTerritory : person → Prop
++  comesForWork : person → Prop
++  comesForStudy : person → Prop
++  worksAimedAtFraternalReception : person → Prop
++  worksAimedAtAdequatePastoralCare : person → Prop
++
++def ConferenceMissionReceptionByCanon792 (x : ConferenceMissionReceptionCase) : Prop :=
++  x.conferenceOfBishops →
++    x.chargedToEstablishWorksForMissionLandArrivals ∧ x.chargedToPromoteWorksForMissionLandArrivals ∧
++    (∀ p, x.arrivesFromMissionLandsIntoConferenceTerritory p → (x.comesForWork p ∨ x.comesForStudy p) →
++      x.worksAimedAtFraternalReception p ∧ x.worksAimedAtAdequatePastoralCare p)
++
++theorem canon792_works_receive_workers_or_students_from_mission_lands
++    (x : ConferenceMissionReceptionCase) (rule : ConferenceMissionReceptionByCanon792 x)
++    (conference : x.conferenceOfBishops) (p : x.person)
++    (arrival : x.arrivesFromMissionLandsIntoConferenceTerritory p) (purpose : x.comesForWork p ∨ x.comesForStudy p) :
++    x.worksAimedAtFraternalReception p ∧ x.worksAimedAtAdequatePastoralCare p :=
++  (rule conference).2.2 p arrival purpose
+ 
+ structure MissionResponsibilityCase where
+   wholeChurchMissionaryByNature : Prop
+@@ -1036,9 +1173,13 @@ theorem canon782p1_pope_and_college_have_supreme_mission_direction_and_coordinat
+     x.collegeOfBishopsHasSupremeDirection undertaking ∧ x.collegeOfBishopsHasSupremeCoordination undertaking :=
+   rule undertaking scope
+ 
+-theorem diocesan_mission_authority_coordinates_and_agrees_with_institutes
+-    (x : MissionGovernance) (h : DiocesanMissionGovernance x) :
+-    x.diocesanBishopCoordinates ∧ x.missionaryInstituteAgreements := h
++theorem canon790p1i2_bishop_ensures_due_agreements_and_mission_serving_relations
++    (x : DiocesanMissionAgreementCase) (rule : DiocesanMissionGovernance x)
++    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
++    (institute : x.institute) (mission : x.instituteDedicatedToMissionaryWorkInScope institute) :
++    x.bishopChargedToEnsureDueAgreementsWithModerators institute ∧
++      x.bishopChargedToEnsureRelationsWithModeratorsServeGoodOfMission institute :=
++  rule scope institute mission
+ 
+ theorem mission_catechist_requires_formation
+     (x : MissionCatechistFormationCase) (rule : MissionCatechistFormation x)
+@@ -1057,56 +1198,80 @@ theorem canon783_consecrated_members_serve_church_and_mission_in_institute_speci
+     x.obligatedToPerformMissionaryActionInMannerProperToInstitute :=
+   rule member
+ 
+-theorem diocesan_mission_promotion_includes_annual_day_and_offering
+-    (x : MissionGovernance) (h : MissionPromotionInEachDiocese x) :
+-    x.annualMissionDay ∧ x.missionOfferingTransferredToApostolicSee := ⟨h.2.2.1, h.2.2.2⟩
+-
+-theorem diocesan_mission_promotion_includes_vocations_and_assigned_priest
+-    (x : MissionGovernance) (h : MissionPromotionInEachDiocese x) :
+-    x.missionVocationsPromoted ∧ x.diocesanPriestForMissionWorks := ⟨h.1, h.2.1⟩
+-
+-theorem conference_mission_institute_serves_mission_territory_personnel
+-    (x : MissionGovernance) (h : ConferenceMissionInstituteProvision x) :
+-    x.missionaryFromMissionTerritory ∧ x.instituteProvidesMissionPreparation := ⟨h.2.1, h.2.2⟩
+-
+ theorem mission_offering_is_not_satisfied_by_annual_day_alone
+-    (x : MissionGovernance) (_day : x.annualMissionDay)
+-    (noTransfer : ¬ x.missionOfferingTransferredToApostolicSee) :
+-    ¬ DiocesanMissionCooperation x := by
+-  intro h
+-  exact noTransfer h.2
+-
+-structure CatechumenateCase where
+-  voluntaryDesireForChristianInitiation : Prop
+-  precatechumenateCompleted : Prop
+-  instructionInSalvationMystery : Prop
+-  apprenticeshipInChristianLife : Prop
+-  ritesAndStagesFollowConferenceStatutes : Prop
+-  postBaptismNeophyteFormation : Prop
+-  neophyteDeeperKnowledgeOfGospel : Prop
+-  baptismalDutiesPracticed : Prop
+-
+-def CatechumenateFormation (x : CatechumenateCase) : Prop :=
+-  x.voluntaryDesireForChristianInitiation ∧ x.precatechumenateCompleted ∧
+-  x.instructionInSalvationMystery ∧ x.apprenticeshipInChristianLife ∧
+-  x.ritesAndStagesFollowConferenceStatutes
+-
+-def NeophyteFormation (x : CatechumenateCase) : Prop :=
+-  x.postBaptismNeophyteFormation ∧ x.neophyteDeeperKnowledgeOfGospel ∧
+-  x.baptismalDutiesPracticed
++    (x : AnnualMissionOfferingCase) (d : x.dayContext.context.diocese) (scope : x.dayContext.context.isDiocese d)
++    (y : x.dayContext.year) (period : x.dayContext.annualPeriodInScope d y)
++    (_day : x.dayContext.missionDayToBeCelebrated d y)
++    (noTransmissionDuty : ¬ x.annualMissionOfferingToBeSentToHolySee d y) :
++    ¬ AnnualMissionOfferingByCanon791i4 x :=
++  fun rule => noTransmissionDuty (rule d scope y period).2.1
++
++structure NeophyteFormationCase where
++  neophyte : Prop
++  toReceiveAppropriateFormation : Prop
++  formationAimsAtDeeperKnowledgeOfGospelTruth : Prop
++  formationAimsAtFulfillmentOfBaptismalDuties : Prop
++  toBeImbuedWithSincereLoveForChrist : Prop
++  toBeImbuedWithSincereLoveForHisChurch : Prop
++
++def NeophyteFormation (x : NeophyteFormationCase) : Prop :=
++  x.neophyte →
++    x.toReceiveAppropriateFormation ∧ x.formationAimsAtDeeperKnowledgeOfGospelTruth ∧
++    x.formationAimsAtFulfillmentOfBaptismalDuties ∧ x.toBeImbuedWithSincereLoveForChrist ∧
++    x.toBeImbuedWithSincereLoveForHisChurch
+ 
+ theorem neophyte_formation_includes_deeper_knowledge_and_baptismal_duties
+-    (x : CatechumenateCase) (h : NeophyteFormation x) :
+-    x.neophyteDeeperKnowledgeOfGospel ∧ x.baptismalDutiesPracticed := ⟨h.2.1, h.2.2⟩
+-
+-theorem catechumenate_model_requires_voluntary_intent_and_prior_stage
+-    (x : CatechumenateCase) (h : CatechumenateFormation x) :
+-    x.voluntaryDesireForChristianInitiation ∧ x.precatechumenateCompleted :=
+-  ⟨h.1, h.2.1⟩
++    (x : NeophyteFormationCase) (rule : NeophyteFormation x) (neophyte : x.neophyte) :
++    x.formationAimsAtDeeperKnowledgeOfGospelTruth ∧ x.formationAimsAtFulfillmentOfBaptismalDuties ∧
++      x.toBeImbuedWithSincereLoveForChrist ∧ x.toBeImbuedWithSincereLoveForHisChurch :=
++  (rule neophyte).2
++
++structure CatechumenInstructionCase where
++  catechumen : Prop
++  toReceiveInstructionInChristianLife : Prop
++  toReceiveApprenticeshipInChristianLife : Prop
++  toBeSuitablyInitiatedIntoMysteryOfSalvation : Prop
++  toBeIntroducedToLifeOfFaith : Prop
++  toBeIntroducedToLifeOfLiturgy : Prop
++  toBeIntroducedToLifeOfCharityOfPeopleOfGod : Prop
++  toBeIntroducedToLifeOfApostolate : Prop
++
++def CatechumenFormationByCanon788p2 (x : CatechumenInstructionCase) : Prop :=
++  x.catechumen →
++    x.toReceiveInstructionInChristianLife ∧ x.toReceiveApprenticeshipInChristianLife ∧
++    x.toBeSuitablyInitiatedIntoMysteryOfSalvation ∧ x.toBeIntroducedToLifeOfFaith ∧
++    x.toBeIntroducedToLifeOfLiturgy ∧ x.toBeIntroducedToLifeOfCharityOfPeopleOfGod ∧
++    x.toBeIntroducedToLifeOfApostolate
++
++theorem canon788p2_catechumen_formation_means_and_five_goals
++    (x : CatechumenInstructionCase) (rule : CatechumenFormationByCanon788p2 x)
++    (catechumen : x.catechumen) :
++    x.toReceiveInstructionInChristianLife ∧ x.toReceiveApprenticeshipInChristianLife ∧
++    x.toBeSuitablyInitiatedIntoMysteryOfSalvation ∧ x.toBeIntroducedToLifeOfFaith ∧
++    x.toBeIntroducedToLifeOfLiturgy ∧ x.toBeIntroducedToLifeOfCharityOfPeopleOfGod ∧
++    x.toBeIntroducedToLifeOfApostolate :=
++  rule catechumen
++
++structure CatechumenateStatuteCase where
++  conferenceOfBishops : Prop
++  conferenceCompetentAndChargedToIssueCatechumenateStatutes : Prop
++  statutesActuallyIssuedByConference : Prop
++  issuedStatutesOrderCatechumenate : Prop
++  issuedStatutesDetermineRequirementsOfCatechumens : Prop
++  issuedStatutesDefinePrerogativesRecognizedForCatechumens : Prop
++
++def CatechumenateStatutesByCanon788p3 (x : CatechumenateStatuteCase) : Prop :=
++  (x.conferenceOfBishops → x.conferenceCompetentAndChargedToIssueCatechumenateStatutes) ∧
++  (x.statutesActuallyIssuedByConference →
++    x.conferenceOfBishops ∧ x.issuedStatutesOrderCatechumenate ∧
++    x.issuedStatutesDetermineRequirementsOfCatechumens ∧ x.issuedStatutesDefinePrerogativesRecognizedForCatechumens)
+ 
+ theorem catechumenate_stages_are_ordered_by_conference_statutes
+-    (x : CatechumenateCase) (h : CatechumenateFormation x) :
+-    x.ritesAndStagesFollowConferenceStatutes := h.2.2.2.2
++    (x : CatechumenateStatuteCase) (rule : CatechumenateStatutesByCanon788p3 x)
++    (issued : x.statutesActuallyIssuedByConference) :
++    x.issuedStatutesOrderCatechumenate ∧ x.issuedStatutesDetermineRequirementsOfCatechumens ∧
++      x.issuedStatutesDefinePrerogativesRecognizedForCatechumens :=
++  (rule.2 issued).2
+ 
+ structure ReligiousPreachingCase where
+   religiousSuperior : Prop
+@@ -1130,26 +1295,60 @@ theorem canon778_superiors_ensure_diligent_catechesis_in_each_entrusted_work
+       x.otherWorkEntrustedToSuperiorInAnyManner work) :
+     x.superiorBoundToEnsureCatecheticalInstructionImpartedDiligently work := rule superior work scope
+ 
+-structure MissionDialogue where
++structure MissionFaithInstructionCase where
+   missionary : Prop
+-  sincereDialogueWithNonbelievers : Prop
+-  recipientReadyForGospel : Prop
+-  faithTruthsExplained : Prop
+-  explanationAdaptedToPersonAndCulture : Prop
+-
+-def MissionDialogueAndInstruction (m : MissionDialogue) : Prop :=
+-  m.missionary ∧ m.sincereDialogueWithNonbelievers ∧
+-  (m.recipientReadyForGospel →
+-    (m.faithTruthsExplained ∧ m.explanationAdaptedToPersonAndCulture))
+-
+-theorem mission_instruction_is_conditioned_on_readiness_and_adaptation
+-    (m : MissionDialogue) (h : MissionDialogueAndInstruction m)
+-    (ready : m.recipientReadyForGospel) :
+-    m.faithTruthsExplained ∧ m.explanationAdaptedToPersonAndCulture := h.2.2 ready
++  recipient : Type
++  missionaryJudgesPreparedToReceiveGospel : recipient → Prop
++  missionaryBoundToTeachTruthsOfFaith : recipient → Prop
++  instructionAimsAtCapacityForBaptismAdmissionUponFreeRequest : recipient → Prop
++  freelyRequestsReceptionOfBaptism : recipient → Prop
++  actuallyAdmittedUnderMissionaryInstructionPath : recipient → Prop
++
++def MissionDialogueAndInstruction (m : MissionFaithInstructionCase) : Prop :=
++  m.missionary → ∀ recipient,
++    (m.missionaryJudgesPreparedToReceiveGospel recipient →
++      m.missionaryBoundToTeachTruthsOfFaith recipient ∧
++      m.instructionAimsAtCapacityForBaptismAdmissionUponFreeRequest recipient) ∧
++    (m.actuallyAdmittedUnderMissionaryInstructionPath recipient → m.freelyRequestsReceptionOfBaptism recipient)
++
++theorem canon787p2_mission_instruction_conditioned_on_judged_readiness_with_free_baptism_request_goal
++    (m : MissionFaithInstructionCase) (rule : MissionDialogueAndInstruction m)
++    (missionary : m.missionary) (recipient : m.recipient)
++    (ready : m.missionaryJudgesPreparedToReceiveGospel recipient) :
++    m.missionaryBoundToTeachTruthsOfFaith recipient ∧
++      m.instructionAimsAtCapacityForBaptismAdmissionUponFreeRequest recipient :=
++  (rule missionary recipient).1 ready
++
++theorem canon787p2_actual_admission_under_path_requires_free_request
++    (m : MissionFaithInstructionCase) (rule : MissionDialogueAndInstruction m)
++    (missionary : m.missionary) (recipient : m.recipient)
++    (admitted : m.actuallyAdmittedUnderMissionaryInstructionPath recipient) :
++    m.freelyRequestsReceptionOfBaptism recipient := (rule missionary recipient).2 admitted
++
++structure MissionDialogueCase where
++  missionary : Prop
++  recipient : Type
++  doesNotBelieveInChrist : recipient → Prop
++  boundToInitiateSincereDialogue : recipient → Prop
++  dialogueThroughWitnessOfLife : recipient → Prop
++  dialogueThroughWitnessOfWord : recipient → Prop
++  dialogueAdaptedToTemperament : recipient → Prop
++  dialogueAdaptedToCulture : recipient → Prop
++  dialogueAimsToOpenPathsToKnowledgeOfGospel : recipient → Prop
++
++def MissionDialogueByCanon787p1 (m : MissionDialogueCase) : Prop :=
++  m.missionary → ∀ recipient, m.doesNotBelieveInChrist recipient →
++    m.boundToInitiateSincereDialogue recipient ∧ m.dialogueThroughWitnessOfLife recipient ∧
++    m.dialogueThroughWitnessOfWord recipient ∧ m.dialogueAdaptedToTemperament recipient ∧
++    m.dialogueAdaptedToCulture recipient ∧ m.dialogueAimsToOpenPathsToKnowledgeOfGospel recipient
+ 
+ theorem missioner_initiates_sincere_dialogue
+-    (m : MissionDialogue) (h : MissionDialogueAndInstruction m) :
+-    m.missionary ∧ m.sincereDialogueWithNonbelievers := ⟨h.1, h.2.1⟩
++    (m : MissionDialogueCase) (rule : MissionDialogueByCanon787p1 m)
++    (missionary : m.missionary) (recipient : m.recipient) (nonbeliever : m.doesNotBelieveInChrist recipient) :
++    m.boundToInitiateSincereDialogue recipient ∧ m.dialogueThroughWitnessOfLife recipient ∧
++      m.dialogueThroughWitnessOfWord recipient ∧ m.dialogueAdaptedToTemperament recipient ∧
++      m.dialogueAdaptedToCulture recipient ∧ m.dialogueAimsToOpenPathsToKnowledgeOfGospel recipient :=
++  rule missionary recipient nonbeliever
+ 
+ def DoctrinalInstrumentScopeByCanon754 (x : TeachingObligation) : Prop :=
+   (x.instrumentIsConstitution ∨ x.instrumentIsDecree) ∧
+@@ -1394,21 +1593,6 @@ theorem no_church_faculty_from_unlicensed_nonbishop
+   · exact noGeneral exercise.1
+   · exact noLayAdmission lay
+ 
+-structure MissionCase where
+-  actor : TeachingOffice
+-  commissionedMissionary : Prop
+-  competentMissionAuthority : Prop
+-  sent : Prop
+-  territoryNotYetEvangelizedOrChurchNotRooted : Prop
+-  churchImplantedAmongPeopleOrGroup : Prop
+-  dialogueRespectful : Prop
+-  candidateFreelyReceivesGospel : Prop
+-  precatechumenateCompleted : Prop
+-  catechumenateNormsSetByConference : Prop
+-  neophyteContinuedFormation : Prop
+-  bishopCoordinates : Prop
+-  annualMissionSupport : Prop
+-
+ structure MissionarySendingCase where
+   nativeToMissionTerritory : Bool
+   secularCleric : Prop
+@@ -1449,21 +1633,44 @@ def MissionaryActionImplantsChurch (x : MissionImplantationCase) : Prop :=
+     (¬ YoungChurchEstablishmentEndpoint x group →
+       x.churchUsesSendingGospelHeraldsAsPrincipalMeansUntilEstablished group)
+ 
+-def AdmissionToCatechumenate (x : MissionCase) : Prop :=
+-  x.candidateFreelyReceivesGospel ∧ x.precatechumenateCompleted
++structure CatechumenateAdmissionCase where
++  manifestedWillToEmbraceFaithInChrist : Prop
++  precatechumenatePeriodCompleted : Prop
++  boundToAdmitThroughLiturgicalCeremony : Prop
++  actuallyAdmittedToCatechumenate : Prop
++  admissionThroughLiturgicalCeremony : Prop
++  nameToBeWrittenInDesignatedBook : Prop
++
++def AdmissionToCatechumenate (x : CatechumenateAdmissionCase) : Prop :=
++  x.manifestedWillToEmbraceFaithInChrist ∧ x.precatechumenatePeriodCompleted
++
++def CatechumenateAdmissionProcedureByCanon788p1 (x : CatechumenateAdmissionCase) : Prop :=
++  (AdmissionToCatechumenate x → x.boundToAdmitThroughLiturgicalCeremony) ∧
++  (x.actuallyAdmittedToCatechumenate →
++    AdmissionToCatechumenate x ∧ x.admissionThroughLiturgicalCeremony ∧ x.nameToBeWrittenInDesignatedBook)
++
++theorem canon788p1_manifested_intent_and_completed_stage_trigger_admission_duty
++    (x : CatechumenateAdmissionCase) (rule : CatechumenateAdmissionProcedureByCanon788p1 x)
++    (intent : x.manifestedWillToEmbraceFaithInChrist) (completed : x.precatechumenatePeriodCompleted) :
++    x.boundToAdmitThroughLiturgicalCeremony := rule.1 ⟨intent, completed⟩
++
++theorem canon788p1_actual_admission_entails_ceremony_and_register_duty
++    (x : CatechumenateAdmissionCase) (rule : CatechumenateAdmissionProcedureByCanon788p1 x)
++    (admitted : x.actuallyAdmittedToCatechumenate) :
++    AdmissionToCatechumenate x ∧ x.admissionThroughLiturgicalCeremony ∧ x.nameToBeWrittenInDesignatedBook :=
++  rule.2 admitted
+ 
+ theorem missionary_status_requires_competent_sending
+     (x : MissionarySendingCase) (h : ProperlySentMissionary x) :
+     x.sentByCompetentEcclesiasticalAuthority ∧ x.sentToCarryOutMissionaryWork := h
+ 
+-theorem catechumenate_entry_preserves_free_reception
+-    (x : MissionCase) (h : AdmissionToCatechumenate x) : x.candidateFreelyReceivesGospel := h.1
++theorem catechumenate_entry_requires_manifested_intent
++    (x : CatechumenateAdmissionCase) (h : AdmissionToCatechumenate x) :
++    x.manifestedWillToEmbraceFaithInChrist := h.1
+ 
+ theorem no_admission_before_precatechumenate
+-    (x : MissionCase) (incomplete : ¬ x.precatechumenateCompleted) :
+-    ¬ AdmissionToCatechumenate x := by
+-  intro h
+-  exact incomplete h.2
++    (x : CatechumenateAdmissionCase) (incomplete : ¬ x.precatechumenatePeriodCompleted) :
++    ¬ AdmissionToCatechumenate x := fun h => incomplete h.2
+ 
+ theorem mission_action_requires_unrooted_context_and_planting
+     (x : MissionImplantationCase) (rule : MissionaryActionImplantsChurch x) (group : x.peopleOrGroup)
+diff --git a/review/audit/comprehensive-semantic/worker-2/Regression.lean b/review/audit/comprehensive-semantic/worker-2/Regression.lean
+index 091ffb7..0c94caa 100644
+--- a/review/audit/comprehensive-semantic/worker-2/Regression.lean
++++ b/review/audit/comprehensive-semantic/worker-2/Regression.lean
+@@ -4,6 +4,7 @@ import CanonLaw.Stage4.ReligiousSeparation
+ import CanonLaw.Stage4.ReligiousDismissal
+ import CanonLaw.Stage4.SecularInstitutesAndSocieties
+ import CanonLaw.Stage4.TeachingAuthority
++import CanonLaw.Stage4.EducationAndPublication
+ 
+ open CanonLaw.Stage4.ReligiousFormationAndProfession
+ 
+@@ -7045,3 +7046,874 @@ example (x : MissionImplantationCase)
+     (ability : ∀ g, x.youngChurchAbleToEvangelizeByItself g) :
+     MissionaryActionImplantsChurch x :=
+   fun g unrooted => ⟨aim g unrooted, fun incomplete => False.elim (incomplete ⟨resources g, means g, ability g⟩)⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (m : MissionDialogueCase) (rule : MissionDialogueByCanon787p1 m)
++    (missionary : m.missionary) (recipient : m.recipient) (nonbeliever : m.doesNotBelieveInChrist recipient) :
++    m.dialogueThroughWitnessOfLife recipient ∧ m.dialogueThroughWitnessOfWord recipient :=
++  ⟨(rule missionary recipient nonbeliever).2.1, (rule missionary recipient nonbeliever).2.2.1⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (m : MissionDialogueCase) (missionary : m.missionary) (recipient : m.recipient)
++    (nonbeliever : m.doesNotBelieveInChrist recipient) (noCulture : ¬ m.dialogueAdaptedToCulture recipient) :
++    ¬ MissionDialogueByCanon787p1 m :=
++  fun rule => noCulture (rule missionary recipient nonbeliever).2.2.2.2.1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (m : MissionDialogueCase) (none : ∀ recipient, ¬ m.doesNotBelieveInChrist recipient) :
++    MissionDialogueByCanon787p1 m := fun _ recipient nonbeliever => False.elim (none recipient nonbeliever)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (m : MissionFaithInstructionCase) (rule : MissionDialogueAndInstruction m)
++    (missionary : m.missionary) (recipient : m.recipient)
++    (ready : m.missionaryJudgesPreparedToReceiveGospel recipient) :
++    m.missionaryBoundToTeachTruthsOfFaith recipient :=
++  ((rule missionary recipient).1 ready).1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (m : MissionFaithInstructionCase) (missionary : m.missionary) (recipient : m.recipient)
++    (admitted : m.actuallyAdmittedUnderMissionaryInstructionPath recipient)
++    (noFreeRequest : ¬ m.freelyRequestsReceptionOfBaptism recipient) :
++    ¬ MissionDialogueAndInstruction m :=
++  fun rule => noFreeRequest ((rule missionary recipient).2 admitted)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (m : MissionFaithInstructionCase)
++    (notReady : ∀ recipient, ¬ m.missionaryJudgesPreparedToReceiveGospel recipient)
++    (notAdmitted : ∀ recipient, ¬ m.actuallyAdmittedUnderMissionaryInstructionPath recipient) :
++    MissionDialogueAndInstruction m :=
++  fun _ recipient => ⟨fun ready => False.elim (notReady recipient ready),
++    fun admitted => False.elim (notAdmitted recipient admitted)⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenateAdmissionCase) (rule : CatechumenateAdmissionProcedureByCanon788p1 x)
++    (intent : x.manifestedWillToEmbraceFaithInChrist) (complete : x.precatechumenatePeriodCompleted) :
++    x.boundToAdmitThroughLiturgicalCeremony :=
++  canon788p1_manifested_intent_and_completed_stage_trigger_admission_duty x rule intent complete
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenateAdmissionCase) (rule : CatechumenateAdmissionProcedureByCanon788p1 x)
++    (admitted : x.actuallyAdmittedToCatechumenate) : x.nameToBeWrittenInDesignatedBook := (rule.2 admitted).2.2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenateAdmissionCase) (admitted : x.actuallyAdmittedToCatechumenate)
++    (incomplete : ¬ x.precatechumenatePeriodCompleted) : ¬ CatechumenateAdmissionProcedureByCanon788p1 x :=
++  fun rule => incomplete (rule.2 admitted).1.2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenateAdmissionCase) (incomplete : ¬ x.precatechumenatePeriodCompleted)
++    (noAdmission : ¬ x.actuallyAdmittedToCatechumenate) : CatechumenateAdmissionProcedureByCanon788p1 x :=
++  ⟨fun eligible => False.elim (incomplete eligible.2), fun admitted => False.elim (noAdmission admitted)⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenInstructionCase) (rule : CatechumenFormationByCanon788p2 x) (catechumen : x.catechumen) :
++    x.toReceiveApprenticeshipInChristianLife ∧ x.toBeIntroducedToLifeOfApostolate :=
++  ⟨(rule catechumen).2.1, (rule catechumen).2.2.2.2.2.2⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenInstructionCase) (catechumen : x.catechumen)
++    (noCharity : ¬ x.toBeIntroducedToLifeOfCharityOfPeopleOfGod) : ¬ CatechumenFormationByCanon788p2 x :=
++  fun rule => noCharity (rule catechumen).2.2.2.2.2.1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenInstructionCase) (notCatechumen : ¬ x.catechumen) :
++    CatechumenFormationByCanon788p2 x := fun catechumen => False.elim (notCatechumen catechumen)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenateStatuteCase) (rule : CatechumenateStatutesByCanon788p3 x)
++    (conference : x.conferenceOfBishops) : x.conferenceCompetentAndChargedToIssueCatechumenateStatutes :=
++  rule.1 conference
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenateStatuteCase) (issued : x.statutesActuallyIssuedByConference)
++    (noPrerogatives : ¬ x.issuedStatutesDefinePrerogativesRecognizedForCatechumens) :
++    ¬ CatechumenateStatutesByCanon788p3 x := fun rule => noPrerogatives (rule.2 issued).2.2.2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : CatechumenateStatuteCase) (duty : x.conferenceCompetentAndChargedToIssueCatechumenateStatutes)
++    (notIssued : ¬ x.statutesActuallyIssuedByConference) :
++    CatechumenateStatutesByCanon788p3 x := ⟨fun _ => duty, fun issued => False.elim (notIssued issued)⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : NeophyteFormationCase) (rule : NeophyteFormation x) (neophyte : x.neophyte) :
++    x.toBeImbuedWithSincereLoveForChrist ∧ x.toBeImbuedWithSincereLoveForHisChurch :=
++  (rule neophyte).2.2.2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : NeophyteFormationCase) (neophyte : x.neophyte)
++    (noDutiesAim : ¬ x.formationAimsAtFulfillmentOfBaptismalDuties) : ¬ NeophyteFormation x :=
++  fun rule => noDutiesAim (rule neophyte).2.2.1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : NeophyteFormationCase) (notNeophyte : ¬ x.neophyte) : NeophyteFormation x :=
++  fun neophyte => False.elim (notNeophyte neophyte)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionJurisdictionCase) (bishop : x.diocesanBishop) (territory : x.territoryOfMission) :
++    MissionTerritoryDiocesanBishopScope x := ⟨bishop, territory⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionJurisdictionCase) (notMission : ¬ x.territoryOfMission) :
++    ¬ MissionTerritoryDiocesanBishopScope x := fun scope => notMission scope.2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionJurisdictionCase) (notOrdinary : ¬ x.diocesanBishop) :
++    ¬ MissionTerritoryDiocesanBishopScope x := fun scope => notOrdinary scope.1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionWorkCase) (rule : DiocesanMissionWorkByCanon790p1i1 x)
++    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
++    (u : x.undertaking) (work : x.missionaryWorkInTerritory u) :
++    x.bishopChargedToPromote u ∧ x.bishopChargedToCoordinate u :=
++  ⟨(rule scope u (Or.inr work)).1, (rule scope u (Or.inr work)).2.2⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionWorkCase) (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
++    (u : x.undertaking) (initiative : x.missionaryInitiativeInTerritory u) (noDirect : ¬ x.bishopChargedToDirect u) :
++    ¬ DiocesanMissionWorkByCanon790p1i1 x :=
++  fun rule => noDirect (rule scope u (Or.inl initiative)).2.1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionWorkCase) (outside : ¬ MissionTerritoryDiocesanBishopScope x.jurisdiction) :
++    DiocesanMissionWorkByCanon790p1i1 x := fun scope => False.elim (outside scope)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionAgreementCase) (rule : DiocesanMissionGovernance x)
++    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
++    (i : x.institute) (mission : x.instituteDedicatedToMissionaryWorkInScope i) :
++    x.bishopChargedToEnsureDueAgreementsWithModerators i ∧
++    x.bishopChargedToEnsureRelationsWithModeratorsServeGoodOfMission i := rule scope i mission
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionAgreementCase) (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
++    (i : x.institute) (mission : x.instituteDedicatedToMissionaryWorkInScope i)
++    (noBenefitDuty : ¬ x.bishopChargedToEnsureRelationsWithModeratorsServeGoodOfMission i) :
++    ¬ DiocesanMissionGovernance x := fun rule => noBenefitDuty (rule scope i mission).2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionAgreementCase) (none : ∀ i, ¬ x.instituteDedicatedToMissionaryWorkInScope i) :
++    DiocesanMissionGovernance x := fun _ i mission => False.elim (none i mission)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionPrescriptCase) (rule : MissionariesObserveDiocesanNorms x)
++    (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction) (p : x.person)
++    (resident : x.livesInBishopJurisdiction p) (religious : x.religiousMissionary p)
++    (n : x.prescript) (issued : x.prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 n) :
++    x.subjectToPrescript p n := rule scope p resident (Or.inr (Or.inl religious)) n issued
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionPrescriptCase) (scope : MissionTerritoryDiocesanBishopScope x.jurisdiction)
++    (p : x.person) (resident : x.livesInBishopJurisdiction p) (assistant : x.assistantOfMissionary p)
++    (n : x.prescript) (issued : x.prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 n)
++    (exempt : ¬ x.subjectToPrescript p n) :
++    ¬ MissionariesObserveDiocesanNorms x :=
++  fun rule => exempt (rule scope p resident (Or.inr (Or.inr assistant)) n issued)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionPrescriptCase) (noPrescript : ∀ n, ¬ x.prescriptIssuedByThisDiocesanBishopUnderCanon790p1i1 n) :
++    MissionariesObserveDiocesanNorms x :=
++  fun _ _ _ _ n issued => False.elim (noPrescript n issued)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionPrescriptCase) (noResident : ∀ p, ¬ x.livesInBishopJurisdiction p) :
++    MissionariesObserveDiocesanNorms x := fun _ p resident => False.elim (noResident p resident)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionCooperationContext) (rule : MissionaryCooperationPurposeByCanon791 x)
++    (d : x.diocese) (scope : x.isDiocese d) : x.missionaryCooperationIsToBeFostered d :=
++  rule d scope
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionCooperationContext) (d : x.diocese) (scope : x.isDiocese d)
++    (noPurpose : ¬ x.missionaryCooperationIsToBeFostered d) : ¬ MissionaryCooperationPurposeByCanon791 x :=
++  fun rule => noPurpose (rule d scope)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionCooperationContext) (none : ∀ d, ¬ x.isDiocese d) :
++    MissionaryCooperationPurposeByCanon791 x := fun d scope => False.elim (none d scope)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionVocationCase) (rule : MissionVocationsByCanon791i1 x)
++    (d : x.context.diocese) (scope : x.context.isDiocese d) :
++    x.missionaryVocationsToBePromoted d := rule d scope
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionVocationCase) (d : x.context.diocese) (scope : x.context.isDiocese d)
++    (noDuty : ¬ x.missionaryVocationsToBePromoted d) : ¬ MissionVocationsByCanon791i1 x :=
++  fun rule => noDuty (rule d scope)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionVocationCase) (none : ∀ d, ¬ x.context.isDiocese d) :
++    MissionVocationsByCanon791i1 x := fun d scope => False.elim (none d scope)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionPriestCase) (rule : MissionPromotionPriestByCanon791i2 x)
++    (d : x.context.diocese) (scope : x.context.isDiocese d) :
++    x.dioceseChargedToDesignatePriestForMissionPromotion d := (rule d scope).1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionPriestCase) (d : x.context.diocese) (scope : x.context.isDiocese d)
++    (p : x.person) (designated : x.actuallyDesignatedForMissionPromotion d p)
++    (noPriority : ¬ x.especiallyDesignatedToPromotePontificalMissionaryWorks d p) :
++    ¬ MissionPromotionPriestByCanon791i2 x := fun rule => noPriority ((rule d scope).2 p designated).2.2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionPriestCase) (d : x.context.diocese) (scope : x.context.isDiocese d)
++    (p : x.person) (designated : x.actuallyDesignatedForMissionPromotion d p)
++    (notPriest : ¬ x.priest p) : ¬ MissionPromotionPriestByCanon791i2 x :=
++  fun rule => notPriest ((rule d scope).2 p designated).1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionPriestCase) (duty : ∀ d, x.dioceseChargedToDesignatePriestForMissionPromotion d)
++    (none : ∀ d p, ¬ x.actuallyDesignatedForMissionPromotion d p) : MissionPromotionPriestByCanon791i2 x :=
++  fun d _ => ⟨duty d, fun p designated => False.elim (none d p designated)⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionDayCase) (rule : AnnualMissionDayByCanon791i3 x)
++    (d : x.context.diocese) (scope : x.context.isDiocese d)
++    (y : x.year) (period : x.annualPeriodInScope d y) : x.missionDayToBeCelebrated d y :=
++  rule d scope y period
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionDayCase) (d : x.context.diocese) (scope : x.context.isDiocese d)
++    (y : x.year) (period : x.annualPeriodInScope d y) (ignored : ¬ x.missionDayToBeCelebrated d y) :
++    ¬ AnnualMissionDayByCanon791i3 x := fun rule => ignored (rule d scope y period)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : DiocesanMissionDayCase) (none : ∀ d y, ¬ x.annualPeriodInScope d y) :
++    AnnualMissionDayByCanon791i3 x := fun d _ y period => False.elim (none d y period)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : AnnualMissionOfferingCase) (rule : AnnualMissionOfferingByCanon791i4 x)
++    (d : x.dayContext.context.diocese) (scope : x.dayContext.context.isDiocese d)
++    (y : x.dayContext.year) (period : x.dayContext.annualPeriodInScope d y) :
++    x.suitableAnnualMissionOfferingToBePaid d y ∧ x.annualMissionOfferingToBeSentToHolySee d y :=
++  canon791i4_each_diocese_pays_annual_suitable_offering_and_sends_to_holy_see x rule d scope y period
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : AnnualMissionOfferingCase) (d : x.dayContext.context.diocese) (scope : x.dayContext.context.isDiocese d)
++    (y : x.dayContext.year) (period : x.dayContext.annualPeriodInScope d y) (o : x.offering)
++    (paid : x.actuallyPaidAsAnnualMissionOffering d y o) (unsuitable : ¬ x.amountSuitableForMissionOffering o) :
++    ¬ AnnualMissionOfferingByCanon791i4 x := fun rule => unsuitable ((rule d scope y period).2.2 o paid).1
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : AnnualMissionOfferingCase) (d : x.dayContext.context.diocese) (scope : x.dayContext.context.isDiocese d)
++    (y : x.dayContext.year) (period : x.dayContext.annualPeriodInScope d y) (o : x.offering)
++    (paid : x.actuallyPaidAsAnnualMissionOffering d y o)
++    (noTransfer : ¬ x.actualOfferingRequiredToBeTransmittedToHolySee o) : ¬ AnnualMissionOfferingByCanon791i4 x :=
++  fun rule => noTransfer ((rule d scope y period).2.2 o paid).2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : AnnualMissionOfferingCase) (duty : ∀ d y, x.suitableAnnualMissionOfferingToBePaid d y ∧
++    x.annualMissionOfferingToBeSentToHolySee d y) (none : ∀ d y o, ¬ x.actuallyPaidAsAnnualMissionOffering d y o) :
++    AnnualMissionOfferingByCanon791i4 x :=
++  fun d _ y _ => ⟨(duty d y).1, (duty d y).2, fun o paid => False.elim (none d y o paid)⟩
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : ConferenceMissionReceptionCase) (rule : ConferenceMissionReceptionByCanon792 x)
++    (conference : x.conferenceOfBishops) (p : x.person)
++    (arrival : x.arrivesFromMissionLandsIntoConferenceTerritory p) (work : x.comesForWork p) :
++    x.worksAimedAtFraternalReception p ∧ x.worksAimedAtAdequatePastoralCare p :=
++  canon792_works_receive_workers_or_students_from_mission_lands x rule conference p arrival (Or.inl work)
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : ConferenceMissionReceptionCase) (conference : x.conferenceOfBishops)
++    (p : x.person) (arrival : x.arrivesFromMissionLandsIntoConferenceTerritory p) (study : x.comesForStudy p)
++    (noCare : ¬ x.worksAimedAtAdequatePastoralCare p) : ¬ ConferenceMissionReceptionByCanon792 x :=
++  fun rule => noCare ((rule conference).2.2 p arrival (Or.inr study)).2
++
++open CanonLaw.Stage4.TeachingAuthority in
++example (x : ConferenceMissionReceptionCase) (establish : x.chargedToEstablishWorksForMissionLandArrivals)
++    (promote : x.chargedToPromoteWorksForMissionLandArrivals)
++    (none : ∀ p, ¬ x.arrivesFromMissionLandsIntoConferenceTerritory p) : ConferenceMissionReceptionByCanon792 x :=
++  fun _ => ⟨establish, promote, fun p arrival => False.elim (none p arrival)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentEducationCase) (rule : ParentEducationRightAndDuty x)
++    (substitute : x.takesPlaceOfParentOfChild) : x.rightToEducateChild ∧ x.dutyToEducateChild :=
++  rule.1 (Or.inr (Or.inl substitute))
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentEducationCase) (rule : ParentEducationRightAndDuty x) (catholic : x.catholicParentOfChild) :
++    x.rightToChooseInstitutionsForMoreSuitableCatholicEducationGivenLocalCircumstances ∧
++    x.dutyToChooseMeansForMoreSuitableCatholicEducationGivenLocalCircumstances :=
++  ⟨(rule.2 catholic).2.1, (rule.2 catholic).2.2.1⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentEducationCase) (catholic : x.catholicParentOfChild)
++    (noRight : ¬ x.rightToChooseMeansForMoreSuitableCatholicEducationGivenLocalCircumstances) :
++    ¬ ParentEducationRightAndDuty x := fun rule => noRight (rule.2 catholic).1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentEducationCase) (right : x.rightToEducateChild) (duty : x.dutyToEducateChild)
++    (nonCatholic : ¬ x.catholicParentOfChild) : ParentEducationRightAndDuty x :=
++  ⟨fun _ => ⟨right,duty⟩, fun catholic => False.elim (nonCatholic catholic)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentCivilEducationAssistanceCase) (rule : ParentalCivilAssistanceByCanon793p2 x)
++    (parent : x.parent) (aid : x.assistance) (needed : x.needsAssistanceToSecureCatholicEducationOfChild aid) :
++    x.parentHasRightToBenefitFromAssistance aid := (rule parent aid needed).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentCivilEducationAssistanceCase) (parent : x.parent) (aid : x.assistance)
++    (needed : x.needsAssistanceToSecureCatholicEducationOfChild aid)
++    (noRight : ¬ x.parentHasRightToBenefitFromAssistance aid) : ¬ ParentalCivilAssistanceByCanon793p2 x :=
++  fun rule => noRight (rule parent aid needed).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentCivilEducationAssistanceCase) (none : ∀ aid, ¬ x.needsAssistanceToSecureCatholicEducationOfChild aid) :
++    ParentalCivilAssistanceByCanon793p2 x := fun _ aid needed => False.elim (none aid needed)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : EcclesialEducationMissionCase) (rule : EcclesialEducationMission x) :
++    x.churchHasSpecialDutyToEducate ∧ x.churchHasSpecialRightToEducate :=
++  canon794p1_church_has_special_education_right_and_duty x rule
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : EcclesialEducationMissionCase) (noRight : ¬ x.churchHasSpecialRightToEducate) :
++    ¬ EcclesialEducationMission x := fun rule => noRight rule.2.1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : EcclesialEducationMissionCase) (p : x.person)
++    (noAim : ¬ x.missionToAssistPersonTowardsFullnessOfChristianLife p) :
++    ¬ EcclesialEducationMission x := fun rule => noAim (rule.2.2.2 p)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : PastorCatholicEducationCase) (rule : PastoralCatholicEducationByCanon794p2 x)
++    (pastor : x.pastorOfSouls) (p : x.faithful) (scope : x.faithfulWithinPastoralScope p) :
++    x.pastorBoundToArrangeEverythingForCatholicEducation p := rule pastor p scope
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : PastorCatholicEducationCase) (pastor : x.pastorOfSouls) (p : x.faithful)
++    (scope : x.faithfulWithinPastoralScope p) (neglect : ¬ x.pastorBoundToArrangeEverythingForCatholicEducation p) :
++    ¬ PastoralCatholicEducationByCanon794p2 x := fun rule => neglect (rule pastor p scope)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : PastorCatholicEducationCase) (notPastor : ¬ x.pastorOfSouls) :
++    PastoralCatholicEducationByCanon794p2 x := fun pastor => False.elim (notPastor pastor)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : IntegralEducationCase) (rule : IntegralEducationByCanon795 x)
++    (p : x.learner) (scope : x.learnerWithinEducationalScope p) (youth : x.youth p) :
++    x.nurturingAimsAtHarmoniousPhysicalDevelopment p ∧ x.nurturingAimsAtActiveSocialParticipation p :=
++  ⟨(rule.2.2.2 p scope (Or.inr youth)).1, (rule.2.2.2 p scope (Or.inr youth)).2.2.2.2.2⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : IntegralEducationCase) (noCommonGood : ¬ x.educationAimsAtCommonGoodOfSocieties) :
++    ¬ IntegralEducationByCanon795 x := fun rule => noCommonGood rule.2.2.1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : IntegralEducationCase) (p : x.learner) (scope : x.learnerWithinEducationalScope p)
++    (child : x.child p) (noFreedom : ¬ x.nurturingAimsAtRightUseOfFreedom p) : ¬ IntegralEducationByCanon795 x :=
++  fun rule => noFreedom (rule.2.2.2 p scope (Or.inl child)).2.2.2.2.1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : IntegralEducationCase) (integral : x.educationAimsAtIntegralHumanFormation)
++    (final : x.educationAimsAtPersonsFinalEnd) (common : x.educationAimsAtCommonGoodOfSocieties)
++    (none : ∀ p, ¬ (x.child p ∨ x.youth p)) : IntegralEducationByCanon795 x :=
++  ⟨integral, final, common, fun p _ young => False.elim (none p young)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (s : SchoolAidToParents) (rule : SchoolAidByCanon796 s) (school : s.school)
++    (p : s.faithful) (faithful : s.christianFaithful p) : s.faithfulBoundToEsteemSchoolAmongEducationMeans p :=
++  (rule school).2 p faithful
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (s : SchoolAidToParents) (school : s.school) (notPrincipal : ¬ s.schoolIsPrincipalAidToParentsInFulfillingEducation) :
++    ¬ SchoolAidByCanon796 s := fun rule => notPrincipal (rule school).1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (s : SchoolAidToParents) (notSchool : ¬ s.school) :
++    SchoolAidByCanon796 s := fun school => False.elim (notSchool school)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : SchoolParentCooperationCase) (rule : SchoolParentCooperationByCanon796p2 x)
++    (school : x.school) (p : x.parent) (entrusted : x.parentEntrustedChildToThisSchool p)
++    (t : x.teacher) (teacher : x.teacherOfThisSchool t) (fulfilling : x.teacherFulfillingEducationalDuty t) :
++    x.teacherMustCollaborateVeryCloselyWithParent t p ∧ x.parentToBeHeardWillingly p :=
++  (canon796p2_parent_and_teacher_mutual_cooperation_and_willing_hearing x rule school p entrusted t teacher fulfilling).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : SchoolParentCooperationCase) (school : x.school) (p : x.parent)
++    (entrusted : x.parentEntrustedChildToThisSchool p) (notHeard : ¬ x.parentToBeHeardWillingly p) :
++    ¬ SchoolParentCooperationByCanon796p2 x := fun rule => notHeard ((rule school).1 p entrusted).1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : SchoolParentCooperationCase) (school : x.school)
++    (noAssociationEsteem : ¬ x.parentAssociationsToBeHighlyEsteemed)
++    (noMeetingEstablishment : ¬ x.parentMeetingsToBeEstablished) :
++    ¬ SchoolParentCooperationByCanon796p2 x := by
++  intro rule
++  rcases (rule school).2 with association | meeting
++  exact noAssociationEsteem association.2
++  exact noMeetingEstablishment meeting.1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : SchoolParentCooperationCase) (none : ∀ p, ¬ x.parentEntrustedChildToThisSchool p)
++    (meeting : x.parentMeetingsToBeEstablished) (esteemed : x.parentMeetingsToBeHighlyEsteemed) :
++    SchoolParentCooperationByCanon796p2 x :=
++  fun _ => ⟨fun p entrusted => False.elim (none p entrusted), Or.inr ⟨meeting, esteemed⟩⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentSchoolFreedomCase) (rule : ParentalEducationGuarantee x) (p : x.parent) (parent : x.isParent p) :
++    x.parentHasTrueFreedomToChooseSchools p := (rule p parent).1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentSchoolFreedomCase) (p : x.parent) (parent : x.isParent p) (f : x.faithful)
++    (faithful : x.isChristianFaithful f) (noJustice : ¬ x.faithfulMustSeekSupportWithDistributiveJusticePreserved f p) :
++    ¬ ParentalEducationGuarantee x := fun rule => noJustice ((rule p parent).2 f faithful).2.2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ParentSchoolFreedomCase) (freedom : ∀ p, x.parentHasTrueFreedomToChooseSchools p)
++    (none : ∀ f, ¬ x.isChristianFaithful f) : ParentalEducationGuarantee x :=
++  fun p _ => ⟨freedom p, fun f faithful => False.elim (none f faithful)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (p : ParentSchoolPlacement) (rule : ParentPlacementByCanon798 p) (parent : p.parentOfChild)
++    (unable : ¬ p.canEntrustChildToSchoolProvidingCatholicEducation) :
++    p.dutyToEnsureDueCatholicEducationOutsideSchool := (rule parent).2 unable
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (p : ParentSchoolPlacement) (parent : p.parentOfChild)
++    (unable : ¬ p.canEntrustChildToSchoolProvidingCatholicEducation)
++    (noOutsideDuty : ¬ p.dutyToEnsureDueCatholicEducationOutsideSchool) :
++    ¬ ParentPlacementByCanon798 p := fun rule => noOutsideDuty ((rule parent).2 unable)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (p : ParentSchoolPlacement) (parent : p.parentOfChild) (able : p.canEntrustChildToSchoolProvidingCatholicEducation)
++    (rule : ParentPlacementByCanon798 p) : p.dutyToEntrustChildToSchoolProvidingCatholicEducation :=
++  (rule parent).1 able
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (p : ParentSchoolPlacement) (outside : ¬ p.parentOfChild) : ParentPlacementByCanon798 p :=
++  fun parent => False.elim (outside parent)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CivilEducationProtectionCase) (rule : CivilEducationProtection x)
++    (p : x.person) (faithful : x.christianFaithful p) (law : x.legislation) (scope : x.civilLawRegulatingYouthFormation law) :
++    x.faithfulMustSeekReligiousEducationInSchools p law ∧ x.faithfulMustSeekMoralEducationInSchools p law :=
++  ⟨(rule p faithful law scope).1, (rule p faithful law scope).2.1⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CivilEducationProtectionCase) (p : x.person) (faithful : x.christianFaithful p)
++    (law : x.legislation) (scope : x.civilLawRegulatingYouthFormation law)
++    (noConscience : ¬ x.faithfulMustSeekRespectForParentalConscience p law) :
++    ¬ CivilEducationProtection x := fun rule => noConscience (rule p faithful law scope).2.2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CivilEducationProtectionCase) (none : ∀ law, ¬ x.civilLawRegulatingYouthFormation law) :
++    CivilEducationProtection x := fun _ _ law scope => False.elim (none law scope)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ChurchSchoolRightCase) (rule : ChurchEstablishesSchools x)
++    (d : x.discipline) (k : x.kind) (l : x.level) :
++    x.rightToEstablishSchool d k l ∧ x.rightToDirectSchool d k l := rule d k l
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ChurchSchoolRightCase) (d : x.discipline) (k : x.kind) (l : x.level)
++    (noDirect : ¬ x.rightToDirectSchool d k l) : ¬ ChurchEstablishesSchools x :=
++  fun rule => noDirect (rule d k l).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ChurchSchoolRightCase) (empty : ∀ _d : x.discipline, False) :
++    ChurchEstablishesSchools x := fun d _ _ => False.elim (empty d)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolSupportCase) (rule : CatholicSchoolSupportByFaithful x)
++    (p : x.faithful) (faithful : x.christianFaithful p) (s : x.school) (catholic : x.catholicSchool s) :
++    x.faithfulMustAssistEstablishmentAccordingToMeans p s ∧ x.faithfulMustAssistMaintenanceAccordingToMeans p s :=
++  (rule p faithful s catholic).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolSupportCase) (p : x.faithful) (faithful : x.christianFaithful p)
++    (s : x.school) (catholic : x.catholicSchool s) (noMaintenance : ¬ x.faithfulMustAssistMaintenanceAccordingToMeans p s) :
++    ¬ CatholicSchoolSupportByFaithful x := fun rule => noMaintenance (rule p faithful s catholic).2.2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolSupportCase) (none : ∀ s, ¬ x.catholicSchool s) :
++    CatholicSchoolSupportByFaithful x := fun _ _ s catholic => False.elim (none s catholic)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ReligiousInstituteEducationCase) (rule : ReligiousInstituteEducation x)
++    (scope : x.religiousInstitute ∧ x.educationIsProperMission) (s : x.school)
++    (established : x.schoolActuallyEstablishedByInstitute s) : x.diocesanBishopConsentsToEstablishment s :=
++  (rule scope).2.2 s established
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ReligiousInstituteEducationCase) (scope : x.religiousInstitute ∧ x.educationIsProperMission)
++    (s : x.school) (established : x.schoolActuallyEstablishedByInstitute s)
++    (noConsent : ¬ x.diocesanBishopConsentsToEstablishment s) : ¬ ReligiousInstituteEducation x :=
++  fun rule => noConsent ((rule scope).2.2 s established)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ReligiousInstituteEducationCase) (retain : x.instituteBoundToRetainMissionFaithfully)
++    (strive : x.instituteBoundToStriveForCatholicEducationIncludingThroughOwnSchools)
++    (none : ∀ s, ¬ x.schoolActuallyEstablishedByInstitute s) : ReligiousInstituteEducation x :=
++  fun _ => ⟨retain, strive, fun s established => False.elim (none s established)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanChristianSchoolGapCase) (rule : ChristianSchoolGapByCanon802p1 x)
++    (bishop : x.diocesanBishop) (gap : ¬ x.schoolsOfferingEducationImbuedWithChristianSpiritAvailable) :
++    x.bishopBoundToEnsureEstablishmentOfSuchSchools := rule bishop gap
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanChristianSchoolGapCase) (bishop : x.diocesanBishop)
++    (gap : ¬ x.schoolsOfferingEducationImbuedWithChristianSpiritAvailable)
++    (noDuty : ¬ x.bishopBoundToEnsureEstablishmentOfSuchSchools) : ¬ ChristianSchoolGapByCanon802p1 x :=
++  fun rule => noDuty (rule bishop gap)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanChristianSchoolGapCase) (available : x.schoolsOfferingEducationImbuedWithChristianSpiritAvailable) :
++    ChristianSchoolGapByCanon802p1 x := fun _ gap => False.elim (gap available)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanOtherSchoolsCase) (rule : DiocesanSchoolGapResponse x) (bishop : x.diocesanBishop)
++    (s : x.proposedSchool) (need : x.otherSchoolRequiredBySpecialNeeds s) (expedient : x.establishmentExpedient s) :
++    x.bishopBoundToProvideForEstablishment s := rule bishop s (Or.inr (Or.inr need)) expedient
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanOtherSchoolsCase) (bishop : x.diocesanBishop) (s : x.proposedSchool)
++    (technical : x.technicalSchool s) (expedient : x.establishmentExpedient s)
++    (noDuty : ¬ x.bishopBoundToProvideForEstablishment s) : ¬ DiocesanSchoolGapResponse x :=
++  fun rule => noDuty (rule bishop s (Or.inr (Or.inl technical)) expedient)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanOtherSchoolsCase) (none : ∀ s, ¬ x.establishmentExpedient s) :
++    DiocesanSchoolGapResponse x := fun _ s _ expedient => False.elim (none s expedient)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolClassificationCase)
++    (directed : x.directedByCompetentEcclesiasticalAuthority)
++    (_noPerson : ¬ x.directedByPublicEcclesiasticalJuridicPerson)
++    (_noWritten : ¬ x.recognizedAsCatholicByEcclesiasticalAuthorityInWrittenDocument) :
++    CatholicSchoolStatus x := Or.inl directed
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolClassificationCase) (directed : x.directedByPublicEcclesiasticalJuridicPerson) :
++    CatholicSchoolStatus x := Or.inr (Or.inl directed)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolClassificationCase) (written : x.recognizedAsCatholicByEcclesiasticalAuthorityInWrittenDocument)
++    (_noAuthorityDirection : ¬ x.directedByCompetentEcclesiasticalAuthority) :
++    CatholicSchoolStatus x := Or.inr (Or.inr written)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolClassificationCase) (noA : ¬ x.directedByCompetentEcclesiasticalAuthority)
++    (noP : ¬ x.directedByPublicEcclesiasticalJuridicPerson)
++    (noW : ¬ x.recognizedAsCatholicByEcclesiasticalAuthorityInWrittenDocument) : ¬ CatholicSchoolStatus x := by
++  intro status
++  rcases status with a | p | w
++  exact noA a
++  exact noP p
++  exact noW w
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolFormationCase) (rule : CatholicSchoolFormationByCanon803p2 x)
++    (status : CatholicSchoolStatus x.classification) (t : x.teacher) (teaches : x.teachesAtThisSchool t) :
++    x.teacherMustExcelInCorrectDoctrine t ∧ x.teacherMustExcelInIntegrityOfLife t :=
++  (rule status).2.2 t teaches
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolFormationCase) (status : CatholicSchoolStatus x.classification)
++    (t : x.teacher) (teaches : x.teachesAtThisSchool t) (noIntegrity : ¬ x.teacherMustExcelInIntegrityOfLife t) :
++    ¬ CatholicSchoolFormationByCanon803p2 x := fun rule => noIntegrity ((rule status).2.2 t teaches).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolFormationCase) (notSchool : ¬ CatholicSchoolStatus x.classification) :
++    CatholicSchoolFormationByCanon803p2 x := fun status => False.elim (notSchool status)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolNamingCase) (rule : CatholicSchoolTitleByCanon803p3 x)
++    (named : x.actuallyBearsNameCatholicSchool) : x.competentEcclesiasticalAuthorityConsentsToName := rule named
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolNamingCase) (_catholic : CatholicSchoolStatus x.classification)
++    (named : x.actuallyBearsNameCatholicSchool) (noConsent : ¬ x.competentEcclesiasticalAuthorityConsentsToName) :
++    ¬ CatholicSchoolTitleByCanon803p3 x := fun rule => noConsent (rule named)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolNamingCase) (_catholic : CatholicSchoolStatus x.classification)
++    (notNamed : ¬ x.actuallyBearsNameCatholicSchool) : CatholicSchoolTitleByCanon803p3 x :=
++  fun named => False.elim (notNamed named)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (rule : ReligiousInstructionAuthorityByCanon804p1 r)
++    (catholic : r.catholicReligiousInstructionOrEducation) (media : r.deliveredThroughInstrumentOfSocialCommunication) :
++    r.subjectToChurchAuthority ∧ r.conferenceCompetentAndChargedToIssueGeneralNorms ∧
++      r.diocesanBishopCompetentAndChargedToRegulate ∧ r.diocesanBishopCompetentAndChargedToOversee :=
++  rule catholic (Or.inr media)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (catholic : r.catholicReligiousInstructionOrEducation)
++    (school : r.school) (delivered : r.deliveredInThisSchool) (noOversight : ¬ r.diocesanBishopCompetentAndChargedToOversee) :
++    ¬ ReligiousInstructionAuthorityByCanon804p1 r :=
++  fun rule => noOversight (rule catholic (Or.inl ⟨school, delivered⟩)).2.2.2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (notCatholic : ¬ r.catholicReligiousInstructionOrEducation) :
++    ReligiousInstructionAuthorityByCanon804p1 r := fun catholic => False.elim (notCatholic catholic)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (rule : ReligionTeacherExcellenceByCanon804p2 r)
++    (ordinary : r.localOrdinary) (school : r.school) (_nonCatholic : r.schoolIsNonCatholic)
++    (designated : r.teacherDesignatedForCatholicReligionInstruction) :
++    r.ordinaryChargedToEnsureTeacherExcelsInCorrectDoctrine ∧
++      r.ordinaryChargedToEnsureTeacherExcelsInChristianLifeWitness ∧ r.ordinaryChargedToEnsureTeacherExcelsInPedagogicalSkill :=
++  rule ⟨ordinary,school,designated⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (ordinary : r.localOrdinary) (school : r.school)
++    (designated : r.teacherDesignatedForCatholicReligionInstruction)
++    (noPedagogy : ¬ r.ordinaryChargedToEnsureTeacherExcelsInPedagogicalSkill) :
++    ¬ ReligionTeacherExcellenceByCanon804p2 r := fun rule => noPedagogy (rule ⟨ordinary,school,designated⟩).2.2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (notDesignated : ¬ r.teacherDesignatedForCatholicReligionInstruction) :
++    ReligionTeacherExcellenceByCanon804p2 r := fun h => False.elim (notDesignated h.2.2)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (rule : LocalOrdinaryTeacherCompetenceByCanon805 r)
++    (ordinary : r.localOrdinary) (teacher : r.teacherOfReligionInOrdinaryDiocese)
++    (morals : r.reasonOfMoralsRequiresTeacherRemoval) : r.ordinaryHasCompetenceToRequireRemovalOfReligionTeacher :=
++  ((rule ⟨ordinary,teacher⟩).2.2 (Or.inr morals)).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (ordinary : r.localOrdinary) (teacher : r.teacherOfReligionInOrdinaryDiocese)
++    (religion : r.reasonOfReligionRequiresTeacherRemoval) (noRemoval : ¬ r.ordinaryHasRemovalCompetenceForReligionTeacher) :
++    ¬ LocalOrdinaryTeacherCompetenceByCanon805 r := fun rule => noRemoval ((rule ⟨ordinary,teacher⟩).2.2 (Or.inl religion)).1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (r : ReligiousInstructionCase) (appoint : r.ordinaryHasAppointmentCompetenceForReligionTeacher)
++    (approve : r.ordinaryHasApprovalCompetenceForReligionTeacher)
++    (noReligion : ¬ r.reasonOfReligionRequiresTeacherRemoval) (noMorals : ¬ r.reasonOfMoralsRequiresTeacherRemoval) :
++    LocalOrdinaryTeacherCompetenceByCanon805 r :=
++  fun _ => ⟨appoint, approve, fun reason => False.elim (reason.elim noReligion noMorals)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanCatholicSchoolSupervisionCase) (rule : DiocesanSchoolSupervisionByCanon806p1 x)
++    (scope : x.diocesanBishop ∧ CatholicSchoolStatus x.classification ∧ x.schoolInBishopTerritory)
++    (_founded : x.foundedByReligiousInstituteMembers) :
++    x.bishopHasRightToVisitThisSchool := (rule scope).2.1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanCatholicSchoolSupervisionCase) (scope : x.diocesanBishop ∧ CatholicSchoolStatus x.classification ∧ x.schoolInBishopTerritory)
++    (directed : x.directedByReligiousInstituteMembers) (n : x.prescript) (issued : x.issuedGeneralSchoolPrescriptByThisBishop n)
++    (noAutonomy : ¬ x.religiousDirectorsInternalSchoolAutonomyPreserved n) :
++    ¬ DiocesanSchoolSupervisionByCanon806p1 x := fun rule => noAutonomy (((rule scope).2.2.2 n issued).2 directed)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : DiocesanCatholicSchoolSupervisionCase) (outside : ¬ x.schoolInBishopTerritory) :
++    DiocesanSchoolSupervisionByCanon806p1 x := fun scope => False.elim (outside scope.2.2)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolAcademicQualityCase) (rule : CatholicSchoolAcademicQualityByCanon806p2 x)
++    (scope : CatholicSchoolStatus x.classification ∧ x.directorOfSchool)
++    (s : x.comparisonSchool) (regional : x.otherSchoolOfThisRegion s) :
++    x.directorChargedToEnsureInstructionAtLeastAsAcademicallyExcellent s := (rule scope).2 s regional
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolAcademicQualityCase) (scope : CatholicSchoolStatus x.classification ∧ x.directorOfSchool)
++    (s : x.comparisonSchool) (regional : x.otherSchoolOfThisRegion s)
++    (noParity : ¬ x.directorChargedToEnsureInstructionAtLeastAsAcademicallyExcellent s) :
++    ¬ CatholicSchoolAcademicQualityByCanon806p2 x := fun rule => noParity ((rule scope).2 s regional)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicSchoolAcademicQualityCase)
++    (watch : x.localOrdinaryChargedToWatchOverAcademicInstruction)
++    (none : ∀ s, ¬ x.otherSchoolOfThisRegion s) :
++    CatholicSchoolAcademicQualityByCanon806p2 x := fun _ => ⟨watch, fun s regional => False.elim (none s regional)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : EcclesialHigherEducationRight) (rule : EcclesialHigherEducationByCanon807 x) :
++    x.churchHasRightToErectUniversities ∧ x.churchHasRightToDirectUniversities := ⟨rule.1, rule.2.1⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : EcclesialHigherEducationRight) (noPromotion : ¬ x.universitiesAimAtFullerDevelopmentOfHumanPerson) :
++    ¬ EcclesialHigherEducationByCanon807 x := fun rule => noPromotion rule.2.2.2.1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : EcclesialHigherEducationRight) (erect : x.churchHasRightToErectUniversities)
++    (direct : x.churchHasRightToDirectUniversities) (culture : x.universitiesAimAtDeeperHumanCulture)
++    (person : x.universitiesAimAtFullerDevelopmentOfHumanPerson)
++    (teaching : x.universitiesAimAtFulfillingChurchTeachingFunction) : EcclesialHigherEducationByCanon807 x :=
++  ⟨erect,direct,culture,person,teaching⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityNamingCase) (rule : CatholicUniversityTitle u)
++    (name : u.actuallyBearsNameCatholicUniversity) : u.competentEcclesiasticalAuthorityConsentsToTitleOrName :=
++  rule (Or.inr name)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityNamingCase) (_catholic : u.inFactCatholicUniversity)
++    (title : u.actuallyBearsTitleCatholicUniversity) (noConsent : ¬ u.competentEcclesiasticalAuthorityConsentsToTitleOrName) :
++    ¬ CatholicUniversityTitle u := fun rule => noConsent (rule (Or.inl title))
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityNamingCase) (noTitle : ¬ u.actuallyBearsTitleCatholicUniversity)
++    (noName : ¬ u.actuallyBearsNameCatholicUniversity) : CatholicUniversityTitle u :=
++  fun named => False.elim (named.elim noTitle noName)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ConferenceHigherEducationProvisionCase) (rule : ConferenceCatholicUniversityProvision x)
++    (scope : x.conferenceOfBishops ∧ x.provisionPossible ∧ x.provisionExpedient)
++    (d : x.discipline) (within : x.disciplineInProvidedUniversitiesOrFaculties d) :
++    x.academicAutonomyOfDisciplineToBePreserved d ∧ x.researchAndTeachingToTakeAccountOfCatholicDoctrine d :=
++  ((rule scope).2.2 d within).2.2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ConferenceHigherEducationProvisionCase) (scope : x.conferenceOfBishops ∧ x.provisionPossible ∧ x.provisionExpedient)
++    (noDistribution : ¬ x.chargedToEnsureTheirSuitableDistributionInConferenceTerritory) :
++    ¬ ConferenceCatholicUniversityProvision x := fun rule => noDistribution (rule scope).2.1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : ConferenceHigherEducationProvisionCase) (notExpedient : ¬ x.provisionExpedient) :
++    ConferenceCatholicUniversityProvision x := fun scope => False.elim (notExpedient scope.2.2)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityGovernanceCase) (rule : CatholicUniversityGovernance u)
++    (scope : u.catholicUniversity ∧ u.authorityCompetentAccordingToStatutes) (t : u.teacher)
++    (incumbent : u.currentlyInTeachingOffice t) (noProbity : ¬ (u.currentQualifications t).probityOfLife) :
++    u.authorityChargedToEnsureRemovalWithStatutoryProcedure t :=
++  (rule scope).2.2.1 t incumbent (fun q => noProbity q.2.2.2)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityGovernanceCase) (scope : u.catholicUniversity ∧ u.authorityCompetentAccordingToStatutes)
++    (t : u.teacher) (removed : u.actualRemovalForQualificationDeficiency t) (noProcedure : ¬ u.statutoryRemovalProcedureObserved t) :
++    ¬ CatholicUniversityGovernance u := fun rule => noProcedure ((rule scope).2.2.2 t removed)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityGovernanceCase) (scope : u.catholicUniversity ∧ u.authorityCompetentAccordingToStatutes)
++    (t : u.teacher) (appointed : u.appointedByThisAuthorityAtIssue t)
++    (notQualified : ¬ (u.qualificationsAtAppointment t).scientificSuitability) :
++    ¬ CatholicUniversityGovernance u := fun rule => notQualified ((rule scope).2.1 t appointed).1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityGovernanceCase) (duty : u.authorityChargedToProvideQualifiedAppointments)
++    (noAppointments : ∀ t, ¬ u.appointedByThisAuthorityAtIssue t)
++    (allCurrentQualified : ∀ t, CatholicUniversityTeacherQualified (u.currentQualifications t))
++    (noRemoval : ∀ t, ¬ u.actualRemovalForQualificationDeficiency t) :
++    CatholicUniversityGovernance u :=
++  fun _ => ⟨duty, fun t appointed => False.elim (noAppointments t appointed),
++    fun t _ deficient => False.elim (deficient (allCurrentQualified t)),
++    fun t removed => False.elim (noRemoval t removed)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityDoctrinalOversightCase) (rule : BishopSupervisesCatholicUniversity u)
++    (scope : u.catholicUniversity) (a : u.authority) (conference : u.concernedConferenceOfBishops a) :
++    u.authorityHasRightToWatchForFaithfulCatholicDoctrineObservance a ∧
++    u.authorityHasDutyToWatchForFaithfulCatholicDoctrineObservance a := rule scope a (Or.inl conference)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityDoctrinalOversightCase) (scope : u.catholicUniversity)
++    (a : u.authority) (bishop : u.concernedDiocesanBishop a)
++    (noDuty : ¬ u.authorityHasDutyToWatchForFaithfulCatholicDoctrineObservance a) :
++    ¬ BishopSupervisesCatholicUniversity u := fun rule => noDuty (rule scope a (Or.inr bishop)).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityDoctrinalOversightCase)
++    (none : ∀ a, ¬ (u.concernedConferenceOfBishops a ∨ u.concernedDiocesanBishop a)) :
++    BishopSupervisesCatholicUniversity u := fun _ a concerned => False.elim (none a concerned)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityTheologyProvisionCase) (rule : HigherTheologicalFormation u)
++    (scope : u.catholicUniversity ∧ u.competentEcclesiasticalAuthority)
++    (unit : u.theologyUnit) (established : u.theologyUnitEstablishedAtUniversity unit) :
++    u.classesForLayStudentsAlsoToBeProvided unit := (rule scope).2 unit established
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityTheologyProvisionCase) (scope : u.catholicUniversity ∧ u.competentEcclesiasticalAuthority)
++    (unit : u.theologyUnit) (established : u.theologyUnitEstablishedAtUniversity unit)
++    (noLay : ¬ u.classesForLayStudentsAlsoToBeProvided unit) : ¬ HigherTheologicalFormation u :=
++  fun rule => noLay ((rule scope).2 unit established)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : CatholicUniversityTheologyProvisionCase) (chair : u.authorityChargedToEnsureAtLeastTheologyChair)
++    (none : ∀ unit, ¬ u.theologyUnitEstablishedAtUniversity unit) : HigherTheologicalFormation u :=
++  fun _ => ⟨Or.inr (Or.inr chair), fun unit established => False.elim (none unit established)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicUniversityTheologyLecturesCase) (rule : TheologyLecturesInCatholicUniversity x)
++    (u : x.university) (catholic : x.catholicUniversity u)
++    (q : x.theologicalQuestion) (connected : x.questionConnectedWithDisciplineOfUniversityFaculty u q) :
++    x.lecturesToTreatQuestionWithPriority u q := (rule u catholic).2 q connected
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicUniversityTheologyLecturesCase) (u : x.university) (catholic : x.catholicUniversity u)
++    (q : x.theologicalQuestion) (connected : x.questionConnectedWithDisciplineOfUniversityFaculty u q)
++    (noPriority : ¬ x.lecturesToTreatQuestionWithPriority u q) :
++    ¬ TheologyLecturesInCatholicUniversity x := fun rule => noPriority ((rule u catholic).2 q connected)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : CatholicUniversityTheologyLecturesCase) (lectures : ∀ u, x.lecturesToBeProvided u)
++    (none : ∀ u q, ¬ x.questionConnectedWithDisciplineOfUniversityFaculty u q) :
++    TheologyLecturesInCatholicUniversity x :=
++  fun u _ => ⟨lectures u, fun q connected => False.elim (none u q connected)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : TheologyTeacherMandateCase) (rule : TheologyTeacherMandate u)
++    (scope : u.instituteOfHigherStudies ∧ u.teachesTheologicalDisciplines) : u.hasMandateFromCompetentEcclesiasticalAuthority :=
++  rule scope
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : TheologyTeacherMandateCase) (scope : u.instituteOfHigherStudies ∧ u.teachesTheologicalDisciplines)
++    (noMandate : ¬ u.hasMandateFromCompetentEcclesiasticalAuthority) : ¬ TheologyTeacherMandate u :=
++  theology_teaching_without_mandate_fails u scope noMandate
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : TheologyTeacherMandateCase) (notTheology : ¬ u.teachesTheologicalDisciplines) :
++    TheologyTeacherMandate u := fun scope => False.elim (notTheology scope.2)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : TheologyTeacherMandateCase) (notHigher : ¬ u.instituteOfHigherStudies) :
++    TheologyTeacherMandate u := fun scope => False.elim (notHigher scope.1)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : StudentPastoralCareCase) (rule : StudentPastoralCare x) (bishop : x.diocesanBishop)
++    (u : x.university) (scope : x.universityWithinDiocesanPastoralScope u)
++    (_nonCatholic : x.nonCatholicUniversity u) : x.bishopChargedToEnsureCatholicUniversityCenter u :=
++  ((rule bishop).2.2 u scope).1
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : StudentPastoralCareCase) (bishop : x.diocesanBishop) (u : x.university)
++    (scope : x.universityWithinDiocesanPastoralScope u) (noSpiritual : ¬ x.centerPurposeToAssistYouthEspeciallySpiritually u) :
++    ¬ StudentPastoralCare x := fun rule => noSpiritual ((rule bishop).2.2 u scope).2.2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : StudentPastoralCareCase) (care : x.bishopChargedWithEarnestPastoralCareOfStudents)
++    (stable : x.bishopToProvideCareByStablePriestDesignation)
++    (none : ∀ u, ¬ x.universityWithinDiocesanPastoralScope u) : StudentPastoralCare x :=
++  fun _ => ⟨care, Or.inr stable, fun u scope => False.elim (none u scope)⟩
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : OtherHigherInstituteUniversityPrescriptCase) (rule : OtherHigherInstituteUniversityPrescriptsByCanon814 x)
++    (i : x.institute) (higher : x.otherInstituteOfHigherStudies i)
++    (n : x.prescript) (university : x.establishedPrescriptConcerningUniversities n) :
++    x.prescriptAppliesByEqualReasonToInstitute n i := rule i higher n university
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : OtherHigherInstituteUniversityPrescriptCase) (i : x.institute) (higher : x.otherInstituteOfHigherStudies i)
++    (n : x.prescript) (university : x.establishedPrescriptConcerningUniversities n)
++    (noApply : ¬ x.prescriptAppliesByEqualReasonToInstitute n i) :
++    ¬ OtherHigherInstituteUniversityPrescriptsByCanon814 x := fun rule => noApply (rule i higher n university)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (x : OtherHigherInstituteUniversityPrescriptCase) (none : ∀ n, ¬ x.establishedPrescriptConcerningUniversities n) :
++    OtherHigherInstituteUniversityPrescriptsByCanon814 x :=
++  fun _ _ n university => False.elim (none n university)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : EcclesiasticalUniversityPurposeCase) (rule : EcclesiasticalUniversityPurpose u)
++    (faculty : u.ecclesiasticalFaculty) (d : u.discipline) (connected : u.disciplineConnectedToSacred d) :
++    u.institutionAimsAtResearchingDiscipline d ∧ u.institutionAimsAtScientificallyInstructingStudentsInDiscipline d :=
++  (rule (Or.inr faculty)).2 d (Or.inr connected)
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : EcclesiasticalUniversityPurposeCase) (university : u.ecclesiasticalUniversity)
++    (d : u.discipline) (sacred : u.sacredDiscipline d)
++    (noScience : ¬ u.institutionAimsAtScientificallyInstructingStudentsInDiscipline d) :
++    ¬ EcclesiasticalUniversityPurpose u := fun rule => noScience ((rule (Or.inl university)).2 d (Or.inl sacred)).2
++
++open CanonLaw.Stage4.EducationAndPublication in
++example (u : EcclesiasticalUniversityPurposeCase) (noUniversity : ¬ u.ecclesiasticalUniversity)
++    (noFaculty : ¬ u.ecclesiasticalFaculty) : EcclesiasticalUniversityPurpose u :=
++  fun scope => False.elim (scope.elim noUniversity noFaculty)
+diff --git a/tests/fixtures/stage4_remediation_batch.lean b/tests/fixtures/stage4_remediation_batch.lean
+index e1f2c49..9c01b22 100644
+--- a/tests/fixtures/stage4_remediation_batch.lean
++++ b/tests/fixtures/stage4_remediation_batch.lean
+@@ -123,23 +123,26 @@ example (r : ReligiousApostolateRelations) (bishop : r.diocesanBishop)
+   canon683p1_eligible_work_is_within_bishops_visitation_faculty r bishop occasion eligible
+ 
+ example (r : ReligiousInstructionCase) (rule : ReligiousInstructionAuthorityByCanon804p1 r)
+-    (scope : (r.school /\ r.religionCourse) \/ r.religiousInstructionThroughSocialMedia) :
+-    r.ecclesiasticalAuthoritySupervisesContent /\ r.episcopalConferenceIssuesGeneralNorms /\
+-      r.diocesanBishopOrganizesAndOversees :=
+-  canon804p1_religious_instruction_under_ecclesial_control_and_norms r rule scope
++    (catholic : r.catholicReligiousInstructionOrEducation)
++    (scope : (r.school /\ r.deliveredInThisSchool) \/ r.deliveredThroughInstrumentOfSocialCommunication) :
++    r.subjectToChurchAuthority /\ r.conferenceCompetentAndChargedToIssueGeneralNorms /\
++      r.diocesanBishopCompetentAndChargedToRegulate /\ r.diocesanBishopCompetentAndChargedToOversee :=
++  canon804p1_religious_instruction_under_ecclesial_control_and_norms r rule catholic scope
+ 
+ example (r : ReligiousInstructionCase) (rule : ReligionTeacherExcellenceByCanon804p2 r)
+-    (nonCatholic : r.schoolIsNonCatholic) (school : r.school)
+-    (designated : r.teacherDesignatedForReligionInstruction) :
+-    r.ordinaryEnsuresTeacherExcellence /\ r.teacherHasCorrectDoctrine /\
+-      r.teacherWitnessesChristianLife /\ r.teacherHasPedagogicalSkill :=
+-  canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy r rule school designated
++    (_nonCatholic : r.schoolIsNonCatholic) (school : r.school) (ordinary : r.localOrdinary)
++    (designated : r.teacherDesignatedForCatholicReligionInstruction) :
++    r.ordinaryChargedToEnsureTeacherExcelsInCorrectDoctrine /\
++      r.ordinaryChargedToEnsureTeacherExcelsInChristianLifeWitness /\
++      r.ordinaryChargedToEnsureTeacherExcelsInPedagogicalSkill :=
++  canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy r rule ordinary school designated
+ 
+ example (r : ReligiousInstructionCase) (rule : LocalOrdinaryTeacherCompetenceByCanon805 r)
+-    (teacher : r.teacherOfReligionInOrdinaryDiocese) :
+-    r.ordinaryHasRightToAppointOrApproveReligionTeacher /\
+-      (r.religionOrMoralsRequireTeacherRemoval -> r.ordinaryHasRightToRemoveOrRequireRemoval) :=
+-  canon805_local_ordinary_has_appointment_and_removal_competence r rule teacher
++    (ordinary : r.localOrdinary) (teacher : r.teacherOfReligionInOrdinaryDiocese) :
++    r.ordinaryHasAppointmentCompetenceForReligionTeacher /\ r.ordinaryHasApprovalCompetenceForReligionTeacher /\
++      ((r.reasonOfReligionRequiresTeacherRemoval \/ r.reasonOfMoralsRequiresTeacherRemoval) ->
++        r.ordinaryHasRemovalCompetenceForReligionTeacher /\ r.ordinaryHasCompetenceToRequireRemovalOfReligionTeacher) :=
++  canon805_local_ordinary_has_appointment_and_removal_competence r rule ordinary teacher
+ 
+ example (c : ConfirmationDiscipline) (h : OutsideDioceseConfirmationByCanon886p2 c)
+     (outside : c.bishopAdministersConfirmationOutsideOwnDiocese) :
+diff --git a/tools/stage4_book3_coverage.py b/tools/stage4_book3_coverage.py
+index c9109d5..20e9292 100644
+--- a/tools/stage4_book3_coverage.py
++++ b/tools/stage4_book3_coverage.py
+@@ -170,55 +170,55 @@ DECLARATIONS = {
+     (785, "p1"): ["MissionCatechistServiceByCanon785p1", "canon785p1_mission_work_requires_catechists_with_qualifications_and_service"],
+     (785, "p2"): ["MissionCatechistFormation", "mission_catechist_requires_formation"],
+     (786, "main"): ["MissionaryActionImplantsChurch", "YoungChurchEstablishmentEndpoint", "mission_action_requires_unrooted_context_and_planting", "canon786_gospel_heralds_principal_until_young_church_self_evangelizes"],
+-    (787, "p1"): ["MissionDialogueAndInstruction", "missioner_initiates_sincere_dialogue"],
+-    (787, "p2"): ["MissionDialogueAndInstruction", "mission_instruction_is_conditioned_on_readiness_and_adaptation"],
+-    (788, "p1"): ["CatechumenateFormation", "catechumenate_model_requires_voluntary_intent_and_prior_stage"],
+-    (788, "p2"): ["CatechumenateFormation", "catechumenate_model_requires_voluntary_intent_and_prior_stage"],
+-    (788, "p3"): ["CatechumenateFormation", "catechumenate_stages_are_ordered_by_conference_statutes"],
++    (787, "p1"): ["MissionDialogueByCanon787p1", "missioner_initiates_sincere_dialogue"],
++    (787, "p2"): ["MissionDialogueAndInstruction", "canon787p2_mission_instruction_conditioned_on_judged_readiness_with_free_baptism_request_goal", "canon787p2_actual_admission_under_path_requires_free_request"],
++    (788, "p1"): ["AdmissionToCatechumenate", "CatechumenateAdmissionProcedureByCanon788p1", "canon788p1_manifested_intent_and_completed_stage_trigger_admission_duty", "canon788p1_actual_admission_entails_ceremony_and_register_duty", "catechumenate_entry_requires_manifested_intent", "no_admission_before_precatechumenate"],
++    (788, "p2"): ["CatechumenFormationByCanon788p2", "canon788p2_catechumen_formation_means_and_five_goals"],
++    (788, "p3"): ["CatechumenateStatutesByCanon788p3", "catechumenate_stages_are_ordered_by_conference_statutes"],
+     (789, "main"): ["NeophyteFormation", "neophyte_formation_includes_deeper_knowledge_and_baptismal_duties"],
+-    (790, "p1"): ["DiocesanMissionGovernance", "diocesan_mission_authority_coordinates_and_agrees_with_institutes"],
+-    (790, "p1i1"): ["DiocesanMissionGovernance", "diocesan_mission_authority_coordinates_and_agrees_with_institutes"],
+-    (790, "p1i2"): ["DiocesanMissionGovernance", "diocesan_mission_authority_coordinates_and_agrees_with_institutes"],
++    (790, "p1"): ["MissionTerritoryDiocesanBishopScope", "canon790p1_applies_to_diocesan_bishop_of_mission_territory"],
++    (790, "p1i1"): ["DiocesanMissionWorkByCanon790p1i1", "canon790p1i1_bishop_promotes_directs_coordinates_each_mission_undertaking"],
++    (790, "p1i2"): ["DiocesanMissionGovernance", "canon790p1i2_bishop_ensures_due_agreements_and_mission_serving_relations"],
+     (790, "p2"): ["MissionariesObserveDiocesanNorms", "mission_norms_bind_all_missionaries_in_scope"],
+-    (791, "main"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_annual_day_and_offering"],
+-    (791, "maini1"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_vocations_and_assigned_priest"],
+-    (791, "maini2"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_vocations_and_assigned_priest"],
+-    (791, "maini3"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_annual_day_and_offering"],
+-    (791, "maini4"): ["MissionPromotionInEachDiocese", "diocesan_mission_promotion_includes_annual_day_and_offering"],
+-    (792, "main"): ["ConferenceMissionInstituteProvision", "conference_mission_institute_serves_mission_territory_personnel"],
+-    (793, "p1"): ["ParentEducationRightAndDuty", "ParentalEducationGuarantee", "parental_choice_is_not_erased_by_catholic_school_preference"],
+-    (793, "p2"): ["ParentalEducationGuarantee", "parent_school_choice_is_an_express_education_guarantee"],
+-    (794, "p1"): ["EcclesialEducationProvision", "ecclesial_education_includes_integral_and_supernatural_ends"],
+-    (794, "p2"): ["EcclesialEducationProvision", "ecclesial_pastors_must_ensure_access_to_catholic_education"],
+-    (795, "main"): ["EcclesialEducationProvision", "ecclesial_education_includes_integral_and_supernatural_ends"],
++    (791, "main"): ["MissionaryCooperationPurposeByCanon791", "canon791_every_diocese_has_missionary_cooperation_purpose"],
++    (791, "maini1"): ["MissionVocationsByCanon791i1", "canon791i1_each_diocese_promotes_mission_vocations"],
++    (791, "maini2"): ["MissionPromotionPriestByCanon791i2", "canon791i2_designated_priest_promotes_missions_effectively_with_special_priority"],
++    (791, "maini3"): ["AnnualMissionDayByCanon791i3", "canon791i3_each_diocese_each_year_has_mission_day_duty"],
++    (791, "maini4"): ["AnnualMissionOfferingByCanon791i4", "canon791i4_each_diocese_pays_annual_suitable_offering_and_sends_to_holy_see", "mission_offering_is_not_satisfied_by_annual_day_alone"],
++    (792, "main"): ["ConferenceMissionReceptionByCanon792", "canon792_works_receive_workers_or_students_from_mission_lands"],
++    (793, "p1"): ["ParentEducationRightAndDuty", "canon793p1_parent_or_substitute_has_education_right_and_duty", "canon793p1_catholic_parent_has_right_and_duty_of_suitable_local_choice"],
++    (793, "p2"): ["ParentalCivilAssistanceByCanon793p2", "canon793p2_parent_has_right_to_needed_civil_assistance"],
++    (794, "p1"): ["EcclesialEducationMission", "canon794p1_church_has_special_education_right_and_duty", "canon794p1_divinely_entrusted_mission_assists_person_towards_christian_fullness"],
++    (794, "p2"): ["PastoralCatholicEducationByCanon794p2", "ecclesial_pastors_must_ensure_access_to_catholic_education"],
++    (795, "main"): ["IntegralEducationByCanon795", "canon795_education_has_integral_final_and_common_good_aims", "canon795_each_child_or_youth_has_six_development_aims"],
+     (796, "p1"): ["SchoolAidByCanon796", "school_is_formalized_as_aid_to_parental_education"],
+-    (796, "p2"): ["SchoolChoiceAndCooperation", "parent_cooperation_and_school_choice_are_both_retained"],
+-    (797, "main"): ["ParentalEducationGuarantee", "parental_choice_is_not_erased_by_catholic_school_preference", "parent_school_choice_is_an_express_education_guarantee"],
+-    (798, "main"): ["ParentPlacementByCanon798", "available_catholic_school_is_the_normative_placement", "unavailable_catholic_school_requires_suitable_alternative", "failure_to_enroll_when_catholic_school_is_available_violates_model"],
+-    (799, "main"): ["CivilEducationProtection", "civil_legislation_should_protect_christian_formation"],
+-    (800, "p1"): ["ChurchEstablishesSchools", "church_school_right_is_distinct_from_school_title"],
++    (796, "p2"): ["SchoolParentCooperationByCanon796p2", "canon796p2_parent_and_teacher_mutual_cooperation_and_willing_hearing", "canon796p2_establish_and_esteem_parent_associations_or_meetings"],
++    (797, "main"): ["ParentalEducationGuarantee", "parent_school_choice_is_an_express_education_guarantee", "canon797_faithful_seek_civil_recognition_support_and_distributive_justice"],
++    (798, "main"): ["ParentPlacementByCanon798", "canon798_ability_to_entrust_to_school_providing_catholic_education_triggers_duty", "canon798_inability_triggers_due_catholic_education_outside_school", "canon798_ability_without_placement_duty_fails_model"],
++    (799, "main"): ["CivilEducationProtection", "canon799_faithful_seek_school_religious_moral_education_respecting_parental_conscience"],
++    (800, "p1"): ["ChurchEstablishesSchools", "canon800p1_church_may_establish_and_direct_schools_of_each_discipline_kind_level"],
+     (800, "p2"): ["CatholicSchoolSupportByFaithful", "catholic_school_support_is_a_faithful_responsibility"],
+-    (801, "main"): ["ReligiousInstituteEducation", "religious_institute_education_mission_is_retained"],
+-    (802, "p1"): ["DiocesanSchoolGapResponse", "diocesan_gap_response_includes_christian_school"],
++    (801, "main"): ["ReligiousInstituteEducation", "religious_institute_education_mission_is_retained", "canon801_institute_school_establishment_requires_diocesan_bishop_consent"],
++    (802, "p1"): ["ChristianSchoolGapByCanon802p1", "diocesan_gap_response_includes_christian_school"],
+     (802, "p2"): ["DiocesanSchoolGapResponse", "diocesan_gap_response_includes_vocational_education"],
+-    (803, "p1"): ["CatholicSchoolStatus", "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"],
+-    (803, "p2"): ["CatholicSchoolStatus", "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"],
+-    (803, "p3"): ["CatholicSchoolTitlePermitted", "catholic_title_requires_competent_consent"],
++    (803, "p1"): ["CatholicSchoolStatus", "canon803p1_catholic_school_status_has_three_alternative_routes"],
++    (803, "p2"): ["CatholicSchoolFormationByCanon803p2", "canon803p2_catholic_school_formation_and_teacher_qualities"],
++    (803, "p3"): ["CatholicSchoolTitleByCanon803p3", "catholic_title_requires_competent_consent", "catholic_school_without_title_consent_is_not_modeled_as_named_catholic"],
+       (804, "p1"): ["ReligiousInstructionAuthorityByCanon804p1", "canon804p1_religious_instruction_under_ecclesial_control_and_norms"],
+       (804, "p2"): ["ReligionTeacherExcellenceByCanon804p2", "canon804p2_teacher_excellence_requires_doctrine_witness_and_pedagogy"],
+       (805, "main"): ["LocalOrdinaryTeacherCompetenceByCanon805", "canon805_local_ordinary_has_appointment_and_removal_competence"],
+-    (806, "p1"): ["DiocesanSchoolSupervisionSatisfied", "diocesan_school_supervision_has_oversight_and_teacher_approval"],
+-    (806, "p2"): ["CatholicSchoolStatus", "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"],
++    (806, "p1"): ["DiocesanSchoolSupervisionByCanon806p1", "canon806p1_bishop_has_oversight_visitation_and_general_prescript_competence", "canon806p1_prescripts_apply_to_religious_directed_schools_preserving_internal_autonomy"],
++    (806, "p2"): ["CatholicSchoolAcademicQualityByCanon806p2", "canon806p2_director_ensures_regional_academic_standard_under_ordinary_watchfulness"],
+     (807, "main"): ["EcclesialHigherEducationByCanon807", "ecclesial_university_right_has_church_mission_purpose"],
+     (808, "main"): ["CatholicUniversityTitle", "catholic_university_name_needs_consent"],
+-    (809, "main"): ["ConferenceCatholicUniversityProvision", "conference_promotes_catholic_universities"],
+-    (810, "p1"): ["CatholicUniversityGovernance", "catholic_university_governance_requires_qualified_teachers_and_authority"],
+-    (810, "p2"): ["BishopSupervisesCatholicUniversity", "bishops_have_oversight_of_catholic_universities"],
+-    (811, "p1"): ["HigherTheologicalFormation", "higher_theological_formation_includes_suitable_students"],
++    (809, "main"): ["ConferenceCatholicUniversityProvision", "conference_promotes_catholic_universities", "canon809_academic_autonomy_and_catholic_doctrine_in_research_and_teaching"],
++    (810, "p1"): ["CatholicUniversityTeacherQualified", "CatholicUniversityGovernance", "catholic_university_governance_requires_qualified_teachers_and_authority", "canon810p1_current_deficiency_requires_removal_observing_statutes", "canon810p1_actual_deficiency_removal_observes_statutory_procedure"],
++    (810, "p2"): ["BishopSupervisesCatholicUniversity", "canon810p2_concerned_conference_and_bishop_have_oversight_right_and_duty"],
++    (811, "p1"): ["HigherTheologicalFormation", "canon811p1_theology_unit_provision_includes_classes_for_lay_students"],
+     (811, "p2"): ["TheologyLecturesInCatholicUniversity", "theology_lectures_are_provided_in_catholic_universities"],
+     (812, "main"): ["TheologyTeacherMandate", "theology_teaching_without_mandate_fails"],
+-    (813, "main"): ["StudentPastoralCare", "ecclesial_student_pastoral_care_is_explicitly_modeled"],
+-    (814, "main"): ["OtherHigherInstituteRespectsParticularLaw", "other_higher_institute_applies_named_teaching_and_care_norms"],
++    (813, "main"): ["StudentPastoralCare", "ecclesial_student_pastoral_care_is_explicitly_modeled", "canon813_catholic_centers_in_all_universities_assist_youth_especially_spiritually"],
++    (814, "main"): ["OtherHigherInstituteUniversityPrescriptsByCanon814", "canon814_each_university_prescript_applies_by_equal_reason_to_other_higher_institutes"],
+     (815, "main"): ["EcclesiasticalUniversityPurpose", "ecclesiastical_higher_institute_has_both_named_purposes"],
+     (816, "p1"): ["EcclesiasticalUniversityValidlyErected", "unerected_institution_cannot_satisfy_ecclesiastical_university_model"],
+     (816, "p2"): ["EcclesiasticalUniversityFormationPlan", "ecclesiastical_university_statutes_and_program_need_see_approval"],
+@@ -596,7 +596,7 @@ Updated: 2026-12-19
+ ## Completed dependency-aware batches
+ 
+ - Canons 747–780: teaching authority, assent, preaching permissions, homily, catechesis, and pastoral responsibilities.
+-- Canons 781–792: missionary direction, sending, catechist formation, catechumenate, diocesan duties, and conference institutes.
++- Canons 781–792: missionary direction, sending, catechist formation, catechumenate, diocesan duties, and conference pastoral reception works.
+ - Canons 793–821: parental rights, Catholic schools, religious instruction, university governance, and ecclesiastical higher education.
+ - Canons 822–833: communications oversight, publication and re-edition gates, censor review, and profession of faith with office-specific venues.
+ 

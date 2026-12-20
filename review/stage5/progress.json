@@ -112809,7 +112809,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.mission_instruction_is_conditioned_on_readiness_and_adaptation"
+            "CanonLaw.Stage4.TeachingAuthority.canon787p2_actual_admission_under_path_requires_free_request",
+            "CanonLaw.Stage4.TeachingAuthority.canon787p2_mission_instruction_conditioned_on_judged_readiness_with_free_baptism_request_goal"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -112889,7 +112890,10 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.catechumenate_model_requires_voluntary_intent_and_prior_stage"
+            "CanonLaw.Stage4.TeachingAuthority.canon788p1_actual_admission_entails_ceremony_and_register_duty",
+            "CanonLaw.Stage4.TeachingAuthority.canon788p1_manifested_intent_and_completed_stage_trigger_admission_duty",
+            "CanonLaw.Stage4.TeachingAuthority.catechumenate_entry_requires_manifested_intent",
+            "CanonLaw.Stage4.TeachingAuthority.no_admission_before_precatechumenate"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -112950,7 +112954,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.catechumenate_model_requires_voluntary_intent_and_prior_stage"
+            "CanonLaw.Stage4.TeachingAuthority.canon788p2_catechumen_formation_means_and_five_goals"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113168,7 +113172,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+            "CanonLaw.Stage4.TeachingAuthority.canon790p1_applies_to_diocesan_bishop_of_mission_territory"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113230,7 +113234,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+            "CanonLaw.Stage4.TeachingAuthority.canon790p1i1_bishop_promotes_directs_coordinates_each_mission_undertaking"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113290,7 +113294,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+            "CanonLaw.Stage4.TeachingAuthority.canon790p1i2_bishop_ensures_due_agreements_and_mission_serving_relations"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113436,7 +113440,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.diocesan_mission_promotion_includes_annual_day_and_offering"
+            "CanonLaw.Stage4.TeachingAuthority.canon791_every_diocese_has_missionary_cooperation_purpose"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113496,7 +113500,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.diocesan_mission_promotion_includes_vocations_and_assigned_priest"
+            "CanonLaw.Stage4.TeachingAuthority.canon791i1_each_diocese_promotes_mission_vocations"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113556,7 +113560,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.diocesan_mission_promotion_includes_vocations_and_assigned_priest"
+            "CanonLaw.Stage4.TeachingAuthority.canon791i2_designated_priest_promotes_missions_effectively_with_special_priority"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113620,7 +113624,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.diocesan_mission_promotion_includes_annual_day_and_offering"
+            "CanonLaw.Stage4.TeachingAuthority.canon791i3_each_diocese_each_year_has_mission_day_duty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113681,7 +113685,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.diocesan_mission_promotion_includes_annual_day_and_offering"
+            "CanonLaw.Stage4.TeachingAuthority.canon791i4_each_diocese_pays_annual_suitable_offering_and_sends_to_holy_see",
+            "CanonLaw.Stage4.TeachingAuthority.mission_offering_is_not_satisfied_by_annual_day_alone"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113757,7 +113762,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/TeachingAuthority.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.TeachingAuthority.conference_mission_institute_serves_mission_territory_personnel"
+            "CanonLaw.Stage4.TeachingAuthority.canon792_works_receive_workers_or_students_from_mission_lands"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113836,7 +113841,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.parental_choice_is_not_erased_by_catholic_school_preference"
+            "CanonLaw.Stage4.EducationAndPublication.canon793p1_catholic_parent_has_right_and_duty_of_suitable_local_choice",
+            "CanonLaw.Stage4.EducationAndPublication.canon793p1_parent_or_substitute_has_education_right_and_duty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113897,7 +113903,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.parent_school_choice_is_an_express_education_guarantee"
+            "CanonLaw.Stage4.EducationAndPublication.canon793p2_parent_has_right_to_needed_civil_assistance"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -113973,7 +113979,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.ecclesial_education_includes_integral_and_supernatural_ends"
+            "CanonLaw.Stage4.EducationAndPublication.canon794p1_church_has_special_education_right_and_duty",
+            "CanonLaw.Stage4.EducationAndPublication.canon794p1_divinely_entrusted_mission_assists_person_towards_christian_fullness"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -114108,7 +114115,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.ecclesial_education_includes_integral_and_supernatural_ends"
+            "CanonLaw.Stage4.EducationAndPublication.canon795_each_child_or_youth_has_six_development_aims",
+            "CanonLaw.Stage4.EducationAndPublication.canon795_education_has_integral_final_and_common_good_aims"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -114243,7 +114251,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.parent_cooperation_and_school_choice_are_both_retained"
+            "CanonLaw.Stage4.EducationAndPublication.canon796p2_establish_and_esteem_parent_associations_or_meetings",
+            "CanonLaw.Stage4.EducationAndPublication.canon796p2_parent_and_teacher_mutual_cooperation_and_willing_hearing"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -114318,8 +114327,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.parent_school_choice_is_an_express_education_guarantee",
-            "CanonLaw.Stage4.EducationAndPublication.parental_choice_is_not_erased_by_catholic_school_preference"
+            "CanonLaw.Stage4.EducationAndPublication.canon797_faithful_seek_civil_recognition_support_and_distributive_justice",
+            "CanonLaw.Stage4.EducationAndPublication.parent_school_choice_is_an_express_education_guarantee"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -114394,9 +114403,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.available_catholic_school_is_the_normative_placement",
-            "CanonLaw.Stage4.EducationAndPublication.failure_to_enroll_when_catholic_school_is_available_violates_model",
-            "CanonLaw.Stage4.EducationAndPublication.unavailable_catholic_school_requires_suitable_alternative"
+            "CanonLaw.Stage4.EducationAndPublication.canon798_ability_to_entrust_to_school_providing_catholic_education_triggers_duty",
+            "CanonLaw.Stage4.EducationAndPublication.canon798_ability_without_placement_duty_fails_model",
+            "CanonLaw.Stage4.EducationAndPublication.canon798_inability_triggers_due_catholic_education_outside_school"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -114471,7 +114480,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.civil_legislation_should_protect_christian_formation"
+            "CanonLaw.Stage4.EducationAndPublication.canon799_faithful_seek_school_religious_moral_education_respecting_parental_conscience"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -114546,7 +114555,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.church_school_right_is_distinct_from_school_title"
+            "CanonLaw.Stage4.EducationAndPublication.canon800p1_church_may_establish_and_direct_schools_of_each_discipline_kind_level"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -114688,6 +114697,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.EducationAndPublication.canon801_institute_school_establishment_requires_diocesan_bishop_consent",
             "CanonLaw.Stage4.EducationAndPublication.religious_institute_education_mission_is_retained"
           ],
           "stage4_formalization_status": "complete",
@@ -114913,7 +114923,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+            "CanonLaw.Stage4.EducationAndPublication.canon803p1_catholic_school_status_has_three_alternative_routes"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -114973,7 +114983,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+            "CanonLaw.Stage4.EducationAndPublication.canon803p2_catholic_school_formation_and_teacher_qualities"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -115040,6 +115050,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.EducationAndPublication.catholic_school_without_title_consent_is_not_modeled_as_named_catholic",
             "CanonLaw.Stage4.EducationAndPublication.catholic_title_requires_competent_consent"
           ],
           "stage4_formalization_status": "complete",
@@ -115364,7 +115375,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.diocesan_school_supervision_has_oversight_and_teacher_approval"
+            "CanonLaw.Stage4.EducationAndPublication.canon806p1_bishop_has_oversight_visitation_and_general_prescript_competence",
+            "CanonLaw.Stage4.EducationAndPublication.canon806p1_prescripts_apply_to_religious_directed_schools_preserving_internal_autonomy"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -115433,7 +115445,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+            "CanonLaw.Stage4.EducationAndPublication.canon806p2_director_ensures_regional_academic_standard_under_ordinary_watchfulness"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -115677,6 +115689,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.EducationAndPublication.canon809_academic_autonomy_and_catholic_doctrine_in_research_and_teaching",
             "CanonLaw.Stage4.EducationAndPublication.conference_promotes_catholic_universities"
           ],
           "stage4_formalization_status": "complete",
@@ -115758,6 +115771,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.EducationAndPublication.canon810p1_actual_deficiency_removal_observes_statutory_procedure",
+            "CanonLaw.Stage4.EducationAndPublication.canon810p1_current_deficiency_requires_removal_observing_statutes",
             "CanonLaw.Stage4.EducationAndPublication.catholic_university_governance_requires_qualified_teachers_and_authority"
           ],
           "stage4_formalization_status": "complete",
@@ -115826,7 +115841,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.bishops_have_oversight_of_catholic_universities"
+            "CanonLaw.Stage4.EducationAndPublication.canon810p2_concerned_conference_and_bishop_have_oversight_right_and_duty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -115905,7 +115920,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.higher_theological_formation_includes_suitable_students"
+            "CanonLaw.Stage4.EducationAndPublication.canon811p1_theology_unit_provision_includes_classes_for_lay_students"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -116115,6 +116130,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.EducationAndPublication.canon813_catholic_centers_in_all_universities_assist_youth_especially_spiritually",
             "CanonLaw.Stage4.EducationAndPublication.ecclesial_student_pastoral_care_is_explicitly_modeled"
           ],
           "stage4_formalization_status": "complete",
@@ -116190,7 +116206,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/EducationAndPublication.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.EducationAndPublication.other_higher_institute_applies_named_teaching_and_care_norms"
+            "CanonLaw.Stage4.EducationAndPublication.canon814_each_university_prescript_applies_by_equal_reason_to_other_higher_institutes"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",

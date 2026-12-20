@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 156,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 223,
-    "distinct_theorems_mapped_to_source_witnesses": 198
+    "stage4_module_theorem_declarations": 243,
+    "distinct_theorems_mapped_to_source_witnesses": 225
   },
   "provisions": [
     {
@@ -4388,11 +4388,24 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "MissionDialogueAndInstruction",
+        "MissionDialogueByCanon787p1",
         "missioner_initiates_sincere_dialogue"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-787-P1",
+      "controlling_latin_text": "Missionarii, vitae ac verbi testimonio, dialogum sincerum cum non credentibus in Christum instituant, ut ipsis, ratione eorundem ingenio et culturae aptata, aperiantur viae quibus ad evangelicum nuntium cognoscendum adduci valeant.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 173,
+        "page_text_sha256": "95d7e2f09e955cf5fdcdfbc65fbced784d37003b54d75e4377538bc97212be60",
+        "start": 1736,
+        "end": 1967,
+        "clause_text_sha256": "3367580c53e8567d2c9ce44e420dde3f66a18ff0e63c2e3d91f255b8ec9574a8"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
         "missioner_initiates_sincere_dialogue"
       ]
@@ -4445,12 +4458,14 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "MissionDialogueAndInstruction",
-        "mission_instruction_is_conditioned_on_readiness_and_adaptation"
+        "canon787p2_mission_instruction_conditioned_on_judged_readiness_with_free_baptism_request_goal",
+        "canon787p2_actual_admission_under_path_requires_free_request"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "mission_instruction_is_conditioned_on_readiness_and_adaptation"
+        "canon787p2_mission_instruction_conditioned_on_judged_readiness_with_free_baptism_request_goal",
+        "canon787p2_actual_admission_under_path_requires_free_request"
       ]
     },
     {
@@ -4500,13 +4515,20 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "CatechumenateFormation",
-        "catechumenate_model_requires_voluntary_intent_and_prior_stage"
+        "AdmissionToCatechumenate",
+        "CatechumenateAdmissionProcedureByCanon788p1",
+        "canon788p1_manifested_intent_and_completed_stage_trigger_admission_duty",
+        "canon788p1_actual_admission_entails_ceremony_and_register_duty",
+        "catechumenate_entry_requires_manifested_intent",
+        "no_admission_before_precatechumenate"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "catechumenate_model_requires_voluntary_intent_and_prior_stage"
+        "canon788p1_manifested_intent_and_completed_stage_trigger_admission_duty",
+        "canon788p1_actual_admission_entails_ceremony_and_register_duty",
+        "catechumenate_entry_requires_manifested_intent",
+        "no_admission_before_precatechumenate"
       ]
     },
     {
@@ -4556,13 +4578,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "CatechumenateFormation",
-        "catechumenate_model_requires_voluntary_intent_and_prior_stage"
+        "CatechumenFormationByCanon788p2",
+        "canon788p2_catechumen_formation_means_and_five_goals"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "catechumenate_model_requires_voluntary_intent_and_prior_stage"
+        "canon788p2_catechumen_formation_means_and_five_goals"
       ]
     },
     {
@@ -4612,7 +4634,7 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "CatechumenateFormation",
+        "CatechumenateStatutesByCanon788p3",
         "catechumenate_stages_are_ordered_by_conference_statutes"
       ],
       "blocker": null,
@@ -4727,13 +4749,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "DiocesanMissionGovernance",
-        "diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+        "MissionTerritoryDiocesanBishopScope",
+        "canon790p1_applies_to_diocesan_bishop_of_mission_territory"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+        "canon790p1_applies_to_diocesan_bishop_of_mission_territory"
       ]
     },
     {
@@ -4783,13 +4805,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "DiocesanMissionGovernance",
-        "diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+        "DiocesanMissionWorkByCanon790p1i1",
+        "canon790p1i1_bishop_promotes_directs_coordinates_each_mission_undertaking"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+        "canon790p1i1_bishop_promotes_directs_coordinates_each_mission_undertaking"
       ]
     },
     {
@@ -4840,12 +4862,12 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "DiocesanMissionGovernance",
-        "diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+        "canon790p1i2_bishop_ensures_due_agreements_and_mission_serving_relations"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "diocesan_mission_authority_coordinates_and_agrees_with_institutes"
+        "canon790p1i2_bishop_ensures_due_agreements_and_mission_serving_relations"
       ]
     },
     {
@@ -4956,13 +4978,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "MissionPromotionInEachDiocese",
-        "diocesan_mission_promotion_includes_annual_day_and_offering"
+        "MissionaryCooperationPurposeByCanon791",
+        "canon791_every_diocese_has_missionary_cooperation_purpose"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "diocesan_mission_promotion_includes_annual_day_and_offering"
+        "canon791_every_diocese_has_missionary_cooperation_purpose"
       ]
     },
     {
@@ -5012,13 +5034,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "MissionPromotionInEachDiocese",
-        "diocesan_mission_promotion_includes_vocations_and_assigned_priest"
+        "MissionVocationsByCanon791i1",
+        "canon791i1_each_diocese_promotes_mission_vocations"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "diocesan_mission_promotion_includes_vocations_and_assigned_priest"
+        "canon791i1_each_diocese_promotes_mission_vocations"
       ]
     },
     {
@@ -5068,13 +5090,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "MissionPromotionInEachDiocese",
-        "diocesan_mission_promotion_includes_vocations_and_assigned_priest"
+        "MissionPromotionPriestByCanon791i2",
+        "canon791i2_designated_priest_promotes_missions_effectively_with_special_priority"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "diocesan_mission_promotion_includes_vocations_and_assigned_priest"
+        "canon791i2_designated_priest_promotes_missions_effectively_with_special_priority"
       ]
     },
     {
@@ -5124,13 +5146,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "MissionPromotionInEachDiocese",
-        "diocesan_mission_promotion_includes_annual_day_and_offering"
+        "AnnualMissionDayByCanon791i3",
+        "canon791i3_each_diocese_each_year_has_mission_day_duty"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "diocesan_mission_promotion_includes_annual_day_and_offering"
+        "canon791i3_each_diocese_each_year_has_mission_day_duty"
       ]
     },
     {
@@ -5180,13 +5202,15 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "MissionPromotionInEachDiocese",
-        "diocesan_mission_promotion_includes_annual_day_and_offering"
+        "AnnualMissionOfferingByCanon791i4",
+        "canon791i4_each_diocese_pays_annual_suitable_offering_and_sends_to_holy_see",
+        "mission_offering_is_not_satisfied_by_annual_day_alone"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "diocesan_mission_promotion_includes_annual_day_and_offering"
+        "canon791i4_each_diocese_pays_annual_suitable_offering_and_sends_to_holy_see",
+        "mission_offering_is_not_satisfied_by_annual_day_alone"
       ]
     },
     {
@@ -5236,13 +5260,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
-        "ConferenceMissionInstituteProvision",
-        "conference_mission_institute_serves_mission_territory_personnel"
+        "ConferenceMissionReceptionByCanon792",
+        "canon792_works_receive_workers_or_students_from_mission_lands"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "conference_mission_institute_serves_mission_territory_personnel"
+        "canon792_works_receive_workers_or_students_from_mission_lands"
       ]
     },
     {
@@ -5293,13 +5317,27 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "ParentEducationRightAndDuty",
-        "ParentalEducationGuarantee",
-        "parental_choice_is_not_erased_by_catholic_school_preference"
+        "canon793p1_parent_or_substitute_has_education_right_and_duty",
+        "canon793p1_catholic_parent_has_right_and_duty_of_suitable_local_choice"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-793-P1",
+      "controlling_latin_text": "Parentes, necnon qui eorum locum tenent, obligatione adstringuntur et iure gaudent prolem educandi; parentes catholici officium quoque et ius habent ea eligendi; media et instituta quibus, iuxta locorum adiuncta, catholicae filiorum educationi aptius prospicere queant.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 174,
+        "page_text_sha256": "96b30eafb2b157c8abf055577067a48d55fed25b0b198ca48c42d9f5f8dc8f54",
+        "start": 1646,
+        "end": 1915,
+        "clause_text_sha256": "aec030bc535ba9ae57bffd0351ad1f4868872d202dc8de85c9d170d924045f2e"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "parental_choice_is_not_erased_by_catholic_school_preference"
+        "canon793p1_parent_or_substitute_has_education_right_and_duty",
+        "canon793p1_catholic_parent_has_right_and_duty_of_suitable_local_choice"
       ]
     },
     {
@@ -5349,13 +5387,26 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ParentalEducationGuarantee",
-        "parent_school_choice_is_an_express_education_guarantee"
+        "ParentalCivilAssistanceByCanon793p2",
+        "canon793p2_parent_has_right_to_needed_civil_assistance"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-793-P2",
+      "controlling_latin_text": "Parentibus ius est etiam iis fruendi auxiliis a societate civili praestandis, quibus in catholica educatione filiorum procuranda indigeant.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 174,
+        "page_text_sha256": "96b30eafb2b157c8abf055577067a48d55fed25b0b198ca48c42d9f5f8dc8f54",
+        "start": 1921,
+        "end": 2060,
+        "clause_text_sha256": "73b54e737ed521ff428dc0d7480672fb699ae4eac3664b9720e6732ab1d0c2d6"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "parent_school_choice_is_an_express_education_guarantee"
+        "canon793p2_parent_has_right_to_needed_civil_assistance"
       ]
     },
     {
@@ -5405,13 +5456,15 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "EcclesialEducationProvision",
-        "ecclesial_education_includes_integral_and_supernatural_ends"
+        "EcclesialEducationMission",
+        "canon794p1_church_has_special_education_right_and_duty",
+        "canon794p1_divinely_entrusted_mission_assists_person_towards_christian_fullness"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "ecclesial_education_includes_integral_and_supernatural_ends"
+        "canon794p1_church_has_special_education_right_and_duty",
+        "canon794p1_divinely_entrusted_mission_assists_person_towards_christian_fullness"
       ]
     },
     {
@@ -5461,7 +5514,7 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "EcclesialEducationProvision",
+        "PastoralCatholicEducationByCanon794p2",
         "ecclesial_pastors_must_ensure_access_to_catholic_education"
       ],
       "blocker": null,
@@ -5517,13 +5570,15 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "EcclesialEducationProvision",
-        "ecclesial_education_includes_integral_and_supernatural_ends"
+        "IntegralEducationByCanon795",
+        "canon795_education_has_integral_final_and_common_good_aims",
+        "canon795_each_child_or_youth_has_six_development_aims"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "ecclesial_education_includes_integral_and_supernatural_ends"
+        "canon795_education_has_integral_final_and_common_good_aims",
+        "canon795_each_child_or_youth_has_six_development_aims"
       ]
     },
     {
@@ -5629,13 +5684,15 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "SchoolChoiceAndCooperation",
-        "parent_cooperation_and_school_choice_are_both_retained"
+        "SchoolParentCooperationByCanon796p2",
+        "canon796p2_parent_and_teacher_mutual_cooperation_and_willing_hearing",
+        "canon796p2_establish_and_esteem_parent_associations_or_meetings"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "parent_cooperation_and_school_choice_are_both_retained"
+        "canon796p2_parent_and_teacher_mutual_cooperation_and_willing_hearing",
+        "canon796p2_establish_and_esteem_parent_associations_or_meetings"
       ]
     },
     {
@@ -5686,14 +5743,27 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "ParentalEducationGuarantee",
-        "parental_choice_is_not_erased_by_catholic_school_preference",
-        "parent_school_choice_is_an_express_education_guarantee"
+        "parent_school_choice_is_an_express_education_guarantee",
+        "canon797_faithful_seek_civil_recognition_support_and_distributive_justice"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-797-MAIN",
+      "controlling_latin_text": "Parentes in scholis eligendis vera libertate gaudeant oportet ; quare christifideles solliciti esse debent ut societas civilis hanc libertatem parentibus agnoscat atque, servata iustitia distributiva, etiam subsidiis tueatur.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 175,
+        "page_text_sha256": "a5e084edf0be24c1c111a9201aadbf74f9731c895145a69c2902f9be09ff554a",
+        "start": 1214,
+        "end": 1439,
+        "clause_text_sha256": "a20b9c2bbf83b374e2e80045278f02b571c57ac00a43bab989b58774135388e8"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "parental_choice_is_not_erased_by_catholic_school_preference",
-        "parent_school_choice_is_an_express_education_guarantee"
+        "parent_school_choice_is_an_express_education_guarantee",
+        "canon797_faithful_seek_civil_recognition_support_and_distributive_justice"
       ]
     },
     {
@@ -5744,16 +5814,16 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "ParentPlacementByCanon798",
-        "available_catholic_school_is_the_normative_placement",
-        "unavailable_catholic_school_requires_suitable_alternative",
-        "failure_to_enroll_when_catholic_school_is_available_violates_model"
+        "canon798_ability_to_entrust_to_school_providing_catholic_education_triggers_duty",
+        "canon798_inability_triggers_due_catholic_education_outside_school",
+        "canon798_ability_without_placement_duty_fails_model"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "available_catholic_school_is_the_normative_placement",
-        "unavailable_catholic_school_requires_suitable_alternative",
-        "failure_to_enroll_when_catholic_school_is_available_violates_model"
+        "canon798_ability_to_entrust_to_school_providing_catholic_education_triggers_duty",
+        "canon798_inability_triggers_due_catholic_education_outside_school",
+        "canon798_ability_without_placement_duty_fails_model"
       ]
     },
     {
@@ -5804,12 +5874,12 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "CivilEducationProtection",
-        "civil_legislation_should_protect_christian_formation"
+        "canon799_faithful_seek_school_religious_moral_education_respecting_parental_conscience"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "civil_legislation_should_protect_christian_formation"
+        "canon799_faithful_seek_school_religious_moral_education_respecting_parental_conscience"
       ]
     },
     {
@@ -5860,12 +5930,12 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "ChurchEstablishesSchools",
-        "church_school_right_is_distinct_from_school_title"
+        "canon800p1_church_may_establish_and_direct_schools_of_each_discipline_kind_level"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "church_school_right_is_distinct_from_school_title"
+        "canon800p1_church_may_establish_and_direct_schools_of_each_discipline_kind_level"
       ]
     },
     {
@@ -5972,12 +6042,14 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "ReligiousInstituteEducation",
-        "religious_institute_education_mission_is_retained"
+        "religious_institute_education_mission_is_retained",
+        "canon801_institute_school_establishment_requires_diocesan_bishop_consent"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "religious_institute_education_mission_is_retained"
+        "religious_institute_education_mission_is_retained",
+        "canon801_institute_school_establishment_requires_diocesan_bishop_consent"
       ]
     },
     {
@@ -6027,7 +6099,7 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "DiocesanSchoolGapResponse",
+        "ChristianSchoolGapByCanon802p1",
         "diocesan_gap_response_includes_christian_school"
       ],
       "blocker": null,
@@ -6140,12 +6212,12 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "CatholicSchoolStatus",
-        "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+        "canon803p1_catholic_school_status_has_three_alternative_routes"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+        "canon803p1_catholic_school_status_has_three_alternative_routes"
       ]
     },
     {
@@ -6195,13 +6267,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "CatholicSchoolStatus",
-        "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+        "CatholicSchoolFormationByCanon803p2",
+        "canon803p2_catholic_school_formation_and_teacher_qualities"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+        "canon803p2_catholic_school_formation_and_teacher_qualities"
       ]
     },
     {
@@ -6251,13 +6323,15 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "CatholicSchoolTitlePermitted",
-        "catholic_title_requires_competent_consent"
+        "CatholicSchoolTitleByCanon803p3",
+        "catholic_title_requires_competent_consent",
+        "catholic_school_without_title_consent_is_not_modeled_as_named_catholic"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "catholic_title_requires_competent_consent"
+        "catholic_title_requires_competent_consent",
+        "catholic_school_without_title_consent_is_not_modeled_as_named_catholic"
       ]
     },
     {
@@ -6475,13 +6549,28 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "DiocesanSchoolSupervisionSatisfied",
-        "diocesan_school_supervision_has_oversight_and_teacher_approval"
+        "DiocesanSchoolSupervisionByCanon806p1",
+        "canon806p1_bishop_has_oversight_visitation_and_general_prescript_competence",
+        "canon806p1_prescripts_apply_to_religious_directed_schools_preserving_internal_autonomy"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-806-P1",
+      "controlling_latin_text": "Episcopo dioecesano competit ius invigilandi et invisendi scholas catholicas in suo territorio sitas, eas etiam quae ab institutorum religiosorum sodalibus conditae sint aut dirigantur ; eidem item competit praescripta edere quae ad generalem attinent ordinationem scholarum catholicarum : quae praescripta valent de scholis quoque quae ab iisdem sodalibus diriguntur, salva quidem eorundem quoad internum earum scholarum moderamen autonomia.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 176,
+        "page_text_sha256": "1d9da7fd08a4e1af01cd765d9590ecfcf99c35ceada9062d36e0cdae2baae38a",
+        "start": 1826,
+        "end": 2268,
+        "clause_text_sha256": "3169bdd6265fa30420d9c3c59e81a592ffaad465ce0aeda218c00ab670e5176d"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "diocesan_school_supervision_has_oversight_and_teacher_approval"
+        "canon806p1_bishop_has_oversight_visitation_and_general_prescript_competence",
+        "canon806p1_prescripts_apply_to_religious_directed_schools_preserving_internal_autonomy"
       ]
     },
     {
@@ -6531,13 +6620,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "CatholicSchoolStatus",
-        "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+        "CatholicSchoolAcademicQualityByCanon806p2",
+        "canon806p2_director_ensures_regional_academic_standard_under_ordinary_watchfulness"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "catholic_school_definition_requires_juridic_person_and_doctrinal_basis"
+        "canon806p2_director_ensures_regional_academic_standard_under_ordinary_watchfulness"
       ]
     },
     {
@@ -6700,12 +6789,14 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "ConferenceCatholicUniversityProvision",
-        "conference_promotes_catholic_universities"
+        "conference_promotes_catholic_universities",
+        "canon809_academic_autonomy_and_catholic_doctrine_in_research_and_teaching"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "conference_promotes_catholic_universities"
+        "conference_promotes_catholic_universities",
+        "canon809_academic_autonomy_and_catholic_doctrine_in_research_and_teaching"
       ]
     },
     {
@@ -6755,13 +6846,18 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
+        "CatholicUniversityTeacherQualified",
         "CatholicUniversityGovernance",
-        "catholic_university_governance_requires_qualified_teachers_and_authority"
+        "catholic_university_governance_requires_qualified_teachers_and_authority",
+        "canon810p1_current_deficiency_requires_removal_observing_statutes",
+        "canon810p1_actual_deficiency_removal_observes_statutory_procedure"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "catholic_university_governance_requires_qualified_teachers_and_authority"
+        "catholic_university_governance_requires_qualified_teachers_and_authority",
+        "canon810p1_current_deficiency_requires_removal_observing_statutes",
+        "canon810p1_actual_deficiency_removal_observes_statutory_procedure"
       ]
     },
     {
@@ -6812,12 +6908,12 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "BishopSupervisesCatholicUniversity",
-        "bishops_have_oversight_of_catholic_universities"
+        "canon810p2_concerned_conference_and_bishop_have_oversight_right_and_duty"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "bishops_have_oversight_of_catholic_universities"
+        "canon810p2_concerned_conference_and_bishop_have_oversight_right_and_duty"
       ]
     },
     {
@@ -6868,12 +6964,12 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "HigherTheologicalFormation",
-        "higher_theological_formation_includes_suitable_students"
+        "canon811p1_theology_unit_provision_includes_classes_for_lay_students"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "higher_theological_formation_includes_suitable_students"
+        "canon811p1_theology_unit_provision_includes_classes_for_lay_students"
       ]
     },
     {
@@ -6928,6 +7024,19 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-811-P2",
+      "controlling_latin_text": "In singulis universitatibus catholicis lectiones habeantur, in quibus eae praecipue tractentur quaestiones theologicae, quae cum disciplinis earundem facultatum sunt conexae.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 177,
+        "page_text_sha256": "cd7c826520d11aa24a513d34baca7d6a75a1a1f34c751beb12b641022bf15d9f",
+        "start": 1489,
+        "end": 1663,
+        "clause_text_sha256": "18d6f784dfdf1423a4aefc66d6f38190c9e19614038523cf3960c2f208d56919"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
         "theology_lectures_are_provided_in_catholic_universities"
       ]
@@ -7036,12 +7145,27 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "StudentPastoralCare",
-        "ecclesial_student_pastoral_care_is_explicitly_modeled"
+        "ecclesial_student_pastoral_care_is_explicitly_modeled",
+        "canon813_catholic_centers_in_all_universities_assist_youth_especially_spiritually"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-813-MAIN",
+      "controlling_latin_text": "Episcopus dioecesanus impensam habeat curam pastoralem studentium, etiam per paroeciae erectionem, vel saltem per sacerdotes ad hoc stabiliter deputatos, et provideat ut apud universitates, etiam non catholicas, centra habeantur universitaria catholica, quae iuventuti adiutorio sint, praesertim spirituali.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 177,
+        "page_text_sha256": "cd7c826520d11aa24a513d34baca7d6a75a1a1f34c751beb12b641022bf15d9f",
+        "start": 1836,
+        "end": 2143,
+        "clause_text_sha256": "e5f27d5a4ab6296392dedab9405548fd5bceac1998740af051e70f237fb20e2b"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "ecclesial_student_pastoral_care_is_explicitly_modeled"
+        "ecclesial_student_pastoral_care_is_explicitly_modeled",
+        "canon813_catholic_centers_in_all_universities_assist_youth_especially_spiritually"
       ]
     },
     {
@@ -7091,13 +7215,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "OtherHigherInstituteRespectsParticularLaw",
-        "other_higher_institute_applies_named_teaching_and_care_norms"
+        "OtherHigherInstituteUniversityPrescriptsByCanon814",
+        "canon814_each_university_prescript_applies_by_equal_reason_to_other_higher_institutes"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "other_higher_institute_applies_named_teaching_and_care_norms"
+        "canon814_each_university_prescript_applies_by_equal_reason_to_other_higher_institutes"
       ]
     },
     {
