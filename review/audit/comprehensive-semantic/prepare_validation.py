@@ -36,7 +36,9 @@ def main():
             row["stable_id"] = raw.get("stable_id") or f"CIC:{raw['canon']}:{raw['clause']}@reconciled"
             if row["stable_id"].endswith("@reconciled"):
                 archive_source = archive[(int(row["canon"]), row["clause"])]
-                for field in ("latin_text", "english_text", "latin_source_span", "english_source_span"):
+                for field in ("latin_text", "english_text", "latin_source_span", "english_source_span",
+                              "source_witness", "translation_witness", "raw_latin_text",
+                              "controlling_latin_text", "controlling_source_witness"):
                     if field not in row:
                         row[field] = archive_source.get(field)
             coverage.append(row)
@@ -50,7 +52,7 @@ def main():
             "stable_id", "canon", "clause", "latin_text", "english_text", "version_track",
             "source_witness", "source_provenance", "translation_witness", "source_transcription_status",
             "english_language_status", "alignment_status", "latin_source_span", "english_source_span",
-            "source_correction_id", "source_anomaly",
+            "source_correction_id", "source_anomaly", "raw_latin_text",
             "controlling_latin_text", "controlling_source_witness",
         )}
 
@@ -88,6 +90,9 @@ def main():
                            "text": "\n".join(lines[begin:end]), "axiom_dependencies": row.get("axiom_dependencies")})
         return result
 
+    stage5_records = {provision["stable_id"]: provision
+                      for record in load(ROOT / "review/stage5/progress.json")["records"]
+                      for provision in record["provisions"]}
     output = []
     for stage in (4, 5, 7, 8):
         block = manifest[f"stage{stage}"]
@@ -105,6 +110,8 @@ def main():
             elif stage == 5:
                 packet["source"] = exact_source(row["stable_id"], row["canon"], row["provision"])
                 packet["canon_context"] = [source(r) for r in by_canon[row["canon"]]]
+                packet["stage5_record"] = stage5_records[row["stable_id"]]
+                packet["implementation"] = snippets(packet["stage5_record"].get("stage4_theorems") or [])
             elif stage == 7:
                 packet["source"] = [source(r) for r in by_canon[row["source_canon"]]]
                 packet["target"] = [source(r) for r in by_canon[row["target_canon"]]]

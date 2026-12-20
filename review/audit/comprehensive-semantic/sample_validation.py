@@ -6,6 +6,7 @@ import importlib.util
 import json
 import random
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -32,6 +33,50 @@ def import_sampler():
     return module
 
 
+def stage4_frame(base):
+    """Use rebuilt version-specific witnesses, filling only reconciled Book I rows."""
+    archive = {(int(c["id"]), p["id"]): p for c in base.read_json(
+        "data/processed/reconciled-candidate-inventory.json")["canons"] for p in c["clauses"]}
+    rows = []
+    for book in range(1, 8):
+        relative = "review/stage4/coverage.json" if book == 1 else f"review/stage4/book{book}-coverage.json"
+        for raw in base.read_json(relative)["provisions"]:
+            if raw.get("source_scope_status") == "heading_context_only":
+                continue
+            row = dict(raw, book=book, audit_id=base.stable_stage4_id(raw, book))
+            if book == 1 and not raw.get("stable_id"):
+                source = archive[(int(raw["canon"]), raw["clause"])]
+                row = {**source, **row}
+            # Historical and amended rows retain their own text and translation
+            # status. Never borrow an archive-page translation for those rows.
+            rows.append(row)
+    if len({row["audit_id"] for row in rows}) != len(rows):
+        raise ValueError("Stage 4 sampling frame has duplicate identities")
+    return rows
+
+
+def stage4_risk(row):
+    """Use the original post-remediation risk cues on the actual source witness."""
+    text = " ".join(str(row.get(key) or "") for key in ("latin_text", "english_text", "text")).lower()
+    tests = [
+        ("exception_or_dispensation", ("nisi", "praeter", "except", "dispensat", "salvo", "unless"), 6),
+        ("deadline_or_time", ("intra", "infra", "ante", "post", "tempore", "dies", "within", "before", "after", "deadline"), 4),
+        ("quantifier", ("omnis", "omnes", "quicumque", "quisque", "nullus", "all", "every", "whoever"), 4),
+        ("necessary_or_sufficient", ("necess", "requiritur", "tantum", "dummodo", "condition", "only if", "provided that"), 4),
+        ("legislative_revision", ("registered_amendment", "2021_replacement", "2022", "2023", "amendment"), 5),
+    ]
+    points, cues = 0, []
+    for name, words, weight in tests:
+        if any(word in text for word in words) or (name == "legislative_revision" and
+                "amendment" in str(row.get("version_track", "")).lower()):
+            points += weight
+            cues.append(name)
+    if row["book"] in (6, 7):
+        points += 2
+        cues.append("Book_VI_or_VII")
+    return points, cues
+
+
 def main():
     summary = load(HERE / "summary.json")
     if summary["individually_compile_verified_receipts"] != summary["inventory_total"]:
@@ -47,19 +92,20 @@ def main():
         raise FileExistsError("Preserve the existing final sample manifest")
     sampler = import_sampler()
     base = sampler.load_baseline_helpers()
-    original_read = base.read_json
-
-    def operative_coverage(relative):
-        data = original_read(relative)
-        if str(relative).startswith("review/stage4/") and str(relative).endswith("coverage.json"):
-            data = dict(data)
-            data["provisions"] = [row for row in data["provisions"] if row.get("source_scope_status") != "heading_context_only"]
-        return data
-
-    base.read_json = operative_coverage
+    base.read_json = lambda relative: load(ROOT / relative)
     rng = random.Random(SEED)
-    s4r, s4high50, _, s4stats = sampler.sample_stage4(base, rng)
+    frame = stage4_frame(base)
+    complete = [row for row in frame if row.get("mathematical_formalization") in
+                ("complete", "complete_relative_to_local_witness")]
+    s4r = [dict(row, selection_category="random") for row in sampler.draw(complete, 100, rng)]
+    random_ids = {row["audit_id"] for row in s4r}
+    risk_pool = [row for row in complete if row["audit_id"] not in random_ids]
+    high50, risk_count = sampler.weighted_high_risk(risk_pool, 50, stage4_risk, rng)
+    s4high50 = [dict(row, selection_category="high_risk") for row in high50]
     s4h = s4high50[:30]
+    s4stats = {"full_operative_population": len(frame), "full_complete_population": len(complete),
+               "high_risk_candidates_after_random": risk_count,
+               "per_book_complete": dict(Counter(str(row["book"]) for row in complete))}
     selected = {row["audit_id"] for row in s4r + s4h}
     corrected = set()
     for worker in range(1, 4):
@@ -67,20 +113,11 @@ def main():
             row = json.loads(line)
             if row["corrected"]:
                 corrected.add(row["stable_id"])
-    inventory = {(int(c["id"]), p["id"]): p for c in base.read_json("data/processed/reconciled-candidate-inventory.json")["canons"] for p in c["clauses"]}
     repaired_pool = []
-    for book in range(1, 8):
-        relative = "review/stage4/coverage.json" if book == 1 else f"review/stage4/book{book}-coverage.json"
-        for raw in base.read_json(relative)["provisions"]:
-            stable = raw.get("stable_id") or f"CIC:{raw['canon']}:{raw['clause']}@reconciled"
-            audit_id = base.stable_stage4_id(raw, book)
-            if stable not in corrected or audit_id in selected:
-                continue
-            row = dict(raw, audit_id=audit_id, book=book, selection_category="recently_remediated")
-            if not row.get("latin_text"):
-                source = inventory[(int(row["canon"]), row["clause"])]
-                row.update(latin_text=source.get("latin_text"), english_text=source.get("english_text"))
-            repaired_pool.append(row)
+    for row in frame:
+        stable = row.get("stable_id") or f"CIC:{row['canon']}:{row['clause']}@reconciled"
+        if stable in corrected and row["audit_id"] not in selected:
+            repaired_pool.append(dict(row, selection_category="recently_remediated"))
     s4recent = sampler.draw(repaired_pool, min(20, len(repaired_pool)), rng)
     used = selected | {row["audit_id"] for row in s4recent}
     fallback = [row for row in s4high50 if row["audit_id"] not in used][:20-len(s4recent)]
