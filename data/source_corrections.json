@@ -505,6 +505,32 @@
         "end": 1176,
         "clause_text_sha256": "dbe5e893c750f375be851447a2ea8cb6f5be4518d82efbda3d34ab0518a6c944"
       }
+    },
+    {
+      "id": "WEB-119-MAINI1",
+      "canon": "119",
+      "provision": "maini1",
+      "language": "latin",
+      "observed": "suffra giorumpartem",
+      "editorial_reading": "suffragiorum partem",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 17, PDF page index 47",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered Vatican AAS OCR-retypeset page 47 (printed page 17) clearly reads suffragiorum partem across the printed line break; the pinned English confirms comparative vote count. Physical original and individual legal applicability remain pending. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "si agatur de electionibus, id vim habet iuris, quod, praesente quidem maiore parte eorum qui convocari debent, placuerit parti absolute maiori eorum qui sunt praesentes; post duo inefficacia scrutinia, suffragatio fiat super duobus candidatis qui maiorem suffragiorum partem obtinuerint, vel, si sunt plures, super duobus aetate senioribus; post tertium scrutinium, si paritas maneat, ille electus habeatur qui senior sit aetate;",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 47,
+        "page_text_sha256": "03c0ef329ece33660da676263ccfedf62cab2d277c478819d9e818046997893d",
+        "start": 1922,
+        "end": 2351,
+        "clause_text_sha256": "c4111d1f2c16bffe8f36df8937822e0b2c4efc7d7f36ae639d1658bd0e9893fa"
+      }
     }
   ],
   "official_errata_witnesses": [
