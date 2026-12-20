@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "scope": "Individually collated authentic-interpretation source evidence. These records preserve historical source text and mapped formal consequences; they do not establish law-in-force dates or present case applicability.",
+  "source_proposal_path": "review/audit/comprehensive-semantic/worker-2/supplemental-interpretation-source-proposals.json",
+  "effects": [
+    {
+      "id": "authentic_interpretation_684p3_1987",
+      "effect_kind": "authentic_interpretation",
+      "related_cic_canons": [
+        684
+      ],
+      "textual_replacement": false,
+      "summary": "Temporary as well as perpetual professed religious included in canon 684(3) scope.",
+      "source_witnesses": [
+        {
+          "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can684-par3.html",
+          "cache_path": "data/raw/instruments/interpretation_684_1987.html",
+          "source_sha256": "782f6cea6a41a8afdb62d5faa383754c48ed1169b790f90ffc785fd68f8cbd95",
+          "coordinates": {
+            "coordinate": "normalized_page_text",
+            "page_text_sha256": "9419e3a5826aaec6a1d90a550dee787ff84931f0225b74ff256036f2357e5c60",
+            "start": 338,
+            "end": 951,
+            "slice_text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando propositis in plenario coetu die 29 aprilis 1987 dubiis, quae sequuntur, respondendum esse censuerunt ut infra: I D. « Utrum verbo ‘religiosus’, de quo in can. 684, § 3, intelligatur tantum religiosus a votis perpetuis an etiam religiosus a votis temporariis ». R. Negative ad primum, affirmative ad secundum. Summus Pontifex Ioannes Paulus Il in Audientia die 20 iunii 1987 infrascripto impertita, de supradicta decisione certior factus, eam publicari iussit. Rosalius Iosephus Card. Castillo Lara Praeses Iulianus Herranz a Secretis",
+            "slice_sha256": "392c7b5e2aabc0b34999c9d253f47167a68431302a8947282c485a9bdeac4ee8"
+          }
+        },
+        {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+          "cache_path": "data/raw/instruments/aas_79_1987.pdf",
+          "source_sha256": "d5339d1b303917be678ad65bf44d738cb625d9a03bfaa5973b44e25dd9c3dc4d",
+          "coordinates": {
+            "coordinate": "normalized_pdf_page_text",
+            "page_index": 1248,
+            "printed_page": 1249,
+            "normalization": "PyMuPDF get_text() then whitespace collapse",
+            "page_text_sha256": "cc347ac910a5afe9bd103a6327c543b3395bbb1162781f167ef283dfbb4043e7",
+            "slices": [
+              {
+                "start": 141,
+                "end": 533,
+                "slice_text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando propositis in plenario coetu die 29 aprilis 1987 dubiis, quae sequuntur, respondendum esse censuerunt ut infra : I D. « Utrum verbo « religiosus », de quo in can. 684 § 3, intelligatur tantum religiosus a votis perpetuis an etiam religiosus a votis tempo- rariis ». R. Negative ad primum, affirmative ad secundum.",
+                "slice_sha256": "b6bdfab2c71a751497a1827a8c8ae82400e11988c2665ba0b9378c7fc9fd27c3"
+              },
+              {
+                "start": 946,
+                "end": 1187,
+                "slice_text": "Summus Pontifex Ioannes Paulus II in Audientia die 20 iunii 1987 infrascripto impertita, de supradicta decisione certior factus, eam pubblicari iussit. ROSALIUS IOSEPHUS Card. CASTILLO LARA, Praeses 81 - A. A. S. Iulianus Herranz, a Secretis",
+                "slice_sha256": "69c31a8bd4fe45e90391b9abc265a7762784c3534a036f0af056243ea88d2a4a"
+              }
+            ]
+          },
+          "publication_context": {
+            "issue_pdf_index": 1136,
+            "date_as_issue_header": "1987-09-03",
+            "issue_header_excerpt": "An. et vol. LXXIX 3 Septembris 1987 N. 9 ACTA APOSTOLICAE SEDIS Directio: Palazzo Apostolico - Città",
+            "issue_page_sha256": "62561ae54c8b4973251f3cc7afb79c6ed08b8d86f38b5afeed60c77c305614df"
+          },
+          "rendered_visual": "aas-79-interpretation-page.png"
+        }
+      ],
+      "proposed_stage4_declarations": [
+        "AutonomousMonasteryTransferScopeByCanon684p3",
+        "autonomous_monastery_transfer_scope_includes_temporary_and_perpetual_profession"
+      ],
+      "law_in_force_certified": false,
+      "review_limits": "Actual monastery status, transfer consents, proper law, later special legislation and authenticity/effective application require individual review; no new frozen identity.",
+      "anchor_stable_id": "CIC:684:p3@archive-be259afe3e25"
+    },
+    {
+      "id": "authentic_interpretation_religious_bishop_voice_1986",
+      "effect_kind": "authentic_interpretation",
+      "related_cic_canons": [
+        705
+      ],
+      "textual_replacement": false,
+      "summary": "Religious bishop has neither active nor passive voice in own institute.",
+      "source_witnesses": [
+        {
+          "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann705-707.html",
+          "cache_path": "data/raw/instruments/interpretation_705_707_1986_1988.html",
+          "source_sha256": "6e6086cef3c688e984a0ed5d7aeeac0667e8f251be31e7a3209af1232b371b11",
+          "coordinates": {
+            "coordinate": "normalized_page_text",
+            "page_text_sha256": "30c5b02c91a13be1b34ffafc56e0d9a4ce0e79103ede8e5b62a37ddebae40751",
+            "start": 347,
+            "end": 870,
+            "slice_text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando propositis in plenario coetu diei 29 aprilis 1986 quae sequuntur dubiis, respondendum esse censuerunt ut infra: I D. Utrum Episcopus religiosus gaudeat in proprio instituto voce activa et passiva. R. Negative. Summus Pontifex Ioannes Paulus II in Audientia die 17 maii 1986 infrascripto concessa, de omnibus supradictis decisionibus certior factus, eas publicari iussit. Rosalius Iosephus Card. Castillo Lara Praeses Iulianus Herranz a Secretis",
+            "slice_sha256": "42e12ed677a116b6b71ead6e8991afe64f14b5a29e7530a1dd311d406f41d7dd"
+          }
+        },
+        {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+          "cache_path": "data/raw/instruments/aas_78_1986.pdf",
+          "source_sha256": "29eb6e4016c8bb60de550d7e0f363377e3c5ea0dead56849fd8082b569b20cae",
+          "coordinates": {
+            "coordinate": "normalized_pdf_page_text",
+            "page_index": 1323,
+            "printed_page": 1324,
+            "normalization": "PyMuPDF get_text() then whitespace collapse",
+            "page_text_sha256": "d7ffa5bef1413a98b27c706d4b3828f24aeec9be5f04ea95840e8abe47ea4dfa",
+            "slices": [
+              {
+                "start": 53,
+                "end": 272,
+                "slice_text": "Denique, propositis in plenario coetu diei 29 aprilis 1986 quae sequuntur dubiis, respondendum esse censuerunt ut infra : I D. Utrum Episcopus religiosus gaudeat in proprio instituto voce activa et passiva. R. Negative.",
+                "slice_sha256": "80e59ea6c6d238c7a1966386029fb9b9afbf751470cd0d0d0e7e1583baaeab50"
+              },
+              {
+                "start": 582,
+                "end": 818,
+                "slice_text": "Summus Pontifex Ioannes Paulus II in Audientia die 11 maii 1986 infrascripto concessa, de omnibus supradictis decisionibus certior factus, eas publicari iussit. ROSALIUS IOSEPHUS Card. CASTILLO LARA, Praeses Iulianus Herranz, a Secretis",
+                "slice_sha256": "64378c04985ed0a2f93292265c0a0c8173110da6e833e864088c8feb01a676a2"
+              }
+            ]
+          },
+          "publication_context": {
+            "issue_pdf_index": 1208,
+            "date_as_issue_header": "1986-12-04",
+            "issue_header_excerpt": "An. et vol. LXXVm 4 Decembris 1986 N. 12 ACTA APOSTOLICAE SEDIS C O M M E N T A R I U M O F F I C I ",
+            "issue_page_sha256": "2c9ee9ec248cd362f6396f6ea00ff724117ab4db70ae38c5907e055033672ea3"
+          },
+          "rendered_visual": "aas-78-interpretation-page.png"
+        }
+      ],
+      "proposed_stage4_declarations": [
+        "ReligiousBishopVoiceByAuthenticInterpretation1986",
+        "religious_bishop_lacks_active_and_passive_voice_in_own_institute"
+      ],
+      "law_in_force_certified": false,
+      "source_discrepancy": "Rendered AAS p1324 clearly states audience 11 May 1986; Dicastery HTML and compilation state 17 May. Preserve both witnesses, no resolution of audience date inferred. Printed AAS issue header 4 December is publication evidence only.",
+      "review_limits": "The source concerns the religious bishop's voice in his own institute, not every Church vote or office. No current applicability certified.",
+      "anchor_stable_id": "CIC:705:main@archive-be259afe3e25"
+    },
+    {
+      "id": "authentic_interpretation_rota_religious_auditors_1988",
+      "effect_kind": "authentic_interpretation",
+      "related_cic_canons": [
+        705
+      ],
+      "textual_replacement": false,
+      "summary": "Appointment as Roman Rota prelate auditor does not exempt a religious by analogy to religious bishops from religious ordinary or obligations arising from profession; reserve matters pertaining to exercise of own office.",
+      "source_witnesses": [
+        {
+          "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann705-707.html",
+          "cache_path": "data/raw/instruments/interpretation_705_707_1986_1988.html",
+          "source_sha256": "6e6086cef3c688e984a0ed5d7aeeac0667e8f251be31e7a3209af1232b371b11",
+          "coordinates": {
+            "coordinate": "normalized_page_text",
+            "page_text_sha256": "30c5b02c91a13be1b34ffafc56e0d9a4ce0e79103ede8e5b62a37ddebae40751",
+            "start": 871,
+            "end": 1627,
+            "slice_text": "(cf. AAS , LXXX, 1988, 1818-1819) Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando propositis in plenario coetu diei 19 Ianuarii 1988 dubiis, quae sequuntur, respondendum esse censuerunt ut infra: II D. Utrum religiosi, Romanae Rotae Praelati Auditores nominati, exempti habendi sint ab Ordinario religioso et ab obligationibus, quae e professione religiosa promanant, ad instar religiosorum ad Episcopatum evectorum. R. Negative ad utrumque, salvis iis quae ad exercitium proprii officii spectant. Summus Pontifex Ioannes Paulus II in Audientia die 23 Maii 1988 infrascripto impertita, de supradictis decisionibus certior factus, eas publicari iussit. Rosalius Iosephus Card. Castillo Lara Praeses Iulianus Herranz a Secretis",
+            "slice_sha256": "61110e0942011f4d9819835e80d08e6533853b17415cb9e3aafbf0af9260f8a7"
+          }
+        },
+        {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+          "cache_path": "data/raw/instruments/aas_80_1988.pdf",
+          "source_sha256": "796d9f2f2d1c76c845244ff83ffed2409f8064b9e7dfdd37bcc402782c1f024e",
+          "coordinates": {
+            "coordinate": "normalized_pdf_page_text",
+            "page_index": 1818,
+            "printed_page": 1819,
+            "normalization": "PyMuPDF get_text() then whitespace collapse",
+            "page_text_sha256": "10a1d6237e03f377c54ce0e554fa12f17257e32581b2c60bc7de12448c72a208",
+            "slices": [
+              {
+                "start": 23,
+                "end": 325,
+                "slice_text": "2 D. Utrum religiosi, Romanae Rotae Praelati Auditores nominati, exempti habendi sint ab Ordinario religioso et ab obligationibus, quae e professione religiosa promanant, ad instar religiosorum ad Epi­ scopatum evectorum. R. Negative ad utrumque, salvis iis quae ad exercitium proprii officii spectant.",
+                "slice_sha256": "c3b63fc5a6ccd11a6a26099511975acdca306cfd071a2fa036d80e18a5a8aab8"
+              },
+              {
+                "start": 326,
+                "end": 557,
+                "slice_text": "Summus Pontifex Ioannes Paulus II in Audientia die 23 Maii 1988 infrascripto impertita, de supradictis decisionibus certipr factus, eas publicari iussit. ROSALIUS I. Card. CASTILLO LARA, Praesens Iulianus Herranz Casado, a Secretis",
+                "slice_sha256": "153653ffec54f00164c6bd9db8095b84d20c25b4c6a1e002180a8b4584f3e549"
+              }
+            ]
+          },
+          "publication_context": {
+            "issue_pdf_index": 1638,
+            "date_as_issue_header": "1988-12-12",
+            "issue_header_excerpt": "An. et vol. LXXX 12 Decembris 1988 N. 13 ACTA APOSTOLICAE SEDIS C O M M E N T A R I U M O F F I C I ",
+            "issue_page_sha256": "63ad2945d41af2e8320c8f24e6da625e08f72be81c5d8a48cb56192a5f1e927f"
+          },
+          "rendered_visual": "aas-80-interpretation-page.png",
+          "additional_page_context": {
+            "page_index": 1817,
+            "printed_page": 1818,
+            "page_text_sha256": "61ff35c99aed337a7f1251c6241ec162650483b95e57ddcef1f281219e6dee92",
+            "start": 982,
+            "end": 1178,
+            "slice_text": "II Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando propositis in plenario coetu diei 19 Ianuarii 1988 dubiis, quae sequuntur, respondendum esse censuerunt ut infra :",
+            "slice_sha256": "6d18676b1d92ca981bcecf00db4097a900ab7aabfc27f72471cecb7f56381fea"
+          }
+        }
+      ],
+      "proposed_stage4_declarations": [
+        "RotaReligiousAuditorExemptionByAuthenticInterpretation1988",
+        "rota_religious_auditor_has_no_automatic_analogous_exemption"
+      ],
+      "law_in_force_certified": false,
+      "review_limits": "No inference that independent exemption is impossible or that office-related matters are automatically all exempt; applicable office and other law externally assessed.",
+      "anchor_stable_id": "CIC:705:main@archive-be259afe3e25"
+    },
+    {
+      "id": "authentic_interpretation_700_1986_historical",
+      "effect_kind": "authentic_interpretation_historical",
+      "related_cic_canons": [
+        700
+      ],
+      "textual_replacement": false,
+      "summary": "Historical original 1983 confirmation-based canon 700: Supreme moderator's dismissal decree notified after Apostolic See confirmation, and competent recipient of suspensive recourse is confirming Congregation for Religious and Secular Institutes rather than Signatura. Original text itself also allowed confirmation by specified diocesan bishop in diocesan-right institutes; the response specifically concerns Apostolic See confirmation and receiver identified as confirming Congregation.",
+      "source_witnesses": [
+        {
+          "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can700.html",
+          "cache_path": "data/raw/instruments/interpretation_700_1986.html",
+          "source_sha256": "c49c7702bd89287cfbb14cfc6177232ae96869d2d460a48e230578c60e1b74a2",
+          "coordinates": {
+            "coordinate": "normalized_page_text",
+            "page_text_sha256": "ac662f6e94eb69e95888754b911ac3770a58103dab8d5d41297bb2e21ea9c851",
+            "start": 306,
+            "end": 1243,
+            "slice_text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando propositis in plenario Coetu diei 21 martii 1986, quae sequuntur dubiis, respondendum esse censuerunt ut infra: I D. Utrum decretum dimissionis iuxta can. 700 CIC a Moderatore supremo prolatum dimisso notificandum sit ante Sanctae Sedis confirmationem, aut post eiusdem confirmationem. R. Negative ad primam partem; affirmative ad alteram. II D. Utrum auctoritas competens ad recipiendum recursum in suspensivo contra sodalis dimissionem sit Congregatio pro Religiosis et Institutis Saecularibus, quae decretum confirmavit, aut Supremum Signaturae Apostolicae Tribunal. R. Affirmative ad primam partem; negative ad alteram. Summus Pontifex Ioannes Paulus II in Audientia die 17 maii 1986 infrascripto concessa, de omnibus supradictis decisionibus certior factus, eas publicari iussit. Rosalius Iosephus Card. Castillo Lara Praeses Iulianus Herranz a Secretis",
+            "slice_sha256": "6957d0a989109adda121e5a8295e69e520ed7cf551c3ff0ad1c18acef16ee699"
+          }
+        },
+        {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+          "cache_path": "data/raw/instruments/aas_78_1986.pdf",
+          "source_sha256": "29eb6e4016c8bb60de550d7e0f363377e3c5ea0dead56849fd8082b569b20cae",
+          "coordinates": {
+            "coordinate": "normalized_pdf_page_text",
+            "page_index": 1322,
+            "printed_page": 1323,
+            "normalization": "PyMuPDF get_text() then whitespace collapse",
+            "page_text_sha256": "430ed5ab97bb7f16d47f98f3ec0dd03b68f0438165732a86941b50ad15b601f2",
+            "slices": [
+              {
+                "start": 670,
+                "end": 1303,
+                "slice_text": "Item, propositis in plenario coetu diei 21 martii 1986, quae sequuntur dubiis, respondendum esse censuerunt ut infra : I D. Utrum decretum dimissionis iuxta can. 700 CIC a Moderatore supremo prolatum dimisso notificandum sit ante Sanctae Sedis confirmationem, aut post eiusdem confirmationem. R. Negative ad primam partem; affirmative ad alteram. I I D. Utrum auctoritas competens ad recipiendum recursum in suspen- sivo contra sodalis dimissionem sit Congregatio pro Religiosis et Institutis Saecularibus, quae decretum confirmavit, aut Supremum Signaturae Apostolicae Tribunal. R. Affirmative ad primam partem; negative ad alteram.",
+                "slice_sha256": "dde886ffbeba2da5e792067a3592feae3038f84ff5b9ec6610ead75360187173"
+              }
+            ]
+          },
+          "publication_context": {
+            "issue_pdf_index": 1208,
+            "date_as_issue_header": "1986-12-04",
+            "issue_header_excerpt": "An. et vol. LXXVm 4 Decembris 1986 N. 12 ACTA APOSTOLICAE SEDIS C O M M E N T A R I U M O F F I C I ",
+            "issue_page_sha256": "2c9ee9ec248cd362f6396f6ea00ff724117ab4db70ae38c5907e055033672ea3"
+          },
+          "rendered_visual": "c700-authentic-1986-visual.png"
+        }
+      ],
+      "proposed_stage4_declarations": [],
+      "law_in_force_certified": false,
+      "related_1986_audience_date_source_discrepancy": "Same shared approval line on p1324 as 705-707 response: original AAS says 11 May, Dicastery and 2002 compiled 17 May. Actual audience date unresolved; use neither as effective-date premise.",
+      "original_statutory_witness": {
+        "status": "1983_original_not_in_frozen_stage4_version_inventory",
+        "note": "Original 1983 text requires confirmation by Holy See (or specified diocesan bishop), ten-day recourse, suspensive effect. It differs materially from later notification effect and thirty-day term. Exact original not assigned a frozen version identity.",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "printed_page": 129,
+        "pdf_page_index": 159,
+        "page_sha256_normalized": "35bee3769049fd67e7a2e69e857004f2f2ac6e3e3e1a0afa4ba87ff06decc87d",
+        "span": [
+          1992,
+          2444
+        ],
+        "clause_sha256": "375896bc9be166e9462ea8fdccb7e3cc9536200a13c9ac434bc8bd2330383c70",
+        "visual_evidence": "c700-1983-original-visual.png"
+      },
+      "applicability_limit": "The frozen c700 archive identity carries 2023 wording, separately registered 2022 and 2023 texts omit prior confirmation and change the recourse wording and timing; there is no frozen 1983 original provision identity. This historical response must not be applied to those revised versions merely through their number. No actual legal effect date asserted.",
+      "status": "Historical supplemental evidence only, no current primary identity, request coordinator source-registry disposition rather than applying old confirmation rule to later versions.",
+      "current_applicability": "not_established_no_1983_provision_version_in_frozen_inventory",
+      "anchor_stable_id": null
+    }
+  ]
+}

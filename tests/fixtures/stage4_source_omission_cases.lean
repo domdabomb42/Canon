@@ -344,7 +344,7 @@ example (c : CompetenceConflictByCanon1445p1i4)
 example : signaturaCompetenceConflictByCanon1445p1i4 .other = false := by rfl
 
 example (c : NovitiateAdmission) (h : InvalidAdmissionByCanon643p1 c)
-    (bondOrIncorporation : c.boundByOtherConsecratedBond ∨ c.incorporatedInSocietyOfApostolicLife)
+    (bondOrIncorporation : c.boundBySacredBondToConsecratedLifeInstitute ∨ c.incorporatedInSocietyOfApostolicLife)
     (notTransfer : ¬ c.transferExceptionUnderCanon684) : ¬ c.validlyAdmitted :=
   canon643p1i3_sacred_bond_or_society_incorporation_respects_canon684 c h
     bondOrIncorporation notTransfer

@@ -1,0 +1,8 @@
+import CanonLaw.Stage4.ReligiousFormationAndProfession
+import CanonLaw.Stage4.ReligiousGovernanceAndTransfer
+import CanonLaw.Stage4.SecularInstitutesAndSocieties
+
+#print axioms CanonLaw.Stage4.ReligiousFormationAndProfession.NovitiateValidity.assessedAbsenceDaysForMakeup
+#print axioms CanonLaw.Stage4.ReligiousGovernanceAndTransfer.AutonomousMonasteryTransfer.transferSubjectIsReligious
+#print axioms CanonLaw.Stage4.SecularInstitutesAndSocieties.SecularInstituteFormation.candidateOfAgeOfMajority
+#print axioms CanonLaw.Stage4.SecularInstitutesAndSocieties.SecularInstituteFormation.temporaryIncorporationAtLeastFiveYears

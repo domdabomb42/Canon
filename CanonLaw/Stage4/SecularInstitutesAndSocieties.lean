@@ -9,119 +9,202 @@ apostolic life have their own incorporation and governance without importing
 religious vows as a defining condition. -/
 namespace CanonLaw.Stage4.SecularInstitutesAndSocieties
 
+inductive CanonicalLayClericalCondition
+  | lay
+  | clerical
+  deriving DecidableEq
+
 structure SecularInstituteMember where
   consecratedBySacredBond : Prop
+  membersInstituteIsInstituteOfConsecratedLife : Prop
+  memberIsChristianFaithful : Prop
   livesInWorld : Prop
-  canonicalConditionUnchanged : Prop
+  canonicalConditionBeforeConsecration : CanonicalLayClericalCondition
+  canonicalConditionResultingFromConsecrationAlone : CanonicalLayClericalCondition
+  prescriptsForInstitutesOfConsecratedLifeObserved : Prop
   layMember : Prop
   clericalMember : Prop
   evangelizesFromWorld : Prop
   strivesForPerfectionOfCharity : Prop
-  sanctifiesWorldFromWithin : Prop
-  expressesConsecrationInApostolicActivity : Prop
-  imbuesTemporalRealityWithGospel : Prop
-  strengthensAndBuildsBodyOfChrist : Prop
+  seeksToContributeToSanctificationOfWorldEspeciallyFromWithin : Prop
+  expressesOwnConsecrationInApostolicActivity : Prop
+  exercisesOwnConsecrationInApostolicActivity : Prop
+  strivesLikeLeavenToImbueAllThingsWithGospelSpirit : Prop
+  strivesForStrengtheningOfBodyOfChrist : Prop
+  strivesForGrowthOfBodyOfChrist : Prop
   properConstitutionsObserved : Prop
   clericIncardinatedInDiocese : Prop
+  diocesanIncardinatedMemberSubjectToOwnDiocesanBishop : Prop
+  mattersRegardingConsecratedLifeInOwnInstitutePreserved : Prop
   clericIncardinatedInInstitute : Prop
-  incardinationExceptionByConstitutions : Prop
-  definitivelyIncorporated : Prop
-  supremeModerator : Prop
+  incardinationInInstituteByApostolicSeeGrantUnderCanon266p3 : Prop
+  clericAssignedToProperInstituteWorks : Prop
+  clericAssignedToInstituteGovernance : Prop
+  clericSubjectToBishopLikeReligious : Prop
+  definitivelyIncorporatedInInstituteAtDesignation : Prop
+  designatedAsSupremeModerator : Prop
   activeParticipationInInstitute : Prop
-  unityAndFraternalCommunion : Prop
+  participationInInstituteAccordingToProperLaw : Prop
   secularDepartureIndultGranted : Prop
   incorporatedInSecularInstitute : Prop
   secularBondsAndRightsCease : Prop
 
 def SecularInstituteByCanon710 (m : SecularInstituteMember) : Prop :=
-  m.consecratedBySacredBond ∧ m.livesInWorld ∧ m.strivesForPerfectionOfCharity ∧
-    m.sanctifiesWorldFromWithin
+  m.incorporatedInSecularInstitute →
+    m.membersInstituteIsInstituteOfConsecratedLife ∧ m.memberIsChristianFaithful ∧
+    m.livesInWorld ∧ m.strivesForPerfectionOfCharity ∧
+    m.seeksToContributeToSanctificationOfWorldEspeciallyFromWithin
 
 def CanonicalConditionByCanon711 (m : SecularInstituteMember) : Prop :=
-  m.canonicalConditionUnchanged
+  m.incorporatedInSecularInstitute ∧ m.consecratedBySacredBond →
+    m.canonicalConditionResultingFromConsecrationAlone = m.canonicalConditionBeforeConsecration ∧
+    m.prescriptsForInstitutesOfConsecratedLifeObserved
 
 def SecularApostolateByCanon713 (m : SecularInstituteMember) : Prop :=
-  m.expressesConsecrationInApostolicActivity ∧ m.imbuesTemporalRealityWithGospel ∧
-    m.strengthensAndBuildsBodyOfChrist
+  m.incorporatedInSecularInstitute →
+    m.expressesOwnConsecrationInApostolicActivity ∧ m.exercisesOwnConsecrationInApostolicActivity ∧
+    m.strivesLikeLeavenToImbueAllThingsWithGospelSpirit ∧
+    m.strivesForStrengtheningOfBodyOfChrist ∧ m.strivesForGrowthOfBodyOfChrist
 
 def SecularLifeByCanon714 (m : SecularInstituteMember) : Prop :=
   m.livesInWorld ∧ m.properConstitutionsObserved
 
 def ClericalMemberAttachmentByCanon715p1 (m : SecularInstituteMember) : Prop :=
-  m.clericalMember → m.clericIncardinatedInDiocese
+  m.clericalMember ∧ m.clericIncardinatedInDiocese →
+    m.diocesanIncardinatedMemberSubjectToOwnDiocesanBishop ∧
+    m.mattersRegardingConsecratedLifeInOwnInstitutePreserved
 
 def InstituteIncardinationRouteByCanon715p2 (m : SecularInstituteMember) : Prop :=
-  (m.clericalMember ∧ m.incardinationExceptionByConstitutions) → m.clericIncardinatedInInstitute
+  m.clericalMember ∧ m.clericIncardinatedInInstitute ∧
+    m.incardinationInInstituteByApostolicSeeGrantUnderCanon266p3
 
 def SecularModeratorEligibilityByCanon717p2 (m : SecularInstituteMember) : Prop :=
-  m.supremeModerator → m.definitivelyIncorporated
+  m.designatedAsSupremeModerator → m.definitivelyIncorporatedInInstituteAtDesignation
 
-def SecularMemberParticipationByCanon716 (m : SecularInstituteMember) : Prop :=
-  m.activeParticipationInInstitute ∧ m.unityAndFraternalCommunion
+def SecularMemberParticipationByCanon716p1 (m : SecularInstituteMember) : Prop :=
+  m.incorporatedInSecularInstitute →
+    m.activeParticipationInInstitute ∧ m.participationInInstituteAccordingToProperLaw
+
+structure SecularMemberCommunion (Member : Type) where
+  membersOfSameSecularInstitute : Member → Member → Prop
+  preserveCommunionWithOneAnother : Member → Member → Prop
+  solicitouslyCareForUnityOfSpirit : Member → Member → Prop
+  solicitouslyCareForGenuineFraternity : Member → Member → Prop
+
+def SecularMemberCommunionByCanon716p2 {Member : Type} (s : SecularMemberCommunion Member) : Prop :=
+  ∀ first second, s.membersOfSameSecularInstitute first second →
+    s.preserveCommunionWithOneAnother first second ∧
+    s.solicitouslyCareForUnityOfSpirit first second ∧
+    s.solicitouslyCareForGenuineFraternity first second
 
 def SecularDepartureEffectsByCanon728 (m : SecularInstituteMember) : Prop :=
   (m.secularDepartureIndultGranted ∧ m.incorporatedInSecularInstitute) → m.secularBondsAndRightsCease
 
-theorem secular_member_remains_in_world_without_canonical_state_change
-    (m : SecularInstituteMember) (h : CanonicalConditionByCanon711 m) :
-    m.canonicalConditionUnchanged := h
+theorem canon711_consecration_alone_preserves_lay_or_clerical_condition
+    (m : SecularInstituteMember) (h : CanonicalConditionByCanon711 m)
+    (member : m.incorporatedInSecularInstitute) (consecrated : m.consecratedBySacredBond) :
+    m.canonicalConditionResultingFromConsecrationAlone = m.canonicalConditionBeforeConsecration ∧
+    m.prescriptsForInstitutesOfConsecratedLifeObserved := h ⟨member, consecrated⟩
 
-theorem clerical_member_is_incardinated_in_diocese_under_general_route
+theorem canon715p1_diocesan_incardinated_clerical_member_subject_to_bishop_with_reservation
     (m : SecularInstituteMember) (h : ClericalMemberAttachmentByCanon715p1 m)
-    (cleric : m.clericalMember) : m.clericIncardinatedInDiocese := h cleric
+    (cleric : m.clericalMember) (incardinated : m.clericIncardinatedInDiocese) :
+    m.diocesanIncardinatedMemberSubjectToOwnDiocesanBishop ∧
+    m.mattersRegardingConsecratedLifeInOwnInstitutePreserved := h ⟨cleric, incardinated⟩
 
-theorem supreme_moderator_is_definitively_incorporated
+theorem canon717p2_designation_as_supreme_moderator_requires_definitive_incorporation
     (m : SecularInstituteMember) (h : SecularModeratorEligibilityByCanon717p2 m)
-    (moderator : m.supremeModerator) : m.definitivelyIncorporated := h moderator
+    (designation : m.designatedAsSupremeModerator) : m.definitivelyIncorporatedInInstituteAtDesignation := h designation
 
 structure SecularInstituteFormation where
-  candidateOfAgeOfMajority : Prop
-  alreadyBoundBySacredBond : Prop
+  candidateCompletedAgeYears : Nat
+  currentlyBoundBySacredBondInConsecratedLifeInstitute : Prop
+  incorporatedInSocietyOfApostolicLife : Prop
   continuingMarriage : Prop
-  sufficientMaturity : Prop
+  candidateHasMaturityNecessaryToLeadProperInstituteLifeRightly : Prop
+  candidateActuallyReceivedToInitialProbation : Prop
   validlyAdmittedToProbation : Prop
-  suitableAfterProbation : Prop
-  firstSacredBondAssumed : Prop
-  temporaryIncorporation : Prop
-  temporaryIncorporationAtLeastFiveYears : Prop
-  perpetualIncorporation : Prop
-  freeAndCompetentAdmission : Prop
+  initialProbationTimeElapsed : Prop
+  candidateJudgedSuitableAfterProbation : Prop
+  candidateAssumesChastityCounselStrengthenedBySacredBond : Prop
+  candidateAssumesPovertyCounselStrengthenedBySacredBond : Prop
+  candidateAssumesObedienceCounselStrengthenedBySacredBond : Prop
+  candidateDepartsFromInstituteAfterProbation : Prop
+  firstIncorporationOccurs : Prop
+  firstIncorporationIsTemporary : Prop
+  firstIncorporationTermAccordingToConstitutions : Prop
+  firstIncorporationTermFullYears : Nat
+  firstTemporaryIncorporationPeriodElapsed : Prop
+  memberJudgedSuitableAfterTemporaryIncorporation : Prop
+  admittedToPerpetualIncorporation : Prop
+  admittedToDefinitiveIncorporation : Prop
+  definitiveIncorporationUsesTemporaryBonds : Prop
+  definitiveIncorporationTemporaryBondsAlwaysToBeRenewed : Prop
+
+/-- Canon 97 paragraph 1 defines majority at eighteen completed years. -/
+def SecularInstituteFormation.candidateOfAgeOfMajority (f : SecularInstituteFormation) : Prop :=
+  18 ≤ f.candidateCompletedAgeYears
 
 def InvalidInitialProbationByCanon721p1 (f : SecularInstituteFormation) : Prop :=
-  (¬ f.candidateOfAgeOfMajority ∨ f.alreadyBoundBySacredBond ∨ f.continuingMarriage) →
+  (¬ f.candidateOfAgeOfMajority ∨ (f.currentlyBoundBySacredBondInConsecratedLifeInstitute ∨ f.incorporatedInSocietyOfApostolicLife) ∨ f.continuingMarriage) →
     ¬ f.validlyAdmittedToProbation
 
 def ProbationMaturityByCanon721p3 (f : SecularInstituteFormation) : Prop :=
-  f.validlyAdmittedToProbation → f.sufficientMaturity
+  f.candidateActuallyReceivedToInitialProbation → f.candidateHasMaturityNecessaryToLeadProperInstituteLifeRightly
 
 theorem canon721p3_initial_probation_requires_necessary_maturity
     (f : SecularInstituteFormation) (h : ProbationMaturityByCanon721p3 f)
-    (admitted : f.validlyAdmittedToProbation) : f.sufficientMaturity := h admitted
+    (received : f.candidateActuallyReceivedToInitialProbation) :
+    f.candidateHasMaturityNecessaryToLeadProperInstituteLifeRightly := h received
 
 def FirstIncorporationByCanon723p1 (f : SecularInstituteFormation) : Prop :=
-  (f.validlyAdmittedToProbation ∧ f.suitableAfterProbation ∧ f.freeAndCompetentAdmission) →
-    f.firstSacredBondAssumed
+  f.initialProbationTimeElapsed ∧ f.candidateJudgedSuitableAfterProbation →
+    (f.candidateAssumesChastityCounselStrengthenedBySacredBond ∧
+      f.candidateAssumesPovertyCounselStrengthenedBySacredBond ∧
+      f.candidateAssumesObedienceCounselStrengthenedBySacredBond) ∨
+    f.candidateDepartsFromInstituteAfterProbation
+
+def SecularInstituteFormation.temporaryIncorporationAtLeastFiveYears (f : SecularInstituteFormation) : Prop :=
+  5 ≤ f.firstIncorporationTermFullYears
 
 def MinimumTemporaryIncorporationByCanon723p2 (f : SecularInstituteFormation) : Prop :=
-  f.temporaryIncorporation → f.temporaryIncorporationAtLeastFiveYears
+  f.firstIncorporationOccurs → f.firstIncorporationIsTemporary ∧
+    f.firstIncorporationTermAccordingToConstitutions ∧ f.temporaryIncorporationAtLeastFiveYears
 
-def PerpetualIncorporationByCanon723p3 (f : SecularInstituteFormation) : Prop :=
-  f.temporaryIncorporationAtLeastFiveYears → f.perpetualIncorporation
+def FurtherIncorporationByCanon723p3 (f : SecularInstituteFormation) : Prop :=
+  (f.firstTemporaryIncorporationPeriodElapsed ∧ f.memberJudgedSuitableAfterTemporaryIncorporation →
+    f.admittedToPerpetualIncorporation ∨ f.admittedToDefinitiveIncorporation) ∧
+  (f.admittedToDefinitiveIncorporation → f.definitiveIncorporationUsesTemporaryBonds ∧
+    f.definitiveIncorporationTemporaryBondsAlwaysToBeRenewed)
 
 theorem initial_probation_impediments_preclude_valid_admission
     (f : SecularInstituteFormation) (h : InvalidInitialProbationByCanon721p1 f)
-    (impediment : ¬ f.candidateOfAgeOfMajority ∨ f.alreadyBoundBySacredBond ∨ f.continuingMarriage) :
+    (impediment : ¬ f.candidateOfAgeOfMajority ∨ (f.currentlyBoundBySacredBondInConsecratedLifeInstitute ∨ f.incorporatedInSocietyOfApostolicLife) ∨ f.continuingMarriage) :
     ¬ f.validlyAdmittedToProbation := h impediment
 
-theorem suitable_candidate_assumes_first_sacred_bond_after_valid_probation
+theorem canon721p1i1_candidate_below_legal_majority_not_validly_admitted
+    (f : SecularInstituteFormation) (h : InvalidInitialProbationByCanon721p1 f)
+    (belowMajority : ¬ f.candidateOfAgeOfMajority) : ¬ f.validlyAdmittedToProbation :=
+  h (Or.inl belowMajority)
+
+theorem canon721p1i2_sacred_bond_or_society_incorporation_precludes_valid_admission
+    (f : SecularInstituteFormation) (h : InvalidInitialProbationByCanon721p1 f)
+    (bond : f.currentlyBoundBySacredBondInConsecratedLifeInstitute ∨ f.incorporatedInSocietyOfApostolicLife) :
+    ¬ f.validlyAdmittedToProbation := h (Or.inr (Or.inl bond))
+
+theorem canon723p1_suitable_candidate_after_elapsed_probation_assumes_counsels_or_departs
     (f : SecularInstituteFormation) (h : FirstIncorporationByCanon723p1 f)
-    (probation : f.validlyAdmittedToProbation) (suitable : f.suitableAfterProbation)
-    (admission : f.freeAndCompetentAdmission) : f.firstSacredBondAssumed :=
-  h ⟨probation, suitable, admission⟩
+    (elapsed : f.initialProbationTimeElapsed) (suitable : f.candidateJudgedSuitableAfterProbation) :
+    (f.candidateAssumesChastityCounselStrengthenedBySacredBond ∧
+      f.candidateAssumesPovertyCounselStrengthenedBySacredBond ∧
+      f.candidateAssumesObedienceCounselStrengthenedBySacredBond) ∨
+    f.candidateDepartsFromInstituteAfterProbation :=
+  h ⟨elapsed, suitable⟩
 
 theorem temporary_incorporation_in_secular_institute_has_five_year_minimum
     (f : SecularInstituteFormation) (h : MinimumTemporaryIncorporationByCanon723p2 f)
-    (temporary : f.temporaryIncorporation) : f.temporaryIncorporationAtLeastFiveYears := h temporary
+    (first : f.firstIncorporationOccurs) : f.firstIncorporationIsTemporary ∧
+    f.firstIncorporationTermAccordingToConstitutions ∧ f.temporaryIncorporationAtLeastFiveYears := h first
 
 structure SocietyOfApostolicLife where
   pursuesApostolicPurpose : Prop
@@ -199,130 +282,211 @@ theorem secular_institute_departure_indult_ends_sacred_bond_effects
     (indult : m.secularDepartureIndultGranted) (incorporated : m.incorporatedInSecularInstitute) :
     m.secularBondsAndRightsCease := h ⟨indult, incorporated⟩
 
-theorem secular_institute_member_is_consecrated_for_apostolate_in_world
-    (m : SecularInstituteMember) (h : SecularInstituteByCanon710 m) :
-    m.consecratedBySacredBond ∧ m.livesInWorld ∧ m.strivesForPerfectionOfCharity ∧
-      m.sanctifiesWorldFromWithin := h
+theorem canon710_secular_institute_is_consecrated_life_seeking_charity_and_sanctification
+    (m : SecularInstituteMember) (h : SecularInstituteByCanon710 m)
+    (member : m.incorporatedInSecularInstitute) :
+    m.membersInstituteIsInstituteOfConsecratedLife ∧ m.memberIsChristianFaithful ∧
+    m.livesInWorld ∧ m.strivesForPerfectionOfCharity ∧
+    m.seeksToContributeToSanctificationOfWorldEspeciallyFromWithin := h member
 
 theorem canon713p1_secular_consecration_is_expressed_through_gospel_imbued_apostolate
-    (m : SecularInstituteMember) (h : SecularApostolateByCanon713 m) :
-    m.expressesConsecrationInApostolicActivity ∧ m.imbuesTemporalRealityWithGospel ∧
-      m.strengthensAndBuildsBodyOfChrist := h
+    (m : SecularInstituteMember) (h : SecularApostolateByCanon713 m)
+    (member : m.incorporatedInSecularInstitute) :
+    m.expressesOwnConsecrationInApostolicActivity ∧ m.exercisesOwnConsecrationInApostolicActivity ∧
+    m.strivesLikeLeavenToImbueAllThingsWithGospelSpirit ∧
+    m.strivesForStrengtheningOfBodyOfChrist ∧ m.strivesForGrowthOfBodyOfChrist := h member
 
-theorem active_participation_and_fraternal_unity_both_bind_members
-    (m : SecularInstituteMember) (h : SecularMemberParticipationByCanon716 m) :
-    m.activeParticipationInInstitute ∧ m.unityAndFraternalCommunion := h
+theorem canon716p1_members_participate_actively_in_life_of_institute_under_proper_law
+    (m : SecularInstituteMember) (h : SecularMemberParticipationByCanon716p1 m)
+    (member : m.incorporatedInSecularInstitute) :
+    m.activeParticipationInInstitute ∧ m.participationInInstituteAccordingToProperLaw := h member
 
-theorem elapsed_temporary_incorporation_can_lead_to_perpetual_incorporation
-    (f : SecularInstituteFormation) (h : PerpetualIncorporationByCanon723p3 f)
-    (elapsed : f.temporaryIncorporationAtLeastFiveYears) : f.perpetualIncorporation := h elapsed
+theorem canon716p2_members_of_same_institute_preserve_communion_and_care_for_fraternity
+    {Member : Type} (s : SecularMemberCommunion Member) (h : SecularMemberCommunionByCanon716p2 s)
+    (first second : Member) (same : s.membersOfSameSecularInstitute first second) :
+    s.preserveCommunionWithOneAnother first second ∧
+    s.solicitouslyCareForUnityOfSpirit first second ∧
+    s.solicitouslyCareForGenuineFraternity first second := h first second same
+
+theorem canon723p3_elapsed_temporary_incorporation_and_suitable_judgment_require_further_admission
+    (f : SecularInstituteFormation) (h : FurtherIncorporationByCanon723p3 f)
+    (elapsed : f.firstTemporaryIncorporationPeriodElapsed)
+    (suitable : f.memberJudgedSuitableAfterTemporaryIncorporation) :
+    f.admittedToPerpetualIncorporation ∨ f.admittedToDefinitiveIncorporation := h.1 ⟨elapsed, suitable⟩
+
+theorem canon723p3_definitive_incorporation_uses_continually_renewable_temporary_bonds
+    (f : SecularInstituteFormation) (h : FurtherIncorporationByCanon723p3 f)
+    (definitive : f.admittedToDefinitiveIncorporation) :
+    f.definitiveIncorporationUsesTemporaryBonds ∧ f.definitiveIncorporationTemporaryBondsAlwaysToBeRenewed :=
+  h.2 definitive
 
 /-! Clauses 712-720 keep the institute's constitutive sacred bond, member
 apostolate, clerical subjection, governance, goods, spiritual life, and
 admission competence as separate typed conditions. -/
+inductive SecularAdmissionPurpose
+  | probation
+  | temporarySacredBonds
+  | perpetualSacredBonds
+  | definitiveSacredBonds
+  | other
+  deriving DecidableEq
+
 structure SecularConstitutionAndLife where
-  constitutionsEstablishSacredBond : Prop
-  bondAssumesEvangelicalCounsels : Prop
-  constitutionsDefineBondObligations : Prop
-  properSecularityPreserved : Prop
+  constitutionsEstablishSacredBonds : Prop
+  sacredBondsAssumeChastityCounsel : Prop
+  sacredBondsAssumePovertyCounsel : Prop
+  sacredBondsAssumeObedienceCounsel : Prop
+  constitutionsDefineObligationsArisingFromSameBonds : Prop
+  properSecularityPreservedInWayOfLife : Prop
+  canon598ConstitutionAndObservanceRequirementsPreserved : Prop
+  canon599ChastityRequirementPreserved : Prop
+  canon600PovertyRequirementPreserved : Prop
+  canon601ObedienceRequirementPreserved : Prop
   layMember : Prop
-  layWitnessesChristianLifeAndFidelity : Prop
-  layOrdersTemporalThingsByGospel : Prop
-  layCooperatesWithEcclesialCommunity : Prop
+  layParticipatesInChurchEvangelizationInWorld : Prop
+  layParticipatesInChurchEvangelizationFromWorld : Prop
+  layWitnessesChristianLife : Prop
+  layWitnessesFidelityToOwnConsecration : Prop
+  layOffersAssistanceToOrderTemporalThingsAccordingToGod : Prop
+  layOffersAssistanceToInformWorldByPowerOfGospel : Prop
+  layOffersCooperationInEcclesialCommunityServiceAccordingToOwnSecularWayOfLife : Prop
   clericalMember : Prop
-  clericWitnessesConsecratedLifeInPresbyterium : Prop
-  clericApostolicCharityTowardBrothers : Prop
-  clericSanctifiesWorldByMinistry : Prop
-  clericIncardinatedInInstitute : Prop
-  assignedToInstituteWorkOrGovernance : Prop
-  bishopTreatsInstituteClericLikeReligious : Prop
+  clericWitnessesConsecratedLifeEspeciallyInPresbyterium : Prop
+  clericHelpsBrothersByParticularApostolicCharityThroughWitness : Prop
+  clericSanctifiesWorldBySacredMinistryAmongPeopleOfGod : Prop
   constitutionsDefineGovernanceMode : Prop
   constitutionsDefineModeratorTerm : Prop
   constitutionsDefineModeratorDesignation : Prop
-  moderatorPreservesUnityOfSpirit : Prop
-  moderatorPromotesActiveParticipation : Prop
-  goodsExpressAndFosterEvangelicalPoverty : Prop
-  temporalGoodsGovernedByBookVAndProperLaw : Prop
-  properLawDefinesInstituteDutiesToWorkers : Prop
+  placedInChargeOfGovernanceOfInstitute : Prop
+  takesCareThatInstituteUnityOfSpiritIsPreserved : Prop
+  takesCareThatActiveParticipationOfMembersIsPromoted : Prop
+  administrationOfInstituteGoodsExpressesEvangelicalPoverty : Prop
+  administrationOfInstituteGoodsFostersEvangelicalPoverty : Prop
+  administrationOfInstituteGoodsGovernedByBookV : Prop
+  administrationOfInstituteGoodsGovernedByInstituteProperLaw : Prop
+  properLawDefinesInstituteObligationsTowardWorkingMembers : Prop
+  properLawDefinesEspeciallyFinancialObligationsTowardWorkingMembers : Prop
   diligentPrayer : Prop
   fittingScriptureReading : Prop
   annualRetreat : Prop
   otherSpiritualExercisesUnderProperLaw : Prop
-  eucharistDailyIfPossible : Prop
-  eucharistSourceAndStrengthOfConsecratedLife : Prop
-  freeAccessToPenance : Prop
-  frequentPenance : Prop
-  freeConscienceDirection : Prop
-  freelyRequestedModeratorCounsel : Prop
-  admissionForProbationOrSacredBonds : Prop
-  majorModeratorAndCouncilCompetent : Prop
-  admissionAccordingToConstitutions : Prop
+  dailyEucharisticCelebrationPossible : Prop
+  eucharisticCelebrationDaily : Prop
+  eucharisticCelebrationSourceOfWholeConsecratedLife : Prop
+  eucharisticCelebrationStrengthOfWholeConsecratedLife : Prop
+  approachesSacramentOfPenanceFreely : Prop
+  receivesSacramentOfPenanceFrequently : Prop
+  obtainsNecessaryConscienceDirectionFreely : Prop
+  freeToSeekSuchCounselEvenFromOwnModerators : Prop
+  wishesToSeekSuchCounselFromOwnModerators : Prop
+  actuallySeeksSuchCounselFromOwnModerators : Prop
+  proposedAdmissionPurpose : SecularAdmissionPurpose
+  actualAdmissionUnderCanon720 : Prop
+  admissionActorIsMajorModerator : Prop
+  admissionActorActsWithOwnCouncil : Prop
+  admissionAuthorityAccordingToConstitutions : Prop
 
 def SacredBondConstitutionByCanon712 (s : SecularConstitutionAndLife) : Prop :=
-  s.constitutionsEstablishSacredBond ∧ s.bondAssumesEvangelicalCounsels ∧
-    s.constitutionsDefineBondObligations ∧ s.properSecularityPreserved
+  s.constitutionsEstablishSacredBonds ∧ s.sacredBondsAssumeChastityCounsel ∧
+    s.sacredBondsAssumePovertyCounsel ∧ s.sacredBondsAssumeObedienceCounsel ∧
+    s.constitutionsDefineObligationsArisingFromSameBonds ∧ s.properSecularityPreservedInWayOfLife ∧
+    s.canon598ConstitutionAndObservanceRequirementsPreserved ∧ s.canon599ChastityRequirementPreserved ∧
+    s.canon600PovertyRequirementPreserved ∧ s.canon601ObedienceRequirementPreserved
 
 def LaySecularApostolateByCanon713p2 (s : SecularConstitutionAndLife) : Prop :=
-  s.layMember → (s.layWitnessesChristianLifeAndFidelity ∧
-    s.layOrdersTemporalThingsByGospel ∧ s.layCooperatesWithEcclesialCommunity)
+  s.layMember →
+    s.layParticipatesInChurchEvangelizationInWorld ∧ s.layParticipatesInChurchEvangelizationFromWorld ∧
+    ((s.layWitnessesChristianLife ∧ s.layWitnessesFidelityToOwnConsecration) ∨
+      (s.layOffersAssistanceToOrderTemporalThingsAccordingToGod ∧
+        s.layOffersAssistanceToInformWorldByPowerOfGospel)) ∧
+    s.layOffersCooperationInEcclesialCommunityServiceAccordingToOwnSecularWayOfLife
 
 def ClericalSecularApostolateByCanon713p3 (s : SecularConstitutionAndLife) : Prop :=
-  s.clericalMember → (s.clericWitnessesConsecratedLifeInPresbyterium ∧
-    s.clericApostolicCharityTowardBrothers ∧ s.clericSanctifiesWorldByMinistry)
+  s.clericalMember → (s.clericWitnessesConsecratedLifeEspeciallyInPresbyterium ∧
+    s.clericHelpsBrothersByParticularApostolicCharityThroughWitness ∧
+    s.clericSanctifiesWorldBySacredMinistryAmongPeopleOfGod)
 
-def InstituteClericBishopDependenceByCanon715p2 (s : SecularConstitutionAndLife) : Prop :=
-  (s.clericIncardinatedInInstitute ∧ s.assignedToInstituteWorkOrGovernance) →
-    s.bishopTreatsInstituteClericLikeReligious
+def InstituteClericBishopDependenceByCanon715p2 (m : SecularInstituteMember) : Prop :=
+  InstituteIncardinationRouteByCanon715p2 m ∧
+    (m.clericAssignedToProperInstituteWorks ∨ m.clericAssignedToInstituteGovernance) →
+    m.clericSubjectToBishopLikeReligious
 
 def SecularGovernanceConstitutionByCanon717p1 (s : SecularConstitutionAndLife) : Prop :=
   s.constitutionsDefineGovernanceMode ∧ s.constitutionsDefineModeratorTerm ∧
     s.constitutionsDefineModeratorDesignation
 
 def ModeratorParticipationDutyByCanon717p3 (s : SecularConstitutionAndLife) : Prop :=
-  s.moderatorPreservesUnityOfSpirit ∧ s.moderatorPromotesActiveParticipation
+  s.placedInChargeOfGovernanceOfInstitute →
+    s.takesCareThatInstituteUnityOfSpiritIsPreserved ∧
+    s.takesCareThatActiveParticipationOfMembersIsPromoted
 
 def SecularGoodsAdministrationByCanon718 (s : SecularConstitutionAndLife) : Prop :=
-  s.goodsExpressAndFosterEvangelicalPoverty ∧ s.temporalGoodsGovernedByBookVAndProperLaw ∧
-    s.properLawDefinesInstituteDutiesToWorkers
+  s.administrationOfInstituteGoodsExpressesEvangelicalPoverty ∧
+    s.administrationOfInstituteGoodsFostersEvangelicalPoverty ∧
+    s.administrationOfInstituteGoodsGovernedByBookV ∧
+    s.administrationOfInstituteGoodsGovernedByInstituteProperLaw ∧
+    s.properLawDefinesInstituteObligationsTowardWorkingMembers ∧
+    s.properLawDefinesEspeciallyFinancialObligationsTowardWorkingMembers
 
 def SecularSpiritualLifeByCanon719p1 (s : SecularConstitutionAndLife) : Prop :=
   s.diligentPrayer ∧ s.fittingScriptureReading ∧ s.annualRetreat ∧
     s.otherSpiritualExercisesUnderProperLaw
 
 def SecularEucharisticLifeByCanon719p2 (s : SecularConstitutionAndLife) : Prop :=
-  s.eucharistDailyIfPossible → s.eucharistSourceAndStrengthOfConsecratedLife
+  s.eucharisticCelebrationSourceOfWholeConsecratedLife ∧
+    s.eucharisticCelebrationStrengthOfWholeConsecratedLife ∧
+    (s.dailyEucharisticCelebrationPossible → s.eucharisticCelebrationDaily)
 
 def SecularPenanceByCanon719p3 (s : SecularConstitutionAndLife) : Prop :=
-  s.freeAccessToPenance ∧ s.frequentPenance
+  s.approachesSacramentOfPenanceFreely ∧ s.receivesSacramentOfPenanceFrequently
 
 def SecularConscienceDirectionByCanon719p4 (s : SecularConstitutionAndLife) : Prop :=
-  s.freeConscienceDirection ∧ s.freelyRequestedModeratorCounsel
+  s.obtainsNecessaryConscienceDirectionFreely ∧
+    s.freeToSeekSuchCounselEvenFromOwnModerators ∧
+    (s.actuallySeeksSuchCounselFromOwnModerators → s.wishesToSeekSuchCounselFromOwnModerators)
+
+/-- The right is conferred independently of actual admission. The
+constitution-defined manner of the moderator's acting with own council is supplied. -/
+def SecularAdmissionRightByCanon720 (s : SecularConstitutionAndLife) : Prop :=
+  (s.proposedAdmissionPurpose = .probation ∨
+    s.proposedAdmissionPurpose = .temporarySacredBonds ∨
+    s.proposedAdmissionPurpose = .perpetualSacredBonds ∨
+    s.proposedAdmissionPurpose = .definitiveSacredBonds) ∧
+  s.admissionActorIsMajorModerator ∧ s.admissionActorActsWithOwnCouncil ∧
+    s.admissionAuthorityAccordingToConstitutions
 
 def SecularAdmissionCompetenceByCanon720 (s : SecularConstitutionAndLife) : Prop :=
-  s.admissionForProbationOrSacredBonds →
-    (s.majorModeratorAndCouncilCompetent ∧ s.admissionAccordingToConstitutions)
+  s.actualAdmissionUnderCanon720 → SecularAdmissionRightByCanon720 s
 
 theorem canon712_constitutions_define_sacred_bond_effects_and_preserve_secularity
     (s : SecularConstitutionAndLife) (h : SacredBondConstitutionByCanon712 s) :
-    s.constitutionsEstablishSacredBond ∧ s.bondAssumesEvangelicalCounsels ∧
-      s.constitutionsDefineBondObligations ∧ s.properSecularityPreserved := h
+    s.constitutionsEstablishSacredBonds ∧ s.sacredBondsAssumeChastityCounsel ∧
+    s.sacredBondsAssumePovertyCounsel ∧ s.sacredBondsAssumeObedienceCounsel ∧
+    s.constitutionsDefineObligationsArisingFromSameBonds ∧ s.properSecularityPreservedInWayOfLife ∧
+    s.canon598ConstitutionAndObservanceRequirementsPreserved ∧ s.canon599ChastityRequirementPreserved ∧
+    s.canon600PovertyRequirementPreserved ∧ s.canon601ObedienceRequirementPreserved := h
 
-theorem canon713p2_lay_apostolate_joins_witness_temporal_order_and_ecclesial_service
+theorem canon713p2_lay_apostolate_through_witness_or_assistance_and_ecclesial_service
     (s : SecularConstitutionAndLife) (h : LaySecularApostolateByCanon713p2 s)
     (lay : s.layMember) :
-    s.layWitnessesChristianLifeAndFidelity ∧ s.layOrdersTemporalThingsByGospel ∧
-      s.layCooperatesWithEcclesialCommunity := h lay
+    s.layParticipatesInChurchEvangelizationInWorld ∧ s.layParticipatesInChurchEvangelizationFromWorld ∧
+    ((s.layWitnessesChristianLife ∧ s.layWitnessesFidelityToOwnConsecration) ∨
+      (s.layOffersAssistanceToOrderTemporalThingsAccordingToGod ∧
+        s.layOffersAssistanceToInformWorldByPowerOfGospel)) ∧
+    s.layOffersCooperationInEcclesialCommunityServiceAccordingToOwnSecularWayOfLife := h lay
 
 theorem canon713p3_clerical_member_sanctifies_world_in_sacred_ministry
     (s : SecularConstitutionAndLife) (h : ClericalSecularApostolateByCanon713p3 s)
     (cleric : s.clericalMember) :
-    s.clericWitnessesConsecratedLifeInPresbyterium ∧ s.clericApostolicCharityTowardBrothers ∧
-      s.clericSanctifiesWorldByMinistry := h cleric
+    s.clericWitnessesConsecratedLifeEspeciallyInPresbyterium ∧
+    s.clericHelpsBrothersByParticularApostolicCharityThroughWitness ∧
+    s.clericSanctifiesWorldBySacredMinistryAmongPeopleOfGod := h cleric
 
 theorem canon715p2_institute_incardination_and_assignment_condition_bishop_dependence
-    (s : SecularConstitutionAndLife) (h : InstituteClericBishopDependenceByCanon715p2 s)
-    (incardinated : s.clericIncardinatedInInstitute) (assigned : s.assignedToInstituteWorkOrGovernance) :
-    s.bishopTreatsInstituteClericLikeReligious := h ⟨incardinated, assigned⟩
+    (m : SecularInstituteMember) (h : InstituteClericBishopDependenceByCanon715p2 m)
+    (incardinated : InstituteIncardinationRouteByCanon715p2 m)
+    (assigned : m.clericAssignedToProperInstituteWorks ∨ m.clericAssignedToInstituteGovernance) :
+    m.clericSubjectToBishopLikeReligious := h ⟨incardinated, assigned⟩
 
 theorem canon717p1_constitutions_define_governance_term_and_designation
     (s : SecularConstitutionAndLife) (h : SecularGovernanceConstitutionByCanon717p1 s) :
@@ -330,36 +494,45 @@ theorem canon717p1_constitutions_define_governance_term_and_designation
       s.constitutionsDefineModeratorDesignation := h
 
 theorem canon717p3_moderators_preserve_unity_and_promote_participation
-    (s : SecularConstitutionAndLife) (h : ModeratorParticipationDutyByCanon717p3 s) :
-    s.moderatorPreservesUnityOfSpirit ∧ s.moderatorPromotesActiveParticipation := h
+    (s : SecularConstitutionAndLife) (h : ModeratorParticipationDutyByCanon717p3 s)
+    (governor : s.placedInChargeOfGovernanceOfInstitute) :
+    s.takesCareThatInstituteUnityOfSpiritIsPreserved ∧
+    s.takesCareThatActiveParticipationOfMembersIsPromoted := h governor
 
 theorem canon718_proper_law_governs_goods_and_worker_obligations
     (s : SecularConstitutionAndLife) (h : SecularGoodsAdministrationByCanon718 s) :
-    s.goodsExpressAndFosterEvangelicalPoverty ∧ s.temporalGoodsGovernedByBookVAndProperLaw ∧
-      s.properLawDefinesInstituteDutiesToWorkers := h
+    s.administrationOfInstituteGoodsExpressesEvangelicalPoverty ∧
+    s.administrationOfInstituteGoodsFostersEvangelicalPoverty ∧
+    s.administrationOfInstituteGoodsGovernedByBookV ∧
+    s.administrationOfInstituteGoodsGovernedByInstituteProperLaw ∧
+    s.properLawDefinesInstituteObligationsTowardWorkingMembers ∧
+    s.properLawDefinesEspeciallyFinancialObligationsTowardWorkingMembers := h
 
 theorem canon719p1_spiritual_practices_are_jointly_prescribed
     (s : SecularConstitutionAndLife) (h : SecularSpiritualLifeByCanon719p1 s) :
     s.diligentPrayer ∧ s.fittingScriptureReading ∧ s.annualRetreat ∧
       s.otherSpiritualExercisesUnderProperLaw := h
 
-theorem canon719p2_eucharist_source_obligation_is_conditioned_by_possibility
-    (s : SecularConstitutionAndLife) (h : SecularEucharisticLifeByCanon719p2 s)
-    (dailyPossible : s.eucharistDailyIfPossible) : s.eucharistSourceAndStrengthOfConsecratedLife :=
-  h dailyPossible
+theorem canon719p2_eucharist_source_and_strength_with_daily_celebration_if_possible
+    (s : SecularConstitutionAndLife) (h : SecularEucharisticLifeByCanon719p2 s) :
+    s.eucharisticCelebrationSourceOfWholeConsecratedLife ∧
+    s.eucharisticCelebrationStrengthOfWholeConsecratedLife ∧
+    (s.dailyEucharisticCelebrationPossible → s.eucharisticCelebrationDaily) := h
 
 theorem canon719p3_penitential_access_is_free_and_frequent
     (s : SecularConstitutionAndLife) (h : SecularPenanceByCanon719p3 s) :
-    s.freeAccessToPenance ∧ s.frequentPenance := h
+    s.approachesSacramentOfPenanceFreely ∧ s.receivesSacramentOfPenanceFrequently := h
 
 theorem canon719p4_conscience_direction_and_moderator_counsel_are_free
     (s : SecularConstitutionAndLife) (h : SecularConscienceDirectionByCanon719p4 s) :
-    s.freeConscienceDirection ∧ s.freelyRequestedModeratorCounsel := h
+    s.obtainsNecessaryConscienceDirectionFreely ∧
+    s.freeToSeekSuchCounselEvenFromOwnModerators ∧
+    (s.actuallySeeksSuchCounselFromOwnModerators → s.wishesToSeekSuchCounselFromOwnModerators) := h
 
 theorem canon720_admission_authority_is_major_moderator_with_council_under_constitutions
     (s : SecularConstitutionAndLife) (h : SecularAdmissionCompetenceByCanon720 s)
-    (admission : s.admissionForProbationOrSacredBonds) :
-    s.majorModeratorAndCouncilCompetent ∧ s.admissionAccordingToConstitutions := h admission
+    (admission : s.actualAdmissionUnderCanon720) : SecularAdmissionRightByCanon720 s :=
+  h admission
 
 structure SecularOrdinaryLife where
   ordinaryConditionsOfWorld : Prop
@@ -382,21 +555,27 @@ structure SecularProbationAndDeparture where
   additionalValidityImpedimentPresent : Prop
   candidateHasNecessaryMaturity : Prop
   initialProbationValid : Prop
-  candidateLearnsDivineAndInstituteVocation : Prop
-  candidatePracticesInstituteSpiritAndLife : Prop
-  candidateFormsForEvangelicalCounsels : Prop
-  candidatePreparedForWholeLifeAsApostolate : Prop
-  evangelizationFormFitsPurposeSpiritCharacter : Prop
+  initialProbationOrderedTowardBetterUnderstandingOfOwnInstituteSpecificDivineVocation : Prop
+  initialProbationOrderedTowardTrainingInInstituteSpirit : Prop
+  initialProbationOrderedTowardTrainingInInstituteWayOfLife : Prop
+  candidateProperlyFormedToLeadLifeAccordingToEvangelicalCounsels : Prop
+  candidateTaughtToTurnWholeLifeIntoApostolate : Prop
+  candidateEmploysEvangelizationFormsBetterRespondingToInstitutePurpose : Prop
+  candidateEmploysEvangelizationFormsBetterRespondingToInstituteSpirit : Prop
+  candidateEmploysEvangelizationFormsBetterRespondingToInstituteCharacter : Prop
   constitutionsDefineInitialProbationMode : Prop
   constitutionsDefineInitialProbationDuration : Prop
-  initialProbationAtLeastTwoYears : Prop
+  constitutionPrescribedInitialProbationFullYears : Nat
+  initialProbationCompletedYearsBeforeFirstSacredBonds : Nat
+  constitutionPrescribedProbationDurationCompletedBeforeFirstBonds : Prop
   firstSacredBondsAssumed : Prop
-  formationContinuesAfterFirstBonds : Prop
-  formationIncludesDivineAndHumanSciences : Prop
-  moderatorsAttendToContinuedSpiritualFormation : Prop
-  definitiveIncorporation : Prop
-  constitutionSpecifiesLegalEffect : Prop
-  specifiedLegalEffectEquivalentToPerpetual : Prop
+  formationContinuesWithoutInterruptionAfterFirstBonds : Prop
+  formationAfterFirstBondsAccordingToConstitutions : Prop
+  formationSubjectIsSecularInstituteMember : Prop
+  memberFormedInDivineThings : Prop
+  memberFormedInHumanThings : Prop
+  divineAndHumanFormationProceedConcurrently : Prop
+  instituteModeratorsTakeSeriousCareOfMembersContinuingSpiritualFormation : Prop
   associateFaithfulBoundAsConstitutionsProvide : Prop
   associatesSeekPerfectionInInstituteSpirit : Prop
   associatesParticipateInInstituteMission : Prop
@@ -424,30 +603,68 @@ structure SecularProbationAndDeparture where
   apostolicSeeTransferPermission : Prop
   apostolicSeeMandatesObserved : Prop
 
+/-- Canon 721 paragraph 2 conveys constitutional competence for the same
+three categories of admission provision as canon 643 paragraph 2. Its
+exercise is distinct from the existence of a validity impediment. -/
+def SecularConstitutionAdmissionProvisionAuthorizedByCanon721p2
+    (kind : ReligiousFormationAndProfession.ProperLawAdmissionProvisionKind) : Prop :=
+  ReligiousFormationAndProfession.ProperLawAdmissionProvisionAuthorizedByCanon643p2 kind
+
+theorem canon721p2_constitutions_may_establish_impediments_or_conditions :
+    SecularConstitutionAdmissionProvisionAuthorizedByCanon721p2 .additionalNonInvalidatingImpediment ∧
+    SecularConstitutionAdmissionProvisionAuthorizedByCanon721p2 .additionalInvalidatingImpediment ∧
+    SecularConstitutionAdmissionProvisionAuthorizedByCanon721p2 .attachedCondition :=
+  ReligiousFormationAndProfession.canon643p2_proper_law_may_establish_impediments_or_conditions
+
 def AdditionalAdmissionImpedimentByCanon721p2 (d : SecularProbationAndDeparture) : Prop :=
   (d.constitutionsSetAdditionalValidityImpediment ∧ d.additionalValidityImpedimentPresent) →
     ¬ d.initialProbationValid
 
 def InitialProbationProgramByCanon722p1 (d : SecularProbationAndDeparture) : Prop :=
-  d.candidateLearnsDivineAndInstituteVocation ∧ d.candidatePracticesInstituteSpiritAndLife
+  d.initialProbationOrderedTowardBetterUnderstandingOfOwnInstituteSpecificDivineVocation ∧
+    d.initialProbationOrderedTowardTrainingInInstituteSpirit ∧
+    d.initialProbationOrderedTowardTrainingInInstituteWayOfLife
 
 def CandidateFormationByCanon722p2 (d : SecularProbationAndDeparture) : Prop :=
-  d.candidateFormsForEvangelicalCounsels ∧ d.candidatePreparedForWholeLifeAsApostolate ∧
-    d.evangelizationFormFitsPurposeSpiritCharacter
+  d.candidateProperlyFormedToLeadLifeAccordingToEvangelicalCounsels ∧
+    d.candidateTaughtToTurnWholeLifeIntoApostolate ∧
+    d.candidateEmploysEvangelizationFormsBetterRespondingToInstitutePurpose ∧
+    d.candidateEmploysEvangelizationFormsBetterRespondingToInstituteSpirit ∧
+    d.candidateEmploysEvangelizationFormsBetterRespondingToInstituteCharacter
 
 def ProbationDurationByCanon722p3 (d : SecularProbationAndDeparture) : Prop :=
   d.constitutionsDefineInitialProbationMode ∧ d.constitutionsDefineInitialProbationDuration ∧
-    d.initialProbationAtLeastTwoYears
+    2 ≤ d.constitutionPrescribedInitialProbationFullYears ∧
+    (d.firstSacredBondsAssumed →
+      2 ≤ d.initialProbationCompletedYearsBeforeFirstSacredBonds ∧
+      d.constitutionPrescribedProbationDurationCompletedBeforeFirstBonds)
 
-def DefinitiveIncorporationEffectsByCanon723p4 (d : SecularProbationAndDeparture) : Prop :=
-  (d.definitiveIncorporation ∧ d.constitutionSpecifiesLegalEffect) →
-    d.specifiedLegalEffectEquivalentToPerpetual
+structure DefinitiveSecularIncorporationEffects (Effect : Type) where
+  constitutionsProvideForDefinitiveIncorporation : Prop
+  definitiveIncorporation : Prop
+  constitutionsSpecifyJuridicEffectForEquivalence : Effect → Prop
+  definitiveIncorporationEffectEquivalentToPerpetual : Effect → Prop
+
+/-- The equivalence applies to each constitutionally specified juridic
+effect. The constitutions must specify such effects. -/
+def DefinitiveIncorporationEffectsByCanon723p4 {Effect : Type}
+    (d : DefinitiveSecularIncorporationEffects Effect) : Prop :=
+  (d.constitutionsProvideForDefinitiveIncorporation ∨ d.definitiveIncorporation →
+    ∃ effect, d.constitutionsSpecifyJuridicEffectForEquivalence effect) ∧
+  (d.definitiveIncorporation →
+    ∀ effect, d.constitutionsSpecifyJuridicEffectForEquivalence effect →
+      d.definitiveIncorporationEffectEquivalentToPerpetual effect)
 
 def ContinuingSecularFormationByCanon724p1 (d : SecularProbationAndDeparture) : Prop :=
-  d.firstSacredBondsAssumed → d.formationContinuesAfterFirstBonds
+  d.firstSacredBondsAssumed →
+    d.formationContinuesWithoutInterruptionAfterFirstBonds ∧
+    d.formationAfterFirstBondsAccordingToConstitutions
 
 def IntegralSecularFormationByCanon724p2 (d : SecularProbationAndDeparture) : Prop :=
-  d.formationIncludesDivineAndHumanSciences ∧ d.moderatorsAttendToContinuedSpiritualFormation
+  d.formationSubjectIsSecularInstituteMember →
+    d.memberFormedInDivineThings ∧ d.memberFormedInHumanThings ∧
+    d.divineAndHumanFormationProceedConcurrently ∧
+    d.instituteModeratorsTakeSeriousCareOfMembersContinuingSpiritualFormation
 
 def SecularInstituteAssociationByCanon725 (d : SecularProbationAndDeparture) : Prop :=
   d.associateFaithfulBoundAsConstitutionsProvide ∧ d.associatesSeekPerfectionInInstituteSpirit ∧
@@ -489,30 +706,45 @@ theorem canon721p2_constitutional_validity_impediment_precludes_initial_probatio
 
 theorem canon722p1_initial_probation_forms_vocation_knowledge_and_institute_practice
     (d : SecularProbationAndDeparture) (h : InitialProbationProgramByCanon722p1 d) :
-    d.candidateLearnsDivineAndInstituteVocation ∧ d.candidatePracticesInstituteSpiritAndLife := h
+    d.initialProbationOrderedTowardBetterUnderstandingOfOwnInstituteSpecificDivineVocation ∧
+    d.initialProbationOrderedTowardTrainingInInstituteSpirit ∧
+    d.initialProbationOrderedTowardTrainingInInstituteWayOfLife := h
 
 theorem canon722p2_formation_integrates_counsels_life_and_fitting_apostolate
     (d : SecularProbationAndDeparture) (h : CandidateFormationByCanon722p2 d) :
-    d.candidateFormsForEvangelicalCounsels ∧ d.candidatePreparedForWholeLifeAsApostolate ∧
-      d.evangelizationFormFitsPurposeSpiritCharacter := h
+    d.candidateProperlyFormedToLeadLifeAccordingToEvangelicalCounsels ∧
+    d.candidateTaughtToTurnWholeLifeIntoApostolate ∧
+    d.candidateEmploysEvangelizationFormsBetterRespondingToInstitutePurpose ∧
+    d.candidateEmploysEvangelizationFormsBetterRespondingToInstituteSpirit ∧
+    d.candidateEmploysEvangelizationFormsBetterRespondingToInstituteCharacter := h
 
 theorem canon722p3_constitutions_set_probation_with_two_year_minimum
     (d : SecularProbationAndDeparture) (h : ProbationDurationByCanon722p3 d) :
     d.constitutionsDefineInitialProbationMode ∧ d.constitutionsDefineInitialProbationDuration ∧
-      d.initialProbationAtLeastTwoYears := h
+    2 ≤ d.constitutionPrescribedInitialProbationFullYears ∧
+    (d.firstSacredBondsAssumed →
+      2 ≤ d.initialProbationCompletedYearsBeforeFirstSacredBonds ∧
+      d.constitutionPrescribedProbationDurationCompletedBeforeFirstBonds) := h
 
-theorem canon723p4_definitive_incorporation_equates_only_constitutional_effects
-    (d : SecularProbationAndDeparture) (h : DefinitiveIncorporationEffectsByCanon723p4 d)
-    (definitive : d.definitiveIncorporation) (specified : d.constitutionSpecifiesLegalEffect) :
-    d.specifiedLegalEffectEquivalentToPerpetual := h ⟨definitive, specified⟩
+theorem canon723p4_definitive_incorporation_equates_specified_constitutional_effects
+    {Effect : Type} (d : DefinitiveSecularIncorporationEffects Effect)
+    (h : DefinitiveIncorporationEffectsByCanon723p4 d)
+    (definitive : d.definitiveIncorporation) (effect : Effect)
+    (specified : d.constitutionsSpecifyJuridicEffectForEquivalence effect) :
+    d.definitiveIncorporationEffectEquivalentToPerpetual effect := h.2 definitive effect specified
 
 theorem canon724p1_formation_continues_after_first_sacred_bonds
     (d : SecularProbationAndDeparture) (h : ContinuingSecularFormationByCanon724p1 d)
-    (bonds : d.firstSacredBondsAssumed) : d.formationContinuesAfterFirstBonds := h bonds
+    (bonds : d.firstSacredBondsAssumed) :
+    d.formationContinuesWithoutInterruptionAfterFirstBonds ∧
+    d.formationAfterFirstBondsAccordingToConstitutions := h bonds
 
 theorem canon724p2_institute_moderators_provide_integral_continuing_formation
-    (d : SecularProbationAndDeparture) (h : IntegralSecularFormationByCanon724p2 d) :
-    d.formationIncludesDivineAndHumanSciences ∧ d.moderatorsAttendToContinuedSpiritualFormation := h
+    (d : SecularProbationAndDeparture) (h : IntegralSecularFormationByCanon724p2 d)
+    (member : d.formationSubjectIsSecularInstituteMember) :
+    d.memberFormedInDivineThings ∧ d.memberFormedInHumanThings ∧
+    d.divineAndHumanFormationProceedConcurrently ∧
+    d.instituteModeratorsTakeSeriousCareOfMembersContinuingSpiritualFormation := h member
 
 theorem canon725_associated_faithful_share_institute_spirit_and_mission
     (d : SecularProbationAndDeparture) (h : SecularInstituteAssociationByCanon725 d) :

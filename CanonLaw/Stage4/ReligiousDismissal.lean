@@ -666,56 +666,126 @@ theorem canon700_2023_timely_actual_recourse_has_suspensive_effect
     (filed : c.recourseFiledToCompetentAuthority) : c.recourseHasSuspensiveEffect :=
   h.2.2.2 ⟨window, filed⟩
 
-def C700ArchiveRecourse (notified rightIndicated noCanon1734Petition : Prop)
-    (days daysFiled : Nat) (filedInTerm suspensive : Prop) : Prop :=
-  notified ∧ rightIndicated ∧ noCanon1734Petition ∧ days ≤ daysFiled ∧ filedInTerm ∧ suspensive
-theorem canon700_1983_recoursal_term_is_thirty_days
-    (notified rightIndicated noCanon1734Petition : Prop) (days : Nat)
-    (filedInTerm suspensive : Prop) :
-    C700ArchiveRecourse notified rightIndicated noCanon1734Petition days 30 filedInTerm suspensive ↔
-      (notified ∧ rightIndicated ∧ noCanon1734Petition ∧ days ≤ 30 ∧ filedInTerm ∧ suspensive) := Iff.rfl
-def C701Effects (legitimateDismissal vowsCease professionEffectsCease cleric
-    bishopReceives bishopPermits ordersExercisable : Prop) : Prop :=
-  legitimateDismissal →
-    (vowsCease ∧ professionEffectsCease ∧
-      (cleric → (¬ bishopReceives ∧ ¬ bishopPermits → ¬ ordersExercisable)))
+structure C701DismissalEffectCase (Right Obligation : Type) where
+  memberLegitimatelyDismissed : Prop
+  vowsCeaseIpsoFacto : Prop
+  rightArisesFromProfession : Right → Prop
+  rightCeasesIpsoFacto : Right → Prop
+  obligationArisesFromProfession : Obligation → Prop
+  obligationCeasesIpsoFacto : Obligation → Prop
+  memberIsCleric : Prop
+  bishopFoundReceivesMemberInDioceseAfterAppropriateProbationUnderCanon693 : Prop
+  bishopFoundAtLeastPermitsExerciseOfSacredOrders : Prop
+  memberCanExerciseSacredOrders : Prop
+
+def C701OrderExerciseBarCondition {Right Obligation : Type} (c : C701DismissalEffectCase Right Obligation) : Prop :=
+  c.memberIsCleric ∧
+    ¬ c.bishopFoundReceivesMemberInDioceseAfterAppropriateProbationUnderCanon693 ∧
+    ¬ c.bishopFoundAtLeastPermitsExerciseOfSacredOrders
+
+def C701Effects {Right Obligation : Type} (c : C701DismissalEffectCase Right Obligation) : Prop :=
+  c.memberLegitimatelyDismissed →
+    c.vowsCeaseIpsoFacto ∧
+    (∀ right, c.rightArisesFromProfession right → c.rightCeasesIpsoFacto right) ∧
+    (∀ obligation, c.obligationArisesFromProfession obligation → c.obligationCeasesIpsoFacto obligation) ∧
+    (C701OrderExerciseBarCondition c → ¬ c.memberCanExerciseSacredOrders)
+
 theorem canon701_legitimate_dismissal_separates_profession_effects_and_order_route
-    (legitimateDismissal vowsCease professionEffectsCease cleric bishopReceives
-      bishopPermits ordersExercisable : Prop) :
-    C701Effects legitimateDismissal vowsCease professionEffectsCease cleric
-      bishopReceives bishopPermits ordersExercisable ↔
-      (legitimateDismissal →
-        (vowsCease ∧ professionEffectsCease ∧
-          (cleric → (¬ bishopReceives ∧ ¬ bishopPermits → ¬ ordersExercisable)))) := Iff.rfl
-def C702p1NoWorkClaim (legitimateSeparation claimForWork : Prop) : Prop :=
-  legitimateSeparation → ¬ claimForWork
+    {Right Obligation : Type} (c : C701DismissalEffectCase Right Obligation)
+    (h : C701Effects c) (dismissed : c.memberLegitimatelyDismissed) :
+    c.vowsCeaseIpsoFacto ∧
+      (∀ right, c.rightArisesFromProfession right → c.rightCeasesIpsoFacto right) ∧
+      (∀ obligation, c.obligationArisesFromProfession obligation → c.obligationCeasesIpsoFacto obligation) :=
+  ⟨(h dismissed).1, (h dismissed).2.1, (h dismissed).2.2.1⟩
+
+theorem canon701_dismissed_cleric_barred_from_exercise_until_specified_bishop_route
+    {Right Obligation : Type} (c : C701DismissalEffectCase Right Obligation)
+    (h : C701Effects c) (dismissed : c.memberLegitimatelyDismissed)
+    (barCondition : C701OrderExerciseBarCondition c) : ¬ c.memberCanExerciseSacredOrders :=
+  (h dismissed).2.2.2 barCondition
+
+structure C702SeparationCase (Work : Type) where
+  legitimatelyDepartedFromReligiousInstitute : Prop
+  legitimatelyDismissedFromReligiousInstitute : Prop
+  workPerformedInThatInstitute : Work → Prop
+  canClaimFromSameInstituteOnAccountOfWork : Work → Prop
+  memberSeparatedFromInstituteInAnotherWay : Prop
+  sameInstituteObservesEquityTowardSeparatedMember : Prop
+  sameInstituteObservesEvangelicalCharityTowardSeparatedMember : Prop
+
+def C702p1NoWorkClaim {Work : Type} (c : C702SeparationCase Work) : Prop :=
+  c.legitimatelyDepartedFromReligiousInstitute ∨ c.legitimatelyDismissedFromReligiousInstitute →
+    ∀ work, c.workPerformedInThatInstitute work → ¬ c.canClaimFromSameInstituteOnAccountOfWork work
+
 theorem canon702p1_legitimate_separation_blocks_work_claim
-    (legitimateSeparation claimForWork : Prop) :
-    C702p1NoWorkClaim legitimateSeparation claimForWork ↔
-      (legitimateSeparation → ¬ claimForWork) := Iff.rfl
-def C702p2Equity (equityAndCharityObserved : Prop) : Prop := equityAndCharityObserved
-theorem canon702p2_equity_and_charity_are_explicit_separation_conditions
-    (equityAndCharityObserved : Prop) :
-    C702p2Equity equityAndCharityObserved ↔ equityAndCharityObserved := Iff.rfl
-def C703Removal (graveExternalScandalOrHarm immediate majorSuperiorRemoves dangerInDelay
-    localSuperiorCouncilConsents localSuperiorRemoves : Prop) : Prop :=
-  graveExternalScandalOrHarm ∧ immediate ∧
-    (majorSuperiorRemoves ∨
-      (dangerInDelay ∧ localSuperiorCouncilConsents ∧ localSuperiorRemoves))
+    {Work : Type} (c : C702SeparationCase Work) (h : C702p1NoWorkClaim c)
+    (separated : c.legitimatelyDepartedFromReligiousInstitute ∨ c.legitimatelyDismissedFromReligiousInstitute)
+    (work : Work) (performed : c.workPerformedInThatInstitute work) :
+    ¬ c.canClaimFromSameInstituteOnAccountOfWork work :=
+  h separated work performed
+
+def C702p2Equity {Work : Type} (c : C702SeparationCase Work) : Prop :=
+  c.legitimatelyDepartedFromReligiousInstitute ∨ c.legitimatelyDismissedFromReligiousInstitute ∨
+    c.memberSeparatedFromInstituteInAnotherWay →
+    c.sameInstituteObservesEquityTowardSeparatedMember ∧
+      c.sameInstituteObservesEvangelicalCharityTowardSeparatedMember
+
+theorem canon702p2_institute_owes_equity_and_evangelical_charity_to_separated_member
+    {Work : Type} (c : C702SeparationCase Work) (h : C702p2Equity c)
+    (separated : c.legitimatelyDepartedFromReligiousInstitute ∨ c.legitimatelyDismissedFromReligiousInstitute ∨
+      c.memberSeparatedFromInstituteInAnotherWay) :
+    c.sameInstituteObservesEquityTowardSeparatedMember ∧
+      c.sameInstituteObservesEvangelicalCharityTowardSeparatedMember :=
+  h separated
+inductive C703RemovalAuthority
+  | majorSuperior
+  | localSuperior
+  | other
+  deriving DecidableEq
+
+structure C703Case where
+  memberOfReligiousInstitute : Prop
+  graveExternalScandal : Prop
+  mostGraveHarmImminentToInstitute : Prop
+  dangerInDelay : Prop
+  localSuperiorsOwnCouncilConsents : Prop
+  memberExpelledFromReligiousHouseUnderCanon703 : Prop
+  expulsionImmediate : Prop
+  expellingAuthority : C703RemovalAuthority
+  followUpNecessary : Prop
+  majorSuperiorEnsuresDismissalProcessInitiatedAccordingToLaw : Prop
+  majorSuperiorRefersMatterToApostolicSee : Prop
+
+def C703RemovalAuthorized (c : C703Case) (authority : C703RemovalAuthority) : Prop :=
+  c.memberOfReligiousInstitute ∧ (c.graveExternalScandal ∨ c.mostGraveHarmImminentToInstitute) ∧
+    (authority = .majorSuperior ∨
+      (authority = .localSuperior ∧ c.dangerInDelay ∧ c.localSuperiorsOwnCouncilConsents))
+
+def C703Removal (c : C703Case) : Prop :=
+  c.memberExpelledFromReligiousHouseUnderCanon703 →
+    C703RemovalAuthorized c c.expellingAuthority ∧ c.expulsionImmediate
+
 theorem canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct
-    (graveExternalScandalOrHarm immediate majorSuperiorRemoves dangerInDelay
-      localSuperiorCouncilConsents localSuperiorRemoves : Prop) :
-    C703Removal graveExternalScandalOrHarm immediate majorSuperiorRemoves dangerInDelay
-      localSuperiorCouncilConsents localSuperiorRemoves ↔
-      (graveExternalScandalOrHarm ∧ immediate ∧
-       (majorSuperiorRemoves ∨
-        (dangerInDelay ∧ localSuperiorCouncilConsents ∧ localSuperiorRemoves))) := Iff.rfl
-def C703FollowUp (followUpNeeded processStarted apostolicReferral : Prop) : Prop :=
-  followUpNeeded → (processStarted ∨ apostolicReferral)
+    (c : C703Case) (h : C703Removal c) (expelled : c.memberExpelledFromReligiousHouseUnderCanon703) :
+    C703RemovalAuthorized c c.expellingAuthority ∧ c.expulsionImmediate :=
+  h expelled
+
+theorem canon703_local_superior_faculty_requires_danger_in_delay_and_own_council_consent
+    (c : C703Case) (member : c.memberOfReligiousInstitute)
+    (cause : c.graveExternalScandal ∨ c.mostGraveHarmImminentToInstitute)
+    (danger : c.dangerInDelay) (consent : c.localSuperiorsOwnCouncilConsents) :
+    C703RemovalAuthorized c .localSuperior :=
+  ⟨member, cause, Or.inr ⟨rfl, danger, consent⟩⟩
+
+def C703FollowUp (c : C703Case) : Prop :=
+  c.memberExpelledFromReligiousHouseUnderCanon703 ∧ c.followUpNecessary →
+    c.majorSuperiorEnsuresDismissalProcessInitiatedAccordingToLaw ∨ c.majorSuperiorRefersMatterToApostolicSee
+
 theorem canon703_followup_is_dismissal_process_or_apostolic_referral
-    (followUpNeeded processStarted apostolicReferral : Prop) :
-    C703FollowUp followUpNeeded processStarted apostolicReferral ↔
-      (followUpNeeded → (processStarted ∨ apostolicReferral)) := Iff.rfl
+    (c : C703Case) (h : C703FollowUp c) (expelled : c.memberExpelledFromReligiousHouseUnderCanon703)
+    (necessary : c.followUpNecessary) :
+    c.majorSuperiorEnsuresDismissalProcessInitiatedAccordingToLaw ∨ c.majorSuperiorRefersMatterToApostolicSee :=
+  h ⟨expelled, necessary⟩
 
 /- Canon 729 applies specified c.694 §1 and c.695 routes, while proper
 constitutions specify other causes subject to the referenced procedure. -/

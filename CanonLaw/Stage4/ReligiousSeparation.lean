@@ -634,120 +634,192 @@ theorem canon690p2_same_faculty_retains_novitiate_waiver_and_probation_requireme
       c.sameMonasterySuperiorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657 :=
   h readmitted
 
-structure ReligiousSeparationReport where
-  memberSeparatedFromInstituteInAnyWay : Prop
-  memberIncludedInCanon592p1Report : Prop
-  reportSentToApostolicSee : Prop
+structure ReligiousSeparationReport (Member : Type) where
+  reportIsCanon592p1ReportToBeSentToApostolicSee : Prop
+  memberSeparatedFromInstituteInAnyWay : Member → Prop
+  reportMentionsSeparatedMember : Member → Prop
 
-def SeparationReportByCanon704 (r : ReligiousSeparationReport) : Prop :=
-  r.memberSeparatedFromInstituteInAnyWay →
-    (r.memberIncludedInCanon592p1Report ∧ r.reportSentToApostolicSee)
+def SeparationReportByCanon704 {Member : Type} (r : ReligiousSeparationReport Member) : Prop :=
+  r.reportIsCanon592p1ReportToBeSentToApostolicSee →
+    ∀ member, r.memberSeparatedFromInstituteInAnyWay member → r.reportMentionsSeparatedMember member
 
 structure ReligiousBishopStatusAndGoods where
   religiousRaisedToEpiscopate : Prop
-  remainsMemberOfInstitute : Prop
-  subjectOnlyToRomanPontiffByObedience : Prop
-  obligationJudgedPrudentlyIncompatible : Prop
-  boundByIncompatibleObligation : Prop
   lostOwnershipByProfession : Prop
   goodsAccruingToBishop : Prop
-  useRevenueAndAdministrationForBishop : Prop
-  personOfCanon381p2Category : Prop
-  diocesanChurchAcquiresProperty : Prop
-  instituteCapableOfPossession : Prop
-  instituteAcquiresProperty : Prop
-  apostolicSeeAcquiresProperty : Prop
-  notLostOwnershipByProfession : Prop
-  recoversPriorGoodsUseRevenueAdministration : Prop
-  laterGoodsAccrueFullyToBishop : Prop
-  goodsDoNotAccruePersonally : Prop
-  donorIntentionObserved : Prop
+  bishopHasUseOfAccruingGoods : Prop
+  bishopHasUsufructOfAccruingGoods : Prop
+  bishopHasAdministrationOfAccruingGoods : Prop
+  bishopIsDiocesanBishop : Prop
+  bishopIsOtherPersonMentionedInCanon381p2 : Prop
+  bishopAcquiresPropertyForParticularChurch : Prop
+  ownInstituteCapableOfPossessing : Prop
+  bishopAcquiresPropertyForOwnInstitute : Prop
+  bishopAcquiresPropertyForApostolicSee : Prop
+  recoversUseOfPriorGoods : Prop
+  recoversUsufructOfPriorGoods : Prop
+  recoversAdministrationOfPriorGoods : Prop
+  acquiresLaterAccruingGoodsFullyForHimself : Prop
+  goodsDoNotAccrueInViewOfBishopsPerson : Prop
+  bishopDisposesOfGoodsAccordingToDonorsIntention : Prop
   retiredReligiousBishop : Prop
   apostolicSeeProvidedResidenceOtherwise : Prop
-  residencePlaceChosenOutsideInstituteHouse : Prop
+  retiredBishopMayChooseResidenceEvenOutsideInstituteHouses : Prop
   servedDiocese : Prop
   appropriateAndWorthySupportProvided : Prop
+  bishopsConferenceTakesCareOfSupport : Prop
+  primarySupportObligationOfServedDioceseRespected : Prop
   instituteWishesToProvideSupport : Prop
   instituteProvidesSupport : Prop
   apostolicSeeProvidesSupportAnotherWay : Prop
 
-def ReligiousBishopByCanon705 (b : ReligiousBishopStatusAndGoods) : Prop :=
+structure ReligiousBishopStatus (Obligation : Type) where
+  religiousRaisedToEpiscopate : Prop
+  remainsMemberOfOwnInstitute : Prop
+  hasActiveVoiceInOwnInstitute : Prop
+  hasPassiveVoiceInOwnInstitute : Prop
+  subjectOnlyToRomanPontiffByVirtueOfVowOfObedience : Prop
+  bishopHimselfPrudentlyJudgesObligationIncompatibleWithHisCondition : Obligation → Prop
+  boundByObligation : Obligation → Prop
+
+def ReligiousBishopByCanon705 {Obligation : Type} (b : ReligiousBishopStatus Obligation) : Prop :=
   b.religiousRaisedToEpiscopate →
-    (b.remainsMemberOfInstitute ∧ b.subjectOnlyToRomanPontiffByObedience ∧
-      (b.obligationJudgedPrudentlyIncompatible → ¬ b.boundByIncompatibleObligation))
+    b.remainsMemberOfOwnInstitute ∧ b.subjectOnlyToRomanPontiffByVirtueOfVowOfObedience ∧
+    (∀ obligation, b.bishopHimselfPrudentlyJudgesObligationIncompatibleWithHisCondition obligation →
+      ¬ b.boundByObligation obligation)
+
+/-- Authentic interpretation of canons 705-707, AAS 78 (1986) 1323-1324.
+The source concerns voice in the bishop's own religious institute. -/
+def ReligiousBishopVoiceByAuthenticInterpretation1986 {Obligation : Type}
+    (b : ReligiousBishopStatus Obligation) : Prop :=
+  b.religiousRaisedToEpiscopate →
+    ¬ b.hasActiveVoiceInOwnInstitute ∧ ¬ b.hasPassiveVoiceInOwnInstitute
+
+theorem religious_bishop_lacks_active_and_passive_voice_in_own_institute
+    {Obligation : Type} (b : ReligiousBishopStatus Obligation)
+    (h : ReligiousBishopVoiceByAuthenticInterpretation1986 b) (raised : b.religiousRaisedToEpiscopate) :
+    ¬ b.hasActiveVoiceInOwnInstitute ∧ ¬ b.hasPassiveVoiceInOwnInstitute :=
+  h raised
+
+structure RotaReligiousAuditorCase (Matter : Type) where
+  religiousAppointedPrelateAuditorOfRomanRota : Prop
+  pertainsToExerciseOfOwnOffice : Matter → Prop
+  isExemptFromReligiousOrdinaryByAnalogyToReligiousBishops : Matter → Prop
+  isExemptFromProfessionObligationsByAnalogyToReligiousBishops : Matter → Prop
+
+/-- Authentic interpretation, AAS 80 (1988) 1818-1819: analogous exemption
+does not arise from appointment as prelate auditor; reserve matters
+pertaining to exercise of the office. Other legal grounds are distinct. -/
+def RotaReligiousAuditorExemptionByAuthenticInterpretation1988 {Matter : Type}
+    (r : RotaReligiousAuditorCase Matter) : Prop :=
+  r.religiousAppointedPrelateAuditorOfRomanRota →
+    ∀ matter, ¬ r.pertainsToExerciseOfOwnOffice matter →
+      ¬ r.isExemptFromReligiousOrdinaryByAnalogyToReligiousBishops matter ∧
+      ¬ r.isExemptFromProfessionObligationsByAnalogyToReligiousBishops matter
+
+theorem rota_religious_auditor_has_no_automatic_analogous_exemption
+    {Matter : Type} (r : RotaReligiousAuditorCase Matter)
+    (h : RotaReligiousAuditorExemptionByAuthenticInterpretation1988 r)
+    (appointed : r.religiousAppointedPrelateAuditorOfRomanRota) (matter : Matter)
+    (outsideOffice : ¬ r.pertainsToExerciseOfOwnOffice matter) :
+    ¬ r.isExemptFromReligiousOrdinaryByAnalogyToReligiousBishops matter ∧
+      ¬ r.isExemptFromProfessionObligationsByAnalogyToReligiousBishops matter :=
+  h appointed matter outsideOffice
 
 def GoodsOfReligiousBishopByCanon706p1 (b : ReligiousBishopStatusAndGoods) : Prop :=
-  (b.lostOwnershipByProfession ∧ b.goodsAccruingToBishop) →
-    (b.useRevenueAndAdministrationForBishop ∧
-      (b.personOfCanon381p2Category → b.diocesanChurchAcquiresProperty) ∧
-      (¬ b.personOfCanon381p2Category →
-        (b.instituteCapableOfPossession → b.instituteAcquiresProperty) ∧
-        (¬ b.instituteCapableOfPossession → b.apostolicSeeAcquiresProperty)))
+  b.religiousRaisedToEpiscopate ∧ b.lostOwnershipByProfession ∧ b.goodsAccruingToBishop →
+    b.bishopHasUseOfAccruingGoods ∧ b.bishopHasUsufructOfAccruingGoods ∧
+    b.bishopHasAdministrationOfAccruingGoods ∧
+    ((b.bishopIsDiocesanBishop ∨ b.bishopIsOtherPersonMentionedInCanon381p2) →
+      b.bishopAcquiresPropertyForParticularChurch) ∧
+    (¬ (b.bishopIsDiocesanBishop ∨ b.bishopIsOtherPersonMentionedInCanon381p2) →
+      (b.ownInstituteCapableOfPossessing → b.bishopAcquiresPropertyForOwnInstitute) ∧
+      (¬ b.ownInstituteCapableOfPossessing → b.bishopAcquiresPropertyForApostolicSee))
 
 def GoodsOfReligiousBishopByCanon706p2 (b : ReligiousBishopStatusAndGoods) : Prop :=
-  b.notLostOwnershipByProfession →
-    (b.recoversPriorGoodsUseRevenueAdministration ∧ b.laterGoodsAccrueFullyToBishop)
+  b.religiousRaisedToEpiscopate ∧ ¬ b.lostOwnershipByProfession →
+    b.recoversUseOfPriorGoods ∧ b.recoversUsufructOfPriorGoods ∧
+    b.recoversAdministrationOfPriorGoods ∧ b.acquiresLaterAccruingGoodsFullyForHimself
 
 def DonorIntentionByCanon706p3 (b : ReligiousBishopStatusAndGoods) : Prop :=
-  b.goodsDoNotAccruePersonally → b.donorIntentionObserved
+  b.religiousRaisedToEpiscopate ∧ b.goodsAccruingToBishop ∧ b.goodsDoNotAccrueInViewOfBishopsPerson →
+    b.bishopDisposesOfGoodsAccordingToDonorsIntention
 
 def GoodsOfReligiousBishopByCanon706 (b : ReligiousBishopStatusAndGoods) : Prop :=
-  GoodsOfReligiousBishopByCanon706p1 b ∧ GoodsOfReligiousBishopByCanon706p2 b ∧ DonorIntentionByCanon706p3 b
+  b.religiousRaisedToEpiscopate →
+    GoodsOfReligiousBishopByCanon706p1 b ∧ GoodsOfReligiousBishopByCanon706p2 b ∧ DonorIntentionByCanon706p3 b
 
 def RetiredReligiousBishopResidenceByCanon707p1 (b : ReligiousBishopStatusAndGoods) : Prop :=
   (b.retiredReligiousBishop ∧ ¬ b.apostolicSeeProvidedResidenceOtherwise) →
-    b.residencePlaceChosenOutsideInstituteHouse
+    b.retiredBishopMayChooseResidenceEvenOutsideInstituteHouses
 
 def RetiredReligiousBishopSupportByCanon707p2 (b : ReligiousBishopStatusAndGoods) : Prop :=
-  b.servedDiocese →
-    (b.appropriateAndWorthySupportProvided ∧
-      (b.instituteWishesToProvideSupport → b.instituteProvidesSupport) ∧
-      (¬ b.instituteWishesToProvideSupport → b.apostolicSeeProvidesSupportAnotherWay))
+  b.retiredReligiousBishop →
+    b.appropriateAndWorthySupportProvided ∧
+    (b.servedDiocese ∧ ¬ b.instituteWishesToProvideSupport →
+      b.bishopsConferenceTakesCareOfSupport ∧ b.primarySupportObligationOfServedDioceseRespected) ∧
+    (b.servedDiocese ∧ b.instituteWishesToProvideSupport → b.instituteProvidesSupport) ∧
+    (¬ b.servedDiocese → b.apostolicSeeProvidesSupportAnotherWay)
 
 theorem canon704_separated_religious_are_included_in_report_to_apostolic_see
-    (r : ReligiousSeparationReport) (h : SeparationReportByCanon704 r)
-    (separated : r.memberSeparatedFromInstituteInAnyWay) :
-    r.memberIncludedInCanon592p1Report ∧ r.reportSentToApostolicSee := h separated
+    {Member : Type} (r : ReligiousSeparationReport Member) (h : SeparationReportByCanon704 r)
+    (report : r.reportIsCanon592p1ReportToBeSentToApostolicSee) (member : Member)
+    (separated : r.memberSeparatedFromInstituteInAnyWay member) :
+    r.reportMentionsSeparatedMember member :=
+  h report member separated
 
 theorem canon705_raised_religious_bishop_remains_member_and_obeys_only_pontiff
-    (b : ReligiousBishopStatusAndGoods) (h : ReligiousBishopByCanon705 b)
+    {Obligation : Type} (b : ReligiousBishopStatus Obligation) (h : ReligiousBishopByCanon705 b)
     (raised : b.religiousRaisedToEpiscopate) :
-    b.remainsMemberOfInstitute ∧ b.subjectOnlyToRomanPontiffByObedience ∧
-      (b.obligationJudgedPrudentlyIncompatible → ¬ b.boundByIncompatibleObligation) := h raised
+    b.remainsMemberOfOwnInstitute ∧ b.subjectOnlyToRomanPontiffByVirtueOfVowOfObedience ∧
+      (∀ obligation, b.bishopHimselfPrudentlyJudgesObligationIncompatibleWithHisCondition obligation →
+        ¬ b.boundByObligation obligation) :=
+  h raised
 
 theorem canon706_religious_bishop_goods_respect_profession_status_and_donor_intent
-    (b : ReligiousBishopStatusAndGoods) (h : GoodsOfReligiousBishopByCanon706 b) :
+    (b : ReligiousBishopStatusAndGoods) (h : GoodsOfReligiousBishopByCanon706 b)
+    (raised : b.religiousRaisedToEpiscopate) :
     GoodsOfReligiousBishopByCanon706p1 b ∧ GoodsOfReligiousBishopByCanon706p2 b ∧
-      DonorIntentionByCanon706p3 b := h
+      DonorIntentionByCanon706p3 b :=
+  h raised
 
 theorem canon706p1_goods_accruing_after_ownership_loss_follow_capacity_and_office
     (b : ReligiousBishopStatusAndGoods) (h : GoodsOfReligiousBishopByCanon706p1 b)
-    (lost : b.lostOwnershipByProfession) (accrued : b.goodsAccruingToBishop) :
-    b.useRevenueAndAdministrationForBishop ∧
-      (b.personOfCanon381p2Category → b.diocesanChurchAcquiresProperty) ∧
-      (¬ b.personOfCanon381p2Category →
-        (b.instituteCapableOfPossession → b.instituteAcquiresProperty) ∧
-        (¬ b.instituteCapableOfPossession → b.apostolicSeeAcquiresProperty)) := h ⟨lost, accrued⟩
+    (raised : b.religiousRaisedToEpiscopate) (lost : b.lostOwnershipByProfession)
+    (accrued : b.goodsAccruingToBishop) :
+    b.bishopHasUseOfAccruingGoods ∧ b.bishopHasUsufructOfAccruingGoods ∧
+    b.bishopHasAdministrationOfAccruingGoods ∧
+    ((b.bishopIsDiocesanBishop ∨ b.bishopIsOtherPersonMentionedInCanon381p2) →
+      b.bishopAcquiresPropertyForParticularChurch) ∧
+    (¬ (b.bishopIsDiocesanBishop ∨ b.bishopIsOtherPersonMentionedInCanon381p2) →
+      (b.ownInstituteCapableOfPossessing → b.bishopAcquiresPropertyForOwnInstitute) ∧
+      (¬ b.ownInstituteCapableOfPossessing → b.bishopAcquiresPropertyForApostolicSee)) :=
+  h ⟨raised, lost, accrued⟩
 
 theorem canon706p2_retained_ownership_restores_goods_and_assigns_later_accrual
     (b : ReligiousBishopStatusAndGoods) (h : GoodsOfReligiousBishopByCanon706p2 b)
-    (notLost : b.notLostOwnershipByProfession) :
-    b.recoversPriorGoodsUseRevenueAdministration ∧ b.laterGoodsAccrueFullyToBishop := h notLost
+    (raised : b.religiousRaisedToEpiscopate) (notLost : ¬ b.lostOwnershipByProfession) :
+    b.recoversUseOfPriorGoods ∧ b.recoversUsufructOfPriorGoods ∧
+    b.recoversAdministrationOfPriorGoods ∧ b.acquiresLaterAccruingGoodsFullyForHimself := h ⟨raised, notLost⟩
 
 theorem canon706p3_donor_intention_controls_nonpersonal_accruals
     (b : ReligiousBishopStatusAndGoods) (h : DonorIntentionByCanon706p3 b)
-    (nonpersonal : b.goodsDoNotAccruePersonally) : b.donorIntentionObserved := h nonpersonal
+    (raised : b.religiousRaisedToEpiscopate) (accrued : b.goodsAccruingToBishop)
+    (nonpersonal : b.goodsDoNotAccrueInViewOfBishopsPerson) :
+    b.bishopDisposesOfGoodsAccordingToDonorsIntention := h ⟨raised, accrued, nonpersonal⟩
 
 theorem canon707p1_retired_bishop_may_choose_outside_residence_unless_see_provides_otherwise
     (b : ReligiousBishopStatusAndGoods) (h : RetiredReligiousBishopResidenceByCanon707p1 b)
     (retired : b.retiredReligiousBishop) (noSeeProvision : ¬ b.apostolicSeeProvidedResidenceOtherwise) :
-    b.residencePlaceChosenOutsideInstituteHouse := h ⟨retired, noSeeProvision⟩
+    b.retiredBishopMayChooseResidenceEvenOutsideInstituteHouses := h ⟨retired, noSeeProvision⟩
 
-theorem canon707p2_diocesan_service_support_is_assured_through_institute_or_see
+theorem canon707p2_retired_religious_bishop_has_support_via_diocese_institute_or_see
     (b : ReligiousBishopStatusAndGoods) (h : RetiredReligiousBishopSupportByCanon707p2 b)
-    (served : b.servedDiocese) :
+    (retired : b.retiredReligiousBishop) :
     b.appropriateAndWorthySupportProvided ∧
-      (b.instituteWishesToProvideSupport → b.instituteProvidesSupport) ∧
-      (¬ b.instituteWishesToProvideSupport → b.apostolicSeeProvidesSupportAnotherWay) := h served
+    (b.servedDiocese ∧ ¬ b.instituteWishesToProvideSupport →
+      b.bishopsConferenceTakesCareOfSupport ∧ b.primarySupportObligationOfServedDioceseRespected) ∧
+    (b.servedDiocese ∧ b.instituteWishesToProvideSupport → b.instituteProvidesSupport) ∧
+    (¬ b.servedDiocese → b.apostolicSeeProvidesSupportAnotherWay) := h retired
 
 end CanonLaw.Stage4.ReligiousSeparation

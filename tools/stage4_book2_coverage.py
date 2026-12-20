@@ -891,10 +891,10 @@ DECLARATIONS = {
       "canon684p2_transfer_probation_precedes_perpetual_profession",
       "canon684p2_return_after_refusal_or_nonadmission_unless_secularization_indult"],
     (685, "p2"): ["IncorporationByCanon685p2", "canon685p2_new_profession_incorporates_and_ends_old_vows_rights_obligations"],
-    (708, "main"): ["ConferenceOfSuperiorsByCanon708", "superior_conferences_promote_common_institute_life"],
-    (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
-    (708, "main"): ["ConferenceOfSuperiorsByCanon708", "superior_conferences_promote_common_institute_life"],
-    (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
+    (708, "main"): ["ConferenceOfSuperiorsByCanon708", "ConferenceAssociationAuthorizedByCanon708", "canon708_major_superiors_may_associate_for_common_purposes_preserving_autonomy", "canon708_actual_association_requires_expressed_scope"],
+    (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see", "ConferenceErectionCompetenceByCanon709", "canon709_erection_of_conference_is_exclusive_to_holy_see"],
+    (708, "main"): ["ConferenceOfSuperiorsByCanon708", "ConferenceAssociationAuthorizedByCanon708", "canon708_major_superiors_may_associate_for_common_purposes_preserving_autonomy", "canon708_actual_association_requires_expressed_scope"],
+    (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see", "ConferenceErectionCompetenceByCanon709", "canon709_erection_of_conference_is_exclusive_to_holy_see"],
     (686, "p1"): ["VoluntaryExclaustrationCase",
                     "CommonOrdinaryExclaustrationConditions",
                     "ExclaustrationDurationWithinYearLimit",
@@ -949,12 +949,19 @@ DECLARATIONS = {
     (699, "p2"): ["C699p2ArchiveCase", "C699p2ArchiveAuthority", "C699p2ArchiveDecision",
       "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop",
       "canon699p2_archive_superior_submits_own_council_reviewed_acts_to_diocesan_bishop"],
-    (700, "main"): ["canon700_1983_recoursal_term_is_thirty_days"],
-    (701, "main"): ["canon701_legitimate_dismissal_separates_profession_effects_and_order_route"],
-    (702, "p1"): ["canon702p1_legitimate_separation_blocks_work_claim"],
-    (702, "p2"): ["canon702p2_equity_and_charity_are_explicit_separation_conditions"],
-    (703, "main"): ["canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
-                    "canon703_followup_is_dismissal_process_or_apostolic_referral"],
+    (700, "main"): ["C700NotificationCase", "C700NotificationEffect", "C700RecourseWindow2023", "C700RecourseBy2023",
+      "canon700_effect_on_notification_of_issued_valid_decree", "canon700_2023_recoursal_term_is_thirty_days",
+      "canon700_2023_valid_decree_must_indicate_thirty_day_recourse_without_prior_petition",
+      "canon700_2023_prior_canon1734p1_petition_not_required", "canon700_2023_timely_actual_recourse_has_suspensive_effect"],
+    (701, "main"): ["C701DismissalEffectCase", "C701OrderExerciseBarCondition", "C701Effects",
+      "canon701_legitimate_dismissal_separates_profession_effects_and_order_route",
+      "canon701_dismissed_cleric_barred_from_exercise_until_specified_bishop_route"],
+    (702, "p1"): ["C702SeparationCase", "C702p1NoWorkClaim", "canon702p1_legitimate_separation_blocks_work_claim"],
+    (702, "p2"): ["C702p2Equity", "canon702p2_institute_owes_equity_and_evangelical_charity_to_separated_member"],
+    (703, "main"): ["C703Case", "C703RemovalAuthorized", "C703Removal", "C703FollowUp",
+      "canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
+      "canon703_local_superior_faculty_requires_danger_in_delay_and_own_council_consent",
+      "canon703_followup_is_dismissal_process_or_apostolic_referral"],
     (729, "main"): ["canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"],
     (687, "main"): ["ExclaustratedMemberStatus", "ExclaustratedObligationsByCanon687",
       "canon687_exclaustration_releases_incompatible_obligation", "canon687_exclaustrated_member_remains_under_superior_care",
@@ -999,40 +1006,40 @@ DECLARATIONS = {
     (706, "maini2"): ["GoodsOfReligiousBishopByCanon706p2", "canon706p2_retained_ownership_restores_goods_and_assigns_later_accrual"],
     (706, "maini3"): ["DonorIntentionByCanon706p3", "canon706p3_donor_intention_controls_nonpersonal_accruals"],
     (707, "p1"): ["RetiredReligiousBishopResidenceByCanon707p1", "canon707p1_retired_bishop_may_choose_outside_residence_unless_see_provides_otherwise"],
-    (707, "p2"): ["RetiredReligiousBishopSupportByCanon707p2", "canon707p2_diocesan_service_support_is_assured_through_institute_or_see"],
-    (710, "main"): ["SecularInstituteByCanon710", "secular_institute_member_is_consecrated_for_apostolate_in_world"],
-    (711, "main"): ["CanonicalConditionByCanon711", "secular_member_remains_in_world_without_canonical_state_change"],
+    (707, "p2"): ["RetiredReligiousBishopSupportByCanon707p2", "canon707p2_retired_religious_bishop_has_support_via_diocese_institute_or_see"],
+    (710, "main"): ["SecularInstituteByCanon710", "canon710_secular_institute_is_consecrated_life_seeking_charity_and_sanctification"],
+    (711, "main"): ["CanonicalConditionByCanon711", "canon711_consecration_alone_preserves_lay_or_clerical_condition"],
     (712, "main"): ["SacredBondConstitutionByCanon712", "canon712_constitutions_define_sacred_bond_effects_and_preserve_secularity"],
     (713, "p1"): ["SecularApostolateByCanon713", "canon713p1_secular_consecration_is_expressed_through_gospel_imbued_apostolate"],
-    (713, "p2"): ["LaySecularApostolateByCanon713p2", "canon713p2_lay_apostolate_joins_witness_temporal_order_and_ecclesial_service"],
+    (713, "p2"): ["LaySecularApostolateByCanon713p2", "canon713p2_lay_apostolate_through_witness_or_assistance_and_ecclesial_service"],
     (713, "p3"): ["ClericalSecularApostolateByCanon713p3", "canon713p3_clerical_member_sanctifies_world_in_sacred_ministry"],
     (714, "main"): ["OrdinarySecularLifeByCanon714", "canon714_members_live_in_ordinary_world_contexts_under_constitutions"],
-    (715, "p1"): ["ClericalMemberAttachmentByCanon715p1", "clerical_member_is_incardinated_in_diocese_under_general_route"],
-    (715, "p2"): ["InstituteClericBishopDependenceByCanon715p2", "canon715p2_institute_incardination_and_assignment_condition_bishop_dependence"],
-    (716, "p1"): ["SecularMemberParticipationByCanon716", "active_participation_and_fraternal_unity_both_bind_members"],
-    (716, "p2"): ["SecularMemberParticipationByCanon716", "active_participation_and_fraternal_unity_both_bind_members"],
-    (717, "p2"): ["SecularModeratorEligibilityByCanon717p2", "supreme_moderator_is_definitively_incorporated"],
+    (715, "p1"): ["ClericalMemberAttachmentByCanon715p1", "canon715p1_diocesan_incardinated_clerical_member_subject_to_bishop_with_reservation"],
+    (715, "p2"): ["InstituteClericBishopDependenceByCanon715p2", "InstituteIncardinationRouteByCanon715p2", "canon715p2_institute_incardination_and_assignment_condition_bishop_dependence"],
+    (716, "p1"): ["SecularMemberParticipationByCanon716p1", "canon716p1_members_participate_actively_in_life_of_institute_under_proper_law"],
+    (716, "p2"): ["SecularMemberCommunionByCanon716p2", "canon716p2_members_of_same_institute_preserve_communion_and_care_for_fraternity"],
+    (717, "p2"): ["SecularModeratorEligibilityByCanon717p2", "canon717p2_designation_as_supreme_moderator_requires_definitive_incorporation"],
     (717, "p1"): ["SecularGovernanceConstitutionByCanon717p1", "canon717p1_constitutions_define_governance_term_and_designation"],
     (717, "p3"): ["ModeratorParticipationDutyByCanon717p3", "canon717p3_moderators_preserve_unity_and_promote_participation"],
     (718, "main"): ["SecularGoodsAdministrationByCanon718", "canon718_proper_law_governs_goods_and_worker_obligations"],
     (719, "p1"): ["SecularSpiritualLifeByCanon719p1", "canon719p1_spiritual_practices_are_jointly_prescribed"],
-    (719, "p2"): ["SecularEucharisticLifeByCanon719p2", "canon719p2_eucharist_source_obligation_is_conditioned_by_possibility"],
+    (719, "p2"): ["SecularEucharisticLifeByCanon719p2", "canon719p2_eucharist_source_and_strength_with_daily_celebration_if_possible"],
     (719, "p3"): ["SecularPenanceByCanon719p3", "canon719p3_penitential_access_is_free_and_frequent"],
     (719, "p4"): ["SecularConscienceDirectionByCanon719p4", "canon719p4_conscience_direction_and_moderator_counsel_are_free"],
-    (720, "main"): ["SecularAdmissionCompetenceByCanon720", "canon720_admission_authority_is_major_moderator_with_council_under_constitutions"],
+    (720, "main"): ["SecularAdmissionCompetenceByCanon720", "SecularAdmissionRightByCanon720", "canon720_admission_authority_is_major_moderator_with_council_under_constitutions"],
     (721, "p1"): ["InvalidInitialProbationByCanon721p1", "initial_probation_impediments_preclude_valid_admission"],
-    (721, "p1i1"): ["InvalidInitialProbationByCanon721p1", "initial_probation_impediments_preclude_valid_admission"],
-    (721, "p1i2"): ["InvalidInitialProbationByCanon721p1", "initial_probation_impediments_preclude_valid_admission"],
+    (721, "p1i1"): ["InvalidInitialProbationByCanon721p1", "canon721p1i1_candidate_below_legal_majority_not_validly_admitted"],
+    (721, "p1i2"): ["InvalidInitialProbationByCanon721p1", "canon721p1i2_sacred_bond_or_society_incorporation_precludes_valid_admission"],
     (721, "p1i3"): ["InvalidInitialProbationByCanon721p1", "initial_probation_impediments_preclude_valid_admission"],
-    (721, "p2"): ["AdditionalAdmissionImpedimentByCanon721p2", "canon721p2_constitutional_validity_impediment_precludes_initial_probation"],
+    (721, "p2"): ["AdditionalAdmissionImpedimentByCanon721p2", "SecularConstitutionAdmissionProvisionAuthorizedByCanon721p2", "canon721p2_constitutions_may_establish_impediments_or_conditions", "canon721p2_constitutional_validity_impediment_precludes_initial_probation"],
     (721, "p3"): ["ProbationMaturityByCanon721p3", "canon721p3_initial_probation_requires_necessary_maturity"],
     (722, "p1"): ["InitialProbationProgramByCanon722p1", "canon722p1_initial_probation_forms_vocation_knowledge_and_institute_practice"],
     (722, "p2"): ["CandidateFormationByCanon722p2", "canon722p2_formation_integrates_counsels_life_and_fitting_apostolate"],
     (722, "p3"): ["ProbationDurationByCanon722p3", "canon722p3_constitutions_set_probation_with_two_year_minimum"],
-    (723, "p1"): ["FirstIncorporationByCanon723p1", "suitable_candidate_assumes_first_sacred_bond_after_valid_probation"],
+    (723, "p1"): ["FirstIncorporationByCanon723p1", "canon723p1_suitable_candidate_after_elapsed_probation_assumes_counsels_or_departs"],
     (723, "p2"): ["MinimumTemporaryIncorporationByCanon723p2", "temporary_incorporation_in_secular_institute_has_five_year_minimum"],
-    (723, "p3"): ["PerpetualIncorporationByCanon723p3", "elapsed_temporary_incorporation_can_lead_to_perpetual_incorporation"],
-    (723, "p4"): ["DefinitiveIncorporationEffectsByCanon723p4", "canon723p4_definitive_incorporation_equates_only_constitutional_effects"],
+    (723, "p3"): ["FurtherIncorporationByCanon723p3", "canon723p3_elapsed_temporary_incorporation_and_suitable_judgment_require_further_admission", "canon723p3_definitive_incorporation_uses_continually_renewable_temporary_bonds"],
+    (723, "p4"): ["DefinitiveSecularIncorporationEffects", "DefinitiveIncorporationEffectsByCanon723p4", "canon723p4_definitive_incorporation_equates_specified_constitutional_effects"],
     (724, "p1"): ["ContinuingSecularFormationByCanon724p1", "canon724p1_formation_continues_after_first_sacred_bonds"],
     (724, "p2"): ["IntegralSecularFormationByCanon724p2", "canon724p2_institute_moderators_provide_integral_continuing_formation"],
     (725, "main"): ["SecularInstituteAssociationByCanon725", "canon725_associated_faithful_share_institute_spirit_and_mission"],
@@ -1569,6 +1576,20 @@ def build() -> dict:
                     row[key] = selected[key]
             if split_recovery:
                 row["source_split_recovery"] = split_recovery
+            if (n, cid) == (700, "main"):
+                row["alignment_status"] = "english_reflects_earlier_wording"
+                row["english_language_status"] = "earlier_wording_unusable_for_latin_main"
+                row["translation_semantic_discrepancy"] = {
+                    "status": "version_mismatch",
+                    "latin_scope": "2023 thirty days and no prior canon 1734 paragraph 1 petition required",
+                    "english_scope": "2022 ten days, no express no-prior-petition clause",
+                    "controlling_witness": "Latin archive",
+                    "note": "Pinned English reflects the separately registered 2022 version. It cannot control the archive's revised 2023 deadline or petition condition.",
+                }
+                row["historical_source_scope"] = (
+                    "Pinned Latin has the 2023 text; original 1983 version's prior confirmation and ten-day "
+                    "recourse text is absent from the frozen Stage 4 version inventory."
+                )
             if (n, cid) == (699, "p2"):
                 row["alignment_status"] = "english_reflects_later_wording"
                 row["english_language_status"] = "later_wording_unusable_for_archive_latin"
@@ -1882,12 +1903,57 @@ def build() -> dict:
                     "english_phrase": "juridically constituted",
                     "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation.",
                 }
+    from verify_authentic_interpretation_sources import verify_effect_registry
+    authentic_registry = read("data/amendments/authentic_interpretation_effects.json")
+    source_verification = verify_effect_registry()
+    if source_verification["effects"] != len(authentic_registry["effects"]):
+        raise ValueError("Authentic-interpretation source registry verification count mismatch")
+    authentic_by_anchor = {}
+    for entry in authentic_registry["effects"]:
+        if entry.get("anchor_stable_id"):
+            authentic_by_anchor.setdefault(entry["anchor_stable_id"], []).append(entry)
+    authentic_declarations = {
+        "authentic_interpretation_684p3_1987": [
+            "AutonomousMonasteryTransferScopeByCanon684p3",
+            "autonomous_monastery_transfer_scope_includes_temporary_and_perpetual_profession",
+        ],
+        "authentic_interpretation_religious_bishop_voice_1986": [
+            "ReligiousBishopVoiceByAuthenticInterpretation1986",
+            "religious_bishop_lacks_active_and_passive_voice_in_own_institute",
+        ],
+        "authentic_interpretation_rota_religious_auditors_1988": [
+            "RotaReligiousAuditorExemptionByAuthenticInterpretation1988",
+            "rota_religious_auditor_has_no_automatic_analogous_exemption",
+        ],
+    }
+    for row in rows:
+        entries = authentic_by_anchor.get(row["stable_id"], [])
+        if not entries:
+            continue
+        for entry in entries:
+            declarations = authentic_declarations.get(entry["id"])
+            if not declarations:
+                raise ValueError(f"No Stage 4 declaration mapping for {entry['id']}")
+            module = "ReligiousGovernanceAndTransfer" if row["canon"] == 684 else "ReligiousSeparation"
+            if any(name not in declaration_kinds[module] for name in declarations) or not any(
+                    declaration_kinds[module][name] in {"theorem", "lemma"} for name in declarations):
+                raise ValueError(f"Authentic-interpretation declaration mapping is not theorem-backed: {entry['id']}")
+            row.setdefault("supplementary_authentic_interpretations", []).append({
+                "effect_id": entry["id"],
+                "declarations": declarations,
+                "source_verified": True,
+                "applicability": "qualified_review_pending",
+                "law_in_force_certified": False,
+            })
+    historical_effects = [entry["id"] for entry in authentic_registry["effects"]
+                          if entry.get("current_applicability") == "not_established_no_1983_provision_version_in_frozen_inventory"]
     complete = sum(x["mathematical_formalization"] == "complete" for x in rows)
     partial_rows = [x for x in rows if x["mathematical_formalization"] != "complete"]
     mapped_theorems = {d for x in rows for d in x.get("proved_theorem_declarations", [])}
     module_theorems = sum(sum(k == "theorem" for k in kinds.values()) for kinds in declaration_kinds.values())
     return {
         "scope": "Book II canons 204-746; archive and separately registered amendment witnesses",
+        "historical_authentic_interpretation_evidence_not_applied": historical_effects,
         "structural_reconciliation": {
             "archive_canon_count": 543,
             "archive_clause_witness_count": sum(x["version_track"] == "pinned_archive_page_witness" for x in rows),

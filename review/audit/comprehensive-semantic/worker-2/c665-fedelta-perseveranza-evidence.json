@@ -1,0 +1,36 @@
+{
+  "source_url": "https://www.vitaconsacrata.va/content/dam/vitaconsacrata/LibriPPDF/Italiano/20_6029-testo_Ottimizzato-BOZZE.pdf",
+  "cache_path": "data/raw/instruments/fedelta_perseveranza_it.pdf",
+  "source_sha256": "5483879b392e3f44a67ff790eff6901db2a283c3514cfc3c7736102de5c2ca43",
+  "normalization": "PyMuPDF get_text() then whitespace collapse",
+  "sections_66_67": [
+    {
+      "pdf_page_index": 132,
+      "coordinate": "normalized_pdf_page_text_whitespace_only",
+      "page_sha256": "838c182615aea53f81a6bc4d5084d2c7e206c958a573ad5ac88d2d89b4c3cdf4",
+      "start": 261,
+      "end": 832,
+      "excerpt": "66. Il religioso è tenuto ad abitare nella casa dove è stato legittimamente ascritto (cf. can. 608); per assentarsi ha bisogno del permesso del Superiore competente. L’assenza legittima dalla casa religiosa (can. 665 § 1) 67. Il permesso di assenza dalla casa religiosa (o extra domum) comporta la sospensione temporanea dell’obbligo di abitare nella propria casa religiosa osservando la vita comune. Spetta al religioso interessato chiedere l’indulto di assenza, motivandolo adeguatamente. Il canone distingue due casi: – assenza che non oltrepassa la durata di un anno;",
+      "excerpt_sha256": "cd4608145b322f9d524e217cb319d313b3d9c9999b568edbba7f9984e7d8b051"
+    },
+    {
+      "pdf_page_index": 133,
+      "coordinate": "normalized_pdf_page_text_whitespace_only",
+      "page_sha256": "164918f0b27496506d511d71bb712e417503bb4dcc6ed00343333dc43474938e",
+      "start": 4,
+      "end": 405,
+      "excerpt": "assenza che può protrarsi nel tempo, e richiede il permesso del Superiore maggiore, il consenso del suo Consiglio, e una giusta causa. Il Superiore Maggiore, previo consenso del Consiglio, è autorizzato a concedere l’assenza superiore a un anno dalla casa religiosa per motivi di salute, di studio o di apostolato svolto in nome dell’Istituto. In tali casi è tenuto a una particolare vigilanza e cura.",
+      "excerpt_sha256": "dc913e3bdeba6041b32db8bf445302f7ced537daa4e015b910bb4c781826289d"
+    }
+  ],
+  "notes": "The issued guidance defines own house by legitimate assignment, and the long-absence authority and above-year condition concern absence from that house. A temporary stay in another house without lawful reassignment remains absence; a lawful reassignment changes the assigned own house. No effect-date or broader legal applicability claim.",
+  "section_84_discovery": {
+    "pdf_page_index": 163,
+    "page_sha256": "61ed10f4a659f8bff62c290eb5d56e545e50620e5108ccaceec5cebd726b3b45",
+    "start": 2,
+    "end": 309,
+    "excerpt": "84. Il motu proprio di Papa Francesco Communis vita al §1 del can. 694 ha inserito un terzo motivo di dimissione ipso facto dall’Istituto religioso: l’assenza illegittima dalla casa religiosa protratta, ai sensi del can. 665 §2, per dodici mesi ininterrotti, unitamente all’irreperibilità del sodale stesso.",
+    "excerpt_sha256": "4f77fed856eec7e72167aaf243e0bac7884cb2afecb9f5111ca418af81becd91",
+    "status": "Discovery only; verify in retrospective c694 version-specific review."
+  }
+}
