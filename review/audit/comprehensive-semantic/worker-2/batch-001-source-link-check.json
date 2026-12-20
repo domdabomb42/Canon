@@ -1,0 +1,8 @@
+{
+  "worker": 2,
+  "batch": 1,
+  "coverage_generated_in_memory": 1127,
+  "audited_rows_checked": 50,
+  "issues": [],
+  "limit": "Local derived mapping and source identity checked, not semantic or law-in-force certification"
+}

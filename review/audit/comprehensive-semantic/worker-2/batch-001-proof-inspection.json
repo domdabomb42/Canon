@@ -1,0 +1,16 @@
+{
+  "worker": 2,
+  "batch": 1,
+  "count": 50,
+  "modules": [
+    "CanonLaw/Stage4/ReligiousFormationAndProfession.lean"
+  ],
+  "source_token_violations": [],
+  "unresolved_mappings": [],
+  "generated_declarations_checked_directly": [],
+  "declarations_inspected": 122,
+  "missing_axiom_inspections": [],
+  "unapproved_axiom_dependencies": {},
+  "lean_exit_code": 0,
+  "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+}
