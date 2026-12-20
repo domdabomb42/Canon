@@ -1,0 +1,3047 @@
+diff --git a/CanonLaw/Stage4/ReligiousDismissal.lean b/CanonLaw/Stage4/ReligiousDismissal.lean
+index fb35e45..c1a9af7 100644
+--- a/CanonLaw/Stage4/ReligiousDismissal.lean
++++ b/CanonLaw/Stage4/ReligiousDismissal.lean
+@@ -5,135 +5,667 @@ The propositions expose clause conditions as explicit inputs; they do not decide
+ factual proof, imputability, proper-law content, or an individual case. -/
+ namespace CanonLaw.Stage4.ReligiousDismissal
+ 
+-def C694AutomaticGround (apostasy marriageAttempt illegitimateAbsence unlocatable : Prop)
+-    (monthsAbsent : Nat) : Prop :=
+-  apostasy ∨ marriageAttempt ∨ (illegitimateAbsence ∧ unlocatable ∧ 12 ≤ monthsAbsent)
+-
+-theorem canon694p1_1983_ground_is_one_of_three_enumerated_routes
+-    (apostasy marriageAttempt illegitimateAbsence unlocatable : Prop) (monthsAbsent : Nat) :
+-    C694AutomaticGround apostasy marriageAttempt illegitimateAbsence unlocatable monthsAbsent ↔
+-      (apostasy ∨ marriageAttempt ∨ (illegitimateAbsence ∧ unlocatable ∧ 12 ≤ monthsAbsent)) := Iff.rfl
+-theorem canon694p1i1_notorious_defection_is_a_dismissal_ground (apostasy : Prop)
+-    (marriageAttempt illegitimateAbsence unlocatable : Prop) (monthsAbsent : Nat) :
+-    apostasy → C694AutomaticGround apostasy marriageAttempt illegitimateAbsence unlocatable monthsAbsent := Or.inl
++inductive C694ConfirmationAuthority
++  | holySee
++  | bishopOfPrincipalSee
++  | other
++  deriving DecidableEq
++
++structure C694Case where
++  memberOfInstitute : Prop
++  notoriouslyDefectedFromCatholicFaith : Prop
++  contractedMarriage : Prop
++  attemptedMarriage : Prop
++  attemptedMarriageOnlyCivilly : Prop
++  absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2 : Prop
++  continuousAbsenceCompletedMonths : Nat
++  sameMemberUnlocatabilityConditionEstablishedAsRequired : Prop
++  memberHeldDismissedIpsoFacto : Prop
++  declarationOfFactIssuedByMajorSuperiorWithOwnCouncil : Prop
++  proofsCollectedBeforeDeclaration : Prop
++  declarationIssuedWithoutDelay : Prop
++  declarationForJuridicalEstablishmentOfDismissal : Prop
++  declarationJuridicallyEstablished : Prop
++  declarationActuallyConfirmed : Prop
++  instituteOfDiocesanRight : Prop
++  declarationConfirmingAuthority : C694ConfirmationAuthority
++
++/-- The three-ground text corresponds to the registered 2019 amendment and
++the later-wording pinned archive. The source-specific unlocatability condition
++requires qualified establishment; this predicate does not decide its legal meaning. -/
++def C694AbsenceGround (c : C694Case) : Prop :=
++  c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2 ∧
++    12 ≤ c.continuousAbsenceCompletedMonths ∧
++    c.sameMemberUnlocatabilityConditionEstablishedAsRequired
++
++def C694MarriageGround (c : C694Case) : Prop :=
++  c.contractedMarriage ∨ c.attemptedMarriage ∨ c.attemptedMarriageOnlyCivilly
++
++def C694AutomaticGround (c : C694Case) : Prop :=
++  c.notoriouslyDefectedFromCatholicFaith ∨ C694MarriageGround c ∨ C694AbsenceGround c
++
++def C694AutomaticDismissalBy2019Witness (c : C694Case) : Prop :=
++  c.memberOfInstitute ∧ C694AutomaticGround c → c.memberHeldDismissedIpsoFacto
++
++theorem canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status
++    (c : C694Case) (h : C694AutomaticDismissalBy2019Witness c)
++    (member : c.memberOfInstitute) (ground : C694AutomaticGround c) :
++    c.memberHeldDismissedIpsoFacto :=
++  h ⟨member, ground⟩
++
++theorem canon694p1i1_notorious_defection_is_a_dismissal_ground
++    (c : C694Case) (defection : c.notoriouslyDefectedFromCatholicFaith) :
++    C694AutomaticGround c :=
++  Or.inl defection
++
+ theorem canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground
+-    (apostasy marriageAttempt illegitimateAbsence unlocatable : Prop) (monthsAbsent : Nat) :
+-    marriageAttempt → C694AutomaticGround apostasy marriageAttempt illegitimateAbsence unlocatable monthsAbsent :=
+-  fun h => Or.inr (Or.inl h)
+-theorem canon694p1i3_absence_ground_has_twelve_month_threshold
+-    (apostasy marriageAttempt illegitimateAbsence unlocatable : Prop) (monthsAbsent : Nat) :
+-    illegitimateAbsence ∧ unlocatable ∧ 12 ≤ monthsAbsent →
+-      C694AutomaticGround apostasy marriageAttempt illegitimateAbsence unlocatable monthsAbsent :=
+-  fun h => Or.inr (Or.inr h)
+-
+-def C694Declaration (majorSuperior council proofs collectedDeclared : Prop) : Prop :=
+-  majorSuperior ∧ council ∧ proofs ∧ collectedDeclared
++    (c : C694Case) (marriage : C694MarriageGround c) : C694AutomaticGround c :=
++  Or.inr (Or.inl marriage)
++
++theorem canon694p1i3_absence_ground_has_twelve_continuous_month_threshold
++    (c : C694Case) (absence : c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2)
++    (months : 12 ≤ c.continuousAbsenceCompletedMonths)
++    (unlocatability : c.sameMemberUnlocatabilityConditionEstablishedAsRequired) :
++    C694AutomaticGround c :=
++  Or.inr (Or.inr ⟨absence, months, unlocatability⟩)
++
++def C694Declaration (c : C694Case) : Prop :=
++  c.memberOfInstitute ∧ C694AutomaticGround c →
++    c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil ∧
++    c.proofsCollectedBeforeDeclaration ∧ c.declarationIssuedWithoutDelay ∧
++    c.declarationForJuridicalEstablishmentOfDismissal
++
+ theorem canon694p2_declaration_includes_superior_council_and_collected_proofs
+-    (majorSuperior council proofs collectedDeclared : Prop) :
+-    C694Declaration majorSuperior council proofs collectedDeclared ↔
+-      (majorSuperior ∧ council ∧ proofs ∧ collectedDeclared) := Iff.rfl
+-def C694p3Confirmation (holySee diocesanRight chiefBishop : Prop) : Prop :=
+-  holySee ∨ (diocesanRight ∧ chiefBishop)
++    (c : C694Case) (h : C694Declaration c)
++    (member : c.memberOfInstitute) (ground : C694AutomaticGround c) :
++    c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil ∧
++      c.proofsCollectedBeforeDeclaration ∧ c.declarationIssuedWithoutDelay ∧
++      c.declarationForJuridicalEstablishmentOfDismissal :=
++  h ⟨member, ground⟩
++
++def C694p3ConfirmationCompetence (c : C694Case) : Prop :=
++  (¬ c.instituteOfDiocesanRight ∧ c.declarationConfirmingAuthority = .holySee) ∨
++    (c.instituteOfDiocesanRight ∧ c.declarationConfirmingAuthority = .bishopOfPrincipalSee)
++
++def C694p3Confirmation (c : C694Case) : Prop :=
++  c.memberOfInstitute ∧ C694AbsenceGround c ∧ c.declarationJuridicallyEstablished →
++    c.declarationActuallyConfirmed ∧ C694p3ConfirmationCompetence c
++
+ theorem canon694p3_confirmation_route_depends_on_institute_right
+-    (holySee diocesanRight chiefBishop : Prop) :
+-    C694p3Confirmation holySee diocesanRight chiefBishop ↔
+-      (holySee ∨ (diocesanRight ∧ chiefBishop)) := Iff.rfl
+-
+-def C695MandatoryDismissal (offense1395 offense1397 offense1398 exceptionApplies
+-    offense1395p2or3 offense1398p1 notAbsolutelyNecessary otherMeansSuffice : Prop) : Prop :=
+-  (offense1395 ∨ offense1397 ∨ offense1398) ∧
+-    ¬ (exceptionApplies ∧ (offense1395p2or3 ∨ offense1398p1) ∧
+-      notAbsolutelyNecessary ∧ otherMeansSuffice)
++    (c : C694Case) (h : C694p3Confirmation c) (member : c.memberOfInstitute)
++    (absence : C694AbsenceGround c) (established : c.declarationJuridicallyEstablished) :
++    c.declarationActuallyConfirmed ∧ C694p3ConfirmationCompetence c :=
++  h ⟨member, absence, established⟩
++
++inductive C695DelictKind
++  | canon1395Paragraph2
++  | canon1395Paragraph3
++  | canon1395OtherParagraph
++  | canon1397
++  | canon1398Paragraph1
++  | canon1398OtherParagraph
++  | other
++  deriving DecidableEq
++
++structure C695Case (Delict : Type) where
++  memberOfInstitute : Prop
++  delictOfMemberEstablished : Delict → Prop
++  delictKind : Delict → C695DelictKind
++  majorSuperiorJudgesDismissalNotAbsolutelyNecessary : Delict → Prop
++  majorSuperiorJudgesOtherMeansSufficeForMembersAmendment : Delict → Prop
++  majorSuperiorJudgesOtherMeansSufficeForRestorationOfJustice : Delict → Prop
++  majorSuperiorJudgesOtherMeansSufficeForRepairOfScandal : Delict → Prop
++  memberRequiredToBeDismissedUnderCanon695p1 : Prop
++
++/-- Source-specific classification of the delicts cited by the 2022 text.
++Actual classification, evidence and penal interpretation remain supplied. -/
++def C695CitedDelict (kind : C695DelictKind) : Prop :=
++  kind ≠ .other
++
++def C695ExceptionEligibleDelict (kind : C695DelictKind) : Prop :=
++  kind = .canon1395Paragraph2 ∨ kind = .canon1395Paragraph3 ∨ kind = .canon1398Paragraph1
++
++def C695NarrowException {Delict : Type} (c : C695Case Delict) (delict : Delict) : Prop :=
++  C695ExceptionEligibleDelict (c.delictKind delict) ∧
++    c.majorSuperiorJudgesDismissalNotAbsolutelyNecessary delict ∧
++    c.majorSuperiorJudgesOtherMeansSufficeForMembersAmendment delict ∧
++    c.majorSuperiorJudgesOtherMeansSufficeForRestorationOfJustice delict ∧
++    c.majorSuperiorJudgesOtherMeansSufficeForRepairOfScandal delict
++
++/-- One independently qualifying delict without the narrow exception is enough
++for this source-specific mandatory ground. An exception to another delict
++cannot eliminate it. -/
++def C695MandatoryDismissal {Delict : Type} (c : C695Case Delict) : Prop :=
++  ∃ delict, c.delictOfMemberEstablished delict ∧ C695CitedDelict (c.delictKind delict) ∧
++    ¬ C695NarrowException c delict
++
++def C695DismissalDutyByCanon695p1 {Delict : Type} (c : C695Case Delict) : Prop :=
++  c.memberOfInstitute ∧ C695MandatoryDismissal c → c.memberRequiredToBeDismissedUnderCanon695p1
++
+ theorem canon695p1_mandatory_grounds_and_narrow_exception_are_separate
+-    (offense1395 offense1397 offense1398 exceptionApplies offense1395p2or3 offense1398p1
+-      notAbsolutelyNecessary otherMeansSuffice : Prop) :
+-    C695MandatoryDismissal offense1395 offense1397 offense1398 exceptionApplies
+-      offense1395p2or3 offense1398p1 notAbsolutelyNecessary otherMeansSuffice ↔
+-      ((offense1395 ∨ offense1397 ∨ offense1398) ∧
+-       ¬ (exceptionApplies ∧ (offense1395p2or3 ∨ offense1398p1) ∧
+-         notAbsolutelyNecessary ∧ otherMeansSuffice)) := Iff.rfl
+-def C695DefenseProcess (factsProved imputabilityAssessed accusationCommunicated
+-    defenseAllowed actsSigned responsesSigned forwarded : Prop) : Prop :=
+-  factsProved ∧ imputabilityAssessed ∧ accusationCommunicated ∧ defenseAllowed ∧
+-    actsSigned ∧ responsesSigned ∧ forwarded
++    {Delict : Type} (c : C695Case Delict) (delict : Delict)
++    (established : c.delictOfMemberEstablished delict) (cited : C695CitedDelict (c.delictKind delict))
++    (noException : ¬ C695NarrowException c delict) :
++    C695MandatoryDismissal c :=
++  ⟨delict, established, cited, noException⟩
++
++theorem canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity
++    {Delict : Type} (c : C695Case Delict) (delict : Delict) (h : C695NarrowException c delict) :
++    c.majorSuperiorJudgesDismissalNotAbsolutelyNecessary delict ∧
++      c.majorSuperiorJudgesOtherMeansSufficeForMembersAmendment delict ∧
++      c.majorSuperiorJudgesOtherMeansSufficeForRestorationOfJustice delict ∧
++      c.majorSuperiorJudgesOtherMeansSufficeForRepairOfScandal delict :=
++  h.2
++
++theorem canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty
++    {Delict : Type} (c : C695Case Delict) (h : C695DismissalDutyByCanon695p1 c)
++    (member : c.memberOfInstitute) (ground : C695MandatoryDismissal c) :
++    c.memberRequiredToBeDismissedUnderCanon695p1 :=
++  h ⟨member, ground⟩
++
++structure C695DefenseProceeding (Act Response : Type) where
++  memberCaseUnderCanon695p1ForDismissal : Prop
++  majorSuperiorCollectedProofsRegardingFacts : Prop
++  majorSuperiorCollectedProofsRegardingImputability : Prop
++  majorSuperiorCommunicatesAccusationToMemberAfterProofCollection : Prop
++  majorSuperiorCommunicatesProofsToMemberAfterProofCollection : Prop
++  memberGivenOpportunityToDefendBeforeTransmission : Prop
++  packetOfActsAndResponsesTransmittedToSupremeModerator : Prop
++  actOfProceeding : Act → Prop
++  majorSuperiorSignedAct : Act → Prop
++  notarySignedAct : Act → Prop
++  actIncludedInSameTransmittedPacket : Act → Prop
++  responseOfMember : Response → Prop
++  responseRecordedInWriting : Response → Prop
++  sameMemberSignedResponse : Response → Prop
++  responseIncludedInSameTransmittedPacket : Response → Prop
++
++def C695DefenseProcess {Act Response : Type} (p : C695DefenseProceeding Act Response) : Prop :=
++  p.memberCaseUnderCanon695p1ForDismissal →
++    p.majorSuperiorCollectedProofsRegardingFacts ∧
++    p.majorSuperiorCollectedProofsRegardingImputability ∧
++    p.majorSuperiorCommunicatesAccusationToMemberAfterProofCollection ∧
++    p.majorSuperiorCommunicatesProofsToMemberAfterProofCollection ∧
++    p.memberGivenOpportunityToDefendBeforeTransmission ∧
++    p.packetOfActsAndResponsesTransmittedToSupremeModerator ∧
++    (∀ act, p.actOfProceeding act → p.majorSuperiorSignedAct act ∧ p.notarySignedAct act ∧
++      p.actIncludedInSameTransmittedPacket act) ∧
++    (∀ response, p.responseOfMember response → p.responseRecordedInWriting response ∧
++      p.sameMemberSignedResponse response ∧ p.responseIncludedInSameTransmittedPacket response)
++
+ theorem canon695p2_process_preserves_imputability_defense_and_record_sequence
+-    (factsProved imputabilityAssessed accusationCommunicated defenseAllowed
+-      actsSigned responsesSigned forwarded : Prop) :
+-    C695DefenseProcess factsProved imputabilityAssessed accusationCommunicated
+-      defenseAllowed actsSigned responsesSigned forwarded ↔
+-      (factsProved ∧ imputabilityAssessed ∧ accusationCommunicated ∧ defenseAllowed ∧
+-       actsSigned ∧ responsesSigned ∧ forwarded) := Iff.rfl
+-
+-def C696p1Ground (serious external imputable proven listedOrProperLawCause : Prop) : Prop :=
+-  serious ∧ external ∧ imputable ∧ proven ∧ listedOrProperLawCause
++    {Act Response : Type} (p : C695DefenseProceeding Act Response) (h : C695DefenseProcess p)
++    (inScope : p.memberCaseUnderCanon695p1ForDismissal) :
++    p.majorSuperiorCollectedProofsRegardingFacts ∧
++      p.majorSuperiorCollectedProofsRegardingImputability ∧
++      p.majorSuperiorCommunicatesAccusationToMemberAfterProofCollection ∧
++      p.majorSuperiorCommunicatesProofsToMemberAfterProofCollection ∧
++      p.memberGivenOpportunityToDefendBeforeTransmission ∧
++      p.packetOfActsAndResponsesTransmittedToSupremeModerator :=
++  ⟨(h inScope).1, (h inScope).2.1, (h inScope).2.2.1, (h inScope).2.2.2.1,
++    (h inScope).2.2.2.2.1, (h inScope).2.2.2.2.2.1⟩
++
++theorem canon695p2_each_act_signed_by_major_superior_and_notary_and_transmitted
++    {Act Response : Type} (p : C695DefenseProceeding Act Response) (h : C695DefenseProcess p)
++    (inScope : p.memberCaseUnderCanon695p1ForDismissal) (act : Act) (included : p.actOfProceeding act) :
++    p.majorSuperiorSignedAct act ∧ p.notarySignedAct act ∧ p.actIncludedInSameTransmittedPacket act :=
++  (h inScope).2.2.2.2.2.2.1 act included
++
++theorem canon695p2_member_responses_written_signed_and_transmitted_together
++    {Act Response : Type} (p : C695DefenseProceeding Act Response) (h : C695DefenseProcess p)
++    (inScope : p.memberCaseUnderCanon695p1ForDismissal) (response : Response) (included : p.responseOfMember response) :
++    p.responseRecordedInWriting response ∧ p.sameMemberSignedResponse response ∧
++      p.responseIncludedInSameTransmittedPacket response :=
++  (h inScope).2.2.2.2.2.2.2 response included
++
++structure C696CauseCase (Cause : Type) where
++  memberOfInstitute : Prop
++  memberInTemporaryVows : Prop
++  causeGrave : Cause → Prop
++  causeExternal : Cause → Prop
++  causeImputable : Cause → Prop
++  causeJuridicallyProven : Cause → Prop
++  habitualNeglectOfConsecratedLifeObligations : Cause → Prop
++  repeatedViolationsOfSacredBonds : Cause → Prop
++  obstinateDisobedienceToLegitimatePrescriptsOfSuperiorsInGraveMatter : Cause → Prop
++  graveScandalFromCulpableBehaviorOfMember : Cause → Prop
++  obstinateUpholdingOfDoctrineCondemnedByChurchMagisterium : Cause → Prop
++  obstinateDiffusionOfDoctrineCondemnedByChurchMagisterium : Cause → Prop
++  publicAdherenceToIdeologyInfectedByMaterialism : Cause → Prop
++  publicAdherenceToIdeologyInfectedByAtheism : Cause → Prop
++  illegitimateAbsenceUnderCanon665p2 : Cause → Prop
++  absencePeriodCompletedMonths : Cause → Nat
++  otherCauseOfSimilarGravityDeterminedByInstituteProperLaw : Cause → Prop
++  causeOfLesserGravity : Cause → Prop
++  causeEstablishedInInstituteProperLaw : Cause → Prop
++  dismissalUnderCanon696p1Occurred : Prop
++  dismissalOnLesserGravityRouteUnderCanon696p2Occurred : Prop
++
++def C696p1AbsenceCause {Cause : Type} (c : C696CauseCase Cause) (cause : Cause) : Prop :=
++  c.illegitimateAbsenceUnderCanon665p2 cause ∧ 6 ≤ c.absencePeriodCompletedMonths cause
++
++def C696p1ListedOrProperLawCause {Cause : Type} (c : C696CauseCase Cause) (cause : Cause) : Prop :=
++  c.habitualNeglectOfConsecratedLifeObligations cause ∨ c.repeatedViolationsOfSacredBonds cause ∨
++    c.obstinateDisobedienceToLegitimatePrescriptsOfSuperiorsInGraveMatter cause ∨
++    c.graveScandalFromCulpableBehaviorOfMember cause ∨
++    c.obstinateUpholdingOfDoctrineCondemnedByChurchMagisterium cause ∨
++    c.obstinateDiffusionOfDoctrineCondemnedByChurchMagisterium cause ∨
++    c.publicAdherenceToIdeologyInfectedByMaterialism cause ∨
++    c.publicAdherenceToIdeologyInfectedByAtheism cause ∨
++    C696p1AbsenceCause c cause ∨
++    c.otherCauseOfSimilarGravityDeterminedByInstituteProperLaw cause
++
++def C696p1Ground {Cause : Type} (c : C696CauseCase Cause) (cause : Cause) : Prop :=
++  c.causeGrave cause ∧ c.causeExternal cause ∧ c.causeImputable cause ∧
++    c.causeJuridicallyProven cause ∧ C696p1ListedOrProperLawCause c cause
++
++/-- Grounds of a dismissal under this paragraph; the procedure prescribed
++by the subsequent canons is considered separately. -/
++def C696p1OtherGroundForPermittedDismissal {Cause : Type} (c : C696CauseCase Cause) : Prop :=
++  c.memberOfInstitute ∧ ∃ cause, C696p1Ground c cause
++
++def C696p1DismissalGroundRequirement {Cause : Type} (c : C696CauseCase Cause) : Prop :=
++  c.dismissalUnderCanon696p1Occurred → C696p1OtherGroundForPermittedDismissal c
++
+ theorem canon696p1_other_ground_requires_serious_external_imputable_proven
+-    (serious external imputable proven listedOrProperLawCause : Prop) :
+-    C696p1Ground serious external imputable proven listedOrProperLawCause ↔
+-      (serious ∧ external ∧ imputable ∧ proven ∧ listedOrProperLawCause) := Iff.rfl
+-def C696p2TemporaryVowCause (temporaryVows properLawCause : Prop) : Prop :=
+-  temporaryVows ∧ properLawCause
++    {Cause : Type} (c : C696CauseCase Cause) (cause : Cause) (h : C696p1Ground c cause) :
++    c.causeGrave cause ∧ c.causeExternal cause ∧ c.causeImputable cause ∧
++      c.causeJuridicallyProven cause ∧ C696p1ListedOrProperLawCause c cause :=
++  h
++
++theorem canon696p1_actual_dismissal_on_other_cause_requires_qualified_ground
++    {Cause : Type} (c : C696CauseCase Cause) (h : C696p1DismissalGroundRequirement c)
++    (dismissed : c.dismissalUnderCanon696p1Occurred) : C696p1OtherGroundForPermittedDismissal c :=
++  h dismissed
++
++/-- Paragraph 2 relaxes the gravity threshold for a temporary-vowed member
++when proper law establishes the lesser cause. This is a source-specific
++ground qualification; other procedural and proof conditions are separate. -/
++def C696p2TemporaryVowCause {Cause : Type} (c : C696CauseCase Cause) (cause : Cause) : Prop :=
++  c.memberOfInstitute ∧ c.memberInTemporaryVows ∧
++    c.causeOfLesserGravity cause ∧ c.causeEstablishedInInstituteProperLaw cause
++
++def C696p2LesserGravityDismissalGroundRequirement {Cause : Type} (c : C696CauseCase Cause) : Prop :=
++  c.dismissalOnLesserGravityRouteUnderCanon696p2Occurred →
++    ∃ cause, C696p2TemporaryVowCause c cause
++
+ theorem canon696p2_temporary_vow_route_depends_on_proper_law
+-    (temporaryVows properLawCause : Prop) :
+-    C696p2TemporaryVowCause temporaryVows properLawCause ↔
+-      (temporaryVows ∧ properLawCause) := Iff.rfl
+-
+-def C697p1ProofCollection (processInitiated proofsCollectedOrCompleted : Prop) : Prop :=
+-  processInitiated → proofsCollectedOrCompleted
+-theorem canon697p1_initiated_process_requires_proofs_collected_or_completed
+-    (processInitiated proofsCollectedOrCompleted : Prop) :
+-    C697p1ProofCollection processInitiated proofsCollectedOrCompleted ↔
+-      (processInitiated → proofsCollectedOrCompleted) := Iff.rfl
+-def C697p2Warnings (firstWarning causeCommunicated threat defense firstIneffective
+-    secondWarning : Prop) (daysBetween : Nat) : Prop :=
+-  firstWarning ∧ causeCommunicated ∧ threat ∧ defense ∧
+-    (firstIneffective → secondWarning ∧ 15 ≤ daysBetween)
+-theorem canon697p2_warning_route_requires_cause_threat_defense_and_interval
+-    (firstWarning causeCommunicated threat defense firstIneffective secondWarning : Prop)
+-    (daysBetween : Nat) :
+-    C697p2Warnings firstWarning causeCommunicated threat defense firstIneffective
+-      secondWarning daysBetween ↔
+-      (firstWarning ∧ causeCommunicated ∧ threat ∧ defense ∧
+-       (firstIneffective → secondWarning ∧ 15 ≤ daysBetween)) := Iff.rfl
+-def C697p3Referral (secondIneffective councilFindsIncorrigibility defensesInsufficient : Prop)
+-    (daysAfterLastWarning : Nat) (actsForwarded : Prop) : Prop :=
+-  secondIneffective ∧ councilFindsIncorrigibility ∧ defensesInsufficient ∧
+-    15 ≤ daysAfterLastWarning ∧ actsForwarded
+-theorem canon697p3_referral_requires_second_failure_council_review_and_interval
+-    (secondIneffective councilFindsIncorrigibility defensesInsufficient : Prop)
+-    (daysAfterLastWarning : Nat) (actsForwarded : Prop) :
+-    C697p3Referral secondIneffective councilFindsIncorrigibility defensesInsufficient
+-      daysAfterLastWarning actsForwarded ↔
+-      (secondIneffective ∧ councilFindsIncorrigibility ∧ defensesInsufficient ∧
+-       15 ≤ daysAfterLastWarning ∧ actsForwarded) := Iff.rfl
+-def C698DefenseRight (dismissal695or696 communicatesOrDefends : Prop) : Prop :=
+-  dismissal695or696 → communicatesOrDefends
++    {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (member : c.memberOfInstitute) (temporary : c.memberInTemporaryVows)
++    (lesser : c.causeOfLesserGravity cause) (properLaw : c.causeEstablishedInInstituteProperLaw cause) :
++    C696p2TemporaryVowCause c cause :=
++  ⟨member, temporary, lesser, properLaw⟩
++
++theorem canon696p2_actual_lesser_gravity_route_requires_proper_law_cause
++    {Cause : Type} (c : C696CauseCase Cause) (h : C696p2LesserGravityDismissalGroundRequirement c)
++    (dismissed : c.dismissalOnLesserGravityRouteUnderCanon696p2Occurred) :
++    ∃ cause, C696p2TemporaryVowCause c cause :=
++  h dismissed
++
++structure C697WarningRecord where
++  issuedByMajorSuperiorToMember : Prop
++  issuedInWriting : Prop
++  witnessesPresent : Nat
++  explicitlyThreatensSubsequentDismissalUnlessMemberReforms : Prop
++  dismissalCauseClearlyCommunicated : Prop
++  memberGivenFullOpportunityOfDefense : Prop
++
++structure C697Proceeding where
++  caseUnderCanon696 : Prop
++  majorSuperiorsOwnCouncilHeardBeforeDecision : Prop
++  majorSuperiorJudgedDismissalProcessShouldBegin : Prop
++  dismissalProcessInitiatedUnderCanon697 : Prop
++  majorSuperiorCollectedProofs : Prop
++  majorSuperiorCompletedProofs : Prop
++  firstWarning : C697WarningRecord
++  firstWarningProvesFutile : Prop
++  secondWarning : C697WarningRecord
++  completeDaysBetweenWarnings : Nat
++
++def C697ProcessScope (c : C697Proceeding) : Prop :=
++  c.caseUnderCanon696 ∧ c.majorSuperiorsOwnCouncilHeardBeforeDecision ∧
++    c.majorSuperiorJudgedDismissalProcessShouldBegin
++
++def C697ProcessInitiationByCanon697 (c : C697Proceeding) : Prop :=
++  c.dismissalProcessInitiatedUnderCanon697 → C697ProcessScope c
++
++theorem canon697_process_scope_requires_696_case_council_hearing_and_major_superior_decision
++    (c : C697Proceeding) (h : C697ProcessInitiationByCanon697 c)
++    (initiated : c.dismissalProcessInitiatedUnderCanon697) :
++    C697ProcessScope c :=
++  h initiated
++
++def C697p1ProofCollection (c : C697Proceeding) : Prop :=
++  C697ProcessScope c → c.majorSuperiorCollectedProofs ∨ c.majorSuperiorCompletedProofs
++
++theorem canon697i1_major_superior_collects_or_completes_proofs_after_qualified_decision
++    (c : C697Proceeding) (h : C697p1ProofCollection c) (scope : C697ProcessScope c) :
++    c.majorSuperiorCollectedProofs ∨ c.majorSuperiorCompletedProofs :=
++  h scope
++
++def C697WarningComplies (w : C697WarningRecord) : Prop :=
++  w.issuedByMajorSuperiorToMember ∧ (w.issuedInWriting ∨ 2 ≤ w.witnessesPresent) ∧
++    w.explicitlyThreatensSubsequentDismissalUnlessMemberReforms ∧
++    w.dismissalCauseClearlyCommunicated ∧ w.memberGivenFullOpportunityOfDefense
++
++def C697p2Warnings (c : C697Proceeding) : Prop :=
++  C697ProcessScope c → C697WarningComplies c.firstWarning ∧
++    (c.firstWarningProvesFutile →
++      C697WarningComplies c.secondWarning ∧ 15 ≤ c.completeDaysBetweenWarnings)
++
++theorem canon697i2_warning_requires_form_threat_cause_and_full_defense
++    (c : C697Proceeding) (h : C697p2Warnings c) (scope : C697ProcessScope c) :
++    C697WarningComplies c.firstWarning :=
++  (h scope).1
++
++theorem canon697i2_futile_first_warning_requires_second_warning_after_fifteen_days
++    (c : C697Proceeding) (h : C697p2Warnings c) (scope : C697ProcessScope c)
++    (futile : c.firstWarningProvesFutile) :
++    C697WarningComplies c.secondWarning ∧ 15 ≤ c.completeDaysBetweenWarnings :=
++  (h scope).2 futile
++
++structure C697ReferralProceeding (Act Response : Type) where
++  warningProceeding : C697Proceeding
++  secondWarningAlsoProvesFutile : Prop
++  majorSuperiorWithOwnCouncilJudgesIncorrigibilitySufficientlyEstablished : Prop
++  majorSuperiorWithOwnCouncilJudgesMemberDefensesInsufficient : Prop
++  completeDaysElapsingFromLastFutileWarning : Nat
++  packetTransmittedByMajorSuperiorToSupremeModerator : Prop
++  actOfProceeding : Act → Prop
++  sameMajorSuperiorSignedAct : Act → Prop
++  notarySignedAct : Act → Prop
++  actIncludedInSameTransmittedPacket : Act → Prop
++  responseOfMember : Response → Prop
++  sameMemberSignedResponse : Response → Prop
++  responseIncludedInSameTransmittedPacket : Response → Prop
++
++def C697ReferralConditions {Act Response : Type} (p : C697ReferralProceeding Act Response) : Prop :=
++  C697ProcessScope p.warningProceeding ∧
++    p.warningProceeding.firstWarningProvesFutile ∧ p.secondWarningAlsoProvesFutile ∧
++    p.majorSuperiorWithOwnCouncilJudgesIncorrigibilitySufficientlyEstablished ∧
++    p.majorSuperiorWithOwnCouncilJudgesMemberDefensesInsufficient ∧
++    15 ≤ p.completeDaysElapsingFromLastFutileWarning
++
++def C697ReferralPacketComplies {Act Response : Type} (p : C697ReferralProceeding Act Response) : Prop :=
++  p.packetTransmittedByMajorSuperiorToSupremeModerator ∧
++    (∀ act, p.actOfProceeding act → p.sameMajorSuperiorSignedAct act ∧ p.notarySignedAct act ∧
++      p.actIncludedInSameTransmittedPacket act) ∧
++    (∀ response, p.responseOfMember response → p.sameMemberSignedResponse response ∧
++      p.responseIncludedInSameTransmittedPacket response)
++
++def C697p3Referral {Act Response : Type} (p : C697ReferralProceeding Act Response) : Prop :=
++  (C697ReferralConditions p → C697ReferralPacketComplies p) ∧
++  (p.packetTransmittedByMajorSuperiorToSupremeModerator → C697ReferralConditions p)
++
++theorem canon697i3_referral_requires_both_failed_warnings_council_judgments_and_interval
++    {Act Response : Type} (p : C697ReferralProceeding Act Response) (h : C697p3Referral p)
++    (forwarded : p.packetTransmittedByMajorSuperiorToSupremeModerator) :
++    C697ReferralConditions p :=
++  h.2 forwarded
++
++theorem canon697i3_qualified_referral_requires_all_signed_acts_and_responses
++    {Act Response : Type} (p : C697ReferralProceeding Act Response) (h : C697p3Referral p)
++    (conditions : C697ReferralConditions p) : C697ReferralPacketComplies p :=
++  h.1 conditions
++
++structure C698DefenseCase where
++  memberCaseUnderCanon695 : Prop
++  memberCaseUnderCanon696 : Prop
++  membersRightToCommunicateWithSupremeModeratorRemainsIntact : Prop
++  membersRightToPresentDefensesDirectlyToSupremeModeratorRemainsIntact : Prop
++
++def C698DefenseRight (c : C698DefenseCase) : Prop :=
++  c.memberCaseUnderCanon695 ∨ c.memberCaseUnderCanon696 →
++    c.membersRightToCommunicateWithSupremeModeratorRemainsIntact ∧
++    c.membersRightToPresentDefensesDirectlyToSupremeModeratorRemainsIntact
++
+ theorem canon698_direct_defense_route_survives_dismissal_process
+-    (dismissal695or696 communicatesOrDefends : Prop) :
+-    C698DefenseRight dismissal695or696 communicatesOrDefends ↔
+-      (dismissal695or696 → communicatesOrDefends) := Iff.rfl
+-
+-def C699p1Decision (quorum : Nat) (reviewed secretBallotDecision reasonedDecree : Prop) : Prop :=
+-  4 ≤ quorum ∧ reviewed ∧ (secretBallotDecision → reasonedDecree)
+-theorem canon699p1_decision_requires_four_members_review_ballot_and_reasons
+-    (quorum : Nat) (reviewed secretBallotDecision reasonedDecree : Prop) :
+-    C699p1Decision quorum reviewed secretBallotDecision reasonedDecree ↔
+-      (4 ≤ quorum ∧ reviewed ∧ (secretBallotDecision → reasonedDecree)) := Iff.rfl
+-def C699p2ArchiveAuthority (selfGoverning615 actsReviewed bishopDecides : Prop) : Prop :=
+-  selfGoverning615 ∧ actsReviewed ∧ bishopDecides
++    (c : C698DefenseCase) (h : C698DefenseRight c)
++    (caseUnderEither : c.memberCaseUnderCanon695 ∨ c.memberCaseUnderCanon696) :
++    c.membersRightToCommunicateWithSupremeModeratorRemainsIntact ∧
++      c.membersRightToPresentDefensesDirectlyToSupremeModeratorRemainsIntact :=
++  h caseUnderEither
++
++structure C699p1Case where
++  dismissalDecisionCaseUnderCanon699p1 : Prop
++  supremeModeratorsCouncilMemberCount : Nat
++  supremeModeratorWithOwnCouncilProceedsCollegially : Prop
++  proofsAccuratelyConsidered : Prop
++  argumentsAccuratelyConsidered : Prop
++  defensesAccuratelyConsidered : Prop
++  dismissalDecidedBySecretBallot : Prop
++  dismissalDecreeIssued : Prop
++  decreeIssuedBySupremeModerator : Prop
++  collegialDecisionAssertedValid : Prop
++  dismissalDecreeAssertedValid : Prop
++  decreeStatesReasonsInLawAtLeastSummarily : Prop
++  decreeStatesReasonsInFactAtLeastSummarily : Prop
++
++def C699p1CouncilCompositionRequirement (c : C699p1Case) : Prop :=
++  4 ≤ c.supremeModeratorsCouncilMemberCount
++
++def C699p1DecreeReasonRequirements (c : C699p1Case) : Prop :=
++  c.decreeStatesReasonsInLawAtLeastSummarily ∧ c.decreeStatesReasonsInFactAtLeastSummarily
++
++def C699p1Decision (c : C699p1Case) : Prop :=
++  c.dismissalDecisionCaseUnderCanon699p1 →
++    c.supremeModeratorWithOwnCouncilProceedsCollegially ∧
++    c.proofsAccuratelyConsidered ∧ c.argumentsAccuratelyConsidered ∧ c.defensesAccuratelyConsidered ∧
++    (c.dismissalDecidedBySecretBallot → c.dismissalDecreeIssued ∧ c.decreeIssuedBySupremeModerator) ∧
++    (c.dismissalDecreeIssued → c.dismissalDecidedBySecretBallot ∧ c.decreeIssuedBySupremeModerator) ∧
++    (c.collegialDecisionAssertedValid ∨ c.dismissalDecreeAssertedValid → C699p1CouncilCompositionRequirement c) ∧
++    (c.dismissalDecreeAssertedValid → c.dismissalDecreeIssued ∧ C699p1DecreeReasonRequirements c)
++
++theorem canon699p1_supreme_moderator_and_council_collegially_review_proofs_arguments_defenses
++    (c : C699p1Case) (h : C699p1Decision c) (inScope : c.dismissalDecisionCaseUnderCanon699p1) :
++    c.supremeModeratorWithOwnCouncilProceedsCollegially ∧
++      c.proofsAccuratelyConsidered ∧ c.argumentsAccuratelyConsidered ∧ c.defensesAccuratelyConsidered :=
++  ⟨(h inScope).1, (h inScope).2.1, (h inScope).2.2.1, (h inScope).2.2.2.1⟩
++
++theorem canon699p1_secret_ballot_dismissal_decision_requires_decree_by_supreme_moderator
++    (c : C699p1Case) (h : C699p1Decision c) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
++    (decided : c.dismissalDecidedBySecretBallot) :
++    c.dismissalDecreeIssued ∧ c.decreeIssuedBySupremeModerator :=
++  (h inScope).2.2.2.2.1 decided
++
++theorem canon699p1_asserted_valid_decree_requires_four_member_council_and_both_reasons
++    (c : C699p1Case) (h : C699p1Decision c) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
++    (valid : c.dismissalDecreeAssertedValid) :
++    C699p1CouncilCompositionRequirement c ∧ C699p1DecreeReasonRequirements c :=
++  ⟨(h inScope).2.2.2.2.2.2.1 (Or.inr valid), ((h inScope).2.2.2.2.2.2.2 valid).2⟩
++
++structure C699p2ArchiveCase where
++  monasterySuiIurisUnderCanon615 : Prop
++  dismissalCaseUnderArchiveCanon699p2 : Prop
++  decisionAuthorityIsDiocesanBishop : Prop
++  superiorsOwnCouncilReviewedActsBeforeSubmission : Prop
++  superiorSubmittedReviewedActsToSameDiocesanBishop : Prop
++  dismissalDecisionMadeUnderArchiveCanon699p2 : Prop
++
++def C699p2ArchiveAuthority (c : C699p2ArchiveCase) : Prop :=
++  c.monasterySuiIurisUnderCanon615 ∧ c.decisionAuthorityIsDiocesanBishop
++
++def C699p2ArchiveDecision (c : C699p2ArchiveCase) : Prop :=
++  (c.monasterySuiIurisUnderCanon615 ∧ c.dismissalCaseUnderArchiveCanon699p2 →
++    c.superiorsOwnCouncilReviewedActsBeforeSubmission ∧
++      c.superiorSubmittedReviewedActsToSameDiocesanBishop) ∧
++  (c.dismissalDecisionMadeUnderArchiveCanon699p2 → C699p2ArchiveAuthority c ∧
++    c.superiorsOwnCouncilReviewedActsBeforeSubmission ∧
++    c.superiorSubmittedReviewedActsToSameDiocesanBishop)
++
+ theorem canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop
+-    (selfGoverning615 actsReviewed bishopDecides : Prop) :
+-    C699p2ArchiveAuthority selfGoverning615 actsReviewed bishopDecides ↔
+-      (selfGoverning615 ∧ actsReviewed ∧ bishopDecides) := Iff.rfl
+-def C699p2RevisedAuthority (selfGoverning615 majorSuperior councilConsents : Prop) : Prop :=
+-  selfGoverning615 ∧ majorSuperior ∧ councilConsents
++    (c : C699p2ArchiveCase) (monastery : c.monasterySuiIurisUnderCanon615)
++    (bishop : c.decisionAuthorityIsDiocesanBishop) : C699p2ArchiveAuthority c :=
++  ⟨monastery, bishop⟩
++
++theorem canon699p2_archive_superior_submits_own_council_reviewed_acts_to_diocesan_bishop
++    (c : C699p2ArchiveCase) (h : C699p2ArchiveDecision c)
++    (monastery : c.monasterySuiIurisUnderCanon615) (inScope : c.dismissalCaseUnderArchiveCanon699p2) :
++    c.superiorsOwnCouncilReviewedActsBeforeSubmission ∧
++      c.superiorSubmittedReviewedActsToSameDiocesanBishop :=
++  h.1 ⟨monastery, inScope⟩
++
++structure C699p2RevisedCase where
++  monasterySuiIurisUnderCanon615 : Prop
++  memberProfessed : Prop
++  decisionAuthorityIsMajorSuperior : Prop
++  majorSuperiorsOwnCouncilConsents : Prop
++  dismissalDecisionMadeUnderRevisedCanon699p2 : Prop
++
++def C699p2RevisedAuthority (c : C699p2RevisedCase) : Prop :=
++  c.monasterySuiIurisUnderCanon615 ∧ c.memberProfessed ∧
++    c.decisionAuthorityIsMajorSuperior ∧ c.majorSuperiorsOwnCouncilConsents
++
++def C699p2RevisedDecision (c : C699p2RevisedCase) : Prop :=
++  c.dismissalDecisionMadeUnderRevisedCanon699p2 → C699p2RevisedAuthority c
++
+ theorem canon699p2_2022_route_uses_major_superior_and_council_consent
+-    (selfGoverning615 majorSuperior councilConsents : Prop) :
+-    C699p2RevisedAuthority selfGoverning615 majorSuperior councilConsents ↔
+-      (selfGoverning615 ∧ majorSuperior ∧ councilConsents) := Iff.rfl
++    (c : C699p2RevisedCase) (monastery : c.monasterySuiIurisUnderCanon615) (professed : c.memberProfessed)
++    (superior : c.decisionAuthorityIsMajorSuperior) (consent : c.majorSuperiorsOwnCouncilConsents) :
++    C699p2RevisedAuthority c :=
++  ⟨monastery, professed, superior, consent⟩
++
++theorem canon699p2_revised_actual_decision_requires_source_authority
++    (c : C699p2RevisedCase) (h : C699p2RevisedDecision c)
++    (decided : c.dismissalDecisionMadeUnderRevisedCanon699p2) :
++    C699p2RevisedAuthority c :=
++  h decided
++
++/- The rescript of 25 March 2026, published by the Holy See Press Office
++28 May 2026, adds a case-specific faculty. It refers to c.699 paragraph 2
++and does not replace the ordinary 2022 text. Promulgation and individual
++effective applicability require separate source review. -/
++structure C699p2Rescript2026Case where
++  caseUnderCanon699p2InAutonomousMonasteryCanon615 : Prop
++  dismissalOfProfessedMemberAtIssue : Prop
++  professedMemberIsMajorSuperiorOfSameMonastery : Prop
++  bishopIsCompetentDiocesanBishopForCase : Prop
++  competentDicasteryGrantedFacultyToThatBishop : Prop
++  bishopIssuesDismissalDecreeUnderRescript : Prop
++
++def C699p2Rescript2026DicasteryFaculty (c : C699p2Rescript2026Case) : Prop :=
++  c.caseUnderCanon699p2InAutonomousMonasteryCanon615 ∧
++    c.dismissalOfProfessedMemberAtIssue ∧ c.professedMemberIsMajorSuperiorOfSameMonastery ∧
++    c.bishopIsCompetentDiocesanBishopForCase
++
++def C699p2Rescript2026DicasteryGrantRequirement (c : C699p2Rescript2026Case) : Prop :=
++  c.competentDicasteryGrantedFacultyToThatBishop → C699p2Rescript2026DicasteryFaculty c
++
++def C699p2Rescript2026BishopFaculty (c : C699p2Rescript2026Case) : Prop :=
++  C699p2Rescript2026DicasteryFaculty c ∧ c.competentDicasteryGrantedFacultyToThatBishop
++
++def C699p2Rescript2026DecreeRequirement (c : C699p2Rescript2026Case) : Prop :=
++  c.bishopIssuesDismissalDecreeUnderRescript → C699p2Rescript2026BishopFaculty c
++
++theorem canon699p2_rescript2026_dicastery_may_authorize_competent_bishop_for_monastery_major_superior
++    (c : C699p2Rescript2026Case)
++    (caseScope : c.caseUnderCanon699p2InAutonomousMonasteryCanon615)
++    (professed : c.dismissalOfProfessedMemberAtIssue)
++    (major : c.professedMemberIsMajorSuperiorOfSameMonastery)
++    (bishop : c.bishopIsCompetentDiocesanBishopForCase) :
++    C699p2Rescript2026DicasteryFaculty c :=
++  ⟨caseScope, professed, major, bishop⟩
++
++theorem canon699p2_rescript2026_actual_bishop_decree_requires_dicastery_authorization
++    (c : C699p2Rescript2026Case) (h : C699p2Rescript2026DecreeRequirement c)
++    (issued : c.bishopIssuesDismissalDecreeUnderRescript) :
++    C699p2Rescript2026BishopFaculty c :=
++  h issued
++
++
++structure C700NotificationCase where
++  dismissalDecreeIssuedForProfessedMember : Prop
++  decreeAssertedValid : Prop
++  decreeNotifiedToMemberConcerned : Prop
++  memberReceivedNotification : Prop
++  decreeEffectiveFromNotificationUnderCanon700 : Prop
++  decreeIndicatesRightOfRecourseToCompetentAuthority : Prop
++  decreeIndicatesTenDayDeadlineFromReceiptOfNotification : Prop
++  decreeIndicatesThirtyDayDeadlineFromReceiptOfNotification : Prop
++  decreeIndicatesRecourseWithoutPriorCanon1734p1Petition : Prop
++  priorCanon1734p1PetitionRequiredForRecourse : Prop
++  recourseFiledToCompetentAuthority : Prop
++  legallyCountedDaysSinceReceiptAtRecourse : Nat
++  recourseHasSuspensiveEffect : Prop
++
++/-- Notification is the effect trigger in the 2022 and 2023 texts.
++Asserted validity and its express conditions are handled separately. -/
++def C700NotificationEffect (c : C700NotificationCase) : Prop :=
++  (c.dismissalDecreeIssuedForProfessedMember ∧ c.decreeAssertedValid ∧
++    c.decreeNotifiedToMemberConcerned → c.decreeEffectiveFromNotificationUnderCanon700) ∧
++  (c.decreeEffectiveFromNotificationUnderCanon700 → c.decreeNotifiedToMemberConcerned)
++
++def C700RecourseWindow2022 (c : C700NotificationCase) : Prop :=
++  c.dismissalDecreeIssuedForProfessedMember ∧ c.memberReceivedNotification ∧
++    c.legallyCountedDaysSinceReceiptAtRecourse ≤ 10
++
++def C700RecourseBy2022 (c : C700NotificationCase) : Prop :=
++  C700NotificationEffect c ∧
++  (c.dismissalDecreeIssuedForProfessedMember ∧ c.decreeAssertedValid →
++    c.decreeIndicatesRightOfRecourseToCompetentAuthority ∧
++      c.decreeIndicatesTenDayDeadlineFromReceiptOfNotification) ∧
++  (C700RecourseWindow2022 c ∧ c.recourseFiledToCompetentAuthority → c.recourseHasSuspensiveEffect)
++
++theorem canon700_2022_recoursal_term_is_ten_days
++    (c : C700NotificationCase) (window : C700RecourseWindow2022 c) :
++    c.legallyCountedDaysSinceReceiptAtRecourse ≤ 10 :=
++  window.2.2
++
++theorem canon700_2022_valid_decree_must_indicate_competent_authority_recourse_with_ten_day_term
++    (c : C700NotificationCase) (h : C700RecourseBy2022 c)
++    (issued : c.dismissalDecreeIssuedForProfessedMember) (valid : c.decreeAssertedValid) :
++    c.decreeIndicatesRightOfRecourseToCompetentAuthority ∧
++      c.decreeIndicatesTenDayDeadlineFromReceiptOfNotification :=
++  h.2.1 ⟨issued, valid⟩
++
++theorem canon700_2022_timely_actual_recourse_has_suspensive_effect
++    (c : C700NotificationCase) (h : C700RecourseBy2022 c) (window : C700RecourseWindow2022 c)
++    (filed : c.recourseFiledToCompetentAuthority) : c.recourseHasSuspensiveEffect :=
++  h.2.2 ⟨window, filed⟩
++
++theorem canon700_effect_on_notification_of_issued_valid_decree
++    (c : C700NotificationCase) (h : C700NotificationEffect c)
++    (issued : c.dismissalDecreeIssuedForProfessedMember) (valid : c.decreeAssertedValid)
++    (notified : c.decreeNotifiedToMemberConcerned) : c.decreeEffectiveFromNotificationUnderCanon700 :=
++  h.1 ⟨issued, valid, notified⟩
++
++def C700RecourseWindow2023 (c : C700NotificationCase) : Prop :=
++  c.dismissalDecreeIssuedForProfessedMember ∧ c.memberReceivedNotification ∧
++    c.legallyCountedDaysSinceReceiptAtRecourse ≤ 30
++
++def C700RecourseBy2023 (c : C700NotificationCase) : Prop :=
++  C700NotificationEffect c ∧
++  (c.dismissalDecreeIssuedForProfessedMember ∧ c.decreeAssertedValid →
++    c.decreeIndicatesRightOfRecourseToCompetentAuthority ∧
++      c.decreeIndicatesThirtyDayDeadlineFromReceiptOfNotification ∧
++      c.decreeIndicatesRecourseWithoutPriorCanon1734p1Petition) ∧
++  (c.dismissalDecreeIssuedForProfessedMember → ¬ c.priorCanon1734p1PetitionRequiredForRecourse) ∧
++  (C700RecourseWindow2023 c ∧ c.recourseFiledToCompetentAuthority → c.recourseHasSuspensiveEffect)
++
++theorem canon700_2023_recoursal_term_is_thirty_days
++    (c : C700NotificationCase) (window : C700RecourseWindow2023 c) :
++    c.legallyCountedDaysSinceReceiptAtRecourse ≤ 30 :=
++  window.2.2
++
++theorem canon700_2023_valid_decree_must_indicate_thirty_day_recourse_without_prior_petition
++    (c : C700NotificationCase) (h : C700RecourseBy2023 c)
++    (issued : c.dismissalDecreeIssuedForProfessedMember) (valid : c.decreeAssertedValid) :
++    c.decreeIndicatesRightOfRecourseToCompetentAuthority ∧
++      c.decreeIndicatesThirtyDayDeadlineFromReceiptOfNotification ∧
++      c.decreeIndicatesRecourseWithoutPriorCanon1734p1Petition :=
++  h.2.1 ⟨issued, valid⟩
++
++theorem canon700_2023_prior_canon1734p1_petition_not_required
++    (c : C700NotificationCase) (h : C700RecourseBy2023 c)
++    (issued : c.dismissalDecreeIssuedForProfessedMember) :
++    ¬ c.priorCanon1734p1PetitionRequiredForRecourse :=
++  h.2.2.1 issued
++
++theorem canon700_2023_timely_actual_recourse_has_suspensive_effect
++    (c : C700NotificationCase) (h : C700RecourseBy2023 c) (window : C700RecourseWindow2023 c)
++    (filed : c.recourseFiledToCompetentAuthority) : c.recourseHasSuspensiveEffect :=
++  h.2.2.2 ⟨window, filed⟩
+ 
+-def C700Recourse (notified rightIndicated : Prop) (days : Nat)
+-    (filedInTerm suspensive : Prop) (limit : Nat) : Prop :=
+-  notified ∧ rightIndicated ∧ days ≤ limit ∧ filedInTerm ∧ suspensive
+ def C700ArchiveRecourse (notified rightIndicated noCanon1734Petition : Prop)
+     (days daysFiled : Nat) (filedInTerm suspensive : Prop) : Prop :=
+   notified ∧ rightIndicated ∧ noCanon1734Petition ∧ days ≤ daysFiled ∧ filedInTerm ∧ suspensive
+@@ -142,11 +674,6 @@ theorem canon700_1983_recoursal_term_is_thirty_days
+     (filedInTerm suspensive : Prop) :
+     C700ArchiveRecourse notified rightIndicated noCanon1734Petition days 30 filedInTerm suspensive ↔
+       (notified ∧ rightIndicated ∧ noCanon1734Petition ∧ days ≤ 30 ∧ filedInTerm ∧ suspensive) := Iff.rfl
+-theorem canon700_2023_recoursal_term_is_ten_days
+-    (notified rightIndicated : Prop) (days : Nat) (filedInTerm suspensive : Prop) :
+-    C700Recourse notified rightIndicated days filedInTerm suspensive 10 ↔
+-      (notified ∧ rightIndicated ∧ days ≤ 10 ∧ filedInTerm ∧ suspensive) := Iff.rfl
+-
+ def C701Effects (legitimateDismissal vowsCease professionEffectsCease cleric
+     bishopReceives bishopPermits ordersExercisable : Prop) : Prop :=
+   legitimateDismissal →
+diff --git a/CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean b/CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean
+index 40504ef..dc0f6a1 100644
+--- a/CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean
++++ b/CanonLaw/Stage4/ReligiousGovernanceAndTransfer.lean
+@@ -334,10 +334,16 @@ structure InstituteTransfer where
+   memberObtainedIndultOfSecularization : Prop
+   memberReturnsToOriginInstitute : Prop
+   transferredMember : Prop
+-  originRightsContinueDuringProbation : Prop
+-  originObligationsContinueDuringProbation : Prop
++  newProfessionInReceivingEmitted : Prop
++  originVowsRemain : Prop
++  originRightsSuspended : Prop
++  originObligationsSuspended : Prop
++  probationStarted : Prop
++  memberObservesProperLawOfReceivingInstitute : Prop
+   incorporationAtNewProfession : Prop
+   oldVowsCeaseOnNewProfession : Prop
++  oldRightsCeaseOnNewProfession : Prop
++  oldObligationsCeaseOnNewProfession : Prop
+ 
+ def TransferGrantAndConsentRequirementsByCanon684p1 (t : InstituteTransfer) : Prop :=
+   t.originSupremeModeratorGrantsTransfer ∧ t.receivingSupremeModeratorGrantsTransfer ∧
+@@ -358,10 +364,14 @@ def ProbationByCanon684p2 (t : InstituteTransfer) : Prop :=
+       ¬ t.memberObtainedIndultOfSecularization) → t.memberReturnsToOriginInstitute)
+ 
+ def InterimStatusByCanon685p1 (t : InstituteTransfer) : Prop :=
+-  t.transferredMember → (t.originRightsContinueDuringProbation ∧ t.originObligationsContinueDuringProbation)
++  (t.transferredMember ∧ ¬ t.newProfessionInReceivingEmitted →
++    t.originVowsRemain ∧ t.originRightsSuspended ∧ t.originObligationsSuspended) ∧
++  (t.transferredMember ∧ t.probationStarted → t.memberObservesProperLawOfReceivingInstitute)
+ 
+ def IncorporationByCanon685p2 (t : InstituteTransfer) : Prop :=
+-  (t.incorporationAtNewProfession ∧ t.oldVowsCeaseOnNewProfession)
++  t.transferredMember ∧ t.newProfessionInReceivingEmitted →
++    t.incorporationAtNewProfession ∧ t.oldVowsCeaseOnNewProfession ∧
++      t.oldRightsCeaseOnNewProfession ∧ t.oldObligationsCeaseOnNewProfession
+ 
+ theorem canon684p1_perpetual_vows_transfer_requires_both_moderator_grants_and_own_council_consents
+     (t : InstituteTransfer) (h : TransferByCanon684p1 t)
+@@ -385,14 +395,24 @@ theorem canon684p2_return_after_refusal_or_nonadmission_unless_secularization_in
+     t.memberReturnsToOriginInstitute :=
+   h.2 ⟨transferred, refusedOrDenied, noIndult⟩
+ 
+-theorem origin_rights_and_obligations_continue_until_new_profession
++theorem canon685p1_vows_remain_origin_rights_and_obligations_suspended_until_new_profession
+     (t : InstituteTransfer) (h : InterimStatusByCanon685p1 t)
+-    (transferred : t.transferredMember) :
+-    t.originRightsContinueDuringProbation ∧ t.originObligationsContinueDuringProbation := h transferred
++    (transferred : t.transferredMember) (beforeProfession : ¬ t.newProfessionInReceivingEmitted) :
++    t.originVowsRemain ∧ t.originRightsSuspended ∧ t.originObligationsSuspended :=
++  h.1 ⟨transferred, beforeProfession⟩
++
++theorem canon685p1_new_institute_proper_law_observed_from_start_of_probation
++    (t : InstituteTransfer) (h : InterimStatusByCanon685p1 t)
++    (transferred : t.transferredMember) (started : t.probationStarted) :
++    t.memberObservesProperLawOfReceivingInstitute :=
++  h.2 ⟨transferred, started⟩
+ 
+-theorem canon685p2_new_profession_incorporates_and_ends_old_vows
+-    (t : InstituteTransfer) (h : IncorporationByCanon685p2 t) :
+-    t.incorporationAtNewProfession ∧ t.oldVowsCeaseOnNewProfession := h
++theorem canon685p2_new_profession_incorporates_and_ends_old_vows_rights_obligations
++    (t : InstituteTransfer) (h : IncorporationByCanon685p2 t)
++    (transferred : t.transferredMember) (profession : t.newProfessionInReceivingEmitted) :
++    t.incorporationAtNewProfession ∧ t.oldVowsCeaseOnNewProfession ∧
++      t.oldRightsCeaseOnNewProfession ∧ t.oldObligationsCeaseOnNewProfession :=
++  h ⟨transferred, profession⟩
+ 
+ structure MajorSuperiorConference where
+   commonActionUseful : Prop
+@@ -1129,45 +1149,99 @@ theorem canon683p2_actual_remedy_under_this_canon_requires_visitation_abuse_and_
+     EpiscopalRemedyAuthorizedByCanon683p2 r :=
+   h remedy
+ 
++inductive CanonicalInstituteForm
++  | religiousInstitute
++  | secularInstitute
++  | societyOfApostolicLife
++  | other
++  deriving DecidableEq
++
+ structure AutonomousMonasteryTransfer where
+-  transferWithinSameInstituteOrFederation : Prop
++  transferSubjectIsReligious : Prop
++  originMonasteryIsSuiIuris : Prop
++  receivingMonasteryIsAnotherMonastery : Prop
++  sameInstitute : Prop
++  sameFederation : Prop
++  sameConfederation : Prop
++  autonomousMonasteryTransferOccurs : Prop
+   originMajorSuperiorConsents : Prop
+   receivingMajorSuperiorConsents : Prop
+   receivingChapterConsents : Prop
+   otherProperLawRequirementsObserved : Prop
+-  requiredConsentsSuffice : Prop
+-  newProfessionRequired : Prop
+-  properLawDefinesProbationTimeAndMode : Prop
++  newProfessionRequiredForThisTransfer : Prop
++  transferRouteRequiresProfessionInNewInstitute : Prop
++  properLawDefinesProbationTime : Prop
++  properLawDefinesProbationManner : Prop
++  memberMakesProfessionInNewInstitute : Prop
+   probationPrecedesProfessionInNewInstitute : Prop
+-  transferBetweenReligiousAndSecularForm : Prop
++  transferBetweenInstitutesOrSocietyOccurs : Prop
++  transferOriginForm : CanonicalInstituteForm
++  transferDestinationForm : CanonicalInstituteForm
+   holySeePermissionGranted : Prop
+   holySeeMandatesObserved : Prop
+ 
++def AutonomousMonasteryTransferScopeByCanon684p3 (t : AutonomousMonasteryTransfer) : Prop :=
++  t.transferSubjectIsReligious ∧ t.originMonasteryIsSuiIuris ∧ t.receivingMonasteryIsAnotherMonastery ∧
++    (t.sameInstitute ∨ t.sameFederation ∨ t.sameConfederation)
++
++/-- The required and sufficient consents, preserving additional requirements of proper law. -/
++def AutonomousMonasteryTransferAuthorizedByCanon684p3 (t : AutonomousMonasteryTransfer) : Prop :=
++  AutonomousMonasteryTransferScopeByCanon684p3 t ∧
++    t.originMajorSuperiorConsents ∧ t.receivingMajorSuperiorConsents ∧ t.receivingChapterConsents ∧
++    t.otherProperLawRequirementsObserved
++
+ def AutonomousMonasteryTransferByCanon684p3 (t : AutonomousMonasteryTransfer) : Prop :=
+-  t.transferWithinSameInstituteOrFederation →
+-    (t.originMajorSuperiorConsents ∧ t.receivingMajorSuperiorConsents ∧ t.receivingChapterConsents ∧
+-      t.otherProperLawRequirementsObserved ∧ t.requiredConsentsSuffice ∧ ¬ t.newProfessionRequired)
++  (t.autonomousMonasteryTransferOccurs → AutonomousMonasteryTransferAuthorizedByCanon684p3 t) ∧
++  (AutonomousMonasteryTransferScopeByCanon684p3 t → ¬ t.newProfessionRequiredForThisTransfer)
+ 
+ def TransferProbationByCanon684p4 (t : AutonomousMonasteryTransfer) : Prop :=
+-  t.properLawDefinesProbationTimeAndMode ∧ t.probationPrecedesProfessionInNewInstitute
++  t.transferRouteRequiresProfessionInNewInstitute →
++    t.properLawDefinesProbationTime ∧ t.properLawDefinesProbationManner ∧
++      (t.memberMakesProfessionInNewInstitute → t.probationPrecedesProfessionInNewInstitute)
++
++def CrossFormTransferScopeByCanon684p5 (t : AutonomousMonasteryTransfer) : Prop :=
++  (t.transferOriginForm = .religiousInstitute ∧
++    (t.transferDestinationForm = .secularInstitute ∨
++      t.transferDestinationForm = .societyOfApostolicLife)) ∨
++  ((t.transferOriginForm = .secularInstitute ∨
++      t.transferOriginForm = .societyOfApostolicLife) ∧
++    t.transferDestinationForm = .religiousInstitute)
+ 
+ def CrossFormTransferByCanon684p5 (t : AutonomousMonasteryTransfer) : Prop :=
+-  t.transferBetweenReligiousAndSecularForm →
+-    (t.holySeePermissionGranted ∧ t.holySeeMandatesObserved)
++  t.transferBetweenInstitutesOrSocietyOccurs ∧ CrossFormTransferScopeByCanon684p5 t →
++    t.holySeePermissionGranted ∧ t.holySeeMandatesObserved
+ 
+ theorem canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter
+     (t : AutonomousMonasteryTransfer) (h : AutonomousMonasteryTransferByCanon684p3 t)
+-    (transfer : t.transferWithinSameInstituteOrFederation) :
+-    t.originMajorSuperiorConsents ∧ t.receivingMajorSuperiorConsents ∧ t.receivingChapterConsents ∧
+-      t.otherProperLawRequirementsObserved ∧ t.requiredConsentsSuffice ∧ ¬ t.newProfessionRequired := h transfer
++    (transfer : t.autonomousMonasteryTransferOccurs) :
++    AutonomousMonasteryTransferAuthorizedByCanon684p3 t :=
++  h.1 transfer
++
++theorem canon684p3_consents_suffice_preserving_proper_law
++    (t : AutonomousMonasteryTransfer) (scope : AutonomousMonasteryTransferScopeByCanon684p3 t)
++    (origin : t.originMajorSuperiorConsents) (receiving : t.receivingMajorSuperiorConsents)
++    (chapter : t.receivingChapterConsents) (proper : t.otherProperLawRequirementsObserved) :
++    AutonomousMonasteryTransferAuthorizedByCanon684p3 t :=
++  ⟨scope, origin, receiving, chapter, proper⟩
++
++theorem canon684p3_new_profession_not_required_for_this_transfer
++    (t : AutonomousMonasteryTransfer) (h : AutonomousMonasteryTransferByCanon684p3 t)
++    (scope : AutonomousMonasteryTransferScopeByCanon684p3 t) :
++    ¬ t.newProfessionRequiredForThisTransfer :=
++  h.2 scope
+ 
+ theorem canon684p4_proper_law_sets_preprofession_probation_time_and_manner
+-    (t : AutonomousMonasteryTransfer) (h : TransferProbationByCanon684p4 t) :
+-    t.properLawDefinesProbationTimeAndMode ∧ t.probationPrecedesProfessionInNewInstitute := h
++    (t : AutonomousMonasteryTransfer) (h : TransferProbationByCanon684p4 t)
++    (route : t.transferRouteRequiresProfessionInNewInstitute) :
++    t.properLawDefinesProbationTime ∧ t.properLawDefinesProbationManner ∧
++      (t.memberMakesProfessionInNewInstitute → t.probationPrecedesProfessionInNewInstitute) :=
++  h route
+ 
+ theorem canon684p5_cross_form_transfer_requires_see_permission_and_mandates
+     (t : AutonomousMonasteryTransfer) (h : CrossFormTransferByCanon684p5 t)
+-    (transfer : t.transferBetweenReligiousAndSecularForm) :
+-    t.holySeePermissionGranted ∧ t.holySeeMandatesObserved := h transfer
++    (transfer : t.transferBetweenInstitutesOrSocietyOccurs)
++    (scope : CrossFormTransferScopeByCanon684p5 t) :
++    t.holySeePermissionGranted ∧ t.holySeeMandatesObserved :=
++  h ⟨transfer, scope⟩
+ 
+ end CanonLaw.Stage4.ReligiousGovernanceAndTransfer
+diff --git a/CanonLaw/Stage4/ReligiousSeparation.lean b/CanonLaw/Stage4/ReligiousSeparation.lean
+index 6b8c3f2..67d26f0 100644
+--- a/CanonLaw/Stage4/ReligiousSeparation.lean
++++ b/CanonLaw/Stage4/ReligiousSeparation.lean
+@@ -6,26 +6,34 @@ are distinct transitions; dismissal and penal procedures remain for qualified
+ review. -/
+ namespace CanonLaw.Stage4.ReligiousSeparation
+ 
++inductive ReligiousInstituteRight
++  | pontifical
++  | diocesan
++  | other
++  deriving DecidableEq
++
++inductive ExclaustrationImposingAuthority
++  | holySee
++  | diocesanBishop
++  | other
++  deriving DecidableEq
++
+ structure ExclaustrationCase where
+   supremeModerator : Prop
+   graveCause : Prop
+   councilConsent : Prop
+   indultOfExclaustrationGranted : Prop
+   nun : Prop
+-  apostolicSeeGrantsIndult : Prop
+-  majorSuperiorAndCouncilImpose : Prop
+-  graveExternalCause : Prop
+-  equityAndCharityObserved : Prop
+-  localOrdinaryRequestsImposedExclaustration : Prop
+-  apostolicSeeGrantsImposedExclaustration : Prop
+-  exclaustratedMember : Prop
+-  obligationsIncompatibleWithExclaustration : Prop
+-  incompatibleObligationsReleased : Prop
+-  memberRemainsDependentOnAndUnderCareOfSuperiors : Prop
+-  cleric : Prop
+-  clericRemainsSubjectToLocalOrdinary : Prop
+-  indultProvidesOtherwiseForHabit : Prop
+-  memberPermittedToWearHabit : Prop
++  exclaustrationIndultGrantorIsApostolicSee : Prop
++  subjectIsMemberOfInstitute : Prop
++  subjectInstituteRight : ReligiousInstituteRight
++  supremeModeratorPetitionsImposedExclaustration : Prop
++  supremeModeratorsOwnCouncilConsentsToPetition : Prop
++  graveCausesForImposedExclaustration : Prop
++  equityObservedInImposition : Prop
++  charityObservedInImposition : Prop
++  imposedExclaustrationOccurs : Prop
++  imposingAuthority : ExclaustrationImposingAuthority
+ 
+ /- The archived and 2022 §1 texts differ at the ordinary grant limit.
+    These predicates describe permission and reserved competence, not an
+@@ -34,10 +42,11 @@ structure VoluntaryExclaustrationCase where
+   perpetuallyProfessed : Prop
+   supremeModeratorActs : Prop
+   graveCause : Prop
+-  councilConsent : Prop
++  supremeModeratorsOwnCouncilConsents : Prop
+   requestedYears : Nat
++  requestedResidualTimeAfterCompletedYears : Prop
+   cleric : Prop
+-  localOrdinaryPriorConsent : Prop
++  ordinaryOfIntendedResidencePriorConsent : Prop
+   isExtension : Prop
+   instituteOfDiocesanRight : Prop
+   holySeeActs : Prop
+@@ -46,16 +55,26 @@ structure VoluntaryExclaustrationCase where
+ def CommonOrdinaryExclaustrationConditions
+     (c : VoluntaryExclaustrationCase) : Prop :=
+   c.perpetuallyProfessed ∧ c.supremeModeratorActs ∧ c.graveCause ∧
+-    c.councilConsent ∧ (¬ c.cleric ∨ c.localOrdinaryPriorConsent)
++    c.supremeModeratorsOwnCouncilConsents ∧ (¬ c.cleric ∨ c.ordinaryOfIntendedResidencePriorConsent)
++
++/-- Completed years with an explicit residual-duration flag; calendar reckoning
++is supplied separately. -/
++def ExclaustrationDurationWithinYearLimit (c : VoluntaryExclaustrationCase) (limit : Nat) : Prop :=
++  c.requestedYears ≤ limit ∧
++    (c.requestedYears = limit → ¬ c.requestedResidualTimeAfterCompletedYears)
++
++def ExclaustrationDurationExceedsYearLimit (c : VoluntaryExclaustrationCase) (limit : Nat) : Prop :=
++  limit < c.requestedYears ∨
++    (c.requestedYears = limit ∧ c.requestedResidualTimeAfterCompletedYears)
+ 
+ def OrdinaryExclaustrationByCanon686p1Archive
+     (c : VoluntaryExclaustrationCase) : Prop :=
+-  CommonOrdinaryExclaustrationConditions c ∧ c.requestedYears ≤ 3 ∧
++  CommonOrdinaryExclaustrationConditions c ∧ ExclaustrationDurationWithinYearLimit c 3 ∧
+     ¬ c.isExtension
+ 
+ def OrdinaryExclaustrationByCanon686p1Revised2022
+     (c : VoluntaryExclaustrationCase) : Prop :=
+-  CommonOrdinaryExclaustrationConditions c ∧ c.requestedYears ≤ 5 ∧
++  CommonOrdinaryExclaustrationConditions c ∧ ExclaustrationDurationWithinYearLimit c 5 ∧
+     ¬ c.isExtension
+ 
+ def ReservedExclaustrationAuthorityByCanon686p1
+@@ -65,33 +84,62 @@ def ReservedExclaustrationAuthorityByCanon686p1
+ 
+ def ArchiveExtensionOrOverlimitByCanon686p1
+     (c : VoluntaryExclaustrationCase) : Prop :=
+-  (c.isExtension ∨ 3 < c.requestedYears) ∧
++  (c.isExtension ∨ ExclaustrationDurationExceedsYearLimit c 3) ∧
+     ReservedExclaustrationAuthorityByCanon686p1 c
+ 
+ def RevisedExtensionOrOverlimitByCanon686p1
+     (c : VoluntaryExclaustrationCase) : Prop :=
+-  (c.isExtension ∨ 5 < c.requestedYears) ∧
++  (c.isExtension ∨ ExclaustrationDurationExceedsYearLimit c 5) ∧
+     ReservedExclaustrationAuthorityByCanon686p1 c
+ 
+ def NunExclaustrationByCanon686p2 (c : ExclaustrationCase) : Prop :=
+-  c.nun → c.apostolicSeeGrantsIndult
++  c.nun ∧ c.indultOfExclaustrationGranted → c.exclaustrationIndultGrantorIsApostolicSee
++
++def ImposedExclaustrationAuthorizedByCanon686p3 (c : ExclaustrationCase)
++    (authority : ExclaustrationImposingAuthority) : Prop :=
++  c.subjectIsMemberOfInstitute ∧ c.supremeModeratorPetitionsImposedExclaustration ∧
++    c.supremeModeratorsOwnCouncilConsentsToPetition ∧ c.graveCausesForImposedExclaustration ∧
++    c.equityObservedInImposition ∧ c.charityObservedInImposition ∧
++    ((c.subjectInstituteRight = .pontifical ∧ authority = .holySee) ∨
++      (c.subjectInstituteRight = .diocesan ∧ authority = .diocesanBishop))
+ 
+ def ImposedExclaustrationByCanon686p3 (c : ExclaustrationCase) : Prop :=
+-  (c.majorSuperiorAndCouncilImpose ∧ c.graveExternalCause ∧ c.localOrdinaryRequestsImposedExclaustration) →
+-    (c.apostolicSeeGrantsImposedExclaustration ∧ c.equityAndCharityObserved)
++  c.imposedExclaustrationOccurs → ImposedExclaustrationAuthorizedByCanon686p3 c c.imposingAuthority
+ 
+-def ExclaustratedObligationsByCanon687 (c : ExclaustrationCase) : Prop :=
+-  ((c.exclaustratedMember ∧ c.obligationsIncompatibleWithExclaustration) →
+-    c.incompatibleObligationsReleased) ∧
+-    (c.exclaustratedMember → c.memberRemainsDependentOnAndUnderCareOfSuperiors) ∧
+-    ((c.exclaustratedMember ∧ c.cleric) → c.clericRemainsSubjectToLocalOrdinary) ∧
+-    ((c.exclaustratedMember ∧ ¬ c.indultProvidesOtherwiseForHabit) →
+-      c.memberPermittedToWearHabit)
++structure ExclaustratedMemberStatus (Obligation : Type) where
++  exclaustratedMember : Prop
++  obligationIncompatibleWithNewLife : Obligation → Prop
++  memberExoneratedFromObligation : Obligation → Prop
++  memberRemainsDependentOnOwnSuperiors : Prop
++  memberRemainsUnderCareOfOwnSuperiors : Prop
++  memberRemainsDependentOnLocalOrdinary : Prop
++  memberRemainsUnderCareOfLocalOrdinary : Prop
++  indultProvidesOtherwiseForHabit : Prop
++  memberMayWearInstituteHabit : Prop
++  memberHasActiveVoice : Prop
++  memberHasPassiveVoice : Prop
++
++/-- Local ordinary's dependence and care apply to the exclaustrated member generally,
++with the source particularly emphasizing clerics. -/
++def ExclaustratedObligationsByCanon687 {Obligation : Type} (c : ExclaustratedMemberStatus Obligation) : Prop :=
++  c.exclaustratedMember →
++    (∀ obligation, c.obligationIncompatibleWithNewLife obligation →
++      c.memberExoneratedFromObligation obligation) ∧
++    c.memberRemainsDependentOnOwnSuperiors ∧ c.memberRemainsUnderCareOfOwnSuperiors ∧
++    c.memberRemainsDependentOnLocalOrdinary ∧ c.memberRemainsUnderCareOfLocalOrdinary ∧
++    (¬ c.indultProvidesOtherwiseForHabit → c.memberMayWearInstituteHabit) ∧
++    ¬ c.memberHasActiveVoice ∧ ¬ c.memberHasPassiveVoice
+ 
+ theorem archive_ordinary_exclaustration_has_three_year_limit
+     (c : VoluntaryExclaustrationCase)
+     (h : OrdinaryExclaustrationByCanon686p1Archive c) :
+-    c.requestedYears ≤ 3 := h.2.1
++    c.requestedYears ≤ 3 := h.2.1.1
++
++theorem archive_ordinary_exclaustration_excludes_three_years_with_residual_time
++    (c : VoluntaryExclaustrationCase) (three : c.requestedYears = 3)
++    (residual : c.requestedResidualTimeAfterCompletedYears) :
++    ¬ OrdinaryExclaustrationByCanon686p1Archive c :=
++  fun h => h.2.1.2 three residual
+ 
+ theorem revised_four_year_request_is_new_ordinary_window
+     (c : VoluntaryExclaustrationCase)
+@@ -101,9 +149,11 @@ theorem revised_four_year_request_is_new_ordinary_window
+     OrdinaryExclaustrationByCanon686p1Revised2022 c ∧
+       ¬ OrdinaryExclaustrationByCanon686p1Archive c := by
+   constructor
+-  · exact ⟨conditions, by omega, notExtension⟩
++  · refine ⟨conditions, ⟨by omega, ?_⟩, notExtension⟩
++    intro exactlyFive
++    omega
+   · intro old
+-    have oldLimit := old.2.1
++    have oldLimit := old.2.1.1
+     omega
+ 
+ theorem revised_ordinary_exclaustration_excludes_over_five_years
+@@ -111,13 +161,19 @@ theorem revised_ordinary_exclaustration_excludes_over_five_years
+     (overFive : 5 < c.requestedYears) :
+     ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c := by
+   intro revised
+-  have limit := revised.2.1
++  have limit := revised.2.1.1
+   omega
+ 
++theorem revised_ordinary_exclaustration_excludes_five_years_with_residual_time
++    (c : VoluntaryExclaustrationCase) (five : c.requestedYears = 5)
++    (residual : c.requestedResidualTimeAfterCompletedYears) :
++    ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c :=
++  fun h => h.2.1.2 five residual
++
+ theorem cleric_without_prior_consent_has_no_ordinary_exclaustration_route
+     (c : VoluntaryExclaustrationCase)
+     (cleric : c.cleric)
+-    (noPriorConsent : ¬ c.localOrdinaryPriorConsent) :
++    (noPriorConsent : ¬ c.ordinaryOfIntendedResidencePriorConsent) :
+     ¬ OrdinaryExclaustrationByCanon686p1Archive c ∧
+       ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c := by
+   constructor <;> intro route
+@@ -150,62 +206,84 @@ theorem no_holy_see_or_diocesan_bishop_blocks_reserved_route
+ 
+ theorem canon686p2_nun_exclaustration_indult_is_reserved_to_apostolic_see
+     (c : ExclaustrationCase) (h : NunExclaustrationByCanon686p2 c)
+-    (nun : c.nun) : c.apostolicSeeGrantsIndult := h nun
++    (nun : c.nun) (granted : c.indultOfExclaustrationGranted) :
++    c.exclaustrationIndultGrantorIsApostolicSee :=
++  h ⟨nun, granted⟩
+ 
+-theorem canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant
++theorem canon686p3_imposed_exclaustration_requires_petition_council_cause_equity_charity_and_authority
+     (c : ExclaustrationCase) (h : ImposedExclaustrationByCanon686p3 c)
+-    (superiorAndCouncil : c.majorSuperiorAndCouncilImpose) (cause : c.graveExternalCause)
+-    (ordinaryRequest : c.localOrdinaryRequestsImposedExclaustration) :
+-    c.apostolicSeeGrantsImposedExclaustration ∧ c.equityAndCharityObserved :=
+-  h ⟨superiorAndCouncil, cause, ordinaryRequest⟩
++    (imposed : c.imposedExclaustrationOccurs) :
++    ImposedExclaustrationAuthorizedByCanon686p3 c c.imposingAuthority :=
++  h imposed
+ 
+-theorem exclaustration_releases_only_incompatible_obligations
+-    (c : ExclaustrationCase) (h : ExclaustratedObligationsByCanon687 c)
+-    (member : c.exclaustratedMember) (incompatible : c.obligationsIncompatibleWithExclaustration) :
+-    c.incompatibleObligationsReleased := h.1 ⟨member, incompatible⟩
++theorem canon687_exclaustration_releases_incompatible_obligation
++    {Obligation : Type} (c : ExclaustratedMemberStatus Obligation) (h : ExclaustratedObligationsByCanon687 c)
++    (member : c.exclaustratedMember) (obligation : Obligation)
++    (incompatible : c.obligationIncompatibleWithNewLife obligation) :
++    c.memberExoneratedFromObligation obligation :=
++  (h member).1 obligation incompatible
+ 
+ theorem canon687_exclaustrated_member_remains_under_superior_care
+-    (c : ExclaustrationCase) (h : ExclaustratedObligationsByCanon687 c)
++    {Obligation : Type} (c : ExclaustratedMemberStatus Obligation) (h : ExclaustratedObligationsByCanon687 c)
+     (member : c.exclaustratedMember) :
+-    c.memberRemainsDependentOnAndUnderCareOfSuperiors := h.2.1 member
++    c.memberRemainsDependentOnOwnSuperiors ∧ c.memberRemainsUnderCareOfOwnSuperiors :=
++  ⟨(h member).2.1, (h member).2.2.1⟩
+ 
+-theorem canon687_exclaustrated_cleric_remains_subject_to_local_ordinary
+-    (c : ExclaustrationCase) (h : ExclaustratedObligationsByCanon687 c)
+-    (member : c.exclaustratedMember) (cleric : c.cleric) :
+-    c.clericRemainsSubjectToLocalOrdinary := h.2.2.1 ⟨member, cleric⟩
++theorem canon687_exclaustrated_member_remains_under_local_ordinary_dependence_and_care
++    {Obligation : Type} (c : ExclaustratedMemberStatus Obligation) (h : ExclaustratedObligationsByCanon687 c)
++    (member : c.exclaustratedMember) :
++    c.memberRemainsDependentOnLocalOrdinary ∧ c.memberRemainsUnderCareOfLocalOrdinary :=
++  ⟨(h member).2.2.2.1, (h member).2.2.2.2.1⟩
+ 
+ theorem canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise
+-    (c : ExclaustrationCase) (h : ExclaustratedObligationsByCanon687 c)
++    {Obligation : Type} (c : ExclaustratedMemberStatus Obligation) (h : ExclaustratedObligationsByCanon687 c)
+     (member : c.exclaustratedMember) (noIndultException : ¬ c.indultProvidesOtherwiseForHabit) :
+-    c.memberPermittedToWearHabit := h.2.2.2 ⟨member, noIndultException⟩
++    c.memberMayWearInstituteHabit :=
++  (h member).2.2.2.2.2.1 noIndultException
++
++theorem canon687_exclaustrated_member_lacks_active_and_passive_voice
++    {Obligation : Type} (c : ExclaustratedMemberStatus Obligation) (h : ExclaustratedObligationsByCanon687 c)
++    (member : c.exclaustratedMember) :
++    ¬ c.memberHasActiveVoice ∧ ¬ c.memberHasPassiveVoice :=
++  (h member).2.2.2.2.2.2
++
++
++inductive PerpetualDepartureGrantor
++  | apostolicSee
++  | bishopOfAssignmentHouseDiocese
++  | other
++  deriving DecidableEq
+ 
+ structure DepartureCase where
+   temporaryProfessionExpired : Prop
+-  memberPetitionsDeparture : Prop
++  memberWishesToLeaveAfterExpiry : Prop
+   graveCauseForTemporaryDeparture : Prop
+   competentAuthorityGrantsIndult : Prop
+   perpetuallyProfessed : Prop
+-  supremeModeratorPetitionsWithCouncilConsent : Prop
+-  apostolicSeeCompetent : Prop
++  perpetuallyProfessedMemberPetitionsDepartureIndult : Prop
++  gravestCausesForPerpetualDeparture : Prop
++  causesWeighedBeforeLord : Prop
++  petitionPresentedToInstituteSupremeModerator : Prop
++  sameModeratorTransmitsPetitionToCompetentAuthority : Prop
++  moderatorsOwnOpinionAccompaniesPetition : Prop
++  moderatorsOwnCouncilOpinionAccompaniesPetition : Prop
+   indultGranted : Prop
+-  indultNotRejectedAtNotification : Prop
+-  indultTakesEffectOnNotification : Prop
+-  cleric : Prop
+-  acceptingBishopIncardinates : Prop
+-  clericalIndultGranted : Prop
+-  memberFreelyLeavesAfterExpiry : Prop
+-  veryGraveCauseForPerpetualDeparture : Prop
+-  pontificalInstitute : Prop
+-  diocesanInstitute : Prop
+-  apostolicSeeGrantsPerpetualDepartureIndult : Prop
+-  bishopOfAssignmentDioceseGrantsDepartureIndult : Prop
+-  bishopReceivesClericAdExperimentum : Prop
+-  fiveYearsOfExperimentCompleted : Prop
+-  bishopRefusesIncardination : Prop
+-  incardinatedByEffluxOfFiveYears : Prop
++  memberIsCleric : Prop
++  bishopFoundBeforeGrantWhoIncardinatesMemberInHisDiocese : Prop
++  bishopFoundBeforeGrantWhoReceivesMemberAdExperimentum : Prop
++  memberLeavesUnderCanon688p1 : Prop
++  instituteRightForDeparture : ReligiousInstituteRight
++  perpetualDepartureGrantor : PerpetualDepartureGrantor
++  bishopReceivesMemberAdExperimentum : Prop
++  experimentCompletedYears : Nat
++  receivingBishopRefusedMemberByEndOfFiveYears : Prop
++  incardinatedByOperationOfLawInReceivingBishopsDioceseAtFiveYearMark : Prop
++
++def TemporaryProfessionDepartureAuthorizedByCanon688p1 (d : DepartureCase) : Prop :=
++  d.temporaryProfessionExpired ∧ d.memberWishesToLeaveAfterExpiry
+ 
+ def TemporaryProfessionDepartureByCanon688p1 (d : DepartureCase) : Prop :=
+-  (d.temporaryProfessionExpired ∧ d.memberPetitionsDeparture) → d.memberFreelyLeavesAfterExpiry
++  d.memberLeavesUnderCanon688p1 → TemporaryProfessionDepartureAuthorizedByCanon688p1 d
+ 
+ /- C.688 §2 states a permission and a confirmation condition, not that the
+    petition itself causes an indult to be granted. The two textual versions
+@@ -217,8 +295,10 @@ structure TemporaryDepartureIndultCase where
+   instituteOfPontificalRight : Prop
+   instituteOfDiocesanRight : Prop
+   autonomousMonasteryCanon615 : Prop
+-  supremeModeratorCompetent : Prop
+-  councilConsent : Prop
++  grantorIsCompetentSupremeModerator : Prop
++  supremeModeratorsOwnCouncilConsents : Prop
++  departureIndultGranted : Prop
++  grantedDepartureIndultValid : Prop
+   bishopOfHouseAssignmentConfirms : Prop
+ 
+ def CommonTemporaryDepartureConditions
+@@ -228,183 +308,331 @@ def CommonTemporaryDepartureConditions
+ def ArchivePontificalDeparturePermissionByCanon688p2
+     (d : TemporaryDepartureIndultCase) : Prop :=
+   CommonTemporaryDepartureConditions d ∧
+-    d.instituteOfPontificalRight ∧ d.supremeModeratorCompetent ∧
+-    d.councilConsent
++    d.instituteOfPontificalRight ∧ d.grantorIsCompetentSupremeModerator ∧
++    d.supremeModeratorsOwnCouncilConsents
++
++def ArchiveDepartureGrantByCanon688p2 (d : TemporaryDepartureIndultCase) : Prop :=
++  d.departureIndultGranted →
++    CommonTemporaryDepartureConditions d ∧
++    (d.instituteOfPontificalRight → ArchivePontificalDeparturePermissionByCanon688p2 d)
+ 
+ def ArchiveConfirmationConditionByCanon688p2
+     (d : TemporaryDepartureIndultCase) : Prop :=
+-  (d.instituteOfDiocesanRight ∨ d.autonomousMonasteryCanon615) →
++  d.departureIndultGranted ∧ d.grantedDepartureIndultValid ∧
++    (d.instituteOfDiocesanRight ∨ d.autonomousMonasteryCanon615) →
+     d.bishopOfHouseAssignmentConfirms
+ 
+ def RevisedDeparturePermissionByCanon688p2
+     (d : TemporaryDepartureIndultCase) : Prop :=
+   CommonTemporaryDepartureConditions d ∧
+-    d.supremeModeratorCompetent ∧ d.councilConsent
++    d.grantorIsCompetentSupremeModerator ∧ d.supremeModeratorsOwnCouncilConsents
+ 
+ def RevisedConfirmationConditionByCanon688p2
+     (d : TemporaryDepartureIndultCase) : Prop :=
+-  d.autonomousMonasteryCanon615 → d.bishopOfHouseAssignmentConfirms
++  d.departureIndultGranted ∧ d.grantedDepartureIndultValid ∧ d.autonomousMonasteryCanon615 →
++    d.bishopOfHouseAssignmentConfirms
++
++def RevisedDepartureGrantByCanon688p2 (d : TemporaryDepartureIndultCase) : Prop :=
++  d.departureIndultGranted → RevisedDeparturePermissionByCanon688p2 d
+ 
+ def PerpetualDeparturePetitionByCanon691p1 (d : DepartureCase) : Prop :=
+-  (d.perpetuallyProfessed ∧ d.veryGraveCauseForPerpetualDeparture ∧
+-    d.supremeModeratorPetitionsWithCouncilConsent) → d.apostolicSeeCompetent
++  (d.perpetuallyProfessed ∧ d.perpetuallyProfessedMemberPetitionsDepartureIndult →
++    d.gravestCausesForPerpetualDeparture ∧ d.causesWeighedBeforeLord ∧
++      d.petitionPresentedToInstituteSupremeModerator) ∧
++  (d.perpetuallyProfessed ∧ d.petitionPresentedToInstituteSupremeModerator →
++    d.sameModeratorTransmitsPetitionToCompetentAuthority ∧
++      d.moderatorsOwnOpinionAccompaniesPetition ∧ d.moderatorsOwnCouncilOpinionAccompaniesPetition)
++
++def PerpetualDepartureGrantorAuthorizedByCanon691p2 (d : DepartureCase)
++    (grantor : PerpetualDepartureGrantor) : Prop :=
++  (d.instituteRightForDeparture = .pontifical ∧ grantor = .apostolicSee) ∨
++    (d.instituteRightForDeparture = .diocesan ∧
++      (grantor = .apostolicSee ∨ grantor = .bishopOfAssignmentHouseDiocese))
+ 
+ def PerpetualDepartureAuthorityByCanon691p2 (d : DepartureCase) : Prop :=
+-  (d.pontificalInstitute → d.apostolicSeeGrantsPerpetualDepartureIndult) ∧
+-    (d.diocesanInstitute → d.bishopOfAssignmentDioceseGrantsDepartureIndult)
+-
+-def IndultEffectByCanon692 (d : DepartureCase) : Prop :=
+-  (d.indultGranted ∧ d.indultNotRejectedAtNotification) → d.indultTakesEffectOnNotification
++  d.perpetuallyProfessed ∧ d.indultGranted →
++    PerpetualDepartureGrantorAuthorizedByCanon691p2 d d.perpetualDepartureGrantor
++
++structure DepartureIndultNotificationCase (Obligation : Type) where
++  departureIndultLegitimatelyGranted : Prop
++  memberNotifiedOfIndult : Prop
++  memberRejectsIndultInActOfNotification : Prop
++  memberDispensedFromVowsByOperationOfLaw : Prop
++  obligationArisesFromProfession : Obligation → Prop
++  memberDispensedFromObligationByOperationOfLaw : Obligation → Prop
++
++def IndultDispensationConditionsByCanon692 {Obligation : Type}
++    (d : DepartureIndultNotificationCase Obligation) : Prop :=
++  d.departureIndultLegitimatelyGranted ∧ d.memberNotifiedOfIndult ∧
++    ¬ d.memberRejectsIndultInActOfNotification
++
++def IndultEffectByCanon692 {Obligation : Type} (d : DepartureIndultNotificationCase Obligation) : Prop :=
++  IndultDispensationConditionsByCanon692 d →
++    d.memberDispensedFromVowsByOperationOfLaw ∧
++      (∀ obligation, d.obligationArisesFromProfession obligation →
++        d.memberDispensedFromObligationByOperationOfLaw obligation)
+ 
+ def ClericDepartureByCanon693 (d : DepartureCase) : Prop :=
+-  d.cleric → d.clericalIndultGranted →
+-    (d.acceptingBishopIncardinates ∨ d.bishopReceivesClericAdExperimentum)
++  d.memberIsCleric ∧ d.indultGranted →
++    d.bishopFoundBeforeGrantWhoIncardinatesMemberInHisDiocese ∨
++      d.bishopFoundBeforeGrantWhoReceivesMemberAdExperimentum
+ 
+ def AdExperimentumIncardinationByCanon693 (d : DepartureCase) : Prop :=
+-  (d.bishopReceivesClericAdExperimentum ∧ d.fiveYearsOfExperimentCompleted ∧
+-    ¬ d.bishopRefusesIncardination) → d.incardinatedByEffluxOfFiveYears
++  d.memberIsCleric ∧ d.bishopReceivesMemberAdExperimentum ∧ 5 ≤ d.experimentCompletedYears ∧
++    ¬ d.receivingBishopRefusedMemberByEndOfFiveYears →
++      d.incardinatedByOperationOfLawInReceivingBishopsDioceseAtFiveYearMark
+ 
+-theorem temporary_profession_expiry_and_petition_allow_departure
++theorem canon688p1_profession_expiry_and_wish_authorize_departure
++    (d : DepartureCase) (expired : d.temporaryProfessionExpired) (wishes : d.memberWishesToLeaveAfterExpiry) :
++    TemporaryProfessionDepartureAuthorizedByCanon688p1 d :=
++  ⟨expired, wishes⟩
++
++theorem canon688p1_actual_departure_under_this_canon_follows_profession_expiry
+     (d : DepartureCase) (h : TemporaryProfessionDepartureByCanon688p1 d)
+-    (expired : d.temporaryProfessionExpired) (petition : d.memberPetitionsDeparture) :
+-    d.memberFreelyLeavesAfterExpiry := h ⟨expired, petition⟩
++    (leaves : d.memberLeavesUnderCanon688p1) : TemporaryProfessionDepartureAuthorizedByCanon688p1 d :=
++  h leaves
+ 
+ theorem archive_pontifical_departure_requires_moderator_and_council
+     (d : TemporaryDepartureIndultCase)
+     (h : ArchivePontificalDeparturePermissionByCanon688p2 d) :
+-    d.supremeModeratorCompetent ∧ d.councilConsent :=
++    d.grantorIsCompetentSupremeModerator ∧ d.supremeModeratorsOwnCouncilConsents :=
+   ⟨h.2.2.1, h.2.2.2⟩
+ 
++theorem archive_temporary_departure_grant_requires_common_and_pontifical_conditions
++    (d : TemporaryDepartureIndultCase) (h : ArchiveDepartureGrantByCanon688p2 d)
++    (granted : d.departureIndultGranted) :
++    CommonTemporaryDepartureConditions d ∧
++      (d.instituteOfPontificalRight → ArchivePontificalDeparturePermissionByCanon688p2 d) :=
++  h granted
++
+ theorem archive_diocesan_or_monastery_indult_needs_confirmation
+     (d : TemporaryDepartureIndultCase)
+     (h : ArchiveConfirmationConditionByCanon688p2 d)
+-    (specified : d.instituteOfDiocesanRight ∨
+-      d.autonomousMonasteryCanon615) :
+-    d.bishopOfHouseAssignmentConfirms := h specified
++    (granted : d.departureIndultGranted) (valid : d.grantedDepartureIndultValid)
++    (specified : d.instituteOfDiocesanRight ∨ d.autonomousMonasteryCanon615) :
++    d.bishopOfHouseAssignmentConfirms :=
++  h ⟨granted, valid, specified⟩
+ 
+ theorem revised_temporary_departure_requires_grave_cause_and_council
+     (d : TemporaryDepartureIndultCase)
+     (h : RevisedDeparturePermissionByCanon688p2 d) :
+-    d.graveCause ∧ d.supremeModeratorCompetent ∧ d.councilConsent :=
++    d.graveCause ∧ d.grantorIsCompetentSupremeModerator ∧ d.supremeModeratorsOwnCouncilConsents :=
+   ⟨h.1.2.1, h.2.1, h.2.2⟩
+ 
+ theorem revised_autonomous_monastery_indult_needs_confirmation
+     (d : TemporaryDepartureIndultCase)
+     (h : RevisedConfirmationConditionByCanon688p2 d)
++    (granted : d.departureIndultGranted) (valid : d.grantedDepartureIndultValid)
+     (monastery : d.autonomousMonasteryCanon615) :
+-    d.bishopOfHouseAssignmentConfirms := h monastery
++    d.bishopOfHouseAssignmentConfirms :=
++  h ⟨granted, valid, monastery⟩
++
++theorem revised_temporary_departure_grant_requires_source_permission_conditions
++    (d : TemporaryDepartureIndultCase) (h : RevisedDepartureGrantByCanon688p2 d)
++    (granted : d.departureIndultGranted) : RevisedDeparturePermissionByCanon688p2 d :=
++  h granted
+ 
+ theorem revised_diocesan_nonmonastery_route_differs_from_archive
+     (d : TemporaryDepartureIndultCase)
+     (common : CommonTemporaryDepartureConditions d)
+-    (moderator : d.supremeModeratorCompetent)
+-    (consent : d.councilConsent)
++    (moderator : d.grantorIsCompetentSupremeModerator)
++    (consent : d.supremeModeratorsOwnCouncilConsents)
+     (diocesan : d.instituteOfDiocesanRight)
+     (notMonastery : ¬ d.autonomousMonasteryCanon615)
++    (granted : d.departureIndultGranted) (valid : d.grantedDepartureIndultValid)
+     (notConfirmed : ¬ d.bishopOfHouseAssignmentConfirms) :
+     RevisedDeparturePermissionByCanon688p2 d ∧
+       RevisedConfirmationConditionByCanon688p2 d ∧
+       ¬ ArchiveConfirmationConditionByCanon688p2 d := by
+   refine ⟨⟨common, moderator, consent⟩, ?_, ?_⟩
+   · intro monastery
+-    exact False.elim (notMonastery monastery)
++    exact False.elim (notMonastery monastery.2.2)
+   · intro archive
+-    exact notConfirmed (archive (Or.inl diocesan))
++    exact notConfirmed (archive ⟨granted, valid, Or.inl diocesan⟩)
++
++theorem canon691p1_perpetual_departure_petition_requires_gravest_causes_considered_before_lord
++    (d : DepartureCase) (h : PerpetualDeparturePetitionByCanon691p1 d)
++    (perpetual : d.perpetuallyProfessed) (petition : d.perpetuallyProfessedMemberPetitionsDepartureIndult) :
++    d.gravestCausesForPerpetualDeparture ∧ d.causesWeighedBeforeLord ∧
++      d.petitionPresentedToInstituteSupremeModerator :=
++  h.1 ⟨perpetual, petition⟩
+ 
+-theorem perpetual_departure_indult_is_sought_through_supreme_moderator
++theorem canon691p1_supreme_moderator_transmits_petition_with_own_and_council_opinions
+     (d : DepartureCase) (h : PerpetualDeparturePetitionByCanon691p1 d)
+-    (perpetual : d.perpetuallyProfessed) (veryGraveCause : d.veryGraveCauseForPerpetualDeparture)
+-    (petition : d.supremeModeratorPetitionsWithCouncilConsent) :
+-    d.apostolicSeeCompetent := h ⟨perpetual, veryGraveCause, petition⟩
++    (perpetual : d.perpetuallyProfessed) (presented : d.petitionPresentedToInstituteSupremeModerator) :
++    d.sameModeratorTransmitsPetitionToCompetentAuthority ∧
++      d.moderatorsOwnOpinionAccompaniesPetition ∧ d.moderatorsOwnCouncilOpinionAccompaniesPetition :=
++  h.2 ⟨perpetual, presented⟩
+ 
+ theorem canon691p2_perpetual_departure_authority_tracks_institute_right
+     (d : DepartureCase) (h : PerpetualDepartureAuthorityByCanon691p2 d)
+-    (pontifical : d.pontificalInstitute) (diocesan : d.diocesanInstitute) :
+-    d.apostolicSeeGrantsPerpetualDepartureIndult ∧ d.bishopOfAssignmentDioceseGrantsDepartureIndult :=
+-  ⟨h.1 pontifical, h.2 diocesan⟩
+-
+-theorem departure_indult_takes_effect_at_notification_if_not_rejected
+-    (d : DepartureCase) (h : IndultEffectByCanon692 d)
+-    (granted : d.indultGranted) (notRejected : d.indultNotRejectedAtNotification) :
+-    d.indultTakesEffectOnNotification := h ⟨granted, notRejected⟩
++    (perpetual : d.perpetuallyProfessed) (granted : d.indultGranted) :
++    PerpetualDepartureGrantorAuthorizedByCanon691p2 d d.perpetualDepartureGrantor :=
++  h ⟨perpetual, granted⟩
++
++theorem canon691p2_diocesan_assignment_house_bishop_also_has_grant_faculty
++    (d : DepartureCase) (diocesan : d.instituteRightForDeparture = .diocesan) :
++    PerpetualDepartureGrantorAuthorizedByCanon691p2 d .apostolicSee ∧
++      PerpetualDepartureGrantorAuthorizedByCanon691p2 d .bishopOfAssignmentHouseDiocese :=
++  ⟨Or.inr ⟨diocesan, Or.inl rfl⟩, Or.inr ⟨diocesan, Or.inr rfl⟩⟩
++
++theorem canon692_departure_indult_entails_dispensation_from_vows_and_profession_obligations
++    {Obligation : Type} (d : DepartureIndultNotificationCase Obligation) (h : IndultEffectByCanon692 d)
++    (granted : d.departureIndultLegitimatelyGranted) (notified : d.memberNotifiedOfIndult)
++    (notRejected : ¬ d.memberRejectsIndultInActOfNotification) :
++    d.memberDispensedFromVowsByOperationOfLaw ∧
++      (∀ obligation, d.obligationArisesFromProfession obligation →
++        d.memberDispensedFromObligationByOperationOfLaw obligation) :=
++  h ⟨granted, notified, notRejected⟩
+ 
+ theorem cleric_departure_indult_requires_incardination_or_ad_experimentum
+     (d : DepartureCase) (h : ClericDepartureByCanon693 d)
+-    (cleric : d.cleric) (indult : d.clericalIndultGranted) :
+-    d.acceptingBishopIncardinates ∨ d.bishopReceivesClericAdExperimentum := h cleric indult
+-
+-theorem canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal
+-    (d : DepartureCase) (h : AdExperimentumIncardinationByCanon693 d)
+-    (received : d.bishopReceivesClericAdExperimentum)
+-    (fiveYears : d.fiveYearsOfExperimentCompleted)
+-    (notRefused : ¬ d.bishopRefusesIncardination) : d.incardinatedByEffluxOfFiveYears :=
+-  h ⟨received, fiveYears, notRefused⟩
++    (cleric : d.memberIsCleric) (indult : d.indultGranted) :
++    d.bishopFoundBeforeGrantWhoIncardinatesMemberInHisDiocese ∨
++      d.bishopFoundBeforeGrantWhoReceivesMemberAdExperimentum :=
++  h ⟨cleric, indult⟩
++
++theorem canon693_ad_experimentum_cleric_incardinated_by_law_at_five_years_absent_refusal
++    (d : DepartureCase) (h : AdExperimentumIncardinationByCanon693 d) (cleric : d.memberIsCleric)
++    (received : d.bishopReceivesMemberAdExperimentum) (fiveYears : 5 ≤ d.experimentCompletedYears)
++    (notRefused : ¬ d.receivingBishopRefusedMemberByEndOfFiveYears) :
++    d.incardinatedByOperationOfLawInReceivingBishopsDioceseAtFiveYearMark :=
++  h ⟨cleric, received, fiveYears, notRefused⟩
+ 
+ structure TemporaryProfessionContinuation where
+   temporaryProfessionCompleted : Prop
+-  justCause : Prop
+-  competentMajorSuperior : Prop
+-  councilHeard : Prop
+-  excludedFromRenewal : Prop
+-  illnessAfterProfession : Prop
++  justCausesForExclusion : Prop
++  exclusionActorIsCompetentMajorSuperior : Prop
++  competentMajorSuperiorsOwnCouncilHeard : Prop
++  excludedFromSubsequentProfession : Prop
++  physicalIllness : Prop
++  psychicIllness : Prop
+   expertJudgmentUnsuitableForInstituteLife : Prop
+-  instituteNegligenceOrWorkCausedIllness : Prop
+-  mentalIncapacityDuringTemporaryVows : Prop
+-  memberDismissedForIncapacity : Prop
+-  legitimatelyDepartedAfterNovitiateOrProfession : Prop
+-  supremeModeratorReadmits : Prop
+-  moderatorCouncilConsents : Prop
+-  newNovitiateRequired : Prop
+-  adequatePreProfessionProbationSet : Prop
+-  temporaryVowPeriodBeforePerpetualSet : Prop
++  instituteNegligenceCausedIllness : Prop
++  workPerformedInInstituteCausedIllness : Prop
++  excludedFromSubsequentProfessionOnIllnessGround : Prop
++  religiousBecameAmensDuringTemporaryVows : Prop
++  memberDismissedFromInstitute : Prop
++  legitimatelyDepartedFromInstitute : Prop
++  departureAfterCompletedNovitiate : Prop
++  departureAfterProfession : Prop
++  readmissionActorIsSupremeModerator : Prop
++  supremeModeratorsOwnCouncilConsentsToReadmission : Prop
++  readmittedUnderCanon690p1 : Prop
++  newNovitiateRequiredForThisReadmission : Prop
++  sameModeratorSetsAppropriateProbationBeforeTemporaryProfession : Prop
++  sameModeratorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657 : Prop
+   monasterySuiIuris : Prop
+-  suiIurisSuperiorReadmits : Prop
++  readmissionActorIsSuperiorOfSuiIurisMonastery : Prop
++  monasterySuperiorsOwnCouncilConsentsToReadmission : Prop
++  readmittedUnderCanon690p2 : Prop
++  sameMonasterySuperiorSetsAppropriateProbationBeforeTemporaryProfession : Prop
++  sameMonasterySuperiorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657 : Prop
++
++def ExclusionAuthorizedByCanon689p1 (c : TemporaryProfessionContinuation) : Prop :=
++  c.temporaryProfessionCompleted ∧ c.justCausesForExclusion ∧
++    c.exclusionActorIsCompetentMajorSuperior ∧ c.competentMajorSuperiorsOwnCouncilHeard
+ 
+ def ExclusionByCanon689p1 (c : TemporaryProfessionContinuation) : Prop :=
+-  (c.temporaryProfessionCompleted ∧ c.justCause ∧ c.competentMajorSuperior ∧ c.councilHeard) →
+-    c.excludedFromRenewal
++  c.excludedFromSubsequentProfession → ExclusionAuthorizedByCanon689p1 c
++
++/-- The illness ground applies regardless of whether illness was contracted
++before or after profession; the source preserves both causal exceptions. -/
++def IllnessGroundConstitutedByCanon689p2 (c : TemporaryProfessionContinuation) : Prop :=
++  c.temporaryProfessionCompleted ∧ (c.physicalIllness ∨ c.psychicIllness) ∧
++    c.expertJudgmentUnsuitableForInstituteLife ∧
++    ¬ c.instituteNegligenceCausedIllness ∧ ¬ c.workPerformedInInstituteCausedIllness
+ 
+ def IllnessExclusionByCanon689p2 (c : TemporaryProfessionContinuation) : Prop :=
+-  (c.illnessAfterProfession ∧ c.expertJudgmentUnsuitableForInstituteLife ∧
+-    ¬ c.instituteNegligenceOrWorkCausedIllness) → c.excludedFromRenewal
++  c.excludedFromSubsequentProfessionOnIllnessGround → IllnessGroundConstitutedByCanon689p2 c
+ 
+ def IncapacityProtectionByCanon689p3 (c : TemporaryProfessionContinuation) : Prop :=
+-  c.mentalIncapacityDuringTemporaryVows → ¬ c.memberDismissedForIncapacity
++  c.religiousBecameAmensDuringTemporaryVows → ¬ c.memberDismissedFromInstitute
++
++def ReadmissionAuthorizedByCanon690p1 (c : TemporaryProfessionContinuation) : Prop :=
++  c.legitimatelyDepartedFromInstitute ∧
++    (c.departureAfterCompletedNovitiate ∨ c.departureAfterProfession) ∧
++    c.readmissionActorIsSupremeModerator ∧ c.supremeModeratorsOwnCouncilConsentsToReadmission
+ 
+ def ReadmissionByCanon690p1 (c : TemporaryProfessionContinuation) : Prop :=
+-  (c.legitimatelyDepartedAfterNovitiateOrProfession ∧ c.supremeModeratorReadmits ∧
+-    c.moderatorCouncilConsents) →
+-    (¬ c.newNovitiateRequired ∧ c.adequatePreProfessionProbationSet ∧ c.temporaryVowPeriodBeforePerpetualSet)
++  c.readmittedUnderCanon690p1 → ReadmissionAuthorizedByCanon690p1 c ∧
++    ¬ c.newNovitiateRequiredForThisReadmission ∧
++    c.sameModeratorSetsAppropriateProbationBeforeTemporaryProfession ∧
++    c.sameModeratorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657
+ 
+-def ReadmissionByCanon690p2 (c : TemporaryProfessionContinuation) : Prop :=
+-  c.monasterySuiIuris → c.suiIurisSuperiorReadmits
++def MonasteryReadmissionAuthorizedByCanon690p2 (c : TemporaryProfessionContinuation) : Prop :=
++  c.monasterySuiIuris ∧ c.legitimatelyDepartedFromInstitute ∧
++    (c.departureAfterCompletedNovitiate ∨ c.departureAfterProfession) ∧
++    c.readmissionActorIsSuperiorOfSuiIurisMonastery ∧ c.monasterySuperiorsOwnCouncilConsentsToReadmission
+ 
+-theorem canon689p1_just_cause_after_temporary_profession_allows_nonrenewal
++def ReadmissionByCanon690p2 (c : TemporaryProfessionContinuation) : Prop :=
++  c.readmittedUnderCanon690p2 → MonasteryReadmissionAuthorizedByCanon690p2 c ∧
++    ¬ c.newNovitiateRequiredForThisReadmission ∧
++    c.sameMonasterySuperiorSetsAppropriateProbationBeforeTemporaryProfession ∧
++    c.sameMonasterySuperiorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657
++
++theorem canon689p1_just_causes_after_completion_authorize_exclusion_from_subsequent_profession
++    (c : TemporaryProfessionContinuation) (completed : c.temporaryProfessionCompleted)
++    (cause : c.justCausesForExclusion) (superior : c.exclusionActorIsCompetentMajorSuperior)
++    (heard : c.competentMajorSuperiorsOwnCouncilHeard) : ExclusionAuthorizedByCanon689p1 c :=
++  ⟨completed, cause, superior, heard⟩
++
++theorem canon689p1_actual_exclusion_requires_authority_just_causes_and_own_council_hearing
+     (c : TemporaryProfessionContinuation) (h : ExclusionByCanon689p1 c)
+-    (completed : c.temporaryProfessionCompleted) (cause : c.justCause)
+-    (superior : c.competentMajorSuperior) (heard : c.councilHeard) : c.excludedFromRenewal :=
+-  h ⟨completed, cause, superior, heard⟩
+-
+-theorem canon689p2_expert_confirmed_illness_can_preclude_renewal_unless_institute_caused
++    (excluded : c.excludedFromSubsequentProfession) :
++    ExclusionAuthorizedByCanon689p1 c :=
++  h excluded
++
++theorem canon689p2_qualifying_illness_constitutes_ground_for_nonadmission
++    (c : TemporaryProfessionContinuation) (completed : c.temporaryProfessionCompleted)
++    (illness : c.physicalIllness ∨ c.psychicIllness) (expert : c.expertJudgmentUnsuitableForInstituteLife)
++    (notNegligence : ¬ c.instituteNegligenceCausedIllness)
++    (notWork : ¬ c.workPerformedInInstituteCausedIllness) : IllnessGroundConstitutedByCanon689p2 c :=
++  ⟨completed, illness, expert, notNegligence, notWork⟩
++
++theorem canon689p2_actual_illness_ground_exclusion_requires_qualifying_illness_and_exceptions_absent
+     (c : TemporaryProfessionContinuation) (h : IllnessExclusionByCanon689p2 c)
+-    (illness : c.illnessAfterProfession) (expert : c.expertJudgmentUnsuitableForInstituteLife)
+-    (notInstituteCaused : ¬ c.instituteNegligenceOrWorkCausedIllness) : c.excludedFromRenewal :=
+-  h ⟨illness, expert, notInstituteCaused⟩
++    (excluded : c.excludedFromSubsequentProfessionOnIllnessGround) :
++    IllnessGroundConstitutedByCanon689p2 c :=
++  h excluded
+ 
+-theorem canon689p3_temporary_vowed_member_is_not_dismissed_for_incapacity
++theorem canon689p3_religious_becoming_amens_during_temporary_vows_is_not_dismissed
+     (c : TemporaryProfessionContinuation) (h : IncapacityProtectionByCanon689p3 c)
+-    (incapacity : c.mentalIncapacityDuringTemporaryVows) : ¬ c.memberDismissedForIncapacity := h incapacity
++    (incapacity : c.religiousBecameAmensDuringTemporaryVows) :
++    ¬ c.memberDismissedFromInstitute :=
++  h incapacity
++
++theorem canon690p1_readmission_faculty_after_legitimate_departure
++    (c : TemporaryProfessionContinuation) (departed : c.legitimatelyDepartedFromInstitute)
++    (stage : c.departureAfterCompletedNovitiate ∨ c.departureAfterProfession)
++    (moderator : c.readmissionActorIsSupremeModerator)
++    (consent : c.supremeModeratorsOwnCouncilConsentsToReadmission) : ReadmissionAuthorizedByCanon690p1 c :=
++  ⟨departed, stage, moderator, consent⟩
+ 
+ theorem canon690p1_readmission_waives_repeat_novitiate_but_sets_probation
+     (c : TemporaryProfessionContinuation) (h : ReadmissionByCanon690p1 c)
+-    (departed : c.legitimatelyDepartedAfterNovitiateOrProfession)
+-    (readmitted : c.supremeModeratorReadmits) (consent : c.moderatorCouncilConsents) :
+-    ¬ c.newNovitiateRequired ∧ c.adequatePreProfessionProbationSet ∧ c.temporaryVowPeriodBeforePerpetualSet :=
+-  h ⟨departed, readmitted, consent⟩
++    (readmitted : c.readmittedUnderCanon690p1) :
++    ReadmissionAuthorizedByCanon690p1 c ∧ ¬ c.newNovitiateRequiredForThisReadmission ∧
++      c.sameModeratorSetsAppropriateProbationBeforeTemporaryProfession ∧
++      c.sameModeratorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657 :=
++  h readmitted
+ 
+ theorem canon690p2_sui_iuris_monastery_superior_may_readmit
++    (c : TemporaryProfessionContinuation) (monastery : c.monasterySuiIuris)
++    (departed : c.legitimatelyDepartedFromInstitute)
++    (stage : c.departureAfterCompletedNovitiate ∨ c.departureAfterProfession)
++    (superior : c.readmissionActorIsSuperiorOfSuiIurisMonastery)
++    (consent : c.monasterySuperiorsOwnCouncilConsentsToReadmission) :
++    MonasteryReadmissionAuthorizedByCanon690p2 c :=
++  ⟨monastery, departed, stage, superior, consent⟩
++
++theorem canon690p2_same_faculty_retains_novitiate_waiver_and_probation_requirements
+     (c : TemporaryProfessionContinuation) (h : ReadmissionByCanon690p2 c)
+-    (monastery : c.monasterySuiIuris) : c.suiIurisSuperiorReadmits := h monastery
++    (readmitted : c.readmittedUnderCanon690p2) :
++    MonasteryReadmissionAuthorizedByCanon690p2 c ∧ ¬ c.newNovitiateRequiredForThisReadmission ∧
++      c.sameMonasterySuperiorSetsAppropriateProbationBeforeTemporaryProfession ∧
++      c.sameMonasterySuperiorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657 :=
++  h readmitted
+ 
+ structure ReligiousSeparationReport where
+   memberSeparatedFromInstituteInAnyWay : Prop
+diff --git a/review/audit/comprehensive-semantic/worker-2/Regression.lean b/review/audit/comprehensive-semantic/worker-2/Regression.lean
+index ab4ed92..2f3d50e 100644
+--- a/review/audit/comprehensive-semantic/worker-2/Regression.lean
++++ b/review/audit/comprehensive-semantic/worker-2/Regression.lean
+@@ -1,5 +1,7 @@
+ import CanonLaw.Stage4.ReligiousFormationAndProfession
+ import CanonLaw.Stage4.ReligiousGovernanceAndTransfer
++import CanonLaw.Stage4.ReligiousSeparation
++import CanonLaw.Stage4.ReligiousDismissal
+ 
+ open CanonLaw.Stage4.ReligiousFormationAndProfession
+ 
+@@ -1810,3 +1812,897 @@ example (t : InstituteTransfer) (_probation : ProbationRequirementForAdmissionBy
+     (notAdmitted : ¬ t.admittedToPerpetualProfessionInReceiving)
+     (indult : t.memberObtainedIndultOfSecularization) : ProbationByCanon684p2 t :=
+   ⟨fun h => False.elim (notAdmitted h.2), fun h => False.elim (h.2.2 indult)⟩
++
++-- Canon 684 paragraph 3 names confederation as well as institute and federation, and separate transfer authority.
++example (t : AutonomousMonasteryTransfer) (religious : t.transferSubjectIsReligious)
++    (autonomous : t.originMonasteryIsSuiIuris) (another : t.receivingMonasteryIsAnotherMonastery)
++    (confederation : t.sameConfederation) (origin : t.originMajorSuperiorConsents)
++    (receiving : t.receivingMajorSuperiorConsents) (chapter : t.receivingChapterConsents)
++    (proper : t.otherProperLawRequirementsObserved) : AutonomousMonasteryTransferAuthorizedByCanon684p3 t :=
++  ⟨⟨religious, autonomous, another, Or.inr (Or.inr confederation)⟩, origin, receiving, chapter, proper⟩
++
++example (t : AutonomousMonasteryTransfer) (occurs : t.autonomousMonasteryTransferOccurs)
++    (noChapter : ¬ t.receivingChapterConsents) : ¬ AutonomousMonasteryTransferByCanon684p3 t :=
++  fun h => noChapter (h.1 occurs).2.2.2.1
++
++example (t : AutonomousMonasteryTransfer) (occurs : t.autonomousMonasteryTransferOccurs)
++    (notProper : ¬ t.otherProperLawRequirementsObserved) : ¬ AutonomousMonasteryTransferByCanon684p3 t :=
++  fun h => notProper (h.1 occurs).2.2.2.2
++
++example (t : AutonomousMonasteryTransfer) (scope : AutonomousMonasteryTransferScopeByCanon684p3 t)
++    (professionRequired : t.newProfessionRequiredForThisTransfer) : ¬ AutonomousMonasteryTransferByCanon684p3 t :=
++  fun h => h.2 scope professionRequired
++
++-- Canon 684 paragraph 4 defines proper-law time and manner before profession where a new profession is required.
++example (t : AutonomousMonasteryTransfer) (route : t.transferRouteRequiresProfessionInNewInstitute)
++    (noManner : ¬ t.properLawDefinesProbationManner) : ¬ TransferProbationByCanon684p4 t :=
++  fun h => noManner (h route).2.1
++
++example (t : AutonomousMonasteryTransfer) (route : t.transferRouteRequiresProfessionInNewInstitute)
++    (profession : t.memberMakesProfessionInNewInstitute)
++    (notBefore : ¬ t.probationPrecedesProfessionInNewInstitute) : ¬ TransferProbationByCanon684p4 t :=
++  fun h => notBefore ((h route).2.2 profession)
++
++example (t : AutonomousMonasteryTransfer) (noRoute : ¬ t.transferRouteRequiresProfessionInNewInstitute) :
++    TransferProbationByCanon684p4 t :=
++  fun h => False.elim (noRoute h)
++
++-- Canon 684 paragraph 5 requires Holy See permission and observance of mandates in both directions,
++-- including a society of apostolic life.
++example (t : AutonomousMonasteryTransfer) (transfer : t.transferBetweenInstitutesOrSocietyOccurs)
++    (origin : t.transferOriginForm = .religiousInstitute)
++    (destination : t.transferDestinationForm = .societyOfApostolicLife)
++    (noPermission : ¬ t.holySeePermissionGranted) : ¬ CrossFormTransferByCanon684p5 t :=
++  fun h => noPermission (h ⟨transfer, Or.inl ⟨origin, Or.inr destination⟩⟩).1
++
++example (t : AutonomousMonasteryTransfer) (transfer : t.transferBetweenInstitutesOrSocietyOccurs)
++    (origin : t.transferOriginForm = .societyOfApostolicLife)
++    (destination : t.transferDestinationForm = .religiousInstitute)
++    (notObserved : ¬ t.holySeeMandatesObserved) : ¬ CrossFormTransferByCanon684p5 t :=
++  fun h => notObserved (h ⟨transfer, Or.inr ⟨Or.inr origin, destination⟩⟩).2
++
++example (t : AutonomousMonasteryTransfer) (origin : t.transferOriginForm = .religiousInstitute)
++    (destination : t.transferDestinationForm = .secularInstitute) : CrossFormTransferScopeByCanon684p5 t :=
++  Or.inl ⟨origin, Or.inl destination⟩
++
++example (t : AutonomousMonasteryTransfer) (origin : t.transferOriginForm = .secularInstitute)
++    (destination : t.transferDestinationForm = .religiousInstitute) : CrossFormTransferScopeByCanon684p5 t :=
++  Or.inr ⟨Or.inl origin, destination⟩
++
++-- Canon 685 paragraph 1 suspends former rights and obligations while vows remain,
++-- and binds the member to receiving proper law from probation's beginning.
++example (t : InstituteTransfer) (transferred : t.transferredMember)
++    (before : ¬ t.newProfessionInReceivingEmitted) (notSuspended : ¬ t.originRightsSuspended) :
++    ¬ InterimStatusByCanon685p1 t :=
++  fun h => notSuspended (h.1 ⟨transferred, before⟩).2.1
++
++example (t : InstituteTransfer) (transferred : t.transferredMember)
++    (before : ¬ t.newProfessionInReceivingEmitted) (notSuspended : ¬ t.originObligationsSuspended) :
++    ¬ InterimStatusByCanon685p1 t :=
++  fun h => notSuspended (h.1 ⟨transferred, before⟩).2.2
++
++example (t : InstituteTransfer) (transferred : t.transferredMember)
++    (before : ¬ t.newProfessionInReceivingEmitted) (vowsDoNotRemain : ¬ t.originVowsRemain) :
++    ¬ InterimStatusByCanon685p1 t :=
++  fun h => vowsDoNotRemain (h.1 ⟨transferred, before⟩).1
++
++example (t : InstituteTransfer) (transferred : t.transferredMember)
++    (started : t.probationStarted) (notObserved : ¬ t.memberObservesProperLawOfReceivingInstitute) :
++    ¬ InterimStatusByCanon685p1 t :=
++  fun h => notObserved (h.2 ⟨transferred, started⟩)
++
++-- Canon 685 paragraph 2 ties incorporation and all previous bonds' cessation to new profession.
++example (t : InstituteTransfer) (transferred : t.transferredMember) (profession : t.newProfessionInReceivingEmitted)
++    (rightsPersist : ¬ t.oldRightsCeaseOnNewProfession) : ¬ IncorporationByCanon685p2 t :=
++  fun h => rightsPersist (h ⟨transferred, profession⟩).2.2.1
++
++example (t : InstituteTransfer) (transferred : t.transferredMember) (profession : t.newProfessionInReceivingEmitted)
++    (obligationsPersist : ¬ t.oldObligationsCeaseOnNewProfession) : ¬ IncorporationByCanon685p2 t :=
++  fun h => obligationsPersist (h ⟨transferred, profession⟩).2.2.2
++
++example (t : InstituteTransfer) (noProfession : ¬ t.newProfessionInReceivingEmitted) :
++    IncorporationByCanon685p2 t :=
++  fun h => False.elim (noProfession h.2)
++
++open CanonLaw.Stage4.ReligiousSeparation
++
++-- Canon 686 paragraph 1 revised witness: the five-year boundary is inclusive only without residual duration.
++example (c : VoluntaryExclaustrationCase) (five : c.requestedYears = 5)
++    (residual : c.requestedResidualTimeAfterCompletedYears) :
++    ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c :=
++  revised_ordinary_exclaustration_excludes_five_years_with_residual_time c five residual
++
++example (c : VoluntaryExclaustrationCase) (conditions : CommonOrdinaryExclaustrationConditions c)
++    (five : c.requestedYears = 5) (noResidual : ¬ c.requestedResidualTimeAfterCompletedYears)
++    (initial : ¬ c.isExtension) : OrdinaryExclaustrationByCanon686p1Revised2022 c :=
++  ⟨conditions, ⟨by omega, fun _ => noResidual⟩, initial⟩
++
++example (c : VoluntaryExclaustrationCase) (five : c.requestedYears = 5)
++    (residual : c.requestedResidualTimeAfterCompletedYears)
++    (see : c.holySeeActs) : RevisedExtensionOrOverlimitByCanon686p1 c :=
++  ⟨Or.inr (Or.inr ⟨five, residual⟩), Or.inl see⟩
++
++example (c : VoluntaryExclaustrationCase) (cleric : c.cleric)
++    (noLocalConsent : ¬ c.ordinaryOfIntendedResidencePriorConsent) :
++    ¬ OrdinaryExclaustrationByCanon686p1Revised2022 c :=
++  (cleric_without_prior_consent_has_no_ordinary_exclaustration_route c cleric noLocalConsent).2
++
++-- Canon 686 paragraph 1 archive witness: three-year boundary differs from the revised five-year rule.
++example (c : VoluntaryExclaustrationCase) (three : c.requestedYears = 3)
++    (residual : c.requestedResidualTimeAfterCompletedYears) :
++    ¬ OrdinaryExclaustrationByCanon686p1Archive c :=
++  archive_ordinary_exclaustration_excludes_three_years_with_residual_time c three residual
++
++example (c : VoluntaryExclaustrationCase) (conditions : CommonOrdinaryExclaustrationConditions c)
++    (three : c.requestedYears = 3) (noResidual : ¬ c.requestedResidualTimeAfterCompletedYears)
++    (initial : ¬ c.isExtension) : OrdinaryExclaustrationByCanon686p1Archive c :=
++  ⟨conditions, ⟨by omega, fun _ => noResidual⟩, initial⟩
++
++example (c : VoluntaryExclaustrationCase) (three : c.requestedYears = 3)
++    (residual : c.requestedResidualTimeAfterCompletedYears) (see : c.holySeeActs) :
++    ArchiveExtensionOrOverlimitByCanon686p1 c :=
++  ⟨Or.inr (Or.inr ⟨three, residual⟩), Or.inl see⟩
++
++example (c : VoluntaryExclaustrationCase) (ordinary : OrdinaryExclaustrationByCanon686p1Archive c)
++    (four : c.requestedYears = 4) : False := by
++  have limit := archive_ordinary_exclaustration_has_three_year_limit c ordinary
++  omega
++
++-- Canon 686 paragraph 2 reserves actual nun exclaustration grant to Apostolic See, without mandating grant.
++example (c : ExclaustrationCase) (nun : c.nun) (granted : c.indultOfExclaustrationGranted)
++    (wrongGrantor : ¬ c.exclaustrationIndultGrantorIsApostolicSee) :
++    ¬ NunExclaustrationByCanon686p2 c :=
++  fun h => wrongGrantor (h ⟨nun, granted⟩)
++
++example (c : ExclaustrationCase) (_nun : c.nun) (notGranted : ¬ c.indultOfExclaustrationGranted) :
++    NunExclaustrationByCanon686p2 c :=
++  fun h => False.elim (notGranted h.2)
++
++-- Canon 686 paragraph 3 distinguishes petition/council from imposed action and the two competent authorities.
++example (c : ExclaustrationCase) (member : c.subjectIsMemberOfInstitute)
++    (petition : c.supremeModeratorPetitionsImposedExclaustration)
++    (council : c.supremeModeratorsOwnCouncilConsentsToPetition) (cause : c.graveCausesForImposedExclaustration)
++    (equity : c.equityObservedInImposition) (charity : c.charityObservedInImposition)
++    (diocesan : c.subjectInstituteRight = .diocesan) :
++    ImposedExclaustrationAuthorizedByCanon686p3 c .diocesanBishop :=
++  ⟨member, petition, council, cause, equity, charity, Or.inr ⟨diocesan, rfl⟩⟩
++
++example (c : ExclaustrationCase) (imposed : c.imposedExclaustrationOccurs)
++    (pontifical : c.subjectInstituteRight = .pontifical) (bishop : c.imposingAuthority = .diocesanBishop) :
++    ¬ ImposedExclaustrationByCanon686p3 c := by
++  intro h
++  rcases (h imposed).2.2.2.2.2.2 with see | diocesan
++  · exact ExclaustrationImposingAuthority.noConfusion (bishop.symm.trans see.2)
++  · exact ReligiousInstituteRight.noConfusion (pontifical.symm.trans diocesan.1)
++
++example (c : ExclaustrationCase) (imposed : c.imposedExclaustrationOccurs)
++    (noPetition : ¬ c.supremeModeratorPetitionsImposedExclaustration) :
++    ¬ ImposedExclaustrationByCanon686p3 c :=
++  fun h => noPetition (h imposed).2.1
++
++example (c : ExclaustrationCase) (imposed : c.imposedExclaustrationOccurs)
++    (noCharity : ¬ c.charityObservedInImposition) : ¬ ImposedExclaustrationByCanon686p3 c :=
++  fun h => noCharity (h imposed).2.2.2.2.2.1
++
++example (c : ExclaustrationCase) (_authorized : ImposedExclaustrationAuthorizedByCanon686p3 c c.imposingAuthority)
++    (notImposed : ¬ c.imposedExclaustrationOccurs) : ImposedExclaustrationByCanon686p3 c :=
++  fun h => False.elim (notImposed h)
++
++-- Canon 687 releases each incompatible obligation, retains local ordinary dependency/care
++-- for all exclaustrated members, and removes active and passive voice.
++example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
++    (member : c.exclaustratedMember) (obligation : Obligation)
++    (incompatible : c.obligationIncompatibleWithNewLife obligation)
++    (notReleased : ¬ c.memberExoneratedFromObligation obligation) : ¬ ExclaustratedObligationsByCanon687 c :=
++  fun h => notReleased ((h member).1 obligation incompatible)
++
++example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
++    (member : c.exclaustratedMember) (noCare : ¬ c.memberRemainsUnderCareOfLocalOrdinary) :
++    ¬ ExclaustratedObligationsByCanon687 c :=
++  fun h => noCare (h member).2.2.2.2.1
++
++example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
++    (member : c.exclaustratedMember) (active : c.memberHasActiveVoice) :
++    ¬ ExclaustratedObligationsByCanon687 c :=
++  fun h => (h member).2.2.2.2.2.2.1 active
++
++example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
++    (member : c.exclaustratedMember) (passive : c.memberHasPassiveVoice) :
++    ¬ ExclaustratedObligationsByCanon687 c :=
++  fun h => (h member).2.2.2.2.2.2.2 passive
++
++example {Obligation : Type} (c : ExclaustratedMemberStatus Obligation)
++    (member : c.exclaustratedMember) (noException : ¬ c.indultProvidesOtherwiseForHabit)
++    (notPermitted : ¬ c.memberMayWearInstituteHabit) : ¬ ExclaustratedObligationsByCanon687 c :=
++  fun h => notPermitted ((h member).2.2.2.2.2.1 noException)
++
++-- Canon 688 paragraph 1 permits voluntary post-expiry departure without a petition or compelled exercise.
++example (d : DepartureCase) (expired : d.temporaryProfessionExpired) (wishes : d.memberWishesToLeaveAfterExpiry)
++    (notLeft : ¬ d.memberLeavesUnderCanon688p1) :
++    TemporaryProfessionDepartureAuthorizedByCanon688p1 d ∧ TemporaryProfessionDepartureByCanon688p1 d :=
++  ⟨⟨expired, wishes⟩, fun leaves => False.elim (notLeft leaves)⟩
++
++example (d : DepartureCase) (left : d.memberLeavesUnderCanon688p1) (notExpired : ¬ d.temporaryProfessionExpired) :
++    ¬ TemporaryProfessionDepartureByCanon688p1 d :=
++  fun h => notExpired (h left).1
++
++-- Canon 688 paragraph 2 revised witness: a validity condition on an actual indult, rather than compulsory confirmation.
++example (d : TemporaryDepartureIndultCase) (monastery : d.autonomousMonasteryCanon615)
++    (granted : d.departureIndultGranted) (valid : d.grantedDepartureIndultValid)
++    (notConfirmed : ¬ d.bishopOfHouseAssignmentConfirms) : ¬ RevisedConfirmationConditionByCanon688p2 d :=
++  fun h => notConfirmed (h ⟨granted, valid, monastery⟩)
++
++example (d : TemporaryDepartureIndultCase) (_monastery : d.autonomousMonasteryCanon615)
++    (notGranted : ¬ d.departureIndultGranted) : RevisedConfirmationConditionByCanon688p2 d :=
++  fun h => False.elim (notGranted h.1)
++
++example (d : TemporaryDepartureIndultCase) (_granted : d.departureIndultGranted)
++    (notValid : ¬ d.grantedDepartureIndultValid) : RevisedConfirmationConditionByCanon688p2 d :=
++  fun h => False.elim (notValid h.2.1)
++
++example (d : TemporaryDepartureIndultCase) (granted : d.departureIndultGranted)
++    (noCouncil : ¬ d.supremeModeratorsOwnCouncilConsents) : ¬ RevisedDepartureGrantByCanon688p2 d :=
++  fun h => noCouncil (h granted).2.2
++
++-- Canon 688 paragraph 2 archive witness: confirmation for diocesan-right institutes or canon 615 monastery
++-- is a condition on a granted indult asserted valid.
++example (d : TemporaryDepartureIndultCase) (granted : d.departureIndultGranted)
++    (valid : d.grantedDepartureIndultValid) (diocesan : d.instituteOfDiocesanRight)
++    (notConfirmed : ¬ d.bishopOfHouseAssignmentConfirms) : ¬ ArchiveConfirmationConditionByCanon688p2 d :=
++  fun h => notConfirmed (h ⟨granted, valid, Or.inl diocesan⟩)
++
++example (d : TemporaryDepartureIndultCase) (granted : d.departureIndultGranted)
++    (valid : d.grantedDepartureIndultValid) (monastery : d.autonomousMonasteryCanon615)
++    (notConfirmed : ¬ d.bishopOfHouseAssignmentConfirms) : ¬ ArchiveConfirmationConditionByCanon688p2 d :=
++  fun h => notConfirmed (h ⟨granted, valid, Or.inr monastery⟩)
++
++example (d : TemporaryDepartureIndultCase) (notGranted : ¬ d.departureIndultGranted) :
++    ArchiveConfirmationConditionByCanon688p2 d :=
++  fun h => False.elim (notGranted h.1)
++
++example (d : TemporaryDepartureIndultCase) (granted : d.departureIndultGranted)
++    (pontifical : d.instituteOfPontificalRight) (noCouncil : ¬ d.supremeModeratorsOwnCouncilConsents) :
++    ¬ ArchiveDepartureGrantByCanon688p2 d :=
++  fun h => noCouncil ((h granted).2 pontifical).2.2.2
++
++-- Canon 689 paragraph 1 permits exclusion from a subsequent profession after expiry, with just causes and own council hearing.
++example (c : TemporaryProfessionContinuation) (authorized : ExclusionAuthorizedByCanon689p1 c)
++    (notExcluded : ¬ c.excludedFromSubsequentProfession) :
++    ExclusionAuthorizedByCanon689p1 c ∧ ExclusionByCanon689p1 c :=
++  ⟨authorized, fun actual => False.elim (notExcluded actual)⟩
++
++example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfession)
++    (notHeard : ¬ c.competentMajorSuperiorsOwnCouncilHeard) : ¬ ExclusionByCanon689p1 c :=
++  fun h => notHeard (h excluded).2.2.2
++
++example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfession)
++    (notCompleted : ¬ c.temporaryProfessionCompleted) : ¬ ExclusionByCanon689p1 c :=
++  fun h => notCompleted (h excluded).1
++
++-- Canon 689 paragraph 2 says qualifying illness constitutes a cause, not mandatory nonadmission;
++-- the negligence and work exceptions constrain only the illness-specific ground.
++example (c : TemporaryProfessionContinuation) (ground : IllnessGroundConstitutedByCanon689p2 c)
++    (notExcluded : ¬ c.excludedFromSubsequentProfessionOnIllnessGround) :
++    IllnessGroundConstitutedByCanon689p2 c ∧ IllnessExclusionByCanon689p2 c :=
++  ⟨ground, fun h => False.elim (notExcluded h)⟩
++
++example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfessionOnIllnessGround)
++    (negligence : c.instituteNegligenceCausedIllness) : ¬ IllnessExclusionByCanon689p2 c :=
++  fun h => (h excluded).2.2.2.1 negligence
++
++example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfessionOnIllnessGround)
++    (work : c.workPerformedInInstituteCausedIllness) : ¬ IllnessExclusionByCanon689p2 c :=
++  fun h => (h excluded).2.2.2.2 work
++
++example (c : TemporaryProfessionContinuation) (excluded : c.excludedFromSubsequentProfessionOnIllnessGround)
++    (notExpert : ¬ c.expertJudgmentUnsuitableForInstituteLife) : ¬ IllnessExclusionByCanon689p2 c :=
++  fun h => notExpert (h excluded).2.2.1
++
++-- Canon 689 paragraph 3 protects the religious becoming amens during temporary vows,
++-- without limiting the asserted bar to dismissal named as incapacity-based.
++example (c : TemporaryProfessionContinuation) (amens : c.religiousBecameAmensDuringTemporaryVows)
++    (dismissed : c.memberDismissedFromInstitute) : ¬ IncapacityProtectionByCanon689p3 c :=
++  fun h => h amens dismissed
++
++example (c : TemporaryProfessionContinuation) (amens : c.religiousBecameAmensDuringTemporaryVows)
++    (h : IncapacityProtectionByCanon689p3 c) (canMakeProfession : Prop)
++    (_cannot : ¬ canMakeProfession) : ¬ c.memberDismissedFromInstitute :=
++  h amens
++
++-- Canon 690 paragraph 1 identifies discretionary readmission without repeat novitiate and the same moderator's determinations.
++example (c : TemporaryProfessionContinuation) (authorized : ReadmissionAuthorizedByCanon690p1 c)
++    (notReadmitted : ¬ c.readmittedUnderCanon690p1) :
++    ReadmissionAuthorizedByCanon690p1 c ∧ ReadmissionByCanon690p1 c :=
++  ⟨authorized, fun h => False.elim (notReadmitted h)⟩
++
++example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p1)
++    (noConsent : ¬ c.supremeModeratorsOwnCouncilConsentsToReadmission) :
++    ¬ ReadmissionByCanon690p1 c :=
++  fun h => noConsent (h actual).1.2.2.2
++
++example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p1)
++    (repeatRequired : c.newNovitiateRequiredForThisReadmission) : ¬ ReadmissionByCanon690p1 c :=
++  fun h => (h actual).2.1 repeatRequired
++
++example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p1)
++    (notSet : ¬ c.sameModeratorSetsVowPeriodBeforePerpetualProfessionUnderCanons655And657) :
++    ¬ ReadmissionByCanon690p1 c :=
++  fun h => notSet (h actual).2.2.2
++
++-- Canon 690 paragraph 2 extends the same faculty to autonomous monastery superior with own council consent.
++example (c : TemporaryProfessionContinuation) (authorized : MonasteryReadmissionAuthorizedByCanon690p2 c)
++    (notReadmitted : ¬ c.readmittedUnderCanon690p2) :
++    MonasteryReadmissionAuthorizedByCanon690p2 c ∧ ReadmissionByCanon690p2 c :=
++  ⟨authorized, fun h => False.elim (notReadmitted h)⟩
++
++example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p2)
++    (noConsent : ¬ c.monasterySuperiorsOwnCouncilConsentsToReadmission) : ¬ ReadmissionByCanon690p2 c :=
++  fun h => noConsent (h actual).1.2.2.2.2
++
++example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p2)
++    (notLegitimate : ¬ c.legitimatelyDepartedFromInstitute) : ¬ ReadmissionByCanon690p2 c :=
++  fun h => notLegitimate (h actual).1.2.1
++
++example (c : TemporaryProfessionContinuation) (actual : c.readmittedUnderCanon690p2)
++    (notSet : ¬ c.sameMonasterySuperiorSetsAppropriateProbationBeforeTemporaryProfession) :
++    ¬ ReadmissionByCanon690p2 c :=
++  fun h => notSet (h actual).2.2.1
++
++-- Canon 691 paragraph 1 constrains member's petition and then moderator's transmission, with opinions not consent.
++example (d : DepartureCase) (perpetual : d.perpetuallyProfessed)
++    (petition : d.perpetuallyProfessedMemberPetitionsDepartureIndult)
++    (notWeighed : ¬ d.causesWeighedBeforeLord) : ¬ PerpetualDeparturePetitionByCanon691p1 d :=
++  fun h => notWeighed (h.1 ⟨perpetual, petition⟩).2.1
++
++example (d : DepartureCase) (perpetual : d.perpetuallyProfessed)
++    (petition : d.perpetuallyProfessedMemberPetitionsDepartureIndult)
++    (notPresented : ¬ d.petitionPresentedToInstituteSupremeModerator) :
++    ¬ PerpetualDeparturePetitionByCanon691p1 d :=
++  fun h => notPresented (h.1 ⟨perpetual, petition⟩).2.2
++
++example (d : DepartureCase) (perpetual : d.perpetuallyProfessed)
++    (presented : d.petitionPresentedToInstituteSupremeModerator)
++    (noCouncilOpinion : ¬ d.moderatorsOwnCouncilOpinionAccompaniesPetition) :
++    ¬ PerpetualDeparturePetitionByCanon691p1 d :=
++  fun h => noCouncilOpinion (h.2 ⟨perpetual, presented⟩).2.2
++
++example (d : DepartureCase) (perpetual : d.perpetuallyProfessed)
++    (presented : d.petitionPresentedToInstituteSupremeModerator)
++    (h : PerpetualDeparturePetitionByCanon691p1 d) :
++    d.sameModeratorTransmitsPetitionToCompetentAuthority :=
++  (h.2 ⟨perpetual, presented⟩).1
++
++-- Canon 691 paragraph 2 reserves authority for pontifical institutes and adds the assignment-house bishop for diocesan institutes.
++example (d : DepartureCase) (diocesan : d.instituteRightForDeparture = .diocesan) :
++    PerpetualDepartureGrantorAuthorizedByCanon691p2 d .apostolicSee ∧
++      PerpetualDepartureGrantorAuthorizedByCanon691p2 d .bishopOfAssignmentHouseDiocese :=
++  ⟨Or.inr ⟨diocesan, Or.inl rfl⟩, Or.inr ⟨diocesan, Or.inr rfl⟩⟩
++
++example (d : DepartureCase) (perpetual : d.perpetuallyProfessed) (granted : d.indultGranted)
++    (pontifical : d.instituteRightForDeparture = .pontifical)
++    (bishop : d.perpetualDepartureGrantor = .bishopOfAssignmentHouseDiocese) :
++    ¬ PerpetualDepartureAuthorityByCanon691p2 d := by
++  intro h
++  rcases h ⟨perpetual, granted⟩ with see | other
++  · exact PerpetualDepartureGrantor.noConfusion (bishop.symm.trans see.2)
++  · exact ReligiousInstituteRight.noConfusion (pontifical.symm.trans other.1)
++
++example (d : DepartureCase) (notGranted : ¬ d.indultGranted) :
++    PerpetualDepartureAuthorityByCanon691p2 d :=
++  fun h => False.elim (notGranted h.2)
++
++-- Canon 692 conditions automatic dispensation on legitimate grant and notification without rejection at that act.
++example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
++    (notified : ¬ d.memberNotifiedOfIndult) : ¬ IndultDispensationConditionsByCanon692 d :=
++  fun h => notified h.2.1
++
++example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
++    (notGrantedLegitimately : ¬ d.departureIndultLegitimatelyGranted) :
++    ¬ IndultDispensationConditionsByCanon692 d :=
++  fun h => notGrantedLegitimately h.1
++
++example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
++    (rejected : d.memberRejectsIndultInActOfNotification) : IndultEffectByCanon692 d :=
++  fun h => False.elim (h.2.2 rejected)
++
++example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
++    (conditions : IndultDispensationConditionsByCanon692 d)
++    (notDispensed : ¬ d.memberDispensedFromVowsByOperationOfLaw) : ¬ IndultEffectByCanon692 d :=
++  fun h => notDispensed (h conditions).1
++
++example {Obligation : Type} (d : DepartureIndultNotificationCase Obligation)
++    (conditions : IndultDispensationConditionsByCanon692 d) (obligation : Obligation)
++    (arises : d.obligationArisesFromProfession obligation)
++    (notDispensed : ¬ d.memberDispensedFromObligationByOperationOfLaw obligation) :
++    ¬ IndultEffectByCanon692 d :=
++  fun h => notDispensed ((h conditions).2 obligation arises)
++
++-- Canon 693 requires a bishop found before grant and fixes five-year incorporation in the same receiving diocese.
++example (d : DepartureCase) (cleric : d.memberIsCleric) (granted : d.indultGranted)
++    (noPriorIncardination : ¬ d.bishopFoundBeforeGrantWhoIncardinatesMemberInHisDiocese)
++    (noPriorAcceptance : ¬ d.bishopFoundBeforeGrantWhoReceivesMemberAdExperimentum) :
++    ¬ ClericDepartureByCanon693 d :=
++  fun h => (h ⟨cleric, granted⟩).elim noPriorIncardination noPriorAcceptance
++
++example (d : DepartureCase) (cleric : d.memberIsCleric) (received : d.bishopReceivesMemberAdExperimentum)
++    (fiveYears : 5 ≤ d.experimentCompletedYears)
++    (notRefused : ¬ d.receivingBishopRefusedMemberByEndOfFiveYears)
++    (notIncardinated : ¬ d.incardinatedByOperationOfLawInReceivingBishopsDioceseAtFiveYearMark) :
++    ¬ AdExperimentumIncardinationByCanon693 d :=
++  fun h => notIncardinated (h ⟨cleric, received, fiveYears, notRefused⟩)
++
++example (d : DepartureCase) (short : d.experimentCompletedYears < 5) :
++    AdExperimentumIncardinationByCanon693 d :=
++  fun h => False.elim (Nat.not_lt_of_ge h.2.2.1 short)
++
++example (d : DepartureCase) (refused : d.receivingBishopRefusedMemberByEndOfFiveYears) :
++    AdExperimentumIncardinationByCanon693 d :=
++  fun h => False.elim (h.2.2.2 refused)
++
++open CanonLaw.Stage4.ReligiousDismissal
++
++-- Canon 694 registered 2019 whole witness: three grounds, declaration of fact and confirmation of item 3 declaration.
++example (c : C694Case) (member : c.memberOfInstitute)
++    (defection : c.notoriouslyDefectedFromCatholicFaith) (notHeldDismissed : ¬ c.memberHeldDismissedIpsoFacto) :
++    ¬ C694AutomaticDismissalBy2019Witness c :=
++  fun h => notHeldDismissed (h ⟨member, Or.inl defection⟩)
++
++example (c : C694Case) (marriage : c.contractedMarriage) : C694AutomaticGround c :=
++  Or.inr (Or.inl (Or.inl marriage))
++
++example (c : C694Case) (civilAttempt : c.attemptedMarriageOnlyCivilly) : C694AutomaticGround c :=
++  Or.inr (Or.inl (Or.inr (Or.inr civilAttempt)))
++
++example (c : C694Case) (short : c.continuousAbsenceCompletedMonths < 12) : ¬ C694AbsenceGround c :=
++  fun h => Nat.not_lt_of_ge h.2.1 short
++
++example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
++    (delay : ¬ c.declarationIssuedWithoutDelay) : ¬ C694Declaration c :=
++  fun h => delay (h ⟨member, ground⟩).2.2.1
++
++example (c : C694Case) (member : c.memberOfInstitute) (absence : C694AbsenceGround c)
++    (established : c.declarationJuridicallyEstablished)
++    (notConfirmed : ¬ c.declarationActuallyConfirmed) : ¬ C694p3Confirmation c :=
++  fun h => notConfirmed (h ⟨member, absence, established⟩).1
++
++example (c : C694Case) (diocesan : c.instituteOfDiocesanRight)
++    (see : c.declarationConfirmingAuthority = .holySee) : ¬ C694p3ConfirmationCompetence c := by
++  intro h
++  rcases h with first | second
++  · exact first.1 diocesan
++  · exact C694ConfirmationAuthority.noConfusion (see.symm.trans second.2)
++
++-- Canon 694 paragraph 1 lead-in concerns members and the status they must be held to have.
++example (c : C694Case) (notMember : ¬ c.memberOfInstitute) :
++    C694AutomaticDismissalBy2019Witness c :=
++  fun h => False.elim (notMember h.1)
++
++example (c : C694Case) (member : c.memberOfInstitute) (h : C694AutomaticDismissalBy2019Witness c)
++    (absence : C694AbsenceGround c) : c.memberHeldDismissedIpsoFacto :=
++  h ⟨member, Or.inr (Or.inr absence)⟩
++
++-- The pinned archive lead-in has the same three-ground context as the registered 2019 witness.
++example (c : C694Case) (noGround : ¬ C694AutomaticGround c) :
++    C694AutomaticDismissalBy2019Witness c :=
++  fun h => False.elim (noGround h.2)
++
++-- Canon 694 item 1 is the notorious Catholic-faith-defection ground.
++example (c : C694Case) (defection : c.notoriouslyDefectedFromCatholicFaith) :
++    C694AutomaticGround c :=
++  canon694p1i1_notorious_defection_is_a_dismissal_ground c defection
++
++example (c : C694Case) (notNotorious : ¬ c.notoriouslyDefectedFromCatholicFaith)
++    (noMarriage : ¬ C694MarriageGround c) (noAbsence : ¬ C694AbsenceGround c) :
++    ¬ C694AutomaticGround c :=
++  fun h => h.elim notNotorious (fun other => other.elim noMarriage noAbsence)
++
++-- Canon 694 item 2 is disjunctive: contracted marriage, attempted marriage, even civil-only attempt.
++example (c : C694Case) (attempt : c.attemptedMarriage) : C694MarriageGround c :=
++  Or.inr (Or.inl attempt)
++
++example (c : C694Case) (noContract : ¬ c.contractedMarriage) (noAttempt : ¬ c.attemptedMarriage)
++    (noCivilAttempt : ¬ c.attemptedMarriageOnlyCivilly) : ¬ C694MarriageGround c :=
++  fun h => h.elim noContract (fun attempts => attempts.elim noAttempt noCivilAttempt)
++
++-- Canon 694 item 3 uses twelve continuous completed months, the c665(2) absence and required unlocatability assessment.
++example (c : C694Case) (absence : c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2)
++    (exactlyTwelve : c.continuousAbsenceCompletedMonths = 12)
++    (unlocatableCondition : c.sameMemberUnlocatabilityConditionEstablishedAsRequired) :
++    C694AbsenceGround c :=
++  ⟨absence, by omega, unlocatableCondition⟩
++
++example (c : C694Case) (notIllegitimate : ¬ c.absentIllegitimatelyFromReligiousHouseAccordingToCanon665p2) :
++    ¬ C694AbsenceGround c :=
++  fun h => notIllegitimate h.1
++
++example (c : C694Case) (conditionNotEstablished : ¬ c.sameMemberUnlocatabilityConditionEstablishedAsRequired) :
++    ¬ C694AbsenceGround c :=
++  fun h => conditionNotEstablished h.2.2
++
++-- Canon 694 paragraph 2 requires the fact declaration for juridical establishment after evidence, without delay.
++example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
++    (noProofs : ¬ c.proofsCollectedBeforeDeclaration) : ¬ C694Declaration c :=
++  fun h => noProofs (h ⟨member, ground⟩).2.1
++
++example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
++    (noDeclaration : ¬ c.declarationOfFactIssuedByMajorSuperiorWithOwnCouncil) : ¬ C694Declaration c :=
++  fun h => noDeclaration (h ⟨member, ground⟩).1
++
++example (c : C694Case) (member : c.memberOfInstitute) (ground : C694AutomaticGround c)
++    (notJuridicalPurpose : ¬ c.declarationForJuridicalEstablishmentOfDismissal) : ¬ C694Declaration c :=
++  fun h => notJuridicalPurpose (h ⟨member, ground⟩).2.2.2
++
++-- Canon 694 paragraph 3 requires confirmation to juridically establish the item-3 declaration.
++example (c : C694Case) (diocesan : c.instituteOfDiocesanRight)
++    (bishop : c.declarationConfirmingAuthority = .bishopOfPrincipalSee) :
++    C694p3ConfirmationCompetence c :=
++  Or.inr ⟨diocesan, bishop⟩
++
++example (c : C694Case) (notDiocesan : ¬ c.instituteOfDiocesanRight)
++    (see : c.declarationConfirmingAuthority = .holySee) : C694p3ConfirmationCompetence c :=
++  Or.inl ⟨notDiocesan, see⟩
++
++example (c : C694Case) (notItem3 : ¬ C694AbsenceGround c) : C694p3Confirmation c :=
++  fun h => False.elim (notItem3 h.2.1)
++
++example (c : C694Case) (notEstablished : ¬ c.declarationJuridicallyEstablished) : C694p3Confirmation c :=
++  fun h => False.elim (notEstablished h.2.2)
++
++-- Canon 695 paragraph 1 revised source, individual delict grounds and delict-specific exception.
++example {Delict : Type} (c : C695Case Delict) (excepted other : Delict)
++    (_exception : C695NarrowException c excepted)
++    (established : c.delictOfMemberEstablished other) (kind : c.delictKind other = .canon1397) :
++    C695MandatoryDismissal c := by
++  refine ⟨other, established, ?_, ?_⟩
++  · simp [C695CitedDelict, kind]
++  · intro exception
++    have eligible := exception.1
++    simp [C695ExceptionEligibleDelict, kind] at eligible
++
++example {Delict : Type} (c : C695Case Delict) (delict : Delict)
++    (noJustice : ¬ c.majorSuperiorJudgesOtherMeansSufficeForRestorationOfJustice delict) :
++    ¬ C695NarrowException c delict :=
++  fun h => noJustice h.2.2.2.1
++
++example {Delict : Type} (c : C695Case Delict) (delict : Delict)
++    (eligible : c.delictKind delict = .canon1398Paragraph1)
++    (notNecessary : c.majorSuperiorJudgesDismissalNotAbsolutelyNecessary delict)
++    (amendment : c.majorSuperiorJudgesOtherMeansSufficeForMembersAmendment delict)
++    (justice : c.majorSuperiorJudgesOtherMeansSufficeForRestorationOfJustice delict)
++    (scandal : c.majorSuperiorJudgesOtherMeansSufficeForRepairOfScandal delict) :
++    C695NarrowException c delict :=
++  ⟨Or.inr (Or.inr eligible), notNecessary, amendment, justice, scandal⟩
++
++example {Delict : Type} (c : C695Case Delict) (delict : Delict)
++    (kind : c.delictKind delict = .canon1398OtherParagraph) :
++    ¬ C695NarrowException c delict := by
++  intro exception
++  have eligible := exception.1
++  simp [C695ExceptionEligibleDelict, kind] at eligible
++
++example {Delict : Type} (c : C695Case Delict) (member : c.memberOfInstitute)
++    (ground : C695MandatoryDismissal c) (noDuty : ¬ c.memberRequiredToBeDismissedUnderCanon695p1) :
++    ¬ C695DismissalDutyByCanon695p1 c :=
++  fun h => noDuty (h ⟨member, ground⟩)
++
++-- The later-worded pinned c695 paragraph 1 includes both paragraphs 2 and 3 of canon 1395.
++example : C695ExceptionEligibleDelict .canon1395Paragraph2 := Or.inl rfl
++example : C695ExceptionEligibleDelict .canon1395Paragraph3 := Or.inr (Or.inl rfl)
++example : ¬ C695ExceptionEligibleDelict .canon1397 := by
++  simp [C695ExceptionEligibleDelict]
++
++-- Canon 695 paragraph 2 requires proofs of facts and imputability, communication and defense,
++-- and every signed act and response transmitted in one packet.
++example {Act Response : Type} (p : C695DefenseProceeding Act Response)
++    (inScope : p.memberCaseUnderCanon695p1ForDismissal)
++    (noImputabilityProofs : ¬ p.majorSuperiorCollectedProofsRegardingImputability) :
++    ¬ C695DefenseProcess p :=
++  fun h => noImputabilityProofs (h inScope).2.1
++
++example {Act Response : Type} (p : C695DefenseProceeding Act Response)
++    (inScope : p.memberCaseUnderCanon695p1ForDismissal)
++    (noProofCommunication : ¬ p.majorSuperiorCommunicatesProofsToMemberAfterProofCollection) :
++    ¬ C695DefenseProcess p :=
++  fun h => noProofCommunication (h inScope).2.2.2.1
++
++example {Act Response : Type} (p : C695DefenseProceeding Act Response)
++    (inScope : p.memberCaseUnderCanon695p1ForDismissal) (act : Act) (included : p.actOfProceeding act)
++    (noNotarySignature : ¬ p.notarySignedAct act) : ¬ C695DefenseProcess p :=
++  fun h => noNotarySignature ((h inScope).2.2.2.2.2.2.1 act included).2.1
++
++example {Act Response : Type} (p : C695DefenseProceeding Act Response)
++    (inScope : p.memberCaseUnderCanon695p1ForDismissal) (response : Response)
++    (included : p.responseOfMember response) (notSent : ¬ p.responseIncludedInSameTransmittedPacket response) :
++    ¬ C695DefenseProcess p :=
++  fun h => notSent ((h inScope).2.2.2.2.2.2.2 response included).2.2
++
++-- Canon 696 paragraph 1 explicitly enumerates source causes with separate, same-cause qualification.
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (neglect : c.habitualNeglectOfConsecratedLifeObligations cause) : C696p1ListedOrProperLawCause c cause :=
++  Or.inl neglect
++
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (proper : c.otherCauseOfSimilarGravityDeterminedByInstituteProperLaw cause) :
++    C696p1ListedOrProperLawCause c cause := by
++  simp [C696p1ListedOrProperLawCause, proper]
++
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (notImputable : ¬ c.causeImputable cause) : ¬ C696p1Ground c cause :=
++  fun h => notImputable h.2.2.1
++
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (notProven : ¬ c.causeJuridicallyProven cause) : ¬ C696p1Ground c cause :=
++  fun h => notProven h.2.2.2.1
++
++example {Cause : Type} (c : C696CauseCase Cause) (ground : C696p1OtherGroundForPermittedDismissal c)
++    (notDismissed : ¬ c.dismissalUnderCanon696p1Occurred) :
++    C696p1OtherGroundForPermittedDismissal c ∧ C696p1DismissalGroundRequirement c :=
++  ⟨ground, fun h => False.elim (notDismissed h)⟩
++
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (short : c.absencePeriodCompletedMonths cause < 6) : ¬ C696p1AbsenceCause c cause :=
++  fun h => Nat.not_lt_of_ge h.2 short
++
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (absence : c.illegitimateAbsenceUnderCanon665p2 cause)
++    (six : c.absencePeriodCompletedMonths cause = 6) : C696p1AbsenceCause c cause :=
++  ⟨absence, by omega⟩
++
++-- Canon 696 paragraph 2 accepts lesser-gravity causes only on its temporary-vow proper-law route.
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (member : c.memberOfInstitute) (temporary : c.memberInTemporaryVows)
++    (lesser : c.causeOfLesserGravity cause) (proper : c.causeEstablishedInInstituteProperLaw cause) :
++    C696p2TemporaryVowCause c cause :=
++  ⟨member, temporary, lesser, proper⟩
++
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (notTemporary : ¬ c.memberInTemporaryVows) : ¬ C696p2TemporaryVowCause c cause :=
++  fun h => notTemporary h.2.1
++
++example {Cause : Type} (c : C696CauseCase Cause) (cause : Cause)
++    (noProperLaw : ¬ c.causeEstablishedInInstituteProperLaw cause) : ¬ C696p2TemporaryVowCause c cause :=
++  fun h => noProperLaw h.2.2.2
++
++-- Canon 697 lead-in defines the c696 scope, preceding council hearing and major superior's decision.
++example (c : C697Proceeding) (initiated : c.dismissalProcessInitiatedUnderCanon697)
++    (notHeard : ¬ c.majorSuperiorsOwnCouncilHeardBeforeDecision) : ¬ C697ProcessInitiationByCanon697 c :=
++  fun h => notHeard (h initiated).2.1
++
++example (c : C697Proceeding) (initiated : c.dismissalProcessInitiatedUnderCanon697)
++    (not696 : ¬ c.caseUnderCanon696) : ¬ C697ProcessInitiationByCanon697 c :=
++  fun h => not696 (h initiated).1
++
++example (c : C697Proceeding) (scope : C697ProcessScope c)
++    (_notInitiated : ¬ c.dismissalProcessInitiatedUnderCanon697)
++    (notCollected : ¬ c.majorSuperiorCollectedProofs)
++    (notCompleted : ¬ c.majorSuperiorCompletedProofs) : ¬ C697p1ProofCollection c :=
++  fun h => (h scope).elim notCollected notCompleted
++
++-- Canon 697 item 1 permits either collection or completion of the proofs.
++example (c : C697Proceeding) (collected : c.majorSuperiorCollectedProofs) : C697p1ProofCollection c :=
++  fun _ => Or.inl collected
++
++example (c : C697Proceeding) (completed : c.majorSuperiorCompletedProofs) : C697p1ProofCollection c :=
++  fun _ => Or.inr completed
++
++-- Canon 697 item 2 requires written or two-witness warning, explicit threat unless reform,
++-- clear cause and full defense; futile first warning entails second after at least fifteen days.
++example (w : C697WarningRecord) (notWritten : ¬ w.issuedInWriting)
++    (oneWitness : w.witnessesPresent < 2) : ¬ C697WarningComplies w :=
++  fun h => h.2.1.elim notWritten (fun many => Nat.not_lt_of_ge many oneWitness)
++
++example (c : C697Proceeding) (scope : C697ProcessScope c)
++    (noThreat : ¬ c.firstWarning.explicitlyThreatensSubsequentDismissalUnlessMemberReforms) :
++    ¬ C697p2Warnings c :=
++  fun h => noThreat (h scope).1.2.2.1
++
++example (c : C697Proceeding) (scope : C697ProcessScope c)
++    (futile : c.firstWarningProvesFutile) (short : c.completeDaysBetweenWarnings < 15) :
++    ¬ C697p2Warnings c :=
++  fun h => Nat.not_lt_of_ge ((h scope).2 futile).2 short
++
++example (c : C697Proceeding) (first : C697WarningComplies c.firstWarning)
++    (second : C697WarningComplies c.secondWarning) (exactlyFifteen : c.completeDaysBetweenWarnings = 15) :
++    C697p2Warnings c :=
++  fun _ => ⟨first, fun _ => ⟨second, by omega⟩⟩
++
++-- Canon 697 item 3 referral needs both warnings futile, major superior with council judgments,
++-- fifteen days elapsed after last warning and complete signed acts and responses sent together.
++example {Act Response : Type} (p : C697ReferralProceeding Act Response)
++    (sent : p.packetTransmittedByMajorSuperiorToSupremeModerator)
++    (short : p.completeDaysElapsingFromLastFutileWarning < 15) : ¬ C697p3Referral p :=
++  fun h => Nat.not_lt_of_ge (h.2 sent).2.2.2.2.2 short
++
++example {Act Response : Type} (p : C697ReferralProceeding Act Response)
++    (sent : p.packetTransmittedByMajorSuperiorToSupremeModerator)
++    (noJudgment : ¬ p.majorSuperiorWithOwnCouncilJudgesMemberDefensesInsufficient) :
++    ¬ C697p3Referral p :=
++  fun h => noJudgment (h.2 sent).2.2.2.2.1
++
++example {Act Response : Type} (p : C697ReferralProceeding Act Response)
++    (conditions : C697ReferralConditions p) (act : Act) (included : p.actOfProceeding act)
++    (noNotarySignature : ¬ p.notarySignedAct act) : ¬ C697p3Referral p :=
++  fun h => noNotarySignature ((h.1 conditions).2.1 act included).2.1
++
++example {Act Response : Type} (p : C697ReferralProceeding Act Response)
++    (conditions : C697ReferralConditions p) (response : Response) (included : p.responseOfMember response)
++    (missingResponse : ¬ p.responseIncludedInSameTransmittedPacket response) : ¬ C697p3Referral p :=
++  fun h => missingResponse ((h.1 conditions).2.2 response included).2
++
++example {Act Response : Type} (p : C697ReferralProceeding Act Response)
++    (conditions : C697ReferralConditions p) (notSent : ¬ p.packetTransmittedByMajorSuperiorToSupremeModerator) :
++    ¬ C697p3Referral p :=
++  fun h => notSent (h.1 conditions).1
++
++-- Canon 698 preserves both rights for every 695 or 696 case, without requiring actual exercise.
++example (c : C698DefenseCase) (case695 : c.memberCaseUnderCanon695)
++    (noDirectDefense : ¬ c.membersRightToPresentDefensesDirectlyToSupremeModeratorRemainsIntact) :
++    ¬ C698DefenseRight c :=
++  fun h => noDirectDefense (h (Or.inl case695)).2
++
++example (c : C698DefenseCase) (case696 : c.memberCaseUnderCanon696)
++    (noCommunication : ¬ c.membersRightToCommunicateWithSupremeModeratorRemainsIntact) :
++    ¬ C698DefenseRight c :=
++  fun h => noCommunication (h (Or.inr case696)).1
++
++example (c : C698DefenseCase) (communication : c.membersRightToCommunicateWithSupremeModeratorRemainsIntact)
++    (defense : c.membersRightToPresentDefensesDirectlyToSupremeModeratorRemainsIntact)
++    (actuallyCommunicates : Prop) (_notExercised : ¬ actuallyCommunicates) : C698DefenseRight c :=
++  fun _ => ⟨communication, defense⟩
++
++-- Canon 699 paragraph 1 distinguishes council composition, collegial review, ballot decision and decree validity.
++example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
++    (valid : c.collegialDecisionAssertedValid) (short : c.supremeModeratorsCouncilMemberCount < 4) :
++    ¬ C699p1Decision c :=
++  fun h => Nat.not_lt_of_ge ((h inScope).2.2.2.2.2.2.1 (Or.inl valid)) short
++
++example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
++    (valid : c.dismissalDecreeAssertedValid) (noFacts : ¬ c.decreeStatesReasonsInFactAtLeastSummarily) :
++    ¬ C699p1Decision c :=
++  fun h => noFacts ((h inScope).2.2.2.2.2.2.2 valid).2.2
++
++example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
++    (issued : c.dismissalDecreeIssued) (noBallot : ¬ c.dismissalDecidedBySecretBallot) :
++    ¬ C699p1Decision c :=
++  fun h => noBallot ((h inScope).2.2.2.2.2.1 issued).1
++
++example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
++    (noReview : ¬ c.defensesAccuratelyConsidered) : ¬ C699p1Decision c :=
++  fun h => noReview (h inScope).2.2.2.1
++
++example (c : C699p1Case) (four : c.supremeModeratorsCouncilMemberCount = 4) :
++    C699p1CouncilCompositionRequirement c := by
++  unfold C699p1CouncilCompositionRequirement
++  omega
++
++example (c : C699p1Case) (inScope : c.dismissalDecisionCaseUnderCanon699p1)
++    (valid : c.dismissalDecreeAssertedValid) (noDecree : ¬ c.dismissalDecreeIssued) :
++    ¬ C699p1Decision c :=
++  fun h => noDecree ((h inScope).2.2.2.2.2.2.2 valid).1
++
++-- Canon 699 paragraph 2 revised witness: the major superior of a c615 monastery
++-- with own-council consent has decision competence for a professed member.
++example (c : C699p2RevisedCase) (authority : C699p2RevisedAuthority c)
++    (notDecided : ¬ c.dismissalDecisionMadeUnderRevisedCanon699p2) :
++    C699p2RevisedAuthority c ∧ C699p2RevisedDecision c :=
++  ⟨authority, fun h => False.elim (notDecided h)⟩
++
++example (c : C699p2RevisedCase) (decided : c.dismissalDecisionMadeUnderRevisedCanon699p2)
++    (noConsent : ¬ c.majorSuperiorsOwnCouncilConsents) : ¬ C699p2RevisedDecision c :=
++  fun h => noConsent (h decided).2.2.2
++
++example (c : C699p2RevisedCase) (decided : c.dismissalDecisionMadeUnderRevisedCanon699p2)
++    (notProfessed : ¬ c.memberProfessed) : ¬ C699p2RevisedDecision c :=
++  fun h => notProfessed (h decided).2.1
++
++-- Canon 699 paragraph 2 archive witness: the diocesan bishop decides and superior submits own council's reviewed acts.
++example (c : C699p2ArchiveCase) (decided : c.dismissalDecisionMadeUnderArchiveCanon699p2)
++    (notBishop : ¬ c.decisionAuthorityIsDiocesanBishop) : ¬ C699p2ArchiveDecision c :=
++  fun h => notBishop (h.2 decided).1.2
++
++example (c : C699p2ArchiveCase) (monastery : c.monasterySuiIurisUnderCanon615)
++    (inScope : c.dismissalCaseUnderArchiveCanon699p2)
++    (notReviewed : ¬ c.superiorsOwnCouncilReviewedActsBeforeSubmission) : ¬ C699p2ArchiveDecision c :=
++  fun h => notReviewed (h.1 ⟨monastery, inScope⟩).1
++
++example (c : C699p2ArchiveCase) (decided : c.dismissalDecisionMadeUnderArchiveCanon699p2)
++    (notSubmitted : ¬ c.superiorSubmittedReviewedActsToSameDiocesanBishop) : ¬ C699p2ArchiveDecision c :=
++  fun h => notSubmitted (h.2 decided).2.2
++
++example (c : C699p2ArchiveCase) (authority : C699p2ArchiveAuthority c)
++    (notDecided : ¬ c.dismissalDecisionMadeUnderArchiveCanon699p2)
++    (noCase : ¬ c.dismissalCaseUnderArchiveCanon699p2) :
++    C699p2ArchiveAuthority c ∧ C699p2ArchiveDecision c :=
++  ⟨authority, ⟨fun h => False.elim (noCase h.2), fun h => False.elim (notDecided h)⟩⟩
++
++-- Supplementary c699 paragraph 2 faculty under the 25 March 2026 rescript.
++-- The dicastery may authorize the competent bishop for a professed major superior's dismissal;
++-- the bishop's source-specific route requires that actual authorization.
++example (c : C699p2Rescript2026Case) (scope : C699p2Rescript2026DicasteryFaculty c)
++    (grant : c.competentDicasteryGrantedFacultyToThatBishop) :
++    C699p2Rescript2026BishopFaculty c :=
++  ⟨scope, grant⟩
++
++example (c : C699p2Rescript2026Case) (issued : c.bishopIssuesDismissalDecreeUnderRescript)
++    (noGrant : ¬ c.competentDicasteryGrantedFacultyToThatBishop) :
++    ¬ C699p2Rescript2026DecreeRequirement c :=
++  fun h => noGrant (h issued).2
++
++example (c : C699p2Rescript2026Case) (grant : c.competentDicasteryGrantedFacultyToThatBishop)
++    (notMajor : ¬ c.professedMemberIsMajorSuperiorOfSameMonastery) :
++    ¬ C699p2Rescript2026DicasteryGrantRequirement c :=
++  fun h => notMajor (h grant).2.2.1
++
++example (c : C699p2Rescript2026Case) (scope : C699p2Rescript2026DicasteryFaculty c)
++    (noGrant : ¬ c.competentDicasteryGrantedFacultyToThatBishop)
++    (noDecree : ¬ c.bishopIssuesDismissalDecreeUnderRescript) :
++    C699p2Rescript2026DicasteryFaculty c ∧ C699p2Rescript2026DicasteryGrantRequirement c ∧
++      C699p2Rescript2026DecreeRequirement c :=
++  ⟨scope, fun grant => False.elim (noGrant grant), fun decree => False.elim (noDecree decree)⟩
++
++-- Canon 700 Competentias 2022 witness: notification effect, ten-day indication and suspension of timely actual recourse.
++example (c : C700NotificationCase) (eleven : c.legallyCountedDaysSinceReceiptAtRecourse = 11) :
++    ¬ C700RecourseWindow2022 c := by
++  intro h
++  have limit := h.2.2
++  omega
++
++example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
++    (received : c.memberReceivedNotification) (ten : c.legallyCountedDaysSinceReceiptAtRecourse = 10) :
++    C700RecourseWindow2022 c :=
++  ⟨issued, received, by omega⟩
++
++example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
++    (valid : c.decreeAssertedValid) (notIndicated : ¬ c.decreeIndicatesTenDayDeadlineFromReceiptOfNotification) :
++    ¬ C700RecourseBy2022 c :=
++  fun h => notIndicated (h.2.1 ⟨issued, valid⟩).2
++
++example (c : C700NotificationCase) (effective : c.decreeEffectiveFromNotificationUnderCanon700)
++    (notNotified : ¬ c.decreeNotifiedToMemberConcerned) : ¬ C700NotificationEffect c :=
++  fun h => notNotified (h.2 effective)
++
++example (c : C700NotificationCase) (window : C700RecourseWindow2022 c)
++    (filed : c.recourseFiledToCompetentAuthority) (notSuspensive : ¬ c.recourseHasSuspensiveEffect) :
++    ¬ C700RecourseBy2022 c :=
++  fun h => notSuspensive (h.2.2 ⟨window, filed⟩)
++
++example (c : C700NotificationCase) (effect : C700NotificationEffect c)
++    (indicated : c.decreeIndicatesRightOfRecourseToCompetentAuthority)
++    (deadline : c.decreeIndicatesTenDayDeadlineFromReceiptOfNotification)
++    (notFiled : ¬ c.recourseFiledToCompetentAuthority) : C700RecourseBy2022 c :=
++  ⟨effect, fun _ => ⟨indicated, deadline⟩, fun h => False.elim (notFiled h.2)⟩
++
++-- Canon 700 Expedit 2023 witness: thirty-day term and no prior c1734(1) petition requirement.
++example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
++    (received : c.memberReceivedNotification) (eleven : c.legallyCountedDaysSinceReceiptAtRecourse = 11) :
++    C700RecourseWindow2023 c ∧ ¬ C700RecourseWindow2022 c := by
++  refine ⟨⟨issued, received, by omega⟩, ?_⟩
++  intro old
++  have limit := old.2.2
++  omega
++
++example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
++    (received : c.memberReceivedNotification) (thirty : c.legallyCountedDaysSinceReceiptAtRecourse = 30) :
++    C700RecourseWindow2023 c :=
++  ⟨issued, received, by omega⟩
++
++example (c : C700NotificationCase) (thirtyOne : c.legallyCountedDaysSinceReceiptAtRecourse = 31) :
++    ¬ C700RecourseWindow2023 c := by
++  intro h
++  have limit := h.2.2
++  omega
++
++example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
++    (required : c.priorCanon1734p1PetitionRequiredForRecourse) : ¬ C700RecourseBy2023 c :=
++  fun h => h.2.2.1 issued required
++
++example (c : C700NotificationCase) (issued : c.dismissalDecreeIssuedForProfessedMember)
++    (valid : c.decreeAssertedValid)
++    (notIndicated : ¬ c.decreeIndicatesRecourseWithoutPriorCanon1734p1Petition) :
++    ¬ C700RecourseBy2023 c :=
++  fun h => notIndicated (h.2.1 ⟨issued, valid⟩).2.2
++
++example (c : C700NotificationCase) (window : C700RecourseWindow2023 c)
++    (filed : c.recourseFiledToCompetentAuthority) (noSuspension : ¬ c.recourseHasSuspensiveEffect) :
++    ¬ C700RecourseBy2023 c :=
++  fun h => noSuspension (h.2.2.2 ⟨window, filed⟩)
+diff --git a/tools/stage4_book2_coverage.py b/tools/stage4_book2_coverage.py
+index c6a7d50..f6fd53b 100644
+--- a/tools/stage4_book2_coverage.py
++++ b/tools/stage4_book2_coverage.py
+@@ -878,45 +878,77 @@ DECLARATIONS = {
+     (684, "p1"): ["TransferGrantAndConsentRequirementsByCanon684p1", "TransferByCanon684p1",
+       "canon684p1_perpetual_vows_transfer_requires_both_moderator_grants_and_own_council_consents"],
+     (684, "p2"): ["ProbationByCanon684p2"],
+-    (684, "p3"): ["AutonomousMonasteryTransferByCanon684p3", "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter"],
++    (684, "p3"): ["AutonomousMonasteryTransferScopeByCanon684p3", "AutonomousMonasteryTransferAuthorizedByCanon684p3",
++      "AutonomousMonasteryTransferByCanon684p3", "canon684p3_autonomous_monastery_transfer_uses_both_superiors_and_receiving_chapter",
++      "canon684p3_consents_suffice_preserving_proper_law", "canon684p3_new_profession_not_required_for_this_transfer"],
+     (684, "p4"): ["TransferProbationByCanon684p4", "canon684p4_proper_law_sets_preprofession_probation_time_and_manner"],
+-    (684, "p5"): ["CrossFormTransferByCanon684p5", "canon684p5_cross_form_transfer_requires_see_permission_and_mandates"],
+-    (685, "p1"): ["InterimStatusByCanon685p1", "origin_rights_and_obligations_continue_until_new_profession"],
++    (684, "p5"): ["CrossFormTransferScopeByCanon684p5", "CrossFormTransferByCanon684p5",
++      "canon684p5_cross_form_transfer_requires_see_permission_and_mandates"],
++    (685, "p1"): ["InterimStatusByCanon685p1",
++      "canon685p1_vows_remain_origin_rights_and_obligations_suspended_until_new_profession",
++      "canon685p1_new_institute_proper_law_observed_from_start_of_probation"],
+     (684, "p2"): ["ProbationRequirementForAdmissionByCanon684p2", "ProbationByCanon684p2",
+       "canon684p2_transfer_probation_precedes_perpetual_profession",
+       "canon684p2_return_after_refusal_or_nonadmission_unless_secularization_indult"],
+-    (685, "p2"): ["IncorporationByCanon685p2", "canon685p2_new_profession_incorporates_and_ends_old_vows"],
++    (685, "p2"): ["IncorporationByCanon685p2", "canon685p2_new_profession_incorporates_and_ends_old_vows_rights_obligations"],
+     (708, "main"): ["ConferenceOfSuperiorsByCanon708", "superior_conferences_promote_common_institute_life"],
+     (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
+     (708, "main"): ["ConferenceOfSuperiorsByCanon708", "superior_conferences_promote_common_institute_life"],
+     (709, "main"): ["ConferenceStatutesByCanon709", "major_superior_conference_statutes_are_approved_by_holy_see"],
+     (686, "p1"): ["VoluntaryExclaustrationCase",
+                     "CommonOrdinaryExclaustrationConditions",
++                    "ExclaustrationDurationWithinYearLimit",
++                    "ExclaustrationDurationExceedsYearLimit",
++                    "ReservedExclaustrationAuthorityByCanon686p1",
+                     "OrdinaryExclaustrationByCanon686p1Archive",
+                     "ArchiveExtensionOrOverlimitByCanon686p1",
+                     "archive_ordinary_exclaustration_has_three_year_limit",
++                    "archive_ordinary_exclaustration_excludes_three_years_with_residual_time",
+                     "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+                     "archive_extension_needs_reserved_authority",
+                     "no_holy_see_or_diocesan_bishop_blocks_reserved_route"],
+     (686, "p2"): ["NunExclaustrationByCanon686p2", "canon686p2_nun_exclaustration_indult_is_reserved_to_apostolic_see"],
+-    (686, "p3"): ["ImposedExclaustrationByCanon686p3", "canon686p3_imposed_exclaustration_requires_grave_external_cause_and_see_grant"],
+-    (694, "p1"): ["canon694p1_1983_ground_is_one_of_three_enumerated_routes"],
++    (686, "p3"): ["ImposedExclaustrationAuthorizedByCanon686p3", "ImposedExclaustrationByCanon686p3",
++      "canon686p3_imposed_exclaustration_requires_petition_council_cause_equity_charity_and_authority"],
++    (694, "p1"): ["C694AutomaticGround", "C694AutomaticDismissalBy2019Witness", "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status"],
+     (694, "p1i1"): ["canon694p1i1_notorious_defection_is_a_dismissal_ground"],
+-    (694, "p1i2"): ["canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"],
+-    (694, "p1i3"): ["canon694p1i3_absence_ground_has_twelve_month_threshold"],
+-    (694, "p2"): ["canon694p2_declaration_includes_superior_council_and_collected_proofs"],
+-    (694, "p3"): ["canon694p3_confirmation_route_depends_on_institute_right"],
+-    (695, "p1"): ["canon695p1_mandatory_grounds_and_narrow_exception_are_separate"],
+-    (695, "p2"): ["canon695p2_process_preserves_imputability_defense_and_record_sequence"],
+-    (696, "p1"): ["canon696p1_other_ground_requires_serious_external_imputable_proven"],
+-    (696, "p2"): ["canon696p2_temporary_vow_route_depends_on_proper_law"],
+-    (697, "main"): ["canon697p1_initiated_process_requires_proofs_collected_or_completed"],
+-    (697, "maini1"): ["canon697p1_initiated_process_requires_proofs_collected_or_completed"],
+-    (697, "maini2"): ["canon697p2_warning_route_requires_cause_threat_defense_and_interval"],
+-    (697, "maini3"): ["canon697p3_referral_requires_second_failure_council_review_and_interval"],
+-    (698, "main"): ["canon698_direct_defense_route_survives_dismissal_process"],
+-    (699, "p1"): ["canon699p1_decision_requires_four_members_review_ballot_and_reasons"],
+-    (699, "p2"): ["canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop"],
++    (694, "p1i2"): ["C694MarriageGround", "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground"],
++    (694, "p1i3"): ["C694AbsenceGround", "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold"],
++    (694, "p2"): ["C694Declaration", "canon694p2_declaration_includes_superior_council_and_collected_proofs"],
++    (694, "p3"): ["C694p3ConfirmationCompetence", "C694p3Confirmation", "canon694p3_confirmation_route_depends_on_institute_right"],
++    (695, "p1"): ["C695Case", "C695CitedDelict", "C695ExceptionEligibleDelict", "C695NarrowException",
++            "C695MandatoryDismissal", "C695DismissalDutyByCanon695p1",
++            "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
++            "canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity",
++            "canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty"],
++    (695, "p2"): ["C695DefenseProceeding", "C695DefenseProcess",
++      "canon695p2_process_preserves_imputability_defense_and_record_sequence",
++      "canon695p2_each_act_signed_by_major_superior_and_notary_and_transmitted",
++      "canon695p2_member_responses_written_signed_and_transmitted_together"],
++    (696, "p1"): ["C696CauseCase", "C696p1AbsenceCause", "C696p1ListedOrProperLawCause", "C696p1Ground",
++      "C696p1OtherGroundForPermittedDismissal", "C696p1DismissalGroundRequirement",
++      "canon696p1_other_ground_requires_serious_external_imputable_proven",
++      "canon696p1_actual_dismissal_on_other_cause_requires_qualified_ground"],
++    (696, "p2"): ["C696p2TemporaryVowCause", "C696p2LesserGravityDismissalGroundRequirement",
++      "canon696p2_temporary_vow_route_depends_on_proper_law", "canon696p2_actual_lesser_gravity_route_requires_proper_law_cause"],
++    (697, "main"): ["C697Proceeding", "C697ProcessScope", "C697ProcessInitiationByCanon697",
++      "canon697_process_scope_requires_696_case_council_hearing_and_major_superior_decision"],
++    (697, "maini1"): ["C697p1ProofCollection",
++      "canon697i1_major_superior_collects_or_completes_proofs_after_qualified_decision"],
++    (697, "maini2"): ["C697WarningRecord", "C697WarningComplies", "C697p2Warnings",
++      "canon697i2_warning_requires_form_threat_cause_and_full_defense",
++      "canon697i2_futile_first_warning_requires_second_warning_after_fifteen_days"],
++    (697, "maini3"): ["C697ReferralProceeding", "C697ReferralConditions", "C697ReferralPacketComplies", "C697p3Referral",
++      "canon697i3_referral_requires_both_failed_warnings_council_judgments_and_interval",
++      "canon697i3_qualified_referral_requires_all_signed_acts_and_responses"],
++    (698, "main"): ["C698DefenseCase", "C698DefenseRight", "canon698_direct_defense_route_survives_dismissal_process"],
++    (699, "p1"): ["C699p1Case", "C699p1CouncilCompositionRequirement", "C699p1DecreeReasonRequirements", "C699p1Decision",
++      "canon699p1_supreme_moderator_and_council_collegially_review_proofs_arguments_defenses",
++      "canon699p1_secret_ballot_dismissal_decision_requires_decree_by_supreme_moderator",
++      "canon699p1_asserted_valid_decree_requires_four_member_council_and_both_reasons"],
++    (699, "p2"): ["C699p2ArchiveCase", "C699p2ArchiveAuthority", "C699p2ArchiveDecision",
++      "canon699p2_1983_selfgoverning_monastery_route_uses_diocesan_bishop",
++      "canon699p2_archive_superior_submits_own_council_reviewed_acts_to_diocesan_bishop"],
+     (700, "main"): ["canon700_1983_recoursal_term_is_thirty_days"],
+     (701, "main"): ["canon701_legitimate_dismissal_separates_profession_effects_and_order_route"],
+     (702, "p1"): ["canon702p1_legitimate_separation_blocks_work_claim"],
+@@ -924,22 +956,42 @@ DECLARATIONS = {
+     (703, "main"): ["canon703_urgent_removal_keeps_superior_routes_and_local_consent_distinct",
+                     "canon703_followup_is_dismissal_process_or_apostolic_referral"],
+     (729, "main"): ["canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"],
+-    (687, "main"): ["ExclaustratedObligationsByCanon687", "exclaustration_releases_only_incompatible_obligations", "canon687_exclaustrated_member_remains_under_superior_care", "canon687_exclaustrated_cleric_remains_subject_to_local_ordinary", "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise"],
+-    (688, "p1"): ["TemporaryProfessionDepartureByCanon688p1", "temporary_profession_expiry_and_petition_allow_departure"],
++    (687, "main"): ["ExclaustratedMemberStatus", "ExclaustratedObligationsByCanon687",
++      "canon687_exclaustration_releases_incompatible_obligation", "canon687_exclaustrated_member_remains_under_superior_care",
++      "canon687_exclaustrated_member_remains_under_local_ordinary_dependence_and_care",
++      "canon687_exclaustrated_member_may_wear_habit_unless_indult_provides_otherwise",
++      "canon687_exclaustrated_member_lacks_active_and_passive_voice"],
++    (688, "p1"): ["TemporaryProfessionDepartureAuthorizedByCanon688p1", "TemporaryProfessionDepartureByCanon688p1",
++      "canon688p1_profession_expiry_and_wish_authorize_departure",
++      "canon688p1_actual_departure_under_this_canon_follows_profession_expiry"],
+     (688, "p2"): ["TemporaryDepartureIndultCase",
++                    "CommonTemporaryDepartureConditions",
+                     "ArchivePontificalDeparturePermissionByCanon688p2",
+                     "ArchiveConfirmationConditionByCanon688p2",
++                    "ArchiveDepartureGrantByCanon688p2",
++                    "archive_temporary_departure_grant_requires_common_and_pontifical_conditions",
+                     "archive_pontifical_departure_requires_moderator_and_council",
+                     "archive_diocesan_or_monastery_indult_needs_confirmation"],
+-    (689, "p1"): ["ExclusionByCanon689p1", "canon689p1_just_cause_after_temporary_profession_allows_nonrenewal"],
+-    (689, "p2"): ["IllnessExclusionByCanon689p2", "canon689p2_expert_confirmed_illness_can_preclude_renewal_unless_institute_caused"],
+-    (689, "p3"): ["IncapacityProtectionByCanon689p3", "canon689p3_temporary_vowed_member_is_not_dismissed_for_incapacity"],
+-    (690, "p1"): ["ReadmissionByCanon690p1", "canon690p1_readmission_waives_repeat_novitiate_but_sets_probation"],
+-    (690, "p2"): ["ReadmissionByCanon690p2", "canon690p2_sui_iuris_monastery_superior_may_readmit"],
+-    (691, "p1"): ["PerpetualDeparturePetitionByCanon691p1", "perpetual_departure_indult_is_sought_through_supreme_moderator"],
+-    (691, "p2"): ["PerpetualDepartureAuthorityByCanon691p2", "canon691p2_perpetual_departure_authority_tracks_institute_right"],
+-    (692, "main"): ["IndultEffectByCanon692", "departure_indult_takes_effect_at_notification_if_not_rejected"],
+-    (693, "main"): ["ClericDepartureByCanon693", "AdExperimentumIncardinationByCanon693", "cleric_departure_indult_requires_incardination_or_ad_experimentum", "canon693p2_ad_experimentum_cleric_is_incardinated_after_five_years_absent_refusal"],
++    (689, "p1"): ["ExclusionAuthorizedByCanon689p1", "ExclusionByCanon689p1",
++      "canon689p1_just_causes_after_completion_authorize_exclusion_from_subsequent_profession",
++      "canon689p1_actual_exclusion_requires_authority_just_causes_and_own_council_hearing"],
++    (689, "p2"): ["IllnessGroundConstitutedByCanon689p2", "IllnessExclusionByCanon689p2",
++      "canon689p2_qualifying_illness_constitutes_ground_for_nonadmission",
++      "canon689p2_actual_illness_ground_exclusion_requires_qualifying_illness_and_exceptions_absent"],
++    (689, "p3"): ["IncapacityProtectionByCanon689p3", "canon689p3_religious_becoming_amens_during_temporary_vows_is_not_dismissed"],
++    (690, "p1"): ["ReadmissionAuthorizedByCanon690p1", "ReadmissionByCanon690p1",
++      "canon690p1_readmission_faculty_after_legitimate_departure", "canon690p1_readmission_waives_repeat_novitiate_but_sets_probation"],
++    (690, "p2"): ["MonasteryReadmissionAuthorizedByCanon690p2", "ReadmissionByCanon690p2",
++      "canon690p2_sui_iuris_monastery_superior_may_readmit", "canon690p2_same_faculty_retains_novitiate_waiver_and_probation_requirements"],
++    (691, "p1"): ["PerpetualDeparturePetitionByCanon691p1",
++      "canon691p1_perpetual_departure_petition_requires_gravest_causes_considered_before_lord",
++      "canon691p1_supreme_moderator_transmits_petition_with_own_and_council_opinions"],
++    (691, "p2"): ["PerpetualDepartureGrantorAuthorizedByCanon691p2", "PerpetualDepartureAuthorityByCanon691p2",
++      "canon691p2_perpetual_departure_authority_tracks_institute_right",
++      "canon691p2_diocesan_assignment_house_bishop_also_has_grant_faculty"],
++    (692, "main"): ["DepartureIndultNotificationCase", "IndultDispensationConditionsByCanon692", "IndultEffectByCanon692",
++      "canon692_departure_indult_entails_dispensation_from_vows_and_profession_obligations"],
++    (693, "main"): ["ClericDepartureByCanon693", "AdExperimentumIncardinationByCanon693", "cleric_departure_indult_requires_incardination_or_ad_experimentum", "canon693_ad_experimentum_cleric_incardinated_by_law_at_five_years_absent_refusal"],
+     (704, "main"): ["SeparationReportByCanon704", "canon704_separated_religious_are_included_in_report_to_apostolic_see"],
+     (705, "main"): ["ReligiousBishopByCanon705", "canon705_raised_religious_bishop_remains_member_and_obeys_only_pontiff"],
+     (706, "main"): ["GoodsOfReligiousBishopByCanon706", "canon706_religious_bishop_goods_respect_profession_status_and_donor_intent"],
+@@ -1517,6 +1569,60 @@ def build() -> dict:
+                     row[key] = selected[key]
+             if split_recovery:
+                 row["source_split_recovery"] = split_recovery
++            if (n, cid) == (699, "p2"):
++                row["alignment_status"] = "english_reflects_later_wording"
++                row["english_language_status"] = "later_wording_unusable_for_archive_latin"
++                row["translation_semantic_discrepancy"] = {
++                    "status": "version_mismatch",
++                    "latin_authority": "diocesan bishop, superior submits own-council-reviewed acts",
++                    "english_authority": "major superior with own council consent (2022 revised)",
++                    "controlling_witness": "Latin archive",
++                    "note": "English reflects later registered wording and cannot control archive decision authority.",
++                }
++                row["source_editorial_annotation"] = (
++                    "Both raw witness spans end with the opening bracket of the linked 25 March 2026 "
++                    "Rescriptum ex Audientia Sanctissimi; it is an editorial link marker beyond the canon sentence. "
++                    "The original AAS text ends at submittat."
++                )
++            if (n, cid) == (695, "p1"):
++                row["alignment_status"] = "english_field_contains_latin"
++                row["english_language_status"] = "latin_text_in_english_witness_unusable"
++                row["translation_semantic_discrepancy"] = {
++                    "status": "latin_in_english_page",
++                    "note": "Pinned English-page clause is the same Latin 2022 revised text. An actual English translation is unavailable in these witnesses.",
++                }
++            if n == 694:
++                row["historical_source_scope"] = (
++                    "Pinned archive text includes the three grounds and three paragraphs of the 2019 amendment. "
++                    "The distinct original 1983 two-ground version is absent from the frozen Stage 4 version inventory."
++                )
++                if cid in ("p2", "p3"):
++                    row["translation_semantic_discrepancy"] = {
++                        "status": "interpretation_sensitive",
++                        "latin_phrase": "ut iuridice constet",
++                        "english_phrase": "juridically constituted",
++                        "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation.",
++                    }
++            if (n, cid) == (688, "p2"):
++                row["alignment_status"] = "english_reflects_later_wording"
++                row["english_language_status"] = "later_wording_unusable_for_archive_latin"
++                row["translation_semantic_discrepancy"] = {
++                    "status": "version_mismatch",
++                    "latin_confirmation_scope": "diocesan-right institutes or monasteries in canon 615",
++                    "english_confirmation_scope": "autonomous monastery mentioned in canon 615",
++                    "controlling_witness": "Latin archive",
++                    "note": "Pinned English reflects the 2022 amendment; omits the archive diocesan-right institutes confirmation scope.",
++                }
++            if (n, cid) == (686, "p1"):
++                row["alignment_status"] = "english_reflects_later_wording"
++                row["english_language_status"] = "later_wording_unusable_for_archive_latin"
++                row["translation_semantic_discrepancy"] = {
++                    "status": "version_mismatch",
++                    "latin_threshold": "three years (triennium)",
++                    "english_threshold": "five years",
++                    "controlling_witness": "Latin archive",
++                    "note": "Pinned English reflects the separately registered 2022 amendment; unusable for the archive duration threshold.",
++                }
+             if (n, cid) == (672, "main"):
+                 row["translation_semantic_discrepancy"] = {
+                     "status": "crossreference_mismatch",
+@@ -1551,21 +1657,33 @@ def build() -> dict:
+                 aas_path = ROOT / "data/editions/book6_1983_aas.pdf"
+                 if digest(aas_path.read_bytes()) != coordinates["source_sha256"]:
+                     raise ValueError(f"{correction_id}: controlling AAS document hash mismatch")
+-                with pymupdf.open(aas_path) as document:
+-                    aas_page = normalize_fragment(document[coordinates["page_zero_based"]].get_text())
+-                if (digest(aas_page) != coordinates["page_text_sha256"]
+-                    or aas_page[coordinates["start"]:coordinates["end"]] != corrected
+-                    or digest(corrected) != coordinates["clause_text_sha256"]
+-                    or row["latin_text"].replace(correction["observed"], correction["editorial_reading"]) != corrected):
++                if coordinates["coordinate"] == "official_erratum_composite":
++                    from aas_erratum_witness import verify_composite_aas_witness
++                    verified = verify_composite_aas_witness(coordinates, corrected, aas_path)
++                else:
++                    with pymupdf.open(aas_path) as document:
++                        aas_page = normalize_fragment(document[coordinates["page_zero_based"]].get_text())
++                    verified = (
++                        digest(aas_page) == coordinates["page_text_sha256"]
++                        and aas_page[coordinates["start"]:coordinates["end"]] == corrected
++                        and digest(corrected) == coordinates["clause_text_sha256"]
++                    )
++                if (not verified or row["latin_text"].replace(
++                        correction["observed"], correction["editorial_reading"]) != corrected):
+                     raise ValueError(f"{correction_id}: controlling AAS clause span mismatch")
+                 row["source_correction_id"] = correction_id
+                 row["controlling_latin_text"] = corrected
+                 row["controlling_source_witness"] = coordinates
+                 row["source_context_note"] = (
+-                    "The formal model uses the corrected reading from the verified AAS alternate, "
+-                    "corroborated by the Vatican English text. The raw Vatican HTML witness and its "
+-                    "exact pinned hash and span remain unchanged."
++                    "The formal model uses the corrected reading from the verified AAS alternate "
++                    "and its registered official erratum where applicable. The raw Vatican HTML "
++                    "witness retains its exact pinned hash and span."
+                 )
++                if (n, cid) == (688, "p2"):
++                    row["source_context_note"] += (
++                        " The English rendering corroborates departure terminology only; its authority "
++                        "and confirmation scope follows the later registered witness."
++                    )
+             if n == 746:
+                 row["source_editorial_annotation"] = (
+                     "Pinned Latin page includes a parenthetical Italian editorial marker after the canon sentence; "
+@@ -1728,6 +1846,42 @@ def build() -> dict:
+         })
+ 
+     append_missing(rows, 204, 746)
++    # Nontextual supplementary authorization remains distinct from both
++    # existing statutory wording witnesses.
++    from build_ledger import verify_nontextual_source_witnesses
++    effect = next(e for e in read("data/amendments/nontextual_effects.json")["effects"]
++                  if e["id"] == "rescript_699_2026")
++    if "699:p2" not in effect["affected_subdivisions"] or not verify_nontextual_source_witnesses(effect, offline=True):
++        raise ValueError("rescript_699_2026 supplementary source witness verification failed")
++    supplementary = [
++        "C699p2Rescript2026Case", "C699p2Rescript2026DicasteryFaculty",
++        "C699p2Rescript2026DicasteryGrantRequirement", "C699p2Rescript2026BishopFaculty",
++        "C699p2Rescript2026DecreeRequirement",
++        "canon699p2_rescript2026_dicastery_may_authorize_competent_bishop_for_monastery_major_superior",
++        "canon699p2_rescript2026_actual_bishop_decree_requires_dicastery_authorization",
++    ]
++    if any(name not in declaration_kinds["ReligiousDismissal"] for name in supplementary):
++        raise ValueError("Supplementary rescript_699_2026 declaration mapping missing")
++    for row in rows:
++        if row["canon"] == 699 and row["clause"] == "p2":
++            row["supplementary_authority_effect_id"] = effect["id"]
++            row["supplementary_authority_declarations"] = supplementary
++            row["supplementary_authority_effect_source_verified"] = True
++            row["supplementary_authority_effect_applicability"] = "qualified_review_pending"
++            if row["stable_id"] == "CIC:699:p2@CIC:699:p2:competentias_2022":
++                row["supplementary_authority_mapping_anchor"] = True
++        if row["canon"] == 694 and row["version_track"] == "registered_amendment_witness":
++            row["historical_source_scope"] = (
++                "Registered 2019 amendment includes three grounds and three paragraphs. The distinct original "
++                "1983 two-ground version is absent from the frozen Stage 4 version inventory."
++            )
++            if row["clause"] in ("main", "p2", "p3"):
++                row["translation_semantic_discrepancy"] = {
++                    "status": "interpretation_sensitive",
++                    "latin_phrase": "ut iuridice constet",
++                    "english_phrase": "juridically constituted",
++                    "note": "Exact English preserved; distinction between ipso facto status and juridical establishment requires qualified interpretation.",
++                }
+     complete = sum(x["mathematical_formalization"] == "complete" for x in rows)
+     partial_rows = [x for x in rows if x["mathematical_formalization"] != "complete"]
+     mapped_theorems = {d for x in rows for d in x.get("proved_theorem_declarations", [])}
+diff --git a/tools/stage4_missing_amendments.py b/tools/stage4_missing_amendments.py
+index b3a89db..5b9b4e4 100644
+--- a/tools/stage4_missing_amendments.py
++++ b/tools/stage4_missing_amendments.py
+@@ -19,22 +19,33 @@ ROOT = Path(__file__).resolve().parents[1]
+ # is reused. All four require a verified registered Latin source slice.
+ VERSIONED_MODELS = {
+     "CIC:694:main@CIC:694:whole:communis_vita_2019": (
+-        "ReligiousDismissal", ["C694AutomaticGround",
+-            "canon694p1_1983_ground_is_one_of_three_enumerated_routes",
+-            "canon694p2_declaration_includes_superior_council_and_collected_proofs",
+-            "canon694p3_confirmation_route_depends_on_institute_right"]),
++        "ReligiousDismissal", ["C694Case", "C694MarriageGround", "C694AbsenceGround", "C694AutomaticGround",
++            "C694AutomaticDismissalBy2019Witness", "canon694_three_ground_2019_witness_requires_ipso_facto_dismissal_status",
++            "canon694p1i1_notorious_defection_is_a_dismissal_ground",
++            "canon694p1i2_attempted_or_contracted_marriage_is_a_dismissal_ground",
++            "canon694p1i3_absence_ground_has_twelve_continuous_month_threshold",
++            "C694Declaration", "canon694p2_declaration_includes_superior_council_and_collected_proofs",
++            "C694p3ConfirmationCompetence", "C694p3Confirmation", "canon694p3_confirmation_route_depends_on_institute_right"]),
+     "CIC:695:p1@CIC:695:p1:recognitum_2022": (
+-        "ReligiousDismissal", ["C695MandatoryDismissal",
+-            "canon695p1_mandatory_grounds_and_narrow_exception_are_separate"]),
++        "ReligiousDismissal", ["C695Case", "C695CitedDelict", "C695ExceptionEligibleDelict", "C695NarrowException",
++            "C695MandatoryDismissal", "C695DismissalDutyByCanon695p1",
++            "canon695p1_mandatory_grounds_and_narrow_exception_are_separate",
++            "canon695p1_narrow_exception_requires_all_three_aims_and_nonnecessity",
++            "canon695p1_established_unexcepted_cited_delict_creates_dismissal_duty"]),
+     "CIC:699:p2@CIC:699:p2:competentias_2022": (
+-        "ReligiousDismissal", ["C699p2RevisedAuthority",
+-            "canon699p2_2022_route_uses_major_superior_and_council_consent"]),
++        "ReligiousDismissal", ["C699p2RevisedCase", "C699p2RevisedAuthority", "C699p2RevisedDecision",
++            "canon699p2_2022_route_uses_major_superior_and_council_consent",
++            "canon699p2_revised_actual_decision_requires_source_authority"]),
+     "CIC:700:main@CIC:700:whole:competentias_2022": (
+-        "ReligiousDismissal", ["C700ArchiveRecourse",
+-            "canon700_1983_recoursal_term_is_thirty_days"]),
++        "ReligiousDismissal", ["C700NotificationCase", "C700NotificationEffect", "C700RecourseWindow2022", "C700RecourseBy2022",
++            "canon700_effect_on_notification_of_issued_valid_decree", "canon700_2022_recoursal_term_is_ten_days",
++            "canon700_2022_valid_decree_must_indicate_competent_authority_recourse_with_ten_day_term",
++            "canon700_2022_timely_actual_recourse_has_suspensive_effect"]),
+     "CIC:700:main@CIC:700:whole:expedit_2023": (
+-        "ReligiousDismissal", ["C700Recourse",
+-            "canon700_2023_recoursal_term_is_ten_days"]),
++        "ReligiousDismissal", ["C700NotificationCase", "C700NotificationEffect", "C700RecourseWindow2023", "C700RecourseBy2023",
++            "canon700_effect_on_notification_of_issued_valid_decree", "canon700_2023_recoursal_term_is_thirty_days",
++            "canon700_2023_valid_decree_must_indicate_thirty_day_recourse_without_prior_petition",
++            "canon700_2023_prior_canon1734p1_petition_not_required", "canon700_2023_timely_actual_recourse_has_suspensive_effect"]),
+     "CIC:729:main@CIC:729:whole:communis_vita_2019": (
+         "ReligiousDismissal", ["C729SocietyDismissalRoute",
+             "canon729_dismissal_route_reuses_referenced_canons_and_proper_constitutions"]),
+@@ -64,17 +75,24 @@ VERSIONED_MODELS = {
+     "CIC:686:p1@CIC:686:p1:competentias_2022": (
+         "ReligiousSeparation", ["VoluntaryExclaustrationCase",
+             "CommonOrdinaryExclaustrationConditions",
++            "ExclaustrationDurationWithinYearLimit",
++            "ExclaustrationDurationExceedsYearLimit",
++            "ReservedExclaustrationAuthorityByCanon686p1",
+             "OrdinaryExclaustrationByCanon686p1Revised2022",
+             "RevisedExtensionOrOverlimitByCanon686p1",
+             "revised_four_year_request_is_new_ordinary_window",
+             "revised_ordinary_exclaustration_excludes_over_five_years",
++            "revised_ordinary_exclaustration_excludes_five_years_with_residual_time",
+             "cleric_without_prior_consent_has_no_ordinary_exclaustration_route",
+             "revised_extension_needs_reserved_authority",
+             "no_holy_see_or_diocesan_bishop_blocks_reserved_route"]),
+     "CIC:688:p2@CIC:688:p2:competentias_2022": (
+         "ReligiousSeparation", ["TemporaryDepartureIndultCase",
++            "CommonTemporaryDepartureConditions",
+             "RevisedDeparturePermissionByCanon688p2",
+             "RevisedConfirmationConditionByCanon688p2",
++            "RevisedDepartureGrantByCanon688p2",
++            "revised_temporary_departure_grant_requires_source_permission_conditions",
+             "revised_temporary_departure_requires_grave_cause_and_council",
+             "revised_autonomous_monastery_indult_needs_confirmation",
+             "revised_diocesan_nonmonastery_route_differs_from_archive"]),

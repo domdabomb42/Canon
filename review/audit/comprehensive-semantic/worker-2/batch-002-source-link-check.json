@@ -1,0 +1,25 @@
+{
+  "batch": 2,
+  "coverage_rows": 1127,
+  "assessed_rows": 50,
+  "source_link_mappings": 138,
+  "pre_post_regeneration_correction_rows": [
+    [
+      "CIC:659:p2@archive-be259afe3e25",
+      true
+    ],
+    [
+      "CIC:667:p2@archive-be259afe3e25",
+      true
+    ],
+    [
+      "CIC:667:p3@archive-be259afe3e25",
+      true
+    ],
+    [
+      "CIC:667:p4@archive-be259afe3e25",
+      true
+    ]
+  ],
+  "issues": []
+}

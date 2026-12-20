@@ -1,0 +1,27 @@
+{
+  "batch": 3,
+  "coverage_rows": 1127,
+  "assessed_rows": 50,
+  "source_link_mappings": 236,
+  "registered_source_rows_verified": 13,
+  "pre_post_regeneration_correction_rows": [
+    [
+      "CIC:684:p5@archive-be259afe3e25",
+      true
+    ],
+    [
+      "CIC:688:p2@archive-be259afe3e25",
+      true
+    ],
+    [
+      "CIC:689:p2@archive-be259afe3e25",
+      true
+    ]
+  ],
+  "supplementary_source_context_rows": 2,
+  "supplementary_mapping_anchors": [
+    "CIC:699:p2@CIC:699:p2:competentias_2022"
+  ],
+  "supplementary_declaration_links": 7,
+  "issues": []
+}
