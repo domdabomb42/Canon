@@ -2,8 +2,8 @@
   "title": "Stage 4 and Stage 5 reconciled seven-book mathematical formalization assessment",
   "assessment_date": "2026-12-19",
   "versioned_clause_witnesses": 3770,
-  "tracked_complete": 3770,
-  "complete_rows_with_theorem_mappings_found_in_lean": 3770,
+  "tracked_complete": 3769,
+  "complete_rows_with_theorem_mappings_found_in_lean": 3769,
   "tracked_partial_or_unstarted": 0,
   "stage5_additional_registered_witnesses": 33,
   "stage5_additional_registered_witnesses_unfinished": 0,
@@ -45,8 +45,8 @@
       "book": "V",
       "book_number": 5,
       "versioned_clause_witnesses": 120,
-      "tracked_complete": 120,
-      "complete_rows_with_theorem_mappings": 120,
+      "tracked_complete": 119,
+      "complete_rows_with_theorem_mappings": 119,
       "partial_or_unstarted_or_mapping_gap": 0
     },
     {

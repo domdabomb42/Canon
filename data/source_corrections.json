@@ -1,6 +1,73 @@
 {
   "corrections": [
     {
+      "id": "WEB-20-MAIN",
+      "canon": "20",
+      "provision": "main",
+      "observed": "aut ili sit",
+      "editorial_reading": "aut illi sit",
+      "language": "latin",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "review_limit": "The locked Vatican AAS OCR-retypeset PDF supports the corrected Latin wording. Its rendered pages do not independently certify the physical AAS printing, current applicability, or a qualified canonical interpretation.",
+      "controlling_witness_location": "printed pages 3-4, PDF page indices 33-34",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann7-22_en.html",
+      "controlling_witness_latin_text": "Lex posterior abrogat priorem aut eidem derogat, si id expresse edicat aut illi sit directe contraria, aut totam de integro ordinet legis prioris materiam; sed lex universalis minime derogat iuri particulari aut speciali, nisi aliud in iure expresse caveatur.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text_slices",
+        "join_rule": "single_space",
+        "slices": [
+          {
+            "page_zero_based": 33,
+            "page_text_sha256": "283349e5a173090dfa8ef5d1f63c573c71b275397133fceb7b2c5a8812f9bce4",
+            "start": 2196,
+            "end": 2319,
+            "text": "Lex posterior abrogat priorem aut eidem derogat, si id expresse edicat aut illi sit directe contraria, aut totam de integro",
+            "text_sha256": "384cc9378d3a665f24efdc5d599eaae215451b30b0fdaa0813099361ea547608"
+          },
+          {
+            "page_zero_based": 34,
+            "page_text_sha256": "284b99c192963cccbe822313df1b8d584c81a641cd41ba920710a684362daf4d",
+            "start": 34,
+            "end": 169,
+            "text": "ordinet legis prioris materiam; sed lex universalis minime derogat iuri particulari aut speciali, nisi aliud in iure expresse caveatur.",
+            "text_sha256": "57a0ab73609e430699ca120f5133886b5452c2694c0085701e6e5d410ac32557"
+          }
+        ],
+        "clause_text_sha256": "8830c99f4e9f0003e5e8d60a9e19c65ca7f55236b5a0c15f144dd34d13bed6b8"
+      }
+    },
+    {
+      "id": "WEB-26-MAIN",
+      "canon": "26",
+      "provision": "main",
+      "observed": "a competendi legislatore",
+      "editorial_reading": "a competenti legislatore",
+      "language": "latin",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "review_limit": "The locked Vatican AAS OCR-retypeset PDF supports the corrected Latin wording. Its rendered pages do not independently certify the physical AAS printing, current applicability, or a qualified canonical interpretation.",
+      "controlling_witness_location": "printed page 4, PDF page index 34",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann23-28_en.html",
+      "controlling_witness_latin_text": "Nisi a competenti legislatore specialiter fuerit probata, consuetudo vigenti iuri canonico contraria aut quae est praeter legem canonicam, vim legis obtinet tantum, si legitime per annos triginta continuos et completos servata fuerit; contra legem vero canonicam, quae clausulam contineat futuras consuetudines prohibentem, sola praevalere potest consuetudo centenaria aut immemorabilis.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 34,
+        "page_text_sha256": "284b99c192963cccbe822313df1b8d584c81a641cd41ba920710a684362daf4d",
+        "start": 1084,
+        "end": 1471,
+        "clause_text_sha256": "3791f41da467dd1ab0424db08ca4791e52f7202eee36beb27c2e754064c61149"
+      }
+    },
+    {
       "id": "WEB-36-P1",
       "canon": "36",
       "provision": "p1",

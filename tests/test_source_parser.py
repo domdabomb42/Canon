@@ -12,9 +12,23 @@ from source_parser import candidates, normalize, select
 from ingest import apply_recorded_source_correction, corrective_clause_metadata, exact_raw_clause_witness, parse_canons
 from subdivisions import split_clauses
 from aas_erratum_witness import verify_composite_aas_witness
+from source_witness_slices import verify_pdf_slices
 
 
 class SourceParserTests(unittest.TestCase):
+    def test_canon20_two_page_print_witness_omits_running_header_without_losing_text(self):
+        corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+        rule = next(row for row in corrections if row["id"] == "WEB-20-MAIN")
+        witness = rule["controlling_witness_coordinates"]
+        latin = rule["controlling_witness_latin_text"]
+        pdf = ROOT / "data/editions/book6_1983_aas.pdf"
+        self.assertTrue(verify_pdf_slices(witness, latin, pdf))
+        self.assertEqual([item["page_zero_based"] for item in witness["slices"]], [33, 34])
+        self.assertNotIn("L I B . I", latin)
+        altered = json.loads(json.dumps(witness))
+        altered["slices"][1]["start"] += 1
+        self.assertFalse(verify_pdf_slices(altered, latin, pdf))
+
     def test_ocr_supported_editorial_corrections_preserve_web_witnesses(self):
         sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))
         registered = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]

@@ -1389,6 +1389,59 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "source_correction_id": "WEB-20-MAIN",
+      "latin_text": "Lex posterior abrogat priorem aut eidem derogat, si id expresse edicat aut illi sit directe contraria, aut totam de integro ordinet legis prioris materiam; sed lex universalis minime derogat iuri particulari aut speciali, nisi aliud in iure expresse caveatur.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text_slices",
+        "join_rule": "single_space",
+        "slices": [
+          {
+            "page_zero_based": 33,
+            "page_text_sha256": "283349e5a173090dfa8ef5d1f63c573c71b275397133fceb7b2c5a8812f9bce4",
+            "start": 2196,
+            "end": 2319,
+            "text": "Lex posterior abrogat priorem aut eidem derogat, si id expresse edicat aut illi sit directe contraria, aut totam de integro",
+            "text_sha256": "384cc9378d3a665f24efdc5d599eaae215451b30b0fdaa0813099361ea547608"
+          },
+          {
+            "page_zero_based": 34,
+            "page_text_sha256": "284b99c192963cccbe822313df1b8d584c81a641cd41ba920710a684362daf4d",
+            "start": 34,
+            "end": 169,
+            "text": "ordinet legis prioris materiam; sed lex universalis minime derogat iuri particulari aut speciali, nisi aliud in iure expresse caveatur.",
+            "text_sha256": "57a0ab73609e430699ca120f5133886b5452c2694c0085701e6e5d410ac32557"
+          }
+        ],
+        "clause_text_sha256": "8830c99f4e9f0003e5e8d60a9e19c65ca7f55236b5a0c15f144dd34d13bed6b8"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-20-MAIN",
+        "archive_latin_text": "Lex posterior abrogat priorem aut eidem derogat, si id expresse edicat aut ili sit directe contraria, aut totam de integro ordinet legis prioris materiam; sed lex universalis minime derogat iuri particulari aut speciali, nisi aliud in iure expresse caveatur.",
+        "archive_observed": "aut ili sit",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 5966,
+          "end": 6235,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "aut illi sit",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed pages 3-4, PDF page indices 33-34",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Lex posterior abrogat priorem aut eidem derogat, si id expresse edicat aut illi sit directe contraria, aut totam de integro ordinet legis prioris materiam; sed lex universalis minime derogat iuri particulari aut speciali, nisi aliud in iure expresse caveatur.",
+        "corroboration": [],
+        "review_limit": "The locked Vatican AAS OCR-retypeset PDF supports the corrected Latin wording. Its rendered pages do not independently certify the physical AAS printing, current applicability, or a qualified canonical interpretation."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -1657,6 +1710,44 @@
         },
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
+      },
+      "source_correction_id": "WEB-26-MAIN",
+      "latin_text": "Nisi a competenti legislatore specialiter fuerit probata, consuetudo vigenti iuri canonico contraria aut quae est praeter legem canonicam, vim legis obtinet tantum, si legitime per annos triginta continuos et completos servata fuerit; contra legem vero canonicam, quae clausulam contineat futuras consuetudines prohibentem, sola praevalere potest consuetudo centenaria aut immemorabilis.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 34,
+        "page_text_sha256": "284b99c192963cccbe822313df1b8d584c81a641cd41ba920710a684362daf4d",
+        "start": 1084,
+        "end": 1471,
+        "clause_text_sha256": "3791f41da467dd1ab0424db08ca4791e52f7202eee36beb27c2e754064c61149"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_collated_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-26-MAIN",
+        "archive_latin_text": "Nisi a competendi legislatore specialiter fuerit probata, consuetudo vigenti iuri canonico contraria aut quae est praeter legem canonicam, vim legis obtinet tantum, si legitime per annos triginta continuos et completos servata fuerit; contra legem vero canonicam, quae clausulam contineat futuras consuetudines prohibentem, sola praevalere potest consuetudo centenaria aut immemorabilis.",
+        "archive_observed": "a competendi legislatore",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 7164,
+          "end": 7562,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "a competenti legislatore",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 4, PDF page index 34",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Nisi a competenti legislatore specialiter fuerit probata, consuetudo vigenti iuri canonico contraria aut quae est praeter legem canonicam, vim legis obtinet tantum, si legitime per annos triginta continuos et completos servata fuerit; contra legem vero canonicam, quae clausulam contineat futuras consuetudines prohibentem, sola praevalere potest consuetudo centenaria aut immemorabilis.",
+        "corroboration": [],
+        "review_limit": "The locked Vatican AAS OCR-retypeset PDF supports the corrected Latin wording. Its rendered pages do not independently certify the physical AAS printing, current applicability, or a qualified canonical interpretation."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -8153,6 +8244,44 @@
         },
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
+      },
+      "source_correction_id": "WEB-122-MAINI2",
+      "latin_text": "ut usus et ususfructus communium bonorum, quae divisioni obnoxia non sunt, utrique personae iuridicae cedant, oneraque iisdem propria utrique imponantur, servata item debita proportione ex aequo et bono definienda.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 48,
+        "page_text_sha256": "61fa0d1ea02e4b44894acd4bfb70c11f24859b0b84cd319f32d28e07980a4a0b",
+        "start": 1945,
+        "end": 2159,
+        "clause_text_sha256": "d1c390e0d5fadc23d2da993c6d6a2fadecab83002bd8159e3db3b6337bea8294"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-122-MAINI2",
+        "archive_latin_text": "ut usus et ususfructus communium bonorum, quae divisioni obnoxia non sunt, utrique personae iuridicae cedant, oneraque iisdempropria utrique imponantur, servata item debita proportione ex aequo et bono definienda.",
+        "archive_observed": "iisdempropria",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 36159,
+          "end": 37037,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "iisdem propria",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 18, PDF page index 48",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "ut usus et ususfructus communium bonorum, quae divisioni obnoxia non sunt, utrique personae iuridicae cedant, oneraque iisdem propria utrique imponantur, servata item debita proportione ex aequo et bono definienda.",
+        "corroboration": [],
+        "review_limit": "Rendered Vatican AAS OCR-retypeset page 48 (printed page 18) displays iisdem propria as two words over successive lines; pinned English corroborates the burdens belonging to the relevant goods. Raw HTML and physical-original and applicability uncertainty remain preserved. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,

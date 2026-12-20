@@ -456,7 +456,8 @@ def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | N
     supplied = row.get("source_witness") or {}
     coordinate = supplied.get("coordinate")
     if coordinate not in {"normalized_pdf_page_text", "normalized_pymupdf_page_text",
-                          "normalized_concatenated_page_text", "raw_PyMuPDF_page_text"}:
+                          "normalized_concatenated_page_text", "raw_PyMuPDF_page_text",
+                          "normalized_pdf_page_text_slices"}:
         return None, None
     source_hash = supplied.get("source_sha256") or supplied.get("source_lock_sha256")
     source_url = supplied.get("source_url")
@@ -474,7 +475,12 @@ def exact_other_pdf_witness(row: dict, latin: str) -> tuple[dict | None, str | N
         return None, "pinned_pdf_bytes_changed"
     import pymupdf
     pdf = pymupdf.open(path)
-    if coordinate in {"normalized_pdf_page_text", "normalized_pymupdf_page_text", "raw_PyMuPDF_page_text"}:
+    if coordinate == "normalized_pdf_page_text_slices":
+        from source_witness_slices import verify_pdf_slices
+        if not verify_pdf_slices(supplied, latin, path):
+            return None, "pinned_pdf_clause_slices_mismatch"
+        extracted = latin
+    elif coordinate in {"normalized_pdf_page_text", "normalized_pymupdf_page_text", "raw_PyMuPDF_page_text"}:
         page_index = supplied.get("page_zero_based")
         if not isinstance(page_index, int) or not 0 <= page_index < len(pdf):
             return None, "pinned_pdf_page_coordinate_invalid"
@@ -784,6 +790,14 @@ def has_exact_source_coordinates(witness: dict | None) -> bool:
             isinstance(item.get("page_zero_based"), int) and isinstance(item.get("start"), int)
             and isinstance(item.get("end"), int) and item["start"] < item["end"]
             and re.fullmatch(r"[0-9a-f]{64}", str(item.get("clause_text_sha256", ""))) for item in slices))
+    if witness.get("coordinate") == "normalized_pdf_page_text_slices":
+        return (witness.get("join_rule") == "single_space" and isinstance(slices, list)
+                and len(slices) >= 2 and all(
+                    isinstance(item.get("page_zero_based"), int)
+                    and isinstance(item.get("start"), int)
+                    and isinstance(item.get("end"), int) and item["start"] < item["end"]
+                    and re.fullmatch(r"[0-9a-f]{64}", str(item.get("text_sha256", "")))
+                    for item in slices))
     return (witness.get("coordinate") == "normalized_registered_block_text_slices" and
             witness.get("join_rule") == "single_ASCII_space_between_registered_slices" and
             isinstance(slices, list) and bool(slices) and all(

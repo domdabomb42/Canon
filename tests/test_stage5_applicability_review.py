@@ -231,7 +231,8 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 self.assertNotEqual(uncorrected, row["latin_text"])
                 mismatched = assess_clause({**row, "latin_text": uncorrected}, roster[canon - 1], 1)
                 self.assertFalse(mismatched["mechanically_assessed"])
-                self.assertEqual(mismatched["source_witness_status"], "pinned_pdf_clause_text_mismatch")
+                self.assertIn(mismatched["source_witness_status"], {
+                    "pinned_pdf_clause_text_mismatch", "pinned_pdf_clause_slices_mismatch"})
                 rebuilt = assess_clause({
                     **row,
                     "raw_latin_text": raw.get("raw_latin_text") or raw["latin_text"],
