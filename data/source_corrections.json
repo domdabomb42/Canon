@@ -531,6 +531,32 @@
         "end": 2351,
         "clause_text_sha256": "c4111d1f2c16bffe8f36df8937822e0b2c4efc7d7f36ae639d1658bd0e9893fa"
       }
+    },
+    {
+      "id": "WEB-120-P1",
+      "canon": "120",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "Personae iuridica natura sua perpetua est; extinguitur tamen si a competenti auctoritate legitime supprimantur",
+      "editorial_reading": "Persona iuridica natura sua perpetua est; extinguitur tamen si a competenti auctoritate legitime supprimatur",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 18, PDF page index 48",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered Vatican AAS OCR-retypeset page 48 (printed page 18) reads singular Persona iuridica and supprimatur. Pinned English singular corroborates both grammatical corrections. Raw web wording, print spacing and independent original-print/applicability limits are preserved. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Persona iuridica natura sua perpetua est ; extinguitur tamen si a competenti auctoritate legitime supprimatur aut per centum annorum spatium agere desierit; persona iuridica privata insuper extinguitur, si ipsa consociatio ad normam statutorum dissolvatur, aut si, de iudicio auctoritatis competentis, ipsa fundatio ad normam statutorum esse desierit.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 48,
+        "page_text_sha256": "61fa0d1ea02e4b44894acd4bfb70c11f24859b0b84cd319f32d28e07980a4a0b",
+        "start": 257,
+        "end": 608,
+        "clause_text_sha256": "daa38542746017b3c32a936131c776a494ffb0e753c660ea903dcd58cdfff3f3"
+      }
     }
   ],
   "official_errata_witnesses": [
