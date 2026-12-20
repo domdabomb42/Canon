@@ -1,0 +1,126 @@
+{
+  "worker_commit": "5613fbf7c96592f357fa474718e6f2b853266f6e",
+  "books": [
+    1
+  ],
+  "steps": [
+    {
+      "name": "lake-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "log_sha256": "bb36583f41ce6f95e288fdb980f7cfdd899fac48c04d5536301bcb001793698c",
+      "finished_utc": "2026-12-20T18:41:34.199864+00:00"
+    },
+    {
+      "name": "proof-audit",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/audit.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "c9a43e6b53bd488490f414cf34bf8706ca6c39464bb5dc4940df8d7364bad206",
+      "finished_utc": "2026-12-20T18:42:19.033047+00:00"
+    },
+    {
+      "name": "regression-01",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "1209af060594f599065a81478d402bc12921ae99f027b70070f5263816464ac8",
+      "finished_utc": "2026-12-20T18:42:22.790793+00:00"
+    },
+    {
+      "name": "regression-02",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_005.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d82bb005fc838747c041f908773c7474a4413937a1f3d90f519be4732c5f5c45",
+      "finished_utc": "2026-12-20T18:42:27.302049+00:00"
+    },
+    {
+      "name": "regression-03",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "26a83d1ce7ff1dcf319bb5b3ab15d0bc87f943148b0e524c345d8315bc3c214e",
+      "finished_utc": "2026-12-20T18:42:31.160096+00:00"
+    },
+    {
+      "name": "book-1-coverage",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/stage4_coverage.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-20T18:42:32.806193+00:00"
+    },
+    {
+      "name": "reconciliation",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/reconcile_stage4_witnesses.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-20T18:42:33.549537+00:00"
+    },
+    {
+      "name": "seven-book-assessment",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/stage4_seven_book_assessment.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-20T18:42:34.351372+00:00"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_comprehensive_semantic_worker1_source_corrections.py",
+        "tests/test_stage4_declaration_provenance.py",
+        "tests/test_stage4_reconciliation.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "30cae088668ffaf8a8a1a5159af428d0c58ac7aee5d82251f65cb12e9386cfa6",
+      "finished_utc": "2026-12-20T18:42:40.992831+00:00"
+    }
+  ],
+  "passed": true
+}

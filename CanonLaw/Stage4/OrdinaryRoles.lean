@@ -15,7 +15,8 @@ structure OrdinaryRoleContext where
   faithful : SubjectId
   romanPontiff : SubjectId → Instant → Prop
   diocesanBishopOf : SubjectId → TerritoryId → Instant → Prop
-  headsEquivalentCommunity : SubjectId → TerritoryId → Instant → Prop
+  headsParticularChurchOrCommunity : SubjectId → TerritoryId → Instant → Prop
+  particularOrEquivalentByCanon368 : TerritoryId → Instant → Prop
   generalOrdinaryExecutivePowerIn : SubjectId → TerritoryId → Instant → Prop
   vicarGeneralOf : SubjectId → TerritoryId → Instant → Prop
   episcopalVicarOf : SubjectId → TerritoryId → Instant → Prop
@@ -26,7 +27,11 @@ structure OrdinaryRoleContext where
   majorSuperiorHasOrdinaryExecutivePower :
     SubjectId → InstitutionId → Instant → Prop
   equivalentByCanon381p2 : SubjectId → TerritoryId → Instant → Prop
-  specialMandateForBishopNamedAct : SubjectId → ActId → Prop
+  bishopNamedExecutiveByCanon : VersionId → ActId → TerritoryId → Prop
+  applicableCanonAt : VersionId → Instant → Prop
+  competentToGrantSpecialMandate : SubjectId → ActId → TerritoryId → Instant → Prop
+  specialMandateGrantedBy : WitnessId → SubjectId → SubjectId → ActId → TerritoryId → Instant → Prop
+  specialMandateOperative : WitnessId → Instant → Prop
 
 inductive OrdinaryByCanon134p1
     (c : OrdinaryRoleContext) (person : SubjectId) : Prop where
@@ -35,10 +40,8 @@ inductive OrdinaryByCanon134p1
   | diocesanBishop : c.diocesanBishopOf person c.church c.atTime →
       OrdinaryByCanon134p1 c person
   | equivalentLeader :
-      c.headsEquivalentCommunity person c.church c.atTime →
-      OrdinaryByCanon134p1 c person
-  | generalExecutive :
-      c.generalOrdinaryExecutivePowerIn person c.church c.atTime →
+      c.headsParticularChurchOrCommunity person c.church c.atTime →
+      c.particularOrEquivalentByCanon368 c.church c.atTime →
       OrdinaryByCanon134p1 c person
   | vicarGeneral : c.vicarGeneralOf person c.church c.atTime →
       c.generalOrdinaryExecutivePowerIn person c.church c.atTime →
@@ -66,10 +69,8 @@ inductive LocalOrdinaryByCanon134p2
   | diocesanBishop : c.diocesanBishopOf person c.church c.atTime →
       LocalOrdinaryByCanon134p2 c person
   | equivalentLeader :
-      c.headsEquivalentCommunity person c.church c.atTime →
-      LocalOrdinaryByCanon134p2 c person
-  | generalExecutive :
-      c.generalOrdinaryExecutivePowerIn person c.church c.atTime →
+      c.headsParticularChurchOrCommunity person c.church c.atTime →
+      c.particularOrEquivalentByCanon368 c.church c.atTime →
       LocalOrdinaryByCanon134p2 c person
   | vicarGeneral : c.vicarGeneralOf person c.church c.atTime →
       c.generalOrdinaryExecutivePowerIn person c.church c.atTime →
@@ -85,8 +86,7 @@ theorem every_local_ordinary_has_canon134_ordinary_route
   cases locallyOrdinary with
   | pontiff h => exact .pontiff h
   | diocesanBishop h => exact .diocesanBishop h
-  | equivalentLeader h => exact .equivalentLeader h
-  | generalExecutive h => exact .generalExecutive h
+  | equivalentLeader h scope => exact .equivalentLeader h scope
   | vicarGeneral role power => exact .vicarGeneral role power
   | episcopalVicar role power => exact .episcopalVicar role power
 
@@ -112,23 +112,37 @@ theorem identified_major_superior_of_pontifical_religious_institute_is_ordinary
     OrdinaryByCanon134p1 c person :=
   .religiousSuperior institute superior pontifical member executivePower
 
+def BishopNamedExecutiveMatterByCanon134p3
+    (c : OrdinaryRoleContext) (act : ActId) : Prop :=
+  ∃ provision, c.applicableCanonAt provision c.atTime ∧
+    c.bishopNamedExecutiveByCanon provision act c.church
+
+def SpecialMandateForBishopNamedActByCanon134p3
+    (c : OrdinaryRoleContext) (person : SubjectId) (act : ActId) : Prop :=
+  ∃ witness grantor,
+    c.competentToGrantSpecialMandate grantor act c.church c.atTime ∧
+    c.specialMandateGrantedBy witness grantor person act c.church c.atTime ∧
+    c.specialMandateOperative witness c.atTime
+
 def BishopNamedExecutivePowerByCanon134p3
     (c : OrdinaryRoleContext) (person : SubjectId)
     (act : ActId) : Prop :=
-  c.diocesanBishopOf person c.church c.atTime ∨
-  c.equivalentByCanon381p2 person c.church c.atTime ∨
-  ((c.vicarGeneralOf person c.church c.atTime ∨
+  BishopNamedExecutiveMatterByCanon134p3 c act ∧
+  (c.diocesanBishopOf person c.church c.atTime ∨
+   c.equivalentByCanon381p2 person c.church c.atTime ∨
+   ((c.vicarGeneralOf person c.church c.atTime ∨
       c.episcopalVicarOf person c.church c.atTime) ∧
-    c.specialMandateForBishopNamedAct person act)
+    c.generalOrdinaryExecutivePowerIn person c.church c.atTime ∧
+    SpecialMandateForBishopNamedActByCanon134p3 c person act))
 
 theorem vicar_without_special_mandate_has_no_canon134p3_route
     (c : OrdinaryRoleContext) (person : SubjectId) (act : ActId)
     (notBishop : ¬ c.diocesanBishopOf person c.church c.atTime)
     (notEquivalent : ¬ c.equivalentByCanon381p2 person c.church c.atTime)
-    (noMandate : ¬ c.specialMandateForBishopNamedAct person act) :
+    (noMandate : ¬ SpecialMandateForBishopNamedActByCanon134p3 c person act) :
     ¬ BishopNamedExecutivePowerByCanon134p3 c person act := by
   intro route
-  rcases route with bishop | equivalent | ⟨_, mandate⟩
+  rcases route.2 with bishop | equivalent | ⟨_, _, mandate⟩
   · exact notBishop bishop
   · exact notEquivalent equivalent
   · exact noMandate mandate
@@ -138,8 +152,8 @@ theorem bishop_named_mandate_is_specific_to_act
     (first second : ActId)
     (notBishop : ¬ c.diocesanBishopOf person c.church c.atTime)
     (notEquivalent : ¬ c.equivalentByCanon381p2 person c.church c.atTime)
-    (_firstMandate : c.specialMandateForBishopNamedAct person first)
-    (noSecondMandate : ¬ c.specialMandateForBishopNamedAct person second) :
+    (_firstMandate : SpecialMandateForBishopNamedActByCanon134p3 c person first)
+    (noSecondMandate : ¬ SpecialMandateForBishopNamedActByCanon134p3 c person second) :
     ¬ BishopNamedExecutivePowerByCanon134p3 c person second :=
   vicar_without_special_mandate_has_no_canon134p3_route c person second
     notBishop notEquivalent noSecondMandate

@@ -1255,6 +1255,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.LawInterpretiveMethods.Canon17Case",
+        "CanonLaw.Stage4.LawInterpretiveMethods.Canon17Case.doubtfulAndObscure",
         "CanonLaw.Stage4.LawInterpretiveMethods.InterpretedByCanon17",
         "CanonLaw.Stage4.LawInterpretiveMethods.obscure_reading_must_consult_each_identified_parallel"
       ],
@@ -1274,6 +1275,13 @@
         },
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "alternate_professional_english_disjunction",
+        "source_based_reading": "Latin dubia et obscura requires concurrent doubt and obscurity.",
+        "english_reading": "Vatican English uses conjunction; CLSGBI alternate translation uses disjunction.",
+        "qualification": "Archived witnesses remain separate. The formal threshold follows the Latin conjunction; no independent authentic legal adjudication claimed.",
+        "controlling_witness": "Latin"
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -1360,8 +1368,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.LawSuccessionAndReception",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -1386,8 +1394,8 @@
           "end": 4983,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
       },
       "source_correction_id": "WEB-20-MAIN",
       "latin_text": "Lex posterior abrogat priorem aut eidem derogat, si id expresse edicat aut illi sit directe contraria, aut totam de integro ordinet legis prioris materiam; sed lex universalis minime derogat iuri particulari aut speciali, nisi aliud in iure expresse caveatur.",
@@ -1680,8 +1688,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.CustomFormation",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -1708,8 +1716,8 @@
           "end": 1162,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
       },
       "source_correction_id": "WEB-26-MAIN",
       "latin_text": "Nisi a competenti legislatore specialiter fuerit probata, consuetudo vigenti iuri canonico contraria aut quae est praeter legem canonicam, vim legis obtinet tantum, si legitime per annos triginta continuos et completos servata fuerit; contra legem vero canonicam, quae clausulam contineat futuras consuetudines prohibentem, sola praevalere potest consuetudo centenaria aut immemorabilis.",
@@ -5353,6 +5361,8 @@
         "CanonLaw.Stage4.DispensationCompetence.ScopeOfCanon87p1",
         "CanonLaw.Stage4.DispensationCompetence.SubjectMatterOfCanon87",
         "CanonLaw.Stage4.DispensationCompetence.BishopRouteByCanon87p1",
+        "CanonLaw.Stage4.DispensationCompetence.BarredByAuthenticInterpretationOfCanon87p1",
+        "CanonLaw.Stage4.DispensationCompetence.authentic_interpretation_bars_nonurgent_two_catholic_marriage_form_dispensation",
         "CanonLaw.Stage4.DispensationCompetence.apostolic_reservation_blocks_bishop_default"
       ],
       "source_provenance": {
@@ -7838,6 +7848,7 @@
         "CanonLaw.Stage4.CollegialVoting.TopTwoAfterTwoBallots",
         "CanonLaw.Stage4.CollegialVoting.ElectedByCanon119n1",
         "CanonLaw.Stage4.CollegialVoting.first_ballot_absolute_majority_elects_candidate",
+        "CanonLaw.Stage4.CollegialVoting.third_ballot_relative_majority_elects_candidate",
         "CanonLaw.Stage4.CollegialVoting.third_ballot_tie_elects_older_finalist",
         "CanonLaw.Stage4.CollegialVoting.no_quorum_blocks_all_canon119_election_routes"
       ],
@@ -7952,14 +7963,16 @@
       "lean_module": "CanonLaw.Stage4.CollegialVoting",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.CollegialVoting.IndividualApprovalOverride",
-        "CanonLaw.Stage4.CollegialVoting.IndividuallyAffectedAct",
-        "CanonLaw.Stage4.CollegialVoting.allAffectedApprove",
-        "CanonLaw.Stage4.CollegialVoting.Canon119IndividualApproval",
-        "CanonLaw.Stage4.CollegialVoting.canon119_default_requires_each_affected_subject",
-        "CanonLaw.Stage4.CollegialVoting.canon119_one_dissenter_blocks_default",
-        "CanonLaw.Stage4.CollegialVoting.canon119_unanimity_suffices_by_default",
-        "CanonLaw.Stage4.CollegialVoting.canon119_identified_override_controls"
+        "CanonLaw.Stage4.CollegialAndJuridicActs.IndividualApprovalOverride",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.IndividuallyAffectedAct",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.AllMembersIndividuallyAffected",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.UnanimityDutyByCanon119n3",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.allAffectedApprove",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.Canon119IndividualApproval",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.canon119_default_requires_each_affected_subject",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.canon119_one_dissenter_blocks_default",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.canon119_unanimity_suffices_by_default",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.canon119_identified_override_controls"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -7988,8 +8001,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_singular_juridic_person",
       "lean_module": "CanonLaw.Stage4.JuridicContinuance",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -7997,6 +8010,10 @@
         "CanonLaw.Stage4.JuridicContinuance.ContinuanceCase",
         "CanonLaw.Stage4.JuridicContinuance.CenturyWithoutAction",
         "CanonLaw.Stage4.JuridicContinuance.ExtinctByCanon120p1",
+        "CanonLaw.Stage4.JuridicContinuance.ContinuesByCanon120p1",
+        "CanonLaw.Stage4.JuridicContinuance.SuppressionByCanon120p1",
+        "CanonLaw.Stage4.JuridicContinuance.PrivateAssociationExtinctionByCanon120p1",
+        "CanonLaw.Stage4.JuridicContinuance.PrivateFoundationExtinctionByCanon120p1",
         "CanonLaw.Stage4.JuridicContinuance.century_without_action_extinguishes_juridic_person",
         "CanonLaw.Stage4.JuridicContinuance.no_extinction_route_yields_canon120_perpetuity",
         "CanonLaw.Stage4.JuridicContinuance.private_dissolution_does_not_extinguish_public_entity_by_this_route"
@@ -8015,8 +8032,8 @@
           "end": 11873,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_singular_juridic_person"
       },
       "source_correction_id": "WEB-120-P1",
       "latin_text": "Persona iuridica natura sua perpetua est ; extinguitur tamen si a competenti auctoritate legitime supprimatur aut per centum annorum spatium agere desierit; persona iuridica privata insuper extinguitur, si ipsa consociatio ad normam statutorum dissolvatur, aut si, de iudicio auctoritatis competentis, ipsa fundatio ad normam statutorum esse desierit.",
@@ -8072,6 +8089,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.JuridicContinuance.SurvivingMemberCase",
+        "CanonLaw.Stage4.JuridicContinuance.SoleSurvivingMember",
         "CanonLaw.Stage4.JuridicContinuance.MayExerciseAggregateRightByCanon120p2",
         "CanonLaw.Stage4.JuridicContinuance.surviving_member_can_exercise_each_existing_aggregate_right",
         "CanonLaw.Stage4.JuridicContinuance.statutory_cessation_blocks_survivor_route"
@@ -8111,6 +8129,11 @@
         "CanonLaw.Stage4.JuridicPatrimony.PatrimonialItem",
         "CanonLaw.Stage4.JuridicPatrimony.PatrimonyModel",
         "CanonLaw.Stage4.JuridicPatrimony.MergerCase",
+        "CanonLaw.Stage4.JuridicPatrimony.ParishUnionUnderDLT2025",
+        "CanonLaw.Stage4.JuridicPatrimony.ImmediateTransferDutyUnderDLT2025",
+        "CanonLaw.Stage4.JuridicPatrimony.ImmediateTransferCompliesWithDLT2025",
+        "CanonLaw.Stage4.JuridicPatrimony.PreservesPatrimonialRestrictions",
+        "CanonLaw.Stage4.JuridicPatrimony.AcquiredNonPatrimonialRightUnderDLT2024",
         "CanonLaw.Stage4.JuridicPatrimony.AcquiredByCanon121",
         "CanonLaw.Stage4.JuridicPatrimony.AssumedByCanon121",
         "CanonLaw.Stage4.JuridicPatrimony.LawfulMergerAllocationByCanon121",
@@ -8153,6 +8176,8 @@
         "CanonLaw.Stage4.JuridicDivision.DivisionForm",
         "CanonLaw.Stage4.JuridicDivision.DivisionCase",
         "CanonLaw.Stage4.JuridicDivision.DivisionPrerequisitesByCanon122",
+        "CanonLaw.Stage4.JuridicDivision.DivisionDutyByCanon122",
+        "CanonLaw.Stage4.JuridicDivision.AuthorizedDivisionExecutionByCanon122",
         "CanonLaw.Stage4.JuridicDivision.LawfulDivisionByCanon122",
         "CanonLaw.Stage4.JuridicDivision.unapproved_statutes_block_lawful_division",
         "CanonLaw.Stage4.JuridicDivision.omitted_needs_block_lawful_division"
@@ -8219,8 +8244,8 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.JuridicDivision",
       "supporting_lean_modules": [],
       "lean_declarations": [
@@ -8242,8 +8267,8 @@
           "end": 13409,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
       },
       "source_correction_id": "WEB-122-MAINI2",
       "latin_text": "ut usus et ususfructus communium bonorum, quae divisioni obnoxia non sunt, utrique personae iuridicae cedant, oneraque iisdem propria utrique imponantur, servata item debita proportione ex aequo et bono definienda.",
@@ -8299,6 +8324,12 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.JuridicPatrimony.ExtinctionAllocationCase",
+        "CanonLaw.Stage4.JuridicPatrimony.ExtinctionEstablished",
+        "CanonLaw.Stage4.JuridicPatrimony.PublicDestinationRule",
+        "CanonLaw.Stage4.JuridicPatrimony.PrivateDestinationRule",
+        "CanonLaw.Stage4.JuridicPatrimony.PrivateItemCoveredByCanon123",
+        "CanonLaw.Stage4.JuridicPatrimony.CoveredItemByCanon123",
+        "CanonLaw.Stage4.JuridicPatrimony.PreservesPrivateAssociationRightsByCanon326p2",
         "CanonLaw.Stage4.JuridicPatrimony.PublicSuccessorByCanon123",
         "CanonLaw.Stage4.JuridicPatrimony.PrivateSuccessorByCanon123",
         "CanonLaw.Stage4.JuridicPatrimony.LawfulExtinctionAllocationByCanon123",
@@ -8339,6 +8370,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.qualified",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.essentialsPresent",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.requiredFormPresent",
         "CanonLaw.Stage4.CollegialAndJuridicActs.validityGround",
         "CanonLaw.Stage4.CollegialAndJuridicActs.InvalidByCanon124",
         "CanonLaw.Stage4.CollegialAndJuridicActs.canon124_missing_qualification_invalid",
@@ -8380,6 +8414,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.CollegialAndJuridicActs.externalRegularity",
         "CanonLaw.Stage4.CollegialAndJuridicActs.PresumedValidByCanon124",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.UnrebuttedPresumptionByCanon124",
         "CanonLaw.Stage4.CollegialAndJuridicActs.canon124_external_correctness_presumes_validity",
         "CanonLaw.Stage4.CollegialAndJuridicActs.canon124_presumption_can_coexist_with_local_invalidity"
       ],
@@ -8416,6 +8451,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.externalForce",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.couldNotResist",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.forceCausedAct",
         "CanonLaw.Stage4.CollegialAndJuridicActs.DeemedNeverPlacedByCanon125",
         "CanonLaw.Stage4.CollegialAndJuridicActs.externally_forced_irresistible_act_deemed_never_placed",
         "CanonLaw.Stage4.CollegialAndJuridicActs.resistance_blocks_this_canon125_route",
@@ -8456,10 +8494,14 @@
       "lean_declarations": [
         "CanonLaw.Stage4.CollegialAndJuridicActs.RescissionSentence",
         "CanonLaw.Stage4.CollegialAndJuridicActs.FearFraudCase",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.GraveUnjustFearCausesAct",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.DeceitCausesAct",
         "CanonLaw.Stage4.CollegialAndJuridicActs.Canon125FearOrFraud",
         "CanonLaw.Stage4.CollegialAndJuridicActs.OtherLaw125Invalidates",
         "CanonLaw.Stage4.CollegialAndJuridicActs.ValidAsToCanon125FearFraud",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.EligibleForJudicialRescissionByCanon125",
         "CanonLaw.Stage4.CollegialAndJuridicActs.Canon125Standing",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.JudicialRescissionSentenceByCanon125",
         "CanonLaw.Stage4.CollegialAndJuridicActs.RescindedByCanon125",
         "CanonLaw.Stage4.CollegialAndJuridicActs.unjust_grave_fear_with_no_other_law_valid_as_to_125",
         "CanonLaw.Stage4.CollegialAndJuridicActs.fraud_with_no_other_law_valid_as_to_125",
@@ -8484,6 +8526,13 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "translation_semantic_discrepancy": {
+        "status": "english_malice_vs_professional_deceit",
+        "source_based_reading": "An act resulting from dolo is the deceit/fraud-caused route.",
+        "english_reading": "Vatican English malice; CLSGBI alternative deceit.",
+        "qualification": "Separate source witnesses; legal classification of actual dolo is case-specific.",
+        "controlling_witness": "Latin"
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -8500,8 +8549,10 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CollegialAndJuridicActs.ErrorActCase",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.CausedByErrorOrIgnorance",
         "CanonLaw.Stage4.CollegialAndJuridicActs.HasErrorOrIgnorance",
         "CanonLaw.Stage4.CollegialAndJuridicActs.OtherLaw126Invalidates",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.SubstantialCauseByCanon126",
         "CanonLaw.Stage4.CollegialAndJuridicActs.InvalidByCanon126",
         "CanonLaw.Stage4.CollegialAndJuridicActs.ValidAsToCanon126",
         "CanonLaw.Stage4.CollegialAndJuridicActs.RescissoryActionPossibleBy126",
@@ -8543,10 +8594,17 @@
       "lean_module": "CanonLaw.Stage4.RequiredConsultation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.RequiredConsultation.GroupConsultRequirement",
+        "CanonLaw.Stage4.RequiredConsultation.AlternateCounselLawApplies",
+        "CanonLaw.Stage4.RequiredConsultation.MustConvokeAccordingCanon166For127",
         "CanonLaw.Stage4.RequiredConsultation.GroupConsultCase",
         "CanonLaw.Stage4.RequiredConsultation.ConvokedAccordingCanon166For127",
+        "CanonLaw.Stage4.RequiredConsultation.ConvocationCompliesByCanon127p1",
         "CanonLaw.Stage4.RequiredConsultation.AlternateCounselConvocation",
         "CanonLaw.Stage4.RequiredConsultation.GroupValidityConditionByCanon127p1",
+        "CanonLaw.Stage4.RequiredConsultation.SuperiorExcludedFromConsentVoteByCanon127p1",
+        "CanonLaw.Stage4.RequiredConsultation.SuperiorVotingCompliesWithCanon127p1Interpretation",
+        "CanonLaw.Stage4.RequiredConsultation.superior_not_counted_as_consent_voter",
         "CanonLaw.Stage4.RequiredConsultation.half_of_attendees_cannot_supply_group_consent",
         "CanonLaw.Stage4.RequiredConsultation.group_counsel_requires_every_member_be_asked"
       ],
@@ -8619,7 +8677,10 @@
       "lean_module": "CanonLaw.Stage4.RequiredConsultation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.RequiredConsultation.InvalidByCanon127p2i1",
         "CanonLaw.Stage4.RequiredConsultation.IndividualValidityConditionByCanon127p2",
+        "CanonLaw.Stage4.RequiredConsultation.contrary_individual_opinion_invalidates_canon127_route",
+        "CanonLaw.Stage4.RequiredConsultation.missing_individual_request_invalidates_canon127",
         "CanonLaw.Stage4.RequiredConsultation.one_missing_individual_consent_invalidates_canon127_route"
       ],
       "source_provenance": {
@@ -8654,7 +8715,10 @@
       "lean_module": "CanonLaw.Stage4.RequiredConsultation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.RequiredConsultation.InvalidByCanon127p2i2",
         "CanonLaw.Stage4.RequiredConsultation.IndividualValidityConditionByCanon127p2",
+        "CanonLaw.Stage4.RequiredConsultation.PrevailingReasonForDeparture",
+        "CanonLaw.Stage4.RequiredConsultation.failure_to_hear_individual_invalid_by_canon127",
         "CanonLaw.Stage4.RequiredConsultation.CounselRespectedByCanon127p2i2",
         "CanonLaw.Stage4.RequiredConsultation.one_unheard_counsellor_invalidates_canon127_route",
         "CanonLaw.Stage4.RequiredConsultation.unanimous_opposition_needs_overriding_reason_to_respect_counsel"
@@ -8724,6 +8788,11 @@
       "lean_declarations": [
         "CanonLaw.Stage4.RequiredConsultation.ConsultationDutyCase",
         "CanonLaw.Stage4.RequiredConsultation.GroupConsultationDutyCase",
+        "CanonLaw.Stage4.RequiredConsultation.IndividualOpinionDutyByCanon127p3",
+        "CanonLaw.Stage4.RequiredConsultation.IndividualSecrecyDutyByCanon127p3",
+        "CanonLaw.Stage4.RequiredConsultation.GroupOpinionDutyByCanon127p3",
+        "CanonLaw.Stage4.RequiredConsultation.GroupSecrecyDutyByCanon127p3",
+        "CanonLaw.Stage4.RequiredConsultation.MayInsistGroupByCanon127p3",
         "CanonLaw.Stage4.RequiredConsultation.IndividualDutySatisfiedByCanon127p3",
         "CanonLaw.Stage4.RequiredConsultation.GroupDutySatisfiedByCanon127p3",
         "CanonLaw.Stage4.RequiredConsultation.MayInsistByCanon127p3",
@@ -8762,8 +8831,11 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CollegialAndJuridicActs.DamageActKind",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.JuridicReparationReading",
         "CanonLaw.Stage4.CollegialAndJuridicActs.DamageCase",
         "CanonLaw.Stage4.CollegialAndJuridicActs.ReparationDutyByCanon128",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.ReparationDutySatisfiedByCanon128",
+        "CanonLaw.Stage4.CollegialAndJuridicActs.juridic_damage_requires_reparation_with_fault",
         "CanonLaw.Stage4.CollegialAndJuridicActs.juridic_damage_requires_reparation_without_fault_premise",
         "CanonLaw.Stage4.CollegialAndJuridicActs.negligent_other_act_requires_reparation",
         "CanonLaw.Stage4.CollegialAndJuridicActs.repair_duty_requires_this_act_to_cause_damage",
@@ -8787,6 +8859,13 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "translation_semantic_discrepancy": {
+        "status": "english_terms_of_fault_differ",
+        "source_based_reading": "Dolo or culpa as legal classifications tied to the same identified act and actor.",
+        "english_reading": "Vatican English malice or negligence; CLSGBI deceitful or culpable.",
+        "qualification": "The Latin categories retain legal scope; alternate translation is independent evidence.",
+        "controlling_witness": "Latin"
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -8797,11 +8876,12 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_plural_eligible_subjects",
       "lean_module": "CanonLaw.Stage4.GovernanceSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.GovernanceSubjects.GovernanceSubjectCase",
         "CanonLaw.Stage4.GovernanceSubjects.OrdainedGovernanceCase",
         "CanonLaw.Stage4.GovernanceSubjects.QualifiedForGovernanceByCanon129p1",
         "CanonLaw.Stage4.GovernanceSubjects.ordained_person_needs_continuing_orders_and_law"
@@ -8820,8 +8900,8 @@
           "end": 530,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_plural_eligible_subjects"
       },
       "source_correction_id": "WEB-129-P1",
       "latin_text": "Potestatis regiminis, quae quidem ex divina institutione est in Ecclesia et etiam potestas iurisdictionis vocatur, ad normam praescriptorum iuris, habiles sunt qui ordine sacro sunt insigniti.",
@@ -8878,6 +8958,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.GovernanceSubjects.GovernanceSubjectCase",
         "CanonLaw.Stage4.GovernanceSubjects.MayCooperateByCanon129p2",
+        "CanonLaw.Stage4.GovernanceSubjects.ActualLawfulCooperationByCanon129p2",
         "CanonLaw.Stage4.GovernanceSubjects.lay_cooperation_needs_legal_permission",
         "CanonLaw.Stage4.GovernanceSubjects.baptized_lay_member_with_permission_may_cooperate"
       ],
@@ -8951,6 +9032,8 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.GovernancePowerRules.PowerOriginCase",
+        "CanonLaw.Stage4.GovernancePowerRules.DelegatedOriginCase",
+        "CanonLaw.Stage4.GovernancePowerRules.HoldsOrdinaryPowerByCanon131p1",
         "CanonLaw.Stage4.GovernancePowerRules.OrdinaryByCanon131p1",
         "CanonLaw.Stage4.GovernancePowerRules.DelegatedByCanon131p1",
         "CanonLaw.Stage4.GovernancePowerRules.ordinary_power_needs_office_and_law"
@@ -9023,7 +9106,10 @@
       "lean_module": "CanonLaw.Stage4.GovernancePowerRules",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.GovernancePowerRules.DelegationClaimCase",
+        "CanonLaw.Stage4.GovernancePowerRules.BearsDelegationProofBurdenByCanon131p3",
         "CanonLaw.Stage4.GovernancePowerRules.DelegationBurdenMetByCanon131p3",
+        "CanonLaw.Stage4.GovernancePowerRules.DelegationBurdenUnmetByCanon131p3",
         "CanonLaw.Stage4.GovernancePowerRules.bare_delegation_claim_does_not_meet_burden"
       ],
       "source_provenance": {
@@ -9058,7 +9144,8 @@
       "lean_module": "CanonLaw.Stage4.GovernancePowerRules",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.GovernancePowerRules.HabitualFacultyCase",
+        "CanonLaw.Stage4.GovernancePowerRules.HabitualFacultyGrant",
+        "CanonLaw.Stage4.GovernancePowerRules.MeetsDelegatedExecutionGroundByCanon132p1",
         "CanonLaw.Stage4.GovernancePowerRules.GovernedAsDelegatedByCanon132p1",
         "CanonLaw.Stage4.GovernancePowerRules.canon132p1_habitual_faculty_uses_delegated_execution_ground"
       ],
@@ -9094,6 +9181,8 @@
       "lean_module": "CanonLaw.Stage4.GovernancePowerRules",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.GovernancePowerRules.HabitualFacultyCase",
+        "CanonLaw.Stage4.GovernancePowerRules.SurvivesAuthorityExpiryByCanon132p2",
         "CanonLaw.Stage4.GovernancePowerRules.TransfersToSuccessorByCanon132p2",
         "CanonLaw.Stage4.GovernancePowerRules.begun_exercise_does_not_defeat_successor_transfer",
         "CanonLaw.Stage4.GovernancePowerRules.personal_qualification_blocks_default_faculty_transfer"
@@ -9132,6 +9221,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.GovernancePowerRules.MandateExecutionCase",
         "CanonLaw.Stage4.GovernancePowerRules.NoDelegatedActByCanon133p1",
+        "CanonLaw.Stage4.GovernancePowerRules.WithinIdentifiedScopeByCanon133p1",
         "CanonLaw.Stage4.GovernancePowerRules.outside_person_scope_produces_no_delegated_act",
         "CanonLaw.Stage4.GovernancePowerRules.matter_or_person_excess_blocks_existing_delegated_ground"
       ],
@@ -9162,12 +9252,13 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.GovernancePowerRules",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.GovernancePowerRules.MannerAloneExceedsByCanon133p2",
+        "CanonLaw.Stage4.GovernancePowerRules.DifferentMannerDoesNotExceedByCanon133p2",
         "CanonLaw.Stage4.GovernancePowerRules.different_nonvalidity_manner_does_not_exceed_mandate",
         "CanonLaw.Stage4.GovernancePowerRules.wrong_validity_manner_exceeds_mandate"
       ],
@@ -9185,8 +9276,46 @@
           "end": 2014,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-133-P2",
+      "latin_text": "Fines sui mandati excedere non intellegitur delegatus qui alio modo ac in mandato determinatur, ea peragit ad quae delegatus est, nisi modus ab ipso delegante ad validitatem fuerit praescriptus.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 50,
+        "page_text_sha256": "98fbe8b478455abda50eef1bc58ea1c081449785176a1d531c09b94053297dd7",
+        "start": 1650,
+        "end": 1844,
+        "clause_text_sha256": "44b6941f5dc907e970951acd47b54e265a4c0470bb7d9bda61d75ca0dbff0f64"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-133-P2",
+        "archive_latin_text": "Fines sui mandati excercere non intellegitur delegatus qui aliomodo ac in mandato determinatur, ea peragit ad quae delegatus est, nisi modus ab ipso delegante ad validitatem fuerit praescriptus.",
+        "archive_observed": "excercere non intellegitur delegatus qui aliomodo",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 41053,
+          "end": 41357,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "excedere non intellegitur delegatus qui alio modo",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 20, PDF page index 50",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Fines sui mandati excedere non intellegitur delegatus qui alio modo ac in mandato determinatur, ea peragit ad quae delegatus est, nisi modus ab ipso delegante ad validitatem fuerit praescriptus.",
+        "corroboration": [],
+        "review_limit": "Coordinator rendered locked AAS PDF p50; visual print reading confirms the correction. Same pinned Latin HTML source hash and stable clause identity are preserved. This does not certify the physical printed edition or law-in-force status. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -9275,6 +9404,8 @@
       "lean_module": "CanonLaw.Stage4.OrdinaryRoles",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OrdinaryRoles.BishopNamedExecutiveMatterByCanon134p3",
+        "CanonLaw.Stage4.OrdinaryRoles.SpecialMandateForBishopNamedActByCanon134p3",
         "CanonLaw.Stage4.OrdinaryRoles.BishopNamedExecutivePowerByCanon134p3",
         "CanonLaw.Stage4.OrdinaryRoles.vicar_without_special_mandate_has_no_canon134p3_route",
         "CanonLaw.Stage4.OrdinaryRoles.bishop_named_mandate_is_specific_to_act"
@@ -9308,11 +9439,12 @@
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
       "english_language_status": "language_unverified",
-      "lean_module": "CanonLaw.Stage4.ExecutivePrescriptObservance",
+      "lean_module": "CanonLaw.Stage4.GovernancePowerKinds",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.governance_power_is_legislative_executive_or_judicial",
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.legislative_and_judicial_powers_are_distinct"
+        "CanonLaw.Stage4.Governance.PowerKind",
+        "CanonLaw.Stage4.GovernancePowerKinds.governance_power_is_legislative_executive_or_judicial",
+        "CanonLaw.Stage4.GovernancePowerKinds.legislative_and_judicial_powers_are_distinct"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -9343,14 +9475,18 @@
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
       "english_language_status": "language_unverified",
-      "lean_module": "CanonLaw.Stage4.ExecutivePrescriptObservance",
+      "lean_module": "CanonLaw.Stage4.GovernancePowerKinds",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.LegislativeExerciseCase",
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.ExpressDelegationExceptionByCanon135p2",
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.InvalidLegislativeExerciseByCanon135p2",
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.lower_legislator_without_express_law_cannot_delegate_validly",
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.higher_law_conflict_invalidates_lower_legislative_act"
+        "CanonLaw.Stage4.GovernancePowerKinds.LegislativeExerciseCase",
+        "CanonLaw.Stage4.GovernancePowerKinds.LegislativeDelegationCase",
+        "CanonLaw.Stage4.GovernancePowerKinds.LegislativeMannerDutyByCanon135p2",
+        "CanonLaw.Stage4.GovernancePowerKinds.LegislativeMannerCompliesByCanon135p2",
+        "CanonLaw.Stage4.GovernancePowerKinds.InvalidLegislativeDelegationByCanon135p2",
+        "CanonLaw.Stage4.GovernancePowerKinds.ExpressDelegationExceptionByCanon135p2",
+        "CanonLaw.Stage4.GovernancePowerKinds.InvalidLegislativeExerciseByCanon135p2",
+        "CanonLaw.Stage4.GovernancePowerKinds.lower_legislator_without_express_law_cannot_delegate_validly",
+        "CanonLaw.Stage4.GovernancePowerKinds.higher_law_conflict_invalidates_lower_legislative_act"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -9381,13 +9517,19 @@
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
       "english_language_status": "language_unverified",
-      "lean_module": "CanonLaw.Stage4.ExecutivePrescriptObservance",
+      "lean_module": "CanonLaw.Stage4.GovernancePowerKinds",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.JudicialExerciseCase",
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.InvalidJudicialExerciseByCanon135p3",
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.nonpreparatory_judicial_delegation_is_invalid",
-        "CanonLaw.Stage4.ExecutivePrescriptObservance.preparatory_delegation_avoids_this_judicial_bar"
+        "CanonLaw.Stage4.GovernancePowerKinds.JudicialExerciseCase",
+        "CanonLaw.Stage4.GovernancePowerKinds.JudicialPowerHolder",
+        "CanonLaw.Stage4.GovernancePowerKinds.JudicialMannerDutyByCanon135p3",
+        "CanonLaw.Stage4.GovernancePowerKinds.JudicialMannerCompliesByCanon135p3",
+        "CanonLaw.Stage4.GovernancePowerKinds.JudicialDelegationCase",
+        "CanonLaw.Stage4.GovernancePowerKinds.JudicialDecisionKind",
+        "CanonLaw.Stage4.GovernancePowerKinds.WithinPreparatoryDelegationLimitByCanon135p3",
+        "CanonLaw.Stage4.GovernancePowerKinds.NonpreparatoryJudicialDelegationByCanon135p3",
+        "CanonLaw.Stage4.GovernancePowerKinds.nonpreparatory_judicial_delegation_is_excluded",
+        "CanonLaw.Stage4.GovernancePowerKinds.preparatory_delegation_avoids_this_judicial_bar"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -9425,6 +9567,14 @@
         "CanonLaw.Stage4.ExecutivePrescriptObservance.FollowingCanon.number",
         "CanonLaw.Stage4.ExecutivePrescriptObservance.ExecutiveObservanceCase",
         "CanonLaw.Stage4.ExecutivePrescriptObservance.ObservanceDutyByCanon135p4",
+        "CanonLaw.Stage4.ExecutivePrescriptObservance.ObservanceCompliesByCanon135p4",
+        "CanonLaw.Stage4.ExecutivePrescriptObservance.supplied_power_observance_requires_same_forum",
+        "CanonLaw.Stage4.ExecutivePrescriptObservance.delegation_observance_requires_canon137_route",
+        "CanonLaw.Stage4.ExecutivePrescriptObservance.concurrent_observance_requires_canon139_retention",
+        "CanonLaw.Stage4.ExecutivePrescriptObservance.multiple_observance_requires_canon140_style",
+        "CanonLaw.Stage4.ExecutivePrescriptObservance.successive_observance_requires_canon141_priority",
+        "CanonLaw.Stage4.ExecutivePrescriptObservance.delegated_observance_requires_canon142_continuance_or_exception",
+        "CanonLaw.Stage4.ExecutivePrescriptObservance.ordinary_observance_requires_canon143_continuance",
         "CanonLaw.Stage4.ExecutivePrescriptObservance.following_executive_canons_are_exactly_136_through_144",
         "CanonLaw.Stage4.ExecutivePrescriptObservance.territorial_observance_requires_canon136_power_route",
         "CanonLaw.Stage4.ExecutivePrescriptObservance.interpretation_observance_requires_granted_power"
@@ -9456,13 +9606,14 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.ExecutiveTerritorialScope",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ExecutiveTerritorialScope.ExecutivePurpose",
         "CanonLaw.Stage4.ExecutiveTerritorialScope.ExecutiveTerritoryCase",
+        "CanonLaw.Stage4.ExecutiveTerritorialScope.SameTerritorialBindingCaseByCanon136",
         "CanonLaw.Stage4.ExecutiveTerritorialScope.SubjectRouteByCanon136",
         "CanonLaw.Stage4.ExecutiveTerritorialScope.TravelerRouteByCanon136",
         "CanonLaw.Stage4.ExecutiveTerritorialScope.MayExerciseExecutivePowerByCanon136",
@@ -9484,8 +9635,46 @@
           "end": 4196,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-136-MAIN",
+      "latin_text": "Potestatem exsecutivam aliquis, licet extra territorium exsistens, exercere valet in subditos, etiam a territorio absentes, nisi aliud ex rei natura aut ex iuris praescripto constet; in peregrinos in territorio actu degentes, si agatur de favoribus concedendis aut de exsecutioni mandandis sive legibus universalibus sive legibus particularibus, quibus ipsi ad normam can. 13, § 2, n. 2 tenentur.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 51,
+        "page_text_sha256": "08cffceb86f2b203211b6f9d64f4a8f114f770c94c19af889d336197d3f6fde8",
+        "start": 1692,
+        "end": 2088,
+        "clause_text_sha256": "2c3923fd8d32d56f7401ce3941916b3b32a2617a7c5d101489488802da3076cc"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-136-MAIN",
+        "archive_latin_text": "Potestatem exsecutivam aliquis, licet extra territorium exsistens, exercere valet in subditos, etiam a territorio absentes, nisi aliud ex rei natura aut ex iuris praescripto constet; in peregrinos in territorio actu degentes, si agatur defavoribus concedendis aut de exsecutioni mandandis sive legibus universalibus sive legibus particularibus, quibus ipsi ad normam can. 13, § 2, n. 2 tenentur.",
+        "archive_observed": "defavoribus",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 42999,
+          "end": 43406,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "de favoribus",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 21, PDF page index 51",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Potestatem exsecutivam aliquis, licet extra territorium exsistens, exercere valet in subditos, etiam a territorio absentes, nisi aliud ex rei natura aut ex iuris praescripto constet; in peregrinos in territorio actu degentes, si agatur de favoribus concedendis aut de exsecutioni mandandis sive legibus universalibus sive legibus particularibus, quibus ipsi ad normam can. 13, § 2, n. 2 tenentur.",
+        "corroboration": [],
+        "review_limit": "Coordinator rendered locked AAS PDF p51; visual reading confirms de favoribus. Same pinned Latin HTML source hash and stable clause identity are preserved. This does not certify the physical printed edition or law-in-force status. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -9505,7 +9694,9 @@
         "CanonLaw.Stage4.ExecutiveSubdelegation.GrantScope",
         "CanonLaw.Stage4.ExecutiveSubdelegation.GrantScope.covers",
         "CanonLaw.Stage4.ExecutiveSubdelegation.ScopeWithin",
-        "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase",
+        "CanonLaw.Stage4.ExecutiveSubdelegation.OrdinaryExecutiveDelegationCase",
+        "CanonLaw.Stage4.ExecutiveSubdelegation.OrdinaryDelegationScopeByCanon137p1",
+        "CanonLaw.Stage4.ExecutiveSubdelegation.OrdinaryDelegationLawExceptionByCanon137p1",
         "CanonLaw.Stage4.ExecutiveSubdelegation.OrdinaryDelegationRouteByCanon137p1",
         "CanonLaw.Stage4.ExecutiveSubdelegation.ordinary_executive_power_can_delegate_single_or_all_cases",
         "CanonLaw.Stage4.ExecutiveSubdelegation.express_law_exception_blocks_ordinary_delegation_default"
@@ -9542,6 +9733,8 @@
       "lean_module": "CanonLaw.Stage4.ExecutiveSubdelegation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase",
+        "CanonLaw.Stage4.ExecutiveSubdelegation.SubdelegationPreservesGrantedScope",
         "CanonLaw.Stage4.ExecutiveSubdelegation.ApostolicSubdelegationByCanon137p2",
         "CanonLaw.Stage4.ExecutiveSubdelegation.personal_selection_blocks_apostolic_subdelegation",
         "CanonLaw.Stage4.ExecutiveSubdelegation.overbroad_subdelegation_is_not_authorized"
@@ -9578,6 +9771,7 @@
       "lean_module": "CanonLaw.Stage4.ExecutiveSubdelegation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.expressPermissionFromOriginalGrantor",
         "CanonLaw.Stage4.ExecutiveSubdelegation.OtherOrdinarySubdelegationByCanon137p3",
         "CanonLaw.Stage4.ExecutiveSubdelegation.all_cases_from_other_ordinary_permits_only_single_case_by_default",
         "CanonLaw.Stage4.ExecutiveSubdelegation.determined_scope_needs_express_subdelegation_grant"
@@ -9614,6 +9808,9 @@
       "lean_module": "CanonLaw.Stage4.ExecutiveSubdelegation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantLineage",
+        "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.alreadySubdelegated",
+        "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.expressPermissionForFurtherSubdelegation",
         "CanonLaw.Stage4.ExecutiveSubdelegation.FurtherSubdelegationByCanon137p4",
         "CanonLaw.Stage4.ExecutiveSubdelegation.no_express_permission_blocks_second_subdelegation"
       ],
@@ -9649,6 +9846,7 @@
       "lean_module": "CanonLaw.Stage4.ExecutivePowerInterpretation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ExecutivePowerInterpretation.ExecutiveInterpretationTitle",
         "CanonLaw.Stage4.ExecutivePowerInterpretation.ExecutiveInterpretationCase",
         "CanonLaw.Stage4.ExecutivePowerInterpretation.ReadingWidth",
         "CanonLaw.Stage4.ExecutivePowerInterpretation.WidthByCanon138",
@@ -9692,6 +9890,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.ConcurrentAuthorityCase",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.ConcurrentPowerOrigin",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.SuspensionExceptionByCanon139p1",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.OtherAuthorityRetainsPowerByCanon139p1",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.petition_to_higher_authority_does_not_itself_suspend_other",
@@ -9729,7 +9928,11 @@
       "lean_module": "CanonLaw.Stage4.ConcurrentExecutiveAuthority",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.GraveAndUrgentCauseByCanon139p2",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.LowerMayEngageByCanon139p2",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.ActualLowerEngagementByCanon139p2",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.LowerEngagementCompliesByCanon139p2",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.LowerNoticeDutyByCanon139p2",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.LowerNoticeDutyMetByCanon139p2",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.lower_engagement_without_grave_urgent_cause_violates_canon139",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.competent_power_can_persist_while_lower_engagement_is_barred"
@@ -9803,7 +10006,14 @@
       "lean_module": "CanonLaw.Stage4.ConcurrentExecutiveAuthority",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.CollegialDelegatesCase",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.CollegialMatterKind",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.MandateChangesCollegialRuleByCanon140p2",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.CollegialRuleByCanon140p2",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.MeetingRepresentsAllDelegatesByCanon140p2",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.Canon119ProcedureCompliesByCanon140p2",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.CollegialMandateAlternativeCompliesByCanon140p2",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.CollegialRuleCompliesByCanon140p2",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.collegial_delegates_without_mandate_exception_need_canon119_decision",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.IdentifiedCollegialDecisionByCanon140p2",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.identified_collegial_outcome_under_unaltered_mandate_uses_canon119"
@@ -9842,6 +10052,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.DelegationStyle",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.PresumedStyleByCanon140p3",
+        "CanonLaw.Stage4.ConcurrentExecutiveAuthority.ApplicableDelegationStyleByCanon140p3",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.PresumptionAvailableByCanon140p3",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.silent_grant_presumes_in_solidum",
         "CanonLaw.Stage4.ConcurrentExecutiveAuthority.explicit_collegial_grant_displaces_in_solidum_presumption"
@@ -9880,11 +10091,14 @@
       "lean_declarations": [
         "CanonLaw.Stage4.Governance.SuccessiveGrant",
         "CanonLaw.Stage4.Governance.unrevokedAt",
+        "CanonLaw.Stage4.Governance.eligibleAtCanon141",
+        "CanonLaw.Stage4.Governance.ResponsibleDelegateDutyByCanon141",
         "CanonLaw.Stage4.Governance.SuccessiveDelegations",
         "CanonLaw.Stage4.Governance.firstUnrevoked?",
         "CanonLaw.Stage4.Governance.responsibleDelegate?",
         "CanonLaw.Stage4.Governance.first_unrevoked_is_active",
         "CanonLaw.Stage4.Governance.first_unrevoked_is_listed",
+        "CanonLaw.Stage4.Governance.first_unrevoked_is_earliest_eligible",
         "CanonLaw.Stage4.Governance.chosen_delegate_has_same_affair_and_unrevoked_mandate",
         "CanonLaw.Stage4.Governance.earlier_unrevoked_mandate_has_priority",
         "CanonLaw.Stage4.Governance.revoked_earlier_mandate_yields_to_later",
@@ -9923,6 +10137,13 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.DelegatedPowerCessation.DelegationCessationCase",
+        "CanonLaw.Stage4.DelegatedPowerCessation.CompletedByCanon142p1",
+        "CanonLaw.Stage4.DelegatedPowerCessation.TermElapsedByCanon142p1",
+        "CanonLaw.Stage4.DelegatedPowerCessation.CasesExhaustedByCanon142p1",
+        "CanonLaw.Stage4.DelegatedPowerCessation.PurposeCeasedByCanon142p1",
+        "CanonLaw.Stage4.DelegatedPowerCessation.DirectRevocationByCanon142p1",
+        "CanonLaw.Stage4.DelegatedPowerCessation.AcceptedResignationByCanon142p1",
+        "CanonLaw.Stage4.DelegatedPowerCessation.GrantorExpiryWithClauseByCanon142p1",
         "CanonLaw.Stage4.DelegatedPowerCessation.CeasedByCanon142p1",
         "CanonLaw.Stage4.DelegatedPowerCessation.grantor_expiry_alone_does_not_end_delegation"
       ],
@@ -9953,12 +10174,13 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.DelegatedPowerCessation",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.DelegatedPowerCessation.LateInternalActCase",
+        "CanonLaw.Stage4.DelegatedPowerCessation.OtherCessationExcludedByCanon142p2",
         "CanonLaw.Stage4.DelegatedPowerCessation.ValidByCanon142p2",
         "CanonLaw.Stage4.DelegatedPowerCessation.inadvertent_internal_forum_act_remains_valid_after_expiry",
         "CanonLaw.Stage4.DelegatedPowerCessation.knowingly_late_act_has_no_canon142_exception"
@@ -9977,8 +10199,46 @@
           "end": 7092,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-142-P2",
+      "latin_text": "Actus tamen ex potestate delegata, quae exercetur pro solo foro interno, per inadvertentiam positus, elapso concessionis tempore, validus est.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 52,
+        "page_text_sha256": "3c2d87353de702ffa4fc1f3f6164dc7719b0c8821d2d23d5d6bdc79d86508300",
+        "start": 1873,
+        "end": 2015,
+        "clause_text_sha256": "f2ed76168cda18af0c3e8c24ca41740b8b84756e43389dcf1f44d98862116b66"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-142-P2",
+        "archive_latin_text": "Actus tamen ex potestate delegate, quae exercetur pro solo foro interno, per inadvertentiam positus, elapso concessionis tempore, validus est.",
+        "archive_observed": "delegate",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 45339,
+          "end": 45850,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "delegata",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 22, PDF page index 52",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Actus tamen ex potestate delegata, quae exercetur pro solo foro interno, per inadvertentiam positus, elapso concessionis tempore, validus est.",
+        "corroboration": [],
+        "review_limit": "Coordinator rendered locked AAS PDF p52; visual reading confirms the ablative delegata. Same pinned Latin HTML source hash and stable clause identity are preserved. This does not certify the physical printed edition or law-in-force status. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,

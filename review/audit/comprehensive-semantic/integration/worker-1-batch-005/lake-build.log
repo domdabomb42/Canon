@@ -1,0 +1,560 @@
+⚠ [1775/1991] Replayed CanonLaw.Proofs.LocalInteractions
+warning: CanonLaw/Proofs/LocalInteractions.lean:33:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1777/1991] Replayed CanonLaw.Review.BooksIIVII
+warning: CanonLaw/Review/BooksIIVII.lean:105:30: Variable name `permission` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _permission
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Review/BooksIIVII.lean:111:19: Variable name `existsFact` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _existsFact
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [1856/1991] Built CanonLaw.Stage4.ExpressInvalidity (2.9s)
+✔ [1857/1991] Built CanonLaw.Stage4.Governance (4.0s)
+✔ [1858/1991] Built CanonLaw.Stage4.CollegialAndJuridicActs (4.0s)
+✔ [1859/1991] Built CanonLaw.Stage4.TemporalLawNorms (4.0s)
+✔ [1860/1991] Built CanonLaw.Stage4.CodeTransition (4.1s)
+✔ [1861/1991] Built CanonLaw.Stage4.SubjectAndRepresentation (5.3s)
+✔ [1862/1991] Built CanonLaw.Stage4.JuridicContinuance (5.3s)
+✔ [1863/1991] Built CanonLaw.Stage4.DiocesanArchives (5.0s)
+✔ [1864/1991] Built CanonLaw.Stage4.GovernancePowerRules (6.1s)
+✔ [1865/1991] Built CanonLaw.Stage4.Offices (6.5s)
+✔ [1866/1991] Built CanonLaw.Stage4.DelegatedPowerCessation (6.5s)
+✔ [1867/1991] Built CanonLaw.Stage4.AdministrativeActs (6.6s)
+✔ [1868/1991] Built CanonLaw.Stage4.CustomRevocation (7.5s)
+✔ [1869/1991] Built CanonLaw.Stage4.CustomFormation (7.6s)
+✔ [1870/1991] Built CanonLaw.Stage4.ParticularChurches (8.4s)
+✔ [1871/1991] Built CanonLaw.Stage4.CollegialVoting (8.4s)
+✔ [1872/1991] Built CanonLaw.Stage4.LawPromulgationAndForce (8.4s)
+✔ [1873/1991] Built CanonLaw.Stage4.CodeScope (6.9s)
+✔ [1874/1991] Built CanonLaw.Stage4.SacramentalFoundations (8.7s)
+✔ [1875/1991] Built CanonLaw.Stage4.JuridicPatrimony (7.5s)
+✔ [1876/1991] Built CanonLaw.Stage4.OrdinaryRoles (5.1s)
+✔ [1877/1991] Built CanonLaw.Stage4.ExecutiveSubdelegation (5.2s)
+✔ [1878/1991] Built CanonLaw.Stage4.OfficeCompatibilityAndVacancy (5.9s)
+✔ [1879/1991] Built CanonLaw.Stage4.OfficeContinuity (6.6s)
+✔ [1880/1991] Built CanonLaw.Stage4.SubstitutedOfficeProvision (6.6s)
+✔ [1881/1991] Built CanonLaw.Stage4.SimpleOfficeNorms (6.7s)
+✔ [1882/1991] Built CanonLaw.Stage4.CanonicalOfficeProvision (5.0s)
+✔ [1883/1991] Built CanonLaw.Stage4.RescriptPriorityAndRecourse (5.4s)
+✔ [1884/1991] Built CanonLaw.Stage4.OfficeAuthorityAndPossession (7.5s)
+✔ [1885/1991] Built CanonLaw.Stage4.TeachingAuthority (7.6s)
+✔ [1886/1991] Built CanonLaw.Stage4.RescriptDenialHistory (5.6s)
+✔ [1887/1991] Built CanonLaw.Stage4.DispensationAuthorityAndLimits (5.5s)
+✔ [1888/1991] Built CanonLaw.Stage4.RescriptRequestTruth (5.8s)
+✔ [1889/1991] Built CanonLaw.Stage4.AdministrativeExecution (5.6s)
+✔ [1890/1991] Built CanonLaw.Stage4.AdministrativeDerogation (7.4s)
+✔ [1891/1991] Built CanonLaw.Stage4.ValidityConditionWording (4.4s)
+✔ [1892/1991] Built CanonLaw.Stage4.RescriptForumAndCrossReference (4.7s)
+✔ [1893/1991] Built CanonLaw.Stage4.PrivilegeGrantAndPossession (7.3s)
+✔ [1894/1991] Built CanonLaw.Stage4.AdministrativeWriting (4.0s)
+✔ [1895/1991] Built CanonLaw.Stage4.PrivilegeCessation (6.7s)
+✔ [1896/1991] Built CanonLaw.Stage4.RequiredConsultation (6.7s)
+✔ [1897/1991] Built CanonLaw.Stage4.ElectionProclamation (6.3s)
+✔ [1898/1991] Built CanonLaw.Stage4.DecreesAndPrecepts (10s)
+✔ [1899/1991] Built CanonLaw.Stage4.RescriptExtensions (10s)
+✔ [1900/1991] Built CanonLaw.Stage4.AuthenticInterpretation (9.0s)
+✔ [1901/1991] Built CanonLaw.Stage4.LawSuccessionAndReception (9.9s)
+✔ [1902/1991] Built CanonLaw.Stage4.TerritorialLawScope (10s)
+✔ [1903/1991] Built CanonLaw.Stage4.GeneralDecreesAndInstructions (11s)
+✔ [1904/1991] Built CanonLaw.Stage4.ParochialMinistry (11s)
+✔ [1905/1991] Built CanonLaw.Stage4.ConsecratedLife (12s)
+✔ [1906/1991] Built CanonLaw.Stage4.DoubtAndIgnorance (4.7s)
+✔ [1907/1991] Built CanonLaw.Stage4.EpiscopalGovernance (12s)
+✔ [1908/1991] Built CanonLaw.Stage4.HolyOrders (11s)
+✔ [1909/1991] Built CanonLaw.Stage4.BaptismAndConfirmation (11s)
+✔ [1910/1991] Built CanonLaw.Stage4.ExecutivePowerInterpretation (4.4s)
+✔ [1911/1991] Built CanonLaw.Stage4.RegionalAndDiocesanCouncils (13s)
+✔ [1912/1991] Built CanonLaw.Stage4.JuridicDivision (8.3s)
+✔ [1913/1991] Built CanonLaw.Stage4.Eucharist (10s)
+✔ [1914/1991] Built CanonLaw.Stage4.OrdinaryPowerContinuity (5.3s)
+✔ [1915/1991] Built CanonLaw.Stage4.OfficeResignationProcedure (5.3s)
+✔ [1916/1991] Built CanonLaw.Stage4.GovernancePowerKinds (5.7s)
+✔ [1917/1991] Built CanonLaw.Stage4.ConcurrentExecutiveAuthority (6.2s)
+✔ [1918/1991] Built CanonLaw.Stage4.TemporalGoods (8.9s)
+✔ [1919/1991] Built CanonLaw.Stage4.OfficeSuitability (4.6s)
+✔ [1920/1991] Built CanonLaw.Stage4.DispensationCompetence (5.2s)
+✔ [1921/1991] Built CanonLaw.Stage4.DispensationClericalGuard (4.0s)
+✔ [1922/1991] Built CanonLaw.Stage4.DispensationCause (5.3s)
+✔ [1923/1991] Built CanonLaw.Stage4.OfficeNoticeAndEmeritus (6.0s)
+✔ [1924/1991] Built CanonLaw.Stage4.DispensationTerritory (5.4s)
+✔ [1925/1991] Built CanonLaw.Stage4.DecreeScopeAndPriority (4.7s)
+✔ [1926/1991] Built CanonLaw.Stage4.PresentationAndElectionTime (9.0s)
+✔ [1927/1991] Built CanonLaw.Stage4.DecreeInvestigation (5.5s)
+✔ [1928/1991] Built CanonLaw.Stage4.EducationAndPublication (8.3s)
+✔ [1929/1991] Built CanonLaw.Stage4.DecreeEffectAndNotice (5.9s)
+✔ [1930/1991] Built CanonLaw.Stage4.AdministrativeIssuance (8.3s)
+✔ [1931/1991] Built CanonLaw.Stage4.AdministrativeRevocation (8.2s)
+✔ [1932/1991] Built CanonLaw.Stage4.PrivilegeDestruction (8.4s)
+✔ [1933/1991] Built CanonLaw.Stage4.LawInterpretiveMethods (8.1s)
+✔ [1934/1991] Built CanonLaw.Stage4.InstituteGeneralNorms (9.1s)
+✔ [1935/1991] Built CanonLaw.Stage4.SuppliedExecutivePower (6.3s)
+✔ [1936/1991] Built CanonLaw.Stage4.ReligiousSeparation (9.6s)
+✔ [1937/1991] Built CanonLaw.Stage4.PenanceAndAnointing (9.4s)
+✔ [1938/1991] Built CanonLaw.Stage4.WorshipAndSacredPlaces (10s)
+✔ [1939/1991] Built CanonLaw.Stage5.LegislativeApplicability (10s)
+✔ [1940/1991] Built CanonLaw.Stage4.GovernanceSubjects (9.9s)
+✔ [1941/1991] Built CanonLaw.Stage4.ElectionConfirmation (6.6s)
+✔ [1942/1991] Built CanonLaw.Stage4.ExecutiveTerritorialScope (8.9s)
+✔ [1943/1991] Built CanonLaw.Stage4.ReligiousFormationAndProfession (11s)
+✔ [1944/1991] Built CanonLaw.Stage4.DiocesanCouncilsAndFinance (10.0s)
+✔ [1945/1991] Built CanonLaw.BookV.All (10s)
+✔ [1946/1991] Built CanonLaw.Stage4.EcclesiasticalAdministration (9.6s)
+✔ [1947/1991] Built CanonLaw.Stage4.OfficeTransfer (7.9s)
+✔ [1948/1991] Built CanonLaw.Stage4.OfficeRemoval (9.2s)
+✔ [1949/1991] Built CanonLaw.Stage4.DecreeNotificationExceptions (4.3s)
+✔ [1950/1991] Built CanonLaw.Stage4.ReligiousGovernanceAndTransfer (11s)
+✔ [1951/1991] Built CanonLaw.Stage4.ElectionResponse (6.4s)
+✔ [1952/1991] Built CanonLaw.Stage4.PresentationFailure (7.3s)
+✔ [1953/1991] Built CanonLaw.Stage4.DecreeResponseTime (7.1s)
+✔ [1954/1991] Built CanonLaw.Stage4.RescriptDefinitionAndPresentation (7.8s)
+✔ [1955/1991] Built CanonLaw.Stage4.PeopleOfGod (7.3s)
+✔ [1956/1991] Built CanonLaw.Stage4.CustomAsInterpreter (8.0s)
+✔ [1957/1991] Built CanonLaw.Stage4.SuccessiveDispensationCessation (9.1s)
+✔ [1958/1991] Built CanonLaw.Stage4.OfficeLossRoutes (7.6s)
+✔ [1959/1991] Built CanonLaw.Stage4.Alienation (7.9s)
+✔ [1960/1991] Built CanonLaw.Stage4.ExecutivePrescriptObservance (8.4s)
+✔ [1961/1991] Built CanonLaw.Stage4.PostulationProcedure (8.1s)
+✔ [1962/1991] Built CanonLaw.Stage4.GroupPresentationElection (8.2s)
+✔ [1963/1991] Built CanonLaw.Stage4.SecularInstitutesAndSocieties (9.5s)
+⚠ [1964/1991] Built CanonLaw.Stage4.BookIVSubstantive (12s)
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:104:5: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:503:5: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:953:5: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:954:5: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:3176:5: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:4377:5: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:4425:5: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:5334:5: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:5335:5: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [1965/1991] Built CanonLaw.Stage4.FaithfulRights (7.2s)
+✔ [1966/1991] Built CanonLaw.Stage4.Associations (7.3s)
+✔ [1967/1991] Built CanonLaw.Stage4.SupremeAuthority (7.3s)
+✔ [1968/1991] Built CanonLaw.Stage4.PiousFoundations (6.1s)
+✔ [1969/1991] Built CanonLaw.Stage4.GroupPresentationCompromise (5.5s)
+✔ [1970/1991] Built CanonLaw.Stage4.GroupPresentationAlternativeRule (5.5s)
+✔ [1971/1991] Built CanonLaw.Stage4.ClericalIncardination (5.1s)
+⚠ [1972/1991] Built CanonLaw.Stage4.BookVSubstantive (4.7s)
+warning: CanonLaw/Stage4/BookVSubstantive.lean:33:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [BookVTemporalGoodsRegime] at regime
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CanonLaw/Stage4/BookVSubstantive.lean:533:5: Variable name `civil` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _civil
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookVSubstantive.lean:557:5: Variable name `mortis` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _mortis
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [1973/1991] Built CanonLaw.Stage4.GroupPresentationRoutes (4.2s)
+✔ [1974/1991] Built CanonLaw.Stage5.ApplicabilityTests (22s)
+✔ [1975/1991] Built CanonLaw.Stage4.ClericalLifeAndPrelatures (4.3s)
+✔ [1976/1991] Built CanonLaw.Stage4.SeminaryFormation (4.4s)
+✔ [1977/1991] Built CanonLaw.Stage4.GroupPresentationAftermath (3.4s)
+⚠ [1978/1991] Built CanonLaw.Stage4.PenalLaw (25s)
+warning: CanonLaw/Stage4/PenalLaw.lean:113:5: Variable name `omission` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _omission
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1426:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1426:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1427:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1427:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1429:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, declared, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1429:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, declared, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1429:39: This simp argument is unused:
+  declared
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, mode, promoted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1441:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1441:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1442:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1442:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1444:12: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, declared, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1444:33: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, declared, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1444:39: This simp argument is unused:
+  declared
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CanRemitByCanon1355, mode, imposedOrDeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1452:14: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:1912:5: Variable name `greaterEvils` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _greaterEvils
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:3266:5: Variable name `penalty` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _penalty
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:5461:5: Variable name `departed` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _departed
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:5485:38: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:5495:8: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [latae, undeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:5506:8: This simp argument is unused:
+  CanRemitByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [latae, undeclared]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:5759:5: Variable name `notIn1355or1356` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _notIn1355or1356
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:5812:5: Variable name `prohibition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _prohibition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:6596:48: Variable name `onlyPrecept` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _onlyPrecept
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:8753:5: Variable name `kind` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _kind
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:9045:5: Variable name `authorityEnded` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _authorityEnded
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:9142:12: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mode, declared] at route
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:9153:14: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:9164:14: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:9172:14: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/Stage4/PenalLaw.lean:9183:14: This simp argument is unused:
+  OriginalMayRemitLawPenaltyByCanon1355
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1979/1991] Built CanonLaw.BookVII.ProceduralRules (5.6s)
+warning: CanonLaw/BookVII/ProceduralRules.lean:92:51: Variable name `accusedPresent` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _accusedPresent
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/ProceduralRules.lean:136:4: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reservedPanelValid, reservedCauseRequiresThreeJudges] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/ProceduralRules.lean:233:39: Variable name `panel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _panel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [1980/1991] Built CanonLaw.BookVII.SentenceProcedure (46s)
+✔ [1981/1991] Built CanonLaw.Stage5.BooksIVVIIApplicability (46s)
+✔ [1982/1991] Built CanonLaw.Stage7.SacramentalProcedure (46s)
+✔ [1983/1991] Built CanonLaw.BookVII.Parallel.Agent2Supplement (46s)
+⚠ [1984/1991] Built CanonLaw.BookVII.Parallel.Agent1 (46s)
+warning: CanonLaw/BookVII/Parallel/Agent1.lean:536:5: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent1.lean:1101:5: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent1.lean:1691:28: Variable name `sanction` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sanction
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1985/1991] Built CanonLaw.BookVII.Parallel.Agent2 (13s)
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:191:5: Variable name `actor` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _actor
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:761:24: This simp argument is unused:
+  incidentalDecreeMayBeDelegated
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:1139:7: Variable name `years` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _years
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [1986/1991] Built CanonLaw.BookVII.Parallel.Agent3 (13s)
+⚠ [1987/1991] Built CanonLaw.BookVII.Parallel.Agent4 (13s)
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:44:5: Variable name `knownDefect` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _knownDefect
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:496:24: Variable name `otherSpouseConsents` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _otherSpouseConsents
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:809:5: Variable name `eligible` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _eligible
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:812:72: This simp argument is unused:
+  eligible
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [juristActuallyInspectsProcessActs, juristMayInspectProcessActs, juristDeclines]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:827:5: Variable name `declines` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _declines
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:999:25: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:1415:19: Variable name `penalAppeal` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _penalAppeal
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:1455:5: Variable name `sentenceResJudicata` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sentenceResJudicata
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:1587:27: Variable name `start` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _start
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:1740:32: Variable name `graveFault` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _graveFault
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [1988/1991] Built CanonLaw.Stage7.ExecutionPrescriptionIntegration (3.7s)
+✔ [1989/1991] Built CanonLaw.BookVII.Parallel.Agent3Transfer (3.8s)
+✔ [1990/1991] Built CanonLaw (21s)
+Build completed successfully (1991 jobs).

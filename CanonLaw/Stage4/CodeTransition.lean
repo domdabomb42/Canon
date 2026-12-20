@@ -31,7 +31,7 @@ structure CustomTransitionCase where
   centenary : CustomId → Prop
   immemorial : CustomId → Prop
   ordinary : SubjectId
-  ordinaryOfPlace : SubjectId → CustomId → Prop
+  competentOrdinary : SubjectId → CustomId → Prop
   judgesCannotRemoveDueToCircumstances : SubjectId → CustomId → Prop
 
 /-- An express Code exception prevents automatic suppression by the
@@ -46,7 +46,7 @@ def TolerableContraryCustomByCanon5p1
   c.relation = .contrary ∧
     ¬ c.expresslyReprobated c.code c.custom ∧
     (c.centenary c.custom ∨ c.immemorial c.custom) ∧
-    c.ordinaryOfPlace c.ordinary c.custom ∧
+    c.competentOrdinary c.ordinary c.custom ∧
     c.judgesCannotRemoveDueToCircumstances c.ordinary c.custom
 
 inductive SuppressedByCanon5p1 (c : CustomTransitionCase) : Prop where
@@ -133,8 +133,12 @@ structure AbrogationCase where
   exceptionProvision : Option VersionId
   exceptionSurveyComplete : Prop
   issuedByApostolicSee : InstrumentId → Prop
-  containedInCode : VersionId → CodeId → Prop
+  receivedInCode : VersionId → CodeId → Prop
   completelyReordersMatter : CodeId → VersionId → Prop
+
+def AbrogationCase.containedInCode (c : AbrogationCase)
+    (version : VersionId) (code : CodeId) : Prop :=
+  c.receivedInCode version code
 
 def ContraryParticularByCanon6n2 (c : AbrogationCase) : Prop :=
   c.particularLaw c.oldVersion ∧

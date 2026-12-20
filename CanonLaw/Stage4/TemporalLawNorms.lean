@@ -65,7 +65,11 @@ structure TemporalScope where
   version : VersionId
   effectiveFrom : Instant
   expresslyRetroactive : Prop
-  retroactiveMatter : Instant → Prop
+  matter : String
+  retroactiveMatterFor : VersionId → String → Instant → Prop
+
+def TemporalScope.retroactiveMatter (s : TemporalScope) (t : Instant) : Prop :=
+  s.retroactiveMatterFor s.version s.matter t
 
 def WithinCanon9Scope (s : TemporalScope) (matterTime : Instant) : Prop :=
   s.effectiveFrom.tick ≤ matterTime.tick ∨

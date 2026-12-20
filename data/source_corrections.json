@@ -754,6 +754,84 @@
         "end": 2138,
         "clause_text_sha256": "4804c9555226afb502a398863bdd0daa4bfd508566833c04a2189f209549ff0c"
       }
+    },
+    {
+      "id": "WEB-133-P2",
+      "canon": "133",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "excercere non intellegitur delegatus qui aliomodo",
+      "editorial_reading": "excedere non intellegitur delegatus qui alio modo",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 20, PDF page index 50",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Coordinator rendered locked AAS PDF p50; visual print reading confirms the correction. Same pinned Latin HTML source hash and stable clause identity are preserved. This does not certify the physical printed edition or law-in-force status. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Fines sui mandati excedere non intellegitur delegatus qui alio modo ac in mandato determinatur, ea peragit ad quae delegatus est, nisi modus ab ipso delegante ad validitatem fuerit praescriptus.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 50,
+        "page_text_sha256": "98fbe8b478455abda50eef1bc58ea1c081449785176a1d531c09b94053297dd7",
+        "start": 1650,
+        "end": 1844,
+        "clause_text_sha256": "44b6941f5dc907e970951acd47b54e265a4c0470bb7d9bda61d75ca0dbff0f64"
+      }
+    },
+    {
+      "id": "WEB-136-MAIN",
+      "canon": "136",
+      "provision": "main",
+      "language": "latin",
+      "observed": "defavoribus",
+      "editorial_reading": "de favoribus",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 21, PDF page index 51",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Coordinator rendered locked AAS PDF p51; visual reading confirms de favoribus. Same pinned Latin HTML source hash and stable clause identity are preserved. This does not certify the physical printed edition or law-in-force status. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Potestatem exsecutivam aliquis, licet extra territorium exsistens, exercere valet in subditos, etiam a territorio absentes, nisi aliud ex rei natura aut ex iuris praescripto constet; in peregrinos in territorio actu degentes, si agatur de favoribus concedendis aut de exsecutioni mandandis sive legibus universalibus sive legibus particularibus, quibus ipsi ad normam can. 13, § 2, n. 2 tenentur.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 51,
+        "page_text_sha256": "08cffceb86f2b203211b6f9d64f4a8f114f770c94c19af889d336197d3f6fde8",
+        "start": 1692,
+        "end": 2088,
+        "clause_text_sha256": "2c3923fd8d32d56f7401ce3941916b3b32a2617a7c5d101489488802da3076cc"
+      }
+    },
+    {
+      "id": "WEB-142-P2",
+      "canon": "142",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "delegate",
+      "editorial_reading": "delegata",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 22, PDF page index 52",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Coordinator rendered locked AAS PDF p52; visual reading confirms the ablative delegata. Same pinned Latin HTML source hash and stable clause identity are preserved. This does not certify the physical printed edition or law-in-force status. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Actus tamen ex potestate delegata, quae exercetur pro solo foro interno, per inadvertentiam positus, elapso concessionis tempore, validus est.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 52,
+        "page_text_sha256": "3c2d87353de702ffa4fc1f3f6164dc7719b0c8821d2d23d5d6bdc79d86508300",
+        "start": 1873,
+        "end": 2015,
+        "clause_text_sha256": "f2ed76168cda18af0c3e8c24ca41740b8b84756e43389dcf1f44d98862116b66"
+      }
     }
   ],
   "official_errata_witnesses": [

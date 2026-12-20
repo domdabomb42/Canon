@@ -1,0 +1,42 @@
+{
+  "source_id": "DLT-PROT-18375-2024",
+  "classification": "supplemental_interpretive_evidence",
+  "issuer": "Dicastery for Legislative Texts",
+  "document_date": "2024-12-16",
+  "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/CHIARIMENTI%20NORMATIVI/Ch%20Normativi%20Risp%20Particolari/Chiar%20normativi%20CIC/Prot.18375_2024_Circa%20obblighi%20delle%20persone%20giuridiche.pdf",
+  "retrieval_date": "2026-12-20",
+  "cache_path": "data/raw/supplemental/dicastery-prot-18375-2024.pdf",
+  "source_sha256": "157e5e4ae1ebea7b8d9b3aec85a6f2f7db879b57f1d52942ab988e22c69d66c1",
+  "source_byte_count": 89713,
+  "page_count": 4,
+  "coordinate": "normalized_pymupdf_sorted_page_text",
+  "page_index": 2,
+  "page_text_sha256": "c469976ce59485913329df2c08ebf6b34300b9b5a2b2a57c20e33c9654209163",
+  "slices": [
+    {
+      "section": "C.1",
+      "page_index": 2,
+      "start": 1472,
+      "end": 1697,
+      "sha256": "1d7ffac05826f4e625b630539079930339e88efb3e716568f900415a6c94031c",
+      "text": "1. The union of public juridic persons does not pose any particular-theoretical problems: rights and charges of every nature, including patrimonial ones, are assumed by the new subject resulting from the union (can. 121 CIC)."
+    },
+    {
+      "section": "C.2",
+      "page_index": 2,
+      "start": 1698,
+      "end": 2212,
+      "sha256": "4fb040e94a5834f024a3ee87d91aab6e4f831dc3127456db495507ae970d4d92",
+      "text": "2. The split of a public juridic person presents greater difficulties because it gives rise to different subjects, or to a new subject different from the existing one, which continues in its functions without the detached part. The Legislator provides that the authority which can proceed with the division ensures the maintenance of the juridic and patrimonial situations of the divided entity (can. 122 CIC). Each party will benefit from the patrimonial rights and obligations attributed to it by this authority."
+    },
+    {
+      "section": "C.3",
+      "page_index": 2,
+      "start": 2213,
+      "end": 3337,
+      "sha256": "7bd2ef63392f193d8ecb1d485dfbb295619d5dfa4fff8874b28a1c6c97c46a9f",
+      "text": "3. In the event of the extinction of a public juridic person, the destination of the assets is that indicated by the applicable laws or other regulations. In the case of a private juridic person, the provisions of the statutes apply (can. 123 CIC). It is important not to lose sight of the distinction between public and private juridic entities. It is also prudent that the authority that can approve or establish the various juridic persons, when examining the statutes, take this canonical norm into account can. 123 CIC. In the case of public juridic persons, it should be borne in mind that, if the statutes do not explicitly establish the destination of the assets, the rights and obligations “revert to the immediately higher juridic person”. When it comes to creating public associations or foundations, it is necessary that the statutes consider this hypothesis, to avoid uncertainties at the time of extinction and also to avoid arbitrary interventions on the part of the authority (which could, for example, extinguish certain diocesan juridic persons so that their assets can become the property of the diocese)."
+    }
+  ],
+  "limits": "Particular response in English, not a source-text amendment or general promulgation/effect-date certificate. Preserve exact PDF and extracted characters; section C interpretation must be applied conditionally and with scope review."
+}

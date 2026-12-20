@@ -60,10 +60,16 @@ structure AffairBallot where
   yesDistinct : yesVotes.Nodup
   noDistinct : noVotes.Nodup
 
+inductive TwoScrutiniesTieReading where
+  | bothTied
+  | secondTiedAfterIndecisiveFirst
+  deriving DecidableEq
+
 structure OtherAffairCase where
   meeting : CollegialMeeting
   first : AffairBallot
   second : AffairBallot
+  tieReading : TwoScrutiniesTieReading
   scrutinyHeld : ActId → Nat → AffairBallot → Prop
   firstHeld : scrutinyHeld meeting.collegialAct 1 first
   yesPresent : ∀ ballot : AffairBallot, ballot = first ∨ ballot = second →
@@ -81,7 +87,10 @@ structure OtherAffairCase where
     chairVotesNo chairTieBreak meeting.chair)
 
 def TwoEqualBallots (c : OtherAffairCase) : Prop :=
-  c.first.yesVotes.length = c.first.noVotes.length ∧
+  ((c.tieReading = .bothTied ∧ c.first.yesVotes.length = c.first.noVotes.length) ∨
+    (c.tieReading = .secondTiedAfterIndecisiveFirst ∧
+      ¬ HasAbsoluteMajority c.first.yesVotes.length c.meeting.present.length ∧
+      ¬ HasAbsoluteMajority c.first.noVotes.length c.meeting.present.length)) ∧
     c.second.yesVotes.length = c.second.noVotes.length ∧
     c.scrutinyHeld c.meeting.collegialAct 2 c.second
 
@@ -261,6 +270,25 @@ theorem first_ballot_absolute_majority_elects_candidate
       (c.first.votesFor winner) c.meeting.present.length) :
     ElectedByCanon119n1 c winner :=
   .firstMajority winner default quorum candidate majority
+
+/-- Authentic interpretation, AAS 82 (1990) 845, answers negatively to
+requiring an absolute majority at the third scrutiny and positively to
+relative majority apart from equality. This theorem exposes that existing
+third-scrutiny route; applying the historical instrument to a concrete
+case requires separate temporal applicability assessment. -/
+theorem third_ballot_relative_majority_elects_candidate
+    (c : ElectionCase) (winner loser : PhysicalPersonId)
+    (default : DefaultCanon119RuleApplies c.meeting)
+    (quorum : QuorumByCanon119 c.meeting)
+    (firstIndecisive : Indecisive c c.first)
+    (secondIndecisive : Indecisive c c.second)
+    (secondHeld : c.scrutinyHeld c.eventId 2 c.second.votes)
+    (thirdHeld : c.scrutinyHeld c.eventId 3 c.third.votes)
+    (finalists : TopTwoAfterTwoBallots c winner loser)
+    (relative : c.third.votesFor loser < c.third.votesFor winner) :
+    ElectedByCanon119n1 c winner :=
+  .thirdHigher winner loser default quorum firstIndecisive
+    secondIndecisive secondHeld thirdHeld finalists relative
 
 theorem third_ballot_tie_elects_older_finalist
     (c : ElectionCase) (older younger : PhysicalPersonId)

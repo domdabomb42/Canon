@@ -21,10 +21,14 @@ structure EcclesiasticalLawCase where
   receivedIntoCatholicChurch : PhysicalPersonId → Instant → Prop
   effectiveUseOfReason : PhysicalPersonId → Instant → Prop
   expressAgeCondition : Option (Nat → Prop)
+  expresslySetsAgeCondition : VersionId → (Nat → Prop) → Prop
+  ageConditionSummaryCoherent : ∀ condition,
+    expressAgeCondition = some condition ↔ expresslySetsAgeCondition version condition
+  ageConditionSurveyComplete : Prop
 
 def Canon11AgeCondition (c : EcclesiasticalLawCase) (years : Nat) : Prop :=
   match c.expressAgeCondition with
-  | none => 7 ≤ years
+  | none => c.ageConditionSurveyComplete ∧ 7 ≤ years
   | some condition => condition years
 
 def Canon11PersonalScope (c : EcclesiasticalLawCase) : Prop :=
@@ -37,6 +41,7 @@ def Canon11PersonalScope (c : EcclesiasticalLawCase) : Prop :=
 
 theorem canon11_default_seven_year_scope (c : EcclesiasticalLawCase)
     (defaultAge : c.expressAgeCondition = none)
+    (survey : c.ageConditionSurveyComplete)
     (ecclesiastical : c.merelyEcclesiastical)
     (member : c.baptizedInCatholicChurch c.person c.ageCase.instant ∨
       c.receivedIntoCatholicChurch c.person c.ageCase.instant)
@@ -45,7 +50,7 @@ theorem canon11_default_seven_year_scope (c : EcclesiasticalLawCase)
     Canon11PersonalScope c := by
   refine ⟨ecclesiastical, member, reason, 7, age, ?_⟩
   simp only [Canon11AgeCondition, defaultAge]
-  exact Nat.le_refl 7
+  exact ⟨survey, Nat.le_refl 7⟩
 
 theorem canon11_default_six_year_boundary (c : EcclesiasticalLawCase)
     (defaultAge : c.expressAgeCondition = none)

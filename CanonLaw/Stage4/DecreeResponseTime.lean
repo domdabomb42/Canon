@@ -184,6 +184,7 @@ theorem unlawful_damaging_omission_keeps_canon128_reparation_duty
     (presumed : PresumedNegativeForFurtherRecourseByCanon57p2
       c.response r t)
     (juridic : c.damage.kind = .juridic)
+    (reading : c.damage.reading = .unlawfulActSufficient)
     (unlawful : c.damage.illegitimate)
     (damage : c.damage.damageInflictedBy c.damage.act.id c.damage.victim) :
     DutyToProvideByCanon57p1 c.response ∧
@@ -191,7 +192,39 @@ theorem unlawful_damaging_omission_keeps_canon128_reparation_duty
   exact ⟨presumed_negative_response_does_not_end_issue_duty
     c.response r t presumed,
     CollegialAndJuridicActs.juridic_damage_requires_reparation_without_fault_premise
-      c.damage juridic unlawful damage⟩
+      c.damage juridic unlawful reading damage⟩
+
+theorem culpable_juridic_omission_keeps_canon128_reparation_duty
+    (c : ResponseDamageCase) (r : ReceivedRequest) (t : Instant)
+    (presumed : PresumedNegativeForFurtherRecourseByCanon57p2 c.response r t)
+    (juridic : c.damage.kind = .juridic)
+    (_reading : c.damage.reading = .faultRequired)
+    (unlawful : c.damage.illegitimate)
+    (fault : c.damage.fraud ∨ c.damage.negligence)
+    (damage : c.damage.damageInflictedBy c.damage.act.id c.damage.victim) :
+    DutyToProvideByCanon57p1 c.response ∧
+      CollegialAndJuridicActs.ReparationDutyByCanon128 c.damage :=
+  ⟨presumed_negative_response_does_not_end_issue_duty c.response r t presumed,
+    CollegialAndJuridicActs.juridic_damage_requires_reparation_with_fault
+      c.damage juridic unlawful fault damage⟩
+
+theorem issue_duty_remains_without_fault_required_reparation
+    (c : ResponseDamageCase) (r : ReceivedRequest) (t : Instant)
+    (presumed : PresumedNegativeForFurtherRecourseByCanon57p2 c.response r t)
+    (reading : c.damage.reading = .faultRequired)
+    (noDolus : ¬ c.damage.fraud) (noCulpa : ¬ c.damage.negligence) :
+    DutyToProvideByCanon57p1 c.response ∧
+      ¬ CollegialAndJuridicActs.ReparationDutyByCanon128 c.damage := by
+  refine ⟨presumed_negative_response_does_not_end_issue_duty c.response r t presumed,?_⟩
+  intro duty
+  cases duty with
+  | juridic _ _ scope _ =>
+    rcases scope with alternate | fault
+    · rw [reading] at alternate
+      cases alternate
+    · exact fault.elim noDolus noCulpa
+  | otherFraud _ _ fraud _ => exact noDolus fraud
+  | otherNegligence _ _ negligence _ => exact noCulpa negligence
 
 theorem negligent_damaging_omission_keeps_canon128_reparation_duty
     (c : ResponseDamageCase) (r : ReceivedRequest) (t : Instant)

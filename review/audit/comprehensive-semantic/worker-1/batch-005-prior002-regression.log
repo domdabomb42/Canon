@@ -1,0 +1,91 @@
+'worker1_canon33p1_other_law_conflict' does not depend on any axioms
+'worker1_canon33p1_no_derogation' does not depend on any axioms
+'worker1_canon33p2_unselected_revocation' does not depend on any axioms
+'worker1_canon33p2_expiry_alone' does not depend on any axioms
+'worker1_canon34p1_no_determination' does not depend on any axioms
+'worker1_canon34p1_proposal' does not depend on any axioms
+'worker1_canon34p1_prior_executor' does not depend on any axioms
+'worker1_canon34p2_other_law_conflict' does not depend on any axioms
+'worker1_canon34p2_no_derogation' does not depend on any axioms
+'worker1_canon34p3_unselected_superior_revocation' does not depend on any axioms
+'worker1_canon34p3_parent_law_cessation' does not depend on any axioms
+'worker1_canon35_outside_competence' does not depend on any axioms
+'worker1_canon36p1_rights_restriction_original' does not depend on any axioms
+'worker1_canon36p1_wrong_width' does not depend on any axioms
+'worker1_canon36p2_broad_no_extension' does not depend on any axioms
+'worker1_canon37_identified_unwritten_execution' does not depend on any axioms
+'worker1_canon38_unselected_conflict' does not depend on any axioms
+'worker1_canon38_unselected_other_title' does not depend on any axioms
+'worker1_canon39_other_particle' does not depend on any axioms
+'worker1_canon40_equal_time_not_prior' does not depend on any axioms
+'worker1_canon41_no_manifest_refusal' does not depend on any axioms
+'worker1_canon41_missing_suspension' does not depend on any axioms
+'worker1_canon42_only_condition_failure' does not depend on any axioms
+'worker1_canon43_self_no_substitution' does not depend on any axioms
+'worker1_canon43_preparatory_before_assignment' does not depend on any axioms
+'worker1_canon44_personal_selection_bar' does not depend on any axioms
+'worker1_canon45_error_of_other' does not depend on any axioms
+'worker1_canon45_same_event_not_retry' does not depend on any axioms
+'worker1_canon46_unselected_expiry_exception' does not depend on any axioms
+'worker1_canon47_early_notice_no_effect' does not depend on any axioms
+'worker1_canon47_same_identity_no_qualified_revocation' does not depend on any axioms
+'worker1_canon48_no_executive' does not depend on any axioms
+'worker1_canon48_natural_petition_prerequisite' does not depend on any axioms
+'worker1_canon49_unlisted_enjoined' does not depend on any axioms
+'worker1_canon49_precept_subtype' does not depend on any axioms
+'worker1_canon50_other_authority_seeking' does not depend on any axioms
+'worker1_canon51_unwritten_precept' does not depend on any axioms
+'worker1_canon51_precept_decision_no_reasons' does not depend on any axioms
+'worker1_canon52_wrong_person_matter_pair' does not depend on any axioms
+'worker1_canon53_equal_category_not_equal_specificity' does not depend on any axioms
+'worker1_canon54p1_unauthorized_execution' does not depend on any axioms
+'worker1_canon54p1_before_issuance' does not depend on any axioms
+'worker1_canon54p2_document_not_enough_without_lawful_notice' does not depend on any axioms
+'worker1_canon54p2_notice_before_issuance' does not depend on any axioms
+'worker1_canon55_grave_reason_not_causal' does not depend on any axioms
+'worker1_canon55_no_written_text' does not depend on any axioms
+'worker1_canon56_other_summons_appointment' does not depend on any axioms
+'worker1_canon56_just_cause' does not depend on any axioms
+'worker1_c57p1_incompetent_no_duty' does not depend on any axioms
+'worker1_c57p1_inapplicable_request' does not depend on any axioms
+'worker1_c57p1_default_needs_absence' does not depend on any axioms
+'worker1_c57p2_pre_receipt_no_presumption' does not depend on any axioms
+'worker1_c57p2_answered_no_presumption' does not depend on any axioms
+'worker1_c57p3_responsible_authority' does not depend on any axioms
+'worker1_c57p3_cannot_have_other_actor' does not depend on any axioms
+'worker1_c58p1_unlinked_revocation' does not depend on any axioms
+'worker1_c58p1_prior_cessation' does not depend on any axioms
+'worker1_c58p2_unrelated_authority' does not depend on any axioms
+'worker1_c58p2_prior_expiry' does not depend on any axioms
+'worker1_c59p1_no_request_no_definition' does not depend on any axioms
+'worker1_c59p1_no_executive_power' does not depend on any axioms
+'worker1_c59p2_permission_independent_of_oral_favor' does not depend on any axioms
+'worker1_c59p2_favor_must_be_oral' does not depend on any axioms
+'worker1_c60_unrelated_prohibition' does not depend on any axioms
+'worker1_c61_permission_before_application' does not depend on any axioms
+'worker1_c61_no_effect_for_other_beneficiary' does not depend on any axioms
+'worker1_c62_timestamp_without_executor_action' depends on axioms: [propext]
+'worker1_c62_no_executor_letter' depends on axioms: [propext]
+'worker1_c63p1_no_required_omission' does not depend on any axioms
+'worker1_c63p1_motu_proprio' does not depend on any axioms
+'worker1_c63p2_actual_true_reason_blocks' does not depend on any axioms
+'worker1_c63p3_no_executor_action_no_time' does not depend on any axioms
+'worker1_c64_actual_denial_same_beneficiary' does not depend on any axioms
+'worker1_c64_not_covered_non_curia_incompetent' does not depend on any axioms
+'worker1_c65p1_prospective_petition' does not depend on any axioms
+'worker1_c65p1_reason_source_specific' does not depend on any axioms
+'worker1_c65p2_no_common_bishop' depends on axioms: [propext]
+tests/fixtures/comprehensive_semantic_worker_1_batch_002.lean:415:107: warning: Variable name `bishop` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bishop
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'worker1_c65p3_late_disclosure_before_grant' depends on axioms: [propext]
+'worker1_c66_issuer_doubt_blocks_protection' does not depend on any axioms
+'worker1_c66_incompetent_judgment' does not depend on any axioms
+'worker1_c67p1_particular_with_same_time' does not depend on any axioms
+'worker1_c67p2_unequal_specificity' does not depend on any axioms
+'worker1_c67p2_obtainer_use_blocks_nonuse' does not depend on any axioms
+'worker1_c67p3_wrong_recipient' does not depend on any axioms
+'worker1_c67p3_source_doubt_route' does not depend on any axioms

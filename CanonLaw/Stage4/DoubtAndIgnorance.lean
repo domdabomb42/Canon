@@ -10,6 +10,11 @@ namespace CanonLaw.Stage4.DoubtAndIgnorance
 
 open CanonLaw.Ontology
 
+inductive Canon14InvalidityReading where
+  | nonobligationOnly
+  | invalidatingEffectSuspended
+  deriving DecidableEq
+
 structure DoubtCase where
   law : VersionId
   matter : String
@@ -17,18 +22,31 @@ structure DoubtCase where
   time : Instant
   ordinary : SubjectId
   doubtOfLaw : VersionId → String → Prop
+  invalidityReading : Option Canon14InvalidityReading
   doubtOfFact : VersionId → String → Prop
   ordinaryFor : SubjectId → PhysicalPersonId → Prop
   actualOrdinary : ordinaryFor ordinary person
   reservedTo : Option SubjectId
+  actualReservation : SubjectId → VersionId → String → Prop
+  reservationSummaryCoherent : ∀ authority,
+    reservedTo = some authority ↔ actualReservation authority law matter
+  reservationSurveyComplete : Prop
   competentReservedAuthority : SubjectId → VersionId → Prop
   usuallyGrants : SubjectId → VersionId → String → Prop
 
 def DoesNotObligeByCanon14 (c : DoubtCase) : Prop :=
   c.doubtOfLaw c.law c.matter
 
+/-- The wider reading of non urgent reaches an invalidating or
+disqualifying effect; the narrower reading does not conclude this. -/
+def InvalidatingEffectSuspendedByCanon14
+    (c : DoubtCase) (classification : CanonLaw.Stage4.ExpressInvalidity.InvalidityClassification) : Prop :=
+  c.doubtOfLaw c.law c.matter ∧ classification.law = c.law ∧
+  CanonLaw.Stage4.ExpressInvalidity.ClassifiableByCanon10 classification ∧
+  c.invalidityReading = some .invalidatingEffectSuspended
+
 def MayDispenseInFactDoubtByCanon14 (c : DoubtCase) : Prop :=
-  c.doubtOfFact c.law c.matter ∧
+  c.doubtOfFact c.law c.matter ∧ c.reservationSurveyComplete ∧
   (c.reservedTo = none ∨
     ∃ authority, c.reservedTo = some authority ∧
       c.competentReservedAuthority authority c.law ∧
@@ -48,7 +66,7 @@ theorem reserved_fact_doubt_needs_usual_grant
     (selected : c.reservedTo = some authority)
     (may : MayDispenseInFactDoubtByCanon14 c) :
     c.usuallyGrants authority c.law c.matter := by
-  rcases may.2 with none | ⟨other, selectedOther, _, usual⟩
+  rcases may.2.2 with none | ⟨other, selectedOther, _, usual⟩
   · rw [selected] at none
     cases none
   · have same := Option.some.inj (selected.symm.trans selectedOther)

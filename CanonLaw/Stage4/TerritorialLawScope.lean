@@ -35,13 +35,11 @@ structure TerritorialLawCase where
   evidentPersonal : Option VersionId
   identifiesPersonalException : VersionId → VersionId → Prop
   personalRequiresEvidence : personallyDirected law →
-    ∃ witness, evidentPersonal = some witness ∧
-      identifiesPersonalException witness law
+    ∃ witness, identifiesPersonalException witness law
   evidenceEstablishesPersonal : ∀ witness,
-    evidentPersonal = some witness →
     identifiesPersonalException witness law → personallyDirected law
   exceptionSurveyComplete : Prop
-  harmInHomeTerritory : VersionId → PhysicalPersonId → TerritoryId → Prop
+  transgressionPrejudicesTerritory : VersionId → PhysicalPersonId → TerritoryId → Instant → Prop
   publicOrder : VersionId → Prop
   actFormalities : VersionId → Prop
   immovableIn : VersionId → TerritoryId → Prop
@@ -84,7 +82,7 @@ theorem presumed_territorial_law_is_not_established_personal
     (territorial : TerritorialPresumptionByCanon13p1 c) :
     ¬ c.personallyDirected c.law :=
   fun personal => by
-    rcases c.personalRequiresEvidence personal with ⟨witness, _, identifies⟩
+    rcases c.personalRequiresEvidence personal with ⟨witness, identifies⟩
     exact territorial.2.2 ⟨witness, identifies⟩
 
 /-- Contrary evidence defeats the territorial presumption independently of
@@ -98,6 +96,10 @@ theorem personal_evidence_blocks_territorial_presumption
 
 def TravelerAtDestination (c : TerritorialLawCase) : Prop :=
   travelerAt c.home c.person c.place c.time
+
+def TerritorialLawCase.harmInHomeTerritory (c : TerritorialLawCase)
+    (law : VersionId) (person : PhysicalPersonId) (territory : TerritoryId) : Prop :=
+  c.transgressionPrejudicesTerritory law person territory c.time
 
 def TravelerOwnLawExceptionByCanon13n1
     (c : TerritorialLawCase) : Prop :=

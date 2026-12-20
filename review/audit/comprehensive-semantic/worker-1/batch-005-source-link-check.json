@@ -1,0 +1,64 @@
+{
+  "batch": 5,
+  "worker": 1,
+  "disposition": "passed",
+  "mapped_names_checked": 366,
+  "supplemental_prior_mappings_checked": 262,
+  "supplemental_prior_provisions": 50,
+  "direct_lean_exit": 0,
+  "unapproved_axiom_dependencies": {},
+  "helper_exit": 0,
+  "helper_inspected_declarations": 723,
+  "helper_generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:124:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.qualified"
+    },
+    {
+      "stable_id": "CIC:124:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.essentialsPresent"
+    },
+    {
+      "stable_id": "CIC:124:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.requiredFormPresent"
+    },
+    {
+      "stable_id": "CIC:125:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.externalForce"
+    },
+    {
+      "stable_id": "CIC:125:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.couldNotResist"
+    },
+    {
+      "stable_id": "CIC:125:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.forceCausedAct"
+    },
+    {
+      "stable_id": "CIC:135:p4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutivePrescriptObservance.FollowingCanon.number"
+    },
+    {
+      "stable_id": "CIC:137:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutiveSubdelegation.GrantScope.covers"
+    },
+    {
+      "stable_id": "CIC:137:p3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.expressPermissionFromOriginalGrantor"
+    },
+    {
+      "stable_id": "CIC:137:p4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.alreadySubdelegated"
+    },
+    {
+      "stable_id": "CIC:137:p4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.expressPermissionForFurtherSubdelegation"
+    }
+  ],
+  "regression_proofs": 164,
+  "legacy_supplemental_regression_proofs": 54,
+  "prior001_regression_proofs": 70,
+  "prior002_regression_proofs": 85,
+  "prior003_regression_proofs": 90,
+  "prior004_regression_proofs": 84
+}

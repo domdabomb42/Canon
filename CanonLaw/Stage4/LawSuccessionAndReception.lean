@@ -14,12 +14,20 @@ open CanonLaw.Stage4.LawPromulgationAndForce
 inductive DisplacementKind where | abrogation | derogation
   deriving DecidableEq
 
+inductive ParticularProtectionReading where
+  | allDisplacement
+  | derogationOnly
+  deriving DecidableEq
+
 structure LawSuccessionCase where
   earlier : VersionId
   later : VersionId
   earlierPromulgated : Instant
   laterPromulgated : Instant
   chronological : earlierPromulgated.tick < laterPromulgated.tick
+  operativeAt : Instant
+  currentlyEffective : VersionId → Instant → Prop
+  protectionReading : ParticularProtectionReading
   laterReach : LawReach
   earlierParticular : VersionId → Prop
   earlierSpecial : VersionId → Prop
@@ -33,7 +41,8 @@ def ProtectedEarlierLawByCanon20 (c : LawSuccessionCase) : Prop :=
   c.laterReach = .universal ∧
   (c.earlierParticular c.earlier ∨ c.earlierSpecial c.earlier) ∧
   ¬ c.expresslyTouchesProtectedLaw c.later c.earlier ∧
-  ¬ c.expresslyDisplaces c.later c.earlier c.affectedExtent
+  ¬ c.expresslyDisplaces c.later c.earlier c.affectedExtent ∧
+  (c.protectionReading = .allDisplacement ∨ c.affectedExtent = .derogation)
 
 inductive DisplacementGroundByCanon20
     (c : LawSuccessionCase) : Prop where
@@ -46,25 +55,30 @@ inductive DisplacementGroundByCanon20
 
 def DisplacedByCanon20 (c : LawSuccessionCase) : Prop :=
   DisplacementGroundByCanon20 c ∧
-  ¬ ProtectedEarlierLawByCanon20 c
+  ¬ ProtectedEarlierLawByCanon20 c ∧
+  c.currentlyEffective c.later c.operativeAt ∧
+  c.laterPromulgated.tick ≤ c.operativeAt.tick
 
 theorem later_universal_law_does_not_displace_unmentioned_particular_law
     (c : LawSuccessionCase)
     (universal : c.laterReach = .universal)
     (particular : c.earlierParticular c.earlier)
     (unmentioned : ¬ c.expresslyTouchesProtectedLaw c.later c.earlier)
-    (noExpress : ¬ c.expresslyDisplaces c.later c.earlier c.affectedExtent) :
+    (noExpress : ¬ c.expresslyDisplaces c.later c.earlier c.affectedExtent)
+    (scope : c.protectionReading = .allDisplacement ∨ c.affectedExtent = .derogation) :
     ¬ DisplacedByCanon20 c := by
   intro displacement
-  exact displacement.2 ⟨universal, Or.inl particular, unmentioned, noExpress⟩
+  exact displacement.2.1 ⟨universal, Or.inl particular, unmentioned, noExpress, scope⟩
 
 /-- A later law explicitly displacing the earlier one is itself an express
     provision, regardless of whether a separate summary flag records it. -/
 theorem express_displacement_defeats_protection
     (c : LawSuccessionCase)
-    (express : c.expresslyDisplaces c.later c.earlier c.affectedExtent) :
+    (express : c.expresslyDisplaces c.later c.earlier c.affectedExtent)
+    (effective : c.currentlyEffective c.later c.operativeAt)
+    (ordered : c.laterPromulgated.tick ≤ c.operativeAt.tick) :
     DisplacedByCanon20 c :=
-  ⟨.express express, fun protection => protection.2.2.2 express⟩
+  ⟨.express express, (fun protection => protection.2.2.2.1 express), effective, ordered⟩
 
 theorem direct_contrariety_is_a_displacement_ground
     (c : LawSuccessionCase)

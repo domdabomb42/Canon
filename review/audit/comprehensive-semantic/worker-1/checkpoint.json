@@ -1,0 +1,56 @@
+{
+  "worker": 1,
+  "completed": 250,
+  "assessed": 250,
+  "next_id": "CIC:143:p1@reconciled",
+  "assigned": 1271,
+  "verified_batches": [
+    {
+      "batch": 1,
+      "count": 50,
+      "start_id": "CIC:1:main@reconciled",
+      "end_id": "CIC:32:main@reconciled",
+      "report": "batch-001-report.md",
+      "regression_proofs": 70,
+      "source_link_mappings": 248
+    },
+    {
+      "batch": 2,
+      "count": 50,
+      "start_id": "CIC:33:p1@reconciled",
+      "end_id": "CIC:67:p3@reconciled",
+      "report": "batch-002-report.md",
+      "regression_proofs": 85,
+      "source_link_mappings": 303
+    },
+    {
+      "batch": 3,
+      "count": 50,
+      "start_id": "CIC:68:main@reconciled",
+      "end_id": "CIC:102:p2@reconciled",
+      "report": "batch-003-report.md",
+      "regression_proofs": 90,
+      "source_link_mappings": 317
+    },
+    {
+      "batch": 4,
+      "count": 50,
+      "start_id": "CIC:102:p3@reconciled",
+      "end_id": "CIC:119:maini2@reconciled",
+      "report": "batch-004-report.md",
+      "regression_proofs": 84,
+      "source_link_mappings": 243
+    },
+    {
+      "batch": 5,
+      "count": 50,
+      "start_id": "CIC:119:maini3@reconciled",
+      "end_id": "CIC:142:p2@reconciled",
+      "report": "batch-005-report.md",
+      "regression_proofs": 164,
+      "source_link_mappings": 366,
+      "legacy_supplemental_regression_proofs": 54
+    }
+  ],
+  "pending_compile": 0
+}

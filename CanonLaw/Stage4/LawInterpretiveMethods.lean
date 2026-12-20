@@ -17,7 +17,8 @@ structure Canon17Case where
   text : String
   context : String
   properMeaning : VersionId → ReadingId → String → String → Prop
-  doubtfulOrObscure : VersionId → ReadingId → Prop
+  meaningDoubtful : VersionId → ReadingId → Prop
+  meaningObscure : VersionId → ReadingId → Prop
   parallelPlaces : List VersionId
   relevantParallel : VersionId → VersionId → Prop
   completeParallelList : ∀ parallel,
@@ -27,9 +28,16 @@ structure Canon17Case where
   consideredCircumstances : ReadingId → VersionId → Prop
   consideredLegislatorMind : ReadingId → VersionId → Prop
 
+/-- The pinned Latin dubia et obscura uses conjunction, matching the
+Vatican English witness. The separately identified professional English
+translation uses a disjunction, which is preserved as source metadata. -/
+def Canon17Case.doubtfulAndObscure (c : Canon17Case)
+    (law : VersionId) (reading : ReadingId) : Prop :=
+  c.meaningDoubtful law reading ∧ c.meaningObscure law reading
+
 def InterpretedByCanon17 (c : Canon17Case) : Prop :=
   c.properMeaning c.law c.reading c.text c.context ∧
-  (c.doubtfulOrObscure c.law c.reading →
+  (c.doubtfulAndObscure c.law c.reading →
     (∀ parallel, parallel ∈ c.parallelPlaces →
       c.consultedParallel c.reading parallel) ∧
     c.consideredPurpose c.reading c.law ∧
@@ -38,7 +46,7 @@ def InterpretedByCanon17 (c : Canon17Case) : Prop :=
 
 theorem obscure_reading_must_consult_each_identified_parallel
     (c : Canon17Case)
-    (obscure : c.doubtfulOrObscure c.law c.reading)
+    (obscure : c.doubtfulAndObscure c.law c.reading)
     (method : InterpretedByCanon17 c)
     (parallel : VersionId) (relevant : c.relevantParallel c.law parallel) :
     c.consultedParallel c.reading parallel :=
@@ -46,9 +54,12 @@ theorem obscure_reading_must_consult_each_identified_parallel
 
 structure Canon18Case where
   law : VersionId
-  penal : VersionId → Prop
+  establishesPenalty : VersionId → Prop
   restrictsFreeExerciseOfRights : VersionId → Prop
   exceptionFromLaw : VersionId → Prop
+
+def Canon18Case.penal (c : Canon18Case) (law : VersionId) : Prop :=
+  c.establishesPenalty law
 
 inductive StrictByCanon18 (c : Canon18Case) : Prop where
   | penal : c.penal c.law → StrictByCanon18 c

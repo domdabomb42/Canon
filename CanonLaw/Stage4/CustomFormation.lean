@@ -40,6 +40,7 @@ structure FormationCase where
   legislator : SubjectId
   competentFor : SubjectId → VersionId → Prop
   specificallyApproves : SubjectId → CustomId → Prop
+  approvesAccordingToCanons : SubjectId → CustomId → Prop
   prohibitsFutureCustoms : VersionId → Prop
   centenary : CustomId → Prop
   immemorial : CustomId → Prop
@@ -56,9 +57,15 @@ def LegitimatelyObservedThirtyYearsByCanon26 (c : FormationCase) : Prop :=
   ThirtyContinuousCompleteYears c ∧
     c.legitimatelyObserved c.custom c.community c.observation
 
+def SpecificApprovalByCanon26 (c : FormationCase) : Prop :=
+  ∃ legislator, c.competentFor legislator c.law ∧ c.specificallyApproves legislator c.custom
+
+def LegislatorApprovalByCanon23 (c : FormationCase) : Prop :=
+  ∃ legislator, c.competentFor legislator c.law ∧
+    (c.specificallyApproves legislator c.custom ∨ c.approvesAccordingToCanons legislator c.custom)
+
 def DurationOrApprovalByCanon26 (c : FormationCase) : Prop :=
-  (c.competentFor c.legislator c.law ∧
-    c.specificallyApproves c.legislator c.custom) ∨
+  SpecificApprovalByCanon26 c ∨
   LegitimatelyObservedThirtyYearsByCanon26 c
 
 def FutureCustomAllowedByCanon26 (c : FormationCase) : Prop :=
@@ -66,8 +73,7 @@ def FutureCustomAllowedByCanon26 (c : FormationCase) : Prop :=
   c.centenary c.custom ∨ c.immemorial c.custom
 
 def ApprovedByCanon23 (c : FormationCase) : Prop :=
-  (c.competentFor c.legislator c.law ∧
-    c.specificallyApproves c.legislator c.custom) ∨
+  LegislatorApprovalByCanon23 c ∨
   (c.relation ≠ .conforming ∧ LegitimatelyObservedThirtyYearsByCanon26 c)
 
 def QualifiedCustomByCanons23to26 (c : FormationCase) : Prop :=
@@ -82,12 +88,12 @@ def QualifiedCustomByCanons23to26 (c : FormationCase) : Prop :=
 
 theorem custom_without_legislative_approval_or_thirty_year_route_lacks_canon23_approval
     (c : FormationCase)
-    (notApproved : ¬ c.specificallyApproves c.legislator c.custom)
+    (notApproved : ¬ LegislatorApprovalByCanon23 c)
     (notElapsed : ¬ ThirtyContinuousCompleteYears c) :
     ¬ ApprovedByCanon23 c := by
   intro approval
-  rcases approval with ⟨_, specific⟩ | ⟨_, elapsed⟩
-  · exact notApproved specific
+  rcases approval with actual | ⟨_, elapsed⟩
+  · exact notApproved actual
   · exact notElapsed elapsed.1
 
 theorem no_canon23_approval_blocks_qualified_custom
@@ -149,7 +155,7 @@ theorem any_express_reprobation_blocks_nonconforming_custom_force
 
 theorem thirty_year_route_requires_completed_period
     (c : FormationCase)
-    (noApproval : ¬ c.specificallyApproves c.legislator c.custom)
+    (noApproval : ¬ SpecificApprovalByCanon26 c)
     (qualified : QualifiedCustomByCanons23to26 c)
     (contrary : c.relation = .contrary) :
     ThirtyContinuousCompleteYears c := by
@@ -157,19 +163,19 @@ theorem thirty_year_route_requires_completed_period
   rcases duration with conforming | ⟨route, _⟩
   · rw [contrary] at conforming
     cases conforming
-  · rcases route with ⟨_, approval⟩ | elapsed
+  · rcases route with approval | elapsed
     · exact False.elim (noApproval approval)
     · exact elapsed.1
 
 /-- A thirty-year period alone is insufficient if it was not legitimately observed. -/
 theorem unlawful_observation_without_approval_lacks_canon26_route
     (c : FormationCase)
-    (noApproval : ¬ c.specificallyApproves c.legislator c.custom)
+    (noApproval : ¬ SpecificApprovalByCanon26 c)
     (notLegitimate : ¬ c.legitimatelyObserved c.custom c.community c.observation) :
     ¬ DurationOrApprovalByCanon26 c := by
   intro route
   cases route with
-  | inl approved => exact noApproval approved.2
+  | inl approved => exact noApproval approved
   | inr observed => exact notLegitimate observed.2
 
 theorem prohibitory_clause_requires_ancient_custom

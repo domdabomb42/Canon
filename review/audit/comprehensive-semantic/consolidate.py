@@ -98,8 +98,16 @@ def main():
     for row in repaired:
         primary = row.get("repair_id")
         references = [(primary, row.get("repair_kind"))] if primary else []
-        references += [(identifier, (row.get("related_repair_kinds") or {}).get(identifier))
-                       for identifier in (row.get("related_repair_ids") or [])]
+        related_ids = row.get("related_repair_ids") or []
+        related_kinds = row.get("related_repair_kinds") or {}
+        if isinstance(related_kinds, dict):
+            references += [(identifier, related_kinds.get(identifier)) for identifier in related_ids]
+        elif isinstance(related_kinds, list) and len(related_kinds) == len(related_ids):
+            # Some historical receipts stored the aligned kinds as a list;
+            # preserve that provenance while accepting the later mapping form.
+            references += list(zip(related_ids, related_kinds))
+        else:
+            raise ValueError(f"{row['stable_id']}: related repair kinds do not match related repair IDs")
         for identifier, kind in references:
             key = (row["worker"], identifier)
             repair_types.setdefault(key, set())

@@ -2120,6 +2120,13 @@
             "version_track": "reconciled_archive_witness"
           },
           "source_witness_status": "exact_clause_span_recovered_from_pinned_parent",
+          "translation_semantic_discrepancy": {
+            "status": "alternate_professional_english_disjunction",
+            "source_based_reading": "Latin dubia et obscura requires concurrent doubt and obscurity.",
+            "english_reading": "Vatican English uses conjunction; CLSGBI alternate translation uses disjunction.",
+            "qualification": "Archived witnesses remain separate. The formal threshold follows the Latin conjunction; no independent authentic legal adjudication claimed.",
+            "controlling_witness": "Latin"
+          },
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 5227,
@@ -2154,7 +2161,8 @@
           "fully_integrated": false,
           "unresolved_applicability": [
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ]
         }
       ],
@@ -2164,7 +2172,8 @@
       "partial_provisions": 0,
       "unresolved_applicability": [
         "english_witness_status_requires_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -2339,8 +2348,8 @@
                 "end": 4983,
                 "coordinate": "normalized_page_text"
               },
-              "alignment_status": "unreviewed_same_id",
-              "english_language_status": "language_unverified"
+              "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+              "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
             },
             "source_anomaly": {
               "correction_id": "WEB-20-MAIN",
@@ -2388,8 +2397,8 @@
           "english_witness_text_present": true,
           "english_text_present": true,
           "source_span_present": true,
-          "alignment_status": "unreviewed_same_id",
-          "english_language_status": "language_unverified",
+          "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+          "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
           "specific_condition_cues_latin": {
             "exception_or_dispensation": [
               "nisi"
@@ -2902,8 +2911,8 @@
                 "end": 1162,
                 "coordinate": "normalized_page_text"
               },
-              "alignment_status": "unreviewed_same_id",
-              "english_language_status": "language_unverified"
+              "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+              "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
             },
             "source_anomaly": {
               "correction_id": "WEB-26-MAIN",
@@ -2934,8 +2943,8 @@
           "english_witness_text_present": true,
           "english_text_present": true,
           "source_span_present": true,
-          "alignment_status": "unreviewed_same_id",
-          "english_language_status": "language_unverified",
+          "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+          "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
           "specific_condition_cues_latin": {
             "authority": [
               "competenti",
@@ -9038,6 +9047,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.DispensationCompetence",
           "stage4_theorems": [
+            "CanonLaw.Stage4.DispensationCompetence.authentic_interpretation_bars_nonurgent_two_catholic_marriage_form_dispensation",
             "CanonLaw.Stage4.DispensationCompetence.apostolic_reservation_blocks_bishop_default"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
@@ -13887,6 +13897,7 @@
           "stage4_module": "CanonLaw.Stage4.CollegialVoting",
           "stage4_theorems": [
             "CanonLaw.Stage4.CollegialVoting.first_ballot_absolute_majority_elects_candidate",
+            "CanonLaw.Stage4.CollegialVoting.third_ballot_relative_majority_elects_candidate",
             "CanonLaw.Stage4.CollegialVoting.third_ballot_tie_elects_older_finalist",
             "CanonLaw.Stage4.CollegialVoting.no_quorum_blocks_all_canon119_election_routes"
           ],
@@ -13997,7 +14008,12 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.CollegialVoting",
-          "stage4_theorems": [],
+          "stage4_theorems": [
+            "CanonLaw.Stage4.CollegialAndJuridicActs.canon119_default_requires_each_affected_subject",
+            "CanonLaw.Stage4.CollegialAndJuridicActs.canon119_one_dissenter_blocks_default",
+            "CanonLaw.Stage4.CollegialAndJuridicActs.canon119_unanimity_suffices_by_default",
+            "CanonLaw.Stage4.CollegialAndJuridicActs.canon119_identified_override_controls"
+          ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
@@ -14059,8 +14075,8 @@
                 "end": 11873,
                 "coordinate": "normalized_page_text"
               },
-              "alignment_status": "unreviewed_same_id",
-              "english_language_status": "language_unverified"
+              "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+              "english_language_status": "english_matches_aas_ocr_singular_juridic_person"
             },
             "source_anomaly": {
               "correction_id": "WEB-120-P1",
@@ -14091,8 +14107,8 @@
           "english_witness_text_present": true,
           "english_text_present": true,
           "source_span_present": true,
-          "alignment_status": "unreviewed_same_id",
-          "english_language_status": "language_unverified",
+          "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+          "english_language_status": "english_matches_aas_ocr_singular_juridic_person",
           "specific_condition_cues_latin": {
             "authority": [
               "competenti"
@@ -14387,8 +14403,8 @@
                 "end": 13409,
                 "coordinate": "normalized_page_text"
               },
-              "alignment_status": "unreviewed_same_id",
-              "english_language_status": "language_unverified"
+              "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+              "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
             },
             "source_anomaly": {
               "correction_id": "WEB-122-MAINI2",
@@ -14419,8 +14435,8 @@
           "english_witness_text_present": true,
           "english_text_present": true,
           "source_span_present": true,
-          "alignment_status": "unreviewed_same_id",
-          "english_language_status": "language_unverified",
+          "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+          "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.JuridicDivision",
@@ -14723,6 +14739,13 @@
             "version_track": "reconciled_archive_witness"
           },
           "source_witness_status": "exact_clause_span_recovered_from_pinned_parent",
+          "translation_semantic_discrepancy": {
+            "status": "english_malice_vs_professional_deceit",
+            "source_based_reading": "An act resulting from dolo is the deceit/fraud-caused route.",
+            "english_reading": "Vatican English malice; CLSGBI alternative deceit.",
+            "qualification": "Separate source witnesses; legal classification of actual dolo is case-specific.",
+            "controlling_witness": "Latin"
+          },
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 37876,
@@ -14766,7 +14789,8 @@
           "unresolved_applicability": [
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ]
         }
       ],
@@ -14777,7 +14801,8 @@
       "unresolved_applicability": [
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -14902,6 +14927,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.RequiredConsultation",
           "stage4_theorems": [
+            "CanonLaw.Stage4.RequiredConsultation.GroupConsultCase",
+            "CanonLaw.Stage4.RequiredConsultation.superior_not_counted_as_consent_voter",
             "CanonLaw.Stage4.RequiredConsultation.half_of_attendees_cannot_supply_group_consent",
             "CanonLaw.Stage4.RequiredConsultation.group_counsel_requires_every_member_be_asked"
           ],
@@ -15011,6 +15038,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.RequiredConsultation",
           "stage4_theorems": [
+            "CanonLaw.Stage4.RequiredConsultation.contrary_individual_opinion_invalidates_canon127_route",
+            "CanonLaw.Stage4.RequiredConsultation.missing_individual_request_invalidates_canon127",
             "CanonLaw.Stage4.RequiredConsultation.one_missing_individual_consent_invalidates_canon127_route"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
@@ -15097,6 +15126,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.RequiredConsultation",
           "stage4_theorems": [
+            "CanonLaw.Stage4.RequiredConsultation.failure_to_hear_individual_invalid_by_canon127",
             "CanonLaw.Stage4.RequiredConsultation.one_unheard_counsellor_invalidates_canon127_route",
             "CanonLaw.Stage4.RequiredConsultation.unanimous_opposition_needs_overriding_reason_to_respect_counsel"
           ],
@@ -15201,6 +15231,13 @@
             "version_track": "reconciled_archive_witness"
           },
           "source_witness_status": "exact_clause_span_recovered_from_pinned_parent",
+          "translation_semantic_discrepancy": {
+            "status": "english_terms_of_fault_differ",
+            "source_based_reading": "Dolo or culpa as legal classifications tied to the same identified act and actor.",
+            "english_reading": "Vatican English malice or negligence; CLSGBI deceitful or culpable.",
+            "qualification": "The Latin categories retain legal scope; alternate translation is independent evidence.",
+            "controlling_witness": "Latin"
+          },
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 39616,
@@ -15223,6 +15260,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.CollegialAndJuridicActs",
           "stage4_theorems": [
+            "CanonLaw.Stage4.CollegialAndJuridicActs.juridic_damage_requires_reparation_with_fault",
             "CanonLaw.Stage4.CollegialAndJuridicActs.juridic_damage_requires_reparation_without_fault_premise",
             "CanonLaw.Stage4.CollegialAndJuridicActs.negligent_other_act_requires_reparation",
             "CanonLaw.Stage4.CollegialAndJuridicActs.repair_duty_requires_this_act_to_cause_damage",
@@ -15239,7 +15277,8 @@
           "fully_integrated": false,
           "unresolved_applicability": [
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ]
         }
       ],
@@ -15249,7 +15288,8 @@
       "partial_provisions": 0,
       "unresolved_applicability": [
         "english_witness_status_requires_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -15286,8 +15326,8 @@
                 "end": 530,
                 "coordinate": "normalized_page_text"
               },
-              "alignment_status": "unreviewed_same_id",
-              "english_language_status": "language_unverified"
+              "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+              "english_language_status": "english_matches_aas_ocr_plural_eligible_subjects"
             },
             "source_anomaly": {
               "correction_id": "WEB-129-P1",
@@ -15318,8 +15358,8 @@
           "english_witness_text_present": true,
           "english_text_present": true,
           "source_span_present": true,
-          "alignment_status": "unreviewed_same_id",
-          "english_language_status": "language_unverified",
+          "alignment_status": "latin_archive_number_agreement_corrected_aas_ocr",
+          "english_language_status": "english_matches_aas_ocr_plural_eligible_subjects",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.GovernanceSubjects",
@@ -15834,33 +15874,65 @@
           "provision": "p2",
           "stable_id": "CIC:133:p2@reconciled",
           "source": {
-            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
-            "latin_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
-            "source_text_sha256": "b9b481a3ea991e7a3650b131152b99b39099fb3406d00daa8a59c18ebcd54068",
+            "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+            "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+            "source_text_sha256": "44b6941f5dc907e970951acd47b54e265a4c0470bb7d9bda61d75ca0dbff0f64",
             "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
             "english_sha256": null,
             "english_text_sha256": null,
             "version_track": "reconciled_archive_witness"
           },
-          "source_witness_status": "exact_clause_span_recovered_from_pinned_parent",
+          "source_witness_status": "exact_clause_span_verified_in_locked_pdf",
+          "editorial_source_correction": {
+            "correction_id": "WEB-133-P2",
+            "raw_web_provenance": {
+              "inventory": "data/processed/reconciled-candidate-inventory.json",
+              "canon": "133",
+              "clause": "p2",
+              "latin_source_span": {
+                "start": 41053,
+                "end": 41357,
+                "coordinate": "normalized_page_text"
+              },
+              "english_source_span": {
+                "start": 1630,
+                "end": 2014,
+                "coordinate": "normalized_page_text"
+              },
+              "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+              "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+            },
+            "source_anomaly": {
+              "correction_id": "WEB-133-P2",
+              "archive_latin_text": "Fines sui mandati excercere non intellegitur delegatus qui aliomodo ac in mandato determinatur, ea peragit ad quae delegatus est, nisi modus ab ipso delegante ad validitatem fuerit praescriptus.",
+              "archive_observed": "excercere non intellegitur delegatus qui aliomodo",
+              "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+              "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+              "archive_latin_source_span": {
+                "start": 41053,
+                "end": 41357,
+                "coordinate": "normalized_page_text"
+              },
+              "archive_source_witness": null,
+              "editorial_reading": "excedere non intellegitur delegatus qui alio modo",
+              "archive_text_retained": true
+            },
+            "independent_transcription_review_pending": true
+          },
           "source_span": {
-            "coordinate": "normalized_page_text",
-            "start": 41162,
-            "end": 41356,
-            "containing_canon_span": {
-              "start": 41053,
-              "end": 41357
-            }
+            "coordinate": "normalized_pdf_page_text",
+            "start": 1650,
+            "end": 1844
           },
           "translation_span": null,
           "legislative_version": null,
-          "latin_excerpt_sha256": "b9b481a3ea991e7a3650b131152b99b39099fb3406d00daa8a59c18ebcd54068",
+          "latin_excerpt_sha256": "44b6941f5dc907e970951acd47b54e265a4c0470bb7d9bda61d75ca0dbff0f64",
           "latin_text_present": true,
           "english_witness_text_present": true,
           "english_text_present": true,
           "source_span_present": true,
-          "alignment_status": "unreviewed_same_id",
-          "english_language_status": "language_unverified",
+          "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+          "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
           "specific_condition_cues_latin": {
             "exception_or_dispensation": [
               "nisi"
@@ -15883,7 +15955,9 @@
           "unresolved_applicability": [
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending"
           ]
         }
       ],
@@ -15894,7 +15968,9 @@
       "unresolved_applicability": [
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending"
       ],
       "individually_assessed": true
     },
@@ -16146,8 +16222,11 @@
           "english_language_status": "language_unverified",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
-          "stage4_module": "CanonLaw.Stage4.ExecutivePrescriptObservance",
-          "stage4_theorems": [],
+          "stage4_module": "CanonLaw.Stage4.GovernancePowerKinds",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.GovernancePowerKinds.governance_power_is_legislative_executive_or_judicial",
+            "CanonLaw.Stage4.GovernancePowerKinds.legislative_and_judicial_powers_are_distinct"
+          ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
@@ -16206,8 +16285,11 @@
             ]
           },
           "condition_screen": "candidate_cues_found",
-          "stage4_module": "CanonLaw.Stage4.ExecutivePrescriptObservance",
-          "stage4_theorems": [],
+          "stage4_module": "CanonLaw.Stage4.GovernancePowerKinds",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.GovernancePowerKinds.lower_legislator_without_express_law_cannot_delegate_validly",
+            "CanonLaw.Stage4.GovernancePowerKinds.higher_law_conflict_invalidates_lower_legislative_act"
+          ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
@@ -16261,8 +16343,11 @@
             ]
           },
           "condition_screen": "candidate_cues_found",
-          "stage4_module": "CanonLaw.Stage4.ExecutivePrescriptObservance",
-          "stage4_theorems": [],
+          "stage4_module": "CanonLaw.Stage4.GovernancePowerKinds",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.GovernancePowerKinds.nonpreparatory_judicial_delegation_is_excluded",
+            "CanonLaw.Stage4.GovernancePowerKinds.preparatory_delegation_avoids_this_judicial_bar"
+          ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
@@ -16312,6 +16397,13 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.ExecutivePrescriptObservance",
           "stage4_theorems": [
+            "CanonLaw.Stage4.ExecutivePrescriptObservance.supplied_power_observance_requires_same_forum",
+            "CanonLaw.Stage4.ExecutivePrescriptObservance.delegation_observance_requires_canon137_route",
+            "CanonLaw.Stage4.ExecutivePrescriptObservance.concurrent_observance_requires_canon139_retention",
+            "CanonLaw.Stage4.ExecutivePrescriptObservance.multiple_observance_requires_canon140_style",
+            "CanonLaw.Stage4.ExecutivePrescriptObservance.successive_observance_requires_canon141_priority",
+            "CanonLaw.Stage4.ExecutivePrescriptObservance.delegated_observance_requires_canon142_continuance_or_exception",
+            "CanonLaw.Stage4.ExecutivePrescriptObservance.ordinary_observance_requires_canon143_continuance",
             "CanonLaw.Stage4.ExecutivePrescriptObservance.following_executive_canons_are_exactly_136_through_144",
             "CanonLaw.Stage4.ExecutivePrescriptObservance.territorial_observance_requires_canon136_power_route",
             "CanonLaw.Stage4.ExecutivePrescriptObservance.interpretation_observance_requires_granted_power"
@@ -16351,33 +16443,65 @@
           "provision": "main",
           "stable_id": "CIC:136:main@reconciled",
           "source": {
-            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
-            "latin_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
-            "source_text_sha256": "fdf94cff945e793aa4faae5666ab907423e704db5a1f97010ae836d35d72abcf",
+            "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+            "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+            "source_text_sha256": "2c3923fd8d32d56f7401ce3941916b3b32a2617a7c5d101489488802da3076cc",
             "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
             "english_sha256": null,
             "english_text_sha256": null,
             "version_track": "reconciled_archive_witness"
           },
-          "source_witness_status": "exact_clause_span_recovered_from_pinned_parent",
+          "source_witness_status": "exact_clause_span_verified_in_locked_pdf",
+          "editorial_source_correction": {
+            "correction_id": "WEB-136-MAIN",
+            "raw_web_provenance": {
+              "inventory": "data/processed/reconciled-candidate-inventory.json",
+              "canon": "136",
+              "clause": "main",
+              "latin_source_span": {
+                "start": 42999,
+                "end": 43406,
+                "coordinate": "normalized_page_text"
+              },
+              "english_source_span": {
+                "start": 3772,
+                "end": 4196,
+                "coordinate": "normalized_page_text"
+              },
+              "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+              "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+            },
+            "source_anomaly": {
+              "correction_id": "WEB-136-MAIN",
+              "archive_latin_text": "Potestatem exsecutivam aliquis, licet extra territorium exsistens, exercere valet in subditos, etiam a territorio absentes, nisi aliud ex rei natura aut ex iuris praescripto constet; in peregrinos in territorio actu degentes, si agatur defavoribus concedendis aut de exsecutioni mandandis sive legibus universalibus sive legibus particularibus, quibus ipsi ad normam can. 13, § 2, n. 2 tenentur.",
+              "archive_observed": "defavoribus",
+              "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+              "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+              "archive_latin_source_span": {
+                "start": 42999,
+                "end": 43406,
+                "coordinate": "normalized_page_text"
+              },
+              "archive_source_witness": null,
+              "editorial_reading": "de favoribus",
+              "archive_text_retained": true
+            },
+            "independent_transcription_review_pending": true
+          },
           "source_span": {
-            "coordinate": "normalized_page_text",
-            "start": 43010,
-            "end": 43405,
-            "containing_canon_span": {
-              "start": 42999,
-              "end": 43406
-            }
+            "coordinate": "normalized_pdf_page_text",
+            "start": 1692,
+            "end": 2088
           },
           "translation_span": null,
           "legislative_version": null,
-          "latin_excerpt_sha256": "fdf94cff945e793aa4faae5666ab907423e704db5a1f97010ae836d35d72abcf",
+          "latin_excerpt_sha256": "2c3923fd8d32d56f7401ce3941916b3b32a2617a7c5d101489488802da3076cc",
           "latin_text_present": true,
           "english_witness_text_present": true,
           "english_text_present": true,
           "source_span_present": true,
-          "alignment_status": "unreviewed_same_id",
-          "english_language_status": "language_unverified",
+          "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+          "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
           "specific_condition_cues_latin": {
             "jurisdiction": [
               "territorio",
@@ -16406,7 +16530,9 @@
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
             "jurisdiction_requires_case_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending"
           ]
         }
       ],
@@ -16418,7 +16544,9 @@
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "jurisdiction_requires_case_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending"
       ],
       "individually_assessed": true
     },
@@ -17086,6 +17214,7 @@
           "stage4_theorems": [
             "CanonLaw.Stage4.Governance.first_unrevoked_is_active",
             "CanonLaw.Stage4.Governance.first_unrevoked_is_listed",
+            "CanonLaw.Stage4.Governance.first_unrevoked_is_earliest_eligible",
             "CanonLaw.Stage4.Governance.chosen_delegate_has_same_affair_and_unrevoked_mandate",
             "CanonLaw.Stage4.Governance.earlier_unrevoked_mandate_has_priority",
             "CanonLaw.Stage4.Governance.revoked_earlier_mandate_yields_to_later",
@@ -17189,33 +17318,65 @@
           "provision": "p2",
           "stable_id": "CIC:142:p2@reconciled",
           "source": {
-            "latin_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
-            "latin_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
-            "source_text_sha256": "986c2f8389900f0d9a2d700c62d210299fecf900f30d155d40fad0142632c50b",
+            "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+            "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+            "source_text_sha256": "f2ed76168cda18af0c3e8c24ca41740b8b84756e43389dcf1f44d98862116b66",
             "english_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann129-144_en.html",
             "english_sha256": null,
             "english_text_sha256": null,
             "version_track": "reconciled_archive_witness"
           },
-          "source_witness_status": "exact_clause_span_recovered_from_pinned_parent",
+          "source_witness_status": "exact_clause_span_verified_in_locked_pdf",
+          "editorial_source_correction": {
+            "correction_id": "WEB-142-P2",
+            "raw_web_provenance": {
+              "inventory": "data/processed/reconciled-candidate-inventory.json",
+              "canon": "142",
+              "clause": "p2",
+              "latin_source_span": {
+                "start": 45339,
+                "end": 45850,
+                "coordinate": "normalized_page_text"
+              },
+              "english_source_span": {
+                "start": 6426,
+                "end": 7092,
+                "coordinate": "normalized_page_text"
+              },
+              "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+              "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+            },
+            "source_anomaly": {
+              "correction_id": "WEB-142-P2",
+              "archive_latin_text": "Actus tamen ex potestate delegate, quae exercetur pro solo foro interno, per inadvertentiam positus, elapso concessionis tempore, validus est.",
+              "archive_observed": "delegate",
+              "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+              "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+              "archive_latin_source_span": {
+                "start": 45339,
+                "end": 45850,
+                "coordinate": "normalized_page_text"
+              },
+              "archive_source_witness": null,
+              "editorial_reading": "delegata",
+              "archive_text_retained": true
+            },
+            "independent_transcription_review_pending": true
+          },
           "source_span": {
-            "coordinate": "normalized_page_text",
-            "start": 45707,
-            "end": 45849,
-            "containing_canon_span": {
-              "start": 45339,
-              "end": 45850
-            }
+            "coordinate": "normalized_pdf_page_text",
+            "start": 1873,
+            "end": 2015
           },
           "translation_span": null,
           "legislative_version": null,
-          "latin_excerpt_sha256": "986c2f8389900f0d9a2d700c62d210299fecf900f30d155d40fad0142632c50b",
+          "latin_excerpt_sha256": "f2ed76168cda18af0c3e8c24ca41740b8b84756e43389dcf1f44d98862116b66",
           "latin_text_present": true,
           "english_witness_text_present": true,
           "english_text_present": true,
           "source_span_present": true,
-          "alignment_status": "unreviewed_same_id",
-          "english_language_status": "language_unverified",
+          "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+          "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
           "specific_condition_cues_latin": {
             "temporal": [
               "tempore"
@@ -17242,6 +17403,8 @@
             "authority_requires_case_review",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending",
             "temporal_requires_case_review"
           ]
         }
@@ -17256,6 +17419,8 @@
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
         "precedence_or_conflict_requires_case_review",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending",
         "temporal_requires_case_review"
       ],
       "individually_assessed": true

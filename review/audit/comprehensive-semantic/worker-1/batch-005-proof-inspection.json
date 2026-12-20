@@ -1,0 +1,93 @@
+{
+  "worker": 1,
+  "batch": 5,
+  "count": 50,
+  "modules": [
+    "CanonLaw/Stage4/AuthenticInterpretation.lean",
+    "CanonLaw/Stage4/CodeTransition.lean",
+    "CanonLaw/Stage4/CollegialAndJuridicActs.lean",
+    "CanonLaw/Stage4/CollegialVoting.lean",
+    "CanonLaw/Stage4/ConcurrentExecutiveAuthority.lean",
+    "CanonLaw/Stage4/CustomAsInterpreter.lean",
+    "CanonLaw/Stage4/CustomFormation.lean",
+    "CanonLaw/Stage4/DecreeResponseTime.lean",
+    "CanonLaw/Stage4/DelegatedPowerCessation.lean",
+    "CanonLaw/Stage4/DispensationCompetence.lean",
+    "CanonLaw/Stage4/DoubtAndIgnorance.lean",
+    "CanonLaw/Stage4/ExecutivePowerInterpretation.lean",
+    "CanonLaw/Stage4/ExecutivePrescriptObservance.lean",
+    "CanonLaw/Stage4/ExecutiveSubdelegation.lean",
+    "CanonLaw/Stage4/ExecutiveTerritorialScope.lean",
+    "CanonLaw/Stage4/ExpressInvalidity.lean",
+    "CanonLaw/Stage4/Governance.lean",
+    "CanonLaw/Stage4/GovernancePowerKinds.lean",
+    "CanonLaw/Stage4/GovernancePowerRules.lean",
+    "CanonLaw/Stage4/GovernanceSubjects.lean",
+    "CanonLaw/Stage4/JuridicContinuance.lean",
+    "CanonLaw/Stage4/JuridicDivision.lean",
+    "CanonLaw/Stage4/JuridicPatrimony.lean",
+    "CanonLaw/Stage4/LawInterpretiveMethods.lean",
+    "CanonLaw/Stage4/LawPromulgationAndForce.lean",
+    "CanonLaw/Stage4/LawSuccessionAndReception.lean",
+    "CanonLaw/Stage4/OrdinaryPowerContinuity.lean",
+    "CanonLaw/Stage4/OrdinaryRoles.lean",
+    "CanonLaw/Stage4/RequiredConsultation.lean",
+    "CanonLaw/Stage4/SubjectAndRepresentation.lean",
+    "CanonLaw/Stage4/TemporalLawNorms.lean",
+    "CanonLaw/Stage4/TerritorialLawScope.lean",
+    "CanonLaw/Stage5/LegislativeApplicability.lean"
+  ],
+  "source_token_violations": [],
+  "unresolved_mappings": [],
+  "generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:124:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.qualified"
+    },
+    {
+      "stable_id": "CIC:124:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.essentialsPresent"
+    },
+    {
+      "stable_id": "CIC:124:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ActCase.requiredFormPresent"
+    },
+    {
+      "stable_id": "CIC:125:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.externalForce"
+    },
+    {
+      "stable_id": "CIC:125:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.couldNotResist"
+    },
+    {
+      "stable_id": "CIC:125:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.CollegialAndJuridicActs.ForcedActCase.forceCausedAct"
+    },
+    {
+      "stable_id": "CIC:135:p4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutivePrescriptObservance.FollowingCanon.number"
+    },
+    {
+      "stable_id": "CIC:137:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutiveSubdelegation.GrantScope.covers"
+    },
+    {
+      "stable_id": "CIC:137:p3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.expressPermissionFromOriginalGrantor"
+    },
+    {
+      "stable_id": "CIC:137:p4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.alreadySubdelegated"
+    },
+    {
+      "stable_id": "CIC:137:p4@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ExecutiveSubdelegation.ExecutiveGrantCase.expressPermissionForFurtherSubdelegation"
+    }
+  ],
+  "declarations_inspected": 723,
+  "missing_axiom_inspections": [],
+  "unapproved_axiom_dependencies": {},
+  "lean_exit_code": 0,
+  "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+}

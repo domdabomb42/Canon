@@ -22,8 +22,15 @@ structure PatrimonyModel where
   belongsTo : PatrimonialItem → JuridicPersonId → Instant → Prop
   founderOrDonorRestriction : PatrimonialItem → JuridicPersonId → Prop
   acquiredRightOf : PatrimonialItem → SubjectId → Prop
-  respectsFoundersAndDonors : PatrimonialItem → JuridicPersonId → Prop
-  respectsAcquiredRights : PatrimonialItem → JuridicPersonId → Prop
+  restrictionsSurveyComplete : PatrimonialItem → JuridicPersonId → Prop
+  respectsFounderOrDonorRestriction : PatrimonialItem → JuridicPersonId → SubjectId → Instant → Prop
+  respectsAcquiredRightOf : PatrimonialItem → SubjectId → SubjectId → Instant → Prop
+
+def PreservesPatrimonialRestrictions (m : PatrimonyModel) (item : PatrimonialItem)
+    (source : JuridicPersonId) (recipient : SubjectId) (time : Instant) : Prop :=
+  m.restrictionsSurveyComplete item source ∧
+  (m.founderOrDonorRestriction item source → m.respectsFounderOrDonorRestriction item source recipient time) ∧
+  (∀ holder, m.acquiredRightOf item holder → m.respectsAcquiredRightOf item holder recipient time)
 
 structure MergerCase where
   facts : FactualModel
@@ -32,16 +39,34 @@ structure MergerCase where
   after : Instant
   occurred : facts.eventOccurred mergerEvent after
   chronological : before.tick < after.tick
+  immediatePredecessorState : before.tick + 1 = after.tick
   predecessors : List Entity
   atLeastTwo : 2 ≤ predecessors.length
   predecessorDistinct : (predecessors.map Entity.identity).Nodup
   newEntity : Entity
-  newPublic : newEntity.publicity = .publicEntity
-  priorPublic : ∀ p, p ∈ predecessors → p.publicity = .publicEntity
+  newDistinct : ∀ p ∈ predecessors, p.identity ≠ newEntity.identity
+  juridicPersonalityAt : JuridicPersonId → Instant → Prop
+  recognizedPublicAt : JuridicPersonId → Instant → Prop
+  newPersonality : juridicPersonalityAt newEntity.identity after
+  priorPersonality : ∀ p ∈ predecessors, juridicPersonalityAt p.identity before
+  priorPublic : ∀ p ∈ predecessors,
+    p.publicity = .publicEntity ∧ recognizedPublicAt p.identity before
   constitutedByMerger : EventId → List JuridicPersonId → JuridicPersonId → Prop
   actualMerger : constitutedByMerger mergerEvent
     (predecessors.map Entity.identity) newEntity.identity
   patrimony : PatrimonyModel
+  dicasteryClarificationApplicable : Prop
+  nonPatrimonialRightOf : String → JuridicPersonId → Instant → Prop
+  dicasteryParishClarificationApplicable : Prop
+  isParish : JuridicPersonId → Prop
+  suppressedAtUnion : JuridicPersonId → EventId → Prop
+
+/-- Supplemental interpretation in DLT Prot. 18375/2024, section C.1,
+conditional on its applicability to the particular union. This is not
+an additional textual amendment to c.121. -/
+def AcquiredNonPatrimonialRightUnderDLT2024 (c : MergerCase) (right : String) : Prop :=
+  c.dicasteryClarificationApplicable ∧
+  ∃ p, p ∈ c.predecessors ∧ c.nonPatrimonialRightOf right p.identity c.before
 
 inductive AcquiredByCanon121 (c : MergerCase)
     (item : PatrimonialItem) : Prop where
@@ -63,9 +88,23 @@ def LawfulMergerAllocationByCanon121 (c : MergerCase) : Prop :=
     c.patrimony.belongsTo item c.newEntity.identity c.after) ∧
   (∀ item, AssumedByCanon121 c item →
     c.patrimony.belongsTo item c.newEntity.identity c.after) ∧
-  (∀ item, (AcquiredByCanon121 c item ∨ AssumedByCanon121 c item) →
-    c.patrimony.respectsFoundersAndDonors item c.newEntity.identity ∧
-    c.patrimony.respectsAcquiredRights item c.newEntity.identity)
+  (∀ p ∈ c.predecessors, ∀ item, c.patrimony.belongsTo item p.identity c.before →
+    PreservesPatrimonialRestrictions c.patrimony item p.identity (.juridic c.newEntity.identity) c.after)
+
+/-- Particular response DLT Prot.18715/2025, 9 September 2025, concerns
+suppressed parishes united with a receiving parish. Acquisition under
+the source interpretation is at the merger event itself, not after a
+future valuation. This local consequence does not extend the particular
+reply to unrelated institutions or certify historical applicability. -/
+def ParishUnionUnderDLT2025 (c : MergerCase) : Prop :=
+  c.dicasteryParishClarificationApplicable ∧ c.isParish c.newEntity.identity ∧
+  (∀ p, p ∈ c.predecessors → c.isParish p.identity ∧ c.suppressedAtUnion p.identity c.mergerEvent)
+
+def ImmediateTransferDutyUnderDLT2025 (c : MergerCase) (item : PatrimonialItem) : Prop :=
+  ParishUnionUnderDLT2025 c ∧ AcquiredByCanon121 c item
+
+def ImmediateTransferCompliesWithDLT2025 (c : MergerCase) (item : PatrimonialItem) : Prop :=
+  ImmediateTransferDutyUnderDLT2025 c item ∧ c.patrimony.belongsTo item c.newEntity.identity c.after
 
 theorem former_goods_and_rights_are_inherited
     (c : MergerCase) (p : Entity) (listed : p ∈ c.predecessors)
@@ -95,93 +134,154 @@ theorem obligation_cannot_be_acquired_as_a_good
 structure ExtinctionAllocationCase where
   entity : Entity
   patrimony : PatrimonyModel
+  continuance : JuridicContinuance.ContinuanceCase
+  sameEntity : continuance.entity = entity
+  before : Instant
   extinctAt : Instant
-  extinctionEstablished : Prop
-  superior : JuridicPersonId
-  lawSuccessor : PatrimonialItem → Option JuridicPersonId
-  statuteSuccessor : PatrimonialItem → Option JuridicPersonId
+  chronological : before.tick < extinctAt.tick
+  sameAssessment : continuance.assessment = extinctAt
+  allocationAssessment : Instant
+  assessmentAfterExtinction : extinctAt.tick ≤ allocationAssessment.tick
+  actualExtinctionAt : JuridicPersonId → Instant → Prop
+  juridicPersonalityAt : JuridicPersonId → Instant → Prop
+  recognizedPublicity : JuridicPersonId → Publicity → Instant → Prop
+  actualPriorPersonality : juridicPersonalityAt entity.identity before
+  priorPublicity : recognizedPublicity entity.identity entity.publicity before
+  immediatelySuperior : JuridicPersonId → JuridicPersonId → Instant → Prop
+  destinationSurveyComplete : PatrimonialItem → Prop
+  applicableLaw : WitnessId → JuridicPersonId → Instant → Prop
+  applicableOwnStatute : WitnessId → JuridicPersonId → Instant → Prop
+  providesDestination : WitnessId → PatrimonialItem → Prop
+  designatesSuccessor : WitnessId → PatrimonialItem → SubjectId → Prop
+  destinationResolved : PatrimonialItem → SubjectId → Prop
+  privateRightIncludedAsGood : AssetId → Prop
+  privateRightsScopeReviewed : Prop
+  privateAssociationOfFaithful : Prop
+  c326DonorRestriction : PatrimonialItem → JuridicPersonId → Prop
+  respectsC326DonorRestriction : PatrimonialItem → JuridicPersonId → SubjectId → Instant → Prop
+  patrimonySurveyComplete : Prop
+  allocationOccurred : PatrimonialItem → SubjectId → Instant → Prop
+
+def ExtinctionEstablished (c : ExtinctionAllocationCase) : Prop :=
+  JuridicContinuance.ExtinctByCanon120p1 c.continuance ∧
+    c.actualExtinctionAt c.entity.identity c.extinctAt
+
+def PublicDestinationRule (c : ExtinctionAllocationCase) (item : PatrimonialItem)
+    (witness : WitnessId) : Prop :=
+  (c.applicableLaw witness c.entity.identity c.extinctAt ∨
+    c.applicableOwnStatute witness c.entity.identity c.extinctAt) ∧
+  c.providesDestination witness item
+
+def PrivateDestinationRule (c : ExtinctionAllocationCase) (item : PatrimonialItem)
+    (witness : WitnessId) : Prop :=
+  c.applicableOwnStatute witness c.entity.identity c.extinctAt ∧
+    c.providesDestination witness item
+
+def PrivateItemCoveredByCanon123 (c : ExtinctionAllocationCase) (item : PatrimonialItem) : Prop :=
+  match item with
+  | .good _ => True
+  | .obligation _ => True
+  | .right id => c.privateRightIncludedAsGood id
 
 inductive PublicSuccessorByCanon123 (c : ExtinctionAllocationCase)
-    (item : PatrimonialItem) : JuridicPersonId → Prop where
-  | law (p : JuridicPersonId) :
-      c.extinctionEstablished →
-      c.patrimony.belongsTo item c.entity.identity c.extinctAt →
+    (item : PatrimonialItem) : SubjectId → Prop where
+  | designated (w : WitnessId) (p : SubjectId) :
+      ExtinctionEstablished c →
+      c.patrimony.belongsTo item c.entity.identity c.before →
       c.entity.publicity = .publicEntity →
-      c.lawSuccessor item = some p →
-      PublicSuccessorByCanon123 c item p
-  | statute (p : JuridicPersonId) :
-      c.extinctionEstablished →
-      c.patrimony.belongsTo item c.entity.identity c.extinctAt →
+      c.destinationSurveyComplete item →
+      PublicDestinationRule c item w → c.designatesSuccessor w item p →
+      c.destinationResolved item p → PublicSuccessorByCanon123 c item p
+  | superior (p : JuridicPersonId) :
+      ExtinctionEstablished c →
+      c.patrimony.belongsTo item c.entity.identity c.before →
       c.entity.publicity = .publicEntity →
-      c.statuteSuccessor item = some p →
-      PublicSuccessorByCanon123 c item p
-  | superior :
-      c.extinctionEstablished →
-      c.patrimony.belongsTo item c.entity.identity c.extinctAt →
-      c.entity.publicity = .publicEntity →
-      c.lawSuccessor item = none →
-      c.statuteSuccessor item = none →
-      PublicSuccessorByCanon123 c item c.superior
+      c.destinationSurveyComplete item →
+      (¬ ∃ witness, PublicDestinationRule c item witness) →
+      c.immediatelySuperior c.entity.identity p c.extinctAt →
+      c.juridicPersonalityAt p c.extinctAt →
+      p ≠ c.entity.identity → PublicSuccessorByCanon123 c item (.juridic p)
 
 inductive PrivateSuccessorByCanon123 (c : ExtinctionAllocationCase)
-    (item : PatrimonialItem) : JuridicPersonId → Prop where
-  | statute (p : JuridicPersonId) :
-      c.extinctionEstablished →
-      c.patrimony.belongsTo item c.entity.identity c.extinctAt →
+    (item : PatrimonialItem) : SubjectId → Prop where
+  | statute (w : WitnessId) (p : SubjectId) :
+      ExtinctionEstablished c →
+      c.patrimony.belongsTo item c.entity.identity c.before →
       c.entity.publicity = .privateEntity →
-      c.statuteSuccessor item = some p →
-      PrivateSuccessorByCanon123 c item p
+      PrivateItemCoveredByCanon123 c item →
+      c.destinationSurveyComplete item →
+      PrivateDestinationRule c item w → c.designatesSuccessor w item p →
+      c.destinationResolved item p → PrivateSuccessorByCanon123 c item p
+
+def CoveredItemByCanon123 (c : ExtinctionAllocationCase) (item : PatrimonialItem) : Prop :=
+  c.entity.publicity = .publicEntity ∨
+    (c.entity.publicity = .privateEntity ∧ PrivateItemCoveredByCanon123 c item)
+
+/-- The more specific c.326 §2 applies to private associations of the
+faithful, independently of c.123's private-statute destination rule. -/
+def PreservesPrivateAssociationRightsByCanon326p2 (c : ExtinctionAllocationCase)
+    (item : PatrimonialItem) (recipient : SubjectId) (time : Instant) : Prop :=
+  c.patrimony.restrictionsSurveyComplete item c.entity.identity ∧
+  (c.c326DonorRestriction item c.entity.identity →
+    c.respectsC326DonorRestriction item c.entity.identity recipient time) ∧
+  (∀ holder, c.patrimony.acquiredRightOf item holder →
+    c.patrimony.respectsAcquiredRightOf item holder recipient time)
 
 def LawfulExtinctionAllocationByCanon123 (c : ExtinctionAllocationCase) : Prop :=
-  ∀ item p, c.patrimony.belongsTo item c.entity.identity c.extinctAt →
-    (PublicSuccessorByCanon123 c item p ∨
-      PrivateSuccessorByCanon123 c item p) →
-    c.patrimony.respectsFoundersAndDonors item p ∧
-    c.patrimony.respectsAcquiredRights item p
+  ExtinctionEstablished c ∧ c.patrimonySurveyComplete ∧
+  (c.entity.publicity = .privateEntity → c.privateRightsScopeReviewed) ∧
+  ∀ item, c.patrimony.belongsTo item c.entity.identity c.before →
+    CoveredItemByCanon123 c item →
+    (∃ p, PublicSuccessorByCanon123 c item p ∨ PrivateSuccessorByCanon123 c item p) ∧
+    ∀ p, (PublicSuccessorByCanon123 c item p ∨ PrivateSuccessorByCanon123 c item p) →
+      ∃ time, c.extinctAt.tick ≤ time.tick ∧ time.tick ≤ c.allocationAssessment.tick ∧
+        c.allocationOccurred item p time ∧
+        (c.entity.publicity = .publicEntity →
+          PreservesPatrimonialRestrictions c.patrimony item c.entity.identity p time) ∧
+        (c.entity.publicity = .privateEntity → c.privateAssociationOfFaithful →
+          PreservesPrivateAssociationRightsByCanon326p2 c item p time)
 
 theorem silent_law_and_statutes_select_immediate_superior
-    (c : ExtinctionAllocationCase) (item : PatrimonialItem)
-    (extinct : c.extinctionEstablished)
-    (owned : c.patrimony.belongsTo item c.entity.identity c.extinctAt)
+    (c : ExtinctionAllocationCase) (item : PatrimonialItem) (p : JuridicPersonId)
+    (extinct : ExtinctionEstablished c)
+    (owned : c.patrimony.belongsTo item c.entity.identity c.before)
     (publicEntity : c.entity.publicity = .publicEntity)
-    (noLaw : c.lawSuccessor item = none)
-    (noStatute : c.statuteSuccessor item = none) :
-    PublicSuccessorByCanon123 c item c.superior :=
-  .superior extinct owned publicEntity noLaw noStatute
+    (survey : c.destinationSurveyComplete item)
+    (noRule : ¬ ∃ witness, PublicDestinationRule c item witness)
+    (immediate : c.immediatelySuperior c.entity.identity p c.extinctAt)
+    (personality : c.juridicPersonalityAt p c.extinctAt)
+    (distinct : p ≠ c.entity.identity) :
+    PublicSuccessorByCanon123 c item (.juridic p) :=
+  .superior p extinct owned publicEntity survey noRule immediate personality distinct
 
 theorem explicit_law_displaces_fallback_to_superior
-    (c : ExtinctionAllocationCase) (item : PatrimonialItem)
-    (p : JuridicPersonId) (law : c.lawSuccessor item = some p) :
-    ¬ (c.lawSuccessor item = none ∧
-       PublicSuccessorByCanon123 c item c.superior) := by
-  intro h
-  rw [law] at h
-  cases h.1
+    (c : ExtinctionAllocationCase) (item : PatrimonialItem) (w : WitnessId)
+    (rule : PublicDestinationRule c item w) :
+    ¬ (¬ ∃ witness, PublicDestinationRule c item witness) :=
+  fun silent => silent ⟨w, rule⟩
 
 theorem private_entity_has_no_public_fallback
-    (c : ExtinctionAllocationCase) (item : PatrimonialItem)
+    (c : ExtinctionAllocationCase) (item : PatrimonialItem) (p : SubjectId)
     (privateEntity : c.entity.publicity = .privateEntity) :
-    ¬ PublicSuccessorByCanon123 c item c.superior := by
+    ¬ PublicSuccessorByCanon123 c item p := by
   intro successor
   cases successor with
-  | law _ _ _ publicEntity _ => simp [privateEntity] at publicEntity
-  | statute _ _ _ publicEntity _ => simp [privateEntity] at publicEntity
-  | superior _ _ publicEntity _ _ => simp [privateEntity] at publicEntity
+  | designated _ _ _ _ publicEntity _ _ _ _ => simp [privateEntity] at publicEntity
+  | superior _ _ _ publicEntity _ _ _ _ _ => simp [privateEntity] at publicEntity
 
 theorem unowned_item_has_no_canon123_successor
     (c : ExtinctionAllocationCase) (item : PatrimonialItem)
-    (unowned : ¬ c.patrimony.belongsTo item c.entity.identity c.extinctAt)
-    (p : JuridicPersonId) :
+    (unowned : ¬ c.patrimony.belongsTo item c.entity.identity c.before)
+    (p : SubjectId) :
     ¬ PublicSuccessorByCanon123 c item p ∧
       ¬ PrivateSuccessorByCanon123 c item p := by
   constructor
   · intro successor
     cases successor with
-    | law _ _ owned _ _ => exact unowned owned
-    | statute _ _ owned _ _ => exact unowned owned
-    | superior _ owned _ _ _ => exact unowned owned
+    | designated _ _ _ owned _ _ _ _ _ => exact unowned owned
+    | superior _ _ owned _ _ _ _ _ _ => exact unowned owned
   · intro successor
     cases successor with
-    | statute _ owned _ _ => exact unowned owned
+    | statute _ _ _ owned _ _ _ _ _ _ => exact unowned owned
 
 end CanonLaw.Stage4.JuridicPatrimony
