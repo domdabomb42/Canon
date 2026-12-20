@@ -583,6 +583,32 @@
         "end": 765,
         "clause_text_sha256": "147ccad0a62b7a098c948355ebc5e786260327fa1bf734a431e8ad36ae467ce3"
       }
+    },
+    {
+      "id": "WEB-122-MAINI2",
+      "canon": "122",
+      "provision": "maini2",
+      "language": "latin",
+      "observed": "iisdempropria",
+      "editorial_reading": "iisdem propria",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 18, PDF page index 48",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann96-123_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered Vatican AAS OCR-retypeset page 48 (printed page 18) displays iisdem propria as two words over successive lines; pinned English corroborates the burdens belonging to the relevant goods. Raw HTML and physical-original and applicability uncertainty remain preserved. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "ut usus et ususfructus communium bonorum, quae divisioni obnoxia non sunt, utrique personae iuridicae cedant, oneraque iisdem propria utrique imponantur, servata item debita proportione ex aequo et bono definienda.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 48,
+        "page_text_sha256": "61fa0d1ea02e4b44894acd4bfb70c11f24859b0b84cd319f32d28e07980a4a0b",
+        "start": 1945,
+        "end": 2159,
+        "clause_text_sha256": "d1c390e0d5fadc23d2da993c6d6a2fadecab83002bd8159e3db3b6337bea8294"
+      }
     }
   ],
   "official_errata_witnesses": [
