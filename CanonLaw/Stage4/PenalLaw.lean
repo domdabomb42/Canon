@@ -617,71 +617,48 @@ theorem canon1324p1i4_eighteen_is_outside_this_minor_ground
   intro mitigation
   omega
 
-structure ListedMitigationOutcomeByCanon1324p3 where
-  canon1324p1CircumstanceEstablished : Prop
-  boundByLataeSententiaePenalty : Prop
-  milderPenaltyOrPenanceMayBeUsed : Prop
-
-def OutcomeForListedMitigationByCanon1324p3
-    (c : ListedMitigationOutcomeByCanon1324p3) : Prop :=
-  c.canon1324p1CircumstanceEstablished ->
-    (Not c.boundByLataeSententiaePenalty /\ c.milderPenaltyOrPenanceMayBeUsed)
-
-theorem canon1324p3_listed_mitigation_removes_latae_binding_but_allows_other_response
-    (c : ListedMitigationOutcomeByCanon1324p3)
-    (h : OutcomeForListedMitigationByCanon1324p3 c)
-    (circumstance : c.canon1324p1CircumstanceEstablished) :
-    Not c.boundByLataeSententiaePenalty /\ c.milderPenaltyOrPenanceMayBeUsed := h circumstance
-
-def exampleMinorLataePenaltyOutcome : ListedMitigationOutcomeByCanon1324p3 where
-  canon1324p1CircumstanceEstablished := True
-  boundByLataeSententiaePenalty := False
-  milderPenaltyOrPenanceMayBeUsed := True
-
-theorem canon1324p3_minor_countermodel_separates_mitigation_from_exemption :
-    OutcomeForListedMitigationByCanon1324p3 exampleMinorLataePenaltyOutcome /\
-      Not exampleMinorLataePenaltyOutcome.boundByLataeSententiaePenalty /\
-      exampleMinorLataePenaltyOutcome.milderPenaltyOrPenanceMayBeUsed := by
-  exact ⟨(fun _ => ⟨id, True.intro⟩), id, True.intro⟩
-
 /-! Additional c.1323 grounds retain their factual and legal qualifiers; a
 single generic "excuse" flag would erase distinctions in the source. -/
 structure InculpableIgnoranceByCanon1323i2 where
   unawareOfViolation : Bool
-  ignoranceWithoutFault : Bool
+  inadvertenceAboutViolation : Bool
+  errorAboutViolation : Bool
+  stateWithoutFault : Bool
 
 def IgnoranceExemptionByCanon1323i2 (c : InculpableIgnoranceByCanon1323i2) : Prop :=
-  c.unawareOfViolation = true /\ c.ignoranceWithoutFault = true
+  (c.unawareOfViolation = true ∨ c.inadvertenceAboutViolation = true ∨
+    c.errorAboutViolation = true) ∧ c.stateWithoutFault = true
 
 theorem canon1323i2_inadvertence_or_error_without_fault_exempts
     (c : InculpableIgnoranceByCanon1323i2)
-    (unaware : c.unawareOfViolation = true)
-    (withoutFault : c.ignoranceWithoutFault = true) :
-    IgnoranceExemptionByCanon1323i2 c := ⟨unaware, withoutFault⟩
+    (state : c.unawareOfViolation = true ∨ c.inadvertenceAboutViolation = true ∨
+      c.errorAboutViolation = true)
+    (withoutFault : c.stateWithoutFault = true) :
+    IgnoranceExemptionByCanon1323i2 c := ⟨state, withoutFault⟩
 
 theorem canon1323i2_faulty_ignorance_does_not_meet_the_exemption
     (c : InculpableIgnoranceByCanon1323i2)
-    (fault : c.ignoranceWithoutFault = false) :
-    Not (IgnoranceExemptionByCanon1323i2 c) := by
+    (fault : c.stateWithoutFault = false) :
+    ¬ IgnoranceExemptionByCanon1323i2 c := by
   intro exempt
   exact Bool.noConfusion (exempt.2.symm.trans fault)
 
 structure PhysicalForceOrFortuitousEventByCanon1323i3 where
-  physicalForce : Bool
-  fortuitousEvent : Bool
-  unforeseeable : Bool
-  unavoidableAfterForeseen : Bool
+  actedUnderPhysicalForce : Bool
+  actedDueToFortuitousEvent : Bool
+  couldNotForeseeEvent : Bool
+  couldNotAvoidAfterForeseeing : Bool
 
 def ForceOrFortuitousExemptionByCanon1323i3
     (c : PhysicalForceOrFortuitousEventByCanon1323i3) : Prop :=
-  c.physicalForce = true \/
-    (c.fortuitousEvent = true /\
-      (c.unforeseeable = true \/ c.unavoidableAfterForeseen = true))
+  c.actedUnderPhysicalForce = true \/
+    (c.actedDueToFortuitousEvent = true /\
+      (c.couldNotForeseeEvent = true \/ c.couldNotAvoidAfterForeseeing = true))
 
 theorem canon1323i3_foreseeable_event_alone_is_not_the_accident_route
     (c : PhysicalForceOrFortuitousEventByCanon1323i3)
-    (noForce : c.physicalForce = false) (foreseeable : c.unforeseeable = false)
-    (avoidable : c.unavoidableAfterForeseen = false) :
+    (noForce : c.actedUnderPhysicalForce = false) (foreseeable : c.couldNotForeseeEvent = false)
+    (avoidable : c.couldNotAvoidAfterForeseeing = false) :
     Not (ForceOrFortuitousExemptionByCanon1323i3 c) := by
   intro exemption
   rcases exemption with force | ⟨_, unseeable | unavoidable⟩
@@ -690,17 +667,24 @@ theorem canon1323i3_foreseeable_event_alone_is_not_the_accident_route
   · exact Bool.noConfusion (avoidable.symm.trans unavoidable)
 
 structure NecessityOrGraveFearByCanon1323i4 where
-  graveFearOrNecessityOrInconvenience : Bool
+  actedUnderAbsolutelyGraveFear : Bool
+  actedUnderRelativelyGraveFear : Bool
+  actedOutOfNecessity : Bool
+  actedOutOfGraveInconvenience : Bool
   actIntrinsicallyEvil : Bool
   actTendsToHarmSouls : Bool
 
+def QualifyingPressureByCanon1323i4 (c : NecessityOrGraveFearByCanon1323i4) : Prop :=
+  c.actedUnderAbsolutelyGraveFear = true ∨ c.actedUnderRelativelyGraveFear = true ∨
+    c.actedOutOfNecessity = true ∨ c.actedOutOfGraveInconvenience = true
+
 def NecessityExemptionByCanon1323i4 (c : NecessityOrGraveFearByCanon1323i4) : Prop :=
-  c.graveFearOrNecessityOrInconvenience = true /\
-    c.actIntrinsicallyEvil = false /\ c.actTendsToHarmSouls = false
+  QualifyingPressureByCanon1323i4 c ∧
+    c.actIntrinsicallyEvil = false ∧ c.actTendsToHarmSouls = false
 
 theorem canon1323i4_grave_pressure_exemption_keeps_both_exclusions
     (c : NecessityOrGraveFearByCanon1323i4)
-    (pressure : c.graveFearOrNecessityOrInconvenience = true)
+    (pressure : QualifyingPressureByCanon1323i4 c)
     (notIntrinsicallyEvil : c.actIntrinsicallyEvil = false)
     (noSoulHarm : c.actTendsToHarmSouls = false) :
     NecessityExemptionByCanon1323i4 c := ⟨pressure, notIntrinsicallyEvil, noSoulHarm⟩
@@ -708,31 +692,34 @@ theorem canon1323i4_grave_pressure_exemption_keeps_both_exclusions
 theorem canon1323i4_intrinsic_evil_falls_outside_exception
     (c : NecessityOrGraveFearByCanon1323i4)
     (intrinsicallyEvil : c.actIntrinsicallyEvil = true) :
-    Not (NecessityExemptionByCanon1323i4 c) := by
+    ¬ NecessityExemptionByCanon1323i4 c := by
   intro exemption
   exact Bool.noConfusion (exemption.2.1.symm.trans intrinsicallyEvil)
 
 structure LegitimateDefenseByCanon1323i5 where
-  defenseAgainstUnjustAggressor : Bool
+  actedForLawfulSelfDefense : Bool
+  actedForLawfulDefenseOfAnother : Bool
+  againstUnjustAggressor : Bool
   dueModerationObserved : Bool
 
 def DefenseExemptionByCanon1323i5 (c : LegitimateDefenseByCanon1323i5) : Prop :=
-  c.defenseAgainstUnjustAggressor = true /\ c.dueModerationObserved = true
+  (c.actedForLawfulSelfDefense = true ∨ c.actedForLawfulDefenseOfAnother = true) ∧
+    c.againstUnjustAggressor = true ∧ c.dueModerationObserved = true
 
 theorem canon1323i5_excessive_defense_is_outside_this_exemption
     (c : LegitimateDefenseByCanon1323i5)
     (notModerate : c.dueModerationObserved = false) :
-    Not (DefenseExemptionByCanon1323i5 c) := by
+    ¬ DefenseExemptionByCanon1323i5 c := by
   intro exemption
-  exact Bool.noConfusion (notModerate.symm.trans exemption.2)
+  exact Bool.noConfusion (notModerate.symm.trans exemption.2.2)
 
-example : Not (IgnoranceExemptionByCanon1323i2 ⟨true, false⟩) := by
+example : Not (IgnoranceExemptionByCanon1323i2 ⟨true, false, false, false⟩) := by
   exact canon1323i2_faulty_ignorance_does_not_meet_the_exemption _ rfl
 example : Not (ForceOrFortuitousExemptionByCanon1323i3 ⟨false, true, false, false⟩) := by
   exact canon1323i3_foreseeable_event_alone_is_not_the_accident_route _ rfl rfl rfl
-example : Not (NecessityExemptionByCanon1323i4 ⟨true, true, false⟩) := by
+example : Not (NecessityExemptionByCanon1323i4 ⟨true, false, false, false, true, false⟩) := by
   exact canon1323i4_intrinsic_evil_falls_outside_exception _ rfl
-example : Not (DefenseExemptionByCanon1323i5 ⟨true, false⟩) := by
+example : Not (DefenseExemptionByCanon1323i5 ⟨true, false, true, false⟩) := by
   exact canon1323i5_excessive_defense_is_outside_this_exemption _ rfl
 
 /-! C.1331 distinguishes the first-stage effects of excommunication from the
@@ -1146,43 +1133,49 @@ theorem canon1350p1_dismissal_is_outside_the_general_support_protection
 /-! C.1326 encodes the four listed aggravating circumstances separately from
 the consequences attached to any established §1 circumstance. -/
 structure AggravatingFactsByCanon1326p1 where
-  continuesAfterConvictionOrDeclaration : Bool
-  circumstancesSupportPersistentBadWill : Bool
-  holdsDignityOrAbusesOfficeToCommitOffense : Bool
-  culpableOffenseForeseen : Bool
-  omittedOrdinaryPrudentPrecautions : Bool
+  judgeCompetentForPenalty : Prop
+  delictEstablished : Prop
+  prescribedPenaltyEstablished : Prop
+  continuesOffendingAfterConviction : Bool
+  continuesOffendingAfterPenaltyDeclaration : Bool
+  persistentBadWillPrudentlyInferable : Bool
+  holdsDignity : Bool
+  abusedAuthorityToCommitOffense : Bool
+  abusedOfficeToCommitOffense : Bool
+  penaltyEstablishedForCulpableOffense : Bool
+  eventForeseen : Bool
+  omittedAvoidancePrecautionsAnyDiligentPersonWouldTake : Bool
   deliberatelySoughtMentalDisturbanceForOffenseOrExcuse : Bool
   voluntarilyExcitedOrNourishedPassion : Bool
 
+def AggravationContextByCanon1326p1 (c : AggravatingFactsByCanon1326p1) : Prop :=
+  c.judgeCompetentForPenalty ∧ c.delictEstablished ∧ c.prescribedPenaltyEstablished
+
+def PersistentOffendingGroundByCanon1326p1i1 (c : AggravatingFactsByCanon1326p1) : Prop :=
+  (c.continuesOffendingAfterConviction = true ∨
+    c.continuesOffendingAfterPenaltyDeclaration = true) ∧
+    c.persistentBadWillPrudentlyInferable = true
+
+def DignityOrAbuseGroundByCanon1326p1i2 (c : AggravatingFactsByCanon1326p1) : Prop :=
+  c.holdsDignity = true ∨
+    c.abusedAuthorityToCommitOffense = true ∨ c.abusedOfficeToCommitOffense = true
+
+def ForeseenCulpableOffenseGroundByCanon1326p1i3 (c : AggravatingFactsByCanon1326p1) : Prop :=
+  c.penaltyEstablishedForCulpableOffense = true ∧ c.eventForeseen = true ∧
+    c.omittedAvoidancePrecautionsAnyDiligentPersonWouldTake = true
+
 def AggravatingCircumstanceByCanon1326p1 (c : AggravatingFactsByCanon1326p1) : Prop :=
-  (c.continuesAfterConvictionOrDeclaration = true /\
-      c.circumstancesSupportPersistentBadWill = true) \/
-    c.holdsDignityOrAbusesOfficeToCommitOffense = true \/
-    (c.culpableOffenseForeseen = true /\ c.omittedOrdinaryPrudentPrecautions = true) \/
+  PersistentOffendingGroundByCanon1326p1i1 c \/
+    DignityOrAbuseGroundByCanon1326p1i2 c \/
+    ForeseenCulpableOffenseGroundByCanon1326p1i3 c \/
     c.deliberatelySoughtMentalDisturbanceForOffenseOrExcuse = true \/
     c.voluntarilyExcitedOrNourishedPassion = true
 
 structure AggravatedPenaltySelectionByCanon1326p1 where
   facts : AggravatingFactsByCanon1326p1
-  baselineSeverity : Nat
-  selectedSeverity : Nat
-
-def MoreSeverePenaltyRequiredByCanon1326p1 (c : AggravatedPenaltySelectionByCanon1326p1) : Prop :=
-  AggravatingCircumstanceByCanon1326p1 c.facts -> c.baselineSeverity < c.selectedSeverity
-
-theorem canon1326p1_established_listed_circumstance_requires_more_severe_penalty
-    (c : AggravatedPenaltySelectionByCanon1326p1)
-    (rule : MoreSeverePenaltyRequiredByCanon1326p1 c)
-    (circumstance : AggravatingCircumstanceByCanon1326p1 c.facts) :
-    c.baselineSeverity < c.selectedSeverity := rule circumstance
-
-theorem canon1326p1_no_increased_severity_fails_the_aggravation_consequence
-    (c : AggravatedPenaltySelectionByCanon1326p1)
-    (circumstance : AggravatingCircumstanceByCanon1326p1 c.facts)
-    (notMoreSevere : Not (c.baselineSeverity < c.selectedSeverity)) :
-    Not (MoreSeverePenaltyRequiredByCanon1326p1 c) := by
-  intro rule
-  exact notMoreSevere (rule circumstance)
+  -- Severity comparison against the prescribed sanction is a qualified
+  -- legal judgment about the selected penalty, not an invented numeric scale.
+  selectedPenaltyReviewedMoreSevereThanPrescribed : Prop
 
 /-! In the original c.1326 §1 the judge *may* punish more severely upon
 one of three grounds. The revised §1 says the judge *must* do so and adds a
@@ -1190,105 +1183,135 @@ fourth ground. These normative route constructors do not certify a concrete
 sentence or interpret the facts of a case. -/
 def OriginalAggravatingGroundByCanon1326p1
     (c : AggravatingFactsByCanon1326p1) : Prop :=
-  (c.continuesAfterConvictionOrDeclaration = true ∧
-    c.circumstancesSupportPersistentBadWill = true) ∨
-  c.holdsDignityOrAbusesOfficeToCommitOffense = true ∨
-  (c.culpableOffenseForeseen = true ∧
-    c.omittedOrdinaryPrudentPrecautions = true)
+  PersistentOffendingGroundByCanon1326p1i1 c ∨
+  DignityOrAbuseGroundByCanon1326p1i2 c ∨
+  ForeseenCulpableOffenseGroundByCanon1326p1i3 c
 
 inductive OriginalMayIncreasePenaltyByCanon1326p1
     (c : AggravatingFactsByCanon1326p1) : Prop where
-  | fromListedGround : OriginalAggravatingGroundByCanon1326p1 c →
+  | fromListedGround : AggravationContextByCanon1326p1 c → OriginalAggravatingGroundByCanon1326p1 c →
       OriginalMayIncreasePenaltyByCanon1326p1 c
 
 inductive RevisedMustIncreasePenaltyByCanon1326p1
     (c : AggravatingFactsByCanon1326p1) : Prop where
-  | fromListedGround : AggravatingCircumstanceByCanon1326p1 c →
+  | fromListedGround : AggravationContextByCanon1326p1 c → AggravatingCircumstanceByCanon1326p1 c →
       RevisedMustIncreasePenaltyByCanon1326p1 c
 
 def AggravatedSelectionCompliesByCanon1326p1
     (c : AggravatedPenaltySelectionByCanon1326p1) : Prop :=
   RevisedMustIncreasePenaltyByCanon1326p1 c.facts ∧
-    c.baselineSeverity < c.selectedSeverity
+    c.selectedPenaltyReviewedMoreSevereThanPrescribed
 
 theorem canon1326p1_1983_any_original_ground_permits_aggravation
     (c : AggravatingFactsByCanon1326p1)
+    (context : AggravationContextByCanon1326p1 c)
     (ground : OriginalAggravatingGroundByCanon1326p1 c) :
     OriginalMayIncreasePenaltyByCanon1326p1 c :=
-  .fromListedGround ground
+  .fromListedGround context ground
 
 theorem canon1326p1_1983_first_ground_permits_aggravation
     (c : AggravatingFactsByCanon1326p1)
-    (continued : c.continuesAfterConvictionOrDeclaration = true)
-    (badWill : c.circumstancesSupportPersistentBadWill = true) :
+    (context : AggravationContextByCanon1326p1 c)
+    (continued : c.continuesOffendingAfterConviction = true ∨
+      c.continuesOffendingAfterPenaltyDeclaration = true)
+    (badWill : c.persistentBadWillPrudentlyInferable = true) :
     OriginalMayIncreasePenaltyByCanon1326p1 c :=
-  .fromListedGround (Or.inl ⟨continued, badWill⟩)
+  .fromListedGround context (Or.inl ⟨continued, badWill⟩)
 
 theorem canon1326p1_1983_dignity_or_office_abuse_permits_aggravation
     (c : AggravatingFactsByCanon1326p1)
-    (dignityOrAbuse : c.holdsDignityOrAbusesOfficeToCommitOffense = true) :
+    (context : AggravationContextByCanon1326p1 c)
+    (dignityOrAbuse : DignityOrAbuseGroundByCanon1326p1i2 c) :
     OriginalMayIncreasePenaltyByCanon1326p1 c :=
-  .fromListedGround (Or.inr (Or.inl dignityOrAbuse))
+  .fromListedGround context (Or.inr (Or.inl dignityOrAbuse))
 
 theorem canon1326p1_1983_foreseen_culpable_result_and_omitted_precautions_permit_aggravation
     (c : AggravatingFactsByCanon1326p1)
-    (foreseen : c.culpableOffenseForeseen = true)
-    (omitted : c.omittedOrdinaryPrudentPrecautions = true) :
+    (context : AggravationContextByCanon1326p1 c)
+    (prescribed : c.penaltyEstablishedForCulpableOffense = true)
+    (foreseen : c.eventForeseen = true)
+    (omitted : c.omittedAvoidancePrecautionsAnyDiligentPersonWouldTake = true) :
     OriginalMayIncreasePenaltyByCanon1326p1 c :=
-  .fromListedGround (Or.inr (Or.inr ⟨foreseen, omitted⟩))
+  .fromListedGround context (Or.inr (Or.inr ⟨prescribed, foreseen, omitted⟩))
 
 theorem canon1326p1_1983_fourth_revised_ground_alone_does_not_permit_aggravation
     (c : AggravatingFactsByCanon1326p1)
-    (noContinuation : c.continuesAfterConvictionOrDeclaration = false)
-    (noDignityOrAbuse : c.holdsDignityOrAbusesOfficeToCommitOffense = false)
-    (notForeseen : c.culpableOffenseForeseen = false) :
+    (noContinuationAfterConviction : c.continuesOffendingAfterConviction = false)
+    (noContinuationAfterDeclaration : c.continuesOffendingAfterPenaltyDeclaration = false)
+    (noDignityOrAbuse : ¬ DignityOrAbuseGroundByCanon1326p1i2 c)
+    (notThirdGround : ¬ ForeseenCulpableOffenseGroundByCanon1326p1i3 c) :
     ¬ OriginalMayIncreasePenaltyByCanon1326p1 c := by
   intro permitted
   cases permitted with
-  | fromListedGround ground =>
+  | fromListedGround _ ground =>
       rcases ground with continued | dignityOrAbuse | foreseen
-      · exact Bool.noConfusion (noContinuation.symm.trans continued.1)
-      · exact Bool.noConfusion (noDignityOrAbuse.symm.trans dignityOrAbuse)
-      · exact Bool.noConfusion (notForeseen.symm.trans foreseen.1)
+      · rcases continued.1 with afterConviction | afterDeclaration
+        · exact Bool.noConfusion (noContinuationAfterConviction.symm.trans afterConviction)
+        · exact Bool.noConfusion (noContinuationAfterDeclaration.symm.trans afterDeclaration)
+      · exact noDignityOrAbuse dignityOrAbuse
+      · exact notThirdGround foreseen
+
+theorem canon1326p1_1983_no_context_no_aggravation_permission
+    (c : AggravatingFactsByCanon1326p1)
+    (noContext : ¬ AggravationContextByCanon1326p1 c) :
+    ¬ OriginalMayIncreasePenaltyByCanon1326p1 c := by
+  intro permitted
+  cases permitted with
+  | fromListedGround context _ => exact noContext context
 
 theorem canon1326p1_2021_listed_ground_creates_aggravation_duty
     (c : AggravatingFactsByCanon1326p1)
+    (context : AggravationContextByCanon1326p1 c)
     (ground : AggravatingCircumstanceByCanon1326p1 c) :
     RevisedMustIncreasePenaltyByCanon1326p1 c :=
-  .fromListedGround ground
+  .fromListedGround context ground
+
+theorem canon1326p1_2021_no_context_no_aggravation_duty
+    (c : AggravatingFactsByCanon1326p1)
+    (noContext : ¬ AggravationContextByCanon1326p1 c) :
+    ¬ RevisedMustIncreasePenaltyByCanon1326p1 c := by
+  intro duty
+  cases duty with
+  | fromListedGround context _ => exact noContext context
 
 theorem canon1326p1i1_2021_persistent_bad_will_requires_aggravation
     (c : AggravatingFactsByCanon1326p1)
-    (continued : c.continuesAfterConvictionOrDeclaration = true)
-    (badWill : c.circumstancesSupportPersistentBadWill = true) :
+    (context : AggravationContextByCanon1326p1 c)
+    (continued : c.continuesOffendingAfterConviction = true ∨
+      c.continuesOffendingAfterPenaltyDeclaration = true)
+    (badWill : c.persistentBadWillPrudentlyInferable = true) :
     RevisedMustIncreasePenaltyByCanon1326p1 c :=
-  .fromListedGround (Or.inl ⟨continued, badWill⟩)
+  .fromListedGround context (Or.inl ⟨continued, badWill⟩)
 
 theorem canon1326p1i2_2021_dignity_or_office_abuse_requires_aggravation
     (c : AggravatingFactsByCanon1326p1)
-    (dignityOrAbuse : c.holdsDignityOrAbusesOfficeToCommitOffense = true) :
+    (context : AggravationContextByCanon1326p1 c)
+    (dignityOrAbuse : DignityOrAbuseGroundByCanon1326p1i2 c) :
     RevisedMustIncreasePenaltyByCanon1326p1 c :=
-  .fromListedGround (Or.inr (Or.inl dignityOrAbuse))
+  .fromListedGround context (Or.inr (Or.inl dignityOrAbuse))
 
 theorem canon1326p1i3_2021_foreseen_culpable_result_requires_aggravation
     (c : AggravatingFactsByCanon1326p1)
-    (foreseen : c.culpableOffenseForeseen = true)
-    (omitted : c.omittedOrdinaryPrudentPrecautions = true) :
+    (context : AggravationContextByCanon1326p1 c)
+    (prescribed : c.penaltyEstablishedForCulpableOffense = true)
+    (foreseen : c.eventForeseen = true)
+    (omitted : c.omittedAvoidancePrecautionsAnyDiligentPersonWouldTake = true) :
     RevisedMustIncreasePenaltyByCanon1326p1 c :=
-  .fromListedGround (Or.inr (Or.inr (Or.inl ⟨foreseen, omitted⟩)))
+  .fromListedGround context (Or.inr (Or.inr (Or.inl ⟨prescribed, foreseen, omitted⟩)))
 
 theorem canon1326p1i4_2021_sought_disturbance_or_voluntary_passion_requires_aggravation
     (c : AggravatingFactsByCanon1326p1)
+    (context : AggravationContextByCanon1326p1 c)
     (fourth : c.deliberatelySoughtMentalDisturbanceForOffenseOrExcuse = true ∨
       c.voluntarilyExcitedOrNourishedPassion = true) :
     RevisedMustIncreasePenaltyByCanon1326p1 c := by
   rcases fourth with disturbance | passion
-  · exact .fromListedGround (Or.inr (Or.inr (Or.inr (Or.inl disturbance))))
-  · exact .fromListedGround (Or.inr (Or.inr (Or.inr (Or.inr passion))))
+  · exact .fromListedGround context (Or.inr (Or.inr (Or.inr (Or.inl disturbance))))
+  · exact .fromListedGround context (Or.inr (Or.inr (Or.inr (Or.inr passion))))
 
 theorem canon1326p1_2021_unincreased_selection_fails_duty_compliance
     (c : AggravatedPenaltySelectionByCanon1326p1)
-    (notIncreased : ¬ c.baselineSeverity < c.selectedSeverity) :
+    (notIncreased : ¬ c.selectedPenaltyReviewedMoreSevereThanPrescribed) :
     ¬ AggravatedSelectionCompliesByCanon1326p1 c := by
   intro complies
   exact notIncreased complies.2
@@ -1957,57 +1980,101 @@ theorem canon1325_affected_ignorance_is_never_counted_for_exemption_or_mitigatio
 deliberately sought for the offense or its excuse, and passion voluntarily
 excited or nourished. This version-specific filter is separate from a finding
 that a concrete person actually has an exemption or mitigation. -/
-structure OriginalCanon1325Condition where
-  ignorance : IgnoranceQualityByCanon1325
-  disturbanceDeliberatelySoughtForOffenseOrExcuse : Bool
-  passionVoluntarilyExcitedOrNourished : Bool
+inductive OriginalCanon1325Condition where
+  | ignorance (quality : IgnoranceQualityByCanon1325)
+  | disturbance (deliberatelySoughtForOffense deliberatelySoughtForExcuse : Bool)
+  | passion (voluntarilyExcited voluntarilyNourished : Bool)
 
-def MayCountUnderOriginalCanon1325
-    (c : OriginalCanon1325Condition) : Prop :=
-  IgnoranceConsideredUnder1323or1324ByCanon1325 c.ignorance ∧
-    c.disturbanceDeliberatelySoughtForOffenseOrExcuse = false ∧
-    c.passionVoluntarilyExcitedOrNourished = false
+-- Assess each candidate circumstance independently. Disqualifying one
+-- circumstance does not disqualify a different eligible circumstance.
+def MayCountUnderOriginalCanon1325 : OriginalCanon1325Condition → Prop
+  | .ignorance quality => IgnoranceConsideredUnder1323or1324ByCanon1325 quality
+  | .disturbance soughtForOffense soughtForExcuse =>
+      soughtForOffense = false ∧ soughtForExcuse = false
+  | .passion excited nourished => excited = false ∧ nourished = false
 
 theorem canon1325_1983_unaffected_conditions_remain_eligible_for_review
-    (c : OriginalCanon1325Condition)
-    (ignorance : IgnoranceConsideredUnder1323or1324ByCanon1325 c.ignorance)
-    (disturbance : c.disturbanceDeliberatelySoughtForOffenseOrExcuse = false)
-    (passion : c.passionVoluntarilyExcitedOrNourished = false) :
-    MayCountUnderOriginalCanon1325 c := ⟨ignorance, disturbance, passion⟩
+    (quality : IgnoranceQualityByCanon1325)
+    (ignorance : IgnoranceConsideredUnder1323or1324ByCanon1325 quality) :
+    MayCountUnderOriginalCanon1325 (.ignorance quality) ∧
+      MayCountUnderOriginalCanon1325 (.disturbance false false) ∧
+      MayCountUnderOriginalCanon1325 (.passion false false) :=
+  ⟨ignorance, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
 
 theorem canon1325_1983_sought_disturbance_is_excluded
-    (c : OriginalCanon1325Condition)
-    (sought : c.disturbanceDeliberatelySoughtForOffenseOrExcuse = true) :
-    ¬ MayCountUnderOriginalCanon1325 c := by
+    (forOffense forExcuse : Bool)
+    (sought : forOffense = true ∨ forExcuse = true) :
+    ¬ MayCountUnderOriginalCanon1325 (.disturbance forOffense forExcuse) := by
   intro eligible
-  exact Bool.noConfusion (sought.symm.trans eligible.2.1)
+  rcases sought with offense | excuse
+  · exact Bool.noConfusion (offense.symm.trans eligible.1)
+  · exact Bool.noConfusion (excuse.symm.trans eligible.2)
 
 theorem canon1325_1983_voluntarily_nourished_passion_is_excluded
-    (c : OriginalCanon1325Condition)
-    (voluntary : c.passionVoluntarilyExcitedOrNourished = true) :
-    ¬ MayCountUnderOriginalCanon1325 c := by
+    (excited nourished : Bool)
+    (voluntary : excited = true ∨ nourished = true) :
+    ¬ MayCountUnderOriginalCanon1325 (.passion excited nourished) := by
   intro eligible
-  exact Bool.noConfusion (voluntary.symm.trans eligible.2.2)
+  rcases voluntary with originated | sustained
+  · exact Bool.noConfusion (originated.symm.trans eligible.1)
+  · exact Bool.noConfusion (sustained.symm.trans eligible.2)
 
 /-! C.1323 nn.6-7 retain their express cross-references and distinguish
 absence of reason from an inculpable mistaken belief that an exempting
 circumstance existed. -/
+-- Revised c.1323 item 6 keeps c.1324 §1 n.2 and c.1326 §1 n.4.
+-- The extent to which each provision restricts exemption is a supplied
+-- legal judgment about the same violation, not inferred from mere mention.
 structure LackOfReasonByCanon1323i6 where
   useOfReasonAbsent : Bool
-  culpableIntoxicationMitigationRuleApplies : Bool
-  selfInducedDisturbanceAggravatorApplies : Bool
+  canon1324p1i2RestrictsExemption : Bool
+  canon1326p1i4RestrictsExemption : Bool
 
 def ExemptForLackOfReasonByCanon1323i6 (c : LackOfReasonByCanon1323i6) : Prop :=
-  c.useOfReasonAbsent = true /\ c.culpableIntoxicationMitigationRuleApplies = false /\
-    c.selfInducedDisturbanceAggravatorApplies = false
+  c.useOfReasonAbsent = true ∧ c.canon1324p1i2RestrictsExemption = false ∧
+    c.canon1326p1i4RestrictsExemption = false
 
 theorem canon1323i6_cross_referenced_exceptions_must_be_checked
     (c : LackOfReasonByCanon1323i6)
-    (absent : c.useOfReasonAbsent = true)
-    (mitigationException : c.culpableIntoxicationMitigationRuleApplies = true) :
-    Not (ExemptForLackOfReasonByCanon1323i6 c) := by
+    (_absent : c.useOfReasonAbsent = true)
+    (mitigationRestriction : c.canon1324p1i2RestrictsExemption = true) :
+    ¬ ExemptForLackOfReasonByCanon1323i6 c := by
   intro exemption
-  exact Bool.noConfusion (mitigationException.symm.trans exemption.2.1)
+  exact Bool.noConfusion (mitigationRestriction.symm.trans exemption.2.1)
+
+theorem canon1323i6_revised_canon1326p1i4_restriction_blocks_lack_of_reason_ground
+    (c : LackOfReasonByCanon1323i6)
+    (restriction : c.canon1326p1i4RestrictsExemption = true) :
+    ¬ ExemptForLackOfReasonByCanon1323i6 c := by
+  intro exemption
+  exact Bool.noConfusion (restriction.symm.trans exemption.2.2)
+
+-- Original c.1323 item 6 retains the original c.1324 §1 n.2 and
+-- c.1325, not the revised c.1326 §1 n.4 aggravation provision.
+-- The effect of each referred provision for this case is supplied externally.
+structure OriginalLackOfReasonByCanon1323i6 where
+  useOfReasonAbsent : Bool
+  canon1324p1i2RestrictsExemption : Bool
+  canon1325RestrictsExemption : Bool
+
+def OriginalLackOfReasonExemptionByCanon1323i6
+    (c : OriginalLackOfReasonByCanon1323i6) : Prop :=
+  c.useOfReasonAbsent = true ∧ c.canon1324p1i2RestrictsExemption = false ∧
+    c.canon1325RestrictsExemption = false
+
+theorem canon1323i6_1983_canon1325_restriction_blocks_lack_of_reason_ground
+    (c : OriginalLackOfReasonByCanon1323i6)
+    (restriction : c.canon1325RestrictsExemption = true) :
+    ¬ OriginalLackOfReasonExemptionByCanon1323i6 c := by
+  intro exemption
+  exact Bool.noConfusion (restriction.symm.trans exemption.2.2)
+
+theorem canon1323i6_1983_canon1324p1i2_restriction_blocks_lack_of_reason_ground
+    (c : OriginalLackOfReasonByCanon1323i6)
+    (restriction : c.canon1324p1i2RestrictsExemption = true) :
+    ¬ OriginalLackOfReasonExemptionByCanon1323i6 c := by
+  intro exemption
+  exact Bool.noConfusion (restriction.symm.trans exemption.2.1)
 
 structure MistakenExemptingCircumstanceByCanon1323i7 where
   believedCircumstanceUnder1323i4OrI5Existed : Bool
@@ -2062,17 +2129,34 @@ theorem canon1323_any_established_exemption_excludes_c1321_punishability
   intro punishable
   exact punishable.2 exemption
 
-/-! The seven original 1983 c.1323 grounds use the same qualified factual
-types as the revised rule. These historical witnesses assert exemption only
-when the respective ground is established; the AAS wording and paragraph
-identity are recorded separately in the source inventory. -/
+/-! The original c.1323 retains the same factual types for the six
+text-identical grounds. Its item 6 uses the original referenced provisions.
+The legal judgments are supplied case facts, not an applicability ruling. -/
+structure Canon1323OriginalExemptionGrounds where
+  age : AgeExemptionByCanon1323
+  ignorance : InculpableIgnoranceByCanon1323i2
+  forceOrAccident : PhysicalForceOrFortuitousEventByCanon1323i3
+  necessityOrFear : NecessityOrGraveFearByCanon1323i4
+  defense : LegitimateDefenseByCanon1323i5
+  lackOfReason : OriginalLackOfReasonByCanon1323i6
+  mistakenCircumstance : MistakenExemptingCircumstanceByCanon1323i7
+
+def AnyOriginalExemptionGroundByCanon1323 (g : Canon1323OriginalExemptionGrounds) : Prop :=
+  ExemptFromPenaltyByCanon1323 g.age ∨
+  IgnoranceExemptionByCanon1323i2 g.ignorance ∨
+  ForceOrFortuitousExemptionByCanon1323i3 g.forceOrAccident ∨
+  NecessityExemptionByCanon1323i4 g.necessityOrFear ∨
+  DefenseExemptionByCanon1323i5 g.defense ∨
+  OriginalLackOfReasonExemptionByCanon1323i6 g.lackOfReason ∨
+  ExemptByInculpableMistakeAboutCircumstancesByCanon1323i7 g.mistakenCircumstance
+
 def PunishableAfterOriginalCanon1323Review
-    (a : OffenseAssessment) (g : Canon1323ExemptionGrounds) : Prop :=
-  PunishableByOriginalCanon1321p1 a ∧ ¬ AnyExemptionGroundByCanon1323 g
+    (a : OffenseAssessment) (g : Canon1323OriginalExemptionGrounds) : Prop :=
+  PunishableByOriginalCanon1321p1 a ∧ ¬ AnyOriginalExemptionGroundByCanon1323 g
 
 theorem canon1323main_1983_established_ground_excludes_penalty
-    (a : OffenseAssessment) (g : Canon1323ExemptionGrounds)
-    (ground : AnyExemptionGroundByCanon1323 g) :
+    (a : OffenseAssessment) (g : Canon1323OriginalExemptionGrounds)
+    (ground : AnyOriginalExemptionGroundByCanon1323 g) :
     ¬ PunishableAfterOriginalCanon1323Review a g := by
   intro punishable
   exact punishable.2 ground
@@ -2083,21 +2167,22 @@ theorem canon1323i1_1983_under_sixteen_exempt
 
 theorem canon1323i2_1983_inculpable_ignorance_error_or_inadvertence_exempts
     (c : InculpableIgnoranceByCanon1323i2)
-    (unaware : c.unawareOfViolation = true)
-    (withoutFault : c.ignoranceWithoutFault = true) :
-    IgnoranceExemptionByCanon1323i2 c := ⟨unaware, withoutFault⟩
+    (state : c.unawareOfViolation = true ∨ c.inadvertenceAboutViolation = true ∨
+      c.errorAboutViolation = true)
+    (withoutFault : c.stateWithoutFault = true) :
+    IgnoranceExemptionByCanon1323i2 c := ⟨state, withoutFault⟩
 
 theorem canon1323i3_1983_unforeseeable_or_unavoidable_fortuity_exempts
     (c : PhysicalForceOrFortuitousEventByCanon1323i3)
-    (fortuitous : c.fortuitousEvent = true)
-    (unpreventable : c.unforeseeable = true ∨
-      c.unavoidableAfterForeseen = true) :
+    (fortuitous : c.actedDueToFortuitousEvent = true)
+    (unpreventable : c.couldNotForeseeEvent = true ∨
+      c.couldNotAvoidAfterForeseeing = true) :
     ForceOrFortuitousExemptionByCanon1323i3 c :=
   Or.inr ⟨fortuitous, unpreventable⟩
 
 theorem canon1323i4_1983_grave_pressure_retains_both_exclusions
     (c : NecessityOrGraveFearByCanon1323i4)
-    (pressure : c.graveFearOrNecessityOrInconvenience = true)
+    (pressure : QualifyingPressureByCanon1323i4 c)
     (notIntrinsicallyEvil : c.actIntrinsicallyEvil = false)
     (noSoulHarm : c.actTendsToHarmSouls = false) :
     NecessityExemptionByCanon1323i4 c :=
@@ -2105,17 +2190,18 @@ theorem canon1323i4_1983_grave_pressure_retains_both_exclusions
 
 theorem canon1323i5_1983_unjust_attack_and_due_moderation_exempt
     (c : LegitimateDefenseByCanon1323i5)
-    (attack : c.defenseAgainstUnjustAggressor = true)
+    (defense : c.actedForLawfulSelfDefense = true ∨ c.actedForLawfulDefenseOfAnother = true)
+    (attack : c.againstUnjustAggressor = true)
     (moderate : c.dueModerationObserved = true) :
-    DefenseExemptionByCanon1323i5 c := ⟨attack, moderate⟩
+    DefenseExemptionByCanon1323i5 c := ⟨defense, attack, moderate⟩
 
 theorem canon1323i6_1983_lack_of_reason_retains_cross_references
-    (c : LackOfReasonByCanon1323i6)
+    (c : OriginalLackOfReasonByCanon1323i6)
     (absent : c.useOfReasonAbsent = true)
-    (no1324Exception : c.culpableIntoxicationMitigationRuleApplies = false)
-    (no1325Exception : c.selfInducedDisturbanceAggravatorApplies = false) :
-    ExemptForLackOfReasonByCanon1323i6 c :=
-  ⟨absent, no1324Exception, no1325Exception⟩
+    (no1324Restriction : c.canon1324p1i2RestrictsExemption = false)
+    (no1325Restriction : c.canon1325RestrictsExemption = false) :
+    OriginalLackOfReasonExemptionByCanon1323i6 c :=
+  ⟨absent, no1324Restriction, no1325Restriction⟩
 
 theorem canon1323i7_1983_inculpable_belief_about_i4_or_i5_exempts
     (c : MistakenExemptingCircumstanceByCanon1323i7)
@@ -2129,17 +2215,21 @@ qualifiers. Only selected exact boundary rules are proved below; the other
 listed cases remain source-linked pending review. -/
 structure MitigatingFactsByCanon1324p1 where
   imperfectUseOfReason : Bool
-  culpableIntoxicationOrMentalDisturbance : Bool
-  disturbanceDeliberatelySoughtForOffenseOrExcuse : Bool
-  gravePassion : Bool
-  passionExcludedAllDeliberationOrConsent : Bool
-  passionVoluntarilyExcitedOrNourished : Bool
-  graveFearOrNecessityOrInconvenience : Bool
-  actIntrinsicallyEvilOrTendsToHarmSouls : Bool
-  legitimateDefenseAgainstUnjustAggressor : Bool
-  dueModerationWasNotObserved : Bool
-  gravelyAndUnjustlyProvoked : Bool
-  erroneousBeliefAboutExemptingCircumstances : Bool
+  reasonAbsentDueToIntoxication : Bool
+  reasonAbsentDueToSimilarMentalDisturbance : Bool
+  causingDisturbanceCulpable : Bool
+  originalCanon1325RestrictsMitigation : Bool
+  revisedCanon1326p1i4RestrictsMitigation : Bool
+  actedFromGraveHeatOfPassion : Bool
+  passionDidNotPrecedeAndHinderAllDeliberationAndConsent : Bool
+  passionVoluntarilyExcited : Bool
+  passionVoluntarilyNourished : Bool
+  pressureFacts : NecessityOrGraveFearByCanon1323i4
+  defenseFacts : LegitimateDefenseByCanon1323i5
+  actedAgainstProvoker : Bool
+  provocationGrave : Bool
+  provocationUnjust : Bool
+  erroneousBeliefAboutCircumstanceUnderCanon1323Item4Or5 : Bool
   errorWasCulpable : Bool
   ignoranceOfPenaltyAttachedToLawOrPrecept : Bool
   ignoranceWasWithoutFault : Bool
@@ -2149,26 +2239,44 @@ structure MitigatingFactsByCanon1324p1 where
 def MitigatesByCanon1324p1i1 (c : MitigatingFactsByCanon1324p1) : Prop :=
   c.imperfectUseOfReason = true
 
-def MitigatesByCanon1324p1i2 (c : MitigatingFactsByCanon1324p1) : Prop :=
-  c.culpableIntoxicationOrMentalDisturbance = true /\
-    c.disturbanceDeliberatelySoughtForOffenseOrExcuse = false
+def CulpableReasonLossByCanon1324p1i2 (c : MitigatingFactsByCanon1324p1) : Prop :=
+  (c.reasonAbsentDueToIntoxication = true ∨
+    c.reasonAbsentDueToSimilarMentalDisturbance = true) ∧
+    c.causingDisturbanceCulpable = true
 
+-- The original and revised restriction judgments refer to different
+-- provisions. Their effects on this case are supplied legal inputs.
+def OriginalMitigatesByCanon1324p1i2 (c : MitigatingFactsByCanon1324p1) : Prop :=
+  CulpableReasonLossByCanon1324p1i2 c ∧ c.originalCanon1325RestrictsMitigation = false
+
+def MitigatesByCanon1324p1i2 (c : MitigatingFactsByCanon1324p1) : Prop :=
+  CulpableReasonLossByCanon1324p1i2 c ∧ c.revisedCanon1326p1i4RestrictsMitigation = false
+
+-- The compound preceding-and-impeding qualifier is a supplied legal/factual
+-- judgment, not a rule that interprets the role of partial deliberation.
 def MitigatesByCanon1324p1i3 (c : MitigatingFactsByCanon1324p1) : Prop :=
-  c.gravePassion = true /\ c.passionExcludedAllDeliberationOrConsent = false /\
-    c.passionVoluntarilyExcitedOrNourished = false
+  c.actedFromGraveHeatOfPassion = true ∧
+    c.passionDidNotPrecedeAndHinderAllDeliberationAndConsent = true ∧
+    c.passionVoluntarilyExcited = false ∧ c.passionVoluntarilyNourished = false
 
 def MitigatesByCanon1324p1i5 (c : MitigatingFactsByCanon1324p1) : Prop :=
-  c.graveFearOrNecessityOrInconvenience = true /\
-    c.actIntrinsicallyEvilOrTendsToHarmSouls = true
+  QualifyingPressureByCanon1323i4 c.pressureFacts ∧
+    (c.pressureFacts.actIntrinsicallyEvil = true ∨
+      c.pressureFacts.actTendsToHarmSouls = true)
 
+-- A lawful defensive purpose is distinct from compliant execution:
+-- this mitigation ground concerns a failure to keep due moderation.
 def MitigatesByCanon1324p1i6 (c : MitigatingFactsByCanon1324p1) : Prop :=
-  c.legitimateDefenseAgainstUnjustAggressor = true /\ c.dueModerationWasNotObserved = true
+  (c.defenseFacts.actedForLawfulSelfDefense = true ∨
+    c.defenseFacts.actedForLawfulDefenseOfAnother = true) ∧
+    c.defenseFacts.againstUnjustAggressor = true ∧
+    c.defenseFacts.dueModerationObserved = false
 
 def MitigatesByCanon1324p1i7 (c : MitigatingFactsByCanon1324p1) : Prop :=
-  c.gravelyAndUnjustlyProvoked = true
+  c.actedAgainstProvoker = true ∧ c.provocationGrave = true ∧ c.provocationUnjust = true
 
 def MitigatesByCanon1324p1i8 (c : MitigatingFactsByCanon1324p1) : Prop :=
-  c.erroneousBeliefAboutExemptingCircumstances = true /\ c.errorWasCulpable = true
+  c.erroneousBeliefAboutCircumstanceUnderCanon1323Item4Or5 = true /\ c.errorWasCulpable = true
 
 def MitigatesByCanon1324p1i9 (c : MitigatingFactsByCanon1324p1) : Prop :=
   c.ignoranceOfPenaltyAttachedToLawOrPrecept = true /\ c.ignoranceWasWithoutFault = true
@@ -2178,23 +2286,34 @@ def MitigatesByCanon1324p1i10 (c : MitigatingFactsByCanon1324p1) : Prop :=
 
 theorem canon1324p1i3_voluntarily_nourished_passion_is_excluded
     (c : MitigatingFactsByCanon1324p1)
-    (voluntary : c.passionVoluntarilyExcitedOrNourished = true) :
-    Not (MitigatesByCanon1324p1i3 c) := by
+    (voluntary : c.passionVoluntarilyNourished = true) :
+    ¬ MitigatesByCanon1324p1i3 c := by
   intro mitigation
-  exact Bool.noConfusion (voluntary.symm.trans mitigation.2.2)
+  exact Bool.noConfusion (voluntary.symm.trans mitigation.2.2.2)
+
+theorem canon1324p1i3_voluntarily_excited_passion_is_excluded
+    (c : MitigatingFactsByCanon1324p1)
+    (voluntary : c.passionVoluntarilyExcited = true) :
+    ¬ MitigatesByCanon1324p1i3 c := by
+  intro mitigation
+  exact Bool.noConfusion (voluntary.symm.trans mitigation.2.2.1)
 
 theorem canon1324p1i5_without_intrinsic_evil_or_soul_harm_is_not_this_ground
     (c : MitigatingFactsByCanon1324p1)
-    (noExcludedAct : c.actIntrinsicallyEvilOrTendsToHarmSouls = false) :
-    Not (MitigatesByCanon1324p1i5 c) := by
+    (notEvil : c.pressureFacts.actIntrinsicallyEvil = false)
+    (noSoulHarm : c.pressureFacts.actTendsToHarmSouls = false) :
+    ¬ MitigatesByCanon1324p1i5 c := by
   intro mitigation
-  exact Bool.noConfusion (noExcludedAct.symm.trans mitigation.2)
+  rcases mitigation.2 with evil | harm
+  · exact Bool.noConfusion (notEvil.symm.trans evil)
+  · exact Bool.noConfusion (noSoulHarm.symm.trans harm)
 
 theorem canon1324p1i5_grave_pressure_with_intrinsic_evil_or_soul_harm_mitigates
     (c : MitigatingFactsByCanon1324p1)
-    (pressure : c.graveFearOrNecessityOrInconvenience = true)
-    (excludedAct : c.actIntrinsicallyEvilOrTendsToHarmSouls = true) :
-    MitigatesByCanon1324p1i5 c := And.intro pressure excludedAct
+    (pressure : QualifyingPressureByCanon1323i4 c.pressureFacts)
+    (excludedAct : c.pressureFacts.actIntrinsicallyEvil = true ∨
+      c.pressureFacts.actTendsToHarmSouls = true) :
+    MitigatesByCanon1324p1i5 c := ⟨pressure, excludedAct⟩
 
 theorem canon1324p1i8_faultless_error_does_not_fit_the_culpable_error_ground
     (c : MitigatingFactsByCanon1324p1) (faultless : c.errorWasCulpable = false) :
@@ -2218,8 +2337,16 @@ theorem canon1324p1i10_non_grave_imputability_is_not_this_partial_imputability_g
 structure MitigationResponseByCanon1324p1 where
   facts : MitigatingFactsByCanon1324p1
   completedAge : Nat
-  penaltyTemperedOrPenanceSubstituted : Prop
+  delictCommitted : Prop
+  penaltyPrescribedByLawOrPrecept : Prop
+  prescribedPenaltyTempered : Prop
+  penanceSubstitutedForPrescribedPenalty : Prop
 
+def MitigationResponseByCanon1324p1.penaltyTemperedOrPenanceSubstituted
+    (c : MitigationResponseByCanon1324p1) : Prop :=
+  c.prescribedPenaltyTempered ∨ c.penanceSubstitutedForPrescribedPenalty
+
+-- This legacy disjunction uses the revised item-2 condition.
 def AnyListedMitigationByCanon1324p1 (c : MitigationResponseByCanon1324p1) : Prop :=
   MitigatesByCanon1324p1i1 c.facts \/ MitigatesByCanon1324p1i2 c.facts \/
     MitigatesByCanon1324p1i3 c.facts \/
@@ -2229,26 +2356,37 @@ def AnyListedMitigationByCanon1324p1 (c : MitigationResponseByCanon1324p1) : Pro
     MitigatesByCanon1324p1i9 c.facts \/ MitigatesByCanon1324p1i10 c.facts
 
 def ResponseRequiredForListedMitigationByCanon1324p1 (c : MitigationResponseByCanon1324p1) : Prop :=
-  AnyListedMitigationByCanon1324p1 c -> c.penaltyTemperedOrPenanceSubstituted
+  c.delictCommitted → c.penaltyPrescribedByLawOrPrecept →
+    AnyListedMitigationByCanon1324p1 c → c.penaltyTemperedOrPenanceSubstituted
 
 theorem canon1324p1_listed_ground_requires_tempered_penalty_or_substituted_penance
     (c : MitigationResponseByCanon1324p1)
     (rule : ResponseRequiredForListedMitigationByCanon1324p1 c)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (ground : AnyListedMitigationByCanon1324p1 c) :
-    c.penaltyTemperedOrPenanceSubstituted := rule ground
+    c.penaltyTemperedOrPenanceSubstituted := rule committed prescribed ground
 
 structure OtherMitigationByCanon1324p2 where
+  judgeCompetentInThisCase : Prop
+  delictCommitted : Prop
+  penaltyPrescribedByLawOrPrecept : Prop
   otherCircumstanceDiminishesOffenseGravity : Prop
-  judgeTempersPenaltyOrSubstitutesPenance : Prop
+  judgeTemperedPenalty : Prop
+  judgeSubstitutedPenance : Prop
 
 def JudgeMayApplyOtherMitigationByCanon1324p2 (c : OtherMitigationByCanon1324p2) : Prop :=
-  c.otherCircumstanceDiminishesOffenseGravity -> c.judgeTempersPenaltyOrSubstitutesPenance
+  c.judgeCompetentInThisCase ∧ c.delictCommitted ∧ c.penaltyPrescribedByLawOrPrecept ∧
+    c.otherCircumstanceDiminishesOffenseGravity
 
 theorem canon1324p2_other_gravity_reducing_circumstance_permits_mitigation
     (c : OtherMitigationByCanon1324p2)
-    (rule : JudgeMayApplyOtherMitigationByCanon1324p2 c)
+    (competent : c.judgeCompetentInThisCase)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (reducesGravity : c.otherCircumstanceDiminishesOffenseGravity) :
-    c.judgeTempersPenaltyOrSubstitutesPenance := rule reducesGravity
+    JudgeMayApplyOtherMitigationByCanon1324p2 c :=
+  ⟨competent, committed, prescribed, reducesGravity⟩
 
 /-! The listed facts create a mitigation directive; compliance with that
 directive is a separate matter. This version-indexed rule shares the ten
@@ -2259,33 +2397,35 @@ inductive Canon1324TextVersion where
   deriving DecidableEq
 
 inductive ListedMitigationGroundByCanon1324
-    (c : MitigationResponseByCanon1324p1) : Prop where
-  | imperfectReason : MitigatesByCanon1324p1i1 c.facts →
-      ListedMitigationGroundByCanon1324 c
-  | culpableDisturbance : MitigatesByCanon1324p1i2 c.facts →
-      ListedMitigationGroundByCanon1324 c
-  | gravePassion : MitigatesByCanon1324p1i3 c.facts →
-      ListedMitigationGroundByCanon1324 c
-  | minorOverSixteen : (16 ≤ c.completedAge ∧ c.completedAge < 18) →
-      ListedMitigationGroundByCanon1324 c
-  | gravePressureWithExcludedAct : MitigatesByCanon1324p1i5 c.facts →
-      ListedMitigationGroundByCanon1324 c
-  | excessiveDefense : MitigatesByCanon1324p1i6 c.facts →
-      ListedMitigationGroundByCanon1324 c
-  | unjustProvocation : MitigatesByCanon1324p1i7 c.facts →
-      ListedMitigationGroundByCanon1324 c
-  | culpableMistake : MitigatesByCanon1324p1i8 c.facts →
-      ListedMitigationGroundByCanon1324 c
-  | inculpablePenaltyIgnorance : MitigatesByCanon1324p1i9 c.facts →
-      ListedMitigationGroundByCanon1324 c
-  | graveButIncompleteImputability : MitigatesByCanon1324p1i10 c.facts →
-      ListedMitigationGroundByCanon1324 c
+    (c : MitigationResponseByCanon1324p1) : Canon1324TextVersion → Prop where
+  | imperfectReason {version} : MitigatesByCanon1324p1i1 c.facts →
+      ListedMitigationGroundByCanon1324 c version
+  | originalCulpableDisturbance : OriginalMitigatesByCanon1324p1i2 c.facts →
+      ListedMitigationGroundByCanon1324 c .original1983
+  | revisedCulpableDisturbance : MitigatesByCanon1324p1i2 c.facts →
+      ListedMitigationGroundByCanon1324 c .revised2021
+  | gravePassion {version} : MitigatesByCanon1324p1i3 c.facts →
+      ListedMitigationGroundByCanon1324 c version
+  | minorOverSixteen {version} : (16 ≤ c.completedAge ∧ c.completedAge < 18) →
+      ListedMitigationGroundByCanon1324 c version
+  | gravePressureWithExcludedAct {version} : MitigatesByCanon1324p1i5 c.facts →
+      ListedMitigationGroundByCanon1324 c version
+  | excessiveDefense {version} : MitigatesByCanon1324p1i6 c.facts →
+      ListedMitigationGroundByCanon1324 c version
+  | unjustProvocation {version} : MitigatesByCanon1324p1i7 c.facts →
+      ListedMitigationGroundByCanon1324 c version
+  | culpableMistake {version} : MitigatesByCanon1324p1i8 c.facts →
+      ListedMitigationGroundByCanon1324 c version
+  | inculpablePenaltyIgnorance {version} : MitigatesByCanon1324p1i9 c.facts →
+      ListedMitigationGroundByCanon1324 c version
+  | graveButIncompleteImputability {version} : MitigatesByCanon1324p1i10 c.facts →
+      ListedMitigationGroundByCanon1324 c version
 
 inductive MitigationDirectiveByCanon1324
     (version : Canon1324TextVersion)
     (c : MitigationResponseByCanon1324p1) : Prop where
-  | fromListedGround : ListedMitigationGroundByCanon1324 c →
-      MitigationDirectiveByCanon1324 version c
+  | fromListedGround : c.delictCommitted → c.penaltyPrescribedByLawOrPrecept →
+      ListedMitigationGroundByCanon1324 c version → MitigationDirectiveByCanon1324 version c
 
 def MitigationDirectiveCompliedWithByCanon1324
     (version : Canon1324TextVersion)
@@ -2295,24 +2435,30 @@ def MitigationDirectiveCompliedWithByCanon1324
 
 theorem canon1324p1_1983_listed_ground_creates_mitigation_directive
     (c : MitigationResponseByCanon1324p1)
-    (ground : ListedMitigationGroundByCanon1324 c) :
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
+    (ground : ListedMitigationGroundByCanon1324 c .original1983) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround ground
+  .fromListedGround committed prescribed ground
 
 theorem canon1324p1_1983_mitigation_does_not_erase_established_liability
     (a : OffenseAssessment)
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (liable : PunishableByOriginalCanon1321p1 a)
-    (ground : ListedMitigationGroundByCanon1324 c) :
+    (ground : ListedMitigationGroundByCanon1324 c .original1983) :
     PunishableByOriginalCanon1321p1 a ∧
       MitigationDirectiveByCanon1324 .original1983 c :=
-  ⟨liable, .fromListedGround ground⟩
+  ⟨liable, .fromListedGround committed prescribed ground⟩
 
 theorem canon1324p1_2021_listed_ground_creates_mitigation_directive
     (c : MitigationResponseByCanon1324p1)
-    (ground : ListedMitigationGroundByCanon1324 c) :
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
+    (ground : ListedMitigationGroundByCanon1324 c .revised2021) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround ground
+  .fromListedGround committed prescribed ground
 
 theorem canon1324p1_untempered_unsubstituted_response_fails_directive
     (version : Canon1324TextVersion)
@@ -2322,156 +2468,263 @@ theorem canon1324p1_untempered_unsubstituted_response_fails_directive
   intro complied
   exact noResponse complied.2
 
+theorem canon1324p1_no_committed_delict_no_mitigation_directive
+    (version : Canon1324TextVersion)
+    (c : MitigationResponseByCanon1324p1)
+    (notCommitted : ¬ c.delictCommitted) :
+    ¬ MitigationDirectiveByCanon1324 version c := by
+  intro directive
+  cases directive with
+  | fromListedGround committed _ _ => exact notCommitted committed
+
+theorem canon1324p1_no_prescribed_penalty_no_mitigation_directive
+    (version : Canon1324TextVersion)
+    (c : MitigationResponseByCanon1324p1)
+    (notPrescribed : ¬ c.penaltyPrescribedByLawOrPrecept) :
+    ¬ MitigationDirectiveByCanon1324 version c := by
+  intro directive
+  cases directive with
+  | fromListedGround _ prescribed _ => exact notPrescribed prescribed
+
 theorem canon1324p1i1_1983_imperfect_reason_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i1 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.imperfectReason h)
+  .fromListedGround committed prescribed (.imperfectReason h)
 
 theorem canon1324p1i2_1983_culpable_disturbance_creates_directive
     (c : MitigationResponseByCanon1324p1)
-    (h : MitigatesByCanon1324p1i2 c.facts) :
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
+    (h : OriginalMitigatesByCanon1324p1i2 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.culpableDisturbance h)
+  .fromListedGround committed prescribed (.originalCulpableDisturbance h)
 
 theorem canon1324p1i3_1983_grave_unexcited_passion_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i3 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.gravePassion h)
+  .fromListedGround committed prescribed (.gravePassion h)
 
 theorem canon1324p1i4_1983_minor_over_sixteen_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : 16 ≤ c.completedAge ∧ c.completedAge < 18) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.minorOverSixteen h)
+  .fromListedGround committed prescribed (.minorOverSixteen h)
 
 theorem canon1324p1i5_1983_grave_pressure_with_excluded_act_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i5 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.gravePressureWithExcludedAct h)
+  .fromListedGround committed prescribed (.gravePressureWithExcludedAct h)
 
 theorem canon1324p1i6_1983_excessive_defense_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i6 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.excessiveDefense h)
+  .fromListedGround committed prescribed (.excessiveDefense h)
 
 theorem canon1324p1i7_1983_unjust_provocation_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i7 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.unjustProvocation h)
+  .fromListedGround committed prescribed (.unjustProvocation h)
 
 theorem canon1324p1i8_1983_culpable_mistake_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i8 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.culpableMistake h)
+  .fromListedGround committed prescribed (.culpableMistake h)
 
 theorem canon1324p1i9_1983_inculpable_penalty_ignorance_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i9 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.inculpablePenaltyIgnorance h)
+  .fromListedGround committed prescribed (.inculpablePenaltyIgnorance h)
 
 theorem canon1324p1i10_1983_grave_incomplete_imputability_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i10 c.facts) :
     MitigationDirectiveByCanon1324 .original1983 c :=
-  .fromListedGround (.graveButIncompleteImputability h)
+  .fromListedGround committed prescribed (.graveButIncompleteImputability h)
 
 theorem canon1324p1i1_2021_imperfect_reason_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i1 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.imperfectReason h)
+  .fromListedGround committed prescribed (.imperfectReason h)
 
 theorem canon1324p1i2_2021_culpable_disturbance_without_aggravator_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i2 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.culpableDisturbance h)
+  .fromListedGround committed prescribed (.revisedCulpableDisturbance h)
 
 theorem canon1324p1i3_2021_grave_unexcited_passion_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i3 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.gravePassion h)
+  .fromListedGround committed prescribed (.gravePassion h)
 
 theorem canon1324p1i4_2021_minor_over_sixteen_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : 16 ≤ c.completedAge ∧ c.completedAge < 18) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.minorOverSixteen h)
+  .fromListedGround committed prescribed (.minorOverSixteen h)
 
 theorem canon1324p1i5_2021_grave_pressure_with_excluded_act_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i5 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.gravePressureWithExcludedAct h)
+  .fromListedGround committed prescribed (.gravePressureWithExcludedAct h)
 
 theorem canon1324p1i6_2021_excessive_defense_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i6 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.excessiveDefense h)
+  .fromListedGround committed prescribed (.excessiveDefense h)
 
 theorem canon1324p1i7_2021_unjust_provocation_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i7 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.unjustProvocation h)
+  .fromListedGround committed prescribed (.unjustProvocation h)
 
 theorem canon1324p1i8_2021_culpable_mistake_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i8 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.culpableMistake h)
+  .fromListedGround committed prescribed (.culpableMistake h)
 
 theorem canon1324p1i9_2021_inculpable_penalty_ignorance_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i9 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.inculpablePenaltyIgnorance h)
+  .fromListedGround committed prescribed (.inculpablePenaltyIgnorance h)
 
 theorem canon1324p1i10_2021_grave_incomplete_imputability_creates_directive
     (c : MitigationResponseByCanon1324p1)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (h : MitigatesByCanon1324p1i10 c.facts) :
     MitigationDirectiveByCanon1324 .revised2021 c :=
-  .fromListedGround (.graveButIncompleteImputability h)
+  .fromListedGround committed prescribed (.graveButIncompleteImputability h)
 
 inductive OtherMitigationPermissionByCanon1324p2
     (c : OtherMitigationByCanon1324p2) : Prop where
-  | reducedGravity : c.otherCircumstanceDiminishesOffenseGravity →
+  | reducedGravity : JudgeMayApplyOtherMitigationByCanon1324p2 c →
       OtherMitigationPermissionByCanon1324p2 c
 
 theorem canon1324p2_1983_other_gravity_reducing_circumstance_permits_judge
     (c : OtherMitigationByCanon1324p2)
+    (competent : c.judgeCompetentInThisCase)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (reducesGravity : c.otherCircumstanceDiminishesOffenseGravity) :
     OtherMitigationPermissionByCanon1324p2 c :=
-  .reducedGravity reducesGravity
+  .reducedGravity ⟨competent, committed, prescribed, reducesGravity⟩
 
 theorem canon1324p2_2021_other_gravity_reducing_circumstance_permits_judge
     (c : OtherMitigationByCanon1324p2)
+    (competent : c.judgeCompetentInThisCase)
+    (committed : c.delictCommitted)
+    (prescribed : c.penaltyPrescribedByLawOrPrecept)
     (reducesGravity : c.otherCircumstanceDiminishesOffenseGravity) :
     OtherMitigationPermissionByCanon1324p2 c :=
-  .reducedGravity reducesGravity
+  .reducedGravity ⟨competent, committed, prescribed, reducesGravity⟩
 
-def OriginalLataeBindingAfterCanon1324p3
+-- The original §3 supplies one exclusion ground for automatic binding.
+-- Its absence does not establish that an automatic penalty was incurred.
+def OriginalLataeExclusionGroundByCanon1324p3
     (c : MitigationResponseByCanon1324p1)
     (mode : PenaltyMode) : Prop :=
-  mode = .lataeSententiae ∧
-    ¬ ListedMitigationGroundByCanon1324 c
+  mode = .lataeSententiae ∧ c.delictCommitted ∧
+    ListedMitigationGroundByCanon1324 c .original1983
 
 theorem canon1324p3_1983_listed_mitigation_precludes_automatic_binding
     (c : MitigationResponseByCanon1324p1)
-    (mode : PenaltyMode)
-    (ground : ListedMitigationGroundByCanon1324 c) :
-    ¬ OriginalLataeBindingAfterCanon1324p3 c mode := by
-  intro binding
-  exact binding.2 ground
+    (mode : PenaltyMode) (automatic : mode = .lataeSententiae)
+    (committed : c.delictCommitted)
+    (ground : ListedMitigationGroundByCanon1324 c .original1983) :
+    OriginalLataeExclusionGroundByCanon1324p3 c mode :=
+  ⟨automatic, committed, ground⟩
+
+structure ListedMitigationOutcomeByCanon1324p3 where
+  mitigationCase : MitigationResponseByCanon1324p1
+  mode : PenaltyMode
+  purposeRepentance : Prop
+  purposeRepairScandal : Prop
+  milderPenaltyImposed : Prop
+  penanceApplied : Prop
+
+-- Exclusion of automatic binding is independent of the optional response.
+def RevisedLataeExclusionGroundByCanon1324p3 (c : ListedMitigationOutcomeByCanon1324p3) : Prop :=
+  c.mode = .lataeSententiae ∧ c.mitigationCase.delictCommitted ∧
+    ListedMitigationGroundByCanon1324 c.mitigationCase .revised2021
+
+-- In that automatic-penalty setting the revised text permits a milder
+-- penalty or penance for either specified purpose; no exercise is inferred.
+def MilderPenaltyOrPenancePermittedByCanon1324p3 (c : ListedMitigationOutcomeByCanon1324p3) : Prop :=
+  RevisedLataeExclusionGroundByCanon1324p3 c ∧
+    (c.purposeRepentance ∨ c.purposeRepairScandal)
+
+theorem canon1324p3_2021_listed_mitigation_precludes_automatic_binding
+    (c : ListedMitigationOutcomeByCanon1324p3)
+    (automatic : c.mode = .lataeSententiae)
+    (committed : c.mitigationCase.delictCommitted)
+    (ground : ListedMitigationGroundByCanon1324 c.mitigationCase .revised2021) :
+    RevisedLataeExclusionGroundByCanon1324p3 c :=
+  ⟨automatic, committed, ground⟩
+
+theorem canon1324p3_2021_milder_response_permitted_for_either_purpose
+    (c : ListedMitigationOutcomeByCanon1324p3)
+    (exclusion : RevisedLataeExclusionGroundByCanon1324p3 c)
+    (purpose : c.purposeRepentance ∨ c.purposeRepairScandal) :
+    MilderPenaltyOrPenancePermittedByCanon1324p3 c := ⟨exclusion, purpose⟩
+
+theorem canon1324p3_2021_no_named_purpose_blocks_milder_response_permission
+    (c : ListedMitigationOutcomeByCanon1324p3)
+    (notRepentance : ¬ c.purposeRepentance)
+    (notRepair : ¬ c.purposeRepairScandal) :
+    ¬ MilderPenaltyOrPenancePermittedByCanon1324p3 c := by
+  intro permitted
+  exact permitted.2.elim notRepentance notRepair
 
 /-! C.1339 models penal remedies as preventive and documented acts. The
 warnings/corrections, later precept, and vigilance decree remain distinct. -/

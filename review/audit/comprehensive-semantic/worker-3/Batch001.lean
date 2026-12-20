@@ -518,12 +518,12 @@ example : PassesHabitualCapacityGateByCanon1322 ⟨false, false⟩ := by
   simp [PassesHabitualCapacityGateByCanon1322, HabitualIncapacityGroundByCanon1322]
 
 -- c.1323 heading (1983): any individual ground is enough to exclude local gate.
-example (a : OffenseAssessment) (g : Canon1323ExemptionGrounds)
+example (a : OffenseAssessment) (g : Canon1323OriginalExemptionGrounds)
     (age : ExemptFromPenaltyByCanon1323 g.age) :
     ¬ PunishableAfterOriginalCanon1323Review a g := by
   intro h
   exact h.2 (Or.inl age)
-example (a : OffenseAssessment) (g : Canon1323ExemptionGrounds)
+example (a : OffenseAssessment) (g : Canon1323OriginalExemptionGrounds)
     (ignorance : IgnoranceExemptionByCanon1323i2 g.ignorance) :
     ¬ PunishableAfterOriginalCanon1323Review a g := by
   intro h

@@ -1,3 +1,3 @@
 # Worker 3
 
-50/1248 individually assessed. Batch 001 verified; final grades {'PASS': 39, 'UNRESOLVED': 10, 'MINOR': 1}. Corrected 22 versioned witnesses. Next ID CIC:1323:main@CIC:1323:whole:pascite_gregem_dei_2021.
+100/1248 individually assessed. Final grades {'PASS': 75, 'UNRESOLVED': 22, 'MINOR': 3}. Corrected 66. Verified batches 1 and 2. Next ID CIC:1326:p1i3@CIC:1326:whole:pascite_gregem_dei_2021.
