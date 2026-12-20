@@ -121,6 +121,32 @@
         "end": 1013,
         "clause_text_sha256": "40a7bc2758bc15cdee5384edf58e74356db8362de11cc524477b1a3a76955f2a"
       }
+    },
+    {
+      "id": "WEB-52-MAIN",
+      "canon": "52",
+      "provision": "main",
+      "language": "latin",
+      "observed": "quoad res de quibus datum est",
+      "editorial_reading": "quoad res de quibus decernit et pro personis quibus datum est",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 7, PDF page index 37",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "AAS OCR PDF and English witness support the omitted person-specific limitation. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Decretum singulare vim habet tantum quoad res de quibus decernit et pro personis quibus datum est ; eas vero ubique obligat, nisi aliud constet.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 37,
+        "page_text_sha256": "4815bd6c737e1860fdf0bba5c3824b4f593491561afe3a4ede5d647d432dd8bd",
+        "start": 1828,
+        "end": 1972,
+        "clause_text_sha256": "389d0d0d9d3e4e044921ecbe4c7059921f2a9a997d2dff4fec8c1811201d0b11"
+      }
     }
   ]
 }

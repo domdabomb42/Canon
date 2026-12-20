@@ -92,10 +92,10 @@ def apply_recorded_source_correction(identifier:str, latin:dict)->None:
     path=ROOT/'data/source_corrections.json'
     if not path.exists():return
     for rule in json.loads(path.read_text(encoding='utf-8'))['corrections']:
-        if rule['canon']!=identifier:continue
+        if rule['canon']!=identifier or rule.get('language') != 'latin':continue
         original=latin['text']
         if original.count(rule['observed'])!=1: raise ValueError(f'Source correction {identifier} does not match exactly once')
-        latin['raw_selected_text']=original
+        latin.setdefault('raw_selected_text', original)
         latin['text']=original.replace(rule['observed'],rule['editorial_reading'],1)
         latin.setdefault('editorial_corrections',[]).append(rule['id'])
 

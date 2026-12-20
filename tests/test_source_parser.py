@@ -14,27 +14,27 @@ from ingest import apply_recorded_source_correction, parse_canons
 class SourceParserTests(unittest.TestCase):
     def test_ocr_supported_editorial_corrections_preserve_web_witnesses(self):
         sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))
-        corrections = {
-            "36": ("I", "WEB-36-P1", "aut personae iura coarctant aut iura aliis quaesita laedunt",
-                   "legi in commodum privatorum"),
-            "38": ("I", "WEB-38-MAIN", "ius alteri quaesitum laedit", "consuetudinive probatae contrarius est"),
-            "659": ("II", "WEB-659-P2", "a fine et indole instituti"),
-        }
-        for identifier, (book, correction_id, *phrases) in corrections.items():
+        registered = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+        corrections = [row for row in registered if row.get("controlling_witness_coordinates")]
+        self.assertTrue({"WEB-36-P1", "WEB-38-MAIN", "WEB-659-P2", "WEB-52-MAIN"} <= {row["id"] for row in corrections})
+        for correction in corrections:
+            identifier = correction["canon"]
+            correction_id = correction["id"]
             with self.subTest(canon=identifier):
-                source = next(row for row in sources if row["url"].endswith(f"cic_liber{book}_la.html"))
+                source = next(row for row in sources if row["url"] == correction["web_source"])
                 raw = (ROOT / source["cache"]).read_bytes()
                 self.assertEqual(__import__("hashlib").sha256(raw).hexdigest(), source["sha256"])
                 witness = parse_canons(raw, source["url"])[identifier]
                 original = witness["text"]
                 source_span = dict(witness["source_span"])
+                self.assertIn(correction["observed"], original)
+                self.assertIn(correction["editorial_reading"], correction["controlling_witness_latin_text"])
                 apply_recorded_source_correction(identifier, witness)
                 self.assertEqual(witness["raw_selected_text"], original)
                 self.assertEqual(witness["source_span"], source_span)
-                self.assertEqual(witness["editorial_corrections"], [correction_id])
-                for phrase in phrases:
-                    self.assertNotIn(phrase, original)
-                    self.assertIn(phrase, witness["text"])
+                self.assertIn(correction_id, witness["editorial_corrections"])
+                self.assertIn(correction["editorial_reading"], witness["text"])
+                self.assertNotIn(correction["observed"], witness["text"])
 
     def test_canon_1685_uses_the_revised_process_heading_translation(self):
         sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))

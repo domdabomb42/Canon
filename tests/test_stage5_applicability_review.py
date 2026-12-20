@@ -198,7 +198,7 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
         for correction in corrections:
-            if correction["id"] not in {"WEB-36-P1", "WEB-38-MAIN"}:
+            if not correction.get("controlling_witness_coordinates") or book_of(int(correction["canon"])) != 1:
                 continue
             canon = int(correction["canon"])
             clause = correction["provision"]
