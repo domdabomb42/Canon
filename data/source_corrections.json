@@ -277,6 +277,58 @@
         "end": 368,
         "clause_text_sha256": "a68e1d941a062825d4cd4d57a8b1368c49eb0e86d41f7c54e6aee4d0207d9668"
       }
+    },
+    {
+      "id": "WEB-667-P4",
+      "canon": "667",
+      "provision": "p4",
+      "language": "latin",
+      "observed": "assistente Antistita",
+      "editorial_reading": "assentiente Antistita",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 123, PDF page index 153",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Rendered AAS OCR page and English witness corroborate the superior granting assent, a material condition of the permission route. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Episcopus dioecesanus facultatem habet ingrediendi, iusta de causa, intra clausuram monasteriorum monialium, quae sita sunt in sua dioecesi, atque permittendi, gravi de causa et assentiente Antistita, ut alii in clausuram admittantur, ac moniales ex ipsa egrediantur ad tempus vere necessarium.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 153,
+        "page_text_sha256": "9abc9e1f94ad64bea48f526304bbc55b8318c276e59b3b8cb5cb7332b969cf83",
+        "start": 374,
+        "end": 668,
+        "clause_text_sha256": "66860c148268e6e47ee58db2f82757eb700319d96873aca6bb6a920141ac03a4"
+      }
+    },
+    {
+      "id": "WEB-65-P1",
+      "canon": "65",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "nisi facta denegationis mentione; Ordinarius",
+      "editorial_reading": "nisi facta denegationis mentione ; facta autem mentione, Ordinarius",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 9, PDF page index 39",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "The AAS OCR and English witnesses support the missing antecedent phrase. The exact PDF OCR also reads §5 2 et 3, while the web witness and English corroborate the two paragraph reference; retain this separate OCR artifact and review the physical print. Current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Salvis praescriptis §5 2 et 3, nemo gratiam a proprio Ordinario denegatam ab alio Ordinario petat, nisi facta denegationis mentione ; facta autem mentione, Ordinarius gratiam ne concedat, nisi habitis a priore Ordinario denegationis rationibus.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 39,
+        "page_text_sha256": "e91eacaa52851a8cebc228f28f99c66aaa2a3d02dece780d62d2ef673a49cbf1",
+        "start": 1402,
+        "end": 1646,
+        "clause_text_sha256": "2279e19bdeefd31d0f1c40396e54f079107fbe20d97dee2ff6b36588586c78fc"
+      }
     }
   ]
 }

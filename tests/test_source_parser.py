@@ -18,14 +18,17 @@ class SourceParserTests(unittest.TestCase):
         registered = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
         corrections = [row for row in registered if row.get("controlling_witness_coordinates")]
         self.assertTrue({"WEB-36-P1", "WEB-38-MAIN", "WEB-659-P2", "WEB-52-MAIN"} <= {row["id"] for row in corrections})
+        parsed_sources = {}
         for correction in corrections:
             identifier = correction["canon"]
             correction_id = correction["id"]
             with self.subTest(canon=identifier):
                 source = next(row for row in sources if row["url"] == correction["web_source"])
-                raw = (ROOT / source["cache"]).read_bytes()
-                self.assertEqual(__import__("hashlib").sha256(raw).hexdigest(), source["sha256"])
-                witness = parse_canons(raw, source["url"])[identifier]
+                if source["url"] not in parsed_sources:
+                    raw = (ROOT / source["cache"]).read_bytes()
+                    self.assertEqual(__import__("hashlib").sha256(raw).hexdigest(), source["sha256"])
+                    parsed_sources[source["url"]] = parse_canons(raw, source["url"])
+                witness = dict(parsed_sources[source["url"]][identifier])
                 original = witness["text"]
                 source_span = dict(witness["source_span"])
                 self.assertIn(correction["observed"], original)
