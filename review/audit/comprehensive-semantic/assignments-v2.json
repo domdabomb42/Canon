@@ -2867,7 +2867,7 @@
         "CIC:638:p3@archive-be259afe3e25",
         "CIC:638:p4@archive-be259afe3e25"
       ],
-      "starting_commit": "33a72c5",
+      "starting_commit": "28af3b8617a738f074bdfe18d0ae046124a889dc",
       "legacy_cutover_ordinal": 0
     },
     {
@@ -3350,7 +3350,7 @@
         "CIC:1560:p2@archive-7eb4bdf06c28",
         "CIC:1561:main@archive-7eb4bdf06c28"
       ],
-      "starting_commit": "33a72c5",
+      "starting_commit": "28af3b8617a738f074bdfe18d0ae046124a889dc",
       "legacy_cutover_ordinal": 0
     },
     {
@@ -3834,7 +3834,7 @@
         "CIC:1751:p2@archive-7eb4bdf06c28",
         "CIC:1752:main@archive-7eb4bdf06c28"
       ],
-      "starting_commit": "33a72c5",
+      "starting_commit": "28af3b8617a738f074bdfe18d0ae046124a889dc",
       "legacy_cutover_ordinal": 0
     }
   ],

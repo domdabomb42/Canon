@@ -1,7 +1,7 @@
 {
   "worker": 3,
   "completed": 288,
-  "assigned": 1248,
+  "assigned": 762,
   "next_id": "CIC:1356:p1i2@CIC:1356:whole:pascite_gregem_dei_2021",
   "verified_batches": [
     1,
@@ -9,5 +9,6 @@
     3,
     4,
     5
-  ]
+  ],
+  "assignment_generation": "six-worker-v2-20261220"
 }

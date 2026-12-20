@@ -1,9 +1,9 @@
 {
   "worker": 1,
-  "completed": 266,
-  "assessed": 266,
-  "next_id": "CIC:153:p2@reconciled",
-  "assigned": 1271,
+  "completed": 318,
+  "assessed": 318,
+  "next_id": "CIC:179:p3@reconciled",
+  "assigned": 792,
   "verified_batches": [
     {
       "batch": 1,
@@ -50,7 +50,19 @@
       "regression_proofs": 164,
       "source_link_mappings": 366,
       "legacy_supplemental_regression_proofs": 54
+    },
+    {
+      "batch": 6,
+      "count": 50,
+      "start_id": "CIC:143:p1@reconciled",
+      "end_id": "CIC:172:p1i2@reconciled",
+      "report": "batch-006-report.md",
+      "regression_proofs": 225,
+      "source_link_mappings": 369,
+      "legacy_supplemental_regression_proofs": 54,
+      "bridge_supplemental_regression_proofs": 1
     }
   ],
-  "pending_compile": 0
+  "pending_compile": 0,
+  "assignment_generation": "six-worker-v2-20261220"
 }

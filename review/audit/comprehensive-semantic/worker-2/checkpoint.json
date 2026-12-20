@@ -2,7 +2,7 @@
   "worker": 2,
   "completed": 323,
   "next_id": "CIC:797:main@archive-9184880a33a2",
-  "assigned": 1251,
+  "assigned": 796,
   "verified_batches": [
     {
       "batch": 1,
@@ -74,5 +74,6 @@
     }
   ],
   "updated_at": "2026-12-20T21:23:12.351448+00:00",
-  "pending_compile": 0
+  "pending_compile": 0,
+  "assignment_generation": "six-worker-v2-20261220"
 }
