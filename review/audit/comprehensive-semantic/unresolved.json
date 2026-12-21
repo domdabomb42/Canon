@@ -34450,6 +34450,83 @@
     }
   },
   {
+    "worker": 4,
+    "stable_id": "CIC:441:maini3@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source item requires the conference, under c. 441?s heading, to select a plenary-council president from among diocesan bishops, with the Apostolic See to approve that president. The mapped predicate records candidate eligibility (`presidentChosenFromDiocesanBishops`) and Apostolic See approval (`apostolicSeeApprovesPresident`) but no conference-selection action or actor relation. The gap is limited to the conference as selector; the eligibility and separate approval components are present.",
+    "boundary_case": "The mapped component can hold with the candidate-range and Apostolic See approval propositions while leaving the selecting actor unspecified. The source, read under the c. 441 heading, assigns the act of selection to the conference. The check does not challenge the separate See-approval condition.",
+    "regression": "`c441p1i3_mapped_president_component_is_eligibility_and_see_approval` projects exactly the eligibility and Apostolic See approval conjuncts from `PlenaryCompetenceByCanon441`; it compiled exit 0 and `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped p1i3 component does not state that the conference selects the president.",
+    "specific_reason": "The source item requires the conference, under c. 441?s heading, to select a plenary-council president from among diocesan bishops, with the Apostolic See to approve that president. The mapped predicate records candidate eligibility (`presidentChosenFromDiocesanBishops`) and Apostolic See approval (`apostolicSeeApprovesPresident`) but no conference-selection action or actor relation. The gap is limited to the conference as selector; the eligibility and separate approval components are present.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [103763,103859) clause hash 3083e24e249db0f0a0add75b4a3846c3fe1bea8316a6653b98507075c05a985e; exact wording: inter Episcopos dioecesanos concilii plenarii eligere praesidem, ab Apostolica Sede approbandum;",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5199,5312) clause hash 13fd6687b9e36e963f61be70638b5a53e2f3312b8d4b564f59ce1d1ba63ed450; language unverified: to select from among the diocesan bishops a president of the plenary council whom the Apostolic See must approve;",
+      "Mapped PlenaryCompetenceByCanon441 has separate `presidentChosenFromDiocesanBishops` and `apostolicSeeApprovesPresident` fields but no conference-selects-president relation.",
+      "Worker4.Batch001.c441p1i3_mapped_president_component_is_eligibility_and_see_approval compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the pinned source?s selector, candidate range, and approval wording with the exact mapped predicate fields and theorem output.",
+      "Compiled and checked the axiom-free fixture extracting candidate eligibility and approval; the selector actor is absent from the mapped relation."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Add a conference-selects-president relation, retaining the diocesan-bishop candidate restriction and the separate Apostolic See approval condition."
+    ],
+    "recommended_resolution": "Represent the conference as selecting the president from among diocesan bishops, and preserve Apostolic See approval as a distinct required condition; test the actor, eligibility, and approval separately.",
+    "canon": 441,
+    "clause": "maini3",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "PlenaryCompetenceByCanon441",
+      "canon441_conference_controls_plenary_convocation_place_president_and_agenda"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 103763,
+      "end": 103859,
+      "clause_text_sha256": "3083e24e249db0f0a0add75b4a3846c3fe1bea8316a6653b98507075c05a985e",
+      "containing_canon_span": {
+        "start": 103599,
+        "end": 104007
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "inter Episcopos dioecesanos concilii plenarii eligere praesidem, ab Apostolica Sede approbandum;"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5199,
+      "end": 5312,
+      "clause_text_sha256": "13fd6687b9e36e963f61be70638b5a53e2f3312b8d4b564f59ce1d1ba63ed450",
+      "containing_canon_span": {
+        "start": 5018,
+        "end": 5455
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "to select from among the diocesan bishops a president of the plenary council whom the Apostolic See must approve;"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:40:55.872608+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed candidate-eligibility/See-approval projection; confirmed missing conference selector relation",
+    "verified_mapping_axiom_dependencies": {
+      "PlenaryCompetenceByCanon441": [],
+      "canon441_conference_controls_plenary_convocation_place_president_and_agenda": []
+    }
+  },
+  {
     "worker": 5,
     "stable_id": "CIC:639:p1@archive-be259afe3e25",
     "initial_severity": "PASS",

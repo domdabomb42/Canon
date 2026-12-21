@@ -1,11 +1,11 @@
 {
-  "updated_at_utc": "2026-12-21T01:40:13.733645+00:00",
+  "updated_at_utc": "2026-12-21T01:41:42.090325+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1270,
-  "individually_compile_verified_receipts": 1270,
+  "primary_receipts_recorded": 1271,
+  "individually_compile_verified_receipts": 1271,
   "pending_receipts": 0,
-  "remaining": 2500,
+  "remaining": 2499,
   "workers": [
     {
       "worker": 1,
@@ -100,8 +100,8 @@
           "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 28.23,
-      "estimated_remaining_hours": 15.65
+      "provisional_rate_per_hour": 28.18,
+      "estimated_remaining_hours": 15.69
     },
     {
       "worker": 2,
@@ -206,8 +206,8 @@
           "residual_receipts_triaged": 0
         }
       ],
-      "provisional_rate_per_hour": 32.27,
-      "estimated_remaining_hours": 12.27
+      "provisional_rate_per_hour": 32.2,
+      "estimated_remaining_hours": 12.3
     },
     {
       "worker": 3,
@@ -238,31 +238,31 @@
         5,
         6
       ],
-      "provisional_rate_per_hour": 27.11,
-      "estimated_remaining_hours": 15.72
+      "provisional_rate_per_hour": 27.05,
+      "estimated_remaining_hours": 15.75
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 62,
-      "individually_compile_verified": 62,
-      "remaining": 411,
-      "next_id": "CIC:441:maini3@archive-be259afe3e25",
+      "recorded": 63,
+      "individually_compile_verified": 63,
+      "remaining": 410,
+      "next_id": "CIC:441:maini4@archive-be259afe3e25",
       "initial_severities": {
         "PASS": 14,
         "MAJOR": 45,
         "MINOR": 1,
-        "UNRESOLVED": 2
+        "UNRESOLVED": 3
       },
       "final_severities": {
         "PASS": 15,
-        "UNRESOLVED": 47
+        "UNRESOLVED": 48
       },
       "corrections_reported": 1,
-      "unresolved": 47,
+      "unresolved": 48,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.0,
-      "estimated_remaining_hours": 82.17
+      "provisional_rate_per_hour": 5.07,
+      "estimated_remaining_hours": 80.83
     },
     {
       "worker": 5,
@@ -284,7 +284,7 @@
       "unresolved": 36,
       "verified_batches": [],
       "provisional_rate_per_hour": 4.03,
-      "estimated_remaining_hours": 104.87
+      "estimated_remaining_hours": 105.08
     },
     {
       "worker": 6,
@@ -305,20 +305,20 @@
       "corrections_reported": 0,
       "unresolved": 51,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.81,
-      "estimated_remaining_hours": 69.21
+      "provisional_rate_per_hour": 5.8,
+      "estimated_remaining_hours": 69.35
     }
   ],
   "initial_severities": {
     "MINOR": 41,
     "PASS": 116,
     "MAJOR": 970,
-    "UNRESOLVED": 39,
+    "UNRESOLVED": 40,
     "CRITICAL": 104
   },
   "final_severities": {
     "PASS": 759,
-    "UNRESOLVED": 466,
+    "UNRESOLVED": 467,
     "MINOR": 45
   },
   "corrections_reported_by_workers": 995,
@@ -671,10 +671,10 @@
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 466,
-  "residual_nonpass_receipts": 511,
+  "unresolved_receipts": 467,
+  "residual_nonpass_receipts": 512,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 466,
+    "UNRESOLVED": 467,
     "MINOR": 45
   },
   "integrated_batches": [
@@ -3072,7 +3072,7 @@
       "status": "integrated_and_verified",
       "worker_batch_reviewed": true,
       "central_review_record": "review/audit/comprehensive-semantic/integration/worker-1-batch-007/coordinator-review.json",
-      "main_commit": "pending selective commit",
+      "main_commit": "b19e3f9",
       "verified_at_utc": "2026-12-21T01:39:53.392412+00:00",
       "main_lake_build_exit": 0,
       "main_regression_exit": 0,
@@ -3260,7 +3260,7 @@
     "CATEGORY_1_review_pending_issues": 26,
     "CATEGORY_2_resolved_issues": 50,
     "CATEGORY_2_blocked_source_issues": 4,
-    "CATEGORY_3_blocked_external_issues": 130
+    "CATEGORY_3_blocked_external_issues": 131
   },
   "unresolved_policy_failures": [
     {
@@ -5758,6 +5758,14 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "This list item states the act `convocare concilium plenarium` under c. 441?s heading assigning the listed acts to the episcopal conference. The mapped aggregate predicate?s first conjunct is only `plenaryCouncilConvenes`; the mapped `ParticularCouncilRules` field set has no conference-convokes-plenary predicate. The result therefore states the event but does not preserve the conference as its convoking actor. This finding is limited to the p1 item?s actor link; it does not assess additional conditions not stated in this item."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:441:maini3@archive-be259afe3e25",
+      "issue_id": "W4-c441-maini3-missing-conference-president-selector",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source item requires the conference, under c. 441?s heading, to select a plenary-council president from among diocesan bishops, with the Apostolic See to approve that president. The mapped predicate records candidate eligibility (`presidentChosenFromDiocesanBishops`) and Apostolic See approval (`apostolicSeeApprovesPresident`) but no conference-selection action or actor relation. The gap is limited to the conference as selector; the eligibility and separate approval components are present."
     },
     {
       "worker": 5,

@@ -2393,7 +2393,7 @@
     "status": "integrated_and_verified",
     "worker_batch_reviewed": true,
     "central_review_record": "review/audit/comprehensive-semantic/integration/worker-1-batch-007/coordinator-review.json",
-    "main_commit": "pending selective commit",
+    "main_commit": "b19e3f9",
     "verified_at_utc": "2026-12-21T01:39:53.392412+00:00",
     "main_lake_build_exit": 0,
     "main_regression_exit": 0,
