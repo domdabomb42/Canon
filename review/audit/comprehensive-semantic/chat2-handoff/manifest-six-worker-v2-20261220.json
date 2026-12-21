@@ -1,0 +1,60 @@
+{
+  "manifest_schema": "papam-leanum-semantic-audit-chat2-handoff-v1",
+  "snapshot_utc": "2026-12-21T03:05:14.385655+00:00",
+  "secondary_coordinator_worktree": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-coordinator-2",
+  "secondary_coordinator_branch": "comprehensive-semantic-coordinator-2",
+  "secondary_coordinator_head": "0d0ec2d587606a83ac2e7363424621b6af1b45cb",
+  "primary_coordinator_worktree": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon",
+  "primary_coordinator_head_snapshot": "2cd116d71d7febc1c00102eab62af59fdc37ee1e",
+  "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
+  "assignment_generation": "six-worker-v2-20261220",
+  "assignment_manifest_path": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-coordinator-2\\review\\audit\\comprehensive-semantic\\assignments-v2.json",
+  "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "inventory_path": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-coordinator-2\\review\\audit\\comprehensive-semantic\\inventory.json",
+  "inventory_count": 3770,
+  "inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6",
+  "batch_size": 50,
+  "exclusive_assignment_workers": [
+    {
+      "worker": 4,
+      "branch": "comprehensive-semantic-worker-4",
+      "worktree": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-4",
+      "worktree_head": "47f5801d28d3bcafed5a874ebeb8fbb57e78cd53",
+      "assigned_count": 473,
+      "completed_snapshot": 78,
+      "next_id_snapshot": "CIC:443:p3i4@archive-be259afe3e25",
+      "checkpoint_path": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-4\\review\\audit\\comprehensive-semantic\\worker-4\\checkpoint.json",
+      "checkpoint_sha256": "dfc8c2cf4d7a479440b57fbac25d3042f8ddf66b8c9e40b6630ec9981ab2bb91",
+      "assessments_path": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-4\\review\\audit\\comprehensive-semantic\\worker-4\\assessments.jsonl",
+      "assessments_sha256": "7be07ac9f71ef749ed9ec97a8beacb6bc1665f2cc0ead575d3ebba750cc83552"
+    },
+    {
+      "worker": 5,
+      "branch": "comprehensive-semantic-worker-5",
+      "worktree": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-5",
+      "worktree_head": "c8ed2c0e1e18bcecf7d00f80d6c6a606705d6ee6",
+      "assigned_count": 473,
+      "completed_snapshot": 66,
+      "next_id_snapshot": "CIC:1094:main@archive-853b93dd0ad7",
+      "checkpoint_path": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-5\\review\\audit\\comprehensive-semantic\\worker-5\\checkpoint.json",
+      "checkpoint_sha256": "3996c2d7a412449f6b4222bb67233c15e9296dd9866fc2bb16f94b41d508df36",
+      "assessments_path": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-5\\review\\audit\\comprehensive-semantic\\worker-5\\assessments.jsonl",
+      "assessments_sha256": "7efa33536eb38629a6acd0d9eccf81982470640460d382d549c8cd973587ed15"
+    },
+    {
+      "worker": 6,
+      "branch": "comprehensive-semantic-worker-6",
+      "worktree": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-6",
+      "worktree_head": "70777bf467eb5344302e0bd5a8e2a3918bad54e2",
+      "assigned_count": 474,
+      "completed_snapshot": 87,
+      "next_id_snapshot": "CIC:1609:p1@archive-7eb4bdf06c28",
+      "checkpoint_path": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-6\\review\\audit\\comprehensive-semantic\\worker-6\\checkpoint.json",
+      "checkpoint_sha256": "1423badec2fe4c866057e185ac42052c1e6dddc053390fbf312ef064b77376a0",
+      "assessments_path": "C:\\Users\\jklus\\Downloads\\APCSA Code\\Canon-semantic-worker-6\\review\\audit\\comprehensive-semantic\\worker-6\\assessments.jsonl",
+      "assessments_sha256": "eefd73e0d437a7e10c36bb09c5682a322a3f48ec9cf349ea94ae8a1610b24fe3"
+    }
+  ],
+  "scope": "Workers 4, 5 and 6 only; preserve existing receipts and checkpoints. Do not claim completion until centrally reviewed, source verified, regressions and proofs checked, and the batch integrated.",
+  "immutable_snapshot": "Do not edit this manifest after READY. If assignment state changes, create a new versioned manifest, preserve this file and its READY marker, and record the new checksum."
+}
