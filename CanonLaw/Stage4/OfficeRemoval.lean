@@ -9,81 +9,95 @@ namespace CanonLaw.Stage4.OfficeRemoval
 open CanonLaw.Ontology
 open CanonLaw.Stage4.SimpleOfficeNorms
 
-structure DecreeRemovalCase where
+structure RemovalSubjectCase where
   facts : CoherentFacts
   person : PhysicalPersonId
   office : OfficeId
+  officeTenure : ActId
+  heldAt : Instant
+  assessmentAt : Instant
+  heldByAssessment : heldAt.tick ≤ assessmentAt.tick
+  priorOfficeHeld : facts.facts.officeHeld person office heldAt
+  heldTenureAt : ActId → PhysicalPersonId → OfficeId → Instant → Prop
+  actualTenure : heldTenureAt officeTenure person office heldAt
+  lawRemovesTenureAt : ActId → PhysicalPersonId → OfficeId → Instant → Prop
+
+structure DecreeRemovalCase extends RemovalSubjectCase where
   act : Act
   event : Event
   actCoherentHere : actCoherent facts act
   eventCoherentHere : eventCoherent facts event
   actEvent : act.event = event.id
+  heldBeforeDecree : heldAt.tick ≤ event.occurredAt.tick
+  decreeByAssessment : event.occurredAt.tick ≤ assessmentAt.tick
   issuer : SubjectId
   actor : facts.facts.participant act.id issuer .actor
-  decreeRemoves : ActId → PhysicalPersonId → OfficeId → Prop
-  actualDecree : decreeRemoves act.id person office
-  competentForRemoval : SubjectId → OfficeId → Prop
+  decreeRemoves : ActId → ActId → PhysicalPersonId → OfficeId → Prop
+  actualDecree : decreeRemoves act.id officeTenure person office
+  competentForRemoval : SubjectId → ActId → OfficeId → Instant → Prop
   legitimatelyIssued : ActId → Prop
-  contractRight : PhysicalPersonId → OfficeId → String → Prop
+  acquiredContractRight : ActId → ActId → PhysicalPersonId → OfficeId → String → Prop
+  preservesContractRight : ActId → ActId → ActId → PhysicalPersonId → OfficeId → String → Prop
 
-inductive RemovalByCanon192 (decree : Option DecreeRemovalCase)
-    (automatic : RemovalCase) : Prop where
+/-- The actual legal routes under c.192. The decree's effective intimation
+under c.193 §4, and possibly required declaration of removal by law under
+c.194, are separate temporal-effect requirements. -/
+inductive RemovalByCanon192 (subject : RemovalSubjectCase) : Prop where
   | legitimateDecree (case : DecreeRemovalCase) :
-      decree = some case →
-      case.person = automatic.person →
-      case.office = automatic.office →
-      case.competentForRemoval case.issuer case.office →
+      case.toRemovalSubjectCase = subject →
+      case.competentForRemoval case.issuer case.officeTenure case.office case.event.occurredAt →
       case.legitimatelyIssued case.act.id →
-      RemovalByCanon192 decree automatic
-  | byLaw : RemovedByCanon194 automatic →
-      RemovalByCanon192 decree automatic
+      RemovalByCanon192 subject
+  | byLaw (automatic : RemovalCase) :
+      automatic.person = subject.person → automatic.office = subject.office →
+      automatic.facts = subject.facts → automatic.assessmentTime = subject.assessmentAt →
+      RemovedByCanon194 automatic →
+      subject.lawRemovesTenureAt subject.officeTenure subject.person subject.office subject.assessmentAt →
+      RemovalByCanon192 subject
 
-inductive ContractRightRetainedUnderCanon192 (d : DecreeRemovalCase)
-    (right : String) : Prop where
-  | despiteDecree :
-      d.competentForRemoval d.issuer d.office →
-      d.legitimatelyIssued d.act.id →
-      d.contractRight d.person d.office right →
-      ContractRightRetainedUnderCanon192 d right
+def ContractRightRetainedUnderCanon192 (d : DecreeRemovalCase) (contract : ActId) (right : String) : Prop :=
+  d.competentForRemoval d.issuer d.officeTenure d.office d.event.occurredAt ∧
+  d.legitimatelyIssued d.act.id ∧
+  d.acquiredContractRight contract d.officeTenure d.person d.office right
+
+def ContractRightsPreservedByCanon192 (d : DecreeRemovalCase) : Prop :=
+  ∀ contract right, ContractRightRetainedUnderCanon192 d contract right →
+    d.preservesContractRight d.act.id contract d.officeTenure d.person d.office right
 
 theorem competent_legitimate_decree_removes_by_canon192
-    (d : DecreeRemovalCase) (automatic : RemovalCase)
-    (samePerson : d.person = automatic.person)
-    (sameOffice : d.office = automatic.office)
-    (competent : d.competentForRemoval d.issuer d.office)
+    (d : DecreeRemovalCase)
+    (competent : d.competentForRemoval d.issuer d.officeTenure d.office d.event.occurredAt)
     (legitimate : d.legitimatelyIssued d.act.id) :
-    RemovalByCanon192 (some d) automatic :=
-  .legitimateDecree d rfl samePerson sameOffice competent legitimate
+    RemovalByCanon192 d.toRemovalSubjectCase :=
+  .legitimateDecree d rfl competent legitimate
 
 theorem canon194_removal_supplies_canon192_law_route
-    (d : Option DecreeRemovalCase) (automatic : RemovalCase)
-    (removed : RemovedByCanon194 automatic) :
-    RemovalByCanon192 d automatic :=
-  .byLaw removed
+    (subject : RemovalSubjectCase) (automatic : RemovalCase)
+    (person : automatic.person = subject.person) (office : automatic.office = subject.office)
+    (facts : automatic.facts = subject.facts) (time : automatic.assessmentTime = subject.assessmentAt)
+    (removed : RemovedByCanon194 automatic)
+    (sameTenure : subject.lawRemovesTenureAt subject.officeTenure subject.person subject.office subject.assessmentAt) :
+    RemovalByCanon192 subject :=
+  .byLaw automatic person office facts time removed sameTenure
 
 theorem unsupported_decree_and_absent_canon194_ground_do_not_remove
-    (d : Option DecreeRemovalCase) (automatic : RemovalCase)
-    (incompetent : ∀ case, d = some case →
-      ¬ case.competentForRemoval case.issuer case.office)
-    (noLawRoute : ¬ RemovedByCanon194 automatic) :
-    ¬ RemovalByCanon192 d automatic := by
+    (subject : RemovalSubjectCase)
+    (incompetent : ∀ case : DecreeRemovalCase, case.toRemovalSubjectCase = subject →
+      ¬ case.competentForRemoval case.issuer case.officeTenure case.office case.event.occurredAt)
+    (noLawRoute : ¬ subject.lawRemovesTenureAt subject.officeTenure subject.person subject.office subject.assessmentAt) :
+    ¬ RemovalByCanon192 subject := by
   intro removal
   cases removal with
-  | legitimateDecree case present _ _ competent _ =>
-    exact incompetent case present competent
-  | byLaw route => exact noLawRoute route
+  | legitimateDecree case same competent _ => exact incompetent case same competent
+  | byLaw _ _ _ _ _ _ sameTenure => exact noLawRoute sameTenure
 
 theorem decree_removal_does_not_erase_contract_right
-    (d : DecreeRemovalCase) (automatic : RemovalCase)
-    (samePerson : d.person = automatic.person)
-    (sameOffice : d.office = automatic.office)
-    (competent : d.competentForRemoval d.issuer d.office)
+    (d : DecreeRemovalCase) (contract : ActId)
+    (competent : d.competentForRemoval d.issuer d.officeTenure d.office d.event.occurredAt)
     (legitimate : d.legitimatelyIssued d.act.id)
-    (right : String) (acquired : d.contractRight d.person d.office right) :
-    RemovalByCanon192 (some d) automatic ∧
-      ContractRightRetainedUnderCanon192 d right :=
-  ⟨.legitimateDecree d rfl samePerson sameOffice competent legitimate,
-    .despiteDecree competent legitimate acquired⟩
+    (right : String) (acquired : d.acquiredContractRight contract d.officeTenure d.person d.office right) :
+    RemovalByCanon192 d.toRemovalSubjectCase ∧ ContractRightRetainedUnderCanon192 d contract right :=
+  ⟨.legitimateDecree d rfl competent legitimate,competent,legitimate,acquired⟩
 
 /-- C.195 attaches a support duty only to the decree route and only when
 the office actually supplied the removed person's support. Suitability of
@@ -101,7 +115,7 @@ structure RemovedHolderSupportCase where
 inductive DutyToArrangeSupportByCanon195
     (c : RemovedHolderSupportCase) : Prop where
   | afterDecree :
-      c.decree.competentForRemoval c.decree.issuer c.decree.office →
+      c.decree.competentForRemoval c.decree.issuer c.decree.officeTenure c.decree.office c.decree.event.occurredAt →
       c.decree.legitimatelyIssued c.decree.act.id →
       c.officeProvidedSupport c.decree.office c.decree.person →
       c.otherProvision = none → DutyToArrangeSupportByCanon195 c
@@ -114,13 +128,13 @@ def SuitableSupportPlanByCanon195 (c : RemovedHolderSupportCase)
 
 theorem removal_from_supporting_office_creates_support_duty
     (c : RemovedHolderSupportCase)
-    (competent : c.decree.competentForRemoval c.decree.issuer c.decree.office)
+    (competent : c.decree.competentForRemoval c.decree.issuer c.decree.officeTenure c.decree.office c.decree.event.occurredAt)
     (legitimate : c.decree.legitimatelyIssued c.decree.act.id)
     (support : c.officeProvidedSupport c.decree.office c.decree.person)
     (noOtherProvision : c.otherProvision = none) :
-    RemovalByCanon192 (some c.decree) c.automatic ∧
+    RemovalByCanon192 c.decree.toRemovalSubjectCase ∧
       DutyToArrangeSupportByCanon195 c :=
-  ⟨.legitimateDecree c.decree rfl c.samePerson c.sameOffice competent legitimate,
+  ⟨.legitimateDecree c.decree rfl competent legitimate,
     .afterDecree competent legitimate support noOtherProvision⟩
 
 theorem other_support_provision_blocks_default_canon195_route
@@ -153,24 +167,39 @@ structure TenureRemovalCase where
   decree : DecreeRemovalCase
   tenure : OfficeTenure
   grantor : SubjectId
-  grantedBy : SubjectId → PhysicalPersonId → OfficeId → Prop
-  actualGrantor : grantedBy grantor decree.person decree.office
-  graveCause : Prop
+  grantEvent : EventId
+  grantedAt : Instant
+  grantEventLink : decree.facts.actEvent decree.officeTenure = some grantEvent
+  grantOccurred : decree.facts.facts.eventOccurred grantEvent grantedAt
+  grantBeforeDecree : grantedAt.tick ≤ decree.event.occurredAt.tick
+  grantedBy : ActId → SubjectId → PhysicalPersonId → OfficeId → OfficeTenure → Prop
+  actualGrantor : grantedBy decree.officeTenure grantor decree.person decree.office tenure
+  graveCauseForRemoval : ActId → ActId → PhysicalPersonId → OfficeId → Instant → Prop
   justCause : Prop
-  prescribedProcedureObserved : Prop
+  applicableRemovalProcedure : VersionId → ActId → ActId → OfficeId → Instant → Prop
+  procedureSurveyComplete : Prop
+  procedureObservedBy : VersionId → ActId → SubjectId → Instant → Prop
   accordingToLaw : Prop
   canon624p3Applies : Prop
   canon624p3AllowsRemoval : Prop
 
+def GraveCauseByCanon193p1 (c : TenureRemovalCase) : Prop :=
+  c.graveCauseForRemoval c.decree.act.id c.decree.officeTenure c.decree.person c.decree.office c.decree.event.occurredAt
+
+def PrescribedRemovalProcedureObservedByCanon193p1 (c : TenureRemovalCase) : Prop :=
+  c.procedureSurveyComplete ∧
+  ∀ law, c.applicableRemovalProcedure law c.decree.act.id c.decree.officeTenure c.decree.office c.decree.event.occurredAt →
+    c.procedureObservedBy law c.decree.act.id c.decree.issuer c.decree.event.occurredAt
+
 inductive Canon193RemovalPrerequisite (c : TenureRemovalCase) : Prop where
   | indefinite : c.tenure = .indefinite →
-      c.graveCause → c.prescribedProcedureObserved →
+      GraveCauseByCanon193p1 c → PrescribedRemovalProcedureObservedByCanon193p1 c →
       Canon193RemovalPrerequisite c
   | fixedEarly (endTime : Instant) :
       c.tenure = .fixed endTime →
       c.decree.event.occurredAt.tick < endTime.tick →
       ¬ c.canon624p3Applies →
-      c.graveCause → c.prescribedProcedureObserved →
+      GraveCauseByCanon193p1 c → PrescribedRemovalProcedureObservedByCanon193p1 c →
       Canon193RemovalPrerequisite c
   | fixedCanon624Exception (endTime : Instant) :
       c.tenure = .fixed endTime →
@@ -185,7 +214,7 @@ inductive Canon193RemovalPrerequisite (c : TenureRemovalCase) : Prop where
 theorem indefinite_tenure_requires_grave_cause_and_procedure
     (c : TenureRemovalCase) (indefinite : c.tenure = .indefinite)
     (prerequisite : Canon193RemovalPrerequisite c) :
-    c.graveCause ∧ c.prescribedProcedureObserved := by
+    GraveCauseByCanon193p1 c ∧ PrescribedRemovalProcedureObservedByCanon193p1 c := by
   cases prerequisite with
   | indefinite _ grave procedure => exact ⟨grave, procedure⟩
   | fixedEarly _ fixed _ _ _ _ => cases indefinite.symm.trans fixed
@@ -199,8 +228,8 @@ theorem fixed_term_early_removal_uses_grave_procedure_route
     (fixed : c.tenure = .fixed endTime)
     (early : c.decree.event.occurredAt.tick < endTime.tick)
     (noException : ¬ c.canon624p3Applies)
-    (grave : c.graveCause)
-    (procedure : c.prescribedProcedureObserved) :
+    (grave : GraveCauseByCanon193p1 c)
+    (procedure : PrescribedRemovalProcedureObservedByCanon193p1 c) :
     Canon193RemovalPrerequisite c :=
   .fixedEarly endTime fixed early noException grave procedure
 

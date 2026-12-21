@@ -44,43 +44,35 @@ structure DemonstratedGroupDesignation where
   route : DesignationRoute
   requirements : route.requirements
   accepted : ElectionAcceptance.AcceptedElectionCase
+  sameResponse : accepted.response = route.response
   sameElection : accepted.election = route.response.election
   samePerson : accepted.person = route.presentation.candidate
   sameOffice : accepted.office = route.presentation.office
-  responseMatchesAcceptance : route.response.response =
-    some (accepted.acceptance.id,.accepts,accepted.acceptanceEvent.occurredAt)
+  responseMatchesAcceptance : ElectionResponse.TimelyResponseActByCanon177p1 route.response
+    accepted.acceptance.id .accepts accepted.acceptanceEvent.occurredAt
   notificationPrompt : ElectionResponse.ImmediateNotificationByCanon177p1 route.response
   acceptanceClock : PresentationAndElectionTime.UsefulTimeClock
-  acceptanceClockStartsAtNotice : acceptanceClock.start = route.response.notifiedAt
+  actualFirstNotice : EventId
+  actualFirstNoticeAt : Instant
+  firstNoticeEstablished : ElectionResponse.FirstReceivedNoticeByCanon177p1 route.response actualFirstNotice actualFirstNoticeAt
+  acceptanceClockStartsAtNotice : acceptanceClock.start = actualFirstNoticeAt
+  sameResponseClock : acceptanceClock = route.response.responseClock
   electedAwareOfSelectionAt : PhysicalPersonId → EventId → Instant → Prop
   electedAbleToAcceptAt : PhysicalPersonId → EventId → Instant → Prop
   acceptanceClockAwareness : ∀ t, acceptanceClock.awareAt t ↔
-    electedAwareOfSelectionAt accepted.person accepted.election.event.id t
+    electedAwareOfSelectionAt accepted.person accepted.resultEvent t
   acceptanceClockAbility : ∀ t, acceptanceClock.ableAt t ↔
-    electedAbleToAcceptAt accepted.person accepted.election.event.id t
+    electedAbleToAcceptAt accepted.person accepted.resultEvent t
   actualAcceptanceTimely : acceptanceClock.withinDays accepted.acceptanceEvent.occurredAt 8
   acceptanceBeforePresentation :
     accepted.acceptanceEvent.occurredAt.tick ≤ route.presentation.presentedAt.tick
-  confirmationSurveyComplete : Prop
-  reviewedConfirmationRequirement : confirmationSurveyComplete
+  reviewedConfirmationRequirement : accepted.confirmationSurveyComplete
   confirmation : Option ElectionConfirmation.ConfirmationCase
-  confirmationRequestClock : PresentationAndElectionTime.UsefulTimeClock
-  requestClockStartsAtAcceptance : confirmationRequestClock.start = accepted.acceptanceEvent.occurredAt
-  electedAwareOfConfirmationRightAt : PhysicalPersonId → EventId → Instant → Prop
-  electedAbleToSeekConfirmationAt : PhysicalPersonId → EventId → Instant → Prop
-  requestClockAwareness : ∀ t, confirmationRequestClock.awareAt t ↔
-    electedAwareOfConfirmationRightAt accepted.person accepted.election.event.id t
-  requestClockAbility : ∀ t, confirmationRequestClock.ableAt t ↔
-    electedAbleToSeekConfirmationAt accepted.person accepted.election.event.id t
   confirmationMatches : ∀ c, confirmation = some c → c.accepted = accepted
   confirmationWhenRequired : accepted.confirmationRequired →
     ∃ c, confirmation = some c ∧
-      ((∃ act time actor event, c.request = some (act,time,actor) ∧
-        accepted.election.facts.actEvent act = some event ∧
-        accepted.election.facts.facts.eventOccurred event time ∧
-        (actor = .physical accepted.person ∨ c.agentFor actor accepted.person) ∧
-        c.seeksConfirmation act accepted.election.event.id c.competentAuthority ∧
-        confirmationRequestClock.withinDays time 8) ∨ c.justImpedimentProved) ∧
+      (ElectionConfirmation.TimelyConfirmationRequestByCanon179p1 c ∨
+        ElectionConfirmation.JustImpedimentProvedByCanon179p1 c) ∧
       ∃ time, ElectionConfirmation.NotifiedConfirmationByCanon179 c time ∧
         time.tick ≤ route.presentation.presentedAt.tick
 
@@ -133,12 +125,11 @@ theorem demonstrated_designation_has_identified_selection
     (d : DemonstratedGroupDesignation) :
     (∃ c : GroupPresentationElection.OrdinaryGroupCase,
       d.route = .ordinary c ∧
-        CollegialVoting.ElectedByCanon119n1 c.proclamation.election
+        ElectionProclamation.ElectedByCanon176 c.proclamation
           c.presentation.candidate) ∨
     (∃ c : GroupPresentationCompromise.CompromisePresentationCase,
       d.route = .compromise c ∧
-        CollegialVoting.ElectedByCanon119n1 c.selection.election
-          c.presentation.candidate) ∨
+        c.exercise.actualResult c.exercise.actualElection c.exercise.transfer.office c.presentation.candidate c.exercise.electedAt) ∨
     (∃ c : GroupPresentationAlternativeRule.AlternativeGroupCase,
       d.route = .contraryRule c ∧
         GroupPresentationAlternativeRule.SelectionByAlternativeRule c) := by
@@ -150,7 +141,7 @@ theorem demonstrated_designation_has_identified_selection
   | compromise c =>
       rw [h] at requirements
       exact Or.inr (Or.inl ⟨c,rfl,
-        GroupPresentationCompromise.compromise_candidate_matches_counted_election c requirements⟩)
+        GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election c requirements⟩)
   | contraryRule c =>
       rw [h] at requirements
       exact Or.inr (Or.inr ⟨c,rfl,requirements.2.2.2.1⟩)
@@ -166,12 +157,11 @@ theorem canon158p2_demonstrated_route_yields_presentation_and_selection
       d.route.presentation.candidate ∧
     ((∃ c : GroupPresentationElection.OrdinaryGroupCase,
         d.route = .ordinary c ∧
-          CollegialVoting.ElectedByCanon119n1 c.proclamation.election
+          ElectionProclamation.ElectedByCanon176 c.proclamation
             c.presentation.candidate) ∨
       (∃ c : GroupPresentationCompromise.CompromisePresentationCase,
         d.route = .compromise c ∧
-          CollegialVoting.ElectedByCanon119n1 c.selection.election
-            c.presentation.candidate) ∨
+          c.exercise.actualResult c.exercise.actualElection c.exercise.transfer.office c.presentation.candidate c.exercise.electedAt) ∨
       (∃ c : GroupPresentationAlternativeRule.AlternativeGroupCase,
         d.route = .contraryRule c ∧
           GroupPresentationAlternativeRule.SelectionByAlternativeRule c)) := by

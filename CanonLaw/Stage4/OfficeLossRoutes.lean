@@ -73,40 +73,86 @@ theorem no_applicable_penal_norm_blocks_canon196_deprivation_route
     ¬ DeprivationPermittedByCanon196p1 c :=
   fun permission => noNorm permission.1
 
-inductive OfficeLostByCanon184p1
-    (holder : PhysicalPersonId) (office : OfficeId) : Prop where
-  | termOrAge (c : OfficeExpiryCase) (time : Instant) :
-      c.person = holder → c.office = office →
-      OfficeLossEffectiveAtByCanon186 c time →
-      OfficeLostByCanon184p1 holder office
-  | resignation (c : OfficeResignationProcedure) (time : Instant) :
-      c.holder = holder → c.office = office →
-      EffectByCanon189p3 c time →
-      OfficeLostByCanon184p1 holder office
+inductive OfficeLossGround where
+  | expiredTerm | attainedLegalAge | resignation | transfer | removal | privation
+  deriving DecidableEq, Repr
+
+/-- A loss concerns an identified title of tenure, not every tenure of the
+same person in the same office. The event and legally effective cause are
+independent case evidence. The downstream cause-specific canons constrain
+the respective route and will not be certified merely by this listing. -/
+structure OfficeLossEffectCase where
+  facts : CoherentFacts
+  holder : PhysicalPersonId
+  office : OfficeId
+  tenure : ActId
+  priorTime : Instant
+  titleForTenureAt : ActId → PhysicalPersonId → OfficeId → Instant → Prop
+  actualTitle : titleForTenureAt tenure holder office priorTime
+  heldBefore : facts.facts.officeHeld holder office priorTime
+  lossEvent : Event
+  actualLossEvent : eventCoherent facts lossEvent
+  chronological : priorTime.tick ≤ lossEvent.occurredAt.tick
+  legallyEffectiveLossOf : EventId → ActId → PhysicalPersonId → OfficeId → OfficeLossGround → Prop
+  lossTracesToAct : EventId → ActId → Prop
+
+def EffectiveOfficeLossGroundByCanon184p1 (c : OfficeLossEffectCase) (ground : OfficeLossGround) : Prop :=
+  c.legallyEffectiveLossOf c.lossEvent.id c.tenure c.holder c.office ground
+
+inductive OfficeLostByCanon184p1 (loss : OfficeLossEffectCase) : OfficeLossGround → Prop where
+  | expiredTerm (c : OfficeExpiryCase) :
+      c.person = loss.holder → c.office = loss.office → c.facts = loss.facts →
+      c.reason = .term → c.tenure = loss.tenure →
+      (∃ act, FirstWrittenExpiryNoticeByCanon186 c act loss.lossEvent.id loss.lossEvent.occurredAt) →
+      EffectiveOfficeLossGroundByCanon184p1 loss .expiredTerm →
+      OfficeLostByCanon184p1 loss .expiredTerm
+  | attainedLegalAge (c : OfficeExpiryCase) :
+      c.person = loss.holder → c.office = loss.office → c.facts = loss.facts →
+      c.reason = .age → c.tenure = loss.tenure →
+      (∃ act, FirstWrittenExpiryNoticeByCanon186 c act loss.lossEvent.id loss.lossEvent.occurredAt) →
+      EffectiveOfficeLossGroundByCanon184p1 loss .attainedLegalAge →
+      OfficeLostByCanon184p1 loss .attainedLegalAge
+  | resignation (c : OfficeResignationProcedure) :
+      c.holder = loss.holder → c.office = loss.office → c.facts = loss.facts.facts →
+      c.actualResignation.tenure = loss.tenure → loss.lossTracesToAct loss.lossEvent.id c.resignationAct →
+      EffectByCanon189p3 c loss.lossEvent.occurredAt →
+      EffectiveOfficeLossGroundByCanon184p1 loss .resignation →
+      OfficeLostByCanon184p1 loss .resignation
   | transfer (c : TransferPossessionCase) :
-      c.transfer.holder = holder → c.transfer.priorOffice = office →
-      PriorOfficeVacatedByCanon191 c →
-      OfficeLostByCanon184p1 holder office
-  | removal (decree : Option DecreeRemovalCase)
-      (automatic : CanonLaw.Stage4.SimpleOfficeNorms.RemovalCase) :
-      automatic.person = holder → automatic.office = office →
-      RemovalByCanon192 decree automatic →
-      OfficeLostByCanon184p1 holder office
-  | privation (c : PenalOfficeDeprivation) (time : Instant) :
-      c.holder = holder → c.office = office →
-      EffectByCanon196p2 c time →
-      OfficeLostByCanon184p1 holder office
+      c.transfer.holder = loss.holder → c.transfer.priorOffice = loss.office → c.transfer.facts = loss.facts →
+      c.transfer.priorTenure = loss.tenure → loss.lossTracesToAct loss.lossEvent.id c.transfer.transfer.id →
+      PriorOfficeVacatedAtByCanon191 c loss.lossEvent.occurredAt →
+      EffectiveOfficeLossGroundByCanon184p1 loss .transfer →
+      OfficeLostByCanon184p1 loss .transfer
+  | removal (subject : RemovalSubjectCase) :
+      subject.person = loss.holder → subject.office = loss.office → subject.facts = loss.facts →
+      subject.officeTenure = loss.tenure → subject.assessmentAt = loss.lossEvent.occurredAt →
+      RemovalByCanon192 subject →
+      EffectiveOfficeLossGroundByCanon184p1 loss .removal →
+      OfficeLostByCanon184p1 loss .removal
+  | privation (c : PenalOfficeDeprivation) :
+      c.holder = loss.holder → c.office = loss.office → c.facts = loss.facts →
+      loss.lossTracesToAct loss.lossEvent.id c.sentence.id →
+      EffectByCanon196p2 c loss.lossEvent.occurredAt →
+      EffectiveOfficeLossGroundByCanon184p1 loss .privation →
+      OfficeLostByCanon184p1 loss .privation
 
 theorem communicated_term_expiry_loses_identified_office
-    (c : OfficeExpiryCase) (time : Instant)
-    (effective : OfficeLossEffectiveAtByCanon186 c time) :
-    OfficeLostByCanon184p1 c.person c.office :=
-  .termOrAge c time rfl rfl effective
+    (loss : OfficeLossEffectCase) (c : OfficeExpiryCase)
+    (person : c.person = loss.holder) (office : c.office = loss.office) (facts : c.facts = loss.facts)
+    (term : c.reason = .term) (tenure : c.tenure = loss.tenure)
+    (effective : ∃ act, FirstWrittenExpiryNoticeByCanon186 c act loss.lossEvent.id loss.lossEvent.occurredAt)
+    (ground : EffectiveOfficeLossGroundByCanon184p1 loss .expiredTerm) :
+    OfficeLostByCanon184p1 loss .expiredTerm :=
+  .expiredTerm c person office facts term tenure effective ground
 
 theorem effective_resignation_loses_same_office
-    (c : OfficeResignationProcedure) (time : Instant)
-    (effective : EffectByCanon189p3 c time) :
-    OfficeLostByCanon184p1 c.holder c.office :=
-  .resignation c time rfl rfl effective
+    (loss : OfficeLossEffectCase) (c : OfficeResignationProcedure)
+    (holder : c.holder = loss.holder) (office : c.office = loss.office) (facts : c.facts = loss.facts.facts)
+    (tenure : c.actualResignation.tenure = loss.tenure) (traces : loss.lossTracesToAct loss.lossEvent.id c.resignationAct)
+    (effective : EffectByCanon189p3 c loss.lossEvent.occurredAt)
+    (ground : EffectiveOfficeLossGroundByCanon184p1 loss .resignation) :
+    OfficeLostByCanon184p1 loss .resignation :=
+  .resignation c holder office facts tenure traces effective ground
 
 end CanonLaw.Stage4.OfficeLossRoutes

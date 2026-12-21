@@ -18,83 +18,89 @@ structure CompromisePresentationCase where
   agentAuthorized : representativeActsFor presentation.presenter body
   compromise : ElectionCompromise.CompromiseCase
   commissionerElection : ElectionBasics.ElectionCase
-  selection : ElectionProclamation.ProclamationCase
+  exercise : ElectionCompromise.CompromiseExerciseCase
+  exerciseTransfer : exercise.transfer = compromise.transfer
+  exerciseOffice : compromise.transfer.office = presentation.office
+  commissionerResultFor : EventId → EventId → Prop
+  exerciseResult : commissionerResultFor exercise.actualElection commissionerElection.event.id
+  exerciseAfterOpening : commissionerElection.event.occurredAt.tick ≤ exercise.electedAt.tick
+  exerciseCandidate : exercise.candidate = presentation.candidate
+  assessmentMatchesExercise : compromise.assessmentAt = exercise.electedAt
+  eventMatchesExercise : compromise.exerciseEvent = exercise.actualElection
   response : ElectionResponse.ElectionResponseCase
-  procedure : OrdinaryGroupCase
-  procedurePresentation : procedure.presentation = presentation
-  procedureBody : procedure.body = body
-  procedureElection : procedure.convocation.election = commissionerElection
-  procedureSelection : procedure.proclamation = selection
-  procedureResponse : procedure.response = response
   bodyElection : body.institution = compromise.election.college
-  commissionerRoster : commissionerElection.electorRoster =
-    compromise.commissioners
+  commissionerRoster : commissionerElection.electorRoster = compromise.commissioners
   commissionerFacts : commissionerElection.facts = compromise.election.facts
-  commissionerSelectionFor : EventId → EventId → Prop
-  actualCommission : commissionerSelectionFor
-    commissionerElection.event.id compromise.election.event.id
-  selectionCollege : selection.election.meeting.college =
-    commissionerElection.college
-  sameEvent : selection.election.eventId = commissionerElection.event.id
-  sameFacts : selection.facts = commissionerElection.facts
+  samePresentationFacts : presentation.facts = commissionerElection.facts.facts
   responseElection : response.election = commissionerElection
   candidate : presentation.candidate = response.elected
   office : presentation.office = response.office
-  commissionElectorate :
-    selection.election.meeting.membersToConvoke = compromise.commissioners
-  selectionBallotsByCommissioners : ∀ pair,
-    pair ∈ selection.election.first.votes ∨
-      pair ∈ selection.election.second.votes ∨
-      pair ∈ selection.election.third.votes →
-        pair.1 ∈ compromise.commissioners
-  /-- The president who proclaims belongs to the presenting body. -/
+  /-- One commissioner and several commissioners may have different lawful
+  procedures. Require the actual applicable procedure rather than forcing
+  an ordinary college-ballot meeting on a single delegated elector. -/
+  commissionerProcedureObserved : EventId → EventId → Prop
+  proclamation : Act
+  proclamationEvent : EventId
+  proclamationAt : Instant
+  proclamationLinked : commissionerElection.facts.actEvent proclamation.id = some proclamationEvent
+  proclamationOccurred : commissionerElection.facts.facts.eventOccurred proclamationEvent proclamationAt
+  presider : PhysicalPersonId
   presidentOf : PhysicalPersonId → PresentingBody → Prop
-  proclaimerIsPresident : presidentOf selection.election.meeting.chair body
-  allMembersClerics : Prop
-  allMembersClericsIff : allMembersClerics ↔
-    ∀ p, compromise.election.member p compromise.election.college →
-      compromise.election.facts.facts.hasStatus p .cleric
-        compromise.election.event.occurredAt
-  clericalCheck : Option ElectionBasics.ClericalCompromiseCase
-  clericalCheckPresent : allMembersClerics →
-    ∃ check, clericalCheck = some check ∧
-      check.election = compromise.election ∧
-      check.commissioners = compromise.commissioners
+  proclaimerIsPresident : presidentOf presider body
+  proclamationActor : commissionerElection.facts.facts.participant proclamation.id (.physical presider) .actor
+  announces : ActId → PhysicalPersonId → InstitutionId → Prop
+  proclamationAfterSelection : exercise.electedAt.tick ≤ proclamationAt.tick
+  responseBody : response.responseBody = body.institution
+  responseResult : response.resultEvent = exercise.actualElection
+  responseResultTime : response.resultAt = exercise.electedAt
+  deadline : PresentationAndElectionTime.ElectionDeadlineCase
+  deadlineBody : deadline.college = body.institution
+  deadlineOffice : deadline.office = presentation.office
+  deadlineFacts : deadline.facts = presentation.facts
+  deadlineNotice : deadline.vacancyNotice = presentation.vacancyNotice
+  completedWithinDeadlineContext : PresentationAndElectionTime.ActualCompletedElectionByCanon165
+    deadline exercise.actualElection exercise.electedAt
+  alternateElectionDeadline : VersionId → InstitutionId → OfficeId → EventId → Instant → Prop
+
+  clericalCheck : ElectionBasics.ClericalCompromiseCase
+  clericalCheckElection : clericalCheck.election = compromise.election
+  clericalCheckCommissioners : clericalCheck.commissioners = compromise.commissioners
+  clericalCheckResult : clericalCheck.result = exercise.actualElection
+  clericalCheckTime : clericalCheck.resultAt = exercise.electedAt
+
+def CompromiseElectionTimely (c : CompromisePresentationCase) : Prop :=
+  (PresentationAndElectionTime.DefaultElectionRuleByCanon164 c.deadline ⟨165,none,none⟩ ∧
+    c.deadline.contraryStatuteSurveyComplete ∧ ¬ PresentationAndElectionTime.ContraryStatuteByCanon165 c.deadline ∧
+    c.deadline.electionClock.withinDays c.exercise.electedAt 90) ∨
+  ∃ version endpoint, c.alternateElectionDeadline version c.deadline.college c.deadline.office c.deadline.vacancyNotice endpoint ∧
+    (c.deadline.applicableContraryLaw version ⟨165,none,none⟩ c.deadline.college c.deadline.office c.deadline.vacancyNotice c.deadline.assessmentAt ∨
+      c.deadline.legitimateContraryStatute version c.deadline.college c.deadline.office c.deadline.vacancyNotice c.deadline.assessmentAt) ∧
+    c.exercise.electedAt.tick ≤ endpoint.tick
 
 def CompromiseSelectionRequirements (c : CompromisePresentationCase) : Prop :=
   c.bodyHasPresentationRight c.body c.presentation.office ∧
-  OrdinaryDesignationRequirements c.procedure ∧
-  ElectionCompromise.AuthorizedCompromiseByCanon174p1 c.compromise ∧
-  ElectionCompromise.ValidAgainstConditionsByCanon174p3 c.compromise ∧
+  c.commissionerProcedureObserved c.exercise.actualElection c.compromise.transfer.occasion ∧
+  ElectionCompromise.ActualCompromiseElectionByCanon174p1 c.exercise ∧
+  (ElectionCompromise.ElectionLawObservedByCanon174p3 c.compromise ∧
+    ElectionCompromise.ValidAgainstConditionsByCanon174p3 c.compromise) ∧
   ¬ ElectionCompromise.CompromiseCeasedByCanon175 c.compromise ∧
   ElectionBasics.Canon168OneVote c.commissionerElection ∧
   ¬ ElectionBasics.InvalidByCanon170 c.commissionerElection ∧
-  (∀ check, c.clericalCheck = some check →
-    ¬ ElectionBasics.InvalidByCanon174p2 check) ∧
-  ElectionProclamation.ProclamationDutySatisfiedByCanon176 c.selection
-    c.presentation.candidate
+  ¬ ElectionBasics.InvalidByCanon174p2 c.clericalCheck ∧
+  (c.announces c.proclamation.id c.presentation.candidate c.body.institution ∧ CompromiseElectionTimely c)
 
-theorem unordained_commissioner_blocks_clerical_compromise
-    (c : CompromisePresentationCase)
-    (allClerics : c.allMembersClerics)
-    (p : PhysicalPersonId)
-    (commissioned : p ∈ c.compromise.commissioners)
-    (unordained : ¬ c.compromise.election.facts.facts.ordainedAt p
-      c.compromise.election.event.occurredAt) :
+theorem unordained_commissioner_blocks_clerical_compromise (c : CompromisePresentationCase)
+    (allClerics : ElectionBasics.AllClericalBodyByCanon174p2 c.clericalCheck)
+    (p : PhysicalPersonId) (commissioned : p ∈ c.compromise.commissioners)
+    (unordained : ¬ c.compromise.election.facts.facts.ordainedAt p c.exercise.electedAt) :
     ¬ CompromiseSelectionRequirements c := by
   intro valid
-  obtain ⟨check, selected, sameElection, sameCommissioners⟩ :=
-    c.clericalCheckPresent allClerics
-  have member : p ∈ check.commissioners := by
-    rw [sameCommissioners]
-    exact commissioned
-  have notOrdained : ¬ check.election.facts.facts.ordainedAt p
-      check.election.event.occurredAt := by
-    rw [sameElection]
+  have member : p ∈ c.clericalCheck.commissioners := by rw [c.clericalCheckCommissioners]; exact commissioned
+  have notOrdained : ¬ c.clericalCheck.election.facts.facts.ordainedAt p c.clericalCheck.resultAt := by
+    rw [c.clericalCheckElection,c.clericalCheckTime]
     exact unordained
-  exact (valid.2.2.2.2.2.2.2.1 check selected)
-    (ElectionBasics.unordained_compromise_elector_invalidates
-      check p member notOrdained)
+  exact valid.2.2.2.2.2.2.2.1 (ElectionBasics.unordained_compromise_elector_invalidates
+    c.clericalCheck p allClerics member notOrdained)
 
 theorem revoked_compromise_cannot_designate_candidate
     (c : CompromisePresentationCase)
@@ -105,20 +111,13 @@ theorem revoked_compromise_cannot_designate_candidate
 
 theorem invalid_commissioner_procedure_blocks_compromise_designation
     (c : CompromisePresentationCase)
-    (invalid : ¬ OrdinaryDesignationRequirements c.procedure) :
-    ¬ CompromiseSelectionRequirements c := by
-  intro valid
-  exact invalid valid.2.1
+    (invalid : ¬ c.commissionerProcedureObserved c.exercise.actualElection c.compromise.transfer.occasion) :
+    ¬ CompromiseSelectionRequirements c := fun valid => invalid valid.2.1
 
-theorem compromise_candidate_matches_counted_election
-    (c : CompromisePresentationCase)
-    (valid : CompromiseSelectionRequirements c) :
-    CollegialVoting.ElectedByCanon119n1 c.selection.election
-      c.presentation.candidate := by
-  have elected := ordinary_group_designation_has_same_candidate_as_election
-    c.procedure valid.2.1
-  rw [c.procedureSelection, c.procedureResponse] at elected
-  rw [c.candidate]
-  exact elected
+theorem compromise_candidate_matches_actual_commission_election
+    (c : CompromisePresentationCase) (valid : CompromiseSelectionRequirements c) :
+    c.exercise.actualResult c.exercise.actualElection c.exercise.transfer.office c.presentation.candidate c.exercise.electedAt := by
+  rw [← c.exerciseCandidate]
+  exact valid.2.2.1.2.2.2.1
 
 end CanonLaw.Stage4.GroupPresentationCompromise

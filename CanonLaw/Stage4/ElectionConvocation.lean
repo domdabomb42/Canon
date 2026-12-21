@@ -89,8 +89,8 @@ structure ConvocationCase where
   proxyAuthorizedForVote : SubjectId → PhysicalPersonId → ActId → EventId → Prop
   inHouse : PhysicalPersonId → TerritoryId → Instant → Prop
   illnessPreventsAttendance : PhysicalPersonId → EventId → Instant → Prop
-  tellerDesignation : ActId → PhysicalPersonId → EventId → Instant → Prop
-  designatedByCompetentElectionBody : ActId → InstitutionId → Instant → Prop
+  tellerAppointments : TellersCase
+  sameTellerElection : tellerAppointments.election = election
   tellerActsForTeam : PhysicalPersonId → ActId → EventId → Prop
   seeksWrittenVote : ActId → PhysicalPersonId → PhysicalPersonId → EventId → Prop
   writtenBallotRespondsTo : ActId → ActId → PhysicalPersonId → EventId → Prop
@@ -264,11 +264,7 @@ def WrittenVoteDutyByCanon167p2 (c : ConvocationCase) (p : PhysicalPersonId) : P
   ¬ c.election.actuallyPresent p
 
 def ActualTellerByCanon167p2 (c : ConvocationCase) (teller : PhysicalPersonId) (atTime : Instant) : Prop :=
-  ∃ designation event time, c.actEvent designation = some event ∧
-    c.election.facts.facts.eventOccurred event time ∧
-    c.tellerDesignation designation teller c.election.event.id time ∧
-    c.designatedByCompetentElectionBody designation c.election.college time ∧
-    time.tick < c.election.event.occurredAt.tick ∧ time.tick ≤ atTime.tick
+  ActualTellerDesignationByCanon173p1 c.tellerAppointments teller atTime
 
 def ActualWrittenVoteRequestByCanon167p2 (c : ConvocationCase) (p : PhysicalPersonId)
     (request : ActId) (time : Instant) : Prop :=

@@ -53,7 +53,9 @@ structure GroupElectionContext where
   deadlineCompletedElection : PresentationAndElectionTime.ActualCompletedElectionByCanon165
     deadline selectionResultEvent selectionResultTime
   selectionAfterOpening : convocation.election.event.occurredAt.tick ≤ selectionResultTime.tick
-  selectionBeforeNotice : selectionResultTime.tick ≤ response.notifiedAt.tick
+  responseBody : response.responseBody = body.institution
+  responseResult : response.resultEvent = selectionResultEvent
+  responseResultTime : response.resultAt = selectionResultTime
   deadlineNotice : deadline.vacancyNotice = presentation.vacancyNotice
   deadlineNoticeTime : deadline.vacantNoticeAt = presentation.noticedAt
   deadlineFacts : deadline.facts = convocation.election.facts.facts
@@ -82,6 +84,8 @@ structure OrdinaryGroupCase extends GroupElectionContext where
   sameFacts : proclamation.facts = convocation.election.facts
   sameEvent : proclamation.election.eventId =
     convocation.election.event.id
+  sameProclamationResult : proclamation.resultEvent = selectionResultEvent
+  sameProclamationResultTime : proclamation.resultAt = selectionResultTime
   /-- For each listed ballot pair there is an identified ballot act by that
   voter in the indicated round and for the indicated candidate. -/
   ballotAct : Nat → PhysicalPersonId → ActId
@@ -110,24 +114,37 @@ structure OrdinaryGroupCase extends GroupElectionContext where
         act = ballotAct 3 voter)
   firstTally : ElectionRecord.TallyProcedureCase
   firstTallyElection : firstTally.tally.election = convocation.election
-  firstTallyBallots : firstTally.tally.ballots =
+  firstTellersSame : firstTally.tellers = convocation.tellerAppointments
+  firstTallyRound : convocation.election.roundOfScrutiny firstTally.tally.scrutiny = 1
+  firstChoicesMatch : ∀ pair ∈ proclamation.election.first.votes,
+    firstTally.examinedChoice (ballotAct 1 pair.1) = some pair.2
+  firstTallyBallots : ElectionRecord.CreditedBallotPapers firstTally =
     proclamation.election.first.votes.map (fun pair => ballotAct 1 pair.1)
   secondTally : Option ElectionRecord.TallyProcedureCase
   secondTallyLinked : ∀ tally, secondTally = some tally →
     tally.tally.election = convocation.election ∧
-    tally.tally.ballots = proclamation.election.second.votes.map (fun pair => ballotAct 2 pair.1) ∧
+    ElectionRecord.CreditedBallotPapers tally = proclamation.election.second.votes.map (fun pair => ballotAct 2 pair.1) ∧
     proclamation.election.scrutinyHeld proclamation.election.eventId 2 proclamation.election.second.votes
+  secondTallyRound : ∀ tally, secondTally = some tally → convocation.election.roundOfScrutiny tally.tally.scrutiny = 2
+  secondChoicesMatch : ∀ tally, secondTally = some tally → ∀ pair ∈ proclamation.election.second.votes,
+    tally.examinedChoice (ballotAct 2 pair.1) = some pair.2
+  secondTellersSame : ∀ tally, secondTally = some tally → tally.tellers = convocation.tellerAppointments
   secondTallyRequired : proclamation.election.scrutinyHeld proclamation.election.eventId 2
     proclamation.election.second.votes → ∃ tally, secondTally = some tally
   thirdTally : Option ElectionRecord.TallyProcedureCase
   thirdTallyLinked : ∀ tally, thirdTally = some tally →
     tally.tally.election = convocation.election ∧
-    tally.tally.ballots = proclamation.election.third.votes.map (fun pair => ballotAct 3 pair.1) ∧
+    ElectionRecord.CreditedBallotPapers tally = proclamation.election.third.votes.map (fun pair => ballotAct 3 pair.1) ∧
     proclamation.election.scrutinyHeld proclamation.election.eventId 3 proclamation.election.third.votes
+  thirdTallyRound : ∀ tally, thirdTally = some tally → convocation.election.roundOfScrutiny tally.tally.scrutiny = 3
+  thirdChoicesMatch : ∀ tally, thirdTally = some tally → ∀ pair ∈ proclamation.election.third.votes,
+    tally.examinedChoice (ballotAct 3 pair.1) = some pair.2
+  thirdTellersSame : ∀ tally, thirdTally = some tally → tally.tellers = convocation.tellerAppointments
   thirdTallyRequired : proclamation.election.scrutinyHeld proclamation.election.eventId 3
     proclamation.election.third.votes → ∃ tally, thirdTally = some tally
   archive : ElectionRecord.ElectionRecordCase
   archiveElection : archive.tellers.election = convocation.election
+  archiveTellersSame : archive.tellers = convocation.tellerAppointments
   eligibility : ElectionBasics.VoterEligibilityFacts
   eligibilityElection : eligibility.election = convocation.election
   voteCase : ActId → ElectionBasics.VoteCase
@@ -188,13 +205,13 @@ def OrdinaryBallotIntegrity (c : OrdinaryGroupCase) : Prop :=
     ElectionBasics.Canon172ValidForm (c.voteCase act))
 
 def OrdinaryTallyAndRecord (c : OrdinaryGroupCase) : Prop :=
-  ElectionRecord.TellerDutyByCanon173p2 c.firstTally ∧
+  ElectionRecord.TellerDutyFulfilledByCanon173p2 c.firstTally ∧
   ¬ ElectionBasics.IneffectiveByCanon173p3 c.firstTally.tally ∧
   (∀ tally, c.secondTally = some tally →
-    ElectionRecord.TellerDutyByCanon173p2 tally ∧ ¬ ElectionBasics.IneffectiveByCanon173p3 tally.tally) ∧
+    ElectionRecord.TellerDutyFulfilledByCanon173p2 tally ∧ ¬ ElectionBasics.IneffectiveByCanon173p3 tally.tally) ∧
   (∀ tally, c.thirdTally = some tally →
-    ElectionRecord.TellerDutyByCanon173p2 tally ∧ ¬ ElectionBasics.IneffectiveByCanon173p3 tally.tally) ∧
-  ElectionRecord.ElectionArchiveDutyByCanon173p4 c.archive
+    ElectionRecord.TellerDutyFulfilledByCanon173p2 tally ∧ ¬ ElectionBasics.IneffectiveByCanon173p3 tally.tally) ∧
+  ElectionRecord.ElectionArchiveDutyFulfilledByCanon173p4 c.archive
 
 def OrdinaryElectionOutcome (c : OrdinaryGroupCase) : Prop :=
   ElectionProclamation.ElectedByCanon176 c.proclamation
@@ -215,6 +232,7 @@ theorem first_ballot_majority_with_observed_procedure_designates
     (timing : OrdinaryTimingAndConvocation c)
     (ballots : OrdinaryBallotIntegrity c)
     (record : OrdinaryTallyAndRecord c)
+    (outcomeRule : ElectionProclamation.DefaultProclamationRuleByCanon176 c.proclamation)
     (default : CollegialVoting.DefaultCanon119RuleApplies
       c.proclamation.election.meeting)
     (quorum : CollegialVoting.QuorumByCanon119
@@ -223,11 +241,10 @@ theorem first_ballot_majority_with_observed_procedure_designates
     (majority : CollegialVoting.HasAbsoluteMajority
       (c.proclamation.election.first.votesFor c.presentation.candidate)
       c.proclamation.election.meeting.present.length)
-    (announced : c.proclamation.announces c.proclamation.proclamation.id
-      c.presentation.candidate c.proclamation.election.meeting.college) :
+    (announced : ElectionProclamation.ActualProclamationByCanon176 c.proclamation c.presentation.candidate) :
     OrdinaryDesignationRequirements c := by
   have elected := ElectionProclamation.first_ballot_winner_is_canon176_winner
-    c.proclamation c.presentation.candidate default quorum listed majority
+    c.proclamation c.presentation.candidate outcomeRule default quorum listed majority
   exact ⟨timing, ballots, record, elected, ⟨elected, announced⟩⟩
 
 theorem ordinary_group_election_and_timely_agent_act_fit_canon158p1
@@ -254,7 +271,7 @@ theorem ordinary_group_designation_has_same_candidate_as_election
     CollegialVoting.ElectedByCanon119n1 c.proclamation.election
       c.response.elected := by
   rw [← c.sameCandidate]
-  exact requirements.2.2.2.1
+  exact requirements.2.2.2.1.2
 
 theorem presented_candidate_is_on_election_ballot
     (c : OrdinaryGroupCase)
@@ -262,7 +279,7 @@ theorem presented_candidate_is_on_election_ballot
     c.presentation.candidate ∈ c.proclamation.election.candidates := by
   exact CollegialVoting.elected_person_is_listed_candidate
     c.proclamation.election c.presentation.candidate
-    requirements.2.2.2.1
+    requirements.2.2.2.1.2
 
 theorem ordinary_group_presentation_without_election_result_fails
     (c : OrdinaryGroupCase)
@@ -270,7 +287,7 @@ theorem ordinary_group_presentation_without_election_result_fails
       c.proclamation.election c.presentation.candidate) :
     ¬ OrdinaryDesignationRequirements c := by
   intro requirements
-  exact noElection requirements.2.2.2.1
+  exact noElection requirements.2.2.2.1.2
 
 theorem ordinary_group_presentation_rejects_two_votes_in_one_round
     (c : OrdinaryGroupCase) (p : PhysicalPersonId)

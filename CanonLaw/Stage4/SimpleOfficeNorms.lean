@@ -260,72 +260,106 @@ theorem missing_writing_is_possible (c : ProvisionWritingCase) :
     rcases h with ⟨_, impossible, _⟩
     exact impossible⟩
 
-/-- The act and officeholding facts are supplied by one factual model.
-`responsibleForSelf` is an objective capacity fact, not the negation of a
-deeming or the absence of adverse evidence. -/
-structure ResignationCase where
-  facts : FactualModel
+/-- C.187 concerns a holder's prospective faculty to resign; an actual
+resignation is a separate case. Sui compos and the just cause are positive
+facts for the same person, tenure, office and proposed act at the time. -/
+structure ResignationEligibilityCase where
+  facts : CoherentFacts
   person : PhysicalPersonId
   office : OfficeId
+  tenure : ActId
   act : ActId
   instant : Instant
-  holder : facts.officeHeld person office instant
-  actor : facts.participant act (.physical person) .actor
-  responsibleForSelf : Prop
-  justCause : Prop
-  graveFear : Prop
-  fearUnjustlyInflicted : Prop
-  fraud : Prop
-  substantialError : Prop
-  simony : Prop
+  holder : facts.facts.officeHeld person office instant
+  tenureHeldAt : ActId → PhysicalPersonId → OfficeId → Instant → Prop
+  actualTenure : tenureHeldAt tenure person office instant
+  responsibleForSelfAt : PhysicalPersonId → Instant → Prop
+  justCauseFor : ActId → ActId → PhysicalPersonId → OfficeId → Instant → Prop
+
+structure ResignationCase extends ResignationEligibilityCase where
+  actualEvent : EventId
+  actualActEvent : facts.actEvent act = some actualEvent
+  actualOccurrence : facts.facts.eventOccurred actualEvent instant
+  actor : facts.facts.participant act (.physical person) .actor
+  resignsFromTenure : ActId → ActId → PhysicalPersonId → OfficeId → Prop
+  actualResignation : resignsFromTenure act tenure person office
+  graveFearInflicted : EventId → PhysicalPersonId → Prop
+  fearUnjustlyInflicted : EventId → PhysicalPersonId → Prop
+  fearCausesResignation : EventId → PhysicalPersonId → ActId → ActId → OfficeId → Prop
+  deceit : EventId → PhysicalPersonId → Prop
+  deceitCausesResignation : EventId → PhysicalPersonId → ActId → ActId → OfficeId → Prop
+  substantialErrorCauses : PhysicalPersonId → ActId → ActId → OfficeId → Instant → Prop
+  simoniacResignation : PhysicalPersonId → ActId → ActId → OfficeId → Instant → Prop
 
 /-- C.187 grants this permission; it does not say a resignation without a
 just cause is valid or invalid. -/
-def PermittedByCanon187 (c : ResignationCase) : Prop :=
-  c.responsibleForSelf ∧ c.justCause
+def PermittedByCanon187 (c : ResignationEligibilityCase) : Prop :=
+  c.responsibleForSelfAt c.person c.instant ∧ c.justCauseFor c.act c.tenure c.person c.office c.instant
 
-theorem capable_holder_with_just_cause_may_resign (c : ResignationCase)
-    (capacity : c.responsibleForSelf) (cause : c.justCause) :
+theorem capable_holder_with_just_cause_may_resign (c : ResignationEligibilityCase)
+    (capacity : c.responsibleForSelfAt c.person c.instant)
+    (cause : c.justCauseFor c.act c.tenure c.person c.office c.instant) :
     PermittedByCanon187 c := ⟨capacity, cause⟩
 
-/-- The Latin witness separates unjustly induced grave fear, fraud,
-substantial error and simony. -/
+/-- C.188 is an express invalidity rule for the actual resignation.
+The same inflicted fear must be grave, unjust and causally responsible. -/
+def GraveUnjustFearCausesResignation (c : ResignationCase) : Prop :=
+  ∃ event time, c.facts.facts.eventOccurred event time ∧ time.tick ≤ c.instant.tick ∧
+    c.graveFearInflicted event c.person ∧ c.fearUnjustlyInflicted event c.person ∧
+    c.fearCausesResignation event c.person c.act c.tenure c.office
+
+def DeceitCausesResignation (c : ResignationCase) : Prop :=
+  ∃ event time, c.facts.facts.eventOccurred event time ∧ time.tick ≤ c.instant.tick ∧
+    c.deceit event c.person ∧ c.deceitCausesResignation event c.person c.act c.tenure c.office
+
+def SubstantialErrorCausesResignation (c : ResignationCase) : Prop :=
+  c.substantialErrorCauses c.person c.act c.tenure c.office c.instant
+
+def SimoniacResignation (c : ResignationCase) : Prop :=
+  c.simoniacResignation c.person c.act c.tenure c.office c.instant
+
 inductive InvalidByCanon188 (c : ResignationCase) : Prop where
-  | unjustFear : c.graveFear → c.fearUnjustlyInflicted → InvalidByCanon188 c
-  | fraud : c.fraud → InvalidByCanon188 c
-  | substantialError : c.substantialError → InvalidByCanon188 c
-  | simony : c.simony → InvalidByCanon188 c
+  | unjustFear : GraveUnjustFearCausesResignation c → InvalidByCanon188 c
+  | fraud : DeceitCausesResignation c → InvalidByCanon188 c
+  | substantialError : SubstantialErrorCausesResignation c → InvalidByCanon188 c
+  | simony : SimoniacResignation c → InvalidByCanon188 c
 
 theorem canon188_fear_requires_gravity_and_injustice (c : ResignationCase)
-    (gravity : c.graveFear) (injustice : c.fearUnjustlyInflicted) :
-    InvalidByCanon188 c := InvalidByCanon188.unjustFear gravity injustice
+    (event : EventId) (time : Instant) (occurred : c.facts.facts.eventOccurred event time)
+    (before : time.tick ≤ c.instant.tick)
+    (gravity : c.graveFearInflicted event c.person)
+    (injustice : c.fearUnjustlyInflicted event c.person)
+    (caused : c.fearCausesResignation event c.person c.act c.tenure c.office) :
+    InvalidByCanon188 c := .unjustFear ⟨event,time,occurred,before,gravity,injustice,caused⟩
 
-theorem canon188_invalidity_routes (c : ResignationCase)
-    (h : InvalidByCanon188 c) :
-    (c.graveFear ∧ c.fearUnjustlyInflicted) ∨ c.fraud ∨
-      c.substantialError ∨ c.simony := by
+theorem canon188_invalidity_routes (c : ResignationCase) (h : InvalidByCanon188 c) :
+    GraveUnjustFearCausesResignation c ∨ DeceitCausesResignation c ∨
+    SubstantialErrorCausesResignation c ∨ SimoniacResignation c := by
   cases h with
-  | unjustFear gravity injustice => exact Or.inl ⟨gravity, injustice⟩
+  | unjustFear fear => exact Or.inl fear
   | fraud fraud => exact Or.inr (Or.inl fraud)
   | substantialError error => exact Or.inr (Or.inr (Or.inl error))
   | simony simony => exact Or.inr (Or.inr (Or.inr simony))
 
 theorem grave_fear_alone_does_not_trigger_canon188 (c : ResignationCase)
-    (notUnjust : ¬ c.fearUnjustlyInflicted) (noFraud : ¬ c.fraud)
-    (noError : ¬ c.substantialError) (noSimony : ¬ c.simony) :
+    (notUnjust : ∀ event, ¬ c.fearUnjustlyInflicted event c.person)
+    (noFraud : ¬ DeceitCausesResignation c)
+    (noError : ¬ SubstantialErrorCausesResignation c) (noSimony : ¬ SimoniacResignation c) :
     ¬ InvalidByCanon188 c := by
   intro h
-  rcases canon188_invalidity_routes c h with ⟨_, unjust⟩ | fraud | error | simony
-  · exact notUnjust unjust
+  rcases canon188_invalidity_routes c h with fear | fraud | error | simony
+  · obtain ⟨event,time,_,_,_,unjust,_⟩ := fear
+    exact notUnjust event unjust
   · exact noFraud fraud
   · exact noError error
   · exact noSimony simony
 
 theorem canon187_permission_does_not_cancel_canon188 (c : ResignationCase)
-    (capacity : c.responsibleForSelf) (cause : c.justCause)
-    (fraud : c.fraud) :
-    PermittedByCanon187 c ∧ InvalidByCanon188 c :=
-  ⟨⟨capacity, cause⟩, InvalidByCanon188.fraud fraud⟩
+    (capacity : c.responsibleForSelfAt c.person c.instant)
+    (cause : c.justCauseFor c.act c.tenure c.person c.office c.instant)
+    (fraud : DeceitCausesResignation c) :
+    PermittedByCanon187 c.toResignationEligibilityCase ∧ InvalidByCanon188 c :=
+  ⟨⟨capacity, cause⟩, .fraud fraud⟩
 
 /-- C.160 permits either timing mode and any nonempty slate for the holder
 of the presentation right. Other canons may still constrain individual

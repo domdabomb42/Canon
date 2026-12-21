@@ -6,13 +6,24 @@ WORK=HERE.parents[3]
 ROOT=WORK.parent/'Canon'
 MIRROR=ROOT/'review/audit/comprehensive-semantic/worker-1'
 INV=json.loads((MIRROR.parent/'inventory.json').read_text(encoding='utf-8'))
-ROWS=[r for r in INV['provisions'] if r['worker']==1]
+ASSIGNMENTS_PATH=MIRROR.parent/'assignments-v2.json'
+ASSIGNMENTS_BYTES=ASSIGNMENTS_PATH.read_bytes()
+ASSIGNMENTS_HASH='ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33'
+assert hashlib.sha256(ASSIGNMENTS_BYTES).hexdigest()==ASSIGNMENTS_HASH
+ASSIGNMENTS=json.loads(ASSIGNMENTS_BYTES)
+assert ASSIGNMENTS['generation']=='six-worker-v2-20261220'
+ASSIGNED=next(w for w in ASSIGNMENTS['workers'] if w['worker']==1)
+INVENTORY_BY_ID={r['stable_id']:r for r in INV['provisions']}
+ROWS=[INVENTORY_BY_ID[stable_id] for stable_id in ASSIGNED['provision_ids']]
+assert len(ROWS)==ASSIGNED['count']==792
 SOURCES=json.loads((ROOT/'data/processed/sources.json').read_text(encoding='utf-8'))
 LOCK=json.loads((ROOT/'data/source_lock.json').read_text(encoding='utf-8'))['sources']
 RUBRIC={'PASS','MINOR','MAJOR','CRITICAL','UNRESOLVED'}
 def load_records():
     p=HERE/'assessments.jsonl'
-    return [json.loads(x) for x in p.read_text(encoding='utf-8').splitlines() if x.strip()] if p.exists() else []
+    records=[json.loads(x) for x in p.read_text(encoding='utf-8').splitlines() if x.strip()] if p.exists() else []
+    assert [r['stable_id'] for r in records]==[r['stable_id'] for r in ROWS[:len(records)]]
+    return records
 def normalize(x): return re.sub(r'\s+',' ',x.replace('\xa0',' ')).strip()
 def evidence(r, lang):
     text=r.get('latin_text' if lang=='la' else 'english_text')
@@ -54,7 +65,7 @@ def evidence(r, lang):
 def modulepath(m):return m.removesuffix('.lean').replace('/','.') if '/' in m else m
 def update(records):
     count=len(records)
-    cp=dict(worker=1,completed=sum(a.get("verification_status")=="passed" for a in records),assessed=count,next_id=ROWS[count]['stable_id'] if count<len(ROWS) else None,assigned=len(ROWS),verified_batches=[],pending_compile=sum(a.get('verification_status')!='passed' for a in records))
+    cp=dict(worker=1,assignment_generation=ASSIGNMENTS['generation'],assignment_manifest_sha256=ASSIGNMENTS_HASH,completed=sum(a.get("verification_status")=="passed" for a in records),assessed=count,next_id=ROWS[count]['stable_id'] if count<len(ROWS) else None,assigned=len(ROWS),verified_batches=[],pending_compile=sum(a.get('verification_status')!='passed' for a in records))
     old=HERE/'checkpoint.json'
     if old.exists(): cp['verified_batches']=json.loads(old.read_text(encoding='utf-8')).get('verified_batches',[])
     old.write_text(json.dumps(cp,indent=2)+'\n',encoding='utf-8')

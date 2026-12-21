@@ -219,7 +219,7 @@ DECLARATIONS = {
                      "CustomInterpretationCase", "InterpretiveRoleByCanon27",
                      "MustConsiderCustomByCanon27", "PreferCustomReadingByCanon27",
                      "evidentiary_reading_requires_consideration_without_preference"],
-    (184, "p1"): ["PenalOfficeDeprivation", "OfficeLostByCanon184p1",
+    (184, "p1"): ["PenalOfficeDeprivation", "OfficeLossGround", "OfficeLossEffectCase", "EffectiveOfficeLossGroundByCanon184p1", "OfficeLostByCanon184p1",
                       "communicated_term_expiry_loses_identified_office",
                       "effective_resignation_loses_same_office"],
     (93, "main"): ["SuccessiveDispensationCase",
@@ -450,7 +450,7 @@ DECLARATIONS = {
     (144, "p2"): ["Faculty", "SupplyTarget", "FacultySuppliedByCanon144p2",
                      "specified_faculty_uses_same_supply_ground", "different_faculty_not_supplied_by_this_case",
                      "canon966_faculty_uses_same_supply_ground"],
-    (176, "main"): ["ProclamationCase", "ElectedByCanon176",
+    (176, "main"): ["ProclamationCase", "DefaultProclamationRuleByCanon176", "ElectedByCanon176", "ProclamationDutyByCanon176", "ActualProclamationByCanon176",
                       "ProclamationDutySatisfiedByCanon176",
                       "first_ballot_winner_is_canon176_winner",
                       "no_quorum_blocks_canon176_default_result"],
@@ -622,47 +622,47 @@ DECLARATIONS = {
         "BishopNamedExecutivePowerByCanon134p3",
                     "vicar_without_special_mandate_has_no_canon134p3_route",
                     "bishop_named_mandate_is_specific_to_act"],
-    (180, "p1"): ["PostulationCase", "PostulableByCanon180p1",
+    (180, "p1"): ["PostulationCase", "PostulationEligibilityCase", "ElectorMayPostulateByCanon180p1", "PostulableByCanon180p1", "ActualPostulatingVoteByCanon180p1",
                     "noncustomary_dispensation_blocks_canon180_postulation_route"],
-    (180, "p2"): ["CommissionerPostulationAllowedByCanon180p2",
+    (180, "p2"): ["CommissionerPostulationCase", "CommissionerPostulationAllowedByCanon180p2",
                     "unexpressed_compromise_cannot_authorize_postulation"],
-    (182, "p1"): ["CorrectRecipientByCanon182p1",
+    (182, "p1"): ["ConfirmationRequiredForPostulation", "CorrectRecipientByCanon182p1", "PostulationSubmissionDutyByCanon182p1", "ActualSubmissionByCanon182p1", "SuperiorDispensationPetitionDutyByCanon182p1", "SuperiorDispensationPetitionFulfilledByCanon182p1",
                     "TimelySubmissionByCanon182p1",
                     "wrong_recipient_blocks_canon182_submission"],
-    (182, "p2"): ["NullPostulationByCanon182p2",
-                    "CollegeLosesRightByCanon182p2",
+    (182, "p2"): ["PresiderFailureCause", "PresiderFailureProvedByCanon182p2", "NullPostulationByCanon182p2",
+                    "CollegeLosesRightByCanon182p2", "ElectiveRightKind", "CollegeLosesSpecifiedRightByCanon182p2",
                     "proved_presider_negligence_avoids_college_forfeiture",
                     "late_postulation_remains_null_despite_proved_excuse"],
-    (182, "p3"): ["RightFromPostulationAloneByCanon182p3",
+    (182, "p3"): ["RightFromPostulationAloneByCanon182p3", "AdmissionObligationFromPostulationAloneByCanon182p3", "AuthorityNotObligedToAdmitByCanon182p3", "mere_postulation_does_not_bind_competent_authority_to_admit",
                     "postulation_alone_confers_no_office_right"],
-    (182, "p4"): ["RevocationPermittedByCanon182p4",
+    (182, "p4"): ["PostulationMadeToAuthorityByCanon182p4", "ActualRevocationConsentByCanon182p4", "RevocationPermittedByCanon182p4", "RevocationWithoutConsentForbiddenByCanon182p4", "ActualConsentedRevocationByCanon182p4",
                     "unconsented_postulation_revocation_is_unavailable"],
-    (183, "p1"): ["NotAdmittedByCanon183p1",
-                    "ElectoralRightReturnsByCanon183p1",
+    (183, "p1"): ["ActualDispositionByCanon183", "NotAdmittedByCanon183p1",
+                    "ElectoralRightReturnsByCanon183p1", "ElectoralRightReturnsToByCanon183p1",
                     "competent_nonadmission_returns_right_to_college"],
-    (183, "p2"): ["AdmittedByCanon183p2",
-                    "AdmittedAndNotifiedByCanon183p2",
+    (183, "p2"): ["AdmittedByCanon183p2", "AdmissionNotificationDutyByCanon183p2", "ActualReceivedAdmissionNoticeByCanon183p2", "FirstReceivedAdmissionNoticeByCanon183p2",
+                    "AdmittedAndNotifiedByCanon183p2", "PostulationResponseDutyByCanon183p2", "ActualPostulationResponseByCanon183p2", "TimelyPostulationResponseActByCanon183p2", "AdmittedPostulationWithoutEffectByCanon183p2",
                     "TimelyResponseByCanon183p2",
                     "TimelyAcceptanceByCanon183p2",
                     "notification_without_timely_response_does_not_establish_acceptance"],
-    (183, "p3"): ["FullOfficeByCanon183p3",
+    (183, "p3"): ["FirstTimelyAcceptanceByCanon183p3", "AdmittedOfficePostulationTitleByCanon183p3", "FullOfficeByCanon183p3",
                     "admitted_postulation_accepted_on_time_confers_full_office"],
-    (179, "p1"): ["ConfirmationCase",
-                    "TimelyConfirmationRequestByCanon179p1",
+    (179, "p1"): ["ConfirmationCase", "ConfirmationRequestDutyByCanon179p1", "ActualConfirmationRequestByCanon179p1",
+                    "TimelyConfirmationRequestByCanon179p1", "JustImpedimentProvedByCanon179p1",
                     "DeprivedOfElectionRightsByCanon179p1",
                     "just_impediment_blocks_canon179_deprivation",
                     "no_request_without_proved_impediment_forfeits_rights"],
-    (179, "p2"): ["MustNotDenyByCanon179p2",
+    (179, "p2"): ["ActualSuitabilityFindingByCanon179p2", "MustNotDenyAtByCanon179p2", "MustNotDenyByCanon179p2", "ActualDenialByCanon179p2",
                     "DenialViolatesCanon179p2",
                     "denying_suitable_lawful_election_violates_canon179"],
-    (179, "p3"): ["ConfirmationWritingDutyByCanon179p3",
+    (179, "p3"): ["ActualConfirmationByCanon179p3", "WrittenFormOfConfirmationByCanon179p3", "DutyToGiveConfirmationInWritingByCanon179p3", "ConfirmationWritingDutyByCanon179p3",
                     "WrittenConfirmationByCanon179p3",
                     "oral_confirmation_does_not_meet_writing_duty"],
-    (179, "p4"): ["NotifiedConfirmationByCanon179",
+    (179, "p4"): ["ActualNotificationByCanon179", "NotifiedConfirmationByCanon179", "AdministrationForbiddenByCanon179p4", "ActualAdministrationByCanon179p4",
                     "NullAdministrationByCanon179p4",
                     "MayAdministerByCanon179p4",
                     "absence_of_notice_blocks_administration_permission"],
-    (179, "p5"): ["FullOfficeByCanon179p5",
+    (179, "p5"): ["FirstConfirmationNoticeByCanon179p5", "DefaultOfficeAcquisitionByCanon179p5", "FullOfficeByCanon179p5",
                     "notified_confirmation_confers_full_office_by_default",
                     "unnnoticed_confirmation_cannot_confer_by_canon179p5"],
     (130, "main"): ["ForumExerciseCase",
@@ -688,18 +688,18 @@ DECLARATIONS = {
     (133, "p2"): ["MannerAloneExceedsByCanon133p2", "DifferentMannerDoesNotExceedByCanon133p2",
                     "different_nonvalidity_manner_does_not_exceed_mandate",
                     "wrong_validity_manner_exceeds_mandate"],
-    (189, "p1"): ["OfficeResignationProcedure", "ResignationForm",
+    (189, "p1"): ["OfficeResignationProcedure", "ResignationForm", "ResignationMadeToProperAuthorityByCanon189p1", "OralResignationWithTwoWitnessesByCanon189p1",
                     "FormValidByCanon189p1",
                     "oral_resignation_with_one_witness_lacks_valid_form",
                     "writing_still_requires_correct_provision_authority"],
-    (189, "p2"): ["AcceptanceAllowedByCanon189p2",
+    (189, "p2"): ["AcceptanceAllowedByCanon189p2", "AcceptanceForbiddenByCanon189p2", "ActualAcceptanceByCanon189p2",
                     "AcceptanceDutyByCanon189p2",
                     "acceptance_without_proportionate_cause_violates_canon189"],
-    (189, "p3"): ["TimelyAcceptanceByCanon189p3",
+    (189, "p3"): ["ResignationRequiresAcceptanceByCanon189p3", "ThreeMonthAcceptanceDeadlineByCanon189p3", "TimelyAcceptanceActByCanon189p3", "TimelyAcceptanceByCanon189p3", "ResignationWithoutForceByCanon189p3", "LegallyOperativeResignationByCanon189p3", "AcceptanceEffectReading", "ActualAcceptanceNotificationByCanon189p3", "FirstAcceptanceNotificationByCanon189p3", "EffectDateOfAcceptanceByCanon189p3", "ActualCommunicationByResignantByCanon189p3", "FirstCommunicationByResignantByCanon189p3",
                     "EffectByCanon189p3",
                     "acceptance_after_three_months_has_no_canon189_effect"],
-    (189, "p4"): ["RevocableByCanon189p4",
-                    "ReacquiredByOtherTitleByCanon189p4",
+    (189, "p4"): ["RevocableAtByCanon189p4", "RevocableByCanon189p4", "ActualLawfulRevocationByCanon189p4", "RevocationForbiddenAtByCanon189p4",
+                    "PriorResignationDoesNotBarOtherTitleByCanon189p4", "ReacquiredByOtherTitleByCanon189p4",
                     "revocation_after_effect_is_unavailable",
                     "no_other_title_no_canon189_reacquisition_route"],
     (152, "main"): ["JointOfficeCase",
@@ -717,25 +717,26 @@ DECLARATIONS = {
     (153, "p3"): ["OfficePromiseCase",
                     "JuridicEffectFromPromiseAloneByCanon153p3",
                     "promise_alone_has_no_juridic_effect"],
-    (177, "p1"): ["ElectionResponseCase", "ImmediateNotificationByCanon177p1",
+    (177, "p1"): ["ElectionResponseCase", "NotificationDutyByCanon177p1", "FirstReceivedNoticeByCanon177p1",
+                      "ImmediateNotificationByCanon177p1", "ResponseDutyByCanon177p1", "ActualResponseByCanon177p1", "TimelyResponseActByCanon177p1",
                     "TimelyResponseByCanon177p1", "TimelyAcceptanceByCanon177p1",
                     "ElectionWithoutEffectByCanon177p1",
                     "silence_through_eight_useful_days_leaves_election_without_effect",
                     "late_response_does_not_restore_timely_acceptance"],
-    (177, "p2"): ["RejectedByCanon177p2", "NotAcceptedByCanon177p2",
+    (177, "p2"): ["RejectedByCanon177p2", "NotAcceptedByCanon177p2", "RejectedAtByCanon177p2", "ExpiredUnacceptedAtByCanon177p2", "NonacceptanceAtByCanon177p2",
                     "RightFromElectionByCanon177p2",
-                    "NewElectionDutyByCanon177p2",
+                    "FirstKnowledgeOfNonacceptanceByCanon177p2", "NewElectionDutyByCanon177p2", "NewElectionDeadlineByCanon177p2", "ActualTimelyNewElectionByCanon177p2",
                     "MeetsNewElectionDutyByCanon177p2",
                     "MayBeReelectedByCanon177p2",
                     "nonacceptance_excludes_right_from_that_election",
                     "late_new_election_does_not_meet_canon177_deadline"],
     (174, "p1"): ["CompromiseCase",
                     "WrittenUnanimousTransferByCanon174p1",
-                    "AuthorizedCompromiseByCanon174p1",
+                    "AuthorizedCompromiseByCanon174p1", "CompromiseExerciseCase", "ActualCompromiseElectionByCanon174p1",
                     "missing_one_electors_written_consent_blocks_compromise",
                     "outsider_commissioner_is_not_excluded_merely_as_outsider"],
-    (174, "p3"): ["ConditionId", "EffectiveConditionsByCanon174p3",
-                    "ValidAgainstConditionsByCanon174p3",
+    (174, "p3"): ["ConditionId", "ElectionLawObservanceDutyByCanon174p3", "ElectionLawObservedByCanon174p3", "EffectiveConditionsByCanon174p3",
+                    "ValidAgainstConditionsByCanon174p3", "InvalidByCanon174p3",
                     "condition_contrary_to_law_is_treated_as_unattached",
                     "unfulfilled_lawful_condition_blocks_compromise_validity_route"],
     (175, "main"): ["CompromiseCeasedByCanon175",
@@ -743,15 +744,16 @@ DECLARATIONS = {
                      "prior_group_revocation_returns_electoral_right",
                      "unmet_lawful_condition_returns_electoral_right",
                      "completed_null_election_returns_electoral_right"],
-    (175, "maini1"): ["CompromiseCeasedByCanon175.priorRevocation",
+    (175, "maini1"): ["ActualCommissionerExercise", "MatterIntactByCanon175n1", "ActualRevocationBeforeExerciseByCanon175n1", "CessationGroundByCanon175.priorRevocation", "prior_or_simultaneous_exercise_prevents_matter_intact",
                         "prior_group_revocation_returns_electoral_right"],
-    (175, "maini2"): ["CompromiseCeasedByCanon175.unmetCondition",
+    (175, "maini2"): ["UnfulfilledConditionByCanon175n2", "CessationGroundByCanon175.unmetCondition",
                         "unmet_lawful_condition_returns_electoral_right",
                         "unlawful_condition_cannot_trigger_canon175_unmet_condition_route"],
-    (175, "maini3"): ["CompromiseCeasedByCanon175.nullCompletedElection",
+    (175, "maini3"): ["NullCompletedCompromiseElectionByCanon175n3", "CessationGroundByCanon175.nullCompletedElection",
                         "completed_null_election_returns_electoral_right"],
-    (173, "p2"): ["TallyProcedureCase", "ActualVoteCount",
-                    "TellerDutyByCanon173p2",
+    (173, "p2"): ["TallyProcedureCase", "ActualVoteCount", "CreditedBallotPapers", "ActualCollectionByCanon173p2",
+                    "ActualCorrespondenceExaminationByCanon173p2", "ActualPaperScrutinyByCanon173p2", "ActualPublicAnnouncementByCanon173p2",
+                    "TellerDutyByCanon173p2", "TellerDutyFulfilledByCanon173p2",
                     "mismatched_ballot_count_must_be_recorded_as_mismatch",
                     "announced_count_must_equal_actual_count"],
     (173, "p4"): ["ElectionRecordCase",
@@ -763,8 +765,9 @@ DECLARATIONS = {
                     "ConvocationPlan", "ConvocationCase.plan", "ActualCallToMemberByCanon166p1", "ConvocationDutyByCanon166p1", "ConvocationDutyFulfilledByCanon166p1",
                     "member_not_called_violates_convocation_duty",
                     "valid_personal_notice_needs_identified_home_or_residence"],
-    (166, "p2"): ["OmittedAbsentByCanon166p2",
-                    "MustRescindByCanon166p2",
+    (166, "p2"): ["OmittedAbsentByCanon166p2", "FirstElectionNoticeByCanon166p2",
+                    "RecourseWithinThreeDaysByCanon166p2", "TimelyProvedRecourseByCanon166p2",
+                    "MustRescindByCanon166p2", "ActualRescissionByCanon166p2",
                     "ValidAgainstOmissionByCanon166p2",
                     "omission_below_one_third_preserves_this_validity_route",
                     "confirmation_does_not_remove_timely_rescission_duty",
@@ -851,9 +854,10 @@ DECLARATIONS = {
                     "ordinary_group_election_and_timely_agent_act_fit_canon158p1",
                     "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase",
                     "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements",
+                    "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely",
                     "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise",
                     "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate",
-                    "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election",
+                    "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election",
                     "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule",
                     "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase",
                     "CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule",
@@ -1300,16 +1304,16 @@ DECLARATIONS = {
                     "second_extension_is_not_permitted_by_canon72",
                     "beyond_three_month_endpoint_is_not_permitted",
                     "exactly_three_month_endpoint_is_within_limit"],
-    (184, "p2"): ["GrantorExpiryCase",
+    (184, "p2"): ["GrantorExpiryCase", "ApplicableLossExceptionByCanon184p2",
                     "NotLostByGrantorExpiryByCanon184p2",
                     "grantor_authority_expiry_alone_does_not_end_office",
                     "express_law_exception_blocks_canon184_default_continuity"],
-    (184, "p3"): ["OfficeLossPublicityCase", "EarliestFeasibleNotice",
+    (184, "p3"): ["OfficeLossPublicityCase", "PromptNoticeOwedByCanon184p3", "EarliestFeasibleNotice", "ActualNoticeOfEffectiveLossByCanon184p3",
                     "Canon184PromptNoticeDutySatisfied",
                     "every_provision_right_holder_must_receive_prompt_notice",
                     "missing_notice_to_one_right_holder_violates_canon184p3",
                     "notice_before_effective_loss_cannot_satisfy_canon184p3"],
-    (178, "main"): ["AcceptedElectionCase", "Canon178Outcome",
+    (178, "main"): ["AcceptedElectionCase", "AcceptedElectionTitleByCanon178", "Canon178Outcome",
                       "Canon178Effect", "ObtainsOfficeInFullRightByCanon178",
                       "ObtainsOnlyRightToOfficeByCanon178",
                       "accepted_election_without_confirmation_gives_office_immediately",
@@ -1317,12 +1321,12 @@ DECLARATIONS = {
                       "full_office_and_right_only_routes_are_disjoint",
                       "no_canon178_effect_precedes_acceptance"],
     (186, "main"): ["OfficeExpiryCase", "ExpiryReason",
-                      "Canon186ExpiryGround", "OfficeLossEffectiveAtByCanon186",
+                      "Canon186ExpiryGround", "ActualWrittenExpiryCommunicationByCanon186", "FirstWrittenExpiryNoticeByCanon186", "OfficeLossEffectiveAtByCanon186",
                       "no_notice_no_canon186_term_or_age_effect",
                       "oral_notice_cannot_effect_canon186_loss",
                       "canon186_loss_takes_effect_at_notice_time",
                       "compliant_notice_effects_term_or_age_loss"],
-    (193, "p1"): ["TenureRemovalCase", "OfficeTenure",
+    (193, "p1"): ["TenureRemovalCase", "OfficeTenure", "GraveCauseByCanon193p1", "PrescribedRemovalProcedureObservedByCanon193p1",
                     "Canon193RemovalPrerequisite",
                     "indefinite_tenure_requires_grave_cause_and_procedure"],
     (193, "p2"): ["Canon193RemovalPrerequisite.fixedEarly",
@@ -1337,29 +1341,29 @@ DECLARATIONS = {
                       "removal_from_supporting_office_creates_support_duty",
                       "other_support_provision_blocks_default_canon195_route",
                       "non_supporting_office_has_no_canon195_support_duty"],
-    (192, "main"): ["DecreeRemovalCase", "RemovalByCanon192",
-                      "ContractRightRetainedUnderCanon192",
+    (192, "main"): ["RemovalSubjectCase", "DecreeRemovalCase", "RemovalByCanon192",
+                      "ContractRightRetainedUnderCanon192", "ContractRightsPreservedByCanon192",
                       "competent_legitimate_decree_removes_by_canon192",
                       "canon194_removal_supplies_canon192_law_route",
                       "unsupported_decree_and_absent_canon194_ground_do_not_remove",
                       "decree_removal_does_not_erase_contract_right"],
-    (190, "p1"): ["TransferCase", "Canon190IssuerHasBothProvisionRights",
+    (190, "p1"): ["TransferAuthorityCase", "MayTransferByCanon190p1", "TransferCase", "Canon190IssuerHasBothProvisionRights",
                     "Canon190Prerequisites",
                     "both_office_provision_rights_are_necessary"],
-    (190, "p2"): ["Canon190UnwillingHolderProtected",
+    (190, "p2"): ["TransferWillingByCanon190p2", "TransferUnwillingByCanon190p2", "RightToPresentContraryArgumentsByCanon190p2", "GraveTransferCauseByCanon190p2", "PrescribedTransferProcedureObservedByCanon190p2", "HolderObjectionRightPreservedByCanon190p2", "Canon190UnwillingHolderProtected",
                     "unwilling_transfer_needs_grave_cause_procedure_and_objections"],
-    (191, "p1"): ["TransferPossessionCase",
+    (191, "p1"): ["TransferPossessionCase", "ActualCanonicalPossessionByCanon191", "FirstCanonicalPossessionByCanon191", "ApplicableContraryVacancyLawByCanon191p1", "ActualContraryAuthorityDirectionByCanon191p1", "DefaultPriorOfficeVacancyByCanon191p1", "PriorOfficeVacatedAtByCanon191",
                     "PriorOfficeVacatedByCanon191",
                     "canonical_possession_vacates_prior_office_by_default",
                     "contrary_authority_direction_blocks_default_vacancy"],
-    (191, "p2"): ["PriorOfficeRemunerationDueByCanon191",
+    (191, "p2"): ["RemunerationId", "PriorOfficeRemunerationDueByCanon191", "ActualRemunerationPaymentByCanon191p2",
                     "prior_salary_is_due_between_transfer_and_possession",
                     "prior_salary_route_ends_at_possession"],
-    (185, "main"): ["EmeritusCase", "MayConferEmeritusByCanon185",
+    (185, "main"): ["EmeritusCase", "ActualAcceptedResignationCausingLossByCanon185", "MayConferEmeritusByCanon185",
                       "age_related_office_loss_allows_emeritus_title",
                       "unaccepted_resignation_alone_does_not_allow_emeritus"],
-    (190, "p3"): ["OfficeCommunication", "OfficeActionNoticeCase",
-                    "Canon190p3TransferPrerequisite",
+    (190, "p3"): ["OfficeCommunication", "OfficeActionNoticeCase", "WrittenEffectPrerequisiteAt", "WrittenEffectPrerequisite",
+                    "Canon190p3TransferPrerequisite", "CanonLaw.Stage4.OfficeTransfer.written_notice_is_necessary_for_effective_transfer",
                     "written_transfer_notice_meets_canon190p3",
                     "oral_transfer_notice_cannot_meet_canon190p3",
                     "no_notice_prevents_canon190_and_canon193_effect_prerequisites"],
@@ -1864,9 +1868,10 @@ DECLARATIONS = {
     (172, "p1i1"): ["CoercionMethod", "CoercionCause", "DirectedChoice", "DirectedChoice.includes", "Canon172CoercedChoice", "direct_or_indirect_coercion_invalidates_vote"],
     (172, "p1i2"): ["VoteCondition", "VoteCase.absolute", "effectiveConditionsUnder172", "Canon172ValidForm", "missing_vote_formality_invalidates"],
     (172, "p2"): ["VoteCondition", "effectiveConditionsUnder172",
-                     "preelection_condition_is_ignored"],
+                     "preelection_condition_is_ignored", "actual_condition_at_or_after_election_not_ignored_by_canon172p2"],
     (173, "p1"): [
-        "TellersCase", "Canon173TellersReady",
+        "TellerDesignationPlan", "TellerDesignationDutyByCanon173p1", "TellersCase",
+        "ActualTellerDesignationByCanon173p1", "Canon173TellersReady", "listed_teller_has_actual_designation_before_election",
         "one_teller_does_not_meet_canon173",
         "two_designated_member_tellers_meet_canon173",
     ],
@@ -1876,28 +1881,28 @@ DECLARATIONS = {
         "equal_ballots_and_electors_not_excessive",
     ],
     (174, "p2"): [
-        "ClericalCompromiseCase", "InvalidByCanon174p2",
+        "ClericalCompromiseCase", "AllClericalBodyByCanon174p2", "CommissionerOrdinationDutyByCanon174p2", "InvalidByCanon174p2", "mixed_body_excludes_canon174p2_invalidity",
         "unordained_compromise_elector_invalidates",
         "all_commissioners_ordained_excludes_canon174p2_invalidity",
     ],
     (181, "p1"): [
-        "PostulationTally", "Canon181PostulationHasForce",
+        "PostulationDenominator", "PostulationTally", "PostulationTally.denominator", "Canon181ThresholdByReading", "Canon181PostulationHasForce",
         "exact_two_thirds_suffices_for_postulation",
         "below_two_thirds_cannot_force_postulation",
     ],
     (181, "p2"): [
-        "PostulationVoteCase", "PostulationFormula", "Canon181FormulaEffect",
+        "PostulationVoteCase", "PostulationFormula", "Canon181FormulaEffect", "PostulationWordingDutyByCanon181p2", "PostulationWordingCompliesByCanon181p2", "EffectivePostulationVoteByCanon181p2",
         "explicit_postulation_formula_has_postulation_effect",
         "alternative_formula_without_impediment_elects",
         "alternative_formula_with_impediment_postulates",
     ],
     (187, "main"): [
-        "ResignationCase", "PermittedByCanon187",
+        "ResignationEligibilityCase", "ResignationCase", "PermittedByCanon187",
         "capable_holder_with_just_cause_may_resign",
         "canon187_permission_does_not_cancel_canon188",
     ],
     (188, "main"): [
-        "InvalidByCanon188", "canon188_fear_requires_gravity_and_injustice",
+        "GraveUnjustFearCausesResignation", "DeceitCausesResignation", "SubstantialErrorCausesResignation", "SimoniacResignation", "InvalidByCanon188", "canon188_fear_requires_gravity_and_injustice",
         "canon188_invalidity_routes", "grave_fear_alone_does_not_trigger_canon188",
         "canon187_permission_does_not_cancel_canon188",
     ],
@@ -2196,6 +2201,34 @@ def main() -> None:
         and correction.get("controlling_witness_latin_text")
     }
     translation_discrepancies = {
+        (188, "main"): {
+            "status": "english_malice_vs_deceit",
+            "source_based_reading": "Resignation made as a result of grave fear unjustly inflicted, dolo, substantial error, or simony is invalid ipso iure.",
+            "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+            "qualification": "Dolo concerns independently established juridically relevant deceit causally inducing the identified resignation, not mere hostility.",
+            "controlling_witness": "Latin",
+        },
+        (177, "p2"): {
+            "status": "literal_latin_knowledge_scope_preserved",
+            "source_based_reading": "A cognita nonacceptatione: from the time nonacceptance becomes known to the same responsible group or college.",
+            "english_reading": "Vatican English notification; professional English notified of non-acceptance.",
+            "qualification": "Actual knowledge can arise through notification but the Latin does not add a formal-notice requirement. Source-based reading and actual recognized knowledge event remain explicit.",
+            "controlling_witness": "Latin",
+        },
+        (182, "p2"): {
+            "status": "english_malice_vs_deceit_in_presider_omission",
+            "source_based_reading": "Proved just impediment preventing timely transmission, or dolus or negligence causally resulting in the president's failure to send, prevents the college's deprivation for this occasion.",
+            "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+            "qualification": "The predicate retains dolus as an externally classified canonically relevant cause of the identified omission. It does not infer dolus from hostility or impose an unexpressed particular deception target.",
+            "controlling_witness": "Latin",
+        },
+        (173, "p3"): {
+            "status": "english_elector_scope_clarified_by_voters",
+            "source_based_reading": "Excess actual ballots over the number of persons actually voting in the particular scrutiny renders that balloting ineffective.",
+            "english_reading": "Vatican English number of electors can be overread as all college members; the separate Vatican French uses votants in §3.",
+            "qualification": "Latin eligentium refers to persons electing; §2 electorum and c166 electorate-wide threshold are kept distinct. The French source is corroborative and does not establish present applicability.",
+            "controlling_witness": "Latin",
+        },
         (172, "p1i1"): {
             "status": "english_malice_vs_deceit",
             "source_based_reading": "Free vote required; grave fear or deceit causally inducing choice of a specific person or alternative persons directly or indirectly invalidates that vote.",
@@ -2295,6 +2328,10 @@ def main() -> None:
             "controlling_witness": "Latin",
         },
     }
+    french_c173 = ROOT / "review/audit/comprehensive-semantic/worker-1/supplemental-sources/vatican-french-canon173.json"
+    if french_c173.is_file():
+        translation_discrepancies[(173, "p3")]["corroborating_translation_witness"] = json.loads(
+            french_c173.read_text(encoding="utf-8"))
     provisions = []
     for canon in inventory[:203]:
         number = int(canon["id"])
@@ -2324,10 +2361,11 @@ def main() -> None:
                 if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
-                if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1")} else "latin_archive_number_agreement_corrected_aas_ocr"
+                if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1"), (190, "p1")} else "latin_archive_number_agreement_corrected_aas_ocr"
                 if key in {(74, "main"), (120, "p1"), (129, "p1")} else "latin_archive_punctuation_corrected_aas_ocr"
                 if key == (157, "main") else "latin_archive_word_spacing_corrected_aas_ocr"
-                    if key in {(163, "main"), (172, "p1i1")} else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
+                    if key in {(163, "main"), (172, "p1i1"), (179, "p1")} else "latin_archive_spelling_corrected_aas_ocr_with_separate_ocr_artifact"
+                    if key == (178, "main") else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
                 if key == (80, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                 if key == (65, "p1") else "english_permission_scope_requires_review"
                 if key == (59, "p2") else "english_person_extinction_scope_requires_review"
@@ -2339,14 +2377,16 @@ def main() -> None:
                 if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
                 if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
                 if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
-                if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1")} else "english_matches_aas_ocr_singular_obligor"
+                if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1"), (190, "p1"), (178, "main"), (179, "p1")} else "english_matches_aas_ocr_singular_obligor"
                 if key == (74, "main") else "english_matches_aas_ocr_singular_juridic_person"
                 if key == (120, "p1") else "english_matches_aas_ocr_plural_eligible_subjects"
                 if key == (129, "p1") else "english_matches_aas_ocr_exception_clause_punctuation"
                 if key == (157, "main") else "english_installation_vs_canonical_institution"
                     if key in {(147, "main"), (158, "p1"), (161, "p2"), (162, "main"), (163, "main")} else "english_wording_unusable_for_voting_incapacity"
-                    if key == (171, "p1") else "english_malice_vs_deceit"
-                    if key == (172, "p1i1") else "english_matches_aas_ocr_competent_authority_acceptance"
+                    if key == (171, "p1") else "english_knowledge_scope_literal_latin"
+                    if key == (177, "p2") else "english_malice_vs_deceit_in_presider_omission"
+                    if key == (182, "p2") else "english_malice_vs_deceit"
+                    if key in {(172, "p1i1"), (188, "main")} else "english_matches_aas_ocr_competent_authority_acceptance"
                 if key == (80, "p1") else "english_matches_aas_ocr_disclosure_transition"
                 if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
                 if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"
@@ -2378,10 +2418,11 @@ def main() -> None:
                     if key == (36, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (38, "main") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (52, "main") else "latin_archive_typo_confirmed_aas_ocr"
-                    if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1")} else "latin_archive_number_agreement_corrected_aas_ocr"
+                    if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1"), (190, "p1")} else "latin_archive_number_agreement_corrected_aas_ocr"
                     if key in {(74, "main"), (120, "p1"), (129, "p1")} else "latin_archive_punctuation_corrected_aas_ocr"
                 if key == (157, "main") else "latin_archive_word_spacing_corrected_aas_ocr"
-                    if key in {(163, "main"), (172, "p1i1")} else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
+                    if key in {(163, "main"), (172, "p1i1"), (179, "p1")} else "latin_archive_spelling_corrected_aas_ocr_with_separate_ocr_artifact"
+                    if key == (178, "main") else "latin_archive_spelling_and_agreement_corrected_aas_ocr"
                     if key == (80, "p1") else "latin_archive_omission_confirmed_aas_ocr"
                     if key == (65, "p1") else "english_permission_scope_requires_review"
                     if key == (59, "p2") else "english_person_extinction_scope_requires_review"
@@ -2393,14 +2434,16 @@ def main() -> None:
                     if key == (36, "p1") else "english_matches_aas_ocr_acquired_right_of_another"
                     if key == (38, "main") else "english_matches_aas_ocr_person_matter_scope"
                     if key == (52, "main") else "english_matches_aas_ocr_corrected_latin_spelling"
-                    if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1")} else "english_matches_aas_ocr_singular_obligor"
+                    if key in {(20, "main"), (26, "main"), (58, "p1"), (63, "p1"), (63, "p2"), (105, "p1"), (119, "maini1"), (122, "maini2"), (133, "p2"), (136, "main"), (142, "p2"), (149, "p1"), (190, "p1"), (178, "main"), (179, "p1")} else "english_matches_aas_ocr_singular_obligor"
                     if key == (74, "main") else "english_matches_aas_ocr_singular_juridic_person"
                     if key == (120, "p1") else "english_matches_aas_ocr_plural_eligible_subjects"
                     if key == (129, "p1") else "english_matches_aas_ocr_exception_clause_punctuation"
                 if key == (157, "main") else "english_installation_vs_canonical_institution"
                     if key in {(147, "main"), (158, "p1"), (161, "p2"), (162, "main"), (163, "main")} else "english_wording_unusable_for_voting_incapacity"
-                    if key == (171, "p1") else "english_malice_vs_deceit"
-                    if key == (172, "p1i1") else "english_matches_aas_ocr_competent_authority_acceptance"
+                    if key == (171, "p1") else "english_knowledge_scope_literal_latin"
+                    if key == (177, "p2") else "english_malice_vs_deceit_in_presider_omission"
+                    if key == (182, "p2") else "english_malice_vs_deceit"
+                    if key in {(172, "p1i1"), (188, "main")} else "english_matches_aas_ocr_competent_authority_acceptance"
                     if key == (80, "p1") else "english_matches_aas_ocr_disclosure_transition"
                     if key == (65, "p1") else "english_oral_permission_scope_ambiguous_against_latin"
                     if key == (59, "p2") else "english_death_scope_ambiguous_against_latin"

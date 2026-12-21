@@ -1,4 +1,4 @@
-import CanonLaw.Stage4.ElectionBasics
+import CanonLaw.Stage4.ElectionResponse
 
 /-! Local witness: `data/processed/reconciled-candidate-inventory.json`,
 c.178. Acceptance of the identified election is a coherent act; full office
@@ -12,28 +12,45 @@ structure AcceptedElectionCase where
   election : ElectionCase
   person : PhysicalPersonId
   office : OfficeId
-  electedBy : EventId → PhysicalPersonId → OfficeId → Prop
-  elected : electedBy election.event.id person office
+  response : ElectionResponse.ElectionResponseCase
+  sameElection : response.election = election
+  samePerson : response.elected = person
+  sameOffice : response.office = office
   acceptance : Act
   acceptanceEvent : Event
   acceptanceCoherent : actCoherent election.facts acceptance
   eventCoherentHere : eventCoherent election.facts acceptanceEvent
   acceptanceEventMatches : acceptance.event = acceptanceEvent.id
-  acceptor : election.facts.facts.participant acceptance.id
-    (.physical person) .actor
-  acceptsElection : ActId → EventId → Prop
-  actualAcceptance : acceptsElection acceptance.id election.event.id
-  acceptanceAfterElection :
-    election.event.occurredAt.tick ≤ acceptanceEvent.occurredAt.tick
-  confirmationRequired : Prop
+  acceptor : election.facts.facts.participant acceptance.id (.physical person) .actor
+  timelyAcceptance : ElectionResponse.TimelyResponseActByCanon177p1
+    response acceptance.id .accepts acceptanceEvent.occurredAt
+  responseEventMatches : election.facts.actEvent acceptance.id = some acceptanceEvent.id
+  /-- A lawful election for this office is external case evidence, distinct
+  from mere election of a candidate to be presented under c.158 §2. -/
+  canonicalOfficeElection : EventId → OfficeId → PhysicalPersonId → Prop
+  applicableConfirmationRequirement : VersionId → EventId → OfficeId → Instant → Prop
+  confirmationSurveyComplete : Prop
+
+def AcceptedElectionCase.resultEvent (c : AcceptedElectionCase) : EventId :=
+  c.response.resultEvent
+
+def AcceptedElectionCase.confirmationRequired (c : AcceptedElectionCase) : Prop :=
+  ∃ source, c.applicableConfirmationRequirement source c.resultEvent c.office c.acceptanceEvent.occurredAt
+
+def AcceptedElectionTitleByCanon178 (c : AcceptedElectionCase) : Prop :=
+  c.canonicalOfficeElection c.resultEvent c.office c.person ∧
+  c.response.responseSurveyComplete ∧
+  ¬ ∃ time, ElectionResponse.NonacceptanceAtByCanon177p2 c.response time ∧
+    time.tick ≤ c.acceptanceEvent.occurredAt.tick
 
 inductive Canon178Outcome where | fullOffice | rightOnly
 
 inductive Canon178Effect (c : AcceptedElectionCase)
     (t : Instant) : Canon178Outcome → Prop where
-  | officeInFullRight : ¬ c.confirmationRequired →
+  | officeInFullRight : AcceptedElectionTitleByCanon178 c →
+      c.confirmationSurveyComplete → ¬ c.confirmationRequired →
       t = c.acceptanceEvent.occurredAt → Canon178Effect c t .fullOffice
-  | rightToOfficeOnly : c.confirmationRequired →
+  | rightToOfficeOnly : AcceptedElectionTitleByCanon178 c → c.confirmationRequired →
       t = c.acceptanceEvent.occurredAt → Canon178Effect c t .rightOnly
 
 def ObtainsOfficeInFullRightByCanon178 (c : AcceptedElectionCase)
@@ -46,15 +63,16 @@ def ObtainsOnlyRightToOfficeByCanon178 (c : AcceptedElectionCase)
 
 theorem accepted_election_without_confirmation_gives_office_immediately
     (c : AcceptedElectionCase)
-    (noConfirmation : ¬ c.confirmationRequired) :
+    (title : AcceptedElectionTitleByCanon178 c)
+    (review : c.confirmationSurveyComplete) (noConfirmation : ¬ c.confirmationRequired) :
     ObtainsOfficeInFullRightByCanon178 c c.acceptanceEvent.occurredAt :=
-  .officeInFullRight noConfirmation rfl
+  .officeInFullRight title review noConfirmation rfl
 
 theorem accepted_election_needing_confirmation_gives_only_right
     (c : AcceptedElectionCase)
-    (confirmation : c.confirmationRequired) :
+    (title : AcceptedElectionTitleByCanon178 c) (confirmation : c.confirmationRequired) :
     ObtainsOnlyRightToOfficeByCanon178 c c.acceptanceEvent.occurredAt :=
-  .rightToOfficeOnly confirmation rfl
+  .rightToOfficeOnly title confirmation rfl
 
 theorem full_office_and_right_only_routes_are_disjoint
     (c : AcceptedElectionCase) (t : Instant) :
@@ -62,9 +80,9 @@ theorem full_office_and_right_only_routes_are_disjoint
       ObtainsOnlyRightToOfficeByCanon178 c t) := by
   intro both
   cases both.1 with
-  | officeInFullRight noConfirmation _ =>
+  | officeInFullRight _ _ noConfirmation _ =>
     cases both.2 with
-    | rightToOfficeOnly confirmation _ => exact noConfirmation confirmation
+    | rightToOfficeOnly _ confirmation _ => exact noConfirmation confirmation
 
 theorem no_canon178_effect_precedes_acceptance
     (c : AcceptedElectionCase) (t : Instant)
@@ -72,10 +90,10 @@ theorem no_canon178_effect_precedes_acceptance
     ¬ ∃ outcome, Canon178Effect c t outcome := by
   intro ⟨outcome, effect⟩
   cases effect with
-  | officeInFullRight _ same =>
+  | officeInFullRight _ _ _ same =>
     rw [same] at earlier
     exact (Nat.lt_irrefl _) earlier
-  | rightToOfficeOnly _ same =>
+  | rightToOfficeOnly _ _ same =>
     rw [same] at earlier
     exact (Nat.lt_irrefl _) earlier
 

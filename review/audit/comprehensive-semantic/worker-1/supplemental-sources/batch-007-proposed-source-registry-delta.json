@@ -1,0 +1,144 @@
+{
+  "corrections": [
+    {
+      "id": "WEB-178-MAIN",
+      "canon": "178",
+      "provision": "main",
+      "language": "latin",
+      "observed": "aquirit",
+      "editorial_reading": "acquirit",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 27, PDF p57",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "The rendered locked OCR-retypeset AAS supports acquirit; its separately erroneous oflicium is retained in exact PDF witness, while archive officium and English office corroborate intended noun. Editorial archive correction only aquirit -> acquirit. Physical printing, applicability and legal interpretation remain independently pending.",
+      "controlling_witness_latin_text": "Electus, acceptata electione, quae confirmatione non egeat, oflicium pleno iure statim obtinet; secus non acquirit nisi ius ad rem.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 57,
+        "page_text_sha256": "78d9c060a63b5f1feb676a9f5bdf371982cba6828ebb225ada37803bdad07192",
+        "start": 1997,
+        "end": 2128,
+        "clause_text_sha256": "21175642ebc7140f34dd037e608cfc15040313f74cd4ef39b99b427209dd17c9",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "ocr_reading_normalizations": [
+        {
+          "from_text": "oflicium",
+          "to_text": "officium",
+          "classification": "archive_corroborated_pdf_ocr_word",
+          "physical_print_review_pending": true
+        }
+      ]
+    },
+    {
+      "id": "WEB-179-P1",
+      "canon": "179",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "utilea die",
+      "editorial_reading": "utile a die",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed pages 27–28, PDF pp57–58",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked OCR-retypeset pp57–58 confirms the missing archive space. Exact normalized page slices joined with the supported single_space rule retain visible page-break word split auctori- tate; this is not asserted as editorial spelling. Dehyphenated reading separately reconstructs auctoritate from both exact segments. Raw archive already has auctoritate. Physical print and applicability remain pending.",
+      "controlling_witness_latin_text": "Electus, si electio confirmatione indigeat, intra octiduum utile a die acceptatae electionis confirmationem ab auctori- tate competenti petere per se vel per alium debet ; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text_slices",
+        "join_rule": "single_space",
+        "slices": [
+          {
+            "page_zero_based": 57,
+            "page_text_sha256": "78d9c060a63b5f1feb676a9f5bdf371982cba6828ebb225ada37803bdad07192",
+            "start": 2145,
+            "end": 2264,
+            "text": "Electus, si electio confirmatione indigeat, intra octiduum utile a die acceptatae electionis confirmationem ab auctori-",
+            "text_sha256": "d4814fb9a6454db69b22df54ebe61b13f774a775772d40648fca77b0d80cc557"
+          },
+          {
+            "page_zero_based": 58,
+            "page_text_sha256": "ebe43feedbd1605ee66f57badc02b9b559de1a4f9b5610cfa83efea1f8e0935a",
+            "start": 34,
+            "end": 189,
+            "text": "tate competenti petere per se vel per alium debet ; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse.",
+            "text_sha256": "b126dac6fee4900ae5bbea73020cb57db7f628b0a04bcabb3955956f6259516e"
+          }
+        ],
+        "clause_text_sha256": "fe71727d89f5d8576ad75890919509dec7b2ba7535bcca72035ee6ad4d6bc76e"
+      },
+      "editorial_pdf_dehyphenation": {
+        "from": "auctori- tate",
+        "to": "auctoritate",
+        "exact_joined_text_sha256": "fe71727d89f5d8576ad75890919509dec7b2ba7535bcca72035ee6ad4d6bc76e",
+        "dehyphenated_text_sha256": "817e03825ac7ec44d028e0edfa99c8b841d4e71e787f09408eab348f06858fa0"
+      }
+    },
+    {
+      "id": "WEB-190-P1",
+      "canon": "190",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "comittitur",
+      "editorial_reading": "committitur",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 30, PDF p60",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR p60 visually confirms committitur; raw archive omits second m. English conforms. Physical print, individual applicability and legal interpretation remain pending.",
+      "controlling_witness_latin_text": "Translatio ab eo tantum fieri potest, qui ius habet providendi officio quod amittitur et simul officio quod committitur.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 60,
+        "page_text_sha256": "8d44dc6beeb905c51569f8f118316d1f188995d6312ab6d4b6dd38179f042511",
+        "start": 237,
+        "end": 357,
+        "clause_text_sha256": "c9e68c9ec01aa01dd6f56aa478add1c088bd048f9a75faff9e610c9a0a91cfa1",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    }
+  ],
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-174-P3",
+      "canon": 174,
+      "provision": "p3",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 57,
+        "page_text_sha256": "78d9c060a63b5f1feb676a9f5bdf371982cba6828ebb225ada37803bdad07192",
+        "start": 886,
+        "end": 1110,
+        "clause_text_sha256": "7eb59383d7a3778dd4da496ddd49f8885bb287e61fbb9e41b826fce0e5000a4a",
+        "text": "Compromissarii debent iuris praescripta de electione servare atque, ad validitatem electionis, condiciones compromisso appositas, iuri non contrarias, observare; condiciones autem iuri contrariae pro non appositae habeantur."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 647,
+        "end": 664,
+        "clause_text_sha256": "29e0ac56f4ef3a893338e75af8447752ce7ed5948681d16055a9503dbbf4c0d0",
+        "text": "pro non appositis"
+      },
+      "original_reading": "pro non appositae",
+      "corrected_reading": "pro non appositis",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Original and errata pages independently visually collated. Archive Vatican HTML already matches corrected wording. Exact printed OCR provenance maintained; physical printing, applicability and qualified interpretation remain pending."
+    }
+  ]
+}

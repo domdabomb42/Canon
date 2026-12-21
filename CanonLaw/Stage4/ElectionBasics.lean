@@ -253,6 +253,12 @@ theorem preelection_condition_is_ignored (c : VoteCase)
   have notBefore := (List.mem_filter.mp included).2
   exact (Nat.not_le_of_gt before) (of_decide_eq_true notBefore)
 
+theorem actual_condition_at_or_after_election_not_ignored_by_canon172p2
+    (c : VoteCase) (condition : VoteCondition) (attached : condition ∈ c.attachedConditions)
+    (notBefore : c.election.event.occurredAt.tick ≤ condition.attachedAt.tick) :
+    condition ∈ effectiveConditionsUnder172 c :=
+  List.mem_filter.mpr ⟨attached, decide_eq_true notBefore⟩
+
 /-- Absolutum is the absence of effective conditions, taking the expressly
 ignored pre-election conditions in §2 into account. Actual source-relative
 secrecy, certainty and determinacy remain separately classified. -/
@@ -507,52 +513,97 @@ theorem exactly_one_third_cannot_trigger_canon166p3 (c : ElectionCase)
 
 /-- C.173 §1 requires two distinct tellers from the college, designated
 before the election begins. -/
+structure TellerDesignationPlan where
+  college : InstitutionId
+  election : EventId
+  planned : InstitutionId → EventId → Prop
+
+def TellerDesignationDutyByCanon173p1 (c : TellerDesignationPlan) : Prop :=
+  c.planned c.college c.election
+
 structure TellersCase where
   election : ElectionCase
+  plan : TellerDesignationPlan
+  sameCollege : plan.college = election.college
+  sameElection : plan.election = election.event.id
+  designates : ActId → PhysicalPersonId → EventId → Instant → Prop
+  competentDesignation : ActId → InstitutionId → Instant → Prop
   tellers : List PhysicalPersonId
   distinctTellers : tellers.Nodup
-  designatedAt : Instant
+  tellersExactly : ∀ p, p ∈ tellers ↔ ∃ act event time,
+    election.facts.actEvent act = some event ∧ election.facts.facts.eventOccurred event time ∧
+    designates act p election.event.id time ∧ competentDesignation act election.college time ∧
+    election.memberAt p election.college time ∧ time.tick < election.event.occurredAt.tick
+
+def ActualTellerDesignationByCanon173p1 (c : TellersCase) (p : PhysicalPersonId) (before : Instant) : Prop :=
+  ∃ act event time, c.election.facts.actEvent act = some event ∧ c.election.facts.facts.eventOccurred event time ∧
+    c.designates act p c.election.event.id time ∧ c.competentDesignation act c.election.college time ∧
+    c.election.memberAt p c.election.college time ∧ time.tick < c.election.event.occurredAt.tick ∧
+    time.tick ≤ before.tick
 
 def Canon173TellersReady (c : TellersCase) : Prop :=
-  2 ≤ c.tellers.length ∧
-  c.designatedAt.tick < c.election.event.occurredAt.tick ∧
-  ∀ p ∈ c.tellers, c.election.member p c.election.college
+  TellerDesignationDutyByCanon173p1 c.plan ∧ 2 ≤ c.tellers.length
 
 theorem one_teller_does_not_meet_canon173 (c : TellersCase)
-    (p : PhysicalPersonId) (onlyOne : c.tellers = [p]) :
-    ¬ Canon173TellersReady c := by
+    (p : PhysicalPersonId) (onlyOne : c.tellers = [p]) : ¬ Canon173TellersReady c := by
   intro ready
-  unfold Canon173TellersReady at ready
-  rw [onlyOne] at ready
-  exact (by decide : ¬ 2 ≤ 1) ready.1
+  have enough := ready.2
+  rw [onlyOne] at enough
+  exact (by decide : ¬ 2 ≤ 1) enough
 
 theorem two_designated_member_tellers_meet_canon173 (c : TellersCase)
-    (length : 2 ≤ c.tellers.length)
-    (before : c.designatedAt.tick < c.election.event.occurredAt.tick)
-    (members : ∀ p ∈ c.tellers, c.election.member p c.election.college) :
-    Canon173TellersReady c := ⟨length, before, members⟩
+    (duty : TellerDesignationDutyByCanon173p1 c.plan) (length : 2 ≤ c.tellers.length) :
+    Canon173TellersReady c := ⟨duty,length⟩
+
+theorem listed_teller_has_actual_designation_before_election
+    (c : TellersCase) p (listed : p ∈ c.tellers) :
+    ActualTellerDesignationByCanon173p1 c p c.election.event.occurredAt := by
+  obtain ⟨act,event,time,linked,occurred,designates,competent,member,prior⟩ := (c.tellersExactly p).mp listed
+  exact ⟨act,event,time,linked,occurred,designates,competent,member,prior,Nat.le_of_lt prior⟩
 
 /-- The ballot list records the actual votes in this election. The ballots
 are linked to its event, so a ballot from another election cannot inflate
 the c.173 §3 comparison. -/
 structure ElectionTally where
   election : ElectionCase
+  scrutiny : EventId
+  scrutinyAt : Instant
+  scrutinyOccurred : election.facts.facts.eventOccurred scrutiny scrutinyAt
+  sameScrutiny : election.scrutinyOfElection scrutiny election.event.id
+  participants : List PhysicalPersonId
+  participantsDistinct : participants.Nodup
+  participatesAsElector : PhysicalPersonId → EventId → EventId → Prop
+  participantsExactly : ∀ p, p ∈ participants ↔ participatesAsElector p election.event.id scrutiny
+  /-- Actual persons voting in the scrutiny, distinct from the wider
+  electoral roster and from the number of papers deposited. -/
+  actualVoters : List PhysicalPersonId
+  actualVotersDistinct : actualVoters.Nodup
+  submittedVoteFor : EventId → PhysicalPersonId → EventId → EventId → Prop
+  actualVotersExactly : ∀ p, p ∈ actualVoters ↔ ∃ event time,
+    election.facts.facts.eventOccurred event time ∧ submittedVoteFor event p election.event.id scrutiny
+  includesAttributedVoters : ∀ p ballot, ballot ∈ election.ballotActsBy p →
+    election.ballotScrutiny ballot = scrutiny → p ∈ actualVoters
+  /-- All actual received ballot papers, including blank, disputed and null
+  papers. An anonymous or uncredited paper need not carry a known elector's
+  valid vote. -/
   ballots : List ActId
   distinctBallots : ballots.Nodup
-  ballotsLinked : ∀ ballot ∈ ballots,
-    election.ballotOfElection ballot election.event.id
+  receivedPaper : ActId → EventId → EventId → Prop
+  ballotsExactly : ∀ ballot, ballot ∈ ballots ↔ receivedPaper ballot election.event.id scrutiny
+  ballotsLinked : ∀ ballot ∈ ballots, election.ballotOfElection ballot election.event.id ∧
+    ∃ event time, election.facts.actEvent ballot = some event ∧ election.facts.facts.eventOccurred event time
 
 inductive IneffectiveByCanon173p3 (c : ElectionTally) : Prop where
-  | excessBallots : c.election.electors < c.ballots.length →
+  | excessBallots : c.actualVoters.length < c.ballots.length →
       IneffectiveByCanon173p3 c
 
 theorem excess_votes_make_balloting_ineffective (c : ElectionTally)
-    (excess : c.election.electors < c.ballots.length) :
+    (excess : c.actualVoters.length < c.ballots.length) :
     IneffectiveByCanon173p3 c :=
   IneffectiveByCanon173p3.excessBallots excess
 
 theorem equal_ballots_and_electors_not_excessive (c : ElectionTally)
-    (equal : c.ballots.length = c.election.electors) :
+    (equal : c.ballots.length = c.actualVoters.length) :
     ¬ IneffectiveByCanon173p3 c := by
   intro ineffective
   cases ineffective with
@@ -565,77 +616,67 @@ if one commissioned elector lacks ordination. The commission list need not
 consist of college members. -/
 structure ClericalCompromiseCase where
   election : ElectionCase
+  result : EventId
+  resultAt : Instant
+  actualResult : election.facts.facts.eventOccurred result resultAt
+  compromiseResultFor : EventId → EventId → Prop
+  sameOccasion : compromiseResultFor result election.event.id
   commissioners : List PhysicalPersonId
-  allCollegeMembersClerics : ∀ p,
-    election.member p election.college →
-      election.facts.facts.hasStatus p .cleric election.event.occurredAt
+  commissionersDistinct : commissioners.Nodup
+  actuallyCommissioned : PhysicalPersonId → EventId → Prop
+  commissionersExactly : ∀ p, p ∈ commissioners ↔ actuallyCommissioned p election.event.id
+
+def AllClericalBodyByCanon174p2 (c : ClericalCompromiseCase) : Prop :=
+  (∃ p, c.election.memberAt p c.election.college c.resultAt) ∧
+  ∀ p, c.election.memberAt p c.election.college c.resultAt →
+    c.election.facts.facts.hasStatus p .cleric c.resultAt
+
+def CommissionerOrdinationDutyByCanon174p2 (c : ClericalCompromiseCase) (p : PhysicalPersonId) : Prop :=
+  AllClericalBodyByCanon174p2 c ∧ p ∈ c.commissioners
 
 inductive InvalidByCanon174p2 (c : ClericalCompromiseCase) : Prop where
-  | unordainedCommissioner :
-      (p : PhysicalPersonId) → p ∈ c.commissioners →
-      ¬ c.election.facts.facts.ordainedAt p c.election.event.occurredAt →
-      InvalidByCanon174p2 c
+  | unordainedCommissioner : (p : PhysicalPersonId) → CommissionerOrdinationDutyByCanon174p2 c p →
+      ¬ c.election.facts.facts.ordainedAt p c.resultAt → InvalidByCanon174p2 c
 
 theorem unordained_compromise_elector_invalidates (c : ClericalCompromiseCase)
-    (p : PhysicalPersonId) (commissioned : p ∈ c.commissioners)
-    (notOrdained : ¬ c.election.facts.facts.ordainedAt p
-      c.election.event.occurredAt) :
-    InvalidByCanon174p2 c :=
-  InvalidByCanon174p2.unordainedCommissioner p commissioned notOrdained
+    (p : PhysicalPersonId) (allClerical : AllClericalBodyByCanon174p2 c) (commissioned : p ∈ c.commissioners)
+    (notOrdained : ¬ c.election.facts.facts.ordainedAt p c.resultAt) : InvalidByCanon174p2 c :=
+  InvalidByCanon174p2.unordainedCommissioner p ⟨allClerical,commissioned⟩ notOrdained
 
-theorem all_commissioners_ordained_excludes_canon174p2_invalidity
-    (c : ClericalCompromiseCase)
-    (ordained : ∀ p ∈ c.commissioners,
-      c.election.facts.facts.ordainedAt p c.election.event.occurredAt) :
-    ¬ InvalidByCanon174p2 c := by
-  intro invalid
-  cases invalid with
-  | unordainedCommissioner p member notOrdained =>
-    exact notOrdained (ordained p member)
+theorem all_commissioners_ordained_excludes_canon174p2_invalidity (c : ClericalCompromiseCase)
+    (ordained : ∀ p ∈ c.commissioners, c.election.facts.facts.ordainedAt p c.resultAt) : ¬ InvalidByCanon174p2 c := by
+  rintro ⟨p,duty,notOrdained⟩
+  exact notOrdained (ordained p duty.2)
 
-/-- C.181 §1 uses the actual tally: at least two thirds of votes cast are
-postulation votes. The nonempty condition prevents a zero-vote postulation. -/
-structure PostulationTally where
-  election : ElectionCase
-  allBallots : List ActId
-  postulationBallots : List ActId
-  allDistinct : allBallots.Nodup
-  postulationDistinct : postulationBallots.Nodup
-  nonempty : 0 < allBallots.length
-  postulationIncluded : ∀ ballot ∈ postulationBallots,
-    ballot ∈ allBallots
-  allLinked : ∀ ballot ∈ allBallots,
-    election.ballotOfElection ballot election.event.id
+theorem mixed_body_excludes_canon174p2_invalidity (c : ClericalCompromiseCase)
+    (p : PhysicalPersonId) (member : c.election.memberAt p c.election.college c.resultAt)
+    (notCleric : ¬ c.election.facts.facts.hasStatus p .cleric c.resultAt) : ¬ InvalidByCanon174p2 c := by
+  rintro ⟨_,duty,_⟩
+  exact notCleric (duty.1.2 p member)
 
-def Canon181PostulationHasForce (c : PostulationTally) : Prop :=
-  2 * c.allBallots.length ≤ 3 * c.postulationBallots.length
-
-theorem exact_two_thirds_suffices_for_postulation (c : PostulationTally)
-    (exact : 2 * c.allBallots.length = 3 * c.postulationBallots.length) :
-    Canon181PostulationHasForce c := by
-  exact Nat.le_of_eq exact
-
-theorem below_two_thirds_cannot_force_postulation (c : PostulationTally)
-    (below : 3 * c.postulationBallots.length < 2 * c.allBallots.length) :
-    ¬ Canon181PostulationHasForce c := by
-  intro force
-  exact (Nat.not_le_of_gt below) force
-
-/-- C.181 §2 classifies an actual ballot formula. An impediment is a fact
-about the proposed candidate in this election, not a property of words. -/
+/-- C.181 §2 classifies the actual ballot's wording and the impediment
+at its casting; the two conditional formula effects are not inferred from
+an arbitrary summary of the candidate. -/
 inductive PostulationFormula where
-  | postulate
-  | electOrPostulate
-  | other
+  | postulate | equivalentPostulate | electOrPostulate | equivalentAlternative | other
   deriving DecidableEq, Repr
 
 structure PostulationVoteCase where
   vote : VoteCase
   proposed : PhysicalPersonId
+  office : OfficeId
+  castAt : Instant
+  castEvent : EventId
+  actualCast : vote.election.facts.actEvent vote.ballot = some castEvent
+  castOccurred : vote.election.facts.facts.eventOccurred castEvent castAt
+  actualChoice : vote.choiceAttributed vote.ballot proposed
   formula : PostulationFormula
-  equivalentToPostulate : Prop
-  equivalentToAlternative : Prop
-  candidateImpeded : PhysicalPersonId → EventId → Prop
+  formulaRecorded : ActId → PostulationFormula → Prop
+  actualFormula : formulaRecorded vote.ballot formula
+  intendedAsPostulation : ActId → PhysicalPersonId → OfficeId → Prop
+  impedimentPreventsElection : PhysicalPersonId → EventId → OfficeId → Instant → Prop
+  impedimentReviewComplete : Prop
+  voterLegallyEntitled : PhysicalPersonId → EventId → OfficeId → Instant → Prop
 
 inductive Canon181BallotEffect where
   | election | postulation | neither
@@ -643,18 +684,29 @@ inductive Canon181BallotEffect where
 
 inductive Canon181FormulaEffect (c : PostulationVoteCase) :
     Canon181BallotEffect → Prop where
-  | expressPostulation : (c.formula = .postulate ∨ c.equivalentToPostulate) →
+  | expressPostulation : (c.formula = .postulate ∨ c.formula = .equivalentPostulate) →
       Canon181FormulaEffect c .postulation
   | alternativeElection :
-      ¬ (c.formula = .postulate ∨ c.equivalentToPostulate) →
-      (c.formula = .electOrPostulate ∨ c.equivalentToAlternative) →
-      ¬ c.candidateImpeded c.proposed c.vote.election.event.id →
+      (c.formula = .electOrPostulate ∨ c.formula = .equivalentAlternative) →
+      c.impedimentReviewComplete →
+      ¬ c.impedimentPreventsElection c.proposed c.vote.election.event.id c.office c.castAt →
       Canon181FormulaEffect c .election
   | alternativePostulation :
-      ¬ (c.formula = .postulate ∨ c.equivalentToPostulate) →
-      (c.formula = .electOrPostulate ∨ c.equivalentToAlternative) →
-      c.candidateImpeded c.proposed c.vote.election.event.id →
+      (c.formula = .electOrPostulate ∨ c.formula = .equivalentAlternative) →
+      c.impedimentPreventsElection c.proposed c.vote.election.event.id c.office c.castAt →
       Canon181FormulaEffect c .postulation
+
+def PostulationWordingDutyByCanon181p2 (c : PostulationVoteCase) : Prop :=
+  c.intendedAsPostulation c.vote.ballot c.proposed c.office
+
+def PostulationWordingCompliesByCanon181p2 (c : PostulationVoteCase) : Prop :=
+  PostulationWordingDutyByCanon181p2 c → Canon181FormulaEffect c .postulation
+
+/-- Formula classification is local. Crediting a vote toward the tally
+also requires the actual voter's entitlement and valid form under c.172. -/
+def EffectivePostulationVoteByCanon181p2 (c : PostulationVoteCase) : Prop :=
+  Canon181FormulaEffect c .postulation ∧ Canon172ValidForm c.vote ∧
+  c.voterLegallyEntitled c.vote.voter c.vote.election.event.id c.office c.castAt
 
 theorem explicit_postulation_formula_has_postulation_effect
     (c : PostulationVoteCase) (formula : c.formula = .postulate) :
@@ -663,24 +715,86 @@ theorem explicit_postulation_formula_has_postulation_effect
 
 theorem alternative_formula_without_impediment_elects
     (c : PostulationVoteCase) (formula : c.formula = .electOrPostulate)
-    (notPostulate : ¬ c.equivalentToPostulate)
-    (noImpediment : ¬ c.candidateImpeded c.proposed c.vote.election.event.id) :
-    Canon181FormulaEffect c .election := by
-  refine .alternativeElection ?_ (Or.inl formula) noImpediment
-  intro first
-  rcases first with impossible | equivalent
-  · cases formula.symm.trans impossible
-  · exact notPostulate equivalent
+    (review : c.impedimentReviewComplete)
+    (noImpediment : ¬ c.impedimentPreventsElection c.proposed c.vote.election.event.id c.office c.castAt) :
+    Canon181FormulaEffect c .election :=
+  .alternativeElection (Or.inl formula) review noImpediment
 
 theorem alternative_formula_with_impediment_postulates
     (c : PostulationVoteCase) (formula : c.formula = .electOrPostulate)
-    (notPostulate : ¬ c.equivalentToPostulate)
-    (impediment : c.candidateImpeded c.proposed c.vote.election.event.id) :
-    Canon181FormulaEffect c .postulation := by
-  refine .alternativePostulation ?_ (Or.inl formula) impediment
-  intro first
-  rcases first with impossible | equivalent
-  · cases formula.symm.trans impossible
-  · exact notPostulate equivalent
+    (impediment : c.impedimentPreventsElection c.proposed c.vote.election.event.id c.office c.castAt) :
+    Canon181FormulaEffect c .postulation :=
+  .alternativePostulation (Or.inl formula) impediment
+
+/-- The denominator in c.181 §1 is a legal reading of suffragiorum.
+A particular rule may count valid votes only. Preserve both conditional
+readings without silently choosing one for a universal case. -/
+inductive PostulationDenominator where
+  | castVotes | validVotes
+  deriving DecidableEq, Repr
+
+structure PostulationTally where
+  election : ElectionCase
+  scrutiny : EventId
+  scrutinyAt : Instant
+  scrutinyOccurred : election.facts.facts.eventOccurred scrutiny scrutinyAt
+  sameElection : election.scrutinyOfElection scrutiny election.event.id
+  candidate : PhysicalPersonId
+  office : OfficeId
+  castBallots : List ActId
+  validBallots : List ActId
+  postulationBallots : List ActId
+  castDistinct : castBallots.Nodup
+  validDistinct : validBallots.Nodup
+  postulationDistinct : postulationBallots.Nodup
+  castVoteInScrutiny : ActId → EventId → Prop
+  validVoteInScrutiny : ActId → EventId → Prop
+  voteCaseFor : ActId → Option PostulationVoteCase
+  voteCaseCoherent : ∀ ballot voteCase, voteCaseFor ballot = some voteCase →
+    voteCase.vote.ballot = ballot ∧ voteCase.vote.election = election ∧ voteCase.office = office
+  validVoteCasesComplete : ∀ ballot ∈ validBallots, ∃ voteCase, voteCaseFor ballot = some voteCase
+  castExactly : ∀ ballot, ballot ∈ castBallots ↔
+    ∃ voter, ballot ∈ election.ballotActsBy voter ∧ election.ballotScrutiny ballot = scrutiny ∧
+      castVoteInScrutiny ballot scrutiny
+  validExactly : ∀ ballot, ballot ∈ validBallots ↔
+    ballot ∈ castBallots ∧ validVoteInScrutiny ballot scrutiny
+  postulationExactly : ∀ ballot, ballot ∈ postulationBallots ↔
+    ballot ∈ validBallots ∧ ∃ voteCase, voteCaseFor ballot = some voteCase ∧
+      voteCase.vote.election.ballotScrutiny ballot = scrutiny ∧ voteCase.office = office ∧
+      voteCase.proposed = candidate ∧ EffectivePostulationVoteByCanon181p2 voteCase
+  tallyReviewComplete : Prop
+  reading : PostulationDenominator
+  readingEstablished : PostulationDenominator → InstitutionId → EventId → OfficeId → Prop
+
+def PostulationTally.effectivePostulationVoteFor (c : PostulationTally)
+    (ballot : ActId) (scrutiny : EventId) (office : OfficeId) (candidate : PhysicalPersonId) : Prop :=
+  ∃ voteCase, c.voteCaseFor ballot = some voteCase ∧
+    voteCase.vote.election.ballotScrutiny ballot = scrutiny ∧ voteCase.office = office ∧
+    voteCase.proposed = candidate ∧ EffectivePostulationVoteByCanon181p2 voteCase
+
+def PostulationTally.denominator (c : PostulationTally) (reading : PostulationDenominator) : Nat :=
+  match reading with
+  | .castVotes => c.castBallots.length
+  | .validVotes => c.validBallots.length
+
+def Canon181ThresholdByReading (c : PostulationTally) (reading : PostulationDenominator) : Prop :=
+  0 < c.denominator reading ∧ 2 * c.denominator reading ≤ 3 * c.postulationBallots.length
+
+def Canon181PostulationHasForce (c : PostulationTally) : Prop :=
+  c.tallyReviewComplete ∧ c.readingEstablished c.reading c.election.college c.scrutiny c.office ∧
+  Canon181ThresholdByReading c c.reading
+
+theorem exact_two_thirds_suffices_for_postulation (c : PostulationTally)
+    (review : c.tallyReviewComplete)
+    (reading : c.readingEstablished c.reading c.election.college c.scrutiny c.office)
+    (nonempty : 0 < c.denominator c.reading)
+    (exactVotes : 2 * c.denominator c.reading = 3 * c.postulationBallots.length) :
+    Canon181PostulationHasForce c :=
+  ⟨review,reading,nonempty,Nat.le_of_eq exactVotes⟩
+
+theorem below_two_thirds_cannot_force_postulation (c : PostulationTally)
+    (below : 3 * c.postulationBallots.length < 2 * c.denominator c.reading) :
+    ¬ Canon181PostulationHasForce c := fun force => (Nat.not_le_of_gt below) force.2.2.2
+
 
 end CanonLaw.Stage4.ElectionBasics
