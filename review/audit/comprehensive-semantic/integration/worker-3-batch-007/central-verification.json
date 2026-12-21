@@ -1,0 +1,70 @@
+{
+  "worker_commit": "23fbedc7923e6c50c27703d747f6535f8faf90be",
+  "central_steps": [
+    {
+      "name": "penal-law-build",
+      "command": [
+        "lake",
+        "build",
+        "CanonLaw.Stage4.PenalLaw"
+      ],
+      "exit_code": 0,
+      "log_sha256": "906872f482ad25e56f46aea94790f1afd9266ab389baf66d656bf095596e2e0d",
+      "finished_utc": "2026-12-21T02:44:33.252015+00:00"
+    },
+    {
+      "name": "book6-coverage",
+      "command": [
+        "python",
+        "tools/stage4_book6_coverage.py"
+      ],
+      "exit_code": 1,
+      "log_sha256": "bc85536455bbd07446e6c979ca65db4b08c5f31208be761115c32c2d719a9cf9",
+      "finished_utc": "2026-12-21T02:44:40.566340+00:00"
+    },
+    {
+      "name": "book6-coverage",
+      "command": [
+        "see log: review/audit/comprehensive-semantic/integration/worker-3-batch-007/book6-coverage-central-rerun.log"
+      ],
+      "exit_code": 0,
+      "log_sha256": "db0f435cd8ca16aad84c65214c67d6d303793ff340b21e8a351e2209a40763e6",
+      "finished_utc": "2026-12-21T02:54:11.710677+00:00"
+    },
+    {
+      "name": "book6-inventory-tests",
+      "command": [
+        "see log: review/audit/comprehensive-semantic/integration/worker-3-batch-007/book6-tests-central-rerun.log"
+      ],
+      "exit_code": 0,
+      "log_sha256": "205df1bcf7a9370d19929c491a6c7f2f344ae05bfdcdd3db19f7992277b5f880",
+      "finished_utc": "2026-12-21T02:54:11.729952+00:00"
+    },
+    {
+      "name": "penal-law-build-rerun",
+      "command": [
+        "see log: review/audit/comprehensive-semantic/integration/worker-3-batch-007/penal-law-build-central-rerun.log"
+      ],
+      "exit_code": 0,
+      "log_sha256": "c44bee078114b8a54817bd80dddfadef90358083f6ba969a2056eb70708d4dc9",
+      "finished_utc": "2026-12-21T02:54:11.745435+00:00"
+    },
+    {
+      "name": "batch007-lean-rerun",
+      "command": [
+        "see log: review/audit/comprehensive-semantic/integration/worker-3-batch-007/batch007-central-rerun.log"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-21T02:54:11.745945+00:00"
+    }
+  ],
+  "full_lake_build_exit": 1,
+  "full_build_blocker": "Full repository lake build remains blocked by pre-existing uncommitted Stage7 ExecutionPrescriptionIntegration and related coordinator-worktree files; no such files were modified by this verification.",
+  "policy_review": {
+    "c1361p4": "independently accepted as a genuine Category 1 interpretation uncertainty; strict statutory and official 2023 Guide ?80 conditional branches preserved",
+    "evidence_record": "review/audit/comprehensive-semantic/policy-reviews.jsonl"
+  },
+  "category_2_inventory_issue": "1998 Ad Tuendam Fidem amended c1371 n1 source/version inventory proposal remains pending central inventory reconciliation; no additional primary record counted yet.",
+  "status": "scoped_stage4_verified_pending_source_inventory_and_full_workspace_build"
+}
