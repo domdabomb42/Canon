@@ -1,0 +1,29 @@
+{
+  "worker": 1,
+  "primary_credit": 0,
+  "prior_commit": "f6d0901a75f153ade2db0a66749cf763273d26a9",
+  "receipt_ordinal": 274,
+  "checkpoint": 350,
+  "file_hashes": {
+    "review/audit/comprehensive-semantic/worker-1/assessments.jsonl": "0bda684b1dabdf3403a6b1151276472dddc45e2b8952d8b7c21d950d05f2d5a4",
+    "review/audit/comprehensive-semantic/worker-1/unresolved_triage.jsonl": "5c43fcd67e5e9d53d8e0d47295b1af75cc6467b5b8158030680e98f283bebc2b",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-mapping-check.json": "1dc9aa0e86ce27db9a8459e06d0527086eaf8840faebb3ff33d37cd5543060fc",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-mapping-check.lean": "561c9b959c85ea14e3e846f9fca6e2f66f7f9f76cba208fab89383c59afaf94b",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-mapping-check.log": "e141d4100c66913efe86a6e8957f1d15f9500dc4ff29d04f79d09d4915223429",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-mapping-report.md": "96ea3f95fb3e64e5f0f452267ed1d4ca2472f324baba5c0080c61b9dde9ea309",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-proof-inspection.json": "9216bc99ca94bf03924f7668ffa49ee64110174bcaee9be2e0be13b0227964df",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-proof-inspection.lean": "4a6e7074b2bbe992770870e154398e4dfc7d2d7fd3dfda4ffd32647f99f0baf0",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-proof-inspection.log": "4c6025f364031ac44aba2cca61b7ce32400325022f86a2686ceb652b82be9679"
+  },
+  "file_hashes_worktree": {
+    "review/audit/comprehensive-semantic/worker-1/assessments.jsonl": "10312a474011d12d8ba84afa68e2c82170e68f125d9387aa2437343c600d3ad7",
+    "review/audit/comprehensive-semantic/worker-1/unresolved_triage.jsonl": "e5f19758c2856494c5705789ed21230fd41a7f27de7806403ec6aed7d0b2f011",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-mapping-check.json": "b84b8f5ea67b4c1ddabf40faa4a455472497d51b358fde8bbf4851a08009225f",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-mapping-check.lean": "619cd8504dde76a36f149c76a3e41357d7daa4ceab424631b8709fc3fede0b30",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-mapping-check.log": "2f00a6990641353ca6903f5042a3f32068af9f7a2845f4c386a8fb622049e9b6",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-mapping-report.md": "17bba419a8278b151a4c3d2b0b390b567fb833b7542e29b369c3502e7145e09f",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-proof-inspection.json": "c9aa0750557ec9a21f69f5b2ac8b00e463b4a059a900a4654a6ba4545d44ed03",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-proof-inspection.lean": "0e55e59ea89ed08d9ed3e551f7330637e86f217dbf0dc58b37c1abe4f85a1b84",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-006-c158p2-proof-inspection.log": "5e07c8cb1ff88ee570ded16b1b994369a3f1ff69a74a409c65bfe1ed9a0ae456"
+  }
+}

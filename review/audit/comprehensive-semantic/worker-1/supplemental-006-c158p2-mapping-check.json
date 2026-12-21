@@ -1,0 +1,155 @@
+{
+  "worker": 1,
+  "batch": 6,
+  "primary_credit": 0,
+  "stable_id": "CIC:158:p2@reconciled",
+  "direct_lean_exit": 0,
+  "batch_source_mapping_names": 370,
+  "c158p2_mapping_names": 48,
+  "previous_mapping": "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election",
+  "active_replacement": "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election",
+  "additional_current_mapping": "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely",
+  "actual_dependencies": {
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryTimingAndConvocation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryBallotIntegrity": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryTallyAndRecord": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryElectionOutcome": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_designation_has_same_candidate_as_election": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_without_election_result_fails": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_two_votes_in_one_round": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_excluded_voter": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.no_accepted_insufficiency_finding_keeps_canon171_route_open": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.successful_election_after_exclusion_refutes_insufficiency_finding": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_invalid_vote": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.election_after_useful_deadline_blocks_ordinary_designation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.one_act_cannot_be_counted_in_two_rounds": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_college_identity_agrees": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.first_ballot_majority_with_observed_procedure_designates": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase": [],
+    "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule": [],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect": [
+      "propext"
+    ]
+  },
+  "unapproved_axiom_dependencies": {}
+}

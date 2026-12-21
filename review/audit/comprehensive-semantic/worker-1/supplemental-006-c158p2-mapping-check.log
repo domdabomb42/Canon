@@ -1,0 +1,1556 @@
+CanonLaw.Stage4.CanonicalOfficeProvision.Canon146AcquisitionPrerequisites
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.Canon146AcquisitionPrerequisites' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.CanonicalProvisionByCanon146
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.CanonicalProvisionByCanon146' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.CompletedRouteByCanon147
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.CompletedRouteByCanon147' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.ConstitutingOrdinance : Type
+'CanonLaw.Stage4.CanonicalOfficeProvision.ConstitutingOrdinance' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.IsOfficeByCanon145p1
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeConstitutionCase) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.IsOfficeByCanon145p1' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.OfficeConstitutionCase : Type
+'CanonLaw.Stage4.CanonicalOfficeProvision.OfficeConstitutionCase' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase : Type
+'CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormSource : Type
+'CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormSource' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.ProperOfficeObligationByCanon145p2
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase) (obligation : String) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.ProperOfficeObligationByCanon145p2' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.ProperOfficeRightByCanon145p2
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase) (right : String) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.ProperOfficeRightByCanon145p2' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents : Type
+'CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.competentProvisionAt
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents) (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.competentProvisionAt' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.noConfirmationRequired
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents) (elect : CanonLaw.Ontology.ActId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.noConfirmationRequired' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.occurredAt
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents) (act : CanonLaw.Ontology.ActId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.occurredAt' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.priorActAt
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents) (act : CanonLaw.Ontology.ActId)
+  (earlier completion : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.priorActAt' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.SourcePermittedByCanon145p2
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase)
+  (source : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormSource) : Prop
+'CanonLaw.Stage4.CanonicalOfficeProvision.SourcePermittedByCanon145p2' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.canon145_office_uses_existing_office_classification
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeConstitutionCase)
+  (office : CanonLaw.Stage4.CanonicalOfficeProvision.IsOfficeByCanon145p1 c) :
+  CanonLaw.Stage4.Offices.officeClassification c.office
+'CanonLaw.Stage4.CanonicalOfficeProvision.canon145_office_uses_existing_office_classification' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.completed_route_identifies_actual_provision_event
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents)
+  (completed : CanonLaw.Stage4.CanonicalOfficeProvision.CompletedRouteByCanon147 c) :
+  ∃ time, c.occurredAt c.provisionAct time ∧ time.tick ≤ c.assessment.tick
+'CanonLaw.Stage4.CanonicalOfficeProvision.completed_route_identifies_actual_provision_event' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.election_without_confirmation_and_acceptance_not_complete
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents)
+  (route : c.provision.route = CanonLaw.Stage4.Offices.ProvisionRoute.simpleElectionAndAcceptance)
+  (noAcceptance :
+    ∀ (elect : CanonLaw.Ontology.ActId),
+      ¬c.acceptance c.provisionAct elect c.provision.office.identity c.provision.candidate) :
+  ¬CanonLaw.Stage4.CanonicalOfficeProvision.CompletedRouteByCanon147 c
+'CanonLaw.Stage4.CanonicalOfficeProvision.election_without_confirmation_and_acceptance_not_complete' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.identified_simple_election_and_acceptance_completes_canon147_route
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents) (elect : CanonLaw.Ontology.ActId)
+  (electTime acceptTime : CanonLaw.Ontology.Instant)
+  (route : c.provision.route = CanonLaw.Stage4.Offices.ProvisionRoute.simpleElectionAndAcceptance)
+  (noConfirmation : c.noConfirmationRequired elect electTime)
+  (election : c.election elect c.provision.office.identity c.provision.candidate)
+  (acceptance : c.acceptance c.provisionAct elect c.provision.office.identity c.provision.candidate)
+  (actor :
+    c.facts.facts.participant c.provisionAct (CanonLaw.Ontology.SubjectId.physical c.provision.candidate)
+      CanonLaw.Ontology.ParticipantRole.actor)
+  (prior : c.priorActAt elect electTime acceptTime) (acceptAt : c.occurredAt c.provisionAct acceptTime)
+  (before : acceptTime.tick ≤ c.assessment.tick) : CanonLaw.Stage4.CanonicalOfficeProvision.CompletedRouteByCanon147 c
+'CanonLaw.Stage4.CanonicalOfficeProvision.identified_simple_election_and_acceptance_completes_canon147_route' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.no_canonical_route_no_canon146_acquisition_prerequisite
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents)
+  (noRoute : ¬CanonLaw.Stage4.CanonicalOfficeProvision.CompletedRouteByCanon147 c) :
+  ¬CanonLaw.Stage4.CanonicalOfficeProvision.Canon146AcquisitionPrerequisites c
+'CanonLaw.Stage4.CanonicalOfficeProvision.no_canonical_route_no_canon146_acquisition_prerequisite' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.no_identified_canonical_provision_blocks_canon146
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents)
+  (noProvision : ¬CanonLaw.Stage4.CanonicalOfficeProvision.CanonicalProvisionByCanon146 c) :
+  ¬CanonLaw.Stage4.CanonicalOfficeProvision.Canon146AcquisitionPrerequisites c
+'CanonLaw.Stage4.CanonicalOfficeProvision.no_identified_canonical_provision_blocks_canon146' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.stable_spiritual_function_from_identified_ordinance_is_office
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeConstitutionCase)
+  (source : CanonLaw.Stage4.CanonicalOfficeProvision.ConstitutingOrdinance)
+  (constituted : c.constitutes source c.office.identity) (stable : c.stableConstitution source c.office.identity)
+  (spiritual : c.spiritualPurposeOf c.office.identity) : CanonLaw.Stage4.CanonicalOfficeProvision.IsOfficeByCanon145p1 c
+'CanonLaw.Stage4.CanonicalOfficeProvision.stable_spiritual_function_from_identified_ordinance_is_office' does not depend on any axioms
+CanonLaw.Stage4.CanonicalOfficeProvision.unconnected_source_cannot_define_proper_office_right
+  (c : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormCase) (right : String)
+  (notPermitted :
+    ∀ (source : CanonLaw.Stage4.CanonicalOfficeProvision.OfficeNormSource),
+      c.definesRight source c.office.identity right →
+        ¬CanonLaw.Stage4.CanonicalOfficeProvision.SourcePermittedByCanon145p2 c source) :
+  ¬CanonLaw.Stage4.CanonicalOfficeProvision.ProperOfficeRightByCanon145p2 c right
+'CanonLaw.Stage4.CanonicalOfficeProvision.unconnected_source_cannot_define_proper_office_right' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ActualAdmissionByCanon169 (c : CanonLaw.Stage4.ElectionBasics.ElectionCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ElectionBasics.ActualAdmissionByCanon169' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.AllOverlookedPresent (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.AllOverlookedPresent' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.Canon168OneVote (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.Canon168OneVote' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.Canon169MemberAdmission (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.Canon169MemberAdmission' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.Canon171NoEvidentException (c : CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally) : Prop
+'CanonLaw.Stage4.ElectionBasics.Canon171NoEvidentException' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.Canon172CoercedChoice (c : CanonLaw.Stage4.ElectionBasics.VoteCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.Canon172CoercedChoice' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.Canon172ValidForm (c : CanonLaw.Stage4.ElectionBasics.VoteCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.Canon172ValidForm' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.CoercionCause : Type
+'CanonLaw.Stage4.ElectionBasics.CoercionCause' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.CoercionMethod : Type
+'CanonLaw.Stage4.ElectionBasics.CoercionMethod' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.DirectedChoice : Type
+'CanonLaw.Stage4.ElectionBasics.DirectedChoice' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.DirectedChoice.includes :
+  CanonLaw.Stage4.ElectionBasics.DirectedChoice → CanonLaw.Ontology.PhysicalPersonId → Prop
+'CanonLaw.Stage4.ElectionBasics.DirectedChoice.includes' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ElectionCase : Type
+'CanonLaw.Stage4.ElectionBasics.ElectionCase' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcludedAtActualCastByCanon171 (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (vote : CanonLaw.Ontology.ActId) : Prop
+'CanonLaw.Stage4.ElectionBasics.ExcludedAtActualCastByCanon171' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.decreed {c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts}
+  {p : CanonLaw.Ontology.PhysicalPersonId} {time : CanonLaw.Ontology.Instant} :
+  c.excommunicatedByDecree p time → CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.decreed' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.defected {c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts}
+  {p : CanonLaw.Ontology.PhysicalPersonId} {time : CanonLaw.Ontology.Instant} :
+  c.notoriousDefection p time → CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.defected' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.incapable {c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts}
+  {p : CanonLaw.Ontology.PhysicalPersonId} {time : CanonLaw.Ontology.Instant} :
+  ¬c.capableOfHumanAct p time → CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.incapable' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.noActiveVoice
+  {c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts} {p : CanonLaw.Ontology.PhysicalPersonId}
+  {time : CanonLaw.Ontology.Instant} :
+  ¬c.activeVoice p c.election.college c.election.event.id time →
+    CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.noActiveVoice' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.sentenced {c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts}
+  {p : CanonLaw.Ontology.PhysicalPersonId} {time : CanonLaw.Ontology.Instant} :
+  c.excommunicatedBySentence p time → CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.sentenced' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally : Type
+'CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.ExcommunicationInstrumentKind : Type
+'CanonLaw.Stage4.ElectionBasics.ExcommunicationInstrumentKind' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.ExcommunicationThroughCanon171n3
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) (kind : CanonLaw.Stage4.ElectionBasics.ExcommunicationInstrumentKind) : Prop
+'CanonLaw.Stage4.ElectionBasics.ExcommunicationThroughCanon171n3' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3 (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.InvalidByCanon169 (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon169' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.InvalidByCanon170 (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon170' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.InvalidByCanon171p2 (c : CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally) : Prop
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon171p2' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.InvalidByCanon172 (c : CanonLaw.Stage4.ElectionBasics.VoteCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon172' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.NullVoteByCanon171 (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (vote : CanonLaw.Ontology.ActId) : Prop
+'CanonLaw.Stage4.ElectionBasics.NullVoteByCanon171' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.RemainingWinnerVotesByCanon171 (c : CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally) :
+  Nat
+'CanonLaw.Stage4.ElectionBasics.RemainingWinnerVotesByCanon171' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.VoteCase : Type
+'CanonLaw.Stage4.ElectionBasics.VoteCase' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.VoteCase.absolute (c : CanonLaw.Stage4.ElectionBasics.VoteCase) : Prop
+'CanonLaw.Stage4.ElectionBasics.VoteCase.absolute' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.VoteCondition : Type
+'CanonLaw.Stage4.ElectionBasics.VoteCondition' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts : Type
+'CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedByDecree
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedByDecree' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedBySentence
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedBySentence' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.notoriousDefection
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.notoriousDefection' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.actual_ballot_cannot_be_omitted_from_own_name_roster
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (act : CanonLaw.Ontology.ActId) (event : CanonLaw.Ontology.EventId) (time : CanonLaw.Ontology.Instant)
+  (sameElection : c.ballotOfElection act c.event.id) (principal : c.ballotPrincipal act p)
+  (linked : c.facts.actEvent act = some event) (actual : c.facts.facts.eventOccurred event time) :
+  act ∈ c.ballotActsBy p
+'CanonLaw.Stage4.ElectionBasics.actual_ballot_cannot_be_omitted_from_own_name_roster' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.actual_impediment_invalidates_election (c : CanonLaw.Stage4.ElectionBasics.ElectionCase)
+  (impeded : c.freedomActuallyImpeded c.event.id) : CanonLaw.Stage4.ElectionBasics.InvalidByCanon170 c
+'CanonLaw.Stage4.ElectionBasics.actual_impediment_invalidates_election' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.admitted_nonmember_invalidates_under_canon169
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) (admitted : CanonLaw.Stage4.ElectionBasics.ActualAdmissionByCanon169 c p time)
+  (outsider : ¬c.memberAt p c.college time) : CanonLaw.Stage4.ElectionBasics.InvalidByCanon169 c
+'CanonLaw.Stage4.ElectionBasics.admitted_nonmember_invalidates_under_canon169' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.admitted_nonmember_violates_canon169 (c : CanonLaw.Stage4.ElectionBasics.ElectionCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (time : CanonLaw.Ontology.Instant)
+  (admitted : CanonLaw.Stage4.ElectionBasics.ActualAdmissionByCanon169 c p time)
+  (outsider : ¬c.memberAt p c.college time) : ¬CanonLaw.Stage4.ElectionBasics.Canon169MemberAdmission c
+'CanonLaw.Stage4.ElectionBasics.admitted_nonmember_violates_canon169' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.attendance_of_all_overlooked_prevents_canon166p3_invalidity
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase)
+  (allPresent : CanonLaw.Stage4.ElectionBasics.AllOverlookedPresent c) :
+  ¬CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3 c
+'CanonLaw.Stage4.ElectionBasics.attendance_of_all_overlooked_prevents_canon166p3_invalidity' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.canon172_form_excludes_its_invalidity_routes
+  (c : CanonLaw.Stage4.ElectionBasics.VoteCase) (valid : CanonLaw.Stage4.ElectionBasics.Canon172ValidForm c) :
+  ¬CanonLaw.Stage4.ElectionBasics.InvalidByCanon172 c
+'CanonLaw.Stage4.ElectionBasics.canon172_form_excludes_its_invalidity_routes' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.decreed_excommunicated_person_is_excluded_from_vote
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) (decree : c.excommunicatedByDecree p time) :
+  CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.decreed_excommunicated_person_is_excluded_from_vote' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.direct_or_indirect_coercion_invalidates_vote
+  (c : CanonLaw.Stage4.ElectionBasics.VoteCase) (coerced : CanonLaw.Stage4.ElectionBasics.Canon172CoercedChoice c) :
+  CanonLaw.Stage4.ElectionBasics.InvalidByCanon172 c
+'CanonLaw.Stage4.ElectionBasics.direct_or_indirect_coercion_invalidates_vote' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.distinct_own_name_ballots_in_one_scrutiny_violate_canon168
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (first second : CanonLaw.Ontology.ActId) (firstCast : first ∈ c.ballotActsBy p)
+  (secondCast : second ∈ c.ballotActsBy p) (distinct : first ≠ second)
+  (sameScrutiny : c.ballotScrutiny first = c.ballotScrutiny second) : ¬CanonLaw.Stage4.ElectionBasics.Canon168OneVote c
+'CanonLaw.Stage4.ElectionBasics.distinct_own_name_ballots_in_one_scrutiny_violate_canon168' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.effectiveConditionsUnder172 (c : CanonLaw.Stage4.ElectionBasics.VoteCase) :
+  List CanonLaw.Stage4.ElectionBasics.VoteCondition
+'CanonLaw.Stage4.ElectionBasics.effectiveConditionsUnder172' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.enough_votes_after_subtraction_precludes_canon171_exception
+  (c : CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally)
+  (enough : c.required ≤ CanonLaw.Stage4.ElectionBasics.RemainingWinnerVotesByCanon171 c) :
+  CanonLaw.Stage4.ElectionBasics.Canon171NoEvidentException c
+'CanonLaw.Stage4.ElectionBasics.enough_votes_after_subtraction_precludes_canon171_exception' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.exactly_one_third_cannot_trigger_canon166p3
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) (equal : c.electors = 3 * c.overlooked) :
+  ¬CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3 c
+'CanonLaw.Stage4.ElectionBasics.exactly_one_third_cannot_trigger_canon166p3' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.exactly_one_third_not_more_than_third (c : CanonLaw.Stage4.ElectionBasics.ElectionCase)
+  (equal : c.electors = 3 * c.overlooked) : ¬CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked c
+'CanonLaw.Stage4.ElectionBasics.exactly_one_third_not_more_than_third' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.excluded_voter_vote_null (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (vote : CanonLaw.Ontology.ActId) (cast : vote ∈ c.election.ballotActsBy p)
+  (event : CanonLaw.Ontology.EventId) (castTime admittedAt : CanonLaw.Ontology.Instant)
+  (linked : c.election.facts.actEvent vote = some event) (actual : c.election.facts.facts.eventOccurred event castTime)
+  (admitted : CanonLaw.Stage4.ElectionBasics.ActualAdmissionByCanon169 c.election p admittedAt)
+  (before : admittedAt.tick ≤ castTime.tick)
+  (excluded : CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p castTime) :
+  CanonLaw.Stage4.ElectionBasics.NullVoteByCanon171 c p vote
+'CanonLaw.Stage4.ElectionBasics.excluded_voter_vote_null' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.incapable_person_is_excluded_from_vote
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) (incapable : ¬c.capableOfHumanAct p time) :
+  CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.incapable_person_is_excluded_from_vote' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.member_only_admission_excludes_canon169_invalidity
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase)
+  (condition : CanonLaw.Stage4.ElectionBasics.Canon169MemberAdmission c) :
+  ¬CanonLaw.Stage4.ElectionBasics.InvalidByCanon169 c
+'CanonLaw.Stage4.ElectionBasics.member_only_admission_excludes_canon169_invalidity' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.missing_vote_formality_invalidates (c : CanonLaw.Stage4.ElectionBasics.VoteCase)
+  (unsecret : ¬c.secret ∨ ¬c.certain ∨ ¬c.absolute ∨ ¬c.determined) : CanonLaw.Stage4.ElectionBasics.InvalidByCanon172 c
+'CanonLaw.Stage4.ElectionBasics.missing_vote_formality_invalidates' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.more_than_third_absent_invalidates (c : CanonLaw.Stage4.ElectionBasics.ElectionCase)
+  (many : CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked c)
+  (someAbsent : ¬CanonLaw.Stage4.ElectionBasics.AllOverlookedPresent c) :
+  CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3 c
+'CanonLaw.Stage4.ElectionBasics.more_than_third_absent_invalidates' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.more_than_third_overlooked_and_some_absent_invalidates
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) (many : CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked c)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (overlooked : p ∈ c.overlookedRoster) (absent : ¬c.actuallyPresent p) :
+  CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3 c
+'CanonLaw.Stage4.ElectionBasics.more_than_third_overlooked_and_some_absent_invalidates' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.no_actual_impediment_no_canon170_invalidity
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) (free : ¬c.freedomActuallyImpeded c.event.id) :
+  ¬CanonLaw.Stage4.ElectionBasics.InvalidByCanon170 c
+'CanonLaw.Stage4.ElectionBasics.no_actual_impediment_no_canon170_invalidity' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.no_listed_ground_precludes_canon171_exclusion
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) (capable : c.capableOfHumanAct p time)
+  (voice : c.activeVoice p c.election.college c.election.event.id time)
+  (noSentence : ¬c.excommunicatedBySentence p time) (noDecree : ¬c.excommunicatedByDecree p time)
+  (noDefection : ¬c.notoriousDefection p time) : ¬CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.no_listed_ground_precludes_canon171_exclusion' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.notorious_defection_excludes_vote
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) (defection : c.notoriousDefection p time) :
+  CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.notorious_defection_excludes_vote' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.person_without_active_voice_is_excluded_from_vote
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) (absent : ¬c.activeVoice p c.election.college c.election.event.id time) :
+  CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.person_without_active_voice_is_excluded_from_vote' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.sentenced_excommunicated_person_is_excluded_from_vote
+  (c : CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (time : CanonLaw.Ontology.Instant) (sentence : c.excommunicatedBySentence p time) :
+  CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171 c p time
+'CanonLaw.Stage4.ElectionBasics.sentenced_excommunicated_person_is_excluded_from_vote' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.several_titles_do_not_change_one_vote_limit
+  (c : CanonLaw.Stage4.ElectionBasics.ElectionCase) (p : CanonLaw.Ontology.PhysicalPersonId) (a b : String)
+  (_firstTitle : c.titleConfersVote p a) (_secondTitle : c.titleConfersVote p b)
+  (compliant : CanonLaw.Stage4.ElectionBasics.Canon168OneVote c) (first second : CanonLaw.Ontology.ActId)
+  (firstCast : first ∈ c.ballotActsBy p) (secondCast : second ∈ c.ballotActsBy p)
+  (sameRound : c.ballotRound first = c.ballotRound second) : first = second
+'CanonLaw.Stage4.ElectionBasics.several_titles_do_not_change_one_vote_limit' does not depend on any axioms
+CanonLaw.Stage4.ElectionBasics.sound_evident_insufficiency_triggers_canon171_exception
+  (c : CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally) (null : c.nullBallots ≠ [])
+  (finding : c.evidentInsufficiencyFinding) :
+  CanonLaw.Stage4.ElectionBasics.InvalidByCanon171p2 c ∧
+    ¬CanonLaw.Stage4.ElectionBasics.Canon171NoEvidentException c ∧
+      CanonLaw.Stage4.ElectionBasics.RemainingWinnerVotesByCanon171 c < c.required
+'CanonLaw.Stage4.ElectionBasics.sound_evident_insufficiency_triggers_canon171_exception' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.two_ballots_violate_canon168 (c : CanonLaw.Stage4.ElectionBasics.ElectionCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (first second : CanonLaw.Ontology.ActId)
+  (two : c.ballotActsBy p = [first, second]) (sameRound : c.ballotRound first = c.ballotRound second) :
+  ¬CanonLaw.Stage4.ElectionBasics.Canon168OneVote c
+'CanonLaw.Stage4.ElectionBasics.two_ballots_violate_canon168' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionBasics.two_votes_in_distinct_rounds_respect_local_one_vote_rule
+  (first second : CanonLaw.Ontology.ActId) (round : CanonLaw.Ontology.ActId → Nat) (firstRound : round first = 1)
+  (secondRound : round second = 2) (a b : CanonLaw.Ontology.ActId) :
+  a ∈ [first, second] → b ∈ [first, second] → round a = round b → a = b
+'CanonLaw.Stage4.ElectionBasics.two_votes_in_distinct_rounds_respect_local_one_vote_rule' depends on axioms: [propext]
+CanonLaw.Stage4.ElectionConvocation.ActualCallToMemberByCanon166p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.ActualCallToMemberByCanon166p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ActualPermittedVoteByCanon167p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (act : CanonLaw.Ontology.ActId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.ActualPermittedVoteByCanon167p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ActualTellerByCanon167p2 (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase)
+  (teller : CanonLaw.Ontology.PhysicalPersonId) (atTime : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ElectionConvocation.ActualTellerByCanon167p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteByCanon167p2
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (ballot : CanonLaw.Ontology.ActId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteByCanon167p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteRequestByCanon167p2
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (request : CanonLaw.Ontology.ActId) (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteRequestByCanon167p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ConvocationCase : Type
+'CanonLaw.Stage4.ElectionConvocation.ConvocationCase' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ConvocationCase.plan (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) :
+  CanonLaw.Stage4.ElectionConvocation.ConvocationPlan
+'CanonLaw.Stage4.ElectionConvocation.ConvocationCase.plan' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ConvocationDutyByCanon166p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationPlan) (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.ConvocationDutyByCanon166p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ConvocationDutyFulfilledByCanon166p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) : Prop
+'CanonLaw.Stage4.ElectionConvocation.ConvocationDutyFulfilledByCanon166p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ConvocationPlan : Type
+'CanonLaw.Stage4.ElectionConvocation.ConvocationPlan' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.LegitimateConvocationForCanon167p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) : Prop
+'CanonLaw.Stage4.ElectionConvocation.LegitimateConvocationForCanon167p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.MeetsWrittenVoteDutyByCanon167p2
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) : Prop
+'CanonLaw.Stage4.ElectionConvocation.MeetsWrittenVoteDutyByCanon167p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.MustRescindByCanon166p2 (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.MustRescindByCanon166p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.OmittedAbsentByCanon166p2 (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.OmittedAbsentByCanon166p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.PersonalNoticePlaceValidByCanon166p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (event : CanonLaw.Ontology.EventId) (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.ElectionConvocation.PersonalNoticePlaceValidByCanon166p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.StatutoryVotePermissionByCanon167p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (mode : CanonLaw.Stage4.ElectionConvocation.VoteMode) : Prop
+'CanonLaw.Stage4.ElectionConvocation.StatutoryVotePermissionByCanon167p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.ValidAgainstOmissionByCanon166p2
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.ValidAgainstOmissionByCanon166p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.VoteMode : Type
+'CanonLaw.Stage4.ElectionConvocation.VoteMode' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.VoteModeExcludedByCanon167p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (mode : CanonLaw.Stage4.ElectionConvocation.VoteMode) : Prop
+'CanonLaw.Stage4.ElectionConvocation.VoteModeExcludedByCanon167p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.VoteModePermittedByCanon167p1
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (mode : CanonLaw.Stage4.ElectionConvocation.VoteMode) : Prop
+'CanonLaw.Stage4.ElectionConvocation.VoteModePermittedByCanon167p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.VoteRightByCanon167p1 (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.VoteRightByCanon167p1' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.WrittenVoteDutyByCanon167p2
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.ElectionConvocation.WrittenVoteDutyByCanon167p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.confirmation_does_not_remove_timely_rescission_duty
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (_confirmed : c.confirmed)
+  (validAgainstOmission : CanonLaw.Stage4.ElectionConvocation.ValidAgainstOmissionByCanon166p2 c p)
+  (proved : c.proofOfOversightAndAbsence p c.election.event.id)
+  (competent : c.competentToRescind c.competentRescindingAuthority c.election.event.id c.assessmentAt)
+  (recourse : CanonLaw.Stage4.ElectionConvocation.TimelyProvedRecourseByCanon166p2 c p) :
+  CanonLaw.Stage4.ElectionConvocation.MustRescindByCanon166p2 c p
+'CanonLaw.Stage4.ElectionConvocation.confirmation_does_not_remove_timely_rescission_duty' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.late_recourses_do_not_trigger_canon166p2
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (late :
+    ∀ (notice : CanonLaw.Ontology.EventId) (noticedAt : CanonLaw.Ontology.Instant) (act : CanonLaw.Ontology.ActId)
+      (transmission : CanonLaw.Ontology.EventId) (sent : CanonLaw.Ontology.Instant),
+      CanonLaw.Stage4.ElectionConvocation.FirstElectionNoticeByCanon166p2 c p notice noticedAt →
+        c.recourseBy act p c.election.event.id →
+          c.election.facts.facts.eventOccurred transmission sent →
+            c.recourseTransmitted transmission act →
+              (c.firstCountedMidnight noticedAt).tick + 3 * 24 * c.ticksPerHour ≤ sent.tick) :
+  ¬CanonLaw.Stage4.ElectionConvocation.MustRescindByCanon166p2 c p
+'CanonLaw.Stage4.ElectionConvocation.late_recourses_do_not_trigger_canon166p2' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.legitimate_call_and_presence_establish_vote_right
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (member : p ∈ c.election.electorRoster)
+  (called : CanonLaw.Stage4.ElectionConvocation.LegitimateConvocationForCanon167p1 c)
+  (present : c.election.actuallyPresent p) : CanonLaw.Stage4.ElectionConvocation.VoteRightByCanon167p1 c p
+'CanonLaw.Stage4.ElectionConvocation.legitimate_call_and_presence_establish_vote_right' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.member_not_called_violates_convocation_duty
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (member : c.memberAtPlanning p c.election.college c.planningTime)
+  (notCalled : ¬CanonLaw.Stage4.ElectionConvocation.ActualCallToMemberByCanon166p1 c p) :
+  ¬CanonLaw.Stage4.ElectionConvocation.ConvocationDutyFulfilledByCanon166p1 c
+'CanonLaw.Stage4.ElectionConvocation.member_not_called_violates_convocation_duty' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.omission_below_one_third_preserves_this_validity_route
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (omitted : CanonLaw.Stage4.ElectionConvocation.OmittedAbsentByCanon166p2 c p)
+  (limited : ¬CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked c.election) :
+  CanonLaw.Stage4.ElectionConvocation.ValidAgainstOmissionByCanon166p2 c p
+'CanonLaw.Stage4.ElectionConvocation.omission_below_one_third_preserves_this_validity_route' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.proxy_without_statutory_exception_is_excluded
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (noStatute :
+    ¬∃ version,
+        c.applicableVotingStatute version c.election.college c.election.event.id p
+          CanonLaw.Stage4.ElectionConvocation.VoteMode.proxy c.election.event.occurredAt) :
+  ¬CanonLaw.Stage4.ElectionConvocation.VoteModePermittedByCanon167p1 c p
+      CanonLaw.Stage4.ElectionConvocation.VoteMode.proxy
+'CanonLaw.Stage4.ElectionConvocation.proxy_without_statutory_exception_is_excluded' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.sick_elector_in_house_requires_teller_request
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (duty : CanonLaw.Stage4.ElectionConvocation.WrittenVoteDutyByCanon167p2 c p)
+  (compliant : CanonLaw.Stage4.ElectionConvocation.MeetsWrittenVoteDutyByCanon167p2 c) :
+  ∃ request time, CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteRequestByCanon167p2 c p request time
+'CanonLaw.Stage4.ElectionConvocation.sick_elector_in_house_requires_teller_request' does not depend on any axioms
+CanonLaw.Stage4.ElectionConvocation.valid_personal_notice_needs_identified_home_or_residence
+  (c : CanonLaw.Stage4.ElectionConvocation.ConvocationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (event : CanonLaw.Ontology.EventId) (time : CanonLaw.Ontology.Instant)
+  (noPlace :
+    ∀ (place : CanonLaw.Ontology.TerritoryId),
+      ¬c.domicileAt p place time ∧ ¬c.quasiDomicileAt p place time ∧ ¬c.residenceAt p place time) :
+  ¬CanonLaw.Stage4.ElectionConvocation.PersonalNoticePlaceValidByCanon166p1 c p event time
+'CanonLaw.Stage4.ElectionConvocation.valid_personal_notice_needs_identified_home_or_residence' does not depend on any axioms
+CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation
+  (c : CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase) : Prop
+'CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase : Type
+'CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection
+  (c : CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase) (t : CanonLaw.Ontology.Instant)
+  (outcome : CanonLaw.Stage4.ElectionAcceptance.Canon178Outcome) : Prop
+'CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase : Type
+'CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase : Type
+'CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2
+  (_c : CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase) : Prop
+'CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate
+  (c : CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase)
+  (actual : CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation c) :
+  CanonLaw.Stage4.CanonicalOfficeProvision.Canon146AcquisitionPrerequisites c.provision
+'CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office
+  (c : CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase) :
+  ¬CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2 c
+'CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect
+  (c : CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase)
+  (qualifies : c.independentlyQualifiesAsOfficeElection c.accepted.resultEvent c.accepted.office c.accepted.person)
+  (title : CanonLaw.Stage4.ElectionAcceptance.AcceptedElectionTitleByCanon178 c.accepted)
+  (review : c.accepted.confirmationSurveyComplete) (noConfirmation : ¬c.accepted.confirmationRequired) :
+  CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection c
+    c.accepted.acceptanceEvent.occurredAt CanonLaw.Stage4.ElectionAcceptance.Canon178Outcome.fullOffice
+'CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule : Type
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule' does not depend on any axioms
+CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase : Type
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule
+  (c : CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase) : Prop
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented
+  (c : CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase)
+  (other : CanonLaw.Ontology.PhysicalPersonId)
+  (selected : c.rule.select (List.map (fun choice => (choice.voter, choice.candidate)) c.recordedChoices) = some other)
+  (different : other ≠ c.presentation.candidate)
+  (requirements : CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeSelectionRequirements c) : False
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule
+  (c : CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase)
+  (requirements : CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeSelectionRequirements c) :
+  CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule c
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely
+  (c : CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase) : Prop
+'CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase : Type
+'CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase' does not depend on any axioms
+CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements
+  (c : CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase) : Prop
+'CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election
+  (c : CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase)
+  (valid : CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements c) :
+  c.exercise.actualResult c.exercise.actualElection c.exercise.transfer.office c.presentation.candidate
+    c.exercise.electedAt
+'CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate
+  (c : CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase)
+  (revoked : CanonLaw.Stage4.ElectionCompromise.CompromiseCeasedByCanon175 c.compromise) :
+  ¬CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements c
+'CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise
+  (c : CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase)
+  (allClerics : CanonLaw.Stage4.ElectionBasics.AllClericalBodyByCanon174p2 c.clericalCheck)
+  (p : CanonLaw.Ontology.PhysicalPersonId) (commissioned : p ∈ c.compromise.commissioners)
+  (unordained : ¬c.compromise.election.facts.facts.ordainedAt p c.exercise.electedAt) :
+  ¬CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements c
+'CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.OrdinaryBallotIntegrity
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) : Prop
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryBallotIntegrity' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) : Prop
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.OrdinaryElectionOutcome
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) : Prop
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryElectionOutcome' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase : Type
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.OrdinaryTallyAndRecord
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) : Prop
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryTallyAndRecord' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.OrdinaryTimingAndConvocation
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) : Prop
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryTimingAndConvocation' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.election_after_useful_deadline_blocks_ordinary_designation
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase)
+  (late : 90 * 24 * c.electionClock.ticksPerHour ≤ c.electionClock.counted c.selectionResultTime) :
+  ¬CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements c
+'CanonLaw.Stage4.GroupPresentationElection.election_after_useful_deadline_blocks_ordinary_designation' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.first_ballot_majority_with_observed_procedure_designates
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase)
+  (timing : CanonLaw.Stage4.GroupPresentationElection.OrdinaryTimingAndConvocation c)
+  (ballots : CanonLaw.Stage4.GroupPresentationElection.OrdinaryBallotIntegrity c)
+  (record : CanonLaw.Stage4.GroupPresentationElection.OrdinaryTallyAndRecord c)
+  (outcomeRule : CanonLaw.Stage4.ElectionProclamation.DefaultProclamationRuleByCanon176 c.proclamation)
+  (default : CanonLaw.Stage4.CollegialVoting.DefaultCanon119RuleApplies c.proclamation.election.meeting)
+  (quorum : CanonLaw.Stage4.CollegialVoting.QuorumByCanon119 c.proclamation.election.meeting)
+  (listed : c.presentation.candidate ∈ c.proclamation.election.candidates)
+  (majority :
+    CanonLaw.Stage4.CollegialVoting.HasAbsoluteMajority
+      (c.proclamation.election.first.votesFor c.presentation.candidate) c.proclamation.election.meeting.present.length)
+  (announced :
+    CanonLaw.Stage4.ElectionProclamation.ActualProclamationByCanon176 c.proclamation c.presentation.candidate) :
+  CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements c
+'CanonLaw.Stage4.GroupPresentationElection.first_ballot_majority_with_observed_procedure_designates' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.no_accepted_insufficiency_finding_keeps_canon171_route_open
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) (review : c.exclusionReview.evidenceReviewComplete)
+  (noFinding : ¬c.exclusionReview.evidentInsufficiencyFinding) :
+  CanonLaw.Stage4.ElectionBasics.Canon171NoEvidentException c.exclusionReview
+'CanonLaw.Stage4.GroupPresentationElection.no_accepted_insufficiency_finding_keeps_canon171_route_open' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.one_act_cannot_be_counted_in_two_rounds
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase)
+  (first second : CanonLaw.Ontology.PhysicalPersonId × CanonLaw.Ontology.PhysicalPersonId)
+  (inFirst : first ∈ c.proclamation.election.first.votes) (inSecond : second ∈ c.proclamation.election.second.votes)
+  (sameAct : c.ballotAct 1 first.fst = c.ballotAct 2 second.fst) : False
+'CanonLaw.Stage4.GroupPresentationElection.one_act_cannot_be_counted_in_two_rounds' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.ordinary_college_identity_agrees
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) :
+  c.convocation.election.college = c.proclamation.election.meeting.college
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_college_identity_agrees' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.ordinary_group_designation_has_same_candidate_as_election
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase)
+  (requirements : CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements c) :
+  CanonLaw.Stage4.CollegialVoting.ElectedByCanon119n1 c.proclamation.election c.response.elected
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_designation_has_same_candidate_as_election' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase)
+  (requirements : CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements c)
+  (actual : CanonLaw.Stage4.PresentationAndElectionTime.ActualPresentationByCanon158p1 c.presentation)
+  (toInstaller : c.presentation.presentedTo c.presentation.presentation c.presentation.installer)
+  (competent :
+    c.presentation.competentToInstitute c.presentation.installer c.presentation.office c.presentation.presentedAt)
+  (afterNotice : c.presentation.noticedAt.tick ≤ c.presentation.presentedAt.tick)
+  (review : c.presentation.alternateSurveyComplete)
+  (noAlternate : ¬CanonLaw.Stage4.PresentationAndElectionTime.HasAlternateDeadlineByCanon158p1 c.presentation)
+  (withinPresentationDeadline :
+    CanonLaw.Stage4.PresentationAndElectionTime.WithinDefaultUsefulPresentationPeriod c.presentation) :
+  CanonLaw.Stage4.PresentationAndElectionTime.TimelyByCanon158p1 c.presentation
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_excluded_voter
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) (null : c.exclusionReview.nullBallots ≠ [])
+  (finding : c.exclusionReview.evidentInsufficiencyFinding) :
+  ¬CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements c
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_excluded_voter' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_invalid_vote
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (act : CanonLaw.Ontology.ActId) (cast : act ∈ c.convocation.election.ballotActsBy p)
+  (invalid : CanonLaw.Stage4.ElectionBasics.InvalidByCanon172 (c.voteCase act)) :
+  ¬CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements c
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_invalid_vote' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_two_votes_in_one_round
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (first second : CanonLaw.Ontology.ActId) (two : c.convocation.election.ballotActsBy p = [first, second])
+  (sameRound : c.convocation.election.ballotRound first = c.convocation.election.ballotRound second) :
+  ¬CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements c
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_two_votes_in_one_round' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_without_election_result_fails
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase)
+  (noElection : ¬CanonLaw.Stage4.CollegialVoting.ElectedByCanon119n1 c.proclamation.election c.presentation.candidate) :
+  ¬CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements c
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_without_election_result_fails' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationElection.successful_election_after_exclusion_refutes_insufficiency_finding
+  (c : CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase)
+  (sufficient :
+    c.exclusionReview.required ≤ CanonLaw.Stage4.ElectionBasics.RemainingWinnerVotesByCanon171 c.exclusionReview) :
+  ¬c.exclusionReview.evidentInsufficiencyFinding
+'CanonLaw.Stage4.GroupPresentationElection.successful_election_after_exclusion_refutes_insufficiency_finding' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation : Type
+'CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute : Type
+'CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2
+  (c : CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase) : Prop
+'CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase : Type
+'CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2
+  (c : CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase) : Prop
+'CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2
+  (c : CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase) : Prop
+'CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection
+  (d : CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation) :
+  d.route.presentation.presentationFor d.route.presentation.presentation d.route.presentation.office
+      d.route.presentation.candidate ∧
+    ((∃ c,
+        d.route = CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute.ordinary c ∧
+          CanonLaw.Stage4.ElectionProclamation.ElectedByCanon176 c.proclamation c.presentation.candidate) ∨
+      (∃ c,
+          d.route = CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute.compromise c ∧
+            c.exercise.actualResult c.exercise.actualElection c.exercise.transfer.office c.presentation.candidate
+              c.exercise.electedAt) ∨
+        ∃ c,
+          d.route = CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute.contraryRule c ∧
+            CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule c)
+'CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection
+  (d : CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation) :
+  (∃ c,
+      d.route = CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute.ordinary c ∧
+        CanonLaw.Stage4.ElectionProclamation.ElectedByCanon176 c.proclamation c.presentation.candidate) ∨
+    (∃ c,
+        d.route = CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute.compromise c ∧
+          c.exercise.actualResult c.exercise.actualElection c.exercise.transfer.office c.presentation.candidate
+            c.exercise.electedAt) ∨
+      ∃ c,
+        d.route = CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute.contraryRule c ∧
+          CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule c
+'CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation
+  (c : CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase)
+  (designated : CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2 c) :
+  ∃ d, d ∈ c.designations ∧ d.route.body = c.body ∧ d.route.presentation = c.presentation
+'CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation' depends on axioms: [propext]
+CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance
+  (c : CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase)
+  (duty : CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2 c)
+  (none :
+    ∀ (d : CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation),
+      d ∈ c.designations → d.route.body ≠ c.body ∨ d.route.presentation ≠ c.presentation) :
+  ¬CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2 c
+'CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance' depends on axioms: [propext]
+CanonLaw.Stage4.OfficeAuthorityAndPossession.CompetentToProvideByCanon148
+  (c : CanonLaw.Stage4.OfficeAuthorityAndPossession.OfficeStructuralAuthority) : Prop
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.CompetentToProvideByCanon148' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.HasCanon148Exception
+  (c : CanonLaw.Stage4.OfficeAuthorityAndPossession.OfficeStructuralAuthority) : Prop
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.HasCanon148Exception' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.IllegitimatePossessionCase : Type
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.IllegitimatePossessionCase' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.MayConferDespitePossessionByCanon154
+  (c : CanonLaw.Stage4.OfficeAuthorityAndPossession.IllegitimatePossessionCase) : Prop
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.MayConferDespitePossessionByCanon154' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.OfficeStructuralAuthority : Type
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.OfficeStructuralAuthority' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.absent_declaration_mention_blocks_canon154_route
+  (c : CanonLaw.Stage4.OfficeAuthorityAndPossession.IllegitimatePossessionCase)
+  (notMentioned : ¬c.mentionsDeclaration c.conferralLetter c.declaration) :
+  ¬CanonLaw.Stage4.OfficeAuthorityAndPossession.MayConferDespitePossessionByCanon154 c
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.absent_declaration_mention_blocks_canon154_route' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.applicable_other_provision_blocks_canon148_default
+  (c : CanonLaw.Stage4.OfficeAuthorityAndPossession.OfficeStructuralAuthority)
+  (exception : CanonLaw.Stage4.OfficeAuthorityAndPossession.HasCanon148Exception c) :
+  ¬CanonLaw.Stage4.OfficeAuthorityAndPossession.CompetentToProvideByCanon148 c
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.applicable_other_provision_blocks_canon148_default' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.lawful_vacancy_and_documented_declaration_allow_conferral
+  (c : CanonLaw.Stage4.OfficeAuthorityAndPossession.IllegitimatePossessionCase)
+  (declaration : CanonLaw.Stage4.OfficeAuthorityAndPossession.PriorDeclarationByCanon154 c)
+  (letter :
+    c.letterOf c.conferralLetter c.proposedConferral c.provision.office.identity c.provision.candidate
+      c.provision.authority)
+  (mentioned : c.mentionsDeclaration c.conferralLetter c.declaration) :
+  CanonLaw.Stage4.OfficeAuthorityAndPossession.MayConferDespitePossessionByCanon154 c
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.lawful_vacancy_and_documented_declaration_allow_conferral' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.legal_vacancy_survives_illegitimate_factual_possession
+  (c : CanonLaw.Stage4.OfficeAuthorityAndPossession.IllegitimatePossessionCase) : c.provision.officeVacant
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.legal_vacancy_survives_illegitimate_factual_possession' does not depend on any axioms
+CanonLaw.Stage4.OfficeAuthorityAndPossession.structural_authority_without_exception_may_provide
+  (c : CanonLaw.Stage4.OfficeAuthorityAndPossession.OfficeStructuralAuthority)
+  (erect : c.mayErect c.provision.authority c.provision.office.identity c.assessment)
+  (change : c.mayChange c.provision.authority c.provision.office.identity c.assessment)
+  (suppress : c.maySuppress c.provision.authority c.provision.office.identity c.assessment)
+  (survey : c.exceptionSurveyComplete)
+  (noException : ¬CanonLaw.Stage4.OfficeAuthorityAndPossession.HasCanon148Exception c) :
+  CanonLaw.Stage4.OfficeAuthorityAndPossession.CompetentToProvideByCanon148 c
+'CanonLaw.Stage4.OfficeAuthorityAndPossession.structural_authority_without_exception_may_provide' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.AnticipatoryProvisionByCanon153p2
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase) : Prop
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.AnticipatoryProvisionByCanon153p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.EffectDayByCanon153p2
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase) (date : CanonLaw.Ontology.CalendarDate) :
+  Prop
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.EffectDayByCanon153p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.EffectTimeByCanon153p2
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase) (t : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.EffectTimeByCanon153p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.InvalidByCanon153p1
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase) : Prop
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.InvalidByCanon153p1' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.JointOfficeCase : Type
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.JointOfficeCase' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.JuridicEffectFromPromiseAloneByCanon153p3
+  (_c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.OfficePromiseCase) : Prop
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.JuridicEffectFromPromiseAloneByCanon153p3' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.OfficePromiseCase : Type
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.OfficePromiseCase' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.ProhibitedJointConferralByCanon152
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.JointOfficeCase) : Prop
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.ProhibitedJointConferralByCanon152' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.SixMonthsPriorDateByCanon153p2
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase) (expires : CanonLaw.Ontology.Instant) :
+  CanonLaw.Ontology.CalendarDate
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.SixMonthsPriorDateByCanon153p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyOfTermByCanon153p2
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase) (vacancy : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyOfTermByCanon153p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase : Type
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.actual_joint_fulfillability_excludes_canon152_conflict
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.JointOfficeCase)
+  (possible :
+    c.canFulfillTogether c.person (List.map CanonLaw.Stage4.Offices.OfficeDefinition.identity c.offices) c.assessment) :
+  ¬CanonLaw.Stage4.OfficeCompatibilityAndVacancy.ProhibitedJointConferralByCanon152 c
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.actual_joint_fulfillability_excludes_canon152_conflict' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.anticipatory_provision_has_no_effect_before_vacancy
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase) (t : CanonLaw.Ontology.Instant)
+  (early :
+    ∀ (vacancy : CanonLaw.Ontology.Instant),
+      CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyOfTermByCanon153p2 c vacancy → t.tick < vacancy.tick) :
+  ¬CanonLaw.Stage4.OfficeCompatibilityAndVacancy.EffectTimeByCanon153p2 c t
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.anticipatory_provision_has_no_effect_before_vacancy' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.declared_incompatibility_prohibits_joint_conferral
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.JointOfficeCase)
+  (first second : CanonLaw.Stage4.Offices.OfficeDefinition) (firstMember : first ∈ c.offices)
+  (secondMember : second ∈ c.offices) (incompatible : first.incompatibleWith second.identity) :
+  CanonLaw.Stage4.OfficeCompatibilityAndVacancy.ProhibitedJointConferralByCanon152 c
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.declared_incompatibility_prohibits_joint_conferral' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.later_vacancy_does_not_validate_nonvacant_provision
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase)
+  (occupied : ¬c.vacantByLawAt c.office c.providedAt) (complete : c.anticipatorySurveyComplete)
+  (noException : ¬CanonLaw.Stage4.OfficeCompatibilityAndVacancy.AnticipatoryProvisionByCanon153p2 c)
+  (_later : c.laterVacancyAt.isSome = true) : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.InvalidByCanon153p1 c
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.later_vacancy_does_not_validate_nonvacant_provision' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.permitted_anticipatory_provision_excludes_canon153p1_invalidity
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase)
+  (anticipatory : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.AnticipatoryProvisionByCanon153p2 c) :
+  ¬CanonLaw.Stage4.OfficeCompatibilityAndVacancy.InvalidByCanon153p1 c
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.permitted_anticipatory_provision_excludes_canon153p1_invalidity' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.promise_alone_has_no_juridic_effect
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.OfficePromiseCase) :
+  ¬CanonLaw.Stage4.OfficeCompatibilityAndVacancy.JuridicEffectFromPromiseAloneByCanon153p3 c
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.promise_alone_has_no_juridic_effect' does not depend on any axioms
+CanonLaw.Stage4.OfficeCompatibilityAndVacancy.provision_more_than_six_months_early_has_no_anticipatory_route
+  (c : CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase) (expires : CanonLaw.Ontology.Instant)
+  (fixed : c.legalFixedTermExpiresAt c.office c.incumbentTerm c.providedAt expires)
+  (tooEarly :
+    c.calendar.ordinalDay (c.dateAt c.providedAt) <
+      c.calendar.ordinalDay (CanonLaw.Stage4.OfficeCompatibilityAndVacancy.SixMonthsPriorDateByCanon153p2 c expires)) :
+  ¬CanonLaw.Stage4.OfficeCompatibilityAndVacancy.AnticipatoryProvisionByCanon153p2 c
+'CanonLaw.Stage4.OfficeCompatibilityAndVacancy.provision_more_than_six_months_early_has_no_anticipatory_route' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.ActualProvisionByCanon149 (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) :
+  Prop
+'CanonLaw.Stage4.OfficeSuitability.ActualProvisionByCanon149' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.ActualRescissionDecision (c : CanonLaw.Stage4.OfficeSuitability.RescissionCase) : Prop
+'CanonLaw.Stage4.OfficeSuitability.ActualRescissionDecision' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.AllRequiredQualitiesPresent (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) :
+  Prop
+'CanonLaw.Stage4.OfficeSuitability.AllRequiredQualitiesPresent' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.ApplicableQualityRequirement (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase)
+  (source : CanonLaw.Stage4.OfficeSuitability.QualitySource) (quality : String) : Prop
+'CanonLaw.Stage4.OfficeSuitability.ApplicableQualityRequirement' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.ExpressValidityDefect (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) : Prop
+'CanonLaw.Stage4.OfficeSuitability.ExpressValidityDefect' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.InvalidForExpressQualityDefectByCanon149p2
+  (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) : Prop
+'CanonLaw.Stage4.OfficeSuitability.InvalidForExpressQualityDefectByCanon149p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.InvalidForSimonyByCanon149p3 (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) :
+  Prop
+'CanonLaw.Stage4.OfficeSuitability.InvalidForSimonyByCanon149p3' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.NonexpressQualityDefect (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) : Prop
+'CanonLaw.Stage4.OfficeSuitability.NonexpressQualityDefect' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.PromotableByCanon149p1 (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) : Prop
+'CanonLaw.Stage4.OfficeSuitability.PromotableByCanon149p1' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.QualitySource : Type
+'CanonLaw.Stage4.OfficeSuitability.QualitySource' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.RescindableForNonexpressDefectByCanon149p2
+  (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) : Prop
+'CanonLaw.Stage4.OfficeSuitability.RescindableForNonexpressDefectByCanon149p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.RescissionCase : Type
+'CanonLaw.Stage4.OfficeSuitability.RescissionCase' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.RescissionRouteByCanon149p2 (c : CanonLaw.Stage4.OfficeSuitability.RescissionCase) :
+  Prop
+'CanonLaw.Stage4.OfficeSuitability.RescissionRouteByCanon149p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.SuitabilityCase : Type
+'CanonLaw.Stage4.OfficeSuitability.SuitabilityCase' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.ValidAgainstNonexpressQualityDefectByCanon149p2
+  (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) : Prop
+'CanonLaw.Stage4.OfficeSuitability.ValidAgainstNonexpressQualityDefectByCanon149p2' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.express_invalidity_and_nonexpress_rescission_routes_are_disjoint
+  (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase)
+  (invalid : CanonLaw.Stage4.OfficeSuitability.InvalidForExpressQualityDefectByCanon149p2 c) :
+  ¬CanonLaw.Stage4.OfficeSuitability.RescindableForNonexpressDefectByCanon149p2 c
+'CanonLaw.Stage4.OfficeSuitability.express_invalidity_and_nonexpress_rescission_routes_are_disjoint' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.missing_communion_blocks_promotion
+  (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase)
+  (notCommunion : ¬c.inChurchCommunion c.provision.candidate c.assessmentTime) :
+  ¬CanonLaw.Stage4.OfficeSuitability.PromotableByCanon149p1 c
+'CanonLaw.Stage4.OfficeSuitability.missing_communion_blocks_promotion' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.missing_expressly_validity_required_quality_invalidates
+  (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase) (source : CanonLaw.Stage4.OfficeSuitability.QualitySource)
+  (quality : String) (provision : CanonLaw.Stage4.OfficeSuitability.ActualProvisionByCanon149 c)
+  (required : CanonLaw.Stage4.OfficeSuitability.ApplicableQualityRequirement c source quality)
+  (express : c.expresslyRequiredForValidity source c.provision.office.identity quality)
+  (absent : ¬c.possessesQuality c.provision.candidate quality c.assessmentTime) :
+  CanonLaw.Stage4.OfficeSuitability.InvalidForExpressQualityDefectByCanon149p2 c
+'CanonLaw.Stage4.OfficeSuitability.missing_expressly_validity_required_quality_invalidates' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.nonexpress_defect_is_valid_against_this_defect_but_rescindable
+  (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase)
+  (actual : CanonLaw.Stage4.OfficeSuitability.ActualProvisionByCanon149 c)
+  (nonexpress : CanonLaw.Stage4.OfficeSuitability.NonexpressQualityDefect c) (survey : c.qualitySurveyComplete)
+  (validitySurvey : c.validityRequirementSurveyComplete)
+  (noExpress : ¬CanonLaw.Stage4.OfficeSuitability.ExpressValidityDefect c) :
+  CanonLaw.Stage4.OfficeSuitability.ValidAgainstNonexpressQualityDefectByCanon149p2 c ∧
+    CanonLaw.Stage4.OfficeSuitability.RescindableForNonexpressDefectByCanon149p2 c
+'CanonLaw.Stage4.OfficeSuitability.nonexpress_defect_is_valid_against_this_defect_but_rescindable' does not depend on any axioms
+CanonLaw.Stage4.OfficeSuitability.simoniacal_provision_invalid_independently_of_qualities
+  (c : CanonLaw.Stage4.OfficeSuitability.SuitabilityCase)
+  (actual : CanonLaw.Stage4.OfficeSuitability.ActualProvisionByCanon149 c)
+  (simony : c.simonyInProvision c.provisionAct c.provision.office.identity c.provision.candidate c.assessmentTime)
+  (_allQualities : CanonLaw.Stage4.OfficeSuitability.AllRequiredQualitiesPresent c) :
+  CanonLaw.Stage4.OfficeSuitability.InvalidForSimonyByCanon149p3 c
+'CanonLaw.Stage4.OfficeSuitability.simoniacal_provision_invalid_independently_of_qualities' does not depend on any axioms
+CanonLaw.Stage4.OrdinaryPowerContinuity.CeasedByCanon143p1
+  (c : CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerCase) : Prop
+'CanonLaw.Stage4.OrdinaryPowerContinuity.CeasedByCanon143p1' does not depend on any axioms
+CanonLaw.Stage4.OrdinaryPowerContinuity.DefaultSuspensionByCanon143p2
+  (c : CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerChallengeCase) : Prop
+'CanonLaw.Stage4.OrdinaryPowerContinuity.DefaultSuspensionByCanon143p2' does not depend on any axioms
+CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerCase : Type
+'CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerCase' does not depend on any axioms
+CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerChallengeCase : Type
+'CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerChallengeCase' does not depend on any axioms
+CanonLaw.Stage4.OrdinaryPowerContinuity.earlier_office_loss_does_not_end_later_ordinary_power
+  (c : CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerCase)
+  (earlier :
+    ∀ (event : CanonLaw.Ontology.EventId) (time : CanonLaw.Ontology.Instant),
+      c.facts.facts.eventOccurred event time →
+        c.actualLossOfOffice event c.holder c.office c.officeTenure → time.tick < c.commencedAt.tick) :
+  ¬CanonLaw.Stage4.OrdinaryPowerContinuity.CeasedByCanon143p1 c
+'CanonLaw.Stage4.OrdinaryPowerContinuity.earlier_office_loss_does_not_end_later_ordinary_power' does not depend on any axioms
+CanonLaw.Stage4.OrdinaryPowerContinuity.effective_loss_of_attached_office_ends_ordinary_power
+  (c : CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerCase)
+  (loss : CanonLaw.Stage4.OfficeContinuity.OfficeLossPublicityCase) (sameHolder : loss.holder = c.holder)
+  (sameOffice : loss.office = c.office)
+  (actual : c.actualLossOfOffice loss.loss.id loss.holder loss.office c.officeTenure)
+  (occurred : c.facts.facts.eventOccurred loss.loss.id loss.loss.occurredAt)
+  (afterCommencement : c.commencedAt.tick ≤ loss.loss.occurredAt.tick)
+  (before : loss.loss.occurredAt.tick ≤ c.assessment.tick) :
+  CanonLaw.Stage4.OrdinaryPowerContinuity.CeasedByCanon143p1 c
+'CanonLaw.Stage4.OrdinaryPowerContinuity.effective_loss_of_attached_office_ends_ordinary_power' does not depend on any axioms
+CanonLaw.Stage4.OrdinaryPowerContinuity.identified_exception_blocks_default_suspension
+  (c : CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerChallengeCase) (law : CanonLaw.Ontology.VersionId)
+  (applies : c.applicableException law c.challenge c.power.power c.power.assessment)
+  (exception : c.exceptsSuspension law c.challenge c.power.power) :
+  ¬CanonLaw.Stage4.OrdinaryPowerContinuity.DefaultSuspensionByCanon143p2 c
+'CanonLaw.Stage4.OrdinaryPowerContinuity.identified_exception_blocks_default_suspension' does not depend on any axioms
+CanonLaw.Stage4.OrdinaryPowerContinuity.legitimate_appeal_without_exception_suspends_ordinary_power
+  (c : CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerChallengeCase)
+  (legitimate : c.legitimate c.challenge c.challengeKind c.challenger)
+  (before : c.challengeEvent.occurredAt.tick ≤ c.power.assessment.tick)
+  (pending : c.challengeStillPending c.challenge c.power.assessment) (survey : c.surveyComplete)
+  (none : ¬CanonLaw.Stage4.OrdinaryPowerContinuity.SuspensionExceptionByCanon143p2 c) :
+  CanonLaw.Stage4.OrdinaryPowerContinuity.DefaultSuspensionByCanon143p2 c
+'CanonLaw.Stage4.OrdinaryPowerContinuity.legitimate_appeal_without_exception_suspends_ordinary_power' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualAcceptanceByCanon163
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase)
+  (p : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualAcceptanceByCanon163' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualCompletedElectionByCanon165
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) (event : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualCompletedElectionByCanon165' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualFirstTerminationNotice
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) (trigger notice : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualFirstTerminationNotice' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualFirstUnsuitabilityFinding
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualFirstUnsuitabilityFinding' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualFreeProvisionByCanon165
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualFreeProvisionByCanon165' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.ActualInstitutionByCanon163
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase)
+  (p : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualInstitutionByCanon163' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualPresentationByCanon158p1
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualPresentationByCanon158p1' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualRefusalByCanon159
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase) (act : CanonLaw.Ontology.ActId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualRefusalByCanon159' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualTerminationBeforeInstitution
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) (trigger : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualTerminationBeforeInstitution' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ActualUsefulPresentationTicks
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Nat
+'CanonLaw.Stage4.PresentationAndElectionTime.ActualUsefulPresentationTicks' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase : Type
+'CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ContraryRuleByCanon164
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) (canon : CanonLaw.CanonRef) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ContraryRuleByCanon164' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ContraryStatuteByCanon165
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ContraryStatuteByCanon165' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.DeadlineModel : Type
+'CanonLaw.Stage4.PresentationAndElectionTime.DeadlineModel' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.DeclinedWithinEightUsefulDays
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.DeclinedWithinEightUsefulDays' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionDeadlineDutyByCanon165
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionDeadlineDutyByCanon165' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionRuleByCanon164
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) (canon : CanonLaw.CanonRef) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionRuleByCanon164' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionRulesByCanon164
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionRulesByCanon164' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.EarlierUnsuitabilityReplacement
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.EarlierUnsuitabilityReplacement' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase : Type
+'CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ElectionOverdueByCanon165
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ElectionOverdueByCanon165' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.EligibleByCanon163
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase)
+  (p : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.EligibleByCanon163' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ExpressConsentByCanon159
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.ExpressConsentByCanon159' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.FirstReplacementByCanon161p1
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.FirstReplacementByCanon161p1' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.FollowingElectionPrescript (ref : CanonLaw.CanonRef) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.FollowingElectionPrescript' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.FreeProvisionDutyByCanon165
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.FreeProvisionDutyByCanon165' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.HasAlternateDeadlineByCanon158p1
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.HasAlternateDeadlineByCanon158p1' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.HasReplacementOverrideByCanon161p1
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.HasReplacementOverrideByCanon161p1' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase : Type
+'CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.InstallationDutyByCanon163
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.InstallationDutyByCanon163' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.InstallationDutyFulfilledByCanon163
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.InstallationDutyFulfilledByCanon163' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.InstitutionAlreadyOccurredBy
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.InstitutionAlreadyOccurredBy' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.PresentableByCanon159
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.PresentableByCanon159' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase : Type
+'CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.PresentationRightAndRecipientByCanon158p1
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.PresentationRightAndRecipientByCanon158p1' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.PresentationRightHolder : Type
+'CanonLaw.Stage4.PresentationAndElectionTime.PresentationRightHolder' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.PresentationTickOffsets
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : List Nat
+'CanonLaw.Stage4.PresentationAndElectionTime.PresentationTickOffsets' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.RefusalTimingReviewedByCanon159
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.RefusalTimingReviewedByCanon159' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.RenunciationOrDeathReplacementByCanon161p2
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.RenunciationOrDeathReplacementByCanon161p2' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase : Type
+'CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.SeveralSuitableByCanon163
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.SeveralSuitableByCanon163' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.SuitablePresentedByCanon163
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase)
+  (p : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.SuitablePresentedByCanon163' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.TimelyByCanon158p1
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.TimelyByCanon158p1' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.TimelyCompletedElectionByCanon165
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) (event : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.TimelyCompletedElectionByCanon165' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.WithinDefaultUsefulPresentationPeriod
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationAndElectionTime.WithinDefaultUsefulPresentationPeriod' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.consulted_candidate_without_refusal_after_period_is_presentable
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase)
+  (after : c.questionedAt.tick ≤ c.presentation.presentedAt.tick) (willingnessReview : c.willingnessSurveyComplete)
+  (notUnwilling :
+    ¬c.unwillingAtPresentation c.presentation.candidate c.presentation.presentation c.presentation.presentedAt)
+  (responseReview : c.responseSurveyComplete)
+  (timingReview : CanonLaw.Stage4.PresentationAndElectionTime.RefusalTimingReviewedByCanon159 c)
+  (none : ¬CanonLaw.Stage4.PresentationAndElectionTime.DeclinedWithinEightUsefulDays c)
+  (elapsed : c.responseClock.elapsedDays c.presentation.presentedAt 8) :
+  CanonLaw.Stage4.PresentationAndElectionTime.PresentableByCanon159 c
+'CanonLaw.Stage4.PresentationAndElectionTime.consulted_candidate_without_refusal_after_period_is_presentable' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.contrary_rule_blocks_only_its_own_default_canon
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) (canon : CanonLaw.CanonRef)
+  (other : CanonLaw.Stage4.PresentationAndElectionTime.ContraryRuleByCanon164 c canon) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionRuleByCanon164 c canon
+'CanonLaw.Stage4.PresentationAndElectionTime.contrary_rule_blocks_only_its_own_default_canon' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.contrary_statute_blocks_default_election_deadline
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase)
+  (other : CanonLaw.Stage4.PresentationAndElectionTime.ContraryStatuteByCanon165 c) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionDeadlineDutyByCanon165 c
+'CanonLaw.Stage4.PresentationAndElectionTime.contrary_statute_blocks_default_election_deadline' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.installing_unpresented_candidate_does_not_fulfill_canon163
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase)
+  (none :
+    ∀ (p : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase),
+      CanonLaw.Stage4.PresentationAndElectionTime.ActualInstitutionByCanon163 c p →
+        ¬CanonLaw.Stage4.PresentationAndElectionTime.SuitablePresentedByCanon163 c p) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.InstallationDutyFulfilledByCanon163 c
+'CanonLaw.Stage4.PresentationAndElectionTime.installing_unpresented_candidate_does_not_fulfill_canon163' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.late_replacement_after_unsuitability_is_unavailable
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase)
+  (late : 30 * 24 * c.findingClock.ticksPerHour ≤ c.findingClock.counted c.replacementAt)
+  (noOverride : ¬CanonLaw.Stage4.PresentationAndElectionTime.HasReplacementOverrideByCanon161p1 c) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.FirstReplacementByCanon161p1 c
+'CanonLaw.Stage4.PresentationAndElectionTime.late_replacement_after_unsuitability_is_unavailable' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.late_without_contrary_law_blocks_canon158_presentation
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase)
+  (late : 90 * 24 * c.ticksPerHour ≤ CanonLaw.Stage4.PresentationAndElectionTime.ActualUsefulPresentationTicks c)
+  (noOther : ¬CanonLaw.Stage4.PresentationAndElectionTime.HasAlternateDeadlineByCanon158p1 c) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.TimelyByCanon158p1 c
+'CanonLaw.Stage4.PresentationAndElectionTime.late_without_contrary_law_blocks_canon158_presentation' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.no_eligible_and_no_several_suitable_no_canon163_duty
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase)
+  (none :
+    ∀ (p : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase),
+      ¬CanonLaw.Stage4.PresentationAndElectionTime.EligibleByCanon163 c p)
+  (notSeveral : ¬CanonLaw.Stage4.PresentationAndElectionTime.SeveralSuitableByCanon163 c) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.InstallationDutyByCanon163 c
+'CanonLaw.Stage4.PresentationAndElectionTime.no_eligible_and_no_several_suitable_no_canon163_duty' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.renunciation_or_death_replacement_stays_within_notice_month
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase)
+  (replacement : CanonLaw.Stage4.PresentationAndElectionTime.RenunciationOrDeathReplacementByCanon161p2 c) :
+  ∃ trigger time notice noticedAt,
+    CanonLaw.Stage4.PresentationAndElectionTime.ActualTerminationBeforeInstitution c trigger time ∧
+      CanonLaw.Stage4.PresentationAndElectionTime.ActualFirstTerminationNotice c trigger notice noticedAt ∧
+        c.terminationClock.start = noticedAt ∧ c.terminationClock.withinDays c.replacementAt 30
+'CanonLaw.Stage4.PresentationAndElectionTime.renunciation_or_death_replacement_stays_within_notice_month' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.replacement_after_known_notice_month_is_unavailable
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase)
+  (late : 30 * 24 * c.terminationClock.ticksPerHour ≤ c.terminationClock.counted c.replacementAt) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.RenunciationOrDeathReplacementByCanon161p2 c
+'CanonLaw.Stage4.PresentationAndElectionTime.replacement_after_known_notice_month_is_unavailable' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.timely_election_blocks_default_canon165_takeover
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase) (event : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant)
+  (timely : CanonLaw.Stage4.PresentationAndElectionTime.TimelyCompletedElectionByCanon165 c event time) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.FreeProvisionDutyByCanon165 c
+'CanonLaw.Stage4.PresentationAndElectionTime.timely_election_blocks_default_canon165_takeover' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.timely_refusal_blocks_canon159_presentation
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase)
+  (declined : CanonLaw.Stage4.PresentationAndElectionTime.DeclinedWithinEightUsefulDays c) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.PresentableByCanon159 c
+'CanonLaw.Stage4.PresentationAndElectionTime.timely_refusal_blocks_canon159_presentation' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.unaware_or_unable_ticks_do_not_count
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase)
+  (unable :
+    ∀ (offset : Nat),
+      offset ∈ CanonLaw.Stage4.PresentationAndElectionTime.PresentationTickOffsets c →
+        ¬(c.awareOfRightAt c.rightHolder c.office { tick := c.firstCountedDay.tick + offset } ∧
+            c.ableToExerciseAt c.rightHolder c.office { tick := c.firstCountedDay.tick + offset })) :
+  CanonLaw.Stage4.PresentationAndElectionTime.ActualUsefulPresentationTicks c = 0
+'CanonLaw.Stage4.PresentationAndElectionTime.unaware_or_unable_ticks_do_not_count' depends on axioms: [propext]
+CanonLaw.Stage4.PresentationAndElectionTime.unwilling_candidate_cannot_be_presented
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase)
+  (unwilling :
+    c.unwillingAtPresentation c.presentation.candidate c.presentation.presentation c.presentation.presentedAt) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.PresentableByCanon159 c
+'CanonLaw.Stage4.PresentationAndElectionTime.unwilling_candidate_cannot_be_presented' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.willing_candidate_with_no_declination_is_presentable
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase)
+  (after : c.questionedAt.tick ≤ c.presentation.presentedAt.tick) (willingnessReview : c.willingnessSurveyComplete)
+  (notUnwilling :
+    ¬c.unwillingAtPresentation c.presentation.candidate c.presentation.presentation c.presentation.presentedAt)
+  (responseReview : c.responseSurveyComplete)
+  (timingReview : CanonLaw.Stage4.PresentationAndElectionTime.RefusalTimingReviewedByCanon159 c)
+  (none : ¬CanonLaw.Stage4.PresentationAndElectionTime.DeclinedWithinEightUsefulDays c)
+  (consent : CanonLaw.Stage4.PresentationAndElectionTime.ExpressConsentByCanon159 c) :
+  CanonLaw.Stage4.PresentationAndElectionTime.PresentableByCanon159 c
+'CanonLaw.Stage4.PresentationAndElectionTime.willing_candidate_with_no_declination_is_presentable' does not depend on any axioms
+CanonLaw.Stage4.PresentationAndElectionTime.wrong_installer_blocks_canon158_presentation
+  (c : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase)
+  (wrong : ¬c.presentedTo c.presentation c.installer) :
+  ¬CanonLaw.Stage4.PresentationAndElectionTime.TimelyByCanon158p1 c
+'CanonLaw.Stage4.PresentationAndElectionTime.wrong_installer_blocks_canon158_presentation' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.ActualUnsuitabilityFinding
+  (c : CanonLaw.Stage4.PresentationFailure.PresentationHistory)
+  (p : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase) : Prop
+'CanonLaw.Stage4.PresentationFailure.ActualUnsuitabilityFinding' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.FreeProvisionAfterPresentationLoss : Type
+'CanonLaw.Stage4.PresentationFailure.FreeProvisionAfterPresentationLoss' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.FreeProvisionByCanon162
+  (c : CanonLaw.Stage4.PresentationFailure.FreeProvisionAfterPresentationLoss) : Prop
+'CanonLaw.Stage4.PresentationFailure.FreeProvisionByCanon162' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.FreeProvisionPermissionByCanon162
+  (c : CanonLaw.Stage4.PresentationFailure.FreeProvisionAfterPresentationLoss) : Prop
+'CanonLaw.Stage4.PresentationFailure.FreeProvisionPermissionByCanon162' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.InitialPresentationDeadlineElapsed
+  (c : CanonLaw.Stage4.PresentationFailure.PresentationHistory) : Prop
+'CanonLaw.Stage4.PresentationFailure.InitialPresentationDeadlineElapsed' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.NoTimelyPresentationByCanon162
+  (c : CanonLaw.Stage4.PresentationFailure.PresentationHistory) : Prop
+'CanonLaw.Stage4.PresentationFailure.NoTimelyPresentationByCanon162' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.PresentationHistory : Type
+'CanonLaw.Stage4.PresentationFailure.PresentationHistory' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.PresentationRightLostByCanon162
+  (c : CanonLaw.Stage4.PresentationFailure.PresentationHistory) : Prop
+'CanonLaw.Stage4.PresentationFailure.PresentationRightLostByCanon162' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.ProperOrdinaryAssentByCanon162
+  (c : CanonLaw.Stage4.PresentationFailure.FreeProvisionAfterPresentationLoss) : Prop
+'CanonLaw.Stage4.PresentationFailure.ProperOrdinaryAssentByCanon162' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.ReplacementDeadlineElapsed
+  (c : CanonLaw.Stage4.PresentationFailure.PresentationHistory) :
+  CanonLaw.Stage4.PresentationFailure.ReplacementWindow → Prop
+'CanonLaw.Stage4.PresentationFailure.ReplacementDeadlineElapsed' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.ReplacementSatisfiesWindow
+  (r : CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase) :
+  CanonLaw.Stage4.PresentationFailure.ReplacementWindow → Prop
+'CanonLaw.Stage4.PresentationFailure.ReplacementSatisfiesWindow' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.ReplacementWindow : Type
+'CanonLaw.Stage4.PresentationFailure.ReplacementWindow' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.ReplacementWindow.caseData :
+  CanonLaw.Stage4.PresentationFailure.ReplacementWindow → CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase
+'CanonLaw.Stage4.PresentationFailure.ReplacementWindow.caseData' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.ReplacementWindow.triggerEstablished :
+  CanonLaw.Stage4.PresentationFailure.ReplacementWindow → Prop
+'CanonLaw.Stage4.PresentationFailure.ReplacementWindow.triggerEstablished' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.TwiceUnsuitableByCanon162
+  (c : CanonLaw.Stage4.PresentationFailure.PresentationHistory) : Prop
+'CanonLaw.Stage4.PresentationFailure.TwiceUnsuitableByCanon162' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.missing_ordinary_assent_blocks_free_provision
+  (c : CanonLaw.Stage4.PresentationFailure.FreeProvisionAfterPresentationLoss)
+  (noAssent : ¬CanonLaw.Stage4.PresentationFailure.ProperOrdinaryAssentByCanon162 c) :
+  ¬CanonLaw.Stage4.PresentationFailure.FreeProvisionPermissionByCanon162 c
+'CanonLaw.Stage4.PresentationFailure.missing_ordinary_assent_blocks_free_provision' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.two_distinct_unsuitable_presentations_lose_right
+  (c : CanonLaw.Stage4.PresentationFailure.PresentationHistory)
+  (twice : CanonLaw.Stage4.PresentationFailure.TwiceUnsuitableByCanon162 c) :
+  CanonLaw.Stage4.PresentationFailure.PresentationRightLostByCanon162 c
+'CanonLaw.Stage4.PresentationFailure.two_distinct_unsuitable_presentations_lose_right' does not depend on any axioms
+CanonLaw.Stage4.PresentationFailure.unlisted_timely_presentation_refutes_completed_history
+  (c : CanonLaw.Stage4.PresentationFailure.PresentationHistory) (act : CanonLaw.Ontology.ActId)
+  (time : CanonLaw.Ontology.Instant) (presented : c.presentedFor act c.holder c.office c.vacancyNotice time)
+  (before : time.tick ≤ c.assessment.tick)
+  (unlisted :
+    ∀ (p : CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase), p ∈ c.presentations → p.presentation ≠ act) :
+  False
+'CanonLaw.Stage4.PresentationFailure.unlisted_timely_presentation_refutes_completed_history' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.ActualProvisionByCanon151 (c : CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy)
+  (byTime : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.ActualProvisionByCanon151' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred (c : CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy)
+  (time : CanonLaw.Ontology.Instant) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Canon151Duty (c : CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon151Duty' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied (c : CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Canon156Duty (c : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon156Duty' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Canon156DutySatisfied (m : CanonLaw.Stage4.SimpleOfficeNorms.WritingModel)
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon156DutySatisfied' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase) :
+  Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.CollectiveMemberPresentation (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase)
+  (p : CanonLaw.Ontology.PhysicalPersonId) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.CollectiveMemberPresentation' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon150 (c : CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon150' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.PresentationTiming : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.PresentationTiming' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.Presenter : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.Presenter' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.SelfPresentation (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.SelfPresentation' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.WritingModel : Type
+'CanonLaw.Stage4.SimpleOfficeNorms.WritingModel' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.bishop_default_and_other_grounds_support_provision
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase)
+  (competence : CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence c) (vacant : c.provision.officeVacant)
+  (suitable : c.provision.candidateSuitable) (communion : c.provision.candidateInCommunion)
+  (completed : c.provision.routeCompleted) :
+  CanonLaw.Stage4.Offices.provisionGround (CanonLaw.Stage4.SimpleOfficeNorms.provisionWithCanon157Authority c)
+'CanonLaw.Stage4.SimpleOfficeNorms.bishop_default_and_other_grounds_support_provision' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon150_excludes_unordained (c : CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase)
+  (actual : CanonLaw.Stage4.SimpleOfficeNorms.ActualConferralByCanon150 c)
+  (care : c.fullCareOfSouls c.provision.office.identity c.instant)
+  (requires : c.priestlyExerciseRequiredForCare c.provision.office.identity c.instant)
+  (notPriest : ¬c.priestAt c.provision.candidate c.instant) : CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon150 c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon150_excludes_unordained' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon150_invalidation_requires_both_office_conditions
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase) (h : CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon150 c) :
+  c.fullCareOfSouls c.provision.office.identity c.instant ∧
+    c.priestlyExerciseRequiredForCare c.provision.office.identity c.instant
+'CanonLaw.Stage4.SimpleOfficeNorms.canon150_invalidation_requires_both_office_conditions' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon150_no_invalidation_for_priest
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase) (priest : c.priestAt c.provision.candidate c.instant) :
+  ¬CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon150 c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon150_no_invalidation_for_priest' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon151_at_first_feasible_instant_not_delayed
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy) (first : CanonLaw.Ontology.Instant)
+  (provided : CanonLaw.Stage4.SimpleOfficeNorms.ActualProvisionByCanon151 c first) :
+  ¬CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred c first
+'CanonLaw.Stage4.SimpleOfficeNorms.canon151_at_first_feasible_instant_not_delayed' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon151_grave_cause_satisfies_this_condition
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy) (survey : c.deferralSurveyComplete)
+  (cause :
+    ∀ (time : CanonLaw.Ontology.Instant),
+      CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred c time →
+        c.graveCauseJustifiesDelay c.authority c.office c.vacancy.id time) :
+  CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon151_grave_cause_satisfies_this_condition' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon151_no_delay_satisfies_this_condition
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy) (survey : c.deferralSurveyComplete)
+  (timely : ∀ (time : CanonLaw.Ontology.Instant), ¬CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred c time) :
+  CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon151_no_delay_satisfies_this_condition' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon151_unjustified_delay_violates_duty
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy) (time : CanonLaw.Ontology.Instant)
+  (care : CanonLaw.Stage4.SimpleOfficeNorms.Canon151Duty c)
+  (delay : CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred c time)
+  (noCause : ¬c.graveCauseJustifiesDelay c.authority c.office c.vacancy.id time) :
+  ¬CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon151_unjustified_delay_violates_duty' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon156Written (m : CanonLaw.Stage4.SimpleOfficeNorms.WritingModel)
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.canon156Written' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon160_college_may_present_member
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase) (college : CanonLaw.Ontology.InstitutionId)
+  (presenter : c.presenter = CanonLaw.Stage4.SimpleOfficeNorms.Presenter.group college)
+  (selfActIsCollective :
+    ∀ (p : CanonLaw.Ontology.PhysicalPersonId),
+      p ∈ c.nominees →
+        c.nominationActor p = CanonLaw.Ontology.SubjectId.physical p →
+          CanonLaw.Stage4.SimpleOfficeNorms.CollectiveMemberPresentation c p)
+  (authorized :
+    ∀ (p : CanonLaw.Ontology.PhysicalPersonId),
+      p ∈ c.nominees →
+        c.presenterAuthorized (c.nominationAct p) (c.nominationActor p) c.presenter c.office c.vacancy
+          (c.nominationAt p))
+  (right : CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate c) (nonempty : c.nominees ≠ []) :
+  CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_college_may_present_member' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon160_many_candidates_same_right
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase)
+  (right : CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate c) (nonempty : c.nominees ≠ []) :
+  CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_many_candidates_same_right' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon160_physical_holder_cannot_nominate_self
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase) (p : CanonLaw.Ontology.PhysicalPersonId)
+  (presenter : c.presenter = CanonLaw.Stage4.SimpleOfficeNorms.Presenter.physical p) (listed : p ∈ c.nominees) :
+  ¬CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_physical_holder_cannot_nominate_self' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon160_self_presentation_forbidden
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase)
+  (self : CanonLaw.Stage4.SimpleOfficeNorms.SelfPresentation c) :
+  ¬CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed c
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_self_presentation_forbidden' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.canon160_timing_independent (c : CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase)
+  (right : CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate c) (nonempty : c.nominees ≠ []) :
+  CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed
+      { office := c.office, vacancy := c.vacancy, presenter := c.presenter, nominees := c.nominees,
+        distinctNominees := ⋯, timing := CanonLaw.Stage4.SimpleOfficeNorms.PresentationTiming.simultaneous,
+        nominationAt := c.nominationAt, nominationAct := c.nominationAct, nominationActor := c.nominationActor,
+        presenterAuthorized := c.presenterAuthorized, collectivePresenter := c.collectivePresenter,
+        designatedByCollective := c.designatedByCollective, hasRight := c.hasRight,
+        isCollegeOrGroup := c.isCollegeOrGroup, isMember := c.isMember } ∧
+    CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed
+      { office := c.office, vacancy := c.vacancy, presenter := c.presenter, nominees := c.nominees,
+        distinctNominees := ⋯, timing := CanonLaw.Stage4.SimpleOfficeNorms.PresentationTiming.successive,
+        nominationAt := c.nominationAt, nominationAct := c.nominationAct, nominationActor := c.nominationActor,
+        presenterAuthorized := c.presenterAuthorized, collectivePresenter := c.collectivePresenter,
+        designatedByCollective := c.designatedByCollective, hasRight := c.hasRight,
+        isCollegeOrGroup := c.isCollegeOrGroup, isMember := c.isMember }
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_timing_independent' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.completed_provision_without_matching_writing_violates_canon156
+  (m : CanonLaw.Stage4.SimpleOfficeNorms.WritingModel) (c : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase)
+  (completed : CanonLaw.Stage4.SimpleOfficeNorms.Canon156Duty c)
+  (unrelated :
+    ∀ (w : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting),
+      m.recorded w → ¬CanonLaw.Stage4.SimpleOfficeNorms.recordsProvision w c) :
+  ¬CanonLaw.Stage4.SimpleOfficeNorms.Canon156DutySatisfied m c
+'CanonLaw.Stage4.SimpleOfficeNorms.completed_provision_without_matching_writing_violates_canon156' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_default
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase)
+  (contrary : CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157 c) :
+  ¬CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence c
+'CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_default' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_provision_route
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase)
+  (contrary : CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157 c) :
+  ¬CanonLaw.Stage4.Offices.provisionGround (CanonLaw.Stage4.SimpleOfficeNorms.provisionWithCanon157Authority c)
+'CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_provision_route' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.matching_writing_satisfies_canon156
+  (m : CanonLaw.Stage4.SimpleOfficeNorms.WritingModel) (c : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase)
+  (w : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting) (recorded : m.recorded w)
+  (same : CanonLaw.Stage4.SimpleOfficeNorms.recordsProvision w c) :
+  CanonLaw.Stage4.SimpleOfficeNorms.Canon156DutySatisfied m c
+'CanonLaw.Stage4.SimpleOfficeNorms.matching_writing_satisfies_canon156' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.outside_particular_church_blocks_canon157_default
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase)
+  (outside : ¬c.officeInChurch c.provision.office.identity c.church c.instant) :
+  ¬CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence c
+'CanonLaw.Stage4.SimpleOfficeNorms.outside_particular_church_blocks_canon157_default' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.own_church_bishop_can_freely_confer
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase)
+  (route : c.provision.route = CanonLaw.Stage4.Offices.ProvisionRoute.freeConferral)
+  (bishop : c.diocesanBishopOf c.provision.authority c.church c.instant)
+  (located : c.officeInChurch c.provision.office.identity c.church c.instant) (survey : c.exceptionSurveyComplete)
+  (noException : ¬CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157 c) :
+  CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence c
+'CanonLaw.Stage4.SimpleOfficeNorms.own_church_bishop_can_freely_confer' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.provisionWithCanon157Authority
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase) : CanonLaw.Stage4.Offices.OfficeProvision
+'CanonLaw.Stage4.SimpleOfficeNorms.provisionWithCanon157Authority' does not depend on any axioms
+CanonLaw.Stage4.SimpleOfficeNorms.recordsProvision (w : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting)
+  (c : CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase) : Prop
+'CanonLaw.Stage4.SimpleOfficeNorms.recordsProvision' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.NoDerivativePowerByCanon155 {S : Type}
+  (c : CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase S) : Prop
+'CanonLaw.Stage4.SubstitutedOfficeProvision.NoDerivativePowerByCanon155' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.QualifiedSubstitution {S : Type}
+  (c : CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase S) : Prop
+'CanonLaw.Stage4.SubstitutedOfficeProvision.QualifiedSubstitution' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.StatusAfterSubstitutedProvision {S : Type}
+  (c : CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase S) (claim : S) : Prop
+'CanonLaw.Stage4.SubstitutedOfficeProvision.StatusAfterSubstitutedProvision' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase (StatusClaim : Type) : Type
+'CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.no_completed_provision_no_canon155_status {S : Type}
+  (c : CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase S) (claim : S)
+  (incomplete : ¬CanonLaw.Stage4.SubstitutedOfficeProvision.ActualSubstitutedConferral c) :
+  ¬CanonLaw.Stage4.SubstitutedOfficeProvision.StatusAfterSubstitutedProvision c claim
+'CanonLaw.Stage4.SubstitutedOfficeProvision.no_completed_provision_no_canon155_status' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.substitute_does_not_gain_power_from_this_conferral {S : Type}
+  (c : CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase S)
+  (substituted : CanonLaw.Stage4.SubstitutedOfficeProvision.ActualSubstitutedConferral c) :
+  CanonLaw.Stage4.SubstitutedOfficeProvision.NoDerivativePowerByCanon155 c
+'CanonLaw.Stage4.SubstitutedOfficeProvision.substitute_does_not_gain_power_from_this_conferral' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_appointee_receives_ordinary_status {S : Type}
+  (c : CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase S) (claim : S)
+  (substituted : CanonLaw.Stage4.SubstitutedOfficeProvision.ActualSubstitutedConferral c)
+  (ordinary : c.ordinaryStatus c.provision.candidate c.provision.office.identity c.conferralTime claim) :
+  CanonLaw.Stage4.SubstitutedOfficeProvision.StatusAfterSubstitutedProvision c claim
+'CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_appointee_receives_ordinary_status' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_status_matches_ordinary_status {S : Type}
+  (c : CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase S) (claim : S)
+  (actual : CanonLaw.Stage4.SubstitutedOfficeProvision.ActualSubstitutedConferral c) :
+  CanonLaw.Stage4.SubstitutedOfficeProvision.StatusAfterSubstitutedProvision c claim ↔
+    c.ordinaryStatus c.provision.candidate c.provision.office.identity c.conferralTime claim
+'CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_status_matches_ordinary_status' does not depend on any axioms
+CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_status_requires_completed_provision {S : Type}
+  (c : CanonLaw.Stage4.SubstitutedOfficeProvision.SubstitutedProvisionCase S) (claim : S)
+  (status : CanonLaw.Stage4.SubstitutedOfficeProvision.StatusAfterSubstitutedProvision c claim) :
+  CanonLaw.Stage4.SubstitutedOfficeProvision.ActualSubstitutedConferral c
+'CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_status_requires_completed_provision' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.CommonErrorByCanon144 (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase)
+  (question : CanonLaw.Stage4.SuppliedExecutivePower.SupplyQuestionId)
+  (kind : CanonLaw.Stage4.SuppliedExecutivePower.ErrorKind) : Prop
+'CanonLaw.Stage4.SuppliedExecutivePower.CommonErrorByCanon144' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.CommonErrorReading : Type
+'CanonLaw.Stage4.SuppliedExecutivePower.CommonErrorReading' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.ExecutivePowerSuppliedByCanon144p1
+  (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase) (_forum : CanonLaw.Stage4.SuppliedExecutivePower.Forum) : Prop
+'CanonLaw.Stage4.SuppliedExecutivePower.ExecutivePowerSuppliedByCanon144p1' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.Faculty : Type
+'CanonLaw.Stage4.SuppliedExecutivePower.Faculty' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.FacultySuppliedByCanon144p2
+  (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase) (_forum : CanonLaw.Stage4.SuppliedExecutivePower.Forum)
+  (faculty : CanonLaw.Stage4.SuppliedExecutivePower.Faculty) : Prop
+'CanonLaw.Stage4.SuppliedExecutivePower.FacultySuppliedByCanon144p2' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.PositiveProbableDoubtByCanon144
+  (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase)
+  (question : CanonLaw.Stage4.SuppliedExecutivePower.SupplyQuestionId)
+  (kind : CanonLaw.Stage4.SuppliedExecutivePower.ErrorKind) : Prop
+'CanonLaw.Stage4.SuppliedExecutivePower.PositiveProbableDoubtByCanon144' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase : Type
+'CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.SupplyGroundByCanon144 (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase) :
+  Prop
+'CanonLaw.Stage4.SuppliedExecutivePower.SupplyGroundByCanon144' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.SupplyQuestionId : Type
+'CanonLaw.Stage4.SuppliedExecutivePower.SupplyQuestionId' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.SupplyTarget : Type
+'CanonLaw.Stage4.SuppliedExecutivePower.SupplyTarget' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.canon966_faculty_uses_same_supply_ground
+  (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase) (forum : CanonLaw.Stage4.SuppliedExecutivePower.Forum)
+  (target :
+    c.target =
+      CanonLaw.Stage4.SuppliedExecutivePower.SupplyTarget.specifiedFaculty
+        CanonLaw.Stage4.SuppliedExecutivePower.Faculty.canon966)
+  (ground : CanonLaw.Stage4.SuppliedExecutivePower.SupplyGroundByCanon144 c) :
+  CanonLaw.Stage4.SuppliedExecutivePower.FacultySuppliedByCanon144p2 c forum
+    CanonLaw.Stage4.SuppliedExecutivePower.Faculty.canon966
+'CanonLaw.Stage4.SuppliedExecutivePower.canon966_faculty_uses_same_supply_ground' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.different_faculty_not_supplied_by_this_case
+  (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase) (forum : CanonLaw.Stage4.SuppliedExecutivePower.Forum)
+  (faculty : CanonLaw.Stage4.SuppliedExecutivePower.Faculty)
+  (different : c.target ≠ CanonLaw.Stage4.SuppliedExecutivePower.SupplyTarget.specifiedFaculty faculty) :
+  ¬CanonLaw.Stage4.SuppliedExecutivePower.FacultySuppliedByCanon144p2 c forum faculty
+'CanonLaw.Stage4.SuppliedExecutivePower.different_faculty_not_supplied_by_this_case' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.factual_common_error_supplies_both_forums
+  (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase)
+  (question : CanonLaw.Stage4.SuppliedExecutivePower.SupplyQuestionId)
+  (executive : c.target = CanonLaw.Stage4.SuppliedExecutivePower.SupplyTarget.executivePower)
+  (error :
+    CanonLaw.Stage4.SuppliedExecutivePower.CommonErrorByCanon144 c question
+      CanonLaw.Stage4.SuppliedExecutivePower.ErrorKind.fact) :
+  CanonLaw.Stage4.SuppliedExecutivePower.ExecutivePowerSuppliedByCanon144p1 c
+      CanonLaw.Stage4.SuppliedExecutivePower.Forum.external ∧
+    CanonLaw.Stage4.SuppliedExecutivePower.ExecutivePowerSuppliedByCanon144p1 c
+      CanonLaw.Stage4.SuppliedExecutivePower.Forum.internal
+'CanonLaw.Stage4.SuppliedExecutivePower.factual_common_error_supplies_both_forums' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.improbable_doubt_alone_cannot_supply_power
+  (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase)
+  (noError :
+    ∀ (question : CanonLaw.Stage4.SuppliedExecutivePower.SupplyQuestionId)
+      (kind : CanonLaw.Stage4.SuppliedExecutivePower.ErrorKind),
+      ¬CanonLaw.Stage4.SuppliedExecutivePower.CommonErrorByCanon144 c question kind)
+  (noProbable :
+    ∀ (question : CanonLaw.Stage4.SuppliedExecutivePower.SupplyQuestionId)
+      (kind : CanonLaw.Stage4.SuppliedExecutivePower.ErrorKind),
+      ¬c.probableDoubt question kind c.action c.actor c.jurisdiction c.actionTime)
+  (forum : CanonLaw.Stage4.SuppliedExecutivePower.Forum) :
+  ¬CanonLaw.Stage4.SuppliedExecutivePower.ExecutivePowerSuppliedByCanon144p1 c forum
+'CanonLaw.Stage4.SuppliedExecutivePower.improbable_doubt_alone_cannot_supply_power' does not depend on any axioms
+CanonLaw.Stage4.SuppliedExecutivePower.specified_faculty_uses_same_supply_ground
+  (c : CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase) (faculty : CanonLaw.Stage4.SuppliedExecutivePower.Faculty)
+  (target : c.target = CanonLaw.Stage4.SuppliedExecutivePower.SupplyTarget.specifiedFaculty faculty)
+  (ground : CanonLaw.Stage4.SuppliedExecutivePower.SupplyGroundByCanon144 c) :
+  CanonLaw.Stage4.SuppliedExecutivePower.FacultySuppliedByCanon144p2 c
+      CanonLaw.Stage4.SuppliedExecutivePower.Forum.external faculty ∧
+    CanonLaw.Stage4.SuppliedExecutivePower.FacultySuppliedByCanon144p2 c
+      CanonLaw.Stage4.SuppliedExecutivePower.Forum.internal faculty
+'CanonLaw.Stage4.SuppliedExecutivePower.specified_faculty_uses_same_supply_ground' does not depend on any axioms
