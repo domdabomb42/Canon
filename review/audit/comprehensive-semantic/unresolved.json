@@ -17539,9 +17539,10 @@
       "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1",
       "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase",
       "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements",
+      "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely",
       "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise",
       "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate",
-      "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election",
+      "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election",
       "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule",
       "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase",
       "CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule",
@@ -17625,10 +17626,11 @@
       "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1": [
         "propext"
       ],
-      "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase": [
+      "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase": [],
+      "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements": [
         "propext"
       ],
-      "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements": [
+      "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely": [
         "propext"
       ],
       "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise": [
@@ -17637,7 +17639,7 @@
       "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate": [
         "propext"
       ],
-      "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election": [
+      "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election": [
         "propext"
       ],
       "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule": [],
@@ -17743,7 +17745,204 @@
         "propext"
       ]
     },
-    "batch_signature_reverification": "Dependent source-scoped signature refinements recompiled in final fixture while original receipt and grade remain preserved."
+    "batch_signature_reverification": "Dependent source-scoped signature refinements recompiled in final fixture while original receipt and grade remain preserved.",
+    "supplemental_c158p2_mapping_remediation": {
+      "previous_post_repair_mapping": [
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase",
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryTimingAndConvocation",
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryBallotIntegrity",
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryTallyAndRecord",
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryElectionOutcome",
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements",
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_designation_has_same_candidate_as_election",
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_without_election_result_fails",
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_two_votes_in_one_round",
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_excluded_voter",
+        "CanonLaw.Stage4.GroupPresentationElection.no_accepted_insufficiency_finding_keeps_canon171_route_open",
+        "CanonLaw.Stage4.GroupPresentationElection.successful_election_after_exclusion_refutes_insufficiency_finding",
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_invalid_vote",
+        "CanonLaw.Stage4.GroupPresentationElection.election_after_useful_deadline_blocks_ordinary_designation",
+        "CanonLaw.Stage4.GroupPresentationElection.one_act_cannot_be_counted_in_two_rounds",
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_college_identity_agrees",
+        "CanonLaw.Stage4.GroupPresentationElection.first_ballot_majority_with_observed_procedure_designates",
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1",
+        "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase",
+        "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements",
+        "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise",
+        "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate",
+        "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election",
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule",
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase",
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule",
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule",
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented",
+        "CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute",
+        "CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation",
+        "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection",
+        "CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection",
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase",
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2",
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2",
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2",
+        "CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance",
+        "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation",
+        "CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase",
+        "CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2",
+        "CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office",
+        "CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase",
+        "CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation",
+        "CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate",
+        "CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase",
+        "CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection",
+        "CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect"
+      ],
+      "previous_verified_mapping_axiom_dependencies": {
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryTimingAndConvocation": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryBallotIntegrity": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryTallyAndRecord": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryElectionOutcome": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_designation_has_same_candidate_as_election": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_without_election_result_fails": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_two_votes_in_one_round": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_excluded_voter": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.no_accepted_insufficiency_finding_keeps_canon171_route_open": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.successful_election_after_exclusion_refutes_insufficiency_finding": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_invalid_vote": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.election_after_useful_deadline_blocks_ordinary_designation": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.one_act_cannot_be_counted_in_two_rounds": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_college_identity_agrees": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.first_ballot_majority_with_observed_procedure_designates": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule": [],
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection": [
+          "propext"
+        ],
+        "CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect": [
+          "propext"
+        ]
+      },
+      "previous_receipt_json_sha256": "8458e6a055b1d25753f8351f0df8b7deeb34235a84fe105dcee8408887dbb0a4",
+      "prior_batch_commit": "a375fe1",
+      "reason": "Later c174 compromise route refinement renamed counted-election theorem to actual-commission-election theorem and added source-relevant timing predicate. Original mapped_declarations and grades remain historical; active post-repair source link updated to current generated coverage.",
+      "supplemental_current_mapping_evidence": "supplemental-006-c158p2-mapping-check.log",
+      "primary_credit": 0
+    }
   },
   {
     "worker": 1,
@@ -33789,6 +33988,314 @@
     }
   },
   {
+    "worker": 4,
+    "stable_id": "CIC:437:p2@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source allows pallium use in any church within the province under liturgical law and states it must not be used outside the same province, not even with the diocesan bishop?s assent. PalliumTerritoryByCanon437p2 includes liturgical-norm observance and within-province use, but its outside clause says only that if outside use occurs then diocesan assent is absent. It neither prohibits outside use nor conditions permission on location. The mapped theorem therefore permits an outside use without assent, which the source forbids.",
+    "boundary_case": "For an outside-province pallium use with no diocesan-bishop assent, the current predicate?s implication is satisfied. The source says outside use is prohibited even if assent is given, so this no-assent case must also be excluded.",
+    "regression": "c437p2_model_allows_outside_use_if_no_assent compiles and derives `Not diocesanBishopAssentsOutsideUse` when `palliumUsedOutsideProvince` holds, while the predicate contains no `Not palliumUsedOutsideProvince`. `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The source permits use of the pallium within any church of the metropolitan?s province according to liturgical law, and absolutely forbids use outside that province even with diocesan-bishop assent. The predicate?s outside-use condition is only `palliumUsedOutsideProvince -> Not diocesanBishopAssentsOutsideUse`; it does not assert `Not palliumUsedOutsideProvince`. Thus an outside-province use with no assent remains admissible in the formal model, contrary to the source?s prohibition. The within-province and liturgical-law fields are present, but this outside boundary is not correctly represented.",
+    "specific_reason": "The source permits use of the pallium within any church of the metropolitan?s province according to liturgical law, and absolutely forbids use outside that province even with diocesan-bishop assent. The predicate?s outside-use condition is only `palliumUsedOutsideProvince -> Not diocesanBishopAssentsOutsideUse`; it does not assert `Not palliumUsedOutsideProvince`. Thus an outside-province use with no assent remains admissible in the formal model, contrary to the source?s prohibition. The within-province and liturgical-law fields are present, but this outside boundary is not correctly represented.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [102366,102566) clause hash 398dc6119ba05f0ba111fec573ac3dcff7a4843a2d15f21d112629fb1e515f09; exact text: Metropolita, ad normam legum liturgicarum, pallio uti potest intra quamlibet ecclesiam provinciae ecclesiasticae cui praeest, minime vero extra eandem, ne accedente quidem Episcopi dioecesani assensu.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [3698,3912) clause hash 8e2d7348b05036d6a7df7308cbd00d5427fc45df4c82a7637efc346ed8c3a259; language unverified: A metropolitan can use the pallium according to the norm of liturgical laws within any church of the ecclesiastical province over which he presides, but not outside it, even if the diocesan bishop gives his assent.",
+      "PalliumTerritoryByCanon437p2 uses `(palliumUsedOutsideProvince -> Not diocesanBishopAssentsOutsideUse)`, not `Not palliumUsedOutsideProvince`; the c437p2 regression derives the no-assent outside-use case.",
+      "Worker4.Batch001.c437p2_model_allows_outside_use_if_no_assent compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the exact pinned source with the predicate?s outside-use clause and proved the no-assent outside-use boundary under the current rule.",
+      "No shared module repair was made because the module is Worker 1-owned; requested an explicit no-outside-use condition independent of local assent."
+    ],
+    "attempted_repairs": [
+      "No shared-code repair was applied because the module is Worker 1-owned. Replace the outside-use-to-no-assent condition with an absolute outside-province use prohibition; preserve liturgical-law and within-province rules and test both assent states outside."
+    ],
+    "recommended_resolution": "Express `Not palliumUsedOutsideProvince` unconditionally, retain liturgical norms and within-province use, and add negative tests for outside use both with and without diocesan-bishop assent.",
+    "canon": 437,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "PalliumTerritoryByCanon437p2",
+      "canon437p2_pallium_use_is_confined_to_own_province_even_with_assent"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 102366,
+      "end": 102566,
+      "clause_text_sha256": "398dc6119ba05f0ba111fec573ac3dcff7a4843a2d15f21d112629fb1e515f09",
+      "containing_canon_span": {
+        "start": 102016,
+        "end": 102653
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Metropolita, ad normam legum liturgicarum, pallio uti potest intra quamlibet ecclesiam provinciae ecclesiasticae cui praeest, minime vero extra eandem, ne accedente quidem Episcopi dioecesani assensu."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 3698,
+      "end": 3912,
+      "clause_text_sha256": "8e2d7348b05036d6a7df7308cbd00d5427fc45df4c82a7637efc346ed8c3a259",
+      "containing_canon_span": {
+        "start": 3313,
+        "end": 4002
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "A metropolitan can use the pallium according to the norm of liturgical laws within any church of the ecclesiastical province over which he presides, but not outside it, even if the diocesan bishop gives his assent."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:42:12.161564+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed outside-use/no-assent boundary; source prohibition is absolute",
+    "verified_mapping_axiom_dependencies": {
+      "PalliumTerritoryByCanon437p2": [],
+      "canon437p2_pallium_use_is_confined_to_own_province_even_with_assent": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:438:main@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned clause says that patriarchal/primate titles entail no governance power in the Latin Church apart from an honor prerogative, unless apostolic privilege or approved custom establishes otherwise in some matters. The predicate is only `patriarchalOrPrimateTitle -> Not governancePowerFromTitle`. It captures the default no-governance direction, but lacks fields for the honor prerogative and both stated exceptions. Its theorem therefore proves the denial without the source?s qualification.",
+    "boundary_case": "Where apostolic privilege or approved custom establishes a governance matter, the source expressly leaves room for that exception; the current predicate still denies all title-based governance whenever the title input is true. The title?s honor prerogative is also not modeled separately.",
+    "regression": "c438_title_always_blocks_title_governance_without_exception compiles and derives Not governancePowerFromTitle from the title input alone. `#print axioms` reports no dependencies. MetropolitanAuthority has no apostolic-privilege, approved-custom, or honor-prerogative field in this predicate. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The source provides that patriarch/primate titles carry no governance power apart from an honor prerogative, unless apostolic privilege or approved custom establishes otherwise in some matters. HonorificTitleByCanon438 only states `title -> not governancePowerFromTitle`; it has no apostolic-privilege or approved-custom exception inputs and no honor-prerogative output. The formalization therefore makes the general title-based denial unconditional and omits both the express exception and honor qualification.",
+    "specific_reason": "The source provides that patriarch/primate titles carry no governance power apart from an honor prerogative, unless apostolic privilege or approved custom establishes otherwise in some matters. HonorificTitleByCanon438 only states `title -> not governancePowerFromTitle`; it has no apostolic-privilege or approved-custom exception inputs and no honor-prerogative output. The formalization therefore makes the general title-based denial unconditional and omits both the express exception and honor qualification.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [102664,102868) clause hash 840f41ad3e3a5560c9c2716de1bce44d8f7dee04457eeec3c3c9e9fc33e62f66; exact text: Patriarchae et Primatis titulus, praeter praerogativam honoris, nullam in Ecclesia latina secumfert regiminis potestatem, nisi de aliquibus ex privilegio apostolico aut probata consuetudine aliud constet.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [4011,4220) clause hash fba77e58d377d7880ed2a3ca165894c10130118a942be5639d112f9d7da9cf69; language unverified: The titles of patriarch and primate entail no power of governance in the Latin Church apart from a prerogative of honor unless in some matters the contrary is clear from apostolic privilege or approved custom.",
+      "HonorificTitleByCanon438 is only `patriarchalOrPrimateTitle -> Not governancePowerFromTitle`; no apostolic privilege, approved custom, or honor-prerogative property is represented in this mapping.",
+      "Worker4.Batch001.c438_title_always_blocks_title_governance_without_exception compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the exact pinned exception text with the predicate/theorem and inspected MetropolitanAuthority for privilege, custom, and honor fields; none is used or represented in the mapping.",
+      "No shared module repair was made because the module is Worker 1-owned; requested the explicit source exceptions and honor distinction."
+    ],
+    "attempted_repairs": [
+      "No shared-code repair was applied because the module is Worker 1-owned. Add apostolic-privilege and approved-custom exception inputs and distinguish honor prerogative from governance power; test both default and exception cases."
+    ],
+    "recommended_resolution": "Represent the default title-based absence of governance power, preserve the honor prerogative, and model apostolic-privilege/approved-custom exceptions for specific matters; add a regression showing that a qualified exception is not suppressed by the general rule.",
+    "canon": 438,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "HonorificTitleByCanon438",
+      "patriarchal_or_primate_title_alone_does_not_grant_governance"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 102664,
+      "end": 102868,
+      "clause_text_sha256": "840f41ad3e3a5560c9c2716de1bce44d8f7dee04457eeec3c3c9e9fc33e62f66",
+      "containing_canon_span": {
+        "start": 102653,
+        "end": 102869
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Patriarchae et Primatis titulus, praeter praerogativam honoris, nullam in Ecclesia latina secumfert regiminis potestatem, nisi de aliquibus ex privilegio apostolico aut probata consuetudine aliud constet."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 4011,
+      "end": 4220,
+      "clause_text_sha256": "fba77e58d377d7880ed2a3ca165894c10130118a942be5639d112f9d7da9cf69",
+      "containing_canon_span": {
+        "start": 4002,
+        "end": 4221
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "The titles of patriarch and primate entail no power of governance in the Latin Church apart from a prerogative of honor unless in some matters the contrary is clear from apostolic privilege or approved custom."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:52:04.953800+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed unconditional title-denial regression; privilege/custom and honor qualifications absent",
+    "verified_mapping_axiom_dependencies": {
+      "HonorificTitleByCanon438": [],
+      "patriarchal_or_primate_title_alone_does_not_grant_governance": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:439:p2@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned text says the norm in c. 439 ?1 also applies to celebrating a provincial council in an ecclesiastical province whose boundaries coincide with a nation?s territory. The c. 439 ?1 predicate models plenary-council convening based on same-conference scope, conference judgment of necessity/usefulness, and Apostolic See approval. ProvincialCouncilByCanon439p2 instead is only `provinceMatchesNation -> provincialCouncil`; it has no reference to ?1?s conditions or a provincial-council convening relation. Thus the cross-clause ?norm in ?1? is not transferred into the p2 model.",
+    "boundary_case": "When province and nation boundaries coincide, the source carries c.439 ?1?s celebration norm to the provincial council. The current predicate derives the council field from boundary coincidence alone and does not test conference judgment or Apostolic See approval as ?1 requires.",
+    "regression": "c439p2_nation_aligned_province_only_triggers_council_field compiles and derives provincialCouncil from provinceMatchesNation alone. `#print axioms` reports no dependencies. No ?1 judgment/approval premise appears. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The source applies the full norm established in c. 439 ?1 to celebration of a provincial council when the province boundaries coincide with a nation?s territory. The current predicate only states `provinceMatchesNation -> provincialCouncil`; it does not connect the ?1 conference judgment of necessity/usefulness or Apostolic See approval to provincial-council convening. The mapped theorem therefore omits the express cross-clause procedural rule, and its one-way implication is not an adequate encoding of that norm.",
+    "specific_reason": "The source applies the full norm established in c. 439 ?1 to celebration of a provincial council when the province boundaries coincide with a nation?s territory. The current predicate only states `provinceMatchesNation -> provincialCouncil`; it does not connect the ?1 conference judgment of necessity/usefulness or Apostolic See approval to provincial-council convening. The mapped theorem therefore omits the express cross-clause procedural rule, and its one-way implication is not an adequate encoding of that norm.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [103142,103288) clause hash 72a3ef1f99a12ba6bf08f62199c9cb3b13e6983372f35997d23ff01deb9d5a0f; exact text: Norma in, § 1 statuta valet etiam de concilio provinciali celebrando in provincia ecclesiastica, cuius termini cum territorio nationis coincidunt.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [4498,4670) clause hash d6a939bdef3f31c3852dc7bb819668ff86b613be73d1d9bc4293e169467aa1f3; language unverified: The norm established in §1 is valid also for the celebration of a provincial council in an ecclesiastical province whose boundaries coincide with the territory of a nation.",
+      "ProvincialCouncilByCanon439p2 is only `provinceMatchesNation -> provincialCouncil`. PlenaryCouncilByCanon439p1?s same-conference/judgment/approval conditions are not referenced by the c.439 ?2 predicate or theorem.",
+      "Worker4.Batch001.c439p2_nation_aligned_province_only_triggers_council_field compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the exact pinned ?2 cross-reference with both c.439 ?1 and ?2 predicates and the p2 theorem; confirmed the ?1 conditions are not linked.",
+      "No shared module repair was made because the module is Worker 1-owned; requested explicit cross-clause condition reuse for provincial-council celebration."
+    ],
+    "attempted_repairs": [
+      "No shared-code repair was applied because the module is Worker 1-owned. Carry the ?1 conference judgment and Apostolic See approval requirements into provincial-council convening when province boundaries match the nation; add a missing-approval boundary regression."
+    ],
+    "recommended_resolution": "Compose c.439 ?2 provincial-council scope with the ?1 necessity/usefulness judgment and Apostolic See approval rules, then test matching boundaries with and without each required ?1 condition.",
+    "canon": 439,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ProvincialCouncilByCanon439p2",
+      "canon439p2_national_boundary_province_uses_plenary_council_norm"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 103142,
+      "end": 103288,
+      "clause_text_sha256": "72a3ef1f99a12ba6bf08f62199c9cb3b13e6983372f35997d23ff01deb9d5a0f",
+      "containing_canon_span": {
+        "start": 102907,
+        "end": 103289
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Norma in, § 1 statuta valet etiam de concilio provinciali celebrando in provincia ecclesiastica, cuius termini cum territorio nationis coincidunt."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 4498,
+      "end": 4670,
+      "clause_text_sha256": "d6a939bdef3f31c3852dc7bb819668ff86b613be73d1d9bc4293e169467aa1f3",
+      "containing_canon_span": {
+        "start": 4254,
+        "end": 4671
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "The norm established in §1 is valid also for the celebration of a provincial council in an ecclesiastical province whose boundaries coincide with the territory of a nation."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:00:46.320701+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed nation-boundary-to-council output; ?1 conditions absent from ?2 mapping",
+    "verified_mapping_axiom_dependencies": {
+      "ProvincialCouncilByCanon439p2": [],
+      "canon439p2_national_boundary_province_uses_plenary_council_norm": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:440:p1@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned clause requires provincial-council celebration for the province?s particular churches whenever a majority of diocesan bishops judges it opportune, while preserving c. 439 ?2. ProvincialCouncilConveningByCanon440 is `(provincialCouncil ? sameProvinceChurches) -> majorityDiocesanBishopsJudgeOpportune -> provincialCouncilConvenes`. It captures that trigger but has no c.439 ?2 condition or link, even though ParticularCouncilRules includes `provinceMatchesNation`. Therefore it omits the stated cross-reference where a province?s boundaries coincide with the nation.",
+    "boundary_case": "For a province whose territory matches the nation, the source says to apply c.439 ?2; the current c.440 rule derives convening from majority opportunity without testing `provinceMatchesNation` or carrying forward c.439 ?1 judgment/approval conditions.",
+    "regression": "c440p1_opportune_majority_yields_provincial_convening compiles and derives provincialCouncilConvenes from same-province scope plus majority judgment. `#print axioms` reports no dependencies. No c.439 ?2 premise occurs in the theorem. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The source requires a provincial council for the province?s particular churches when a majority of diocesan bishops judges it opportune, expressly ?without prejudice to c. 439 ?2.? The predicate uses only provincial-council/same-province scope and majority-opportune judgment to derive convening. It does not carry forward c. 439 ?2?s rule for provinces whose boundaries coincide with the nation, including application of ?1?s conference judgment and Apostolic See approval. Thus the express cross-canon reservation is not preserved in the mapped relation.",
+    "specific_reason": "The source requires a provincial council for the province?s particular churches when a majority of diocesan bishops judges it opportune, expressly ?without prejudice to c. 439 ?2.? The predicate uses only provincial-council/same-province scope and majority-opportune judgment to derive convening. It does not carry forward c. 439 ?2?s rule for provinces whose boundaries coincide with the nation, including application of ?1?s conference judgment and Apostolic See approval. Thus the express cross-canon reservation is not preserved in the mapped relation.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [103305,103528) clause hash 1ba0390b89c34f62029fb6027668664c30dd5ac9ab63f4df40e16944aca9e1a0; exact text: Concilium provinciale, pro diversis Ecclesiis particularibus eiusdemprovinciae ecclesiasticae, celebretur quoties id, de iudicio maioris partis Episcoporum dioecesanorum provinciae, opportunum videatur, salvo can. 439, § 2.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [4684,4934) clause hash f19ff659cfba4756993d4f7b3ac1478fc69eebf8017714aa69f9bef1fbff0933; language unverified: A provincial council for the different particular churches of the same ecclesiastical province is to be celebrated whenever it seems opportune in the judgment of the majority of the diocesan bishops of the province, without prejudice to can. 439, §2.",
+      "ProvincialCouncilConveningByCanon440 contains only same-province scope and majority-opportune trigger; it does not reference `provinceMatchesNation` or any c.439 ?2 / ?1 condition.",
+      "Worker4.Batch001.c440p1_opportune_majority_yields_provincial_convening compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the exact pinned c.440 ?1 cross-reference with c.439 ?2 and the c.440 predicate/theorem; confirmed the carry-forward is absent.",
+      "No shared module repair was made because the module is Worker 1-owned; requested explicit c.439 ?2 preservation for nation-aligned provinces."
+    ],
+    "attempted_repairs": [
+      "No shared-code repair was applied because the module is Worker 1-owned. Add or compose a c.439 ?2 condition to c.440 provincial-council celebration when province boundaries coincide with the nation; test the matching and nonmatching cases."
+    ],
+    "recommended_resolution": "Carry c.439 ?2 into provincial-council convening for nation-aligned provinces, retaining the majority-opportune rule and all referenced c.439 requirements; add a nation-aligned case missing the required Apostolic See approval.",
+    "canon": 440,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ProvincialCouncilConveningByCanon440",
+      "canon440_provincial_council_follows_majority_bishops_judgment"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 103305,
+      "end": 103528,
+      "clause_text_sha256": "1ba0390b89c34f62029fb6027668664c30dd5ac9ab63f4df40e16944aca9e1a0",
+      "containing_canon_span": {
+        "start": 103289,
+        "end": 103599
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Concilium provinciale, pro diversis Ecclesiis particularibus eiusdemprovinciae ecclesiasticae, celebretur quoties id, de iudicio maioris partis Episcoporum dioecesanorum provinciae, opportunum videatur, salvo can. 439, § 2."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 4684,
+      "end": 4934,
+      "clause_text_sha256": "f19ff659cfba4756993d4f7b3ac1478fc69eebf8017714aa69f9bef1fbff0933",
+      "containing_canon_span": {
+        "start": 4671,
+        "end": 5018
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "A provincial council for the different particular churches of the same ecclesiastical province is to be celebrated whenever it seems opportune in the judgment of the majority of the diocesan bishops of the province, without prejudice to can. 439, §2."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:04:13.630597+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed majority/opportunity trigger; c.439 ?2 carry-forward absent",
+    "verified_mapping_axiom_dependencies": {
+      "ProvincialCouncilConveningByCanon440": [],
+      "canon440_provincial_council_follows_majority_bishops_judgment": []
+    }
+  },
+  {
     "worker": 5,
     "stable_id": "CIC:639:p1@archive-be259afe3e25",
     "initial_severity": "PASS",
@@ -35945,6 +36452,379 @@
       "Compared exact Latin/English qualifiers with the mapped grouped field and all related public-vow fields; compiled positive, negative and qualifier-independence checks. No shared module change because Worker 2 owns Matrimony.lean; owner request sent."
     ],
     "recommended_resolution": "Worker 2 should distinguish the sacred-orders branch from a public perpetual vow of chastity in a religious institute of pontifical right and require the full source qualifiers for the vow branch; add positive and near-miss boundary regressions."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1080:p1@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned clause provides dispensing power when an impediment is discovered after all is prepared, delaying the marriage risks probable grave harm, and a dispensation cannot be obtained from competent authority in time. It names the local Ordinary and, only for an occult case, the c.1079 §§2–3 persons when the prescribed conditions are observed; it excludes the c.1078 §2 n1 impediments. The model captures the emergency trigger, generic dispensation outcome, and reserved-item exclusion. It does not require a local-Ordinary route or, for occult cases, an eligible c.1079 minister route and its conditions. No legal result or actual authority is inferred from the source/model comparison.",
+    "boundary_case": "The fixture demonstrates that the model predicate can hold from the trigger, nonreserved-item, and generic emergency-grant inputs while the local-Ordinary, emergency-minister, and confessor route fields are all false. This exposes that the current predicate does not encode the source’s authority/conditions route. A missing generic grant blocks the predicate when the trigger applies. The result is a mapping-scope issue, not an assertion about the validity of an actual dispensation.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-041-check.lean: targeted compile passed trigger/exclusion/grant projection and the all-route-fields-false boundary; mapped theorem reports no axioms. Lean emitted unused-variable warnings for route and ready hypotheses in the intentional independence demonstration.",
+    "unresolved": "Category 3 ownership blocker: Worker 2 owns Matrimony.lean. Request a source-faithful route condition tying an emergency grant to local-Ordinary authority or, when the case is occult, to eligible c.1079 §2/§3 ministers and the conditions prescribed in those provisions, while preserving the c.1078 §2 n1 exclusion.",
+    "canon": 1080,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.ImmediateMarriageDispensationByCanon1080p1",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1080p1_prepared_danger_case_requires_emergency_power"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 80852,
+        "end": 81279
+      },
+      "clause_text_sha256": "3cddb6a7340bd1a3cc08387a9725f3923d8365ab5de489837fe7b1056dc6ff3f",
+      "text": "Quoties impedimentum detegatur cum iam omnia sunt parata ad nuptias, nec matrimonium sine probabili gravis mali periculo differri possit usquedum a competenti auctoritate dispensatio obtineatur, potestate gaudent dispensandi ab omnibus impedimentis, iis exceptis de quibus in can. 1078, § 2, n. 1, loci Ordinarius et, dummodo casus sit occultus, omnes de quibus in can. 1079, §§ 2-3, servatis condicionibus ibidem praescriptis."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 32345,
+        "end": 32833
+      },
+      "clause_text_sha256": "3283f0dd6d1e7cc8e9b8df85423f011828c6874ca5fe2de8f99ee8c207147821",
+      "text": "Whenever an impediment is discovered after everything has already been prepared for the wedding, and the marriage cannot be delayed without probable danger of grave harm until a dispensation is obtained from the competent authority, the local ordinary and, provided that the case is occult, all those mentioned in can. 1079, §§2-3 when the conditions prescribed therein have been observed possess the power of dispensing from all impediments except those mentioned in can. 1078, §2, n. 1."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:48:50Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-041-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-041-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.ImmediateMarriageDispensationByCanon1080p1",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1080p1_prepared_danger_case_requires_emergency_power"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; authority-route omission demonstrated as a mapping boundary",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1080p1_prepared_danger_case_requires_emergency_power": []
+    },
+    "specific_reason": "The predicate never references local Ordinary, emergency minister, confessor, case-occult, or c1079 prescribed-condition inputs, although the source names the eligible authorities and adds an occult-case guard for c1079 §§2-3 persons.",
+    "supporting_evidence": [
+      "Pinned Latin c.1080 p1 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 80852-81279, clause SHA 3cddb6a7340bd1a3cc08387a9725f3923d8365ab5de489837fe7b1056dc6ff3f: source names local Ordinary and, when the case is occult, c.1079 §§2–3 persons under their stated conditions; excludes c.1078 §2 n1.",
+      "Pinned English c.1080 p1 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 32345-32833, clause SHA 3283f0dd6d1e7cc8e9b8df85423f011828c6874ca5fe2de8f99ee8c207147821; translation status remains language unverified.",
+      "ImmediateMarriageDispensationByCanon1080p1 uses `marriageFullyPreparedForCelebration`, `delayRisksProbableGraveEvil`, `competentAuthorityCannotBeReachedInTime`, `impedimentFromSacredOrderOrPontificalPerpetualVow`, and `emergencyDispensationGranted`. It does not refer to `localOrdinaryDispensesEcclesiasticalImpediment`, `emergencyMinisterHasDispensationFaculty`, or `confessorDispensesOccultImpedimentForInternalForum`, nor to a case-occult/conditions guard.",
+      "The compiled fixture derives the predicate when the trigger holds, the reserved exception is false, and the generic grant is true even while each available route field is false. It also verifies the generic grant is required under the trigger; the mapped theorem reports no axioms.",
+      "No actual grant, actor competence, validity, or current law-in-force conclusion is asserted."
+    ],
+    "attempted_repairs": [
+      "Compared the pinned source route, c1079 p1-p3 models, p1080p1 predicate body, and all route-related MarriagePreparation fields. Compiled an explicit no-route boundary; did not change Worker 2-owned Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should connect the emergency grant to the source-named route: local Ordinary, or for occult cases an eligible c.1079 §2/§3 person with that paragraph’s required conditions, while retaining the c.1078 §2 n1 exclusion. Add positive and negative route regressions."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1080:p2@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned p2 clause extends the same power to convalidate a marriage only when the same grave delay danger exists and there is insufficient time to recourse to the Apostolic See or local Ordinary, concerning impediments from which the dispenser is empowered to dispense. The model captures the grave-delay/recourse-unavailable antecedent and a generic convalidation-grant outcome. It does not encode the inherited c.1080 p1/c.1079 authority route or constrain the impediment to one from which the actor can dispense, including p1’s c.1078 §2 n1 exception. The review is limited to source/model coverage and makes no validity, actor-authority, or current-law conclusion.",
+    "boundary_case": "The compiled fixture shows the predicate can hold when the grave-delay and recourse-unavailable trigger is supplied and emergency convalidation grant is true, while the impediment is marked as the c.1078 §2 n1 reserved class and local-Ordinary, emergency-minister, and confessor route fields are all false. It also shows that the generic grant is required under the trigger. These are model inputs, not an actual convalidation or dispensation.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-042-check.lean: targeted compile passed the implication and reserved-impediment/no-authority-route boundary; mapped theorem reports no axioms. Unused-variable warnings in the independence example are intentional because those fields are demonstrated not to affect the predicate.",
+    "unresolved": "Category 3 ownership blocker: Worker 2 owns Matrimony.lean. Request a model that carries forward c.1080 p1’s source-named authority route and exception, and requires an impediment within the dispensing power of the applicable actor before enabling convalidation dispensation.",
+    "canon": 1080,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.MarriageConvalidationDispensationByCanon1080p2",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1080p2_convalidation_danger_without_emergency_power_fails"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 81285,
+        "end": 81501
+      },
+      "clause_text_sha256": "547cb7c4d987678f6cddc7ecabe2e88e45332c91729baa172ef7d8d8b9cddcfa",
+      "text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicum vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 32838,
+        "end": 33077
+      },
+      "clause_text_sha256": "6ae157c0a14efd130dd0abb378bc73f91a9ed9b20364097312b07a40832a7c66",
+      "text": "This power is valid even to convalidate a marriage if there is the same danger in delay and there is insufficient time to make recourse to the Apostolic See or to the local ordinary concerning impediments from which he is able to dispense."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:52:23Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-042-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-042-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.MarriageConvalidationDispensationByCanon1080p2",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1080p2_convalidation_danger_without_emergency_power_fails"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; omitted eligible impediment and authority-route conditions demonstrated",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1080p2_convalidation_danger_without_emergency_power_fails": []
+    },
+    "specific_reason": "The model does not carry forward the source’s ‘this power’ route/exception or its limitation to impediments the applicable actor can dispense.",
+    "supporting_evidence": [
+      "Pinned Latin c.1080 p2 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 81285-81501, clause SHA 547cb7c4d987678f6cddc7ecabe2e88e45332c91729baa172ef7d8d8b9cddcfa: source says same delay danger, insufficient time for recourse to Apostolic See or local Ordinary, and ‘quod attinet ad impedimenta a quibus dispensare valet’ (concerning impediments from which the dispenser can dispense).",
+      "Pinned English c.1080 p2 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 32838-33077, clause SHA 6ae157c0a14efd130dd0abb378bc73f91a9ed9b20364097312b07a40832a7c66; translation status remains language unverified.",
+      "MarriageConvalidationDispensationByCanon1080p2 is only `(delayRisksProbableGraveEvil AND apostolicOrOrdinaryRecourseUnavailable) -> emergencyConvalidationDispensationGranted`.",
+      "The compiled fixture shows this model implication can hold with `impedimentFromSacredOrderOrPontificalPerpetualVow` true and all three available local-Ordinary/emergency-minister/confessor route fields false. It also checks grant necessity under the trigger; mapped theorem reports no axioms.",
+      "No legal determination is made about which actors can dispense, an actual impediment, a convalidation, or law in force."
+    ],
+    "attempted_repairs": [
+      "Compared source p2 with its same-power reference to p1, p1’s c1078 p2 n1 exception, c1079 authority routes, and all p1080p2 predicate inputs. Compiled a concrete route/eligibility counterboundary; no shared module edit because Worker 2 owns it."
+    ],
+    "recommended_resolution": "Worker 2 should bind convalidation power to the eligible actor and impediment scope inherited from c.1080 p1/c.1079, retain the c.1078 §2 n1 exception, and add positive/negative authority and reserved-item boundaries."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1081:main@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned clause directs the pastor or the c.1079 §2 priest/deacon to notify the local Ordinary immediately about an external-forum dispensation and separately requires its entry in the marriage register. The model captures the report-to-local-Ordinary and register-entry outcomes. It does not represent the named duty bearer, external-forum scope, or immediacy of notification; the separate internal-forum field is not linked to this record predicate. The audit does not infer actual compliance or legal effect.",
+    "boundary_case": "The fixture verifies the report/register conjunction and a generic record predicate in a case where the internal-forum flag also holds. This shows the predicate has no explicit external-forum guard. There is no actor or timing field to test; their absence from the predicate and the complete MarriagePreparation structure is recorded as a modeling limitation, not as a factual claim about any dispensation.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-043-check.lean: targeted compile passed report/register positive mapping, missing-report negative boundary, and an internal-forum independence boundary; both mapped declarations report no axioms. One unused-variable warning marks the intentionally unreferenced internal-forum field.",
+    "unresolved": "Category 3 ownership blocker: Worker 2 owns Matrimony.lean. Request an external-forum record predicate scoped to the c.1079 §2 pastor/priest/deacon duty bearer, requiring immediate notification to the local Ordinary and marriage-register entry, with the internal forum handled separately under c.1082.",
+    "canon": 1081,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.DispensationRecordByCanon1081",
+      "CanonLaw.Stage4.Matrimony.canon1081_external_dispensation_is_reported_and_registered",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1081_missing_dispensation_report_blocks_record"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 81514,
+        "end": 81702
+      },
+      "clause_text_sha256": "bf5817e54b4db4a890135964acabcae9cf0e01cf243112862e2b8de3b9719465",
+      "text": "Parochus aut sacerdos vel diaconus, de quibus in can. 1079, § 2, de concessa dispensatione pro foro externo Ordinarium loci statim certiorem faciat; eaque adnotetur in libro matrimoniorum."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 33088,
+        "end": 33295
+      },
+      "clause_text_sha256": "4c6f7136316f5800fe5ebf06054f638e2c1e7c38b64bcf2391eaf7bd83447f82",
+      "text": "The pastor or the priest or deacon mentioned in can. 1079, §2 is to notify the local ordinary immediately about a dispensation granted for the external forum; it is also to be noted in the marriage register."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:57:30Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-043-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-043-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.DispensationRecordByCanon1081",
+      "CanonLaw.Stage4.Matrimony.canon1081_external_dispensation_is_reported_and_registered",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1081_missing_dispensation_report_blocks_record"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; reporting/registration outcome mapped, missing actor/forum/timing dimensions identified",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.Matrimony.canon1081_external_dispensation_is_reported_and_registered": [],
+      "CanonLaw.Stage4.BookIVSubstantive.canon1081_missing_dispensation_report_blocks_record": []
+    },
+    "specific_reason": "The model has only generic report and marriage-register facts; it does not scope the record to an external-forum dispensation made by the c1079 §2 actor or require immediate notice.",
+    "supporting_evidence": [
+      "Pinned Latin c.1081 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 81514-81702, clause SHA bf5817e54b4db4a890135964acabcae9cf0e01cf243112862e2b8de3b9719465: names pastor/priest/deacon from c.1079 §2, external forum, immediate notification to local Ordinary, and marriage-book entry.",
+      "Pinned English c.1081 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 33088-33295, clause SHA 4c6f7136316f5800fe5ebf06054f638e2c1e7c38b64bcf2391eaf7bd83447f82; translation status remains unverified.",
+      "DispensationRecordByCanon1081 contains only `dispensationReportedToLocalOrdinary` and `dispensationEnteredInMarriageRegister`; the predicate has no actor, forum, or time field. InternalForumDispensationRecordByCanon1082 is separate and unconnected.",
+      "The targeted fixture compiles the record requirements and shows the c1081 record predicate can hold alongside an internal-forum flag; both mapped declarations report no axioms.",
+      "No actual dispensation, notifier, timely reporting, or current law status is asserted."
+    ],
+    "attempted_repairs": [
+      "Compared exact source actor/forum/time wording with the record predicate, all related MarriagePreparation fields, and c1082’s separate internal record. Compiled positive, negative, and internal-flag boundary checks. No shared edit because Worker 2 owns the module."
+    ],
+    "recommended_resolution": "Worker 2 should add a separate external-forum c1081 reporting record with a c1079 §2 eligible actor, immediate local-Ordinary notification, and marriage-book entry; keep internal-forum recording scoped to c1082."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1082:main@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned clause addresses a dispensation from an occult impediment granted in the non-sacramental internal forum. Unless a Penitentiary rescript provides otherwise, it must be recorded in a book kept in the curia’s secret archive; if the impediment later becomes public, no additional external-forum dispensation is necessary. The model captures the internal-occult-to-secret-register implication. It does not distinguish non-sacramental from sacramental internal forum, encode the rescript exception, or state the later-publicity consequence about external dispensation. This audit records source/model scope only and does not decide any external effect or current law.",
+    "boundary_case": "The fixture checks that an internal occult dispensation requires secret-register entry, that missing entry contradicts the rule, and that the implication is vacuous without an internal dispensation. It confirms the register rule but cannot test the non-sacramental qualifier, rescript exception, or later-publicity outcome because those inputs are absent from the model. No case facts or legal effect are inferred.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-044-check.lean: targeted compile passed internal-to-secret-register, missing-register negative, and no-internal-dispensation vacuity checks; both mapped declarations report no axioms.",
+    "unresolved": "Category 3 ownership blocker: Worker 2 owns Matrimony.lean. Request a non-sacramental internal-forum qualifier, Penitentiary-rescript exception handling, and the later-publicity rule that removes the need for another external-forum dispensation, alongside the secret-register requirement.",
+    "canon": 1082,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.InternalForumDispensationRecordByCanon1082",
+      "CanonLaw.Stage4.Matrimony.canon1082_internal_forum_occult_dispensation_uses_secret_register",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1082_internal_dispensation_without_secret_register_fails"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 81715,
+        "end": 82012
+      },
+      "clause_text_sha256": "4e612fe40f30219285799ea75e4280a55e83d5e83861fc3311480201b00393ce",
+      "text": "Nisi aliud ferat Paenitentiariae rescriptum, dispensatio in foro interno non sacramentali concessa super impedimento occulto, adnotetur in libro, qui in secreto curiae archivo asservandus est, nec alia dispensatio pro foro externo est necessaria, si postea occultum impedimentum publicum evaserit."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 33306,
+        "end": 33640
+      },
+      "clause_text_sha256": "f61997abdcf3a87bbe7015b135da916a9fead48c4059aff76c2499ab0d227389",
+      "text": "Unless a rescript of the Penitentiary provides otherwise, a dispensation from an occult impediment granted in the non-sacramental internal forum is to be noted in a book which must be kept in the secret archive of the curia; no other dispensation for the external forum is necessary if afterwards the occult impediment becomes public."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:01:05Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-044-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-044-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.InternalForumDispensationRecordByCanon1082",
+      "CanonLaw.Stage4.Matrimony.canon1082_internal_forum_occult_dispensation_uses_secret_register",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1082_internal_dispensation_without_secret_register_fails"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; secret-register condition verified, additional source exceptions/consequences not represented",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.Matrimony.canon1082_internal_forum_occult_dispensation_uses_secret_register": [],
+      "CanonLaw.Stage4.BookIVSubstantive.canon1082_internal_dispensation_without_secret_register_fails": []
+    },
+    "specific_reason": "The predicate captures the secret-register requirement but lacks the source’s non-sacramental, Penitentiary-rescript, and later-publicity/external-dispensation conditions.",
+    "supporting_evidence": [
+      "Pinned Latin c.1082 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 81715-82012, clause SHA 4e612fe40f30219285799ea75e4280a55e83d5e83861fc3311480201b00393ce: source states a non-sacramental internal forum, unless Penitentiary rescript says otherwise, a secret-curial register, and no need for another external dispensation if the occult impediment later becomes public.",
+      "Pinned English c.1082 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 33306-33640, clause SHA f61997abdcf3a87bbe7015b135da916a9fead48c4059aff76c2499ab0d227389; translation status remains language unverified.",
+      "InternalForumDispensationRecordByCanon1082 is only `internalForumOccultDispensation -> internalDispensationEnteredInSecretCurialRegister`. No Penitentiary rescript, non-sacramental forum, later public-impediment, or external-dispensation inputs exist in MarriagePreparation.",
+      "The targeted fixture compiles the register implication, its negative, and vacuity; both mapped declarations report no axioms.",
+      "No assertion is made about whether a real dispensation qualifies, what a rescript says, or its legal effect if a cause later becomes public."
+    ],
+    "attempted_repairs": [
+      "Compared the exact pinned source with the register predicate, related internal-forum structure, and c1081’s external register rule. Compiled the modeled obligation and boundary checks; no shared module changes because Worker 2 owns it."
+    ],
+    "recommended_resolution": "Worker 2 should model the non-sacramental internal forum, Penitentiary-rescript exception, secret-register duty, and later-publicity consequence for external dispensation, with positive and exception/boundary regressions."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1083:p2@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source says the conference of bishops is free to establish a higher age for licit celebration. The model captures a limited consequence once an age requirement is set: `conferenceSetsHigherLicitnessMarriageAge -> partiesMeetHigherConferenceAge`. It does not express the conference’s permission or capacity to establish that higher age. The receipt verifies the consequence predicate only and does not assert any actual conference measure or its legal effect.",
+    "boundary_case": "The fixture shows that the implication is vacuous when no higher age is set and that a set-but-unmet higher age defeats the predicate. These tests establish the conditional consequence mapping; they do not prove the source’s conference permission or decide whether any particular higher threshold is valid or in force.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-046-check.lean: targeted compile passed consequence, vacuous no-rule boundary, and set-but-unmet failure; both mapped declarations report no axioms.",
+    "unresolved": "Category 3 ownership blocker: Worker 2 owns Matrimony.lean. Request an explicit clause-level representation of the conference’s authority/permission to establish a higher licitness age, while retaining the current separate party-compliance consequence if desired.",
+    "canon": 1083,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.HigherMarriageAgeByCanon1083p2",
+      "CanonLaw.Stage4.Matrimony.canon1083p2_conference_higher_age_is_a_liceity_rule",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1083p2_higher_conference_age_without_requirement_fails"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 82215,
+        "end": 82317
+      },
+      "clause_text_sha256": "aa053eccca65d6c6a36873a761eff20e44c8f7558f1834d7f4e7c74d2906e27f",
+      "text": "Integrum est Episcoporum conferentiae aetatem superiorem ad licitam matrimonii celebrationem statuere."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 33858,
+        "end": 33956
+      },
+      "clause_text_sha256": "e5383c228c4aa88a047916de154a21eda100853267841cff1c7fed9a7d378961",
+      "text": "The conference of bishops is free to establish a higher age for the licit celebration of marriage."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:10:31Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-046-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-046-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.HigherMarriageAgeByCanon1083p2",
+      "CanonLaw.Stage4.Matrimony.canon1083p2_conference_higher_age_is_a_liceity_rule",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1083p2_higher_conference_age_without_requirement_fails"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; current limited consequence mapping verified, conference permission not represented",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.Matrimony.canon1083p2_conference_higher_age_is_a_liceity_rule": [],
+      "CanonLaw.Stage4.BookIVSubstantive.canon1083p2_higher_conference_age_without_requirement_fails": []
+    },
+    "specific_reason": "The model’s one-way consequence presupposes a higher age has been established and says parties must meet it; it does not encode that the conference is free to establish such an age.",
+    "supporting_evidence": [
+      "Pinned Latin c.1083 p2 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 82215-82317, clause SHA aa053eccca65d6c6a36873a761eff20e44c8f7558f1834d7f4e7c74d2906e27f: `Integrum est` expresses that the conference is free to establish a higher age for licit celebration.",
+      "Pinned English c.1083 p2 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 33858-33956, clause SHA e5383c228c4aa88a047916de154a21eda100853267841cff1c7fed9a7d378961; translation status remains unverified.",
+      "HigherMarriageAgeByCanon1083p2 is only `conferenceSetsHigherLicitnessMarriageAge -> partiesMeetHigherConferenceAge`; the mapped theorem derives parties-meet from an already-set condition.",
+      "The fixture passes the conditional consequence and its vacuity/set-but-unmet boundaries. Both mapped declarations report no axioms; no actual conference authority act is inferred."
+    ],
+    "attempted_repairs": [
+      "Compared the exact source permission wording with the abstract higher-age proposition and consequence theorem; compiled the current behavior without changes to Worker 2-owned Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should model the conference’s permission/authority to establish a higher licitness age separately from the party-side condition that applies after a higher age is established; keep real conference measures and law-in-force status unasserted."
   },
   {
     "worker": 6,
@@ -38923,6 +39803,594 @@
     "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1598p1Check.lean",
     "verified_axiom_dependencies": {
       "canon1598_after_evidence_parties_get_access_to_acts": []
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1598:p2@archive-7eb4bdf06c28",
+    "meaning": "Parties may propose additional proofs; after the proofs have been collected, a renewed c.1598 ?1 decree opportunity follows if the judge considers it necessary.",
+    "comparison": "The mapped additionalEvidenceReopensCompletionDecree predicate requires an additional proof proposal and judge?s necessity finding. It does not represent collection of that proof before the renewed decree opportunity, or the substantive c.1598 ?1 decree duties and safeguards.",
+    "counterexample": "A proposed proof that the judge considers necessary triggers the mapped result even if the proof has not yet been collected; no renewed ?1 access/decree condition is asserted.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested a collected-proof condition before the repeated ?1 decree opportunity and preservation of ?1?s required content and safeguards.",
+    "regression": "CIC1598p2Check.lean compiles proposal/necessity positives and failures; the mapped predicate has no collection or renewed ?1 condition.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1598p2Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1598 ?2 permits parties to propose additional proofs to complete proof-taking; after those proofs have been collected, there is again an occasion for the ?1 decree if the judge thinks it necessary. The mapped predicate combines proposal and necessity but omits collection of the additional proofs and the renewed ?1 decree/access requirements.",
+    "specific_reason": "c.1598 ?2 permits parties to propose additional proofs to complete proof-taking; after those proofs have been collected, there is again an occasion for the ?1 decree if the judge thinks it necessary. The mapped predicate combines proposal and necessity but omits collection of the additional proofs and the renewed ?1 decree/access requirements.",
+    "supporting_evidence": [
+      "Latin pinned p2 span/hash: data/raw/8074cb56d53601e7.html 61599-61752 a81a353c8dae6a6b4603603edefedbac5b37d72dc2e8173695654cf520083b44.",
+      "English pinned p2 span/hash: data/raw/31eef94cd49c2c7c.html 34405-34612 dba2b27c8728f8b4a27156b9f5206474cd0700bc6da92b870d75a5e4339f656d.",
+      "Parallel/Agent2.lean additionalEvidenceReopensCompletionDecree only checks additionalProofProposed and judgeFindsNecessary; no proof-collected input or c.1598 ?1 decree outcome is represented."
+    ],
+    "attempted_repairs": [
+      "Compared the sequence proposal ? collection ? judge necessity ? renewed ?1 decree against the two-input gate.",
+      "Compiled focused positive/negative checks for proposal and necessity.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should require collection of the additional proofs before the renewed ?1 decree opportunity and apply the ?1 access and exception safeguards to that decree.",
+    "canon": 1598,
+    "clause": "p2",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1598p2_additional_proof_reopens_completion_decree_only_when_necessary"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "a81a353c8dae6a6b4603603edefedbac5b37d72dc2e8173695654cf520083b44",
+      "span": [
+        61599,
+        61752
+      ],
+      "exact_span": "Ad probationes complendas partes possunt alias iudici proponere; quibus acquisitis, si iudex necessarium duxerit, iterum est locus decreto de quo in § 1.",
+      "text": "Ad probationes complendas partes possunt alias iudici proponere; quibus acquisitis, si iudex necessarium duxerit, iterum est locus decreto de quo in § 1."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "dba2b27c8728f8b4a27156b9f5206474cd0700bc6da92b870d75a5e4339f656d",
+      "span": [
+        34405,
+        34612
+      ],
+      "exact_span": "To complete the proofs, the parties can propose additional proofs to the judge. When these proofs have been collected, it is again an occasion for the decree mentioned in §1 if the judge thinks it necessary.",
+      "text": "To complete the proofs, the parties can propose additional proofs to the judge. When these proofs have been collected, it is again an occasion for the decree mentioned in §1 if the judge thinks it necessary."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:41:11.048413+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1598p2Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1598p2Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1598p2_additional_proof_reopens_completion_decree_only_when_necessary": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1599:p1@archive-7eb4bdf06c28",
+    "meaning": "When all matters pertaining to production of proofs have been completed, conclusion of the cause is reached.",
+    "comparison": "The shared causeMayBeConcluded predicate requires proofTakingComplete and either partiesHaveNoMoreProof or timeExpired. The latter alternatives are ?2?s list of when conclusion occurs, not part of ?1?s standalone statement that completion of proof production reaches conclusion.",
+    "counterexample": "If proof production is complete but the parties have not declared no further proof and the useful time has not expired, the shared gate rejects conclusion even though ?1?s condition is met.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because ProceduralRules.lean is Worker 3-owned. Requested separation of ?1 proof-production completion from ?2?s specified conclusion modes.",
+    "regression": "CIC1599p1Check.lean compiles proof completion with/without the added ?2 alternatives; the shared gate rejects the ?1-complete case when both ?2 flags are false.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1599p1Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1599 ?1 states that conclusion of the cause is reached when everything pertaining to production of proofs has been completed. The shared predicate additionally requires no further proof offer by parties or expiration of the useful time, which are routes listed in ?2, conflating separate clauses.",
+    "specific_reason": "c.1599 ?1 states that conclusion of the cause is reached when everything pertaining to production of proofs has been completed. The shared predicate additionally requires no further proof offer by parties or expiration of the useful time, which are routes listed in ?2, conflating separate clauses.",
+    "supporting_evidence": [
+      "Latin pinned p1 span/hash: data/raw/8074cb56d53601e7.html 61770-61865 a3dd9a3643421e7ee3a480a60127f6a71e91035a6892b7d3c8c63a1175f3be9b.",
+      "English pinned p1 span/hash: data/raw/31eef94cd49c2c7c.html 34627-34740 e16b6d196765b3ca85dfbdb24c88f3428191fbccbaec9667e76781603b29841e.",
+      "ProceduralRules.lean causeMayBeConcluded includes partiesHaveNoMoreProof or timeExpired in addition to proofTakingComplete and is mapped to both p1 and p2."
+    ],
+    "attempted_repairs": [
+      "Compared p1?s condition with the shared predicate?s p2 alternatives.",
+      "Compiled boundary examples for completed proof production with both ?2 route flags false.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should map p1 to completion of proof production and keep the party-declaration/time-expiry alternatives as distinct p2 conclusion modes.",
+    "canon": 1599,
+    "clause": "p1",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/ProceduralRules.lean",
+    "mapped_declarations": [
+      "canon1599_cause_conclusion_requires_complete_proofs_and_end_of_offers"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "a3dd9a3643421e7ee3a480a60127f6a71e91035a6892b7d3c8c63a1175f3be9b",
+      "span": [
+        61770,
+        61865
+      ],
+      "exact_span": "Expletis omnibus quae ad probationes producendas pertinent, ad conclusionem in causa devenitur.",
+      "text": "Expletis omnibus quae ad probationes producendas pertinent, ad conclusionem in causa devenitur."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "e16b6d196765b3ca85dfbdb24c88f3428191fbccbaec9667e76781603b29841e",
+      "span": [
+        34627,
+        34740
+      ],
+      "exact_span": "When everything pertaining to the production of proofs has been completed, the conclusion of the case is reached.",
+      "text": "When everything pertaining to the production of proofs has been completed, the conclusion of the case is reached."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:47:29.777108+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1599p1Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1599p1Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1599_cause_conclusion_requires_complete_proofs_and_end_of_offers": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1599:p2@archive-7eb4bdf06c28",
+    "meaning": "Conclusion occurs if parties declare no more to add, the useful proof-proposal time expires, or the judge declares the case sufficiently instructed.",
+    "comparison": "The mapped shared predicate requires proofTakingComplete and either partiesHaveNoMoreProof or timeExpired. It omits the third source alternative that the judge declares the case sufficiently instructed and carries the separate ?1 proof-completion requirement into every ?2 alternative.",
+    "counterexample": "When the judge declares the case sufficiently instructed, with neither party declaration nor time expiration, the source?s third route applies but the mapped gate returns false.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because ProceduralRules.lean is Worker 3-owned. Requested all three ?2 alternatives, with the judge-sufficiently-instructed route represented separately and not subordinated to p1?s trigger.",
+    "regression": "CIC1599p2Check.lean compiles the two represented alternatives and negative cases; the mapped function has no judge-sufficiently-instructed input.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1599p2Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1599 ?2 states conclusion occurs whenever parties say they have nothing else to add, the judge-prescribed useful time for proposing proofs has elapsed, or the judge declares the cause sufficiently instructed. The shared causeMayBeConcluded predicate models only the first two alternatives and additionally requires proofTakingComplete.",
+    "specific_reason": "c.1599 ?2 states conclusion occurs whenever parties say they have nothing else to add, the judge-prescribed useful time for proposing proofs has elapsed, or the judge declares the cause sufficiently instructed. The shared causeMayBeConcluded predicate models only the first two alternatives and additionally requires proofTakingComplete.",
+    "supporting_evidence": [
+      "Latin pinned p2 span/hash: data/raw/8074cb56d53601e7.html 61871-62088 685086c5a586a531f84d724572f1c3e112a6b3df0642444240414d60072af84a.",
+      "English pinned p2 span/hash: data/raw/31eef94cd49c2c7c.html 34745-34967 32084fa27ebab7572e64dfcda539061790cdaa80672b2c8ae60ad87f29a46e08.",
+      "ProceduralRules.lean causeMayBeConcluded only accepts complete/noMore/expired inputs; no judge-declared-sufficiently-instructed input exists."
+    ],
+    "attempted_repairs": [
+      "Compared all three enumerated p2 modes to the shared predicate and noted its p1 completion input.",
+      "Compiled positive and negative checks for represented no-more-proof and timeout modes.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should add the judge-declared-sufficiently-instructed mode and distinguish it from the p1 proof-production-completion statement, then test each of the three p2 routes.",
+    "canon": 1599,
+    "clause": "p2",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/ProceduralRules.lean",
+    "mapped_declarations": [
+      "canon1599_cause_conclusion_requires_complete_proofs_and_end_of_offers"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "685086c5a586a531f84d724572f1c3e112a6b3df0642444240414d60072af84a",
+      "span": [
+        61871,
+        62088
+      ],
+      "exact_span": "Haec conclusio habetur quoties aut partes declarent se nihil aliud adducendum habere, aut utile proponendis probationibus tempus a iudice praestitutum elapsum sit, aut iudex declaret se satis instructam causam habere.",
+      "text": "Haec conclusio habetur quoties aut partes declarent se nihil aliud adducendum habere, aut utile proponendis probationibus tempus a iudice praestitutum elapsum sit, aut iudex declaret se satis instructam causam habere."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "32084fa27ebab7572e64dfcda539061790cdaa80672b2c8ae60ad87f29a46e08",
+      "span": [
+        34745,
+        34967
+      ],
+      "exact_span": "This conclusion occurs whenever the parties declare that they have nothing else to add, the useful time prescribed by the judge to propose proofs has elapsed, or the judge declares that the case is instructed sufficiently.",
+      "text": "This conclusion occurs whenever the parties declare that they have nothing else to add, the useful time prescribed by the judge to propose proofs has elapsed, or the judge declares that the case is instructed sufficiently."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:51:10.411286+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1599p2Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1599p2Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1599_cause_conclusion_requires_complete_proofs_and_end_of_offers": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1599:p3@archive-7eb4bdf06c28",
+    "meaning": "The judge must issue a decree stating the case has reached conclusion, in whatever manner conclusion occurred.",
+    "comparison": "The mapped function receives a CauseConclusionMode and a judgeIssuesDecree Boolean but ignores the mode and returns the Boolean. The theorem derives only judgeIssuesDecree=true, not that the decree states the cause has reached conclusion or that the mode is one under which conclusion occurred.",
+    "counterexample": "Any arbitrary decree Boolean=true passes in every mode, even if the decree does not declare that the cause has reached conclusion.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested a decree result whose content expressly identifies conclusion of the cause and whose requirement applies regardless of the valid route by which conclusion occurred.",
+    "regression": "CIC1599p3Check.lean compiles decree=true cases for multiple modes; function ignores mode and the theorem concludes only the input Boolean.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1599p3Check.lean (exit 0); mapped theorem has no axioms.",
+    "unresolved_reason": "c.1599 ?3 requires a decree that states the cause has reached conclusion, whatever mode produced it. The mapped causeConclusionDecreeIssued function ignores its mode and returns an arbitrary judgeIssuesDecree Boolean; the theorem only proves that Boolean and never connects decree content to conclusion status.",
+    "specific_reason": "c.1599 ?3 requires a decree that states the cause has reached conclusion, whatever mode produced it. The mapped causeConclusionDecreeIssued function ignores its mode and returns an arbitrary judgeIssuesDecree Boolean; the theorem only proves that Boolean and never connects decree content to conclusion status.",
+    "supporting_evidence": [
+      "Latin pinned p3 span/hash: data/raw/8074cb56d53601e7.html 62094-62177 1958dd142846dd2f510936ee63efe909fe973471b4023724b8ee6e3ce3cd95eb.",
+      "English pinned p3 span/hash: data/raw/31eef94cd49c2c7c.html 34972-35080 7bfb2de1b09c45af1a7a201f6002b182ab10dfa66f32c0b8856ad655eeed2e5b.",
+      "Parallel/Agent2.lean causeConclusionDecreeIssued ignores CauseConclusionMode and theorem only concludes decree=true; no conclusion-stated content field is present."
+    ],
+    "attempted_repairs": [
+      "Compared the source?s mandatory decree content and all-modes scope to the function and theorem.",
+      "Compiled checks across multiple modes with an arbitrary decree Boolean.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should encode the decree?s statement that the cause has reached conclusion and test that duty across each conclusion mode.",
+    "canon": 1599,
+    "clause": "p3",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1599p3_judge_decrees_conclusion_regardless_of_how_it_occurred"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "1958dd142846dd2f510936ee63efe909fe973471b4023724b8ee6e3ce3cd95eb",
+      "span": [
+        62094,
+        62177
+      ],
+      "exact_span": "De peracta conclusione in causa, quocumque modo ea acciderit, iudex decretum ferat.",
+      "text": "De peracta conclusione in causa, quocumque modo ea acciderit, iudex decretum ferat."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "7bfb2de1b09c45af1a7a201f6002b182ab10dfa66f32c0b8856ad655eeed2e5b",
+      "span": [
+        34972,
+        35080
+      ],
+      "exact_span": "The judge is to issue a decree that the case has reached its conclusion, in whatever manner it has occurred.",
+      "text": "The judge is to issue a decree that the case has reached its conclusion, in whatever manner it has occurred."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:56:05.479808+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1599p3Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1599p3Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1599p3_judge_decrees_conclusion_regardless_of_how_it_occurred": []
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1600:p1@archive-7eb4bdf06c28",
+    "meaning": "After conclusion, the judge may still call witnesses or arrange unrequested proofs only under the three c.1600 ?1 exception classes: private-good/all-party consent; other cases/heard parties/grave reason/no fraud-subornation danger; or any case/likely unjust sentence under c.1645 ?2 nn.1-3.",
+    "comparison": "The mapped PostConclusionProofReason enum contains judgeDiscoversEarlierProofWasWithheld, newlyNecessaryProofAfterPartiesHeard, and documentPreviouslyUnobtainableWithoutFault. Its theorem accepts every enum value. These labels and cases do not match the source?s three ?1 grounds; the previously unobtainable document is separately governed by ?2.",
+    "counterexample": "The mapped gate accepts a previously unobtainable document or a withheld-proof scenario as a ?1 reason, even if none of the three source ?1 exceptions is satisfied; it rejects source grounds that are not represented by the enum.",
+    "initial_severity": "CRITICAL",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested the actual three c.1600 ?1 reason classes and conditions, with p2?s previously unobtainable document separated.",
+    "regression": "CIC1600p1Check.lean compiles all three mapped enum cases, each of which returns true; comparing them to the pinned clause shows the list is materially different.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p1Check.lean (exit 0); mapped theorem has no axioms.",
+    "unresolved_reason": "c.1600 ?1 limits post-conclusion witness/proof admission to three listed grounds: private-good cases with all-party consent; other cases after hearing parties with grave reason and fraud/subornation risk removed; and any case where without new proof the sentence likely would be unjust for c.1645 ?2 nn.1-3 reasons. The mapped PostConclusionProofReason enum instead lists withheld earlier proof, newly necessary proof after parties heard, and a previously unobtainable document; these do not correspond to the source?s ?1 exception set, and the document ground belongs to ?2.",
+    "specific_reason": "c.1600 ?1 limits post-conclusion witness/proof admission to three listed grounds: private-good cases with all-party consent; other cases after hearing parties with grave reason and fraud/subornation risk removed; and any case where without new proof the sentence likely would be unjust for c.1645 ?2 nn.1-3 reasons. The mapped PostConclusionProofReason enum instead lists withheld earlier proof, newly necessary proof after parties heard, and a previously unobtainable document; these do not correspond to the source?s ?1 exception set, and the document ground belongs to ?2.",
+    "supporting_evidence": [
+      "Latin pinned p1 span/hash: data/raw/8074cb56d53601e7.html 62195-62348 53685d66f7f992b82de396a3792361ef245d01a512787f28cda53e8448b58d4f.",
+      "English pinned p1 span/hash: data/raw/31eef94cd49c2c7c.html 35095-35251 3f2d4224144863657691edd0d20c4956c9b32777682d576721bcf604962a5425.",
+      "Parallel/Agent2.lean PostConclusionProofReason has three different constructors; canon1600p1_postconclusion_proof_is_limited_to_enumerated_reasons proves every one is accepted."
+    ],
+    "attempted_repairs": [
+      "Compared the exact ?1 exception list with each enum constructor and mapped theorem.",
+      "Compiled all mapped enum cases to verify that the different list is accepted.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should replace the enum with the three exact ?1 exceptions and their separate qualifiers; keep the previously unobtainable document rule mapped under ?2, and test that each source ground passes only with its conditions.",
+    "canon": 1600,
+    "clause": "p1",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1600p1_postconclusion_proof_is_limited_to_enumerated_reasons"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "53685d66f7f992b82de396a3792361ef245d01a512787f28cda53e8448b58d4f",
+      "span": [
+        62195,
+        62348
+      ],
+      "exact_span": "Post conclusionem in causa iudex potest adhuc eosdem testes vel alios vocare aut alias probationes, quae antea non fuerint petitae, disponere tantummodo:",
+      "text": "Post conclusionem in causa iudex potest adhuc eosdem testes vel alios vocare aut alias probationes, quae antea non fuerint petitae, disponere tantummodo:"
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "3f2d4224144863657691edd0d20c4956c9b32777682d576721bcf604962a5425",
+      "span": [
+        35095,
+        35251
+      ],
+      "exact_span": "After the conclusion of the case, the judge can still summon the same or other witnesses or arrange for other proofs which were not requested earlier, only:",
+      "text": "After the conclusion of the case, the judge can still summon the same or other witnesses or arrange for other proofs which were not requested earlier, only:"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:59:44.819836+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1600p1Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p1Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1600p1_postconclusion_proof_is_limited_to_enumerated_reasons": []
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1600:p1i1@archive-7eb4bdf06c28",
+    "meaning": "For causes concerning only the parties? private good, new post-conclusion proofs are allowed if every party consents.",
+    "comparison": "The mapped newProofAfterConclusionAllowed Boolean ORs privateAllConsent, otherCaseGraveCauseNoFraud, and indispensableToAvoidUnjustSentence. This means the i1 declaration passes when either i2 or i3?s alternate field alone is true, even without private-only matter and all-party consent.",
+    "counterexample": "privateAllConsent=false, otherCaseGraveCauseNoFraud=true, indispensable=false yields true for this i1 predicate, although the source?s i1 requires a private-good cause and consent by all parties.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because ProceduralRules.lean is Worker 3-owned. Requested the private-good and unanimous-consent conditions be kept as i1?s own branch, separate from i2/i3 exceptions.",
+    "regression": "CIC1600p1i1Check.lean compiles private-consent and other-case-grave-reason truth cases; the shared OR permits another clause?s exception in isolation.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p1i1Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1600 ?1 i1 permits new post-conclusion proof in cases concerning only the parties? private good if all parties consent. The mapped shared OR predicate also accepts the other-case grave-reason/no-fraud route by itself or the likely-unjust-sentence route by itself, without the private-good and unanimous-consent conditions for this stable ID.",
+    "specific_reason": "c.1600 ?1 i1 permits new post-conclusion proof in cases concerning only the parties? private good if all parties consent. The mapped shared OR predicate also accepts the other-case grave-reason/no-fraud route by itself or the likely-unjust-sentence route by itself, without the private-good and unanimous-consent conditions for this stable ID.",
+    "supporting_evidence": [
+      "Latin pinned i1 span/hash: data/raw/8074cb56d53601e7.html 62352-62438 b7c253b69d2302f410f19dc38d7d331d7bbaf9172a72b0b772977cf72132c249.",
+      "English pinned i1 span/hash: data/raw/31eef94cd49c2c7c.html 35255-35344 879661a3d919547455ef8093991112f33d9309a9bfdb28d11a07d1c206418ebb.",
+      "ProceduralRules.lean newProofAfterConclusionAllowed is a three-way OR; c1600 i1?s privateAllConsent input is not required when either other input is true."
+    ],
+    "attempted_repairs": [
+      "Compared i1?s private-good/unanimous-consent conditions with the shared predicate?s OR branches.",
+      "Compiled focused examples showing the other-case route alone passes the i1 gate.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should model i1 as private-good-only plus consent by all parties, with separate i2/i3 branches and no cross-acceptance of those exceptions under this stable ID.",
+    "canon": 1600,
+    "clause": "p1i1",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/ProceduralRules.lean",
+    "mapped_declarations": [
+      "canon1600_postconclusion_new_proof_requires_listed_exception"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "b7c253b69d2302f410f19dc38d7d331d7bbaf9172a72b0b772977cf72132c249",
+      "span": [
+        62352,
+        62438
+      ],
+      "exact_span": "in causis, in quibus agitur de solo privato partium bono, si omnes partes consentiant;",
+      "text": "in causis, in quibus agitur de solo privato partium bono, si omnes partes consentiant;"
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "879661a3d919547455ef8093991112f33d9309a9bfdb28d11a07d1c206418ebb",
+      "span": [
+        35255,
+        35344
+      ],
+      "exact_span": "in cases which concern the private good of the parties alone, if all the parties consent;",
+      "text": "in cases which concern the private good of the parties alone, if all the parties consent;"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:03:18.356054+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1600p1i1Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p1i1Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1600_postconclusion_new_proof_requires_listed_exception": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1600:p1i2@archive-7eb4bdf06c28",
+    "meaning": "In cases other than those concerning only private good, a party hearing, a grave reason, and removal of any fraud/subornation risk are required to allow post-conclusion proof under i2.",
+    "comparison": "The mapped `otherCaseGraveCauseNoFraud` Boolean can package some i2 qualifiers, but the predicate has no separate partiesHeard input. Because the function ORs i2 with i1 and i3 alternatives, either other exception alone also passes this i2 mapping.",
+    "counterexample": "privateAllConsent=true, otherCaseGraveCauseNoFraud=false, indispensableToAvoidUnjustSentence=false makes the shared gate true for i2 even when parties were not heard and there is no grave reason.",
+    "initial_severity": "CRITICAL",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because ProceduralRules.lean is Worker 3-owned. Requested a distinct i2 branch requiring the other-case classification, prior hearing, grave reason, and eliminated fraud/subornation danger, without cross-accepting i1/i3 grounds.",
+    "regression": "CIC1600p1i2Check.lean compiles i2 grave/no-fraud and i1-consent-only cases, confirming that the shared OR accepts the i1 case under this i2 row.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p1i2Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1600 ?1 i2 applies in other cases after parties have been heard, with a grave reason and any fraud or subornation danger removed. The mapped shared predicate omits a separate hearing input and its OR lets the private-consent and likely-unjust-sentence flags satisfy this i2 condition by themselves.",
+    "specific_reason": "c.1600 ?1 i2 applies in other cases after parties have been heard, with a grave reason and any fraud or subornation danger removed. The mapped shared predicate omits a separate hearing input and its OR lets the private-consent and likely-unjust-sentence flags satisfy this i2 condition by themselves.",
+    "supporting_evidence": [
+      "Latin pinned i2 span/hash: data/raw/8074cb56d53601e7.html 62442-62574 7bc1d1812d66ce12d411028efe7c1b5486fac399b06a18625331c9423d46e95f.",
+      "English pinned i2 span/hash: data/raw/31eef94cd49c2c7c.html 35348-35493 15bed411606da0ae987940f263ca3f0605040646da249f98264f2e1ce026a868.",
+      "ProceduralRules.lean gate has no heard-parties input and ORs i1, i2, and i3 booleans; i1-only positive input makes the full gate true."
+    ],
+    "attempted_repairs": [
+      "Compared i2 qualifiers and scope to the shared disjunction.",
+      "Compiled examples for the i2 route and i1-only cross-acceptance.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should isolate i2 as its own branch, requiring the parties to be heard, grave reason, and no fraud/subornation danger in other cases; do not allow i1/i3 conditions alone.",
+    "canon": 1600,
+    "clause": "p1i2",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/ProceduralRules.lean",
+    "mapped_declarations": [
+      "canon1600_postconclusion_new_proof_requires_listed_exception"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "7bc1d1812d66ce12d411028efe7c1b5486fac399b06a18625331c9423d46e95f",
+      "span": [
+        62442,
+        62574
+      ],
+      "exact_span": "in ceteris causis, auditis partibus et dummodo gravis exstet ratio itemque quodlibet fraudis vel subornationis periculum removeatur;",
+      "text": "in ceteris causis, auditis partibus et dummodo gravis exstet ratio itemque quodlibet fraudis vel subornationis periculum removeatur;"
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "15bed411606da0ae987940f263ca3f0605040646da249f98264f2e1ce026a868",
+      "span": [
+        35348,
+        35493
+      ],
+      "exact_span": "in other cases, after the parties have been heard and provided that there is a grave reason and any danger of fraud or subornation is eliminated;",
+      "text": "in other cases, after the parties have been heard and provided that there is a grave reason and any danger of fraud or subornation is eliminated;"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:07:34.432020+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1600p1i2Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p1i2Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1600_postconclusion_new_proof_requires_listed_exception": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1600:p1i3@archive-7eb4bdf06c28",
+    "meaning": "In any case, post-conclusion new proof is allowed where without it the sentence is likely to be unjust for one of the c.1645 ?2 nn.1-3 grounds.",
+    "comparison": "The mapped `indispensableToAvoidUnjustSentence` Boolean is only a generic injustice/indispensability flag; it does not identify the cited c.1645 grounds or the likelihood condition. Further, the shared OR accepts the i1 private-consent or i2 grave-reason route alone under this i3 stable ID.",
+    "counterexample": "privateAllConsent=true and both other booleans=false satisfies the gate even if no c.1645 ?2 n.1-3 ground or likelihood of injustice exists.",
+    "initial_severity": "CRITICAL",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because ProceduralRules.lean is Worker 3-owned. Requested a distinct i3 branch tied to likely injustice and the c.1645 ?2 nn.1-3 grounds, with no cross-acceptance of i1/i2 routes.",
+    "regression": "CIC1600p1i3Check.lean compiles the generic injustice and i1-only inputs; the shared OR accepts the i1-only case for the i3 clause.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p1i3Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1600 ?1 i3 allows new proof in all cases where it is likely the sentence will be unjust unless the proof is admitted, for the grounds in c.1645 ?2 nn.1-3. The shared OR predicate does not model those referenced grounds or likelihood as distinct inputs, and permits i1 or i2 conditions alone to satisfy this i3 row.",
+    "specific_reason": "c.1600 ?1 i3 allows new proof in all cases where it is likely the sentence will be unjust unless the proof is admitted, for the grounds in c.1645 ?2 nn.1-3. The shared OR predicate does not model those referenced grounds or likelihood as distinct inputs, and permits i1 or i2 conditions alone to satisfy this i3 row.",
+    "supporting_evidence": [
+      "Latin pinned i3 span/hash: data/raw/8074cb56d53601e7.html 62578-62740 e3789e43a3b9665c798d56e39745b16e7962d22fb45f3a1b74cdb6de73932d53.",
+      "English pinned i3 span/hash: data/raw/31eef94cd49c2c7c.html 35497-35656 26806b549cc3c0d20a95cc5959891bb2683441096d05ec7b572839ae955b9df0.",
+      "ProceduralRules.lean has one OR predicate for i1-i3; no c.1645 ground inputs are present, and the private-consent flag alone makes the i3 row true."
+    ],
+    "attempted_repairs": [
+      "Compared the c.1645 ?2 cross-reference and likely-injustice condition to the generic shared predicate.",
+      "Compiled focused examples showing the i1 route alone satisfies this i3 gate.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should model likely injustice from a c.1645 ?2 nn.1-3 ground in a distinct i3 branch, and keep i1/i2 exception pathways separate.",
+    "canon": 1600,
+    "clause": "p1i3",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/ProceduralRules.lean",
+    "mapped_declarations": [
+      "canon1600_postconclusion_new_proof_requires_listed_exception"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "e3789e43a3b9665c798d56e39745b16e7962d22fb45f3a1b74cdb6de73932d53",
+      "span": [
+        62578,
+        62740
+      ],
+      "exact_span": "in omnibus causis, quoties verisimile est, nisi probatio nova admittatur, sententiam iniustam futuram esse propter rationes, de quibus in can. 1645, § 2, nn. 1-3.",
+      "text": "in omnibus causis, quoties verisimile est, nisi probatio nova admittatur, sententiam iniustam futuram esse propter rationes, de quibus in can. 1645, § 2, nn. 1-3."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "26806b549cc3c0d20a95cc5959891bb2683441096d05ec7b572839ae955b9df0",
+      "span": [
+        35497,
+        35656
+      ],
+      "exact_span": "in all cases whenever it is likely that the sentence will be unjust because of the reasons mentioned in can. 1645, §2, nn. 1-3 unless the new proof is allowed.",
+      "text": "in all cases whenever it is likely that the sentence will be unjust because of the reasons mentioned in can. 1645, §2, nn. 1-3 unless the new proof is allowed."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:12:38.509063+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1600p1i3Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p1i3Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1600_postconclusion_new_proof_requires_listed_exception": [
+        "propext"
+      ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
     "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
