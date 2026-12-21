@@ -1,0 +1,884 @@
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1562p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1562p1Check.lean
+new file mode 100644
+index 0000000..1f677b3
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1562p1Check.lean
+@@ -0,0 +1,13 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++/- c. 1562 §1 requires the judge to remind the witness of the grave duty
++   to state the whole and only truth. The mapped predicate also requires an
++   oath to be administered or refused, which belongs to §2. These examples
++   expose the extra §2 dependency while confirming the mapped predicate's
++   own positive and negative behavior. -/
++example : witnessOathStatusValid true true false = true := by rfl
++example : witnessOathStatusValid true false false = false := by rfl
++
++#print axioms canon1562_truth_duty_and_oath_or_refusal_are_recorded
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1562p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1562p2Check.lean
+new file mode 100644
+index 0000000..137ff65
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1562p2Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++/- c. 1562 §2 requires oath administration, but if the witness refuses,
++   requires the witness to be heard without oath. The mapped predicate lets
++   refusal alone pass and also requires the unrelated §1 reminder. -/
++example : witnessOathStatusValid true false true = true := by rfl
++example : witnessOathStatusValid false true false = false := by rfl
++
++#print axioms canon1562_truth_duty_and_oath_or_refusal_are_recorded
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1563Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1563Check.lean
+new file mode 100644
+index 0000000..ccc3e98
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1563Check.lean
+@@ -0,0 +1,19 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++def complete1563Inquiry : WitnessKnowledgeInquiry :=
++  { identityVerified := true
++    relationToPartiesExamined := true
++    informationSourceExamined := true
++    timeOfKnowledgeExamined := true }
++
++example : witnessKnowledgeInquiryComplete complete1563Inquiry := by
++  exact ⟨rfl, rfl, rfl, rfl⟩
++
++example : ¬ witnessKnowledgeInquiryComplete
++    { complete1563Inquiry with informationSourceExamined := false } := by
++  intro h
++  cases h.2.2.1
++
++#print axioms canon1563_judge_tests_identity_relation_source_and_time_of_knowledge
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1564Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1564Check.lean
+new file mode 100644
+index 0000000..eba8df8
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1564Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : witnessQuestionProper true true true true true = true := by rfl
++example : witnessQuestionProper true true true false true = false := by rfl
++
++/- The predicate has no inputs for deceptive/captious form, offense, or
++   relevance to the pending case, although c. 1564 names each constraint. -/
++#print axioms canon1564_proper_question_satisfies_all_form_constraints
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1565p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1565p1Check.lean
+new file mode 100644
+index 0000000..dd87c64
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1565p1Check.lean
+@@ -0,0 +1,8 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : advanceWitnessQuestionDisclosureAllowed false = false := by rfl
++example : advanceWitnessQuestionDisclosureAllowed true = true := by rfl
++
++#print axioms canon1565_advance_question_disclosure_requires_exception
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1565p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1565p2Check.lean
+new file mode 100644
+index 0000000..57ce429
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1565p2Check.lean
+@@ -0,0 +1,9 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : witnessMemoryMayBePrompted true true = true := by rfl
++example : witnessMemoryMayBePrompted false true = false := by rfl
++example : witnessMemoryMayBePrompted true false = false := by rfl
++
++#print axioms canon1565p2_memory_prompt_requires_fading_memory_and_no_risk
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1566Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1566Check.lean
+new file mode 100644
+index 0000000..b4eb01b
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1566Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : oralTestimonyReadingAllowed true = true := by rfl
++example : oralTestimonyReadingAllowed false = false := by rfl
++
++/- The mapped gate has no oral-testimony input and no fact that notes were
++   brought by the witness, although both distinguishable source requirements
++   are in c. 1566. -/
++#print axioms canon1566_witness_gives_oral_testimony_without_reading_except_accounts
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1567p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1567p1Check.lean
+new file mode 100644
+index 0000000..dec9a32
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1567p1Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : testimonyRecordValid true true = true := by rfl
++example : testimonyRecordValid false true = false := by rfl
++
++/- The mapped predicate has no immediacy input and no distinction between
++   exact words of directly relevant testimony and other matter. -/
++#print axioms canon1567_testimony_record_requires_notary_and_substance
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1567p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1567p2Check.lean
+new file mode 100644
+index 0000000..b15367e
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1567p2Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : recordingMayBeUsed true false false = true := by rfl
++example : recordingMayBeUsed false false false = false := by rfl
++example : recordingMayBeUsed true true false = false := by rfl
++example : recordingMayBeUsed true true true = true := by rfl
++
++#print axioms canon1567p2_recording_requires_written_transcription_and_signature_when_possible
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1568Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1568Check.lean
+new file mode 100644
+index 0000000..7edfcb9
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1568Check.lean
+@@ -0,0 +1,18 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++def complete1568Minute : TestimonyMinute :=
++  { oathAdministeredRemittedOrRefusedRecorded := true
++    participantsRecorded := true
++    addedQuestionsRecorded := true
++    notableEventsRecorded := true }
++
++example : testimonyMinuteComplete complete1568Minute := by
++  exact ⟨rfl, rfl, rfl, rfl⟩
++example : ¬ testimonyMinuteComplete
++    { complete1568Minute with addedQuestionsRecorded := false } := by
++  intro h
++  cases h.2.2.1
++
++#print axioms canon1568_notary_records_oath_attendance_added_questions_and_events
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1569p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1569p1Check.lean
+new file mode 100644
+index 0000000..0d9194b
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1569p1Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : depositionActValid true false false false = false := by rfl
++example : depositionActValid false true true true = false := by rfl
++
++/- §1 requires the deposition to be read or played and gives the witness
++   specified opportunities to amend it. The mapped predicate instead also
++   requires the three §2 signatures and has no amendment-opportunity input. -/
++#print axioms canon1569_deposition_act_requires_review_and_all_signatures
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1569p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1569p2Check.lean
+new file mode 100644
+index 0000000..ae962a5
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1569p2Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : depositionActValid true true true true = true := by rfl
++example : depositionActValid false true true true = false := by rfl
++
++/- The p2 signature requirement is represented, but it incorrectly inherits
++   the separate p1 witness-review condition. -/
++#print axioms canon1569_deposition_act_requires_review_and_all_signatures
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1570Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1570Check.lean
+new file mode 100644
+index 0000000..20089fc
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1570Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : witnessMayBeRecalled true true true = true := by rfl
++example : witnessMayBeRecalled false true true = false := by rfl
++example : witnessMayBeRecalled true false true = false := by rfl
++example : witnessMayBeRecalled true true false = false := by rfl
++
++#print axioms canon1570_reexamination_requires_prepublication_usefulness_and_no_risk
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1571Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1571Check.lean
+new file mode 100644
+index 0000000..746d490
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1571Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : witnessExpenseReimbursement 5 3 = 8 := by rfl
++example : witnessExpenseReimbursement 0 0 = 0 := by rfl
++
++/- The arithmetic function does not accept a judicial assessment or
++   distinguish incurred expense/lost profit from the amount assessed. -/
++#print axioms canon1571_witness_reimbursement_includes_expense_and_lost_profit
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1572i1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1572i1Check.lean
+new file mode 100644
+index 0000000..4577382
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1572i1Check.lean
+@@ -0,0 +1,17 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++def complete1572i1Review : WitnessCredibilityFactors :=
++  { testimonialLettersNeeded := false
++    testimonialLettersObtained := false
++    characterConsidered := true
++    personalKnowledgeConsidered := true
++    consistencyConsidered := true
++    corroborationConsidered := true }
++
++example : credibilityAssessmentComplete complete1572i1Review = true := by decide
++example : credibilityAssessmentComplete
++    { complete1572i1Review with characterConsidered := false } = false := by decide
++
++#print axioms canon1572_complete_credibility_review_checks_all_factors
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1572i2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1572i2Check.lean
+new file mode 100644
+index 0000000..dd81b1d
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1572i2Check.lean
+@@ -0,0 +1,17 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++def complete1572i2Review : WitnessCredibilityFactors :=
++  { testimonialLettersNeeded := false
++    testimonialLettersObtained := false
++    characterConsidered := true
++    personalKnowledgeConsidered := true
++    consistencyConsidered := true
++    corroborationConsidered := true }
++
++example : credibilityAssessmentComplete complete1572i2Review = true := by decide
++example : credibilityAssessmentComplete
++    { complete1572i2Review with personalKnowledgeConsidered := false } = false := by decide
++
++#print axioms canon1572_complete_credibility_review_checks_all_factors
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1572i3Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1572i3Check.lean
+new file mode 100644
+index 0000000..3b53340
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1572i3Check.lean
+@@ -0,0 +1,17 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++def complete1572i3Review : WitnessCredibilityFactors :=
++  { testimonialLettersNeeded := false
++    testimonialLettersObtained := false
++    characterConsidered := true
++    personalKnowledgeConsidered := true
++    consistencyConsidered := true
++    corroborationConsidered := true }
++
++example : credibilityAssessmentComplete complete1572i3Review = true := by decide
++example : credibilityAssessmentComplete
++    { complete1572i3Review with consistencyConsidered := false } = false := by decide
++
++#print axioms canon1572_complete_credibility_review_checks_all_factors
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1572i4Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1572i4Check.lean
+new file mode 100644
+index 0000000..035a48e
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1572i4Check.lean
+@@ -0,0 +1,24 @@
++import CanonLaw.BookVII.Parallel.Agent1Supplement
++
++open CanonLaw.BookVII.Parallel.Agent1Supplement
++
++def no1572i4Review : CorroborationReview :=
++  { testimonyIsBeingEvaluated := false
++    coWitnessesExist := false
++    otherProofConfirms := false
++    corroborationFactorsConsidered := false }
++
++def considered1572i4Review : CorroborationReview :=
++  { testimonyIsBeingEvaluated := true
++    coWitnessesExist := false
++    otherProofConfirms := false
++    corroborationFactorsConsidered := true }
++
++def omitted1572i4Review : CorroborationReview :=
++  { no1572i4Review with testimonyIsBeingEvaluated := true }
++
++example : canon1572Item4ReviewComplies no1572i4Review = true := by decide
++example : canon1572Item4ReviewComplies considered1572i4Review = true := by decide
++example : canon1572Item4ReviewComplies omitted1572i4Review = false := by decide
++
++#print axioms canon1572Item4_compliance_iff_no_evaluation_or_factor_considered
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1572mainCheck.lean b/review/audit/comprehensive-semantic/worker-6/CIC1572mainCheck.lean
+new file mode 100644
+index 0000000..af6219d
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1572mainCheck.lean
+@@ -0,0 +1,21 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++def complete1572Review : CredibilityReviewFacts :=
++  { testimonialLettersNeeded := false
++    testimonialLettersObtained := false
++    testimonyCoherent := true
++    knowledgeCertain := true
++    honorAndConditionSuitable := true
++    relatedToParties := true }
++
++example : witnessCredibilityReviewComplete complete1572Review := by
++  exact ⟨Or.inl rfl, rfl, rfl, rfl, rfl⟩
++
++example : ¬ witnessCredibilityReviewComplete
++    { complete1572Review with relatedToParties := false } := by
++  intro h
++  cases h.2.2.2.2
++
++#print axioms canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1573Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1573Check.lean
+new file mode 100644
+index 0000000..586df8f
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1573Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : singleWitnessFullProof true true = true := by rfl
++example : singleWitnessFullProof false false = false := by rfl
++
++/- The predicate contains only the qualified-witness/official-matter route;
++   c. 1573 separately allows surrounding circumstances to suggest otherwise. -/
++#print axioms canon1573_single_witness_full_proof_requires_qualified_exception
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1574Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1574Check.lean
+new file mode 100644
+index 0000000..8d7b7c8
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1574Check.lean
+@@ -0,0 +1,9 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertRequired true false = true := by rfl
++example : expertRequired false true = true := by rfl
++example : expertRequired false false = false := by rfl
++
++#print axioms canon1574_law_or_judicial_order_requires_expert
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1575Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1575Check.lean
+new file mode 100644
+index 0000000..d19d957
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1575Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertAppointmentProcedurallyValid true true = true := by rfl
++example : expertAppointmentProcedurallyValid true false = false := by rfl
++example : expertAppointmentProcedurallyValid false true = false := by rfl
++
++/- The mapped predicate only models a new appointment after parties are
++   heard. It has no route for adopting an existing expert report. -/
++#print axioms canon1575_expert_appointment_requires_judicial_selection_and_hearing
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1576Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1576Check.lean
+new file mode 100644
+index 0000000..8c23397
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1576Check.lean
+@@ -0,0 +1,9 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : expertExclusionAllowed true true = true := by rfl
++example : expertExclusionAllowed false true = false := by rfl
++example : expertExclusionAllowed true false = false := by rfl
++
++#print axioms canon1576_expert_exclusion_uses_witness_exclusion_grounds
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1577p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1577p1Check.lean
+new file mode 100644
+index 0000000..ac9a901
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1577p1Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertMandateComplete true true true = true := by rfl
++example : expertMandateComplete true false false = false := by rfl
++
++/- p1 defines the items by decree while considering the parties’ submissions;
++   the shared predicate also requires p2 materials and p3 deadline. -/
++#print axioms canon1577_expert_mandate_requires_questions_material_and_deadline
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1577p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1577p2Check.lean
+new file mode 100644
+index 0000000..80cdbac
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1577p2Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertMandateComplete true true true = true := by rfl
++example : expertMandateComplete false true false = false := by rfl
++
++/- p2 materials are represented, but the p2 stable ID also requires p1
++   questions and p3 deadline inputs. -/
++#print axioms canon1577_expert_mandate_requires_questions_material_and_deadline
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1577p3Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1577p3Check.lean
+new file mode 100644
+index 0000000..bbe7a8b
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1577p3Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertMandateComplete true true true = true := by rfl
++example : expertMandateComplete false false true = false := by rfl
++
++/- p3 requires a deadline set after hearing the expert; the shared predicate
++   has a deadline bit but no prior-hearing input and bundles p1/p2 fields. -/
++#print axioms canon1577_expert_mandate_requires_questions_material_and_deadline
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1578p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1578p1Check.lean
+new file mode 100644
+index 0000000..57f81eb
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1578p1Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertReportValid true true = true := by rfl
++example : expertReportValid true false = false := by rfl
++
++/- p1 report form (separate, or one ordered and signed by all, with any
++   differences noted) is conjoined with p2 sources/methods evidence. -/
++#print axioms canon1578_expert_report_requires_separate_or_authorized_joint_report_and_basis
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1578p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1578p2Check.lean
+new file mode 100644
+index 0000000..c740cf0
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1578p2Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertReportValid true true = true := by rfl
++example : expertReportValid false true = false := by rfl
++
++/- p2 source/method/conclusion-basis completeness is represented by one
++   input, but the p2 stable ID also requires p1 report-form state. -/
++#print axioms canon1578_expert_report_requires_separate_or_authorized_joint_report_and_basis
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1578p3Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1578p3Check.lean
+new file mode 100644
+index 0000000..9637a2e
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1578p3Check.lean
+@@ -0,0 +1,9 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : expertMayBeRecalledForExplanation true true = true := by rfl
++example : expertMayBeRecalledForExplanation false true = false := by rfl
++example : expertMayBeRecalledForExplanation true false = false := by rfl
++
++#print axioms canon1578p3_expert_may_be_recalled_for_needed_explanation
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1579p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1579p1Check.lean
+new file mode 100644
+index 0000000..3eb3dcf
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1579p1Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertConclusionDecisionReasoned true true = true := by rfl
++example : expertConclusionDecisionReasoned true false = false := by rfl
++
++/- p1 requires careful consideration of expert conclusions and all other
++   circumstances; the shared predicate also requires p2 reasons. -/
++#print axioms canon1579_expert_conclusion_requires_whole_record_and_reasons
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1579p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1579p2Check.lean
+new file mode 100644
+index 0000000..cc4f9ab
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1579p2Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : expertConclusionDecisionReasoned true true = true := by rfl
++example : expertConclusionDecisionReasoned false true = false := by rfl
++
++/- p2 reasons can be present in the decision, but the shared predicate also
++   requires the p1 all-circumstances input. -/
++#print axioms canon1579_expert_conclusion_requires_whole_record_and_reasons
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1580Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1580Check.lean
+new file mode 100644
+index 0000000..c5b8960
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1580Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : expertCompensationDeterminedEquitably true true = true := by rfl
++example : expertCompensationDeterminedEquitably false true = false := by rfl
++example : expertCompensationDeterminedEquitably true false = false := by rfl
++
++/- The source also requires payment of expenses and fees; the mapped function
++   has no payment-completed input. -/
++#print axioms canon1580_expert_fees_require_equitable_judicial_determination_and_respect_for_law
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1581p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1581p1Check.lean
+new file mode 100644
+index 0000000..95c401f
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1581p1Check.lean
+@@ -0,0 +1,9 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : partyExpertMayParticipate true true = true := by rfl
++example : partyExpertMayParticipate true false = false := by rfl
++example : partyExpertMayParticipate false true = false := by rfl
++
++#print axioms canon1581_private_expert_requires_judicial_approval
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1581p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1581p2Check.lean
+new file mode 100644
+index 0000000..b8f67d2
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1581p2Check.lean
+@@ -0,0 +1,13 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : privateExpertMayInspectActs true true = true := by rfl
++example : privateExpertMayInspectActs false true = false := by rfl
++example : privateExpertMayInspectActs true false = false := by rfl
++example : privateExpertMaySubmitOwnReport true = true := by rfl
++
++/- The source also allows admitted private experts to attend the expert
++   operation; the mapped declarations expose only file inspection and report. -/
++#print axioms canon1581p2_private_expert_inspection_requires_admission_and_necessity
++#print axioms canon1581p2_private_expert_may_submit_report
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1582Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1582Check.lean
+new file mode 100644
+index 0000000..978fe09
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1582Check.lean
+@@ -0,0 +1,19 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : inspectionPlanValid ⟨true, true, true⟩ := by
++  exact ⟨rfl, rfl, rfl⟩
++
++example : inspectionPlanValid ⟨false, true, true⟩ → False := by
++  simp [inspectionPlanValid]
++
++example : inspectionPlanValid ⟨true, false, true⟩ → False := by
++  simp [inspectionPlanValid]
++
++example : inspectionPlanValid ⟨true, true, false⟩ → False := by
++  simp [inspectionPlanValid]
++
++/- The mapped plan checks decree, prior hearing, and description, but has no
++   input for the judge's finding that an on-site visit/inspection is opportune. -/
++#print axioms canon1582_judicial_inspection_requires_decree_prior_hearing_and_description
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1583Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1583Check.lean
+new file mode 100644
+index 0000000..772f4ac
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1583Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : inspectionRecordPrepared true = true := by rfl
++example : inspectionRecordPrepared false = false := by rfl
++
++/- This is only the local drafting duty attached to completed recognition; it
++   does not establish that an instrument was actually drafted in a case. -/
++#print axioms canon1583_completed_recognition_is_recorded
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1584Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1584Check.lean
+new file mode 100644
+index 0000000..5e380a3
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1584Check.lean
+@@ -0,0 +1,12 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : presumptionKind lawfulPresumptionExample = true := by decide
++example : presumptionKind judicialPresumptionExample = true := by decide
++example : presumptionKind { lawfulPresumptionExample with subjectMatterUncertain := false } = false := by decide
++example : presumptionKind { judicialPresumptionExample with conjectureProbable := false } = false := by decide
++example : presumptionKind { lawfulPresumptionExample with establishedByLaw := false } = false := by decide
++example : presumptionKind { judicialPresumptionExample with conjecturedByJudge := false } = false := by decide
++
++#print axioms canon1584_presumption_distinguishes_law_from_judicial_inference
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1585Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1585Check.lean
+new file mode 100644
+index 0000000..1ff7dc7
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1585Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : presumptionShiftsBurden true = true := by rfl
++example : presumptionShiftsBurden false = false := by rfl
++
++/- The single input is only `presumptionEstablished`; no separate legal-kind,
++   favorable-to-party, or opposing-party identity is represented. -/
++#print axioms canon1585_legal_presumption_shifts_opposing_burden
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1586Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1586Check.lean
+new file mode 100644
+index 0000000..8a0f111
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1586Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : humanPresumptionPermitted true true = true := by rfl
++example : humanPresumptionPermitted false true = false := by rfl
++example : humanPresumptionPermitted true false = false := by rfl
++
++/- The second field says merely connected; the source requires direct
++   connection, and neither the structure nor predicate distinguishes it. -/
++#print axioms canon1586_nonstatutory_presumption_requires_certain_connected_fact
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1587Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1587Check.lean
+new file mode 100644
+index 0000000..a421d5c
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1587Check.lean
+@@ -0,0 +1,12 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : incidentalCauseExists true true true = true := by rfl
++example : incidentalCauseExists false true true = false := by rfl
++example : incidentalCauseExists true false true = false := by rfl
++example : incidentalCauseExists true true false = false := by rfl
++
++/- The source also describes a proposed question that frequently must be
++   resolved before the principal question; no such input exists in the gate. -/
++#print axioms canon1587_incidental_cause_requires_citation_and_connected_question
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1588Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1588Check.lean
+new file mode 100644
+index 0000000..e0e9900
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1588Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : incidentalPetitionValid true true = true := by rfl
++example : incidentalPetitionValid false true = false := by rfl
++example : incidentalPetitionValid true false = false := by rfl
++
++/- The source authorizes written or oral proposal; the model has no form input. -/
++#print axioms canon1588_incidental_petition_requires_connection_and_competent_judge
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1589p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1589p1Check.lean
+new file mode 100644
+index 0000000..2d39630
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1589p1Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : incidentalQuestionRequiresPreliminaryDecision true true = true := by rfl
++example : incidentalQuestionRequiresPreliminaryDecision false true = false := by rfl
++example : incidentalQuestionRequiresPreliminaryDecision true false = false := by rfl
++
++/- The source also requires petition receipt, hearing, prompt decision,
++   admission/rejection, and gravity-based choice of decision form. -/
++#print axioms canon1589_incidental_preliminary_decision_requires_basis_and_need
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1589p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1589p2Check.lean
+new file mode 100644
+index 0000000..cacf753
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1589p2Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : incidentalIssueMayBeReserved false true = false := by rfl
++example : incidentalIssueMayBeReserved true true = true := by rfl
++example : incidentalIssueMayBeReserved true false = false := by rfl
++
++/- The source requires a decree directing consideration with the principal
++   case; the mapped function only combines the condition and reservation input. -/
++#print axioms canon1589p2_unneeded_incidental_issue_is_reserved_for_final_cause_decision
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1590p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1590p1Check.lean
+new file mode 100644
+index 0000000..0960db2
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1590p1Check.lean
+@@ -0,0 +1,9 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : incidentalIssueMayUseOralProcess true false = true := by rfl
++example : incidentalIssueMayUseOralProcess true true = false := by rfl
++example : incidentalIssueMayUseOralProcess false false = false := by rfl
++
++#print axioms canon1590_grave_issue_may_exclude_oral_incidental_process
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1590p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1590p2Check.lean
+new file mode 100644
+index 0000000..8bcfd10
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1590p2Check.lean
+@@ -0,0 +1,9 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : incidentalDecreeMayBeDelegated .auditorByDelegation = true := by rfl
++example : incidentalDecreeMayBeDelegated .presidentByDelegation = true := by rfl
++example : incidentalDecreeMayBeDelegated .tribunalByDecree = true := by rfl
++
++#print axioms canon1590p2_incidental_decree_may_be_committed_to_auditor_or_president
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1591Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1591Check.lean
+new file mode 100644
+index 0000000..ae95668
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1591Check.lean
+@@ -0,0 +1,11 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : interlocutoryDecisionMayChange true true = true := by rfl
++example : interlocutoryDecisionMayChange false true = false := by rfl
++example : interlocutoryDecisionMayChange true false = false := by rfl
++
++/- The source additionally requires an available actor, party request or
++   ex-officio route, and hearing the parties. -/
++#print axioms canon1591_interlocutory_change_requires_open_cause_and_just_cause
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1592p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1592p1Check.lean
+new file mode 100644
+index 0000000..be7782b
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1592p1Check.lean
+@@ -0,0 +1,12 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : respondentAbsenceMayBeDeclared true true = true := by rfl
++example : respondentAbsenceMayBeDeclared false true = false := by rfl
++example : respondentAbsenceMayBeDeclared true false = false := by rfl
++
++/- The source also distinguishes failure to respond under c.1507 §1 and
++   requires declaration of absence plus a decree to proceed to judgment and
++   execution; these are not inputs/outputs of this gate. -/
++#print axioms canon1592_absence_declaration_requires_valid_service_and_no_excuse
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1592p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1592p2Check.lean
+new file mode 100644
+index 0000000..8e6e5b0
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1592p2Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : citationConfirmedBeforeAbsenceDecree true = true := by rfl
++example : citationConfirmedBeforeAbsenceDecree false = false := by rfl
++
++/- The input label bundles proof of legitimate service, timely receipt and
++   respondent identity; the source also allows re-citation where necessary. -/
++#print axioms canon1592p2_absence_decree_requires_proof_of_timely_legal_service
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1593p1Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1593p1Check.lean
+new file mode 100644
+index 0000000..a44e3c8
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1593p1Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.ProceduralRules
++
++open CanonLaw.BookVII.ProceduralRules
++
++example : lateRespondentMaySubmit true = true := by rfl
++example : lateRespondentMaySubmit false = false := by rfl
++
++/- The source's permission covers conclusions and proofs, is subject to c.1600,
++   and includes a duty to avoid intentional unnecessary delay. -/
++#print axioms canon1593_late_entry_before_definition_preserves_submissions
+diff --git a/review/audit/comprehensive-semantic/worker-6/CIC1593p2Check.lean b/review/audit/comprehensive-semantic/worker-6/CIC1593p2Check.lean
+new file mode 100644
+index 0000000..95a0d35
+--- /dev/null
++++ b/review/audit/comprehensive-semantic/worker-6/CIC1593p2Check.lean
+@@ -0,0 +1,10 @@
++import CanonLaw.BookVII.Parallel.Agent2
++
++open CanonLaw.BookVII.Parallel.Agent2
++
++example : defaultingPartyRemedyAvailable .ordinaryImpugnation false false = true := by rfl
++example : defaultingPartyRemedyAvailable .nullityComplaintOnProvedBlamelessImpediment true true = true := by rfl
++example : defaultingPartyRemedyAvailable .nullityComplaintOnProvedBlamelessImpediment false true = false := by rfl
++example : defaultingPartyRemedyAvailable .nullityComplaintOnProvedBlamelessImpediment true false = false := by rfl
++
++#print axioms canon1593p2_nullity_remedy_requires_proved_impediment_and_prior_inability_without_fault

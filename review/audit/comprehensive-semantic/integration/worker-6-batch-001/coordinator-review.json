@@ -1,0 +1,97 @@
+{
+    "review_id":  "primary-preintegration-hold-worker6-batch001",
+    "reviewed_at_utc":  "2026-12-21T00:04:46.2053423Z",
+    "reviewer":  "primary_coordinator",
+    "worker":  6,
+    "worker_commit":  "70777bf467eb5344302e0bd5a8e2a3918bad54e2",
+    "parent":  "28af3b8617a738f074bdfe18d0ae046124a889dc",
+    "assignment_generation":  "six-worker-v2-20261220",
+    "assignment_sha256":  "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+    "receipt_range":  {
+                          "start_inclusive":  0,
+                          "end_exclusive":  50,
+                          "count":  50
+                      },
+    "source_review":  {
+                          "status":  "passed_for_source_identity_and_exact_spans",
+                          "independent_rerun":  "python review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py . --limit 50",
+                          "source_spans_verified":  100,
+                          "evidence_file":  "review/audit/comprehensive-semantic/worker-6/batch-001-evidence.json",
+                          "evidence_sha256":  "5474acebd40cdad5c5d2b14c441b5c908d42035541b20bf206481d5d26625f27"
+                      },
+    "individual_compile_review":  {
+                                      "status":  "passed",
+                                      "independent_rerun":  "lake env lean -j 1 on each of the 50 committed provision check fixtures",
+                                      "passed":  50,
+                                      "failed":  0,
+                                      "central_log":  "review/audit/comprehensive-semantic/integration/worker-6-batch-001/central-lean-rerun.log",
+                                      "central_log_sha256":  "b2e607d170a53e93dedc4f1086e453a656707343c872c14537ef40ca02484c9f"
+                                  },
+    "proof_integrity":  {
+                            "worker_audit_record_status":  "passed",
+                            "declarations_inspected":  957,
+                            "modules":  [
+                                            "CanonLaw/BookVII/Parallel/Agent1Supplement.lean",
+                                            "CanonLaw/BookVII/Parallel/Agent2.lean",
+                                            "CanonLaw/BookVII/ProceduralRules.lean"
+                                        ],
+                            "source_token_violations":  [
+
+                                                        ],
+                            "unresolved_mappings":  [
+
+                                                    ],
+                            "missing_axiom_inspections":  [
+
+                                                          ],
+                            "unapproved_axiom_dependencies":  {
+
+                                                              },
+                            "worker_report_sha256":  "e873f79fed3bd175add1d7c763fea6d8e6e5c2bbb2adb68e8e85ea2ed5412a4e",
+                            "primary_rerun_status":  "not_yet_independently_rerun"
+                        },
+    "semantic_review":  {
+                            "status":  "held_incomplete",
+                            "cat3_findings":  32,
+                            "cat3_stable_ids":  [
+                                                    "CIC:1562:p1@archive-7eb4bdf06c28",
+                                                    "CIC:1562:p2@archive-7eb4bdf06c28",
+                                                    "CIC:1563:main@archive-7eb4bdf06c28",
+                                                    "CIC:1564:main@archive-7eb4bdf06c28",
+                                                    "CIC:1566:main@archive-7eb4bdf06c28",
+                                                    "CIC:1567:p1@archive-7eb4bdf06c28",
+                                                    "CIC:1569:p1@archive-7eb4bdf06c28",
+                                                    "CIC:1569:p2@archive-7eb4bdf06c28",
+                                                    "CIC:1571:main@archive-7eb4bdf06c28",
+                                                    "CIC:1572:main@archive-7eb4bdf06c28",
+                                                    "CIC:1573:main@archive-7eb4bdf06c28",
+                                                    "CIC:1575:main@archive-7eb4bdf06c28",
+                                                    "CIC:1577:p1@archive-7eb4bdf06c28",
+                                                    "CIC:1577:p2@archive-7eb4bdf06c28",
+                                                    "CIC:1577:p3@archive-7eb4bdf06c28",
+                                                    "CIC:1578:p1@archive-7eb4bdf06c28",
+                                                    "CIC:1578:p2@archive-7eb4bdf06c28",
+                                                    "CIC:1579:p1@archive-7eb4bdf06c28",
+                                                    "CIC:1579:p2@archive-7eb4bdf06c28",
+                                                    "CIC:1580:main@archive-7eb4bdf06c28",
+                                                    "CIC:1581:p2@archive-7eb4bdf06c28",
+                                                    "CIC:1582:main@archive-7eb4bdf06c28",
+                                                    "CIC:1585:main@archive-7eb4bdf06c28",
+                                                    "CIC:1586:main@archive-7eb4bdf06c28",
+                                                    "CIC:1587:main@archive-7eb4bdf06c28",
+                                                    "CIC:1588:main@archive-7eb4bdf06c28",
+                                                    "CIC:1589:p1@archive-7eb4bdf06c28",
+                                                    "CIC:1589:p2@archive-7eb4bdf06c28",
+                                                    "CIC:1590:p2@archive-7eb4bdf06c28",
+                                                    "CIC:1591:main@archive-7eb4bdf06c28",
+                                                    "CIC:1592:p1@archive-7eb4bdf06c28",
+                                                    "CIC:1593:p1@archive-7eb4bdf06c28"
+                                                ],
+                            "reason":  "The cited omissions are fixable semantic/mathematical implementation defects in shared modules; module ownership is an internal coordination constraint, not a genuine external blocker. Worker-specific check fixtures cannot repair the production mapping.",
+                            "remaining":  "All 50 receipts remain unintegrated pending owner-directed repairs, positive/negative/boundary regression coverage, dependency verification, central semantic review, and re-verification. The 18 PASS grades have not been independently accepted."
+                        },
+    "original_grades_changed":  0,
+    "integrated":  false,
+    "completion_credit":  0,
+    "next_action":  "Worker 6 sends exact proposals to Worker 3 module owner; Worker 3 repairs after current active queue batch; primary coordinator re-reviews and verifies before integration."
+}
