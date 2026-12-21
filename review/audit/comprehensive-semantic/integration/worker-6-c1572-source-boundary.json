@@ -10,9 +10,15 @@
     {
       "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
       "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
-      "item_3_normalized_span": [53892, 53980],
+      "item_3_normalized_span": [
+        53892,
+        53980
+      ],
       "item_3_sha256": "1f8e293dc7bae3a68b35183a3a67788eb9c56d3e0adedd6835dd57a3239928eb",
-      "item_4_normalized_span": [53981, 54066],
+      "item_4_normalized_span": [
+        53981,
+        54066
+      ],
       "item_4_sha256": "effb50eb8c53105fd33a0034b00835e73619d4a458ddc41128c813ae56ab199e"
     },
     {
@@ -21,17 +27,29 @@
       "printed_page": 270,
       "pdf_page_index": 300,
       "normalized_page_text_sha256": "48a5130a76f36be4bb92f6c24aaf468befccfbf9ef814926067281d85741394e",
-      "item_3_page_span": [800, 894],
+      "item_3_page_span": [
+        800,
+        894
+      ],
       "item_3_page_span_sha256": "9075b246ffbbdd5fdd61eced01c2474b5e87314989d899ac6713c1b47c25164b",
-      "item_4_page_span": [894, 984],
+      "item_4_page_span": [
+        894,
+        984
+      ],
       "item_4_page_span_sha256": "a76b2b8a87f9a9a51c735e4db8c53c58a7c35babdbdce982a8100bb7ed5ac329"
     },
     {
       "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
       "sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
-      "item_3_normalized_span": [25258, 25355],
+      "item_3_normalized_span": [
+        25258,
+        25355
+      ],
       "item_3_sha256": "61ea4faad4181711d75bd90a3483f7f64b2b6f6fe22064f4763fbb5e5f53e903",
-      "item_4_normalized_span": [25359, 25463],
+      "item_4_normalized_span": [
+        25359,
+        25463
+      ],
       "item_4_sha256": "acefefdbcca34822258624cbcc817273f7a6312a6c2d19e72a9505cc10da86ea"
     }
   ],
@@ -43,5 +61,19 @@
     "regeneration_command": "python tools/stage4_book7_coverage.py",
     "verification": "python -X utf8 -m pytest -q tests/test_stage4_book7_inventory.py (11 passed)"
   },
-  "limits": "This repairs the source boundary and does not certify the substantive semantic model, English legal equivalence, current law in force, or other Stage 4 mappings."
+  "limits": "This repairs the source boundary and does not certify the substantive semantic model, English legal equivalence, current law in force, or other Stage 4 mappings.",
+  "visual_collation": {
+    "pinned_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "renderer": "PyMuPDF at 1.75x",
+    "pages": [
+      {
+        "pdf_page_index": 300,
+        "printed_page": 270,
+        "render": "review/audit/comprehensive-semantic/integration/aas-1983-page-index-300.png",
+        "render_sha256": "84c9a09c093eab2c5229e114d76e7e07641cfe2505bfdaf8ff8dfdb897feca4c",
+        "visual_result": "AAS page visibly separates item 3 ending ?vacillans;? from item 4 beginning ?4? utrum testimonii contestes habeat?; no overlap."
+      }
+    ],
+    "result": "Pinned AAS visual collation confirms the separate item boundaries."
+  }
 }

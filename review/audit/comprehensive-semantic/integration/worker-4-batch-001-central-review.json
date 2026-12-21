@@ -617,5 +617,13 @@
     "Re-run source extraction, Stage 4 coverage, affected Lean builds, and proof/declaration integrity audit.",
     "Keep original grades and primary receipts unchanged; remediation receives zero primary credit."
   ],
-  "limits": "This is a rejection of the frozen batch for integration; the receipts and frozen hashes remain historical evidence. No provision is centrally integrated or semantically certified by this review."
+  "limits": "This is a rejection of the frozen batch for integration; the receipts and frozen hashes remain historical evidence. No provision is centrally integrated or semantically certified by this review.",
+  "visual_collation": {
+    "pinned_aas_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "render": "review/audit/comprehensive-semantic/integration/aas-1983-page-index-105.png",
+    "render_sha256": "0e7b17e34b9f09bf28dde2e5e0b04d8376d09604103687a2f223caa68ca013b6",
+    "pdf_page_index": 105,
+    "printed_page": 75,
+    "visual_result": "Direct visual collation confirms c.413 ?2 ?eligere?, c.414 ?ad normam can. 413?, and c.415 ?recurrat? in the AAS witness."
+  }
 }
