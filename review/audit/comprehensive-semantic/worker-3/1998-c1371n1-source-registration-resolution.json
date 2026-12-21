@@ -298,5 +298,105 @@
     }
   },
   "central_review_pending": true,
-  "c1361p4_note": "Separate Category 1 conditional statutory vs Guide interpretation remains unchanged. No legal selection made."
+  "c1361p4_note": "Separate Category 1 conditional statutory vs Guide interpretation remains unchanged. No legal selection made.",
+  "effective_date_evidence": {
+    "source_issue_verified": true,
+    "express_special_vacatio_found": false,
+    "signed_date": "1998-05-18",
+    "printed_AAS_issue_date": "1998-07-01",
+    "nominal_three_calendar_month_anniversary": "1998-10-01",
+    "registered_effective_date": null,
+    "law_in_force_certified": false,
+    "promulgation_witness": {
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-90-1998-ocr.pdf",
+      "source_sha256": "c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415",
+      "printed_volume": "90 (1998), no. 7, pp.457-461",
+      "pdf_page_indices_zero_based": [
+        456,
+        457,
+        458,
+        459,
+        460
+      ],
+      "pymupdf_page_text_sha256": [
+        "21dd7b515a4050fd1c00038a41f2e82ee73ccc73cc2fc88b3ebfbae6db823b51",
+        "148fbcd3f05755f32ee46411d4e9bea7ee4f9ac71599545bab2ed60d5b21be8a",
+        "4ec6993af84db4f43872d68b7bebb981888b16ee44ae01c3ccf6e4f0eca3138f",
+        "a9fa365de6ba6c73c8908a008be5f79a00689385ede1d94deeace629885814b9",
+        "41b6bf9737bfba602b1d123dd863c042671f8efab3a7ca51b75f96a50c5940ba"
+      ],
+      "issue_header_coordinate": {
+        "pdf_page_zero_based": 456,
+        "start": 0,
+        "end": 36,
+        "text_sha256": "4577029af23ae6932f9b436c1c1d865836ae9e144e7c445b441d65b969372612"
+      },
+      "closing_clause_and_signature_coordinate": {
+        "pdf_page_zero_based": 460,
+        "start": 174,
+        "end": 666,
+        "text_sha256": "06cd15913ff7d7c48eeac689e8d5d69f5ae87f87d21af617c9e33bf833496668"
+      },
+      "visual_collation": "Issue front page and final p461 rendered and inspected by worker. Header is 1 Iulii 1998, N. 7. Section 5 orders what was decreed to be firm and ratified and inserted into both Codes despite contrary matters, followed by Roman signature dated 18 May 1998. Neither that closing decree nor the remainder of the instrument specifies a shorter or longer vacatio, or another mode of promulgation. The signature date is not an effective-date clause."
+    },
+    "statutory_computation_sources": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "raw_cache_path": "data/raw/2c8c22997ae76945.html",
+      "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "provisions": [
+        {
+          "stable_id": "CIC:8:p1@reconciled",
+          "html_paragraph_zero_based": 20,
+          "coordinate": "BeautifulSoup all p elements; get_text(space,strip=True), whitespace collapse",
+          "text_sha256": "a65d5267e8e4bef49341aa76353a63aa9b6030342f47e21786d080b24a028fe8"
+        },
+        {
+          "stable_id": "CIC:202:p2@reconciled",
+          "html_paragraph_zero_based": 414,
+          "coordinate": "BeautifulSoup all p elements; get_text(space,strip=True), whitespace collapse",
+          "text_sha256": "7a6b00dc8cd70fede7ad69a3b909bd80605553ec64982c2b104b84f607b29a79"
+        },
+        {
+          "stable_id": "CIC:203:p1@reconciled",
+          "html_paragraph_zero_based": 415,
+          "coordinate": "BeautifulSoup all p elements; get_text(space,strip=True), whitespace collapse",
+          "text_sha256": "0063e241e835ed2a8dc94ec380200b2d485f68dad40747bc706b89229f58fa18"
+        },
+        {
+          "stable_id": "CIC:203:p2@reconciled",
+          "html_paragraph_zero_based": 416,
+          "coordinate": "BeautifulSoup all p elements; get_text(space,strip=True), whitespace collapse",
+          "text_sha256": "c963758da715aceed9e032697ab4735c05316f1076179d3591000149c61bded4"
+        }
+      ]
+    },
+    "secondary_authority": {
+      "bibliography": "Tomasz Galkowski CP, Promulgacja w praktyce ustawodawczej papieza Franciszka, Prawo Kanoniczne 66 (2023) no. 3, printed p.6, footnote 10, DOI 10.21697/pk.2023.66.3.01",
+      "source_url": "https://czasopisma.uksw.edu.pl/index.php/pk/article/download/16372/14166/38244",
+      "source_sha256": "fb71d20843c68b50547790fd8af0a61371ce7edaa915d192b03e5116988fd15f",
+      "pdf_page_zero_based": 3,
+      "page_text_sha256": "dfe45ef9b87767dbdf9cdb346a6a0584cb69886de63c4026ff440d63f7ffbbbc",
+      "start": 1019,
+      "end": 1459,
+      "fragment_sha256": "6a7d2a44ca7c8dd89f00606d5221b31cd2ecef854eff45132867cef89ef29a09",
+      "source_reading": "The canon-law scholar specifically treats Ad tuendam fidem as an example of c8(1), promulgated 1 July 1998 with statutory three-month vacatio. This supports the ordinary default route strongly, but is a scholarly interpretation, not a promulgated authentic interpretation or specific binding determination of the penal clause boundary."
+    },
+    "unicode_integrity": {
+      "checked_git_commit": "bad09ebd47e7cb2990db1294064307b8e080b225",
+      "checked_file_count": 18,
+      "replacement_character_count": 0,
+      "common_mojibake_found": false,
+      "changed_n1_english_section_sign_count": 2,
+      "changed_n1_english_sha256_recomputed": "bd9fafb42bd4faa8ccb731601e406baa46bbe6403c2100771365b867394ba6a6"
+    },
+    "conditional_computation": "If the amended c1371 n1 positive penal provision is a universal ecclesiastical law governed by the ordinary c8(1) rule and neither exception applies, the three calendar months from the date printed on the AAS issue reach the same-numbered 1 October 1998. Under c202(2) continuous months follow the calendar. Under c203(1)-(2) the starting day is normally excluded and the matching end day included, so completion of 1 October would be followed by 2 October at midnight on that reading. Any start-of-day or other governing exception changes the boundary. The registered date-review candidate 1 October is the nominal anniversary, not a confirmed operative instant.",
+    "attempted_resolutions": [
+      "Read complete AAS pp457-461 and collated issue date and final decree; no express special vacatio or alternate promulgation found.",
+      "Reviewed official CIC c8(1) and cc202(2),203(1)-(2); distinguish nominal calendar anniversary and completion of the operative end day.",
+      "Searched Vatican sources for Ad tuendam fidem effective date and vacatio; no binding clause-specific determination retrieved.",
+      "Read the identified scholarly treatment explicitly supporting three-month ordinary vacatio; it does not determine the exact start/end-of-day question or separately adjudicate immediate-by-nature classification of the positive penal provision."
+    ],
+    "blocked_classification": "Qualified canonical or authoritative interpretation determining whether the new positive penal consequence for rejection of c750(2) in amended c1371 n1 falls within c8(1) ex natura rei illico ligent, distinct from the doctrinal truth itself; if ordinary rule controls, authoritative application of cc202(2),203 and the issue-date start boundary to confirm the first operative calendar date. The record therefore retains effective_date null and does not infer immediate force from the doctrinal subject or the signed date. This is an identified legal-date classification required for applicability, separate from the resolved missing-source registration.",
+    "focused_regression": "python -m pytest tests/test_editions.py -k 1998_c1371 -q: 2 passed, 15 deselected (tests for unknown-date selection, positive source metadata and exact Unicode text hash)"
+  }
 }

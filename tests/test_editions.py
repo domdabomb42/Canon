@@ -83,6 +83,28 @@ class EditionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Evidence span differs"):
             reconstruct(tampered)
 
+    def test_1998_c1371_effective_date_evidence_is_not_a_certified_date(self):
+        evidence_path = ROOT/'review/audit/comprehensive-semantic/worker-3/1998-c1371n1-source-registration-resolution.json'
+        report = json.loads(evidence_path.read_text(encoding='utf-8'))
+        date_evidence = report['effective_date_evidence']
+        self.assertEqual(date_evidence['printed_AAS_issue_date'], '1998-07-01')
+        self.assertEqual(date_evidence['nominal_three_calendar_month_anniversary'], '1998-10-01')
+        self.assertFalse(date_evidence['express_special_vacatio_found'])
+        self.assertIsNone(date_evidence['registered_effective_date'])
+        self.assertFalse(date_evidence['law_in_force_certified'])
+        self.assertIn('ex natura rei', date_evidence['blocked_classification'])
+        self.assertIn('c203', date_evidence['conditional_computation'])
+        registered = self.registry['instruments']['ad_tuendam_fidem_1998']
+        self.assertIsNone(registered['effective_date'])
+        self.assertFalse(registered['date_review']['candidate_date_certified'])
+        self.assertEqual(date_evidence['promulgation_witness']['source_sha256'],
+                         registered['date_review']['source_sha256'])
+        english = report['source_registry_and_corpus']['changed_n1_english_witness']
+        self.assertEqual(english['text'].count(chr(167)), 2)
+        self.assertNotIn(chr(65533), english['text'])
+        self.assertEqual(hashlib.sha256(english['text'].encode('utf-8')).hexdigest(),
+                         english['text_sha256'])
+
     def test_complete_book_vi_pdf_witness_boundaries(self):
         book = [v for v in self.local if v['instrument_id'] == 'pascite_gregem_dei_2021']
         self.assertEqual([v['target']['canon'] for v in book], list(range(1311, 1400)))
