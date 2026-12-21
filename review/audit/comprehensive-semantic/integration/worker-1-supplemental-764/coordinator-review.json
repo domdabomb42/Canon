@@ -1,0 +1,44 @@
+{
+  "reviewer": "coordinator",
+  "worker": 1,
+  "worker_commit": "764e3461fbd790d36302e78a503e106b7af993d7",
+  "parent": "a375fe15f614c26ac2b7c71b4c6d17ff40204f9c",
+  "assignment_generation": "six-worker-v2-20261220",
+  "primary_credit": 0,
+  "affected_provisions": ["CIC:4:main@reconciled", "CIC:8:p1@reconciled"],
+  "decision": "accepted_supplemental_evidence",
+  "regression_proofs": 17,
+  "lean_exit_code": 0,
+  "unapproved_axiom_dependencies": 0,
+  "category_disposition": {
+    "CATEGORY_1": [
+      {
+        "stable_id": "CIC:4:main@reconciled",
+        "decision": "accepted_genuine_uncertainty",
+        "uncertainty": "Whether the restrictive relative clause attaches only to privileges or to acquired rights and privileges together.",
+        "competing_readings": [
+          "Acquired rights are preserved independently of the privilege specific grant and use conditions.",
+          "Acquired rights and privileges share the grant, use and non-revocation conditions."
+        ],
+        "limits": "The wording, legislative history and commentary do not supply an enacted universal resolution. Conditional models and boundary cases remain; no legal outcome is selected."
+      },
+      {
+        "stable_id": "CIC:8:p1@reconciled",
+        "decision": "accepted_genuine_uncertainty",
+        "uncertainty": "Priority when the nature of the matter indicates immediate binding force while the law expressly specifies a longer vacatio.",
+        "competing_readings": [
+          "Immediate force follows from the nature of the matter despite the express longer term.",
+          "The express special term displaces immediate force for the specified law."
+        ],
+        "limits": "The official text and reviewed commentary do not state priority for this simultaneous case. Conditional models and positive, negative and boundary cases remain; no law in force conclusion is asserted."
+      }
+    ],
+    "CATEGORY_2": [],
+    "CATEGORY_3": []
+  },
+  "evidence_files": [
+    "review/audit/comprehensive-semantic/worker-1/batch-006-legacy-c4-c8-supplemental.md",
+    "review/audit/comprehensive-semantic/worker-1/batch-006-legacy-c4-c8-supplemental.log",
+    "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_006.lean"
+  ]
+}
