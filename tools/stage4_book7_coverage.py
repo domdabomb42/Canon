@@ -19,6 +19,10 @@ from book7_1983_aas_witnesses import build_1983_witnesses
 # These offsets were recovered inside the pinned Latin canon spans. They are
 # checked against the pinned page bytes and the recorded clause hashes below.
 RECOVERED_ARCHIVE_SPLITS = {
+    # The archived Latin canon span joins items 3 and 4. Keep the versioned
+    # provision records disjoint: item 3 ends at "vacillans;" and item 4
+    # begins with its printed item marker.
+    (1572, "maini3"): (53892, 53980, "1f8e293dc7bae3a68b35183a3a67788eb9c56d3e0adedd6835dd57a3239928eb"),
     (1572, "maini4"): (53981, 54066, "effb50eb8c53105fd33a0034b00835e73619d4a458ddc41128c813ae56ab199e"),
     (1622, "maini6"): (71208, 71273, "80fcbce7910e47336ab47a7ea8227caae2cc00ed5ccba58215f4e7f9ccb22399"),
     (1641, "maini4"): (76780, 76863, "083a3a5f221b16e7d99e8270ae81df2364a0a87df41f7a0c032b5254b9407b9a"),

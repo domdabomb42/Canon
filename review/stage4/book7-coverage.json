@@ -19732,7 +19732,7 @@
       "canon": 1572,
       "clause": "maini3",
       "version_track": "pinned_archive_page_witness",
-      "latin_text": "utrum testis constans sit et firmiter sibi cohaereat, an varius, incertus vel vacillans; 4 utrum testimonii contestes habeat, aliisve probationis elementis confirmetur necne.",
+      "latin_text": "utrum testis constans sit et firmiter sibi cohaereat, an varius, incertus vel vacillans;",
       "english_text": "whether the witness is reliable and firmly consistent or inconsistent, uncertain, or vacillating;",
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
@@ -19740,8 +19740,8 @@
         "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
         "coordinate": "normalized_page_text",
         "start": 53892,
-        "end": 54066,
-        "clause_text_sha256": "4428b7a8431a48093d43bb39abf27b7646b38c155f87d2541b1644bb962d367d",
+        "end": 53980,
+        "clause_text_sha256": "1f8e293dc7bae3a68b35183a3a67788eb9c56d3e0adedd6835dd57a3239928eb",
         "containing_canon_span": {
           "start": 53598,
           "end": 54067

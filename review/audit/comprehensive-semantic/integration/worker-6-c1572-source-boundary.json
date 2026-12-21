@@ -1,0 +1,47 @@
+{
+  "issue_id": "CIC:1572:maini3-source-boundary",
+  "category": "CATEGORY_2",
+  "status": "corrected_pending_central_batch_reverification",
+  "stable_ids_preserved": [
+    "CIC:1572:maini3@archive-7eb4bdf06c28",
+    "CIC:1572:maini4@archive-7eb4bdf06c28"
+  ],
+  "authoritative_witnesses": [
+    {
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "item_3_normalized_span": [53892, 53980],
+      "item_3_sha256": "1f8e293dc7bae3a68b35183a3a67788eb9c56d3e0adedd6835dd57a3239928eb",
+      "item_4_normalized_span": [53981, 54066],
+      "item_4_sha256": "effb50eb8c53105fd33a0034b00835e73619d4a458ddc41128c813ae56ab199e"
+    },
+    {
+      "url": "https://press.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "printed_page": 270,
+      "pdf_page_index": 300,
+      "normalized_page_text_sha256": "48a5130a76f36be4bb92f6c24aaf468befccfbf9ef814926067281d85741394e",
+      "item_3_page_span": [800, 894],
+      "item_3_page_span_sha256": "9075b246ffbbdd5fdd61eced01c2474b5e87314989d899ac6713c1b47c25164b",
+      "item_4_page_span": [894, 984],
+      "item_4_page_span_sha256": "a76b2b8a87f9a9a51c735e4db8c53c58a7c35babdbdce982a8100bb7ed5ac329"
+    },
+    {
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "item_3_normalized_span": [25258, 25355],
+      "item_3_sha256": "61ea4faad4181711d75bd90a3483f7f64b2b6f6fe22064f4763fbb5e5f53e903",
+      "item_4_normalized_span": [25359, 25463],
+      "item_4_sha256": "acefefdbcca34822258624cbcc817273f7a6312a6c2d19e72a9505cc10da86ea"
+    }
+  ],
+  "finding": "The previous maini3 span [53892,54066) included all of item 4, while maini4 separately mapped [53981,54066). The official promulgated AAS page and parallel English witness distinguish items 3 and 4. The corrected item 3 span ends at 53980; item 4's existing span and stable ID remain intact.",
+  "implementation": {
+    "generator": "tools/stage4_book7_coverage.py",
+    "test": "tests/test_stage4_book7_inventory.py::test_canon1572_item3_and_item4_have_disjoint_exact_source_spans",
+    "derived_artifact": "review/stage4/book7-coverage.json",
+    "regeneration_command": "python tools/stage4_book7_coverage.py",
+    "verification": "python -X utf8 -m pytest -q tests/test_stage4_book7_inventory.py (11 passed)"
+  },
+  "limits": "This repairs the source boundary and does not certify the substantive semantic model, English legal equivalence, current law in force, or other Stage 4 mappings."
+}

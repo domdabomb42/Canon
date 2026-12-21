@@ -84,6 +84,21 @@ def test_canon1445p1i1_maps_to_its_specific_signatura_route():
     assert "canon1445p1_signatura_competence_is_source_enumerated" not in row["proved_theorem_declarations"]
 
 
+def test_canon1572_item3_and_item4_have_disjoint_exact_source_spans():
+    data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
+    rows = {row["clause"]: row for row in data["provisions"] if row["canon"] == 1572}
+    item3 = rows["maini3"]
+    item4 = rows["maini4"]
+
+    assert item3["latin_text"] == "utrum testis constans sit et firmiter sibi cohaereat, an varius, incertus vel vacillans;"
+    assert item4["latin_text"].startswith("4 utrum testimonii contestes habeat,")
+    assert item3["source_witness"]["start"] == 53892
+    assert item3["source_witness"]["end"] == 53980
+    assert item3["source_witness"]["clause_text_sha256"] == "1f8e293dc7bae3a68b35183a3a67788eb9c56d3e0adedd6835dd57a3239928eb"
+    assert item3["source_witness"]["end"] < item4["source_witness"]["start"]
+    assert "testimonii contestes" not in item3["latin_text"]
+
+
 def test_clause_spans_are_exact_and_mapped_theorems_exist():
     data = json.loads((ROOT / "review/stage4/book7-coverage.json").read_text(encoding="utf-8"))
     modules = {module for row in data["provisions"] for module in row.get("mapping_modules", [])}
