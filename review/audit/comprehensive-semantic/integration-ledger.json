@@ -2691,7 +2691,7 @@
       "CIC:838:p1@CIC:838:whole:magnum_principium_2017"
     ],
     "central_review_record": "review/audit/comprehensive-semantic/integration/worker-2-batch-008/coordinator-review.json",
-    "main_commit": "pending-central-commit",
+    "main_commit": "0cfcb18",
     "main_lake_build_exit": 0,
     "main_regression_exit": 0,
     "main_proof_audit_exit": 0,
