@@ -43,21 +43,53 @@ class SixWorkerAssignmentTests(unittest.TestCase):
             self.assertTrue(all(owner in allowed for owner in ownership.values()))
         self.assertTrue(all(owner in allowed for owner in self.manifest["primary_module_owners"].values()))
 
-    def test_assessed_identity_ownership_and_receipt_bytes_are_preserved(self):
+    def test_assessed_identity_ownership_and_historic_receipts_are_preserved(self):
         old_owner = {sid: row["worker"] for row in self.original["workers"] for sid in row["provision_ids"]}
         new_owner = {sid: row["worker"] for row in self.manifest["workers"] for sid in row["provision_ids"]}
+        handoff_path = ROOT.parent / "Canon-audit-coordination/six-worker-v2/handoff-manifest-v3.json"
+        handoff = read(handoff_path)
+        backup = Path(handoff["backup"]["directory"])
+        permitted_post_repair_fields = {
+            "post_repair_mapping", "post_repair_translation_status",
+            "source_link_verification_status", "batch_proof_verification",
+            "verified_mapping_axiom_dependencies", "verified_regression_axiom_dependencies",
+            "post_repair_source_mapping_verification", "post_repair_english_text",
+            "post_repair_translation_witness", "post_repair_translation_semantic_discrepancy",
+            "post_repair_latin_text", "post_repair_source_anomaly", "post_repair_source_witness",
+            "source_correction_id", "source_transcription_status", "alternate_english_witness",
+            "controlling_witness", "controlling_witness_latin_text", "official_erratum_witness",
+            "related_repair_ids",
+        }
         for prefix in self.manifest["existing_receipt_prefixes"]:
             worker = prefix["worker"]
             path = Path(self.manifest["workers"][worker - 1]["worktree"]) / (
                 f"review/audit/comprehensive-semantic/worker-{worker}/assessments.jsonl")
-            raw = path.read_bytes()
             rows = [json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
             ids = [row["stable_id"] for row in rows]
-            self.assertEqual(hashlib.sha256(raw).hexdigest(), prefix["receipt_sha256"])
-            self.assertEqual(ids, prefix["ordered_receipt_ids"])
-            self.assertEqual(len(ids), prefix["receipt_count"])
-            self.assertEqual(ids, self.original["workers"][worker - 1]["provision_ids"][:len(ids)])
-            self.assertTrue(all(new_owner[sid] == old_owner[sid] == worker for sid in ids))
+            historic_path = backup / f"worker-{worker}" / "review/audit/comprehensive-semantic" / (
+                f"worker-{worker}/assessments.jsonl")
+            historic_bytes = historic_path.read_bytes()
+            historic_rows = [json.loads(line) for line in historic_path.read_text(encoding="utf-8-sig").splitlines()
+                             if line.strip()]
+            self.assertGreaterEqual(len(ids), prefix["receipt_count"])
+            self.assertEqual(hashlib.sha256(historic_bytes).hexdigest(), prefix["receipt_sha256"])
+            self.assertEqual(len(historic_rows), prefix["receipt_count"])
+            self.assertEqual(ids[:prefix["receipt_count"]], prefix["ordered_receipt_ids"])
+            self.assertEqual([row["stable_id"] for row in historic_rows], prefix["ordered_receipt_ids"])
+            self.assertEqual(ids[:prefix["receipt_count"]],
+                             self.original["workers"][worker - 1]["provision_ids"][:prefix["receipt_count"]])
+            self.assertTrue(all(new_owner[sid] == old_owner[sid] == worker
+                                for sid in prefix["ordered_receipt_ids"]))
+            for historic, current in zip(historic_rows, rows[:prefix["receipt_count"]]):
+                self.assertEqual(historic["stable_id"], current["stable_id"])
+                for grade_field in ("initial_severity", "final_severity", "corrected"):
+                    self.assertEqual(historic.get(grade_field), current.get(grade_field),
+                                     f"worker {worker} changed historic {grade_field} for {historic['stable_id']}")
+                removed = set(historic) - set(current)
+                added = set(current) - set(historic)
+                self.assertFalse(removed, f"worker {worker} removed historic receipt fields: {historic['stable_id']}")
+                self.assertLessEqual(added, permitted_post_repair_fields,
+                                     f"worker {worker} added undocumented receipt fields: {historic['stable_id']}")
 
     def test_balanced_remaining_workload_and_untouched_only_transfers(self):
         counts = list(self.manifest["remaining_workload_counts"].values())

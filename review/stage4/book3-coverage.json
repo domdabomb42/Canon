@@ -8457,6 +8457,19 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-827-P2",
+      "controlling_latin_text": "Nisi cum approbatione competentis auctoritatis ecclesiasticae editi sint aut ab ea postea approbati, in scholis, sive elementariis sive mediis sive superioribus, uti textus, quibus institutio nititur, adhiberi non possunt libri qui quaestiones respiciunt ad sacram Scripturam, ad theologiam, ius canonicum, historiam ecclesiasticam, et ad religiosas aut morales disciplinas pertinentes.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 180,
+        "page_text_sha256": "aac631d0fad4187fb62948e6d9fdb0218d7197682ba54d1f6fd22e2796fb9d21",
+        "start": 632,
+        "end": 1018,
+        "clause_text_sha256": "29c4d8dd283ae7c5959c08c809d1737d7a72422804798253c3ab4904d1bffb17"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
         "religious_textbook_use_requires_competent_ecclesiastical_approval"
       ]
@@ -9087,6 +9100,19 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-833-MAIN",
+      "controlling_latin_text": "Obligatione emittendi personaliter professionem fidei, secundum formulam a Sede Apostolica probatam, tenentur :",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 181,
+        "page_text_sha256": "ba60c25b52d8fb7ab7fa4c3207a2d16d7052fe01108fd830d46dcabf9a22289d",
+        "start": 933,
+        "end": 1044,
+        "clause_text_sha256": "bb0734558f6b03b02bda73a2e1e883ce444e2835dab10948ec4772780bad853f"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
         "profession_is_personal_and_uses_approved_formula",
         "canon833_profession_preserves_formula_and_forum_requirement"
@@ -9144,6 +9170,19 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-833-MAINI1",
+      "controlling_latin_text": "coram praeside eiusve delegato, omnes qui Concilio Oecumenico vel particulari, synodo Episcoporum atque synodo dioecesanae intersunt cum voto sive deliberativo sive consultivo; praeses autem coram Concilio aut synodo ;",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 181,
+        "page_text_sha256": "ba60c25b52d8fb7ab7fa4c3207a2d16d7052fe01108fd830d46dcabf9a22289d",
+        "start": 1049,
+        "end": 1267,
+        "clause_text_sha256": "c634f3d2740baf69606cd5cf9d87e80408552b5273d9c6a111983d902606d700"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
         "council_consultative_vote_is_within_profession_rule"
       ]

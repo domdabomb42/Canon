@@ -76,6 +76,27 @@ def main():
     start = previous[-1]["end_exclusive"] if previous else 0
     end = min(start + assignment_file["batch_size"], worker["count"])
     actual_parent = git("rev-parse", commit + "^").decode().strip()
+    # A worker may commit a centrally reviewed supplemental remediation
+    # between primary batches. Such commits carry zero primary credit and are
+    # recorded separately so the next 50-item batch can resume without
+    # rewriting history or counting the remediation as new assessments.
+    supplemental_path = HERE / "supplemental-ledger.jsonl"
+    if actual_parent != parent and supplemental_path.exists():
+        accepted = set()
+        for line in supplemental_path.read_text(encoding="utf-8-sig").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("worker") != args.worker or row.get("primary_credit") != 0:
+                continue
+            if row.get("parent") in {parent, *accepted}:
+                supplemental_commit = git("rev-parse", row["worker_commit"]).decode().strip()
+                supplemental_parent = git("rev-parse", supplemental_commit + "^").decode().strip()
+                if supplemental_parent != row["parent"]:
+                    raise ValueError("Supplemental ledger parent does not match its immutable worker commit")
+                accepted.add(supplemental_commit)
+        if actual_parent in accepted:
+            parent = actual_parent
     if actual_parent != parent:
         raise ValueError(f"Expected the next batch commit directly after {parent}; found {actual_parent}")
     folder = f"review/audit/comprehensive-semantic/worker-{args.worker}"
