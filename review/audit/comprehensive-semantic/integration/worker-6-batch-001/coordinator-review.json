@@ -25,7 +25,7 @@
                                       "passed":  50,
                                       "failed":  0,
                                       "central_log":  "review/audit/comprehensive-semantic/integration/worker-6-batch-001/central-lean-rerun.log",
-                                      "central_log_sha256":  "b2e607d170a53e93dedc4f1086e453a656707343c872c14537ef40ca02484c9f"
+                                      "central_log_sha256":  "fb40a6e34e2a132df92d44318597047c524357d3976e67ba46b7969ae95e2824"
                                   },
     "proof_integrity":  {
                             "worker_audit_record_status":  "passed",
