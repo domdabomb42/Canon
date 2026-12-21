@@ -99,6 +99,7 @@ def test_erratum_metadata_distinct_from_already_corrected_archive(delta, coverag
 
 
 @pytest.mark.parametrize("identity", [
+    "CIC:10:main@reconciled",
     "CIC:147:main@reconciled", "CIC:158:p1@reconciled", "CIC:161:p2@reconciled",
     "CIC:162:main@reconciled", "CIC:163:main@reconciled", "CIC:171:p1@reconciled",
     "CIC:172:p1i1@reconciled",

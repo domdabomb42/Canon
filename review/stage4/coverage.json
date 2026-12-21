@@ -3510,6 +3510,8 @@
         "CanonLaw.Stage4.DecreeResponseTime.ResponseDamageCase",
         "CanonLaw.Stage4.DecreeResponseTime.presumed_negative_response_does_not_end_issue_duty",
         "CanonLaw.Stage4.DecreeResponseTime.unlawful_damaging_omission_keeps_canon128_reparation_duty",
+        "CanonLaw.Stage4.DecreeResponseTime.culpable_juridic_omission_keeps_canon128_reparation_duty",
+        "CanonLaw.Stage4.DecreeResponseTime.issue_duty_remains_without_fault_required_reparation",
         "CanonLaw.Stage4.DecreeResponseTime.negligent_damaging_omission_keeps_canon128_reparation_duty",
         "CanonLaw.Stage4.DecreeResponseTime.fraudulent_damaging_omission_keeps_canon128_reparation_duty"
       ],

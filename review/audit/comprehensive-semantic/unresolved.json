@@ -22553,6 +22553,80 @@
     }
   },
   {
+    "worker": 1,
+    "stable_id": "CIC:199:maini7@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": true,
+    "repair_kind": "combined",
+    "repair_id": "worker1-c199n7-effect-scoped-visitation-obedience-and-paired-readings",
+    "semantic_comparison": "Latin right of visitation and obligation of obedience, ita ut faithful cannot be visited by any ecclesiastical authority et are no longer subject to any authority. Archived Vatican English uses or; exact pinned CLSGBI alternative and controlling archive Latin/AAS both use the conjunction. Source mismatch attributed and physically exact PDF corroborated; no source edition replacing Latin. Prior single detached all-authority-eliminated flag obscured two outcomes, could apply to unrelated legal subject or effect, did not require scope of affected faithful/authority review, and hid the pairing question. The current c197 query now matches claimed civil effect and identity; c199 n7 separately assesses legal power of visitation and subjection/obedience after the same counterfactual prescription for affected faithful with complete authority review. Conditional jointConsequences reading requires both no-visit and no-obedience; correspondingConsequence requires actual corresponding consequence of the identified visitation right or obedience duty. No default reading. Commission 1969 proceedings in Communicationes 37 (2005) p228 expressly discuss no subject being withdrawn from right of visitation by prescription, supporting corresponding reading, but are preparatory, not an authentic interpretation. 1917 text and enacted Latin preserve conjunction, supporting strict joint reading. G Marchetti 2020 commentary distinguishes transfer of visitation authority from extinction itself. C396 p1 and c436 p1 n2/p3 illustrate separately specified visitation competence and governance power, while c209 p1 and c212 p1 concern communion and Christian obedience, and c683 p1 identifies particular visitation powers. These distinguish legal relations and support considering independent corresponding consequences, without settling exact c199 phrase. Qualified canonical review of pairing remains necessary. No default legal meaning or authority status certification.",
+    "boundary_case": "On joint reading, both lack of visitation authority and lack of obedience authority for same affected faithful and effect are necessary, one alone insufficient; paired reading protects visitation loss even with continuing subjection or obedience loss even with visitation retained. A continuing ecclesiastical competent visitor for the faithful prevents no-visitation condition even where the original visitor changes. Incomplete authority scope cannot prove elimination. Case evidence tied to actual proposed effect, not a bare tag. Other c199 categories and c197/c198 local conditions remain separate.",
+    "specific_reason": "The controlling conjunctive wording can be read cumulatively for the paired rights/duties or distributively with the corresponding consequence for each. Holy See-hosted historical Commission discussion treats withdrawal from visitation itself as forbidden, whereas enacted Latin preserves et and professional literal translation concurs. No binding definitive interpretation found resolving a case where one authority relationship is ended while the other survives.",
+    "supporting_evidence": [
+      "Exact archive Latin/AAS and Vatican/CLSGI English slices and hashes in supplemental-sources/c199n7-interpretive-evidence.json",
+      "Communicationes 37 (2005) p228 historical counsel and 1917 c1509 wording locked/visual verified; G Marchetti commentary attributed exact slice.",
+      "Pinned c209p1, c212p1, c396p1, c436p1i2, c436p3, c683p1 show separate authority roles; metadata retains all source spans."
+    ],
+    "attempted_repairs": [
+      "Separated literal source translation mismatch from legal pairing question and identified exact witnesses.",
+      "Used explicit conditional joint and corresponding readings with effect, same-object, affected faithful and authority-scope boundaries.",
+      "Searched Vatican authentic interpretation compilations, preparatory Commission and professional commentary; found no dispositive canon-specific binding ruling on this narrow split."
+    ],
+    "recommended_resolution": "Independent coordinator and qualified canonical review of paired consequence scope; retain explicit conditional model without default and literal source alignment. Keep all other c197-c199 requirements independent.",
+    "translation_semantic_discrepancy": {
+      "status": "vatican_english_disjunction_vs_latin_conjunction",
+      "source_based_reading": "Latin et, with exact AAS witness; joint or corresponding legal consequences remain explicitly modeled.",
+      "english_reading": "Vatican English or; separate CLSGBI English and.",
+      "qualification": "Literal translation discrepancy independently documented. Neither translation selects the interpretation of the paired legal conditions.",
+      "controlling_witness": "Latin"
+    },
+    "supplemental_interpretive_source_evidence": "supplemental-sources/c199n7-interpretive-evidence.json",
+    "regression": "\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_joint_visitation_both_consequences\n    (c : PrescriptionSubjectCase) right person\n    (reading : c.visitationObedienceReading = .jointConsequences)\n    (affected : c.faithfulAffectedByPrescription (.visitationRight right) c.claimedEffect person c.interval)\n    (review : c.ecclesiasticalAuthorityScopeReviewed (.visitationRight right) c.claimedEffect person c.interval)\n    (noVisit : NoVisitationAuthorityAfterPrescriptionByCanon199 c (.visitationRight right) person)\n    (noObey : NoObedienceAuthorityAfterPrescriptionByCanon199 c (.visitationRight right) person) :\n    VisitationExclusionByCanon199 c right := by\n  refine ⟨person, affected, review, ?_⟩\n  rw [reading]\n  exact ⟨noVisit, noObey⟩\n#print axioms worker1_c199n7_joint_visitation_both_consequences\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_joint_visitation_ongoing_subjection_prevents_joint\n    (c : PrescriptionSubjectCase) right\n    (reading : c.visitationObedienceReading = .jointConsequences)\n    (remains : forall p, Exists (fun authority =>\n      c.obedienceAuthorityAfterPrescription (.visitationRight right) c.claimedEffect p authority c.interval)) :\n    Not (VisitationExclusionByCanon199 c right) := by\n  intro h\n  obtain ⟨p, _, _, outcome⟩ := h\n  rw [reading] at outcome\n  obtain ⟨authority, stillSubordinate⟩ := remains p\n  exact outcome.2 authority stillSubordinate\n#print axioms worker1_c199n7_joint_visitation_ongoing_subjection_prevents_joint\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_corresponding_visitation_exclusion_even_subjection_remains\n    (c : PrescriptionSubjectCase) right person authority\n    (reading : c.visitationObedienceReading = .correspondingConsequence)\n    (affected : c.faithfulAffectedByPrescription (.visitationRight right) c.claimedEffect person c.interval)\n    (review : c.ecclesiasticalAuthorityScopeReviewed (.visitationRight right) c.claimedEffect person c.interval)\n    (noVisit : NoVisitationAuthorityAfterPrescriptionByCanon199 c (.visitationRight right) person)\n    (_remains : c.obedienceAuthorityAfterPrescription (.visitationRight right) c.claimedEffect person authority c.interval) :\n    VisitationExclusionByCanon199 c right := by\n  refine ⟨person, affected, review, ?_⟩\n  rw [reading]\n  exact noVisit\n#print axioms worker1_c199n7_corresponding_visitation_exclusion_even_subjection_remains\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_corresponding_visitation_transfer_not_total_loss\n    (c : PrescriptionSubjectCase) right\n    (reading : c.visitationObedienceReading = .correspondingConsequence)\n    (remains : forall p, Exists (fun authority =>\n      c.visitationAuthorityAfterPrescription (.visitationRight right) c.claimedEffect p authority c.interval)) :\n    Not (VisitationExclusionByCanon199 c right) := by\n  intro h\n  obtain ⟨p, _, _, outcome⟩ := h\n  rw [reading] at outcome\n  obtain ⟨authority, canVisit⟩ := remains p\n  exact outcome authority canVisit\n#print axioms worker1_c199n7_corresponding_visitation_transfer_not_total_loss\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_joint_obedience_both_consequences\n    (c : PrescriptionSubjectCase) duty person\n    (reading : c.visitationObedienceReading = .jointConsequences)\n    (affected : c.faithfulAffectedByPrescription (.obedienceDuty duty) c.claimedEffect person c.interval)\n    (review : c.ecclesiasticalAuthorityScopeReviewed (.obedienceDuty duty) c.claimedEffect person c.interval)\n    (noVisit : NoVisitationAuthorityAfterPrescriptionByCanon199 c (.obedienceDuty duty) person)\n    (noObey : NoObedienceAuthorityAfterPrescriptionByCanon199 c (.obedienceDuty duty) person) :\n    ObedienceExclusionByCanon199 c duty := by\n  refine ⟨person, affected, review, ?_⟩\n  rw [reading]\n  exact ⟨noVisit, noObey⟩\n#print axioms worker1_c199n7_joint_obedience_both_consequences\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_joint_obedience_ongoing_visitor_prevents_joint\n    (c : PrescriptionSubjectCase) duty\n    (reading : c.visitationObedienceReading = .jointConsequences)\n    (remains : forall p, Exists (fun authority =>\n      c.visitationAuthorityAfterPrescription (.obedienceDuty duty) c.claimedEffect p authority c.interval)) :\n    Not (ObedienceExclusionByCanon199 c duty) := by\n  intro h\n  obtain ⟨p, _, _, outcome⟩ := h\n  rw [reading] at outcome\n  obtain ⟨authority, stillVisited⟩ := remains p\n  exact outcome.1 authority stillVisited\n#print axioms worker1_c199n7_joint_obedience_ongoing_visitor_prevents_joint\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_corresponding_obedience_even_visitor_remains\n    (c : PrescriptionSubjectCase) duty person authority\n    (reading : c.visitationObedienceReading = .correspondingConsequence)\n    (affected : c.faithfulAffectedByPrescription (.obedienceDuty duty) c.claimedEffect person c.interval)\n    (review : c.ecclesiasticalAuthorityScopeReviewed (.obedienceDuty duty) c.claimedEffect person c.interval)\n    (_remains : c.visitationAuthorityAfterPrescription (.obedienceDuty duty) c.claimedEffect person authority c.interval)\n    (noObey : NoObedienceAuthorityAfterPrescriptionByCanon199 c (.obedienceDuty duty) person) :\n    ObedienceExclusionByCanon199 c duty := by\n  refine ⟨person, affected, review, ?_⟩\n  rw [reading]\n  exact noObey\n#print axioms worker1_c199n7_corresponding_obedience_even_visitor_remains\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_corresponding_obedience_still_subject_no_total_loss\n    (c : PrescriptionSubjectCase) duty\n    (reading : c.visitationObedienceReading = .correspondingConsequence)\n    (remains : forall p, Exists (fun authority =>\n      c.obedienceAuthorityAfterPrescription (.obedienceDuty duty) c.claimedEffect p authority c.interval)) :\n    Not (ObedienceExclusionByCanon199 c duty) := by\n  intro h\n  obtain ⟨p, _, _, outcome⟩ := h\n  rw [reading] at outcome\n  obtain ⟨authority, stillSubject⟩ := remains p\n  exact outcome authority stillSubject\n#print axioms worker1_c199n7_corresponding_obedience_still_subject_no_total_loss\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_unknown_visitation_authority_scope_no_exclusion\n    (c : PrescriptionSubjectCase) right\n    (unknown : forall p, Not (c.ecclesiasticalAuthorityScopeReviewed (.visitationRight right) c.claimedEffect p c.interval)) :\n    Not (VisitationExclusionByCanon199 c right) := by\n  intro h\n  obtain ⟨p, _, review, _⟩ := h\n  exact unknown p review\n#print axioms worker1_c199n7_unknown_visitation_authority_scope_no_exclusion\n\nopen CanonLaw.Stage4.PrescriptionSubjects in\n theorem worker1_c199n7_other_effect_not_same_prescription_case\n    (c : PrescriptionSubjectCase) effect (other : Not (c.claimedEffect = effect)) :\n    Not (ReceivesCivilPrescriptionByCanon197 c effect) :=\n  fun h => other h.2.2.2.2.1\n#print axioms worker1_c199n7_other_effect_not_same_prescription_case\n",
+    "canon": 199,
+    "clause": "maini7",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.PrescriptionSubjects",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.visitation",
+      "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.obedience",
+      "CanonLaw.Stage4.PrescriptionSubjects.visitation_or_obedience_excludes_total_loss_of_authority"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 63385,
+        "end": 63981
+      },
+      "exact_span": "Can. 199 — Praescriptioni obnoxia non sunt: 1° iura et obligationes quae sunt legis divinae naturalis aut positivae; 2° iura quae obtineri possunt ex solo privilegio apostolico; 3° iura et obligationes quae spiritualem christifidelium vitam directe respiciunt; 4° fines certi et indubii circumscriptionum ecclesiasticarum; 5° stipes et onera Missarum; 6° provisio officii ecclesiastici quod ad normam iuris exercitium ordinis sacri requirit; 7° ius visitationis et obligatio oboedientiae, ita ut christifideles a nulla auctoritate ecclesiastica visitari possint et nulli auctoritati iam subsint. ",
+      "text": "ius visitationis et obligatio oboedientiae, ita ut christifideles a nulla auctoritate ecclesiastica visitari possint et nulli auctoritati iam subsint."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann197-199_en.html",
+      "cache": "data/raw/6ead1c122ade7ab2.html",
+      "sha256": "0e783517ee01048f37b6b88cf932e1cd2973d5eef38d0b09398aa1f958017e5a",
+      "locked": true,
+      "span": {
+        "start": 649,
+        "end": 1357
+      },
+      "exact_span": "Can. 199 The following are not subject to prescription: 1/ rights and obligations which are of the divine natural or positive law; 2/ rights which can be obtained from apostolic privilege alone; 3/ rights and obligations which directly regard the spiritual life of the Christian faithful; 4/ the certain and undoubted boundaries of ecclesiastical territories; 5/ Mass offerings and obligations; 6/ provision of an ecclesiastical office which, according to the norm of law, requires the exercise of a sacred order; 7/ the right of visitation and the obligation of obedience, in such a way that the Christian faithful cannot be visited by any ecclesiastical authority or are no longer subject to any authority.",
+      "text": "the right of visitation and the obligation of obedience, in such a way that the Christian faithful cannot be visited by any ecclesiastical authority or are no longer subject to any authority."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:27:04.419067+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_008.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_008.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c199n7_joint_visitation_both_consequences' does not depend on any axioms\n'worker1_c199n7_joint_visitation_ongoing_subjection_prevents_joint' does not depend on any axioms\n'worker1_c199n7_corresponding_visitation_exclusion_even_subjection_remains' does not depend on any axioms\n'worker1_c199n7_corresponding_visitation_transfer_not_total_loss' does not depend on any axioms\n'worker1_c199n7_joint_obedience_both_consequences' does not depend on any axioms\n'worker1_c199n7_joint_obedience_ongoing_visitor_prevents_joint' does not depend on any axioms\n'worker1_c199n7_corresponding_obedience_even_visitor_remains' does not depend on any axioms\n'worker1_c199n7_corresponding_obedience_still_subject_no_total_loss' does not depend on any axioms\n'worker1_c199n7_unknown_visitation_authority_scope_no_exclusion' does not depend on any axioms\n'worker1_c199n7_other_effect_not_same_prescription_case' depends on axioms: [propext]\n"
+  },
+  {
     "worker": 2,
     "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
     "meaning": "Admission is invalid for someone currently bound by a sacred bond to an institute of consecrated life or already incorporated in a society of apostolic life, subject to preservation of canon 684. Both branches independently trigger the rule, with the transfer context affecting its application.",
@@ -30855,7 +30929,46 @@
     "test_file": "review/audit/comprehensive-semantic/worker-3/Batch007.lean",
     "compile_status": "passed",
     "compile_command": "LEAN_PATH=worktree cache; lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch007.lean",
-    "completed_utc": "2026-12-21T00:02:36.373513+00:00"
+    "completed_utc": "2026-12-21T00:02:36.373513+00:00",
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.PenalLaw.RemissionFormByCanon1361",
+      "CanonLaw.Stage4.PenalLaw.RemissionReparationReviewByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.ReparationConditionForIdentifiedRemissionByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.PenaltyRemissionReparationCaseByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.ReparationConditionForRemissionByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.ReparationConditionForCensureRemissionByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.GuideEarlyReparationReviewByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.PossibleEarlyRemissionUnderGuideByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.ReparationCompulsionCaseByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.ReparationCompulsionCandidateByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.ReparationMayBeCompelledByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.ReparationMayBeCompelledAfterCensureRemissionByCanon1361p4",
+      "CanonLaw.Stage4.PenalLaw.canon1361p4_unrepaired_damage_blocks_remission",
+      "CanonLaw.Stage4.PenalLaw.canon1361p4_reparation_condition_when_no_harm_or_prudently_judged_repaired",
+      "CanonLaw.Stage4.PenalLaw.canon1361p4_reparation_can_be_compelled_even_after_censure_is_remitted",
+      "CanonLaw.Stage4.PenalLaw.canon1361p4_dismissal_not_in_referenced_paragraphs"
+    ],
+    "related_repair_ids": [],
+    "post_repair_translation_witness": {
+      "text": "Remission must not be granted until, in the prudent judgement of the Ordinary, the offender has repaired any harm caused. The offender may be urged to make such reparation or restitution by one of the penalties mentioned in can. 1336 §§ 2-4; the same applies also when the offender is granted remission of a censure under can. 1358 § 1.",
+      "source_id": "pascite_2021_en",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "text_sha256": "4acefe439e7e1b8598e5429d68c1eedada64278be3e785c2fc313f627347cee9",
+      "coordinate": "normalized_registered_block_text_slices",
+      "slices": [
+        {
+          "paragraph_index": 12,
+          "start": 1007,
+          "end": 1343,
+          "text_sha256": "4acefe439e7e1b8598e5429d68c1eedada64278be3e785c2fc313f627347cee9",
+          "registered_slice_sha256": "04a58e6a84d4ca3d07f19a081ce453819d2275ba96ba59831d29d59fc37b9185"
+        }
+      ],
+      "language_status": "language_unverified"
+    },
+    "post_repair_english_text": "Remission must not be granted until, in the prudent judgement of the Ordinary, the offender has repaired any harm caused. The offender may be urged to make such reparation or restitution by one of the penalties mentioned in can. 1336 §§ 2-4; the same applies also when the offender is granted remission of a censure under can. 1358 § 1.",
+    "post_repair_source_mapping_verification": "Regenerated exact clause mapping; original and retained Latin and available English hashes, source PDF hashes and source-specific declaration names verified. Separate source/applicability and qualified semantic review."
   },
   {
     "worker": 4,
@@ -38119,6 +38232,78 @@
     "recommended_resolution": "Worker 2 should explicitly model the source's safe-and-free-place condition and the rule's no-marriage/existence consequence, or document a reviewed abstraction that permits those source conditions and consequence to be verified. Any actual validity/nullity application remains for qualified review."
   },
   {
+    "worker": 5,
+    "stable_id": "CIC:1090:p2@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned archive clause says those who have brought about the death of a spouse by mutual physical or moral cooperation also invalidly attempt marriage together. The model maps the opaque `mutuallyCooperatedInSpouseDeath` input to `marriageInvalid`, so the invalidity output direction is present. The bare Prop does not explicitly distinguish physical from moral cooperation or represent that the two cooperating persons are the parties to the attempted marriage together. Those source qualifiers and the paired-party relation therefore cannot be verified from the current field definition. This is a representation gap; no actual conduct or marriage conclusion is made.",
+    "boundary_case": "The fixture checks the model's generic mutual-cooperation-to-invalidity implication, vacuity when its input is absent, and the contrary-output boundary. It does not test physical/moral alternatives or that the marrying pair are the same two cooperating persons, because those distinctions are not present in the model input.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-060-check.lean: targeted compile passed positive, no-input vacuity, contrary-output boundary, and mapped theorem axiom inspection.",
+    "unresolved": "Category 3: the c1090 p2 field is opaque and does not explicitly encode physical/moral cooperation or that the cooperating parties marry each other. Worker 2 owns Matrimony.lean.",
+    "canon": 1090,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.MutualSpouseKillingMarriageByCanon1090p2",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1090p2_mutual_spouse_killing_requires_invalidity"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 84146,
+        "end": 84254
+      },
+      "clause_text_sha256": "bd5f9de31fe8e282c5537bfa0e7ec083f02a73f0ead8999b14d8be535110a21c",
+      "text": "Invalide quoque matrimonium inter se attentant qui mutua opera physica vel morali mortem coniugi intulerunt."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed_alignment_unverified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 36022,
+        "end": 36156
+      },
+      "clause_text_sha256": "ad9ca7fc20bbac9c439df0d678937f84a7f4e70e2aa7cb4e88a2cac00f2abbae",
+      "text": "Those who have brought about the death of a spouse by mutual physical or moral cooperation also invalidly attempt a marriage together."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:29:47Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-060-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-060-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.MutualSpouseKillingMarriageByCanon1090p2",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1090p2_mutual_spouse_killing_requires_invalidity"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_pinned_inventory_text_hash_review",
+    "batch_proof_verification": "targeted compile and no-axiom inspection passed; consequence direction checked while physical/moral and paired-party scope are triaged",
+    "post_repair_translation_status": "language_unverified_alignment_unreviewed_same_id",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1090p2_mutual_spouse_killing_requires_invalidity": []
+    },
+    "specific_reason": "The model has a generic mutual-spouse-death cooperation Prop but does not explicitly represent the source's physical-or-moral alternatives or that the cooperating pair attempt marriage with one another.",
+    "supporting_evidence": [
+      "Pinned Latin c1090 p2 source SHA-256 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 84146-84254, clause SHA-256 bd5f9de31fe8e282c5537bfa0e7ec083f02a73f0ead8999b14d8be535110a21c; source includes `mutua opera physica vel morali` and `matrimonium inter se`.",
+      "Pinned English source SHA-256 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 36022-36156, clause SHA-256 ad9ca7fc20bbac9c439df0d678937f84a7f4e70e2aa7cb4e88a2cac00f2abbae; translation language/alignment remain unverified.",
+      "`mutuallyCooperatedInSpouseDeath` is a bare Prop field; the c1090 p2 predicate maps it directly to `marriageInvalid` but has no further physical/moral or paired-party input.",
+      "Fixture compilation checks only the current generic implication and its boundaries; it does not establish that any persons cooperated or attempted marriage."
+    ],
+    "attempted_repairs": [
+      "Compared source's physical/moral and inter se clauses with the c1090 p2 field, predicate, and theorem; compiled focused consequence/boundary checks. No code edit was made because Worker 2 owns Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should represent or explicitly map the physical and moral cooperation alternatives and the identity of the marrying pair to the source antecedent. Preserve the checked invalidity consequence direction while any real case interpretation remains with qualified reviewers."
+  },
+  {
     "worker": 6,
     "stable_id": "CIC:1562:p1@archive-7eb4bdf06c28",
     "meaning": "Section 1 places on the judge the duty to call the witness?s attention to the grave obligation to tell the whole and only truth. It does not condition that reminder on the separate oath procedure in ?2.",
@@ -42120,5 +42305,79 @@
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
     "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 80",
     "source_link_checker_result": "passed: 80 provisions, 160 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1605:main@archive-7eb4bdf06c28",
+    "meaning": "A notary attends the oral debates referenced in cc.1602 ?1 and 1604 ?2 so the notary can immediately report in writing what was discussed and concluded when the judge orders it or a party requests it with the judge?s consent.",
+    "comparison": "The mapped predicate requires notary presence and a combined judge-order or party-request-with-consent Boolean. It omits the required immediate written report of what was discussed and concluded, and it does not link the covered debate to the c1602 ?1/c1604 ?2 cross-reference.",
+    "counterexample": "Notary present and order/request condition true satisfies the predicate even when no immediate written report is made or the report omits what was discussed/concluded; those source outcomes are not represented.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested an output for the notary?s immediate written report and a link to the two referenced oral-debate routes.",
+    "regression": "CIC1605Check.lean compiles the notary-presence and order/request trigger boundaries; theorem axiom inspection is recorded. The predicate provides no report, timing, or report-content input.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1605Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1605 requires a notary at the oral debates referenced in cc.1602 ?1 and 1604 ?2 so that, if the judge orders a record or a party requests one and the judge consents, the notary can immediately report in writing what was discussed and concluded. `oralArgumentMustBeRecorded` models notary presence and the order/request-consent trigger only; it has no immediate written-report output or report-content condition, nor a debate-kind link to the referenced clauses.",
+    "specific_reason": "c.1605 requires a notary at the oral debates referenced in cc.1602 ?1 and 1604 ?2 so that, if the judge orders a record or a party requests one and the judge consents, the notary can immediately report in writing what was discussed and concluded. `oralArgumentMustBeRecorded` models notary presence and the order/request-consent trigger only; it has no immediate written-report output or report-content condition, nor a debate-kind link to the referenced clauses.",
+    "supporting_evidence": [
+      "Latin pinned main span/hash: data/raw/8074cb56d53601e7.html 64223-64429 c7992f5bf69a8381a9c738e2a1df9ad6cc7bdf9287ecb5db0b2ae41160d88016.",
+      "English pinned main span/hash: data/raw/31eef94cd49c2c7c.html 37444-37693 44309c0b77eeb82ff38c55da211c451d5fe4a5d68ac213dbd5445c8926a685f0.",
+      "Parallel/Agent2.lean oralArgumentMustBeRecorded takes notaryPresent plus an aggregate order/request-consent flag; no written report, immediacy, discussion/conclusion content, or c1602/c1604 debate dependency is represented."
+    ],
+    "attempted_repairs": [
+      "Compared the report purpose and c1602/c1604 references against the mapped presence/trigger gate.",
+      "Compiled presence and trigger boundary cases; inspected theorem dependencies.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should model the referenced debate route and a notary report output containing discussion and conclusions, with the immediate written-report duty triggered by judge order or party request plus judge consent.",
+    "canon": 1605,
+    "clause": "main",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1605_notary_attends_oral_argument_to_record_when_ordered_or_requested_with_consent"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "c7992f5bf69a8381a9c738e2a1df9ad6cc7bdf9287ecb5db0b2ae41160d88016",
+      "span": [
+        64223,
+        64429
+      ],
+      "exact_span": "Disputationi orali, de qua in cann. 1602, § 1 et 1604, § 2, assistat notarius ad hoc ut, si iudex praecipiat aut pars postulet et iudex consentiat, de disceptatis et conclusis scripto statim referre possit.",
+      "text": "Disputationi orali, de qua in cann. 1602, § 1 et 1604, § 2, assistat notarius ad hoc ut, si iudex praecipiat aut pars postulet et iudex consentiat, de disceptatis et conclusis scripto statim referre possit."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "44309c0b77eeb82ff38c55da211c451d5fe4a5d68ac213dbd5445c8926a685f0",
+      "span": [
+        37444,
+        37693
+      ],
+      "exact_span": "A notary is to be present at the oral debate mentioned in cann. 1602, §1 and 1604, §2 so that, if the judge orders it or a party requests it and the judge consents, the notary can immediately report in writing about what was discussed and concluded.",
+      "text": "A notary is to be present at the oral debate mentioned in cann. 1602, §1 and 1604, §2 so that, if the judge orders it or a party requests it and the judge consents, the notary can immediately report in writing about what was discussed and concluded."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:28:41.568449+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1605Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1605Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1605_notary_attends_oral_argument_to_record_when_ordered_or_requested_with_consent": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 81",
+    "source_link_checker_result": "passed: 81 provisions, 162 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   }
 ]

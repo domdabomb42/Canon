@@ -1,33 +1,33 @@
 {
-  "updated_at_utc": "2026-12-21T02:24:31.384793+00:00",
+  "updated_at_utc": "2026-12-21T02:32:50.836192+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1327,
-  "individually_compile_verified_receipts": 1327,
+  "primary_receipts_recorded": 1337,
+  "individually_compile_verified_receipts": 1337,
   "pending_receipts": 0,
-  "remaining": 2443,
+  "remaining": 2433,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 370,
-      "individually_compile_verified": 370,
-      "remaining": 422,
-      "next_id": "CIC:199:maini7@reconciled",
+      "recorded": 372,
+      "individually_compile_verified": 372,
+      "remaining": 420,
+      "next_id": "CIC:201:p1@reconciled",
       "initial_severities": {
         "MINOR": 11,
         "PASS": 20,
-        "MAJOR": 287,
+        "MAJOR": 288,
         "UNRESOLVED": 24,
-        "CRITICAL": 28
+        "CRITICAL": 29
       },
       "final_severities": {
-        "PASS": 115,
-        "UNRESOLVED": 214,
+        "PASS": 116,
+        "UNRESOLVED": 215,
         "MINOR": 41
       },
-      "corrections_reported": 326,
-      "unresolved": 214,
+      "corrections_reported": 328,
+      "unresolved": 215,
       "verified_batches": [
         {
           "batch": 1,
@@ -100,28 +100,28 @@
           "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 28.17,
-      "estimated_remaining_hours": 14.98
+      "provisional_rate_per_hour": 28.03,
+      "estimated_remaining_hours": 14.99
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 400,
-      "individually_compile_verified": 400,
-      "remaining": 396,
-      "next_id": "CIC:838:p1@archive-853b93dd0ad7",
+      "recorded": 402,
+      "individually_compile_verified": 402,
+      "remaining": 394,
+      "next_id": "CIC:838:p2@archive-853b93dd0ad7",
       "initial_severities": {
-        "MAJOR": 310,
+        "MAJOR": 311,
         "MINOR": 12,
         "PASS": 10,
         "UNRESOLVED": 1,
-        "CRITICAL": 67
+        "CRITICAL": 68
       },
       "final_severities": {
-        "PASS": 331,
+        "PASS": 333,
         "UNRESOLVED": 69
       },
-      "corrections_reported": 389,
+      "corrections_reported": 391,
       "unresolved": 69,
       "verified_batches": [
         {
@@ -223,29 +223,29 @@
           "provisional_book4_alternate_tests_passed": 3
         }
       ],
-      "provisional_rate_per_hour": 30.45,
-      "estimated_remaining_hours": 13.0
+      "provisional_rate_per_hour": 30.29,
+      "estimated_remaining_hours": 13.01
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 349,
-      "individually_compile_verified": 349,
-      "remaining": 413,
-      "next_id": "CIC:1371:maini1@1983-aas-85cd71a9fcf1",
+      "recorded": 350,
+      "individually_compile_verified": 350,
+      "remaining": 412,
+      "next_id": "CIC:1371:maini2@1983-aas-85cd71a9fcf1",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 277,
+        "MAJOR": 278,
         "CRITICAL": 17
       },
       "final_severities": {
-        "PASS": 296,
+        "PASS": 297,
         "UNRESOLVED": 49,
         "MINOR": 4
       },
-      "corrections_reported": 311,
+      "corrections_reported": 312,
       "unresolved": 49,
       "verified_batches": [
         1,
@@ -255,107 +255,107 @@
         5,
         6
       ],
-      "provisional_rate_per_hour": 26.57,
-      "estimated_remaining_hours": 15.54
+      "provisional_rate_per_hour": 26.37,
+      "estimated_remaining_hours": 15.62
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 70,
-      "individually_compile_verified": 70,
-      "remaining": 403,
-      "next_id": "CIC:443:p1i1@archive-be259afe3e25",
+      "recorded": 72,
+      "individually_compile_verified": 72,
+      "remaining": 401,
+      "next_id": "CIC:443:p1i3@archive-be259afe3e25",
       "initial_severities": {
-        "PASS": 14,
+        "PASS": 16,
         "MAJOR": 45,
         "MINOR": 1,
         "UNRESOLVED": 10
       },
       "final_severities": {
-        "PASS": 15,
+        "PASS": 17,
         "UNRESOLVED": 55
       },
       "corrections_reported": 1,
       "unresolved": 55,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.33,
-      "estimated_remaining_hours": 75.62
+      "provisional_rate_per_hour": 5.42,
+      "estimated_remaining_hours": 73.92
     },
     {
       "worker": 5,
       "assigned": 473,
-      "recorded": 58,
-      "individually_compile_verified": 58,
-      "remaining": 415,
-      "next_id": "CIC:1090:p1@archive-853b93dd0ad7",
+      "recorded": 60,
+      "individually_compile_verified": 60,
+      "remaining": 413,
+      "next_id": "CIC:1091:p1@archive-853b93dd0ad7",
       "initial_severities": {
-        "PASS": 26,
-        "MAJOR": 29,
+        "PASS": 27,
+        "MAJOR": 30,
         "UNRESOLVED": 3
       },
       "final_severities": {
-        "UNRESOLVED": 41,
-        "PASS": 17
+        "UNRESOLVED": 42,
+        "PASS": 18
       },
       "corrections_reported": 0,
-      "unresolved": 41,
+      "unresolved": 42,
       "verified_batches": [],
-      "provisional_rate_per_hour": 4.42,
-      "estimated_remaining_hours": 93.98
+      "provisional_rate_per_hour": 4.52,
+      "estimated_remaining_hours": 91.36
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 80,
-      "individually_compile_verified": 80,
-      "remaining": 394,
-      "next_id": "CIC:1605:main@archive-7eb4bdf06c28",
+      "recorded": 81,
+      "individually_compile_verified": 81,
+      "remaining": 393,
+      "next_id": "CIC:1606:main@archive-7eb4bdf06c28",
       "initial_severities": {
-        "MAJOR": 50,
+        "MAJOR": 51,
         "PASS": 25,
         "CRITICAL": 5
       },
       "final_severities": {
-        "UNRESOLVED": 55,
+        "UNRESOLVED": 56,
         "PASS": 25
       },
       "corrections_reported": 0,
-      "unresolved": 55,
+      "unresolved": 56,
       "verified_batches": [],
-      "provisional_rate_per_hour": 6.09,
-      "estimated_remaining_hours": 64.69
+      "provisional_rate_per_hour": 6.1,
+      "estimated_remaining_hours": 64.4
     }
   ],
   "initial_severities": {
     "MINOR": 41,
-    "PASS": 124,
-    "MAJOR": 998,
+    "PASS": 127,
+    "MAJOR": 1003,
     "UNRESOLVED": 47,
-    "CRITICAL": 117
+    "CRITICAL": 119
   },
   "final_severities": {
-    "PASS": 799,
-    "UNRESOLVED": 483,
+    "PASS": 806,
+    "UNRESOLVED": 486,
     "MINOR": 45
   },
-  "corrections_reported_by_workers": 1027,
-  "distinct_reported_repair_ids": 905,
+  "corrections_reported_by_workers": 1032,
+  "distinct_reported_repair_ids": 914,
   "reported_repair_kind_receipts": {
     "pending_classification": 77,
-    "combined": 568,
-    "substantive_model": 360,
+    "combined": 571,
+    "substantive_model": 362,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 462,
-    "substantive_model": 330,
-    "source_provenance": 24,
+    "combined": 464,
+    "substantive_model": 333,
+    "source_provenance": 28,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 795,
+  "distinct_reported_substantive_model_repair_ids": 800,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -471,6 +471,17 @@
         "source_based_reading": "dolo causing same resignation act",
         "english_reading": "Vatican English malice; professional CLSGBI deceit",
         "qualification": "Actual legally classified deceit causing the identified act required; mere hostile intention not sufficient."
+      }
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:199:maini7@reconciled",
+      "evidence": {
+        "status": "vatican_english_disjunction_vs_latin_conjunction",
+        "source_based_reading": "Latin et, with exact AAS witness; joint or corresponding legal consequences remain explicitly modeled.",
+        "english_reading": "Vatican English or; separate CLSGBI English and.",
+        "qualification": "Literal translation discrepancy independently documented. Neither translation selects the interpretation of the paired legal conditions.",
+        "controlling_witness": "Latin"
       }
     },
     {
@@ -688,10 +699,10 @@
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 483,
-  "residual_nonpass_receipts": 528,
+  "unresolved_receipts": 486,
+  "residual_nonpass_receipts": 531,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 483,
+    "UNRESOLVED": 486,
     "MINOR": 45
   },
   "integrated_batches": [
@@ -3387,7 +3398,7 @@
         "CIC:838:p1@CIC:838:whole:magnum_principium_2017"
       ],
       "central_review_record": "review/audit/comprehensive-semantic/integration/worker-2-batch-008/coordinator-review.json",
-      "main_commit": "pending-central-commit",
+      "main_commit": "0cfcb18",
       "main_lake_build_exit": 0,
       "main_regression_exit": 0,
       "main_proof_audit_exit": 0,
@@ -3417,13 +3428,13 @@
     "integrated_corrected_reverified_provisions": 679,
     "CATEGORY_3_resolved_issues": 82,
     "CATEGORY_1_accepted_uncertainty_issues": 18,
-    "CATEGORY_3_review_pending_issues": 89,
+    "CATEGORY_3_review_pending_issues": 90,
     "unclassified_residual_provisions": 192,
-    "CATEGORY_2_review_pending_issues": 33,
-    "CATEGORY_1_review_pending_issues": 27,
-    "CATEGORY_2_resolved_issues": 58,
+    "CATEGORY_2_resolved_issues": 59,
+    "CATEGORY_2_review_pending_issues": 35,
+    "CATEGORY_1_review_pending_issues": 28,
     "CATEGORY_2_blocked_source_issues": 4,
-    "CATEGORY_3_blocked_external_issues": 147
+    "CATEGORY_3_blocked_external_issues": 149
   },
   "unresolved_policy_failures": [
     {
@@ -3481,14 +3492,6 @@
       "stable_id": "CIC:10:main@reconciled",
       "issue_id": "worker1-c10-main",
       "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:10:main@reconciled",
-      "issue_id": "source-CIC:10:main@reconciled",
-      "category": "CATEGORY_2",
       "state": "review_pending",
       "reason": "resolution lacks central verification"
     },
@@ -4515,6 +4518,30 @@
       "reason": "independent canonical review not accepted"
     },
     {
+      "worker": 1,
+      "stable_id": "CIC:199:maini7@reconciled",
+      "issue_id": "worker1-c199n7-effect-scoped-visitation-obedience-and-paired-readings",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:199:maini7@reconciled",
+      "issue_id": "worker1-c199n7-vatican-english-or-latin-et-translation",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:199:maini7@reconciled",
+      "issue_id": "worker1-c199n7-joint-vs-corresponding-consequences",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
       "worker": 2,
       "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
       "issue_id": "W2-c643-any-sacred-bond-scope",
@@ -5515,6 +5542,22 @@
       "reason": "resolution lacks central verification"
     },
     {
+      "worker": 3,
+      "stable_id": "CIC:1367:main@CIC:1367:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1367-2021-english-exact-alternate-spacing",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1368:main@CIC:1368:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1368-2021-Latin-exact-alternate-spacing",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
       "worker": 4,
       "stable_id": "CIC:409:p2@archive-be259afe3e25",
       "issue_id": "W4-c409p2-retention-scope",
@@ -6347,6 +6390,14 @@
       "reason": "The source requires separation and establishment in a safe and free place followed by free choice, and states that no marriage can exist unless those conditions hold. The current model has no explicit free-place condition and its theorem only negates the rule predicate, with no marriage-existence/validity output. Worker 2 owns Matrimony.lean."
     },
     {
+      "worker": 5,
+      "stable_id": "CIC:1090:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1090p2-physical-moral-paired-party-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source specifies physical or moral mutual cooperation and states that the two cooperating persons attempt marriage with each other. The c1090 p2 input is a bare `mutuallyCooperatedInSpouseDeath` Prop, without those explicit distinctions or paired-party identity. Worker 2 owns Matrimony.lean."
+    },
+    {
       "worker": 6,
       "stable_id": "CIC:1562:p1@archive-7eb4bdf06c28",
       "issue_id": "W6-C1562-P1-001",
@@ -6785,6 +6836,14 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "c.1604 ?2 permits the judge, when the case has been discussed in writing, to order a moderate oral debate before the tribunal to clarify some questions. `oralDiscussionMayFollowWrittenDiscussion` takes only a judge-order/clarification Boolean and does not represent the written-discussion prerequisite, moderation, or the debate before a tribunal session."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1605:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1605-MAIN-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1605 requires a notary at the oral debates referenced in cc.1602 ?1 and 1604 ?2 so that, if the judge orders a record or a party requests one and the judge consents, the notary can immediately report in writing what was discussed and concluded. `oralArgumentMustBeRecorded` models notary presence and the order/request-consent trigger only; it has no immediate written-report output or report-content condition, nor a debate-kind link to the referenced clauses."
     }
   ],
   "unresolved_policy_errors": [],
