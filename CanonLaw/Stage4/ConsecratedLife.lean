@@ -675,8 +675,8 @@ structure InstituteCharityCaseByCanon640 where
   strivesForCollectiveCharityAndPoverty : CanonLaw.Ontology.JuridicPersonId -> CanonLaw.Ontology.TerritoryId -> CanonLaw.Ontology.Instant -> Prop
   goods : String
   amount : Nat
-  ownsGoodsAt : CanonLaw.Ontology.JuridicPersonId -> String -> CanonLaw.Ontology.Instant -> Prop
-  contributionAccordingToMeans : CanonLaw.Ontology.JuridicPersonId -> String -> Nat -> CanonLaw.Ontology.Instant -> Prop
+  ownsGoodsImmediatelyBeforeContribution : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.JuridicPersonId -> String -> CanonLaw.Ontology.Instant -> Prop
+  contributionAccordingToMeansImmediatelyBefore : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.JuridicPersonId -> String -> Nat -> CanonLaw.Ontology.Instant -> Prop
   actualContributionForChurchNeeds : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.JuridicPersonId -> String -> Nat -> Prop
   actualContributionForPoorSupport : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.JuridicPersonId -> String -> Nat -> Prop
 
@@ -688,20 +688,24 @@ def ActualCollectiveWitnessEffortByCanon640 (c : InstituteCharityCaseByCanon640)
   c.localConditionsConsidered c.institute c.locality c.assessedAt ∧
   c.strivesForCollectiveCharityAndPoverty c.institute c.locality c.assessedAt
 
-def AppropriateOwnGoodsContributionByCanon640 (c : InstituteCharityCaseByCanon640) : Prop :=
-  InstituteAlmsgivingByCanon640 c ∧ c.ownsGoodsAt c.institute c.goods c.assessedAt ∧
-  0 < c.amount ∧ c.contributionAccordingToMeans c.institute c.goods c.amount c.assessedAt
+/-- Each case identifies the goods and amount of one contribution. Ownership
+and means are evaluated immediately before the actual contribution, since
+that transfer can end the institute's ownership. Separate cases may identify
+different amounts for the Church and the poor. -/
+def AppropriateOwnGoodsContributionByCanon640 (c : InstituteCharityCaseByCanon640)
+    (event : CanonLaw.Ontology.EventId) (time : CanonLaw.Ontology.Instant) : Prop :=
+  c.religiousInstituteAt c.institute time ∧
+  c.ownsGoodsImmediatelyBeforeContribution event c.institute c.goods time ∧
+  0 < c.amount ∧ c.contributionAccordingToMeansImmediatelyBefore event c.institute c.goods c.amount time
 
 def ActualContributionToChurchByCanon640 (c : InstituteCharityCaseByCanon640) : Prop :=
-  AppropriateOwnGoodsContributionByCanon640 c ∧
-  Exists fun event => Exists fun time =>
-    c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+  ∃ event time, c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+    AppropriateOwnGoodsContributionByCanon640 c event time ∧
     c.actualContributionForChurchNeeds event c.institute c.goods c.amount
 
 def ActualContributionToPoorByCanon640 (c : InstituteCharityCaseByCanon640) : Prop :=
-  AppropriateOwnGoodsContributionByCanon640 c ∧
-  Exists fun event => Exists fun time =>
-    c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+  ∃ event time, c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+    AppropriateOwnGoodsContributionByCanon640 c event time ∧
     c.actualContributionForPoorSupport event c.institute c.goods c.amount
 
 theorem canon618_superior_power_is_received_as_service_and_respects_person
@@ -848,10 +852,11 @@ theorem action_available_against_contract_beneficiary_by_canon639p4
     (c : EnrichmentActionCaseByCanon639p4) (h : EnrichmentActionAvailableByCanon639p4 c) :
     c.benefitFromContract c.contract c.benefit c.beneficiary := h.2.2.2.1
 
-theorem canon640_institute_contributes_to_church_and_poor_according_to_means
-    (c : InstituteCharityCaseByCanon640) (h : AppropriateOwnGoodsContributionByCanon640 c) :
-    c.ownsGoodsAt c.institute c.goods c.assessedAt ∧
-    c.contributionAccordingToMeans c.institute c.goods c.amount c.assessedAt :=
+theorem canon640_appropriate_contribution_uses_own_goods_and_means_at_transfer
+    (c : InstituteCharityCaseByCanon640) event time
+    (h : AppropriateOwnGoodsContributionByCanon640 c event time) :
+    c.ownsGoodsImmediatelyBeforeContribution event c.institute c.goods time ∧
+    c.contributionAccordingToMeansImmediatelyBefore event c.institute c.goods c.amount time :=
   ⟨h.2.1, h.2.2.2⟩
 
 def SuperiorProvisionByCanon625 (g : InstituteGovernanceProcedure) : Prop :=

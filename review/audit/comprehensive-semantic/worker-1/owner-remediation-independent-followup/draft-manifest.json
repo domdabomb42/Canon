@@ -1,0 +1,49 @@
+{
+  "primary_credit": 0,
+  "base_commit": "731de316eeeaa697eb467bbc87a7d90a2d66b7f3",
+  "status": "verified_owner_side_pending_central_integration",
+  "review_sha256": "3c090ed4fac2a3f6bbd9b9c8934f03bbbd9580f748ade6a6e4b1748abf94c82a",
+  "source_collation_file": "review/audit/comprehensive-semantic/worker-1/owner-remediation-source-collation-w4-w5.json",
+  "source_collation_sha256": "58fb3cca394fe27e6fb2a1f9bc79a8f3a8ecbebac957eb8582cc5ed9610f072a",
+  "patch_file": "tmp\\w1-owner-independent-followup.patch",
+  "patch_sha256": "4cd2c447969a78204872cd7bf894b43408e56f4ecac4e3f9391792c0667c11b6",
+  "file_sha256": {
+    "CanonLaw/Stage4/EpiscopalGovernance.lean": "4c7465facc6ba0f5bfe3c6c31ad4f762a59679fbe391bc781afc10a6df1cabf3",
+    "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean": "ceddab592d095a9590a186c9db4e6e1894eaf5152b89b2043e8dd310d69bd389",
+    "CanonLaw/Stage4/ConsecratedLife.lean": "04ffe6f9e1d30d6e7051487b24b11e35c365e68dfdd3ae1c98507fcaee419430",
+    "tools/stage4_book2_coverage.py": "23211dde365ec4433043bfdd832294d1692538fa2d7a6dcfb864b91e1188db10",
+    "tests/fixtures/comprehensive_semantic_worker1_w4_owner_remediation.lean": "15021feef04e6d1d08f7c610d91164e5c5744d12a9025e9944ccfc01c47305d2",
+    "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean": "4c22610649be10dfcabd68427036d9856750edb130cf3f63ebdd4f0c84418002"
+  },
+  "mapped_id_count": 53,
+  "mapped_declaration_count": 258,
+  "planned_axiom_inspection_declarations": 803,
+  "forbidden_token_violations": [],
+  "structural_coverage": {
+    "complete_clause_witnesses": 1127,
+    "partial_clause_witnesses": 0,
+    "coverage_rate": 1.0,
+    "stage4_module_theorem_declarations": 1089,
+    "distinct_mapped_theorems": 1065
+  },
+  "new_regression_proofs_authored": 45,
+  "existing_regression_proofs_to_rerun": 128,
+  "lean_verification": {
+    "targeted_module_build_exit": 0,
+    "jobs": 111,
+    "existing_regression_count": 128,
+    "new_regression_count": 45,
+    "proof_inspection": {
+      "mapped": 258,
+      "inspected": 803,
+      "violations": 0
+    },
+    "raw_logs_sha256": {
+      "existing-owner-regressions.log": "2c1e0c78e066f0c7e55154376b18c4663881564dd2cfc90e828e15f59d2feda3",
+      "new-followup-initial-failure.log": "33587b6cc97b00beb421fb2433546d0f3a81137ff9b1a65228afec69511c9ef5",
+      "new-followup-regressions.log": "ec202eafedf4acb002a469f8ae2a4a1cc91946689ab5d71dc6dad14fe9743a92",
+      "proof-and-source-link-check.log": "e4bdc460838b5dbaa73865569909f1912c1e58d89307042b423ca26d67368ff7",
+      "targeted-build.log": "414b0425096cfcf9e3702ce6e62cc34298bb7e61ff2709e2c401df2b0a1b0aef"
+    }
+  }
+}

@@ -32,8 +32,14 @@ structure ProvinceFormationCase where
   definedProvinceTerritory : TerritoryId -> Prop
   churchesActuallyGrouped : List InstitutionId -> InstitutionId -> Instant -> Prop
 
+/-- Neighboring particular churches are to be grouped. The duty exists even
+before a compliant proposal or an act of constitution. -/
+def ProvinceFormationDutyByCanon431p1 (c : ProvinceFormationCase) : Prop :=
+  c.neighboringParticularChurches c.churches
+
+/-- Source-relative criteria for a compliant proposed grouping. -/
 def ProvinceFormationByCanon431p1 (c : ProvinceFormationCase) : Prop :=
-  c.neighboringParticularChurches c.churches ∧
+  ProvinceFormationDutyByCanon431p1 c ∧
   c.localPersonsAndPlacesConsidered c.churches c.scope.territory ∧
   c.proposedToFosterCommonPastoralAction c.churches c.scope.territory ∧
   c.proposedToFosterBishopRelations c.churches c.scope.territory ∧
@@ -194,8 +200,13 @@ def RegionalMeetingLimitsByCanon434 (c : RegionalMeetingCase) : Prop :=
   c.ecclesiasticalRegionAt c.region c.assessedAt ∧
   c.bishopsConventionOfRegion c.meeting c.region c.assessedAt
 
+/-- A canonically identified regional bishops' convention has these pastoral
+functions; the duty does not attest that either has actually been fulfilled. -/
+def RegionalPastoralFunctionsDutyByCanon434 (c : RegionalMeetingCase) : Prop :=
+  RegionalMeetingLimitsByCanon434 c
+
 def RegionalPastoralFunctionsFulfilledByCanon434 (c : RegionalMeetingCase) : Prop :=
-  RegionalMeetingLimitsByCanon434 c ∧ c.fostersCooperation c.meeting c.region c.assessedAt ∧
+  RegionalPastoralFunctionsDutyByCanon434 c ∧ c.fostersCooperation c.meeting c.region c.assessedAt ∧
   c.fostersCommonPastoralAction c.meeting c.region c.assessedAt
 
 def SpecialRegionalConferencePowerByCanon434 (c : RegionalMeetingCase) (power : String) : Prop :=
@@ -278,6 +289,7 @@ structure MetropolitanCompetenceCase where
   particularLaw : VersionId
   particularLawDefinesSpecialPower : VersionId -> String -> InstitutionId -> InstitutionId -> Instant -> Prop
   seeConfersSpecialPower : EventId -> PhysicalPersonId -> InstitutionId -> String -> VersionId -> Prop
+  specialPowerGrantOperativeAt : EventId -> PhysicalPersonId -> InstitutionId -> String -> VersionId -> Instant -> Prop
 
 def MetropolitanSuffraganScope (m : MetropolitanCompetenceCase) : Prop :=
   MetropolitanOfficeByCanon435 m.metropolitan ∧
@@ -341,7 +353,9 @@ def MetropolitanSpecialFacultyByCanon436p2 (m : MetropolitanCompetenceCase) : Pr
     m.metropolitan.archdiocese m.metropolitan.scope.province m.metropolitan.scope.assessedAt ∧
   ∃ grant time, m.metropolitan.scope.facts.facts.eventOccurred grant time ∧
     time.tick <= m.metropolitan.scope.assessedAt.tick ∧
-    m.seeConfersSpecialPower grant m.metropolitan.bishop m.metropolitan.scope.province m.specialMatter m.particularLaw
+    m.seeConfersSpecialPower grant m.metropolitan.bishop m.metropolitan.scope.province m.specialMatter m.particularLaw ∧
+    m.specialPowerGrantOperativeAt grant m.metropolitan.bishop m.metropolitan.scope.province m.specialMatter
+      m.particularLaw m.metropolitan.scope.assessedAt
 
 theorem metropolitan_reports_abuses_and_safeguards_discipline
     (m : MetropolitanCompetenceCase) (h : AbuseReportingDutyByCanon436p1i1 m) :

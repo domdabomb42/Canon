@@ -368,6 +368,9 @@ structure ImpededGovernanceCase where
   listedAtRank : String -> PhysicalPersonId -> Nat -> Prop
   listAvailable : String -> InstitutionId -> Instant -> Prop
   listAvailabilitySurveyComplete : Prop
+  operativeStatutoryListAt : String -> InstitutionId -> Instant -> Prop
+  listedPersonAvailableAt : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  listedPersonAvailabilitySurveyComplete : Prop
   bishopTookPossessionOfSee : PhysicalPersonId -> InstitutionId -> Prop
   listEstablishedByDiocesanBishop : String -> PhysicalPersonId -> InstitutionId -> Prop
   establishedPromptlyAfterPossession : String -> InstitutionId -> Prop
@@ -400,6 +403,21 @@ def ListPreparationDutyByCanon413p1 (c : ImpededGovernanceCase) : Prop :=
   c.impeded.scope.isDiocese c.impeded.scope.see ∧
   c.bishopTookPossessionOfSee c.impeded.scope.bishop c.impeded.scope.see
 
+def OperativeOrderedListByCanon413p1 (c : ImpededGovernanceCase) : Prop :=
+  c.operativeStatutoryListAt c.list c.impeded.scope.see c.impeded.scope.assessedAt ∧
+  c.listEstablishedByDiocesanBishop c.list c.impeded.scope.bishop c.impeded.scope.see ∧
+  c.listOrderStatutory c.list c.impeded.scope.see
+
+/-- Separate ancillary duties; breach does not itself remove an otherwise operative list. -/
+def ListCommunicationDutyByCanon413p1 (c : ImpededGovernanceCase) : Prop :=
+  c.listEstablishedByDiocesanBishop c.list c.impeded.scope.bishop c.impeded.scope.see
+
+def ListRenewalDutyByCanon413p1 (c : ImpededGovernanceCase) : Prop :=
+  ListCommunicationDutyByCanon413p1 c
+
+def ListSecrecyDutyByCanon413p1 (c : ImpededGovernanceCase) : Prop :=
+  ListCommunicationDutyByCanon413p1 c
+
 def OrderedListByCanon413p1 (c : ImpededGovernanceCase) : Prop :=
   ListPreparationDutyByCanon413p1 c ∧
   c.listEstablishedByDiocesanBishop c.list c.impeded.scope.bishop c.impeded.scope.see ∧
@@ -414,16 +432,20 @@ def ImpededGovernanceByCanon413p1 (c : ImpededGovernanceCase) : Prop :=
   c.eligibleRoleAt c.governor c.role c.impeded.scope.see c.impeded.scope.assessedAt ∧
   ((c.role = .coadjutor ∧ c.coadjutorAvailable c.governor c.impeded.scope.see c.impeded.scope.assessedAt ∧
     Not (c.coadjutorImpeded c.governor c.impeded.scope.see c.impeded.scope.assessedAt)) ∨
-   (c.role ≠ .coadjutor ∧ NoAvailableCoadjutorByCanon413 c ∧ OrderedListByCanon413p1 c ∧
+   (c.role ≠ .coadjutor ∧ NoAvailableCoadjutorByCanon413 c ∧ OperativeOrderedListByCanon413p1 c ∧
     c.listAvailable c.list c.impeded.scope.see c.impeded.scope.assessedAt ∧
     c.listedAtRank c.list c.governor c.rank ∧
+    c.listedPersonAvailableAt c.governor c.impeded.scope.see c.impeded.scope.assessedAt ∧
+    c.listedPersonAvailabilitySurveyComplete ∧
     ∀ person role rank, rank < c.rank -> c.listedAtRank c.list person rank ->
-      Not (c.eligibleRoleAt person role c.impeded.scope.see c.impeded.scope.assessedAt)))
+      Not (c.eligibleRoleAt person role c.impeded.scope.see c.impeded.scope.assessedAt ∧
+        c.listedPersonAvailableAt person c.impeded.scope.see c.impeded.scope.assessedAt)))
 
 def ImpededGovernanceFallbackByCanon413p2 (c : ImpededGovernanceCase) : Prop :=
   SeeImpedimentByCanon412 c.impeded ∧ NoContraryProvisionByCanon413 c ∧
   NoAvailableCoadjutorByCanon413 c ∧ c.listAvailabilitySurveyComplete ∧
-  Not (c.listAvailable c.list c.impeded.scope.see c.impeded.scope.assessedAt) ∧
+  (∀ list, Not (c.operativeStatutoryListAt list c.impeded.scope.see c.impeded.scope.assessedAt ∧
+    c.listAvailable list c.impeded.scope.see c.impeded.scope.assessedAt)) ∧
   c.consultorsOf c.consultors c.impeded.scope.see
 
 def ActualConsultorSelectionByCanon413p2 (c : ImpededGovernanceCase) : Prop :=
@@ -445,6 +467,7 @@ def ImpededGovernorNoticeByCanon413p3 (c : ImpededGovernanceCase) : Prop :=
   ActualAssumedGovernanceByCanon413 c
 
 def ActualNoticeByCanon413p3 (c : ImpededGovernanceCase) : Prop :=
+  ImpededGovernorNoticeByCanon413p3 c ∧
   ∃ event time, c.impeded.scope.facts.facts.eventOccurred event time ∧
     c.assumedAt.tick <= time.tick ∧ time.tick <= c.assessedAt.tick ∧
     c.promptlyNotifiesHolySeeOfImpedimentAndFunction event c.governor c.impeded.scope.see c.assumptionEvent
@@ -482,7 +505,10 @@ structure PenalImpedimentCase where
   metropolitanAbsent : Prop
   matterConcernsMetropolitan : Prop
   metropolitanStatusReviewed : Prop
-  immediatelyRefersToHolySee : EventId -> PhysicalPersonId -> InstitutionId -> Prop
+  restrictionEvent : EventId
+  restrictedAt : Instant
+  restrictionOperativeFromEvent : EventId -> PhysicalPersonId -> InstitutionId -> Prop
+  immediatelyRefersToHolySee : EventId -> PhysicalPersonId -> InstitutionId -> EventId -> Prop
 
 def MetropolitanReferralByCanon415 (c : PenalImpedimentCase) : Prop :=
   DiocesanBishopAtScope c.scope ∧ c.penalRestrictionOperative c.scope.bishop c.scope.see c.scope.assessedAt ∧
@@ -497,6 +523,16 @@ def SuffraganReferralByCanon415 (c : PenalImpedimentCase) : Prop :=
 def PenalImpedimentByCanon415 (c : PenalImpedimentCase) : Prop :=
   MetropolitanReferralByCanon415 c ∨ SuffraganReferralByCanon415 c
 
+def ActualImmediateHolySeeReferralByCanon415 (c : PenalImpedimentCase) : Prop :=
+  c.scope.facts.facts.eventOccurred c.restrictionEvent c.restrictedAt ∧
+  c.restrictionOperativeFromEvent c.restrictionEvent c.scope.bishop c.scope.see ∧
+  ∃ event time, c.scope.facts.facts.eventOccurred event time ∧
+    c.restrictedAt.tick <= time.tick ∧ time.tick <= c.scope.assessedAt.tick ∧
+    ((MetropolitanReferralByCanon415 c ∧
+      c.immediatelyRefersToHolySee event c.metropolitan c.scope.see c.restrictionEvent) ∨
+     (SuffraganReferralByCanon415 c ∧
+      c.immediatelyRefersToHolySee event c.seniorSuffragan c.scope.see c.restrictionEvent))
+
 theorem canon415_penal_bar_to_bishop_function_is_referred_to_holy_see
     (c : PenalImpedimentCase) (h : PenalImpedimentByCanon415 c) :
     MetropolitanReferralByCanon415 c ∨ SuffraganReferralByCanon415 c := h
@@ -508,27 +544,43 @@ structure VicarActContinuityCase where
   actedAt : Instant
   actedAsVicarGeneralOrEpiscopal : EventId -> PhysicalPersonId -> InstitutionId -> Prop
   actedAsDiocesanBishop : EventId -> PhysicalPersonId -> InstitutionId -> Prop
-  pontificalAct : EventId -> PhysicalPersonId -> InstitutionId -> Prop
+  noticeTarget : EventId
+  pontificalActAt : Instant
+  pontificalAct : EventId -> VacancyCause -> PhysicalPersonId -> InstitutionId -> Prop
   certainNoticeReceived : EventId -> PhysicalPersonId -> EventId -> Prop
-  noticeSurveyComplete : Prop
+  noticeSurveyComplete : PhysicalPersonId -> EventId -> Instant -> Prop
+
+def DeathContinuityReferenceByCanon417 (c : VicarActContinuityCase) : Prop :=
+  SeeVacancyByCanon416 c.vacancy ∧ c.vacancy.cause = .death ∧
+  c.noticeTarget = c.vacancy.vacancyEvent ∧
+  c.actedAsVicarGeneralOrEpiscopal c.act c.actor c.vacancy.scope.see
+
+/-- The pontifical act is the notice target, even if the transfer's effective
+vacancy occurs later on canonical possession of the new see (c.418). -/
+def PontificalContinuityReferenceByCanon417 (c : VicarActContinuityCase) : Prop :=
+  c.vacancy.scope.isDiocese c.vacancy.scope.see ∧
+  c.vacancy.cause ≠ .death ∧
+  c.vacancy.scope.facts.facts.eventOccurred c.noticeTarget c.pontificalActAt ∧
+  c.pontificalActAt.tick <= c.vacancy.scope.assessedAt.tick ∧
+  c.vacancy.bishopHeldSeeBefore c.vacancy.scope.bishop c.vacancy.scope.see c.noticeTarget ∧
+  c.pontificalAct c.noticeTarget c.vacancy.cause c.vacancy.scope.bishop c.vacancy.scope.see ∧
+  (c.actedAsVicarGeneralOrEpiscopal c.act c.actor c.vacancy.scope.see ∨
+    c.actedAsDiocesanBishop c.act c.actor c.vacancy.scope.see)
 
 def VicarContinuityByCanon417 (c : VicarActContinuityCase) : Prop :=
-  SeeVacancyByCanon416 c.vacancy ∧
   c.vacancy.scope.facts.facts.eventOccurred c.act c.actedAt ∧
-  c.actedAt.tick <= c.vacancy.scope.assessedAt.tick ∧ c.noticeSurveyComplete ∧
+  c.actedAt.tick <= c.vacancy.scope.assessedAt.tick ∧
+  c.noticeSurveyComplete c.actor c.noticeTarget c.vacancy.scope.assessedAt ∧
   (∀ event time, c.vacancy.scope.facts.facts.eventOccurred event time ->
-    c.certainNoticeReceived event c.actor c.vacancy.vacancyEvent ->
+    c.certainNoticeReceived event c.actor c.noticeTarget ->
     c.actedAt.tick < time.tick) ∧
-  ((c.vacancy.cause = .death ∧ c.actedAsVicarGeneralOrEpiscopal c.act c.actor c.vacancy.scope.see) ∨
-   (c.pontificalAct c.vacancy.vacancyEvent c.vacancy.scope.bishop c.vacancy.scope.see ∧
-    (c.actedAsVicarGeneralOrEpiscopal c.act c.actor c.vacancy.scope.see ∨
-      c.actedAsDiocesanBishop c.act c.actor c.vacancy.scope.see)))
+  (DeathContinuityReferenceByCanon417 c ∨ PontificalContinuityReferenceByCanon417 c)
 
 theorem vicar_acts_remain_effective_before_certain_notice
     (c : VicarActContinuityCase) (h : VicarContinuityByCanon417 c) :
     ∀ event time, c.vacancy.scope.facts.facts.eventOccurred event time ->
-      c.certainNoticeReceived event c.actor c.vacancy.vacancyEvent -> c.actedAt.tick < time.tick :=
-  h.2.2.2.2.1
+      c.certainNoticeReceived event c.actor c.noticeTarget -> c.actedAt.tick < time.tick :=
+  h.2.2.2.1
 
 structure EpiscopalTransferCase where
   scope : DiocesanGovernanceScope
@@ -552,23 +604,36 @@ structure EpiscopalTransferCase where
   canon409p2RetentionReviewed : PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
   retainedByCanon409p2 : PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
   fullOfficeRemuneration : OfficeId -> Nat -> Prop
-  remunerationActuallyReceived : PhysicalPersonId -> OfficeId -> Nat -> Instant -> Prop
+  remunerationActuallyReceived : EventId -> PhysicalPersonId -> OfficeId -> Nat -> Prop
 
-def TransferPossessionByCanon418p1 (c : EpiscopalTransferCase) : Prop :=
+def ActualEpiscopalTransferByCanon418 (c : EpiscopalTransferCase) : Prop :=
   c.scope.isDiocese c.scope.see ∧ c.scope.isDiocese c.newSee ∧ c.scope.see ≠ c.newSee ∧
   c.scope.facts.facts.eventOccurred c.transfer c.transferredAt ∧
-  c.transferredAt.tick <= c.noticeAt.tick ∧
-  c.transferTo c.transfer c.scope.bishop c.scope.see c.newSee ∧
+  c.transferredAt.tick <= c.scope.assessedAt.tick ∧
+  c.transferTo c.transfer c.scope.bishop c.scope.see c.newSee
+
+def TransferNoticeContextByCanon418 (c : EpiscopalTransferCase) : Prop :=
+  ActualEpiscopalTransferByCanon418 c ∧ c.transferredAt.tick <= c.noticeAt.tick ∧
   c.scope.facts.facts.eventOccurred c.transferNotice c.noticeAt ∧
   c.noticeAt.tick <= c.scope.assessedAt.tick ∧
   c.receivedCertainTransferNotice c.transferNotice c.scope.bishop c.transfer ∧
-  c.noticeWhileHoldingOldSee c.scope.bishop c.scope.see c.transferNotice ∧
+  c.noticeWhileHoldingOldSee c.scope.bishop c.scope.see c.transferNotice
+
+/-- The duty arises upon certain notice, independently of a computed legal deadline. -/
+def NewSeePossessionDutyByCanon418p1 (c : EpiscopalTransferCase) : Prop :=
+  TransferNoticeContextByCanon418 c
+
+def TransferPossessionByCanon418p1 (c : EpiscopalTransferCase) : Prop :=
+  NewSeePossessionDutyByCanon418p1 c ∧
   c.legalTwoMonthDeadlineFrom c.transferNotice c.scope.bishop c.newSee c.twoMonthDeadline
 
+def NewSeePossessionEventByCanon418 (c : EpiscopalTransferCase) (event : EventId) (time : Instant) : Prop :=
+  c.scope.facts.facts.eventOccurred event time ∧
+  c.transferredAt.tick <= time.tick ∧ time.tick <= c.scope.assessedAt.tick ∧
+  c.canonicallyTakesNewSee event c.scope.bishop c.newSee
+
 def ActualNewSeePossessionByCanon418p1 (c : EpiscopalTransferCase) : Prop :=
-  c.scope.facts.facts.eventOccurred c.newPossession c.possessionAt ∧
-  c.noticeAt.tick <= c.possessionAt.tick ∧ c.possessionAt.tick <= c.scope.assessedAt.tick ∧
-  c.canonicallyTakesNewSee c.newPossession c.scope.bishop c.newSee
+  NewSeePossessionEventByCanon418 c c.newPossession c.possessionAt
 
 def TransferDutyFulfilledByCanon418p1 (c : EpiscopalTransferCase) : Prop :=
   TransferPossessionByCanon418p1 c ∧ ActualNewSeePossessionByCanon418p1 c ∧
@@ -578,11 +643,11 @@ def TransferDutyFulfilledByCanon418p1 (c : EpiscopalTransferCase) : Prop :=
     c.claimsNewSee event c.scope.bishop c.newSee
 
 def OldSeeVacantAtNewPossessionByCanon418p1 (c : EpiscopalTransferCase) (time : Instant) : Prop :=
-  TransferPossessionByCanon418p1 c ∧ ActualNewSeePossessionByCanon418p1 c ∧ time = c.possessionAt
+  ActualEpiscopalTransferByCanon418 c ∧ ActualNewSeePossessionByCanon418p1 c ∧ time = c.possessionAt
 
 def TransferInterimScopeByCanon418p2 (c : EpiscopalTransferCase) : Prop :=
-  TransferPossessionByCanon418p1 c ∧ c.possessionSurveyComplete ∧
-  Not (ActualNewSeePossessionByCanon418p1 c)
+  TransferNoticeContextByCanon418 c ∧ c.possessionSurveyComplete ∧
+  (∀ event time, Not (NewSeePossessionEventByCanon418 c event time))
 
 def TransferInterimStatusByCanon418p2i1 (c : EpiscopalTransferCase) : Prop :=
   TransferInterimScopeByCanon418p2 c
@@ -596,19 +661,33 @@ def FormerVicarPowerCeasesByCanon418p2i1 (c : EpiscopalTransferCase)
 def TransferRemunerationByCanon418p2i2 (c : EpiscopalTransferCase) (amount : Nat) : Prop :=
   TransferInterimScopeByCanon418p2 c ∧ c.fullOfficeRemuneration c.oldOffice amount
 
-theorem canon418p1_transferred_bishop_takes_new_see_within_two_months_and_old_see_vacates
-    (c : EpiscopalTransferCase) (duty : TransferPossessionByCanon418p1 c)
+def ActualTransferRemunerationByCanon418p2i2 (c : EpiscopalTransferCase) (amount : Nat) : Prop :=
+  TransferRemunerationByCanon418p2i2 c amount ∧
+  (∃ event time, c.scope.facts.facts.eventOccurred event time ∧
+    c.noticeAt.tick <= time.tick ∧ time.tick <= c.scope.assessedAt.tick ∧
+    c.remunerationActuallyReceived event c.scope.bishop c.oldOffice amount)
+
+theorem canon418p1_actual_new_possession_vacates_old_see
+    (c : EpiscopalTransferCase) (transfer : ActualEpiscopalTransferByCanon418 c)
     (actual : ActualNewSeePossessionByCanon418p1 c) :
-    OldSeeVacantAtNewPossessionByCanon418p1 c c.possessionAt := ⟨duty, actual, rfl⟩
+    OldSeeVacantAtNewPossessionByCanon418p1 c c.possessionAt := ⟨transfer, actual, rfl⟩
+
+theorem canon418p1_fulfilled_transfer_observes_legal_deadline
+    (c : EpiscopalTransferCase) (h : TransferDutyFulfilledByCanon418p1 c) :
+    c.possessionAt.tick <= c.twoMonthDeadline.tick := h.2.2.1
 
 theorem canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends
     (c : EpiscopalTransferCase) (vicar : PhysicalPersonId) (power : String)
     (h : FormerVicarPowerCeasesByCanon418p2i1 c vicar power) :
     Not (c.retainedByCanon409p2 vicar c.scope.see power c.scope.assessedAt) := h.2.2.2
 
-theorem canon418p2i2_transferred_bishop_receives_entire_office_remuneration
+theorem canon418p2i2_entitlement_is_full_office_remuneration
     (c : EpiscopalTransferCase) (amount : Nat) (h : TransferRemunerationByCanon418p2i2 c amount) :
     c.fullOfficeRemuneration c.oldOffice amount := h.2
+
+theorem canon418p2i2_actual_full_remuneration_preserves_entitlement
+    (c : EpiscopalTransferCase) (amount : Nat) (h : ActualTransferRemunerationByCanon418p2i2 c amount) :
+    TransferRemunerationByCanon418p2i2 c amount := h.1
 
 inductive VacancyGovernor where
   | auxiliaryBishop (person : PhysicalPersonId)
@@ -693,7 +772,11 @@ structure MissionVacancyCase where
   proGovernor : PhysicalPersonId
   vacancyAt : Instant
   assessedAt : Instant
+  vacancyEvent : EventId
   actualVacancy : InstitutionId -> MissionVacancyKind -> Instant -> Prop
+  actualVacancyEvent : EventId -> PhysicalPersonId -> InstitutionId -> MissionVacancyKind -> Prop
+  sameMissionVacancyContinuesAt : EventId -> InstitutionId -> MissionVacancyKind -> Instant -> Prop
+  actualProGovernorAssumes : EventId -> PhysicalPersonId -> InstitutionId -> EventId -> Prop
   incumbentOfKind : PhysicalPersonId -> InstitutionId -> MissionVacancyKind -> Prop
   possessionEvent : EventId
   possessedAt : Instant
@@ -705,8 +788,14 @@ structure MissionVacancyCase where
   holySeeSurveyComplete : Prop
   holySeeProvidesOtherwise : InstitutionId -> Instant -> Prop
 
+def ActualMissionVacancyByCanon420 (c : MissionVacancyCase) : Prop :=
+  c.actualVacancy c.church c.kind c.vacancyAt ∧
+  c.facts.facts.eventOccurred c.vacancyEvent c.vacancyAt ∧
+  c.actualVacancyEvent c.vacancyEvent c.incumbent c.church c.kind ∧
+  c.sameMissionVacancyContinuesAt c.vacancyEvent c.church c.kind c.assessedAt
+
 def ProVicarVacancyByCanon420 (c : MissionVacancyCase) : Prop :=
-  c.actualVacancy c.church c.kind c.vacancyAt ∧ c.vacancyAt.tick <= c.assessedAt.tick ∧
+  ActualMissionVacancyByCanon420 c ∧ c.vacancyAt.tick <= c.assessedAt.tick ∧
   c.incumbentOfKind c.incumbent c.church c.kind ∧ c.holySeeSurveyComplete ∧
   Not (c.holySeeProvidesOtherwise c.church c.assessedAt) ∧
   c.facts.facts.eventOccurred c.possessionEvent c.possessedAt ∧
@@ -715,6 +804,12 @@ def ProVicarVacancyByCanon420 (c : MissionVacancyCase) : Prop :=
   c.possessedAt.tick <= c.designatedAt.tick ∧ c.designatedAt.tick <= c.vacancyAt.tick ∧
   c.immediatelyAfterPossession c.designationEvent c.possessionEvent ∧
   c.designatedOnlyForVacancy c.designationEvent c.incumbent c.proGovernor c.church c.kind
+
+def ActualProGovernanceByCanon420 (c : MissionVacancyCase) : Prop :=
+  ProVicarVacancyByCanon420 c ∧
+  (∃ event time, c.facts.facts.eventOccurred event time ∧
+    c.vacancyAt.tick <= time.tick ∧ time.tick <= c.assessedAt.tick ∧
+    c.actualProGovernorAssumes event c.proGovernor c.church c.vacancyEvent)
 
 theorem canon420_vicar_or_prefect_designates_limited_pro_vicar_for_vacancy
     (c : MissionVacancyCase) (h : ProVicarVacancyByCanon420 c) :
@@ -944,6 +1039,9 @@ def DeathNoticeDutyByCanon422 (c : VacancyNoticeCase) : Prop :=
 
 def ElectionNoticeDutyByCanon422 (c : VacancyNoticeCase) : Prop :=
   c.electedAdministrator.vacancy.scope.see = c.vacancy.scope.see ∧
+  c.electedAdministrator.vacancy.vacancyEvent = c.vacancy.vacancyEvent ∧
+  c.electedAdministrator.vacancy.vacancyAt = c.vacancy.vacancyAt ∧
+  c.electedAdministrator.vacancy.scope.assessedAt = c.vacancy.scope.assessedAt ∧
   ActualAdministratorElection c.electedAdministrator
 
 def NoticeByCanon422 (c : VacancyNoticeCase) : Prop :=
@@ -983,8 +1081,17 @@ structure AdministratorStatusCase where
   powerOrDutyExceptionReviewed : String -> InstitutionId -> Instant -> Prop
   matterExceptedByNatureOrLaw : String -> InstitutionId -> Instant -> Prop
   residesInDiocese : PhysicalPersonId -> InstitutionId -> Instant -> Prop
-  canon388ApplicableMassDuty : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  massObligation : String
+  obligationDay : Instant
+  administratorAtObligationDay : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  canon388ApplicableMassDuty : PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
   appliesMassForPeople : EventId -> PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  massCreditedToCanon388Obligation : EventId -> PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
+  sameLegalDay : Instant -> Instant -> Prop
+  legitimatelyImpededFromMass : PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
+  appliesThroughSubstitute : EventId -> PhysicalPersonId -> PhysicalPersonId -> InstitutionId -> Prop
+  canon388ObligationWasOmitted : PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
+  makesUpMassAsSoonAsPossible : EventId -> PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
 
 def AdministratorPowerByCanon427p2 (c : AdministratorStatusCase) : Prop :=
   ActualAdministratorElection c.election ∧
@@ -1114,7 +1221,10 @@ def AdministratorMassDutyByCanon429 (c : AdministratorStatusCase) : Prop :=
 
 def ApplicableMassObligationByCanon429 (c : AdministratorStatusCase) : Prop :=
   AdministratorMassDutyByCanon429 c ∧
-  c.canon388ApplicableMassDuty c.election.candidate c.election.vacancy.scope.see c.election.vacancy.scope.assessedAt
+  c.acceptedAt.tick <= c.obligationDay.tick ∧
+  c.obligationDay.tick <= c.election.vacancy.scope.assessedAt.tick ∧
+  c.administratorAtObligationDay c.election.candidate c.election.vacancy.scope.see c.obligationDay ∧
+  c.canon388ApplicableMassDuty c.election.candidate c.election.vacancy.scope.see c.massObligation c.obligationDay
 
 def AdministratorResidenceAndMassByCanon429 (c : AdministratorStatusCase) : Prop :=
   AdministratorResidenceDutyByCanon429 c ∧ AdministratorMassDutyByCanon429 c
@@ -1123,11 +1233,30 @@ def ActualAdministratorResidenceByCanon429 (c : AdministratorStatusCase) : Prop 
   AdministratorResidenceDutyByCanon429 c ∧
   c.residesInDiocese c.election.candidate c.election.vacancy.scope.see c.election.vacancy.scope.assessedAt
 
+/-- The c.388 obligation is assessed for one identified occasion. An actual
+application may be ordinary, through another on the due day where legitimate
+impediment is established, personally on another day, or prompt make-up
+of that same omitted obligation. The credit witness binds the Mass to that
+occasion (including combined application where legally applicable). -/
+def Canon388DischargeRouteByCanon429 (c : AdministratorStatusCase) (event : EventId)
+    (celebrant : PhysicalPersonId) (time : Instant) : Prop :=
+  (celebrant = c.election.candidate ∧ c.sameLegalDay time c.obligationDay) ∨
+  (c.legitimatelyImpededFromMass c.election.candidate c.election.vacancy.scope.see c.massObligation c.obligationDay ∧
+    ((celebrant ≠ c.election.candidate ∧ c.sameLegalDay time c.obligationDay ∧
+      c.appliesThroughSubstitute event c.election.candidate celebrant c.election.vacancy.scope.see) ∨
+     (celebrant = c.election.candidate ∧ Not (c.sameLegalDay time c.obligationDay)))) ∨
+  (celebrant = c.election.candidate ∧ c.obligationDay.tick <= time.tick ∧
+    c.canon388ObligationWasOmitted c.election.candidate c.election.vacancy.scope.see c.massObligation c.obligationDay ∧
+    c.makesUpMassAsSoonAsPossible event c.election.candidate c.election.vacancy.scope.see c.massObligation c.obligationDay)
+
 def ActualAdministratorMassByCanon429 (c : AdministratorStatusCase) : Prop :=
   ApplicableMassObligationByCanon429 c ∧
-  ∃ event time, c.election.vacancy.scope.facts.facts.eventOccurred event time ∧
+  ∃ event time celebrant, c.election.vacancy.scope.facts.facts.eventOccurred event time ∧
     c.acceptedAt.tick <= time.tick ∧ time.tick <= c.election.vacancy.scope.assessedAt.tick ∧
-    c.appliesMassForPeople event c.election.candidate c.election.vacancy.scope.see time
+    c.appliesMassForPeople event celebrant c.election.vacancy.scope.see time ∧
+    c.massCreditedToCanon388Obligation event c.election.candidate c.election.vacancy.scope.see
+      c.massObligation c.obligationDay ∧
+    Canon388DischargeRouteByCanon429 c event celebrant time
 
 theorem canon429_administrator_resides_and_applies_mass_for_people
     (c : AdministratorStatusCase) (h : AdministratorResidenceAndMassByCanon429 c) :
@@ -1137,7 +1266,7 @@ structure AdministratorCessationCase where
   status : AdministratorStatusCase
   event : EventId
   occurredAt : Instant
-  administratorServedBefore : EventId -> PhysicalPersonId -> InstitutionId -> Prop
+  administratorServedImmediatelyBefore : EventId -> PhysicalPersonId -> InstitutionId -> Prop
   successor : PhysicalPersonId
   removedByHolySee : EventId -> PhysicalPersonId -> InstitutionId -> Prop
   resignationAuthenticallyPresentedTo : EventId -> PhysicalPersonId -> InstitutionId -> InstitutionId -> Prop
@@ -1148,7 +1277,8 @@ def ActualAdministratorEvent (c : AdministratorCessationCase) : Prop :=
   c.status.election.vacancy.scope.facts.facts.eventOccurred c.event c.occurredAt ∧
   c.status.acceptedAt.tick <= c.occurredAt.tick ∧
   c.occurredAt.tick <= c.status.election.vacancy.scope.assessedAt.tick ∧
-  c.administratorServedBefore c.event c.status.election.candidate c.status.election.vacancy.scope.see
+  c.administratorServedImmediatelyBefore c.event c.status.election.candidate c.status.election.vacancy.scope.see ∧
+  AdministratorPowerByCanon427p2 c.status
 
 def AdministratorCessationByCanon430p1 (c : AdministratorCessationCase) : Prop :=
   ActualAdministratorEvent c ∧
@@ -1166,8 +1296,13 @@ def AdministratorResignationByCanon430p2 (c : AdministratorCessationCase) : Prop
 def AdministratorDeathByCanon430p2 (c : AdministratorCessationCase) : Prop :=
   ActualAdministratorEvent c ∧ c.administratorDied c.event c.status.election.candidate
 
+def SameVacancyContinuesAtCessationByCanon430p2 (c : AdministratorCessationCase) : Prop :=
+  VacantSeeAt { c.status.election.vacancy with
+    scope := { c.status.election.vacancy.scope with assessedAt := c.occurredAt } }
+
 def AdministratorReplacementDutyByCanon430p2 (c : AdministratorCessationCase) : Prop :=
-  AdministratorRemovalByCanon430p2 c ∨ AdministratorResignationByCanon430p2 c ∨ AdministratorDeathByCanon430p2 c
+  SameVacancyContinuesAtCessationByCanon430p2 c ∧
+  (AdministratorRemovalByCanon430p2 c ∨ AdministratorResignationByCanon430p2 c ∨ AdministratorDeathByCanon430p2 c)
 
 structure AdministratorReplacementElectionCase where
   cessation : AdministratorCessationCase
@@ -1181,6 +1316,9 @@ structure AdministratorReplacementElectionCase where
 def ReplacementElectionByCanon430p2 (c : AdministratorReplacementElectionCase) : Prop :=
   AdministratorReplacementDutyByCanon430p2 c.cessation ∧
   c.replacement.vacancy.scope.see = c.cessation.status.election.vacancy.scope.see ∧
+  c.replacement.vacancy.vacancyEvent = c.cessation.status.election.vacancy.vacancyEvent ∧
+  c.replacement.vacancy.vacancyAt = c.cessation.status.election.vacancy.vacancyAt ∧
+  VacantSeeAt c.replacement.vacancy ∧
   c.replacement.candidate ≠ c.cessation.status.election.candidate ∧
   ElectoralCollegeByCanon421 c.replacement ∧
   c.replacement.vacancy.scope.facts.facts.eventOccurred c.notice c.noticeAt ∧
@@ -1755,6 +1893,20 @@ structure AuxiliaryResignationCase where
   conference : InstitutionId
   episcopalConferenceForSee : InstitutionId -> InstitutionId -> Prop
   servedAsAuxiliaryOrCoadjutorBefore : PhysicalPersonId -> InstitutionId -> EventId -> Prop
+  conferenceSecuresAdequateDecentRetirementSupport : InstitutionId -> PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  primaryDiocesanRetirementSupportFulfilled : InstitutionId -> PhysicalPersonId -> Instant -> Prop
+  receivesAdequateDecentRetirementSupport : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+
+/-- c.401 section 1 request to resign at completed age 75. -/
+def AuxiliaryAgeResignationRequestByCanon411 (c : AuxiliaryResignationCase) : Prop :=
+  AuxiliaryRoleAt c.role ∧
+  (∃ age, c.role.scope.facts.ageAt c.role.officeholder c.role.scope.assessedAt = some age ∧
+    75 <= age.completedYears)
+
+/-- c.401 section 2 earnest request given impaired capacity for grave cause. -/
+def AuxiliaryGraveCauseEarnestRequestByCanon411 (c : AuxiliaryResignationCase) : Prop :=
+  AuxiliaryRoleAt c.role ∧
+  c.diminishedCapacityByIllHealthOrGraveCause c.role.officeholder c.role.scope.see c.role.scope.assessedAt
 
 def AuxiliaryResignationByCanon411 (c : AuxiliaryResignationCase) : Prop :=
   AuxiliaryRoleAt c.role ∧
@@ -1762,13 +1914,29 @@ def AuxiliaryResignationByCanon411 (c : AuxiliaryResignationCase) : Prop :=
     75 <= age.completedYears) ∨
     c.diminishedCapacityByIllHealthOrGraveCause c.role.officeholder c.role.scope.see c.role.scope.assessedAt)
 
-def AuxiliaryRetirementSupportByCanon411 (c : AuxiliaryResignationCase) : Prop :=
+def AuxiliaryRetiredFromSameSeeByCanon411 (c : AuxiliaryResignationCase) : Prop :=
   c.role.scope.facts.facts.eventOccurred c.resignationAcceptance c.acceptedAt ∧
   c.acceptedAt.tick <= c.role.scope.assessedAt.tick ∧
   c.romanoPontiffAcceptedResignation c.resignationAcceptance c.role.officeholder c.role.scope.see c.resignation ∧
   c.submittedResignationToRomanPontiff c.resignation c.role.officeholder c.role.scope.see ∧
-  c.episcopalConferenceForSee c.conference c.role.scope.see ∧
   c.servedAsAuxiliaryOrCoadjutorBefore c.role.officeholder c.role.scope.see c.resignationAcceptance
+
+def AuxiliaryRetirementSupportByCanon411 (c : AuxiliaryResignationCase) : Prop :=
+  AuxiliaryRetiredFromSameSeeByCanon411 c ∧ c.episcopalConferenceForSee c.conference c.role.scope.see
+
+/-- The c.402 section 2 conference duty takes account of the served diocese's
+primary obligation. Actual support and fulfillment do not follow from the duty. -/
+def AuxiliaryConferenceSupportDutyByCanon411 (c : AuxiliaryResignationCase) : Prop :=
+  AuxiliaryRetirementSupportByCanon411 c
+
+def AuxiliaryPrimaryDiocesanSupportDutyByCanon411 (c : AuxiliaryResignationCase) : Prop :=
+  AuxiliaryRetiredFromSameSeeByCanon411 c
+
+def AuxiliaryRetirementSupportFulfilledByCanon411 (c : AuxiliaryResignationCase) : Prop :=
+  AuxiliaryConferenceSupportDutyByCanon411 c ∧ AuxiliaryPrimaryDiocesanSupportDutyByCanon411 c ∧
+  c.conferenceSecuresAdequateDecentRetirementSupport c.conference c.role.officeholder c.role.scope.see c.role.scope.assessedAt ∧
+  c.primaryDiocesanRetirementSupportFulfilled c.role.scope.see c.role.officeholder c.role.scope.assessedAt ∧
+  c.receivesAdequateDecentRetirementSupport c.role.officeholder c.role.scope.see c.role.scope.assessedAt
 
 theorem canon411_coadjutor_and_auxiliary_resignation_uses_canons_401_and_402p2
     (c : AuxiliaryResignationCase) (h : AuxiliaryResignationByCanon411 c) :

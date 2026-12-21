@@ -1,0 +1,1817 @@
+{
+  "source_only": true,
+  "primary_credit": 0,
+  "pdf_status": "Locked Vatican AAS OCR-retypeset rendered visually verified; physical original printing not independently certified.",
+  "records": [
+    {
+      "stable_id": "CIC:409:p1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 91893,
+        "end": 92035,
+        "clause_text_sha256": "8cbaaa234897a9426720ffa4c5f51e5157042543c81b817cd8fe5a61c45fc4b1",
+        "containing_canon_span": {
+          "start": 91877,
+          "end": 92526
+        },
+        "text": "Vacante sede episcopali, Episcopus coadiutor statim fit Episcopus dioecesis pro qua fuerat constitutus, dummodo possessionem legitime ceperit."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 21580,
+        "end": 21770,
+        "clause_text_sha256": "3f214fd67b7fa52b7e46e1aab427f356a1217cdb7b418e769cc27bddbb504a4e",
+        "containing_canon_span": {
+          "start": 21567,
+          "end": 22293
+        },
+        "text": "When the episcopal see is vacant, the coadjutor bishop immediately becomes the bishop of the diocese for which he had been appointed provided that he has legitimately taken possession of it."
+      },
+      "source_comparison_status": "same",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 104,
+        "printed_page": 74,
+        "page_text_sha256": "f7c9e0e25d3d45c296c2499ad415240bb690ee13cef39d998097d3e31373c732",
+        "start": 1720,
+        "end": 1862,
+        "clause_text_sha256": "8cbaaa234897a9426720ffa4c5f51e5157042543c81b817cd8fe5a61c45fc4b1",
+        "text": "Vacante sede episcopali, Episcopus coadiutor statim fit Episcopus dioecesis pro qua fuerat constitutus, dummodo possessionem legitime ceperit.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "c45d94095061426bf629c68545400c751afb9ccdc34d2978cf6a637c46a9fca1",
+          "start": 1759,
+          "end": 1905,
+          "clause_text_sha256": "e4b976e89eaa8ba0155222929a425a5a87315793fd9474f12980fd1d1d80a53f",
+          "text": "Vacante sede episcopali, Episcopus coadiutor sta-\ntim fit Episcopus dioecesis pro qua fuerat constitutus, dummodo pos-\nsessionem legitime ceperit."
+        },
+        "visual_render_file": "tmp/w4-source-aas-104.png",
+        "visual_render_sha256": "cc353a83a1dddf3407264cf1a028b7f99f6a41122de492a82d30a5e4c97ad495"
+      },
+      "editorial_reading": "Vacante sede episcopali, Episcopus coadiutor statim fit Episcopus dioecesis pro qua fuerat constitutus, dummodo possessionem legitime ceperit.",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:409:p2@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 92041,
+        "end": 92525,
+        "clause_text_sha256": "2bb7227fdd91f6626a634eef14cd3e4ea70737fa59b5ef46f6b0df9d5fd594a9",
+        "containing_canon_span": {
+          "start": 91877,
+          "end": 92526
+        },
+        "text": "Vacante sede episcopali, nisi aliud a competenti auctoritate statutum fuerit, Episcopus auxiliaris, donec novus Episcopus possessionem sedis ceperit, omnes et solas servat potestates et facultates quibus sede plena, tamquam Vicarius generalis vel tamquam Vicarius episcopalis, gaudebat; quod si ad munus Administratoris dioecesani non fuerit designatus, eandem suam potestatem, a iure quidem collatum, exerceat sub auctoritate Administratori diocesani, qui regimini dioecesis praeest."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 21775,
+        "end": 22292,
+        "clause_text_sha256": "dd4885dcaa5b8d2a9209d2c52b5fdfbb593d303d5794fdb6debe52dc318b9e13",
+        "containing_canon_span": {
+          "start": 21567,
+          "end": 22293
+        },
+        "text": "When the episcopal see is vacant and unless competent authority has established otherwise, an auxiliary bishop preserves all and only those powers and faculties which he possessed as vicar general or episcopal vicar while the see was filled until a new bishop has taken possession of the see. If he has not been designated to the function of diocesan administrator, he is to exercise this same power, conferred by law, under the authority of the diocesan administrator who presides over the governance of the diocese."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 104,
+        "printed_page": 74,
+        "page_text_sha256": "f7c9e0e25d3d45c296c2499ad415240bb690ee13cef39d998097d3e31373c732",
+        "start": 1868,
+        "end": 2354,
+        "clause_text_sha256": "5c3670f7b2ef821de1ec4b5ddc2587b6e06c71afe9fdefd6d9a5e50e3adf3e9f",
+        "text": "Vacante sede episcopali, nisi aliud a competenti auctoritate statutum fuerit, Episcopus auxiliaris, donec novus Episcopus possessionem sedis ceperit, omnes et solas servat potestates et facultates quibus sede plena, tamquam Vicarius generalis vel tamquam Vicarius episcopalis, gaudebat; quod si ad munus Administratoris dioecesani non fuerit designatus, eandem suam potestatem, a iure quidem collatam, exerceat sub auctoritate Administratoris dioecesani, qui regimini dioecesis praeest.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "c45d94095061426bf629c68545400c751afb9ccdc34d2978cf6a637c46a9fca1",
+          "start": 1912,
+          "end": 2407,
+          "clause_text_sha256": "b77a2d64ddfda8f61fa013e289af3641a4aa8cb499feb37778923d8953c70e2c",
+          "text": "Vacante sede episcopali, nisi aliud a competenti auctoritate \nstatutum fuerit, Episcopus auxiliaris, donec novus Episcopus posses-\nsionem sedis ceperit, omnes et solas servat potestates et facultates \nquibus sede plena, tamquam Vicarius generalis vel tamquam Vicarius \nepiscopalis, gaudebat; quod si ad munus Administratoris dioecesani \nnon fuerit designatus, eandem suam potestatem, a iure quidem colla-\ntam, exerceat sub auctoritate Administratoris dioecesani, qui regimini \ndioecesis praeest."
+        },
+        "visual_render_file": "tmp/w4-source-aas-104.png",
+        "visual_render_sha256": "cc353a83a1dddf3407264cf1a028b7f99f6a41122de492a82d30a5e4c97ad495"
+      },
+      "editorial_reading": "Vacante sede episcopali, nisi aliud a competenti auctoritate statutum fuerit, Episcopus auxiliaris, donec novus Episcopus possessionem sedis ceperit, omnes et solas servat potestates et facultates quibus sede plena, tamquam Vicarius generalis vel tamquam Vicarius episcopalis, gaudebat; quod si ad munus Administratoris dioecesani non fuerit designatus, eandem suam potestatem, a iure quidem collatam, exerceat sub auctoritate Administratoris dioecesani, qui regimini dioecesis praeest.",
+      "changes": [
+        {
+          "observed": "collatum",
+          "proposed": "collatam"
+        },
+        {
+          "observed": "Administratori diocesani",
+          "proposed": "Administratoris dioecesani"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-409-P2",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:410:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 92537,
+        "end": 92820,
+        "clause_text_sha256": "0883c1f7361f3b75867175e32773c3baf3107e9982614af5cee59be189ef2813",
+        "containing_canon_span": {
+          "start": 92526,
+          "end": 92821
+        },
+        "text": "Episcopus coadiutor et Episcopus auxiliaris obligatione tenentur, sicut et ipse Episcopus dioecesanus, residendi in dioecesi; a qua praeterquam ratione alicuius officii extra dioecesim implendi aut feriarum causa, quae ultra mensem ne protrahantur, nonnisi ad breve tempus discedant."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 22302,
+        "end": 22570,
+        "clause_text_sha256": "b49f31c337c16ea05fa4033b5426f3c3c52cc65b1c730680c57712f106b8750f",
+        "containing_canon_span": {
+          "start": 22293,
+          "end": 22571
+        },
+        "text": "Like the diocesan bishop, a coadjutor bishop and an auxiliary bishop are obliged to reside in the diocese. Except for a brief time, they are not to be absent from it other than to fulfill some duty outside the diocese or for vacation, which is not to exceed one month."
+      },
+      "source_comparison_status": "archive_punctuation",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "printed_page": 75,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 11,
+        "end": 295,
+        "clause_text_sha256": "1ba08a65a97802a9fc9d0486f57c7f88448fca11f399dc829e0068328c4e79f8",
+        "text": "Episcopus coadiutor et Episcopus auxiliaris obligatione tenentur, sicut et ipse Episcopus dioecesanus, residendi in dioecesi; a qua, praeterquam ratione alicuius officii extra dioecesim implendi aut feriarum causa, quae ultra mensem ne protrahantur, nonnisi ad breve tempus discedant.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "919958b8da369915d185a17a955dba510e6dfc2179a4b8b8c1a763d0d2f78273",
+          "start": 66,
+          "end": 354,
+          "clause_text_sha256": "66179db19e7e04c27978926b8f110b285cdada51b70d0c278c21cf46e2d8c23c",
+          "text": "Episcopus coadiutor et Episcopus auxiliaris obligatione \ntenentur, sicut et ipse Episcopus dioecesanus, residendi in dioecesi; \na qua, praeterquam ratione alicuius officii extra dioecesim implendi \naut feriarum causa, quae ultra mensem ne protrahantur, nonnisi ad \nbreve tempus discedant."
+        },
+        "visual_render_file": "tmp/w4-source-aas-105.png",
+        "visual_render_sha256": "77ccbe042fc06ae675d15216e4f69dfb012b805cbe0ffd579b16a34b7fc0b35a"
+      },
+      "editorial_reading": "Episcopus coadiutor et Episcopus auxiliaris obligatione tenentur, sicut et ipse Episcopus dioecesanus, residendi in dioecesi; a qua, praeterquam ratione alicuius officii extra dioecesim implendi aut feriarum causa, quae ultra mensem ne protrahantur, nonnisi ad breve tempus discedant.",
+      "changes": [
+        {
+          "observed": "a qua praeterquam",
+          "proposed": "a qua, praeterquam"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-410-MAIN",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:411:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 92832,
+        "end": 92955,
+        "clause_text_sha256": "33b5041e8de52d2dcd13d43c7e06d34e961d28b1c37239f2586a1d58af95cd23",
+        "containing_canon_span": {
+          "start": 92821,
+          "end": 92956
+        },
+        "text": "Episcopo coadiutori et auxiliari, ad renuntiationem ab officio quod attinet, applicantur praescripta cann. 401 et 402, § 2."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 22580,
+        "end": 22689,
+        "clause_text_sha256": "f17ec1a67664bf87dd797905c388f0179d80756e8f86cae557bc7c4ae19027bf",
+        "containing_canon_span": {
+          "start": 22571,
+          "end": 22690
+        },
+        "text": "The prescripts of cann. 401 and 402, §2 on resignation from office apply to a coadjutor and auxiliary bishop."
+      },
+      "source_comparison_status": "no_mojibake",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "printed_page": 75,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 307,
+        "end": 430,
+        "clause_text_sha256": "33b5041e8de52d2dcd13d43c7e06d34e961d28b1c37239f2586a1d58af95cd23",
+        "text": "Episcopo coadiutori et auxiliari, ad renuntiationem ab officio quod attinet, applicantur praescripta cann. 401 et 402, § 2.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "919958b8da369915d185a17a955dba510e6dfc2179a4b8b8c1a763d0d2f78273",
+          "start": 367,
+          "end": 491,
+          "clause_text_sha256": "ab21eed5ff3b1454452fa2db7e358506d930ca64fdeed2383a7f292673d03f6f",
+          "text": "Episcopo coadiutori et auxiliari, ad renuntiationem ab \nofficio quod attinet, applicantur praescripta cann. 401 et 402, § 2."
+        },
+        "visual_render_file": "tmp/w4-source-aas-105.png",
+        "visual_render_sha256": "77ccbe042fc06ae675d15216e4f69dfb012b805cbe0ffd579b16a34b7fc0b35a"
+      },
+      "editorial_reading": "Episcopo coadiutori et auxiliari, ad renuntiationem ab officio quod attinet, applicantur praescripta cann. 401 et 402, § 2.",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "paragraph_sign_finding": "Frozen inventory text hashes match exact source strings; valid U+00A7 in Latin and English (spacing differs naturally). W4 mojibake Category 2 claim rejected; do not credit source repair on this basis.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:413:p1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 93291,
+        "end": 93752,
+        "clause_text_sha256": "5f38823c276743bf2957a11e5b517ee7fc92ed5962f3cfa8db00432c9675bf71",
+        "containing_canon_span": {
+          "start": 93275,
+          "end": 94054
+        },
+        "text": "Sede impedita, regimen dioecesis, nisi aliter Sancta Sedes providerit, competit Episcopo coadiutori, si adsit; eo deficiente aut impedito, alicui Episcopo auxiliari aut Vicario generali vel episcopali aliive sacerdoti, servato personarum ordine statuto in elencho ab Episcopo dioecesano quam primum a capta dioecesis possessione componendo; qui elenchus cum Metropolita communicandus singulis saltem triennis renoventur atque a cancellario sub secreto servetur."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 23062,
+        "end": 23632,
+        "clause_text_sha256": "a80a549dcc0ca97d4bd5007521f2275a3c4670d837b2a642dcc83dce53ff1557",
+        "containing_canon_span": {
+          "start": 23049,
+          "end": 23999
+        },
+        "text": "When a see is impeded, the coadjutor bishop, if there is one, has governance of the diocese unless the Holy See has provided otherwise. If there is none or he is impeded, governance passes to an auxiliary bishop, the vicar general, an episcopal vicar, or another priest, following the order of persons established in the list which the diocesan bishop is to draw up as soon as possible after taking possession of the diocese. The list, which must be communicated to the metropolitan, is to be renewed at least every three years and preserved in secret by the chancellor."
+      },
+      "source_comparison_status": "archive_transcription_plus_pdf_ocr",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "printed_page": 75,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 703,
+        "end": 1164,
+        "clause_text_sha256": "e270cb22b3134e9a8765fd6acc2e628146658bf0e56a0aacb0a662974b280a82",
+        "text": "Sede impedita, regimen dioecesis, nisi aliter Sancta Sedes providerit, competit Episaopo coadiutori, si adsit; eo deficiente aut impedito, alicui Episcopo auxiliari aut Vicario generali vel episcopali aliive sacerdoti, servato personarum ordine statuto in elencho ab Episcopo dioecesano quam primum a capta dioecesis possessione componendo; qui elenchus cum Metropolita communicandus singulis saltem trienniis renovetur atque a cancellario sub secreto servetur.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "919958b8da369915d185a17a955dba510e6dfc2179a4b8b8c1a763d0d2f78273",
+          "start": 838,
+          "end": 1306,
+          "clause_text_sha256": "babb830ffec9b9c1c6a3cdc4a8284660bd074a7f9de968d95ca6c07541d4e664",
+          "text": "Sede impedita, regimen dioecesis, nisi aliter Sancta \nSedes providerit, competit Episaopo coadiutori, si adsit; eo deficiente \naut impedito, alicui Episcopo auxiliari aut Vicario generali vel epi-\nscopali aliive sacerdoti, servato personarum ordine statuto in elencho \nab Episcopo dioecesano quam primum a capta dioecesis possessione \ncomponendo; qui elenchus cum Metropolita communicandus singulis \nsaltem trienniis renovetur atque a cancellario sub secreto servetur."
+        },
+        "visual_render_file": "tmp/w4-source-aas-105.png",
+        "visual_render_sha256": "77ccbe042fc06ae675d15216e4f69dfb012b805cbe0ffd579b16a34b7fc0b35a"
+      },
+      "editorial_reading": "Sede impedita, regimen dioecesis, nisi aliter Sancta Sedes providerit, competit Episcopo coadiutori, si adsit; eo deficiente aut impedito, alicui Episcopo auxiliari aut Vicario generali vel episcopali aliive sacerdoti, servato personarum ordine statuto in elencho ab Episcopo dioecesano quam primum a capta dioecesis possessione componendo; qui elenchus cum Metropolita communicandus singulis saltem trienniis renovetur atque a cancellario sub secreto servetur.",
+      "changes": [
+        {
+          "observed": "triennis renoventur",
+          "proposed": "trienniis renovetur"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "pdf_ocr_anomaly": "AAS OCR-retypeset witness visibly prints Episaopo; Vatican archive Episcopo and English coadjutor bishop corroborate Episcopo. Do not silently import AAS typo. Correct proposed archive tokens triennis renoventur using exact rival witness.",
+      "proposed_registry_id": "WEB-413-P1",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:413:p2@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 93758,
+        "end": 93916,
+        "clause_text_sha256": "d8bf3600fa3621d7d63228004d45bbd13544379498f025538c6030e35d4fb246",
+        "containing_canon_span": {
+          "start": 93275,
+          "end": 94054
+        },
+        "text": "Si deficiat aut impediatur Episcopus coadiutor atque elenchus, de quo in § 1, non suppetat, collegii consultorum est sacerdotem meligere, qui dioecesim regat."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 23637,
+        "end": 23810,
+        "clause_text_sha256": "5e5568598d7a918dac91d516c7e893c9672963d7bcdcfb534f10bf02001fda5a",
+        "containing_canon_span": {
+          "start": 23049,
+          "end": 23999
+        },
+        "text": "If there is no coadjutor bishop or he is impeded and the list mentioned in §1 is not available, it is for the college of consultors to select a priest to govern the diocese."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "printed_page": 75,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 1170,
+        "end": 1327,
+        "clause_text_sha256": "3c68e153597616834f144c1d5cd908e93e462d9db73d709640886f26c36615e3",
+        "text": "Si deficiat aut impediatur Episcopus coadiutor atque elenchus, de quo in § 1, non suppetat, collegii consultorum est sacerdotem eligere, qui dioecesim regat.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "919958b8da369915d185a17a955dba510e6dfc2179a4b8b8c1a763d0d2f78273",
+          "start": 1313,
+          "end": 1473,
+          "clause_text_sha256": "40f455ee8815c34245934a68cce1cf67e8dbb7fc6e3b18a9c9b236f2f98e3be9",
+          "text": "Si deficiat aut impediatur Episcopus coadiutor atque elen-\nchus, de quo in § 1, non suppetat, collegii consultorum est sacerdotem \neligere, qui dioecesim regat."
+        },
+        "visual_render_file": "tmp/w4-source-aas-105.png",
+        "visual_render_sha256": "77ccbe042fc06ae675d15216e4f69dfb012b805cbe0ffd579b16a34b7fc0b35a"
+      },
+      "editorial_reading": "Si deficiat aut impediatur Episcopus coadiutor atque elenchus, de quo in § 1, non suppetat, collegii consultorum est sacerdotem eligere, qui dioecesim regat.",
+      "changes": [
+        {
+          "observed": "meligere",
+          "proposed": "eligere"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "paragraph_sign_finding": "Frozen inventory text hashes match exact source strings; valid U+00A7 in Latin and English (spacing differs naturally). W4 mojibake Category 2 claim rejected; do not credit source repair on this basis.",
+      "proposed_registry_id": "WEB-413-P2",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:413:p3@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 93922,
+        "end": 94053,
+        "clause_text_sha256": "a2affb5f1ab9850c81a9ba809957cd46427c04d2ed8893cb32953f287c0f8559",
+        "containing_canon_span": {
+          "start": 93275,
+          "end": 94054
+        },
+        "text": "Qui dioecesis regimen, ad normam § § 1 vel 2, susceperit, quam primum Sanctam Sedem moneat de sede impedita ac de susceptor munere."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 23815,
+        "end": 23998,
+        "clause_text_sha256": "6ba2dd9f1a957c478c84c0b3994735b3e2b500eccaf2897dacf261bfb574721b",
+        "containing_canon_span": {
+          "start": 23049,
+          "end": 23999
+        },
+        "text": "The one who has assumed the governance of a diocese according to the norm of §§1 or 2 is to advise the Holy See as soon as possible of the impeded see and the function he has assumed."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "printed_page": 75,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 1333,
+        "end": 1462,
+        "clause_text_sha256": "3071bb5c1ffba84e6819d4471b9a78af364e5b83849d0dd77a43c1e169ad94c5",
+        "text": "Qui dioecesis regimen, ad normam §§ 1 vel 2, susceperit, quam primum Sanctam Sedem moneat de sede impedita ac de suscepto munere.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "919958b8da369915d185a17a955dba510e6dfc2179a4b8b8c1a763d0d2f78273",
+          "start": 1480,
+          "end": 1611,
+          "clause_text_sha256": "81b32fe9da6d53c146b25a91dc6e20d220d26bea55a47b0677d49de598429b6f",
+          "text": "Qui dioecesis regimen, ad normam §§ 1 vel 2, susceperit, \nquam primum Sanctam Sedem moneat de sede impedita ac de suscepto \nmunere."
+        },
+        "visual_render_file": "tmp/w4-source-aas-105.png",
+        "visual_render_sha256": "77ccbe042fc06ae675d15216e4f69dfb012b805cbe0ffd579b16a34b7fc0b35a"
+      },
+      "editorial_reading": "Qui dioecesis regimen, ad normam §§ 1 vel 2, susceperit, quam primum Sanctam Sedem moneat de sede impedita ac de suscepto munere.",
+      "changes": [
+        {
+          "observed": "§ § 1",
+          "proposed": "§§ 1"
+        },
+        {
+          "observed": "susceptor munere",
+          "proposed": "suscepto munere"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "paragraph_sign_finding": "Frozen inventory text hashes match exact source strings; valid U+00A7 in Latin and English (spacing differs naturally). W4 mojibake Category 2 claim rejected; do not credit source repair on this basis.",
+      "proposed_registry_id": "WEB-413-P3",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:414:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 94065,
+        "end": 94319,
+        "clause_text_sha256": "1e47e0a9ea09a0aad05f707fb005a179531eacaa8348a674a806076729be296a",
+        "containing_canon_span": {
+          "start": 94054,
+          "end": 94320
+        },
+        "text": "Quilibet ad normam can. 423 vocatus ut ad interim dioecesis curam pastoralem gerat pro tempore quo sedes impeditur tantum, in cura pastorali dioecesis exercenda tenetur obligationibus atque potestate gaudet, quae iure Administratori dioecesano competunt."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 24008,
+        "end": 24319,
+        "clause_text_sha256": "2e01d6dbe69e1fa5407149fe26f587ce477f2dbfe68b06e0fd51482b052453cf",
+        "containing_canon_span": {
+          "start": 23999,
+          "end": 24320
+        },
+        "text": "Whoever has been called according to the norm of can. 413 to exercise the pastoral care of a diocese temporarily and only for the period in which the see is impeded is bound by the obligations and possesses the power in the exercise of the pastoral care of the diocese which a diocesan administrator has by law."
+      },
+      "source_comparison_status": "material_cross_reference",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "printed_page": 75,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 1474,
+        "end": 1728,
+        "clause_text_sha256": "ffa0af6a37f73def40d77f1037fd646b312b8da1f3fb3acfa79f095231c805d0",
+        "text": "Quilibet ad normam can. 413 vocatus ut ad interim dioecesis curam pastoralem gerat pro tempore quo sedes impeditur tantum, in cura pastorali dioecesis exercenda tenetur obligationibus atque potestate gaudet, quae iure Administratori dioecesano competunt.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "919958b8da369915d185a17a955dba510e6dfc2179a4b8b8c1a763d0d2f78273",
+          "start": 1624,
+          "end": 1881,
+          "clause_text_sha256": "1c4cfbbc9ddb23f22999ad3ce5242c9c6af2e0de1911c53044be7eee71bd0211",
+          "text": "Quilibet ad normam can. 413 vocatus ut ad interim \ndioecesis curam pastoralem gerat pro tempore quo sedes impeditur \ntantum, in cura pastorali dioecesis exercenda tenetur obligationibus \natque potestate gaudet, quae iure Administratori dioecesano competunt."
+        },
+        "visual_render_file": "tmp/w4-source-aas-105.png",
+        "visual_render_sha256": "77ccbe042fc06ae675d15216e4f69dfb012b805cbe0ffd579b16a34b7fc0b35a"
+      },
+      "editorial_reading": "Quilibet ad normam can. 413 vocatus ut ad interim dioecesis curam pastoralem gerat pro tempore quo sedes impeditur tantum, in cura pastorali dioecesis exercenda tenetur obligationibus atque potestate gaudet, quae iure Administratori dioecesano competunt.",
+      "changes": [
+        {
+          "observed": "can. 423",
+          "proposed": "can. 413"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned Vatican English independently corroborates c413 and contradicts archive Latin c423. Source correction changes cross-reference only; semantic bridge applicability separate.",
+      "proposed_registry_id": "WEB-414-MAIN",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:415:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 94331,
+        "end": 94547,
+        "clause_text_sha256": "f783989291ca5deac9676188049089597cf24e0a3eebbfa3722a97d26e99907b",
+        "containing_canon_span": {
+          "start": 94320,
+          "end": 94548
+        },
+        "text": "Si Episcopus dioecesanus poena ecclesiastica a munere exercendo prohibeatur, Metropolita aut, si is deficiat vel de eodem agatur, suffraganeus antiquior promotione ad Sanctam Sedem statim reccurat, ut ipsa provideat."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 24329,
+        "end": 24587,
+        "clause_text_sha256": "e8cf98ebc2f5f8e52a94ef720537a89b5bc8dab45504ed554f9eeb384ed9822b",
+        "containing_canon_span": {
+          "start": 24320,
+          "end": 24588
+        },
+        "text": "If an ecclesiastical penalty prevents a diocesan bishop from exercising his function, the metropolitan or, if there is none or it concerns him, the suffragan senior in promotion, is to have recourse immediately to the Holy See so that it will make provision."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "printed_page": 75,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 1740,
+        "end": 1956,
+        "clause_text_sha256": "bb963d5978c7dbd6ac6e94e84ccd19b8eb1fe88deb4790d1af248b78b2b1e643",
+        "text": "Si Episcopus dioecesanus poena ecclesiastica a munere exercendo prohibeatur, Metropolita aut, si is deficiat vel de eodem agatur, suffraganeus antiquior promotione ad Sanctam Sedem statim recurrat, ut ipsa provideat.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "919958b8da369915d185a17a955dba510e6dfc2179a4b8b8c1a763d0d2f78273",
+          "start": 1894,
+          "end": 2113,
+          "clause_text_sha256": "316b1092dc4c924d75f409915d87f463823cde58351fb822811ab56521729e8d",
+          "text": "Si Episcopus dioecesanus poena ecclesiastica a munere \nexercendo prohibeatur, Metropolita aut, si is deficiat vel de eodem \nagatur, suffraganeus antiquior promotione ad Sanctam Sedem statim \nrecurrat, ut ipsa provideat."
+        },
+        "visual_render_file": "tmp/w4-source-aas-105.png",
+        "visual_render_sha256": "77ccbe042fc06ae675d15216e4f69dfb012b805cbe0ffd579b16a34b7fc0b35a"
+      },
+      "editorial_reading": "Si Episcopus dioecesanus poena ecclesiastica a munere exercendo prohibeatur, Metropolita aut, si is deficiat vel de eodem agatur, suffraganeus antiquior promotione ad Sanctam Sedem statim recurrat, ut ipsa provideat.",
+      "changes": [
+        {
+          "observed": "reccurat",
+          "proposed": "recurrat"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-415-MAIN",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:416:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 94582,
+        "end": 94722,
+        "clause_text_sha256": "66a213c1e0e86b86f209fe12f5ab9bc39d1be9745432fc98b59f4cbeae8bac6e",
+        "containing_canon_span": {
+          "start": 94571,
+          "end": 94723
+        },
+        "text": "Sedes episcopalis vacat Episcopi dioecesani morte, renuntiatione a Romano Pontifice acceptata, translatione ac privatione Episcopo intimata."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 24620,
+        "end": 24775,
+        "clause_text_sha256": "c1895b6b64401c5badde5f206a10a8cc4c2b9cb306d1418451ee6c2b0554500a",
+        "containing_canon_span": {
+          "start": 24611,
+          "end": 24776
+        },
+        "text": "An episcopal see is vacant upon the death of a diocesan bishop, resignation accepted by the Roman Pontiff, transfer, or privation made known to the bishop."
+      },
+      "source_comparison_status": "same",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "printed_page": 76,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 45,
+        "end": 185,
+        "clause_text_sha256": "66a213c1e0e86b86f209fe12f5ab9bc39d1be9745432fc98b59f4cbeae8bac6e",
+        "text": "Sedes episcopalis vacat Episcopi dioecesani morte, renuntiatione a Romano Pontifice acceptata, translatione ac privatione Episcopo intimata.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "80fcef9c2ffd8b1dc200693a47b19c4bdfd9739c9525feac505e696f5e330d05",
+          "start": 68,
+          "end": 211,
+          "clause_text_sha256": "d9c04c614afe3cfc80734b1d44678450433e4cc7a91737216e33a4c5e8e41e46",
+          "text": "Sedes episcopalis vacat Episcopi dioecesani morte, re-\nnuntiatione a Romano Pontifice acceptata, translatione ac privatione \nEpiscopo intimata."
+        },
+        "visual_render_file": "tmp/w4-source-aas-106.png",
+        "visual_render_sha256": "0c987667b116ed5689a38b29645448d98ceec63fd37279b1e4d40cad0d8823f8"
+      },
+      "editorial_reading": "Sedes episcopalis vacat Episcopi dioecesani morte, renuntiatione a Romano Pontifice acceptata, translatione ac privatione Episcopo intimata.",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:417:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 94734,
+        "end": 95031,
+        "clause_text_sha256": "2dcb526f8ff5fb13c4299f67d5c202136728d8e71d121bdaf4967968775114c4",
+        "containing_canon_span": {
+          "start": 94723,
+          "end": 95032
+        },
+        "text": "Vim habent omnia quae gesta sunt a Vicario generali aut Vicario episcopali, donec certam de obitu Episcopi dioecesani notitiam iidem acceperint, itemque quae ab Episcopo dioecesano aut a Vicario generali vel episcopali gesta sunt, donec certam de memoratis actibus pontificiis notitiam receperint."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 24785,
+        "end": 25106,
+        "clause_text_sha256": "8bf3c75029ab023762391eac441e8642aebcec65612011843f2332bf1be24814",
+        "containing_canon_span": {
+          "start": 24776,
+          "end": 25107
+        },
+        "text": "Everything that a vicar general or episcopal vicar does has force until they have received certain notice of the death of the diocesan bishop. Likewise, everything that a diocesan bishop, a vicar general, or an episcopal vicar does has force until they have received certain notice of the above-mentioned pontifical acts."
+      },
+      "source_comparison_status": "same",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "printed_page": 76,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 197,
+        "end": 494,
+        "clause_text_sha256": "2dcb526f8ff5fb13c4299f67d5c202136728d8e71d121bdaf4967968775114c4",
+        "text": "Vim habent omnia quae gesta sunt a Vicario generali aut Vicario episcopali, donec certam de obitu Episcopi dioecesani notitiam iidem acceperint, itemque quae ab Episcopo dioecesano aut a Vicario generali vel episcopali gesta sunt, donec certam de memoratis actibus pontificiis notitiam receperint.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "80fcef9c2ffd8b1dc200693a47b19c4bdfd9739c9525feac505e696f5e330d05",
+          "start": 224,
+          "end": 527,
+          "clause_text_sha256": "ba0cc78e37e2e88d34c643e765ca6f64421c09435e7b530b9c9b48f5a372458d",
+          "text": "Vim habent omnia quae gesta sunt a Vicario generali \naut Vicario episcopali, donec certam de obitu Episcopi dioecesani noti-\ntiam iidem acceperint, itemque quae ab Episcopo dioecesano aut a Vi-\ncario generali vel episcopali gesta sunt, donec certam de memoratis \nactibus pontificiis notitiam receperint."
+        },
+        "visual_render_file": "tmp/w4-source-aas-106.png",
+        "visual_render_sha256": "0c987667b116ed5689a38b29645448d98ceec63fd37279b1e4d40cad0d8823f8"
+      },
+      "editorial_reading": "Vim habent omnia quae gesta sunt a Vicario generali aut Vicario episcopali, donec certam de obitu Episcopi dioecesani notitiam iidem acceperint, itemque quae ab Episcopo dioecesano aut a Vicario generali vel episcopali gesta sunt, donec certam de memoratis actibus pontificiis notitiam receperint.",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:418:p1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 95048,
+        "end": 95245,
+        "clause_text_sha256": "1aaa2a20b8875ade1f66c19cab324bf3b92598532f578b98c39e934f818abb7c",
+        "containing_canon_span": {
+          "start": 95032,
+          "end": 95605
+        },
+        "text": "A certa translationis notitia, Episcopus intra duos menses debet dioecesim ad quam petere eiusque canonicam possessionem capere die autem captae possessionis dioecesis novae, dioecesis a qua vacat."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 25120,
+        "end": 25417,
+        "clause_text_sha256": "09efc15a96f14bc66443d49c55c6c7e42e762a4c15617fd922fca9432fcb64e9",
+        "containing_canon_span": {
+          "start": 25107,
+          "end": 25824
+        },
+        "text": "Upon certain notice of transfer, a bishop must claim the diocese to which he has been transferred ( ad quam ) and take canonical possession of it within two months. On the day that he takes possession of the new diocese, however, the diocese from which he has been transferred ( a qua ) is vacant."
+      },
+      "source_comparison_status": "archive_punctuation",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "printed_page": 76,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 511,
+        "end": 709,
+        "clause_text_sha256": "51c7261ca3ccaa2052feebc8d0065f209d50a57a8909d67d67f9e4703ad876af",
+        "text": "A certa translationis notitia, Episcopus intra duos menses debet dioecesim ad quam petere eiusque canonicam possessionem capere; die autem captae possessionis dioecesis novae, dioecesis a qua vacat.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "80fcef9c2ffd8b1dc200693a47b19c4bdfd9739c9525feac505e696f5e330d05",
+          "start": 545,
+          "end": 747,
+          "clause_text_sha256": "46210f65db4782602731676fb312e01c5e4c81f9fb7c28231b796ef58b751501",
+          "text": "A certa translationis notitia, Episcopus intra duos \nmenses debet dioecesim ad quam petere eiusque canonicam possessio-\nnem capere; die autem captae possessionis dioecesis novae, dioecesis \na qua vacat."
+        },
+        "visual_render_file": "tmp/w4-source-aas-106.png",
+        "visual_render_sha256": "0c987667b116ed5689a38b29645448d98ceec63fd37279b1e4d40cad0d8823f8"
+      },
+      "editorial_reading": "A certa translationis notitia, Episcopus intra duos menses debet dioecesim ad quam petere eiusque canonicam possessionem capere; die autem captae possessionis dioecesis novae, dioecesis a qua vacat.",
+      "changes": [
+        {
+          "observed": "capere die autem",
+          "proposed": "capere; die autem"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-418-P1",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:418:p2@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 95251,
+        "end": 95369,
+        "clause_text_sha256": "855a38dacca122054aec3a2bd039e20df5bca535ad0c7b714cbdd8353ed6e254",
+        "containing_canon_span": {
+          "start": 95032,
+          "end": 95605
+        },
+        "text": "A certa translationis notitia usque ad canonicam novae dioecesis possessionem, Episcopus translatus in dioecesi a qua:"
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 25422,
+        "end": 25576,
+        "clause_text_sha256": "2adb3085b7aa455117062facfa9ae807e79fe03be194acd73585faf3f3120757",
+        "containing_canon_span": {
+          "start": 25107,
+          "end": 25824
+        },
+        "text": "Upon certain notice of transfer until the canonical possession of the new diocese, a transferred bishop in the diocese from which he has been transferred:"
+      },
+      "source_comparison_status": "same",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "printed_page": 76,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 715,
+        "end": 833,
+        "clause_text_sha256": "855a38dacca122054aec3a2bd039e20df5bca535ad0c7b714cbdd8353ed6e254",
+        "text": "A certa translationis notitia usque ad canonicam novae dioecesis possessionem, Episcopus translatus in dioecesi a qua:",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "80fcef9c2ffd8b1dc200693a47b19c4bdfd9739c9525feac505e696f5e330d05",
+          "start": 754,
+          "end": 874,
+          "clause_text_sha256": "fe126e03c4da7b4f4541f91b11d740fc86ca7f51a0a8f6547013462e64e0cca8",
+          "text": "A certa translationis notitia usque ad canonicam novae dioe-\ncesis possessionem, Episcopus translatus in dioecesi a qua:"
+        },
+        "visual_render_file": "tmp/w4-source-aas-106.png",
+        "visual_render_sha256": "0c987667b116ed5689a38b29645448d98ceec63fd37279b1e4d40cad0d8823f8"
+      },
+      "editorial_reading": "A certa translationis notitia usque ad canonicam novae dioecesis possessionem, Episcopus translatus in dioecesi a qua:",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:418:p2i1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 95373,
+        "end": 95550,
+        "clause_text_sha256": "4549d27d8bcaaedea1b1718eb493ab8fb4768f98f45b3ae05816c36baf7dc72c",
+        "containing_canon_span": {
+          "start": 95032,
+          "end": 95605
+        },
+        "text": "Administratoris dioecesani potestatem obtinet eiusdemque obligationibus tenetur, cessante qualibet Vicarii generalis et Vicarii episcopalis potestate, salvo tamen can. 409, § 2;"
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 25580,
+        "end": 25764,
+        "clause_text_sha256": "040b837a43cf6fe1cacb81004ac904cfaedd56e1f26838275b30c52253f37053",
+        "containing_canon_span": {
+          "start": 25107,
+          "end": 25824
+        },
+        "text": "obtains the power of a diocesan administrator and is bound by the obligations of the same; all power of the vicar general and episcopal vicar ceases, without prejudice to can. 409, §2;"
+      },
+      "source_comparison_status": "no_mojibake",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "printed_page": 76,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 838,
+        "end": 1015,
+        "clause_text_sha256": "4549d27d8bcaaedea1b1718eb493ab8fb4768f98f45b3ae05816c36baf7dc72c",
+        "text": "Administratoris dioecesani potestatem obtinet eiusdemque obligationibus tenetur, cessante qualibet Vicarii generalis et Vicarii episcopalis potestate, salvo tamen can. 409, § 2;",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "80fcef9c2ffd8b1dc200693a47b19c4bdfd9739c9525feac505e696f5e330d05",
+          "start": 880,
+          "end": 1059,
+          "clause_text_sha256": "a05fc3af1060368359633a23e8b4c56fdcc6216c223a2a50fd90b5874746628d",
+          "text": "Administratoris dioecesani potestatem obtinet eiusdemque \nobligationibus tenetur, cessante qualibet Vicarii generalis et Vicarii \nepiscopalis potestate, salvo tamen can. 409, § 2;"
+        },
+        "visual_render_file": "tmp/w4-source-aas-106.png",
+        "visual_render_sha256": "0c987667b116ed5689a38b29645448d98ceec63fd37279b1e4d40cad0d8823f8"
+      },
+      "editorial_reading": "Administratoris dioecesani potestatem obtinet eiusdemque obligationibus tenetur, cessante qualibet Vicarii generalis et Vicarii episcopalis potestate, salvo tamen can. 409, § 2;",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "paragraph_sign_finding": "Frozen inventory text hashes match exact source strings; valid U+00A7 in Latin and English (spacing differs naturally). W4 mojibake Category 2 claim rejected; do not credit source repair on this basis.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:419:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 95616,
+        "end": 96016,
+        "clause_text_sha256": "641697b3b869d041f9c8d857bd8c53b56c92725b7cb022860d70833c02493f3f",
+        "containing_canon_span": {
+          "start": 95605,
+          "end": 96017
+        },
+        "text": "Sede vacante, regimen dioecesis, usque ad constitutionem Administratoris dioecesani, ad Episcoporum auxiliarem, et si plures sint, ad eum qui promotione sit antiquior devolvitur deficiente autem Episcopo auxiliari, ad collegium consultorum, nisi a Sancta Sede aliter provisum fuerit. Qui ita regimen dioecesis assumit, sine mora convocet collegium competens ad deputandum Administratorem dioecesanum."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 25833,
+        "end": 26305,
+        "clause_text_sha256": "febd0e69c0a38384c11eb0aac3671db2ab7519b12d96af6183ded2e4ad4d1e17",
+        "containing_canon_span": {
+          "start": 25824,
+          "end": 26306
+        },
+        "text": "When a see is vacant and until the designation of a diocesan administrator, the governance of a diocese devolves upon the auxiliary bishop or, if there are several, upon the one who is senior in promotion. If there is no auxiliary bishop, however, it devolves upon the college of consultors unless the Holy See has provided otherwise. The one who so assumes governance of the diocese is to convoke without delay the college competent to designate a diocesan administrator."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "printed_page": 76,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 1081,
+        "end": 1480,
+        "clause_text_sha256": "3e7e253d19c31472472b45ec1c8777aa05a27672d58e163e27e0f5426620efd8",
+        "text": "Sede vacante, regimen dioecesis, usque ad constitutionem Administratoris dioecesani, ad Episcopum auxiliarem, et si plures sint, ad eum qui promotione sit antiquior devolvitur; deficiente autem Episcopo auxiliari, ad collegium consultorum, nisi a Sancta Sede aliter provisum fuerit. Qui ita regimen dioecesis assumit, sine mora convocet collegium competens ad deputandum Administratorem dioecesanum.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "80fcef9c2ffd8b1dc200693a47b19c4bdfd9739c9525feac505e696f5e330d05",
+          "start": 1127,
+          "end": 1535,
+          "clause_text_sha256": "afa9db7eaf54ae1111a49b3fed8345deb641c9374de0ed3824135faf3b957c71",
+          "text": "Sede vacante, regimen dioecesis, usque ad constitutio-\nnem Administratoris dioecesani, ad Episcopum auxiliarem, et si plures \nsint, ad eum qui promotione sit antiquior devolvitur; deficiente autem \nEpiscopo auxiliari, ad collegium consultorum, nisi a Sancta Sede aliter \nprovisum fuerit. Qui ita regimen dioecesis assumit, sine mora con-\nvocet collegium competens ad deputandum Administratorem dioece-\nsanum."
+        },
+        "visual_render_file": "tmp/w4-source-aas-106.png",
+        "visual_render_sha256": "0c987667b116ed5689a38b29645448d98ceec63fd37279b1e4d40cad0d8823f8"
+      },
+      "editorial_reading": "Sede vacante, regimen dioecesis, usque ad constitutionem Administratoris dioecesani, ad Episcopum auxiliarem, et si plures sint, ad eum qui promotione sit antiquior devolvitur; deficiente autem Episcopo auxiliari, ad collegium consultorum, nisi a Sancta Sede aliter provisum fuerit. Qui ita regimen dioecesis assumit, sine mora convocet collegium competens ad deputandum Administratorem dioecesanum.",
+      "changes": [
+        {
+          "observed": "Episcoporum auxiliarem",
+          "proposed": "Episcopum auxiliarem"
+        },
+        {
+          "observed": "devolvitur deficiente",
+          "proposed": "devolvitur; deficiente"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-419-MAIN",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:421:p1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 96287,
+        "end": 96487,
+        "clause_text_sha256": "1d9038aaaaf8e5ecacccc5a4e0a2092f304c59be719b3efed1fb550f25b0433a",
+        "containing_canon_span": {
+          "start": 96271,
+          "end": 96776
+        },
+        "text": "Intra octo dies ab accepta vacationis sedis episcopalis notitia, Administrator dioecesanus, qui nempe dioecesim ad interim regat, eligendus est a collegio consultorum, firmo praescripto can. 502, § 3."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 26646,
+        "end": 26896,
+        "clause_text_sha256": "b8887a58276b29a63357d17e7aa8b33c7fd9c40776b90553011aa053b6ecf6ed",
+        "containing_canon_span": {
+          "start": 26633,
+          "end": 27229
+        },
+        "text": "The college of consultors must elect a diocesan administrator, namely the one who is to govern the diocese temporarily, within eight days from receiving notice of the vacancy of an episcopal see and without prejudice to the prescript of can. 502, §3."
+      },
+      "source_comparison_status": "no_mojibake",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "printed_page": 76,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 1750,
+        "end": 1950,
+        "clause_text_sha256": "1d9038aaaaf8e5ecacccc5a4e0a2092f304c59be719b3efed1fb550f25b0433a",
+        "text": "Intra octo dies ab accepta vacationis sedis episcopalis notitia, Administrator dioecesanus, qui nempe dioecesim ad interim regat, eligendus est a collegio consultorum, firmo praescripto can. 502, § 3.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "80fcef9c2ffd8b1dc200693a47b19c4bdfd9739c9525feac505e696f5e330d05",
+          "start": 1811,
+          "end": 2016,
+          "clause_text_sha256": "49e20ac0d591c9b2707a74a1a2b24be9b49625c6438449076f222001d67a17bb",
+          "text": "Intra octo dies ab accepta vacationis sedis episco-\npalis notitia, Administrator dioecesanus, qui nempe dioecesim ad in-\nterim regat, eligendus est a collegio consultorum, firmo praescripto \ncan. 502, § 3."
+        },
+        "visual_render_file": "tmp/w4-source-aas-106.png",
+        "visual_render_sha256": "0c987667b116ed5689a38b29645448d98ceec63fd37279b1e4d40cad0d8823f8"
+      },
+      "editorial_reading": "Intra octo dies ab accepta vacationis sedis episcopalis notitia, Administrator dioecesanus, qui nempe dioecesim ad interim regat, eligendus est a collegio consultorum, firmo praescripto can. 502, § 3.",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "paragraph_sign_finding": "Frozen inventory text hashes match exact source strings; valid U+00A7 in Latin and English (spacing differs naturally). W4 mojibake Category 2 claim rejected; do not credit source repair on this basis.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:425:p3@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 97675,
+        "end": 97977,
+        "clause_text_sha256": "d4672153acf5e2e6323c8e6fc419c81a927405852431309ca8988c9bb7249390",
+        "containing_canon_span": {
+          "start": 97355,
+          "end": 97978
+        },
+        "text": "Si praescriptae in § 1 condiciones posthabitae fuerint, Metropolita aut, si ipsa Ecclesia metropolitana vacans fuerit, Episcopus suffraganeus promotione antiquior, agnita rei veritate, Administratorem pro ea vice deputet; actus autem illius qui contra praescripta § 1 sit electus, sunt ipso iure nulli."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 28246,
+        "end": 28623,
+        "clause_text_sha256": "8c3fdc568fdc208181b3bc3c168d8f20027d3cb192aa460d91d906cb7d8208fe",
+        "containing_canon_span": {
+          "start": 27920,
+          "end": 28624
+        },
+        "text": "If the conditions previously mentioned in §1 have been neglected, the metropolitan or, if the metropolitan church itself is vacant, the suffragan bishop senior in promotion, after he has ascertained the truth of the matter, is to designate an administrator in his place. The acts of the one who was elected contrary to the prescripts of §1, however, are null by the law itself."
+      },
+      "source_comparison_status": "no_mojibake",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 107,
+        "printed_page": 77,
+        "page_text_sha256": "e928278f7e4df576ce520c81ea5422de98c5f698c5da57ef7c8c3a7010c8c821",
+        "start": 900,
+        "end": 1202,
+        "clause_text_sha256": "d4672153acf5e2e6323c8e6fc419c81a927405852431309ca8988c9bb7249390",
+        "text": "Si praescriptae in § 1 condiciones posthabitae fuerint, Metropolita aut, si ipsa Ecclesia metropolitana vacans fuerit, Episcopus suffraganeus promotione antiquior, agnita rei veritate, Administratorem pro ea vice deputet; actus autem illius qui contra praescripta § 1 sit electus, sunt ipso iure nulli.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "c9f8e715c6e538e0af4e4a281e786d7bef45e6a99251009764a26323ab960698",
+          "start": 979,
+          "end": 1287,
+          "clause_text_sha256": "24896b6a6d9fb1baf0c6a00c0012d675a2b6287cc16955c35d503d4e28953063",
+          "text": "Si praescriptae in § 1 condiciones posthabitae fuerint, Metro-\npolita aut, si ipsa Ecclesia metropolitana vacans fuerit, Episcopus \nsuffraganeus promotione antiquior, agnita rei veritate, Administrato-\nrem pro ea vice deputet; actus autem illius qui contra praescripta § 1 \nsit electus, sunt ipso iure nulli."
+        },
+        "visual_render_file": "tmp/w4-source-aas-107.png",
+        "visual_render_sha256": "996633f44c973bb535169486b227b4c87a1b0592da307d3b2a5fa77649003c41"
+      },
+      "editorial_reading": "Si praescriptae in § 1 condiciones posthabitae fuerint, Metropolita aut, si ipsa Ecclesia metropolitana vacans fuerit, Episcopus suffraganeus promotione antiquior, agnita rei veritate, Administratorem pro ea vice deputet; actus autem illius qui contra praescripta § 1 sit electus, sunt ipso iure nulli.",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "paragraph_sign_finding": "Frozen inventory text hashes match exact source strings; valid U+00A7 in Latin and English (spacing differs naturally). W4 mojibake Category 2 claim rejected; do not credit source repair on this basis.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:427:p1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 98140,
+        "end": 98288,
+        "clause_text_sha256": "f6f9cc85971be6e6e72889fcd4fc8cbcfa3bc5a9992deb7af955288900d07ece",
+        "containing_canon_span": {
+          "start": 98124,
+          "end": 98442
+        },
+        "text": "Administrator dioecesanus tenetur obligationibus et gaudet potestate Episcopi dioecesani, iis excludis quae ex rei natura aut ipso iure excipiuntur."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 28820,
+        "end": 28999,
+        "clause_text_sha256": "63d873b1e354c53d35571af99f30b1c74f32f45ebe893a820dd80056d26523f3",
+        "containing_canon_span": {
+          "start": 28807,
+          "end": 29180
+        },
+        "text": "A diocesan administrator is bound by the obligations and possesses the power of a diocesan bishop, excluding those matters which are excepted by their nature or by the law itself."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 107,
+        "printed_page": 77,
+        "page_text_sha256": "e928278f7e4df576ce520c81ea5422de98c5f698c5da57ef7c8c3a7010c8c821",
+        "start": 1365,
+        "end": 1513,
+        "clause_text_sha256": "494e9708810b2ae049fb38dc7f067e2e4c221a9f840d364561f47f20c47a1c1d",
+        "text": "Administrator dioecesanus tenetur obligationibus et gaudet potestate Episcopi dioecesani, iis exclusis quae ex rei natura aut ipso iure excipiuntur.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "c9f8e715c6e538e0af4e4a281e786d7bef45e6a99251009764a26323ab960698",
+          "start": 1455,
+          "end": 1605,
+          "clause_text_sha256": "39889582965f71c8e7e7c6f17f34c91c854cdf01986f0a868c3f35aa3cb17cc3",
+          "text": "Administrator dioecesanus tenetur obligationibus \net gaudet potestate Episcopi dioecesani, iis exclusis quae ex rei natura \naut ipso iure excipiuntur."
+        },
+        "visual_render_file": "tmp/w4-source-aas-107.png",
+        "visual_render_sha256": "996633f44c973bb535169486b227b4c87a1b0592da307d3b2a5fa77649003c41"
+      },
+      "editorial_reading": "Administrator dioecesanus tenetur obligationibus et gaudet potestate Episcopi dioecesani, iis exclusis quae ex rei natura aut ipso iure excipiuntur.",
+      "changes": [
+        {
+          "observed": "iis excludis",
+          "proposed": "iis exclusis"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-427-P1",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:428:p1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 98458,
+        "end": 98488,
+        "clause_text_sha256": "5c269d9ad2e35c7a2d618f945a37e37200a25ab219a6b2f7aece197ec56fd3d2",
+        "containing_canon_span": {
+          "start": 98442,
+          "end": 98831
+        },
+        "text": "Sede vacante nihil innoventur."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 29193,
+        "end": 29240,
+        "clause_text_sha256": "1f904a74abc4cfc9d5809041703baff0250e54cbf8eb07440e356365bbfe13c2",
+        "containing_canon_span": {
+          "start": 29180,
+          "end": 29610
+        },
+        "text": "When a see is vacant, nothing is to be altered."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 107,
+        "printed_page": 77,
+        "page_text_sha256": "e928278f7e4df576ce520c81ea5422de98c5f698c5da57ef7c8c3a7010c8c821",
+        "start": 1683,
+        "end": 1712,
+        "clause_text_sha256": "83c80064cfe5cbb5cacf1127abc3f669c3247bbef2ab5d682ba1eb500532367f",
+        "text": "Sede vacante nihil innovetur.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "c9f8e715c6e538e0af4e4a281e786d7bef45e6a99251009764a26323ab960698",
+          "start": 1779,
+          "end": 1808,
+          "clause_text_sha256": "83c80064cfe5cbb5cacf1127abc3f669c3247bbef2ab5d682ba1eb500532367f",
+          "text": "Sede vacante nihil innovetur."
+        },
+        "visual_render_file": "tmp/w4-source-aas-107.png",
+        "visual_render_sha256": "996633f44c973bb535169486b227b4c87a1b0592da307d3b2a5fa77649003c41"
+      },
+      "editorial_reading": "Sede vacante nihil innovetur.",
+      "changes": [
+        {
+          "observed": "innoventur",
+          "proposed": "innovetur"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-428-P1",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:428:p2@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 98494,
+        "end": 98830,
+        "clause_text_sha256": "b4918a3c59b7a0ab1ac2fe0d84bffc83e2b1f82471edb6581e413bbfd23a26c7",
+        "containing_canon_span": {
+          "start": 98442,
+          "end": 98831
+        },
+        "text": "Illi quid ad interim dioecesis regimen curant, vetantur quidpiam agere quod vel dioecesi vel episcopalibus iuribus praeiudicium aliquod affere possit; speciatim prohibentur ipsi, ac proinde alii quicumque, quominus sive per se sive per alium curiae dioecesanae documenta quaelibet subtrahant vel destruant, aut in iis quidquam immutent."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 29245,
+        "end": 29609,
+        "clause_text_sha256": "1679a17a709e3937246f2395b953fa9dff89d3b52e7754cfca6e756646e17f35",
+        "containing_canon_span": {
+          "start": 29180,
+          "end": 29610
+        },
+        "text": "Those who temporarily care for the governance of the diocese are forbidden to do anything which can be prejudicial in some way to the diocese or episcopal rights. They, and consequently all others, are specifically prohibited, whether personally or through another, from removing or destroying any documents of the diocesan curia or from changing anything in them."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 107,
+        "printed_page": 77,
+        "page_text_sha256": "e928278f7e4df576ce520c81ea5422de98c5f698c5da57ef7c8c3a7010c8c821",
+        "start": 1718,
+        "end": 2054,
+        "clause_text_sha256": "969f7acd4412d6ec5ff5049b5179ecc55ce799e9c18bb3d9fa7373b5691d814c",
+        "text": "Illi qui ad interim dioecesis regimen curant, vetantur quidpiam agere quod vel dioecesi vel episcopalibus iuribus praeiudicium aliquod afferre possit; speciatim prohibentur ipsi, ac proinde alii quicumque, quominus sive per se sive per alium curiae dioecesanae documenta quaelibet subtrahant vel destruant, aut in iis quidquam immutent.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "c9f8e715c6e538e0af4e4a281e786d7bef45e6a99251009764a26323ab960698",
+          "start": 1815,
+          "end": 2160,
+          "clause_text_sha256": "22803263ffe0cf393dde2607899e3a084df70b88366e232f1ccfc6bd7172c396",
+          "text": "Illi qui ad interim dioecesis regimen curant, vetantur quid-\npiam agere quod vel dioecesi vel episcopalibus iuribus praeiudicium \naliquod afferre possit; speciatim prohibentur ipsi, ac proinde alii qui-\ncumque, quominus sive per se sive per alium curiae dioecesanae docu-\nmenta quaelibet subtrahant vel destruant, aut in iis quidquam im-\nmutent."
+        },
+        "visual_render_file": "tmp/w4-source-aas-107.png",
+        "visual_render_sha256": "996633f44c973bb535169486b227b4c87a1b0592da307d3b2a5fa77649003c41"
+      },
+      "editorial_reading": "Illi qui ad interim dioecesis regimen curant, vetantur quidpiam agere quod vel dioecesi vel episcopalibus iuribus praeiudicium aliquod afferre possit; speciatim prohibentur ipsi, ac proinde alii quicumque, quominus sive per se sive per alium curiae dioecesanae documenta quaelibet subtrahant vel destruant, aut in iis quidquam immutent.",
+      "changes": [
+        {
+          "observed": "Illi quid",
+          "proposed": "Illi qui"
+        },
+        {
+          "observed": "affere possit",
+          "proposed": "afferre possit"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-428-P2",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:430:p2@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 99074,
+        "end": 99391,
+        "clause_text_sha256": "9d2fd4a79e2e8bb22ad289d3386b49ebbdf82b01af557bad66ef3237d3904ca1",
+        "containing_canon_span": {
+          "start": 98962,
+          "end": 99392
+        },
+        "text": "Administratoris dioecesani remotio Sanctae Sedi reservatur renuntiatio quae forte ab ipso fiat, authentica forma exhibenda est collegio ad electionem competenti, neque acceptatione eget; remoto aut renuntiante Administratore dioecesano, aut eodem defuncto, alius eligatur Administrator dioecesanus ad normam can. 421."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html",
+        "source_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "source_lock_sha256": "1d281846da1d6cbfee2980f75a4fa2e8d46dc682e7818797c6673c462e6a72e7",
+        "coordinate": "normalized_page_text",
+        "start": 29870,
+        "end": 30234,
+        "clause_text_sha256": "fa058faeb5aa0ce2b65f3c711a03dab46022cfd1a044bcbb32b163a913c2ce22",
+        "containing_canon_span": {
+          "start": 29748,
+          "end": 30234
+        },
+        "text": "The removal of a diocesan administrator is reserved to the Holy See. If an administrator resigns, the resignation must be presented in authentic form to the college competent to elect, but it does not need acceptance. If a diocesan administrator has been removed, resigns, or dies, another diocesan administrator is to be elected according to the norm of can. 421."
+      },
+      "source_comparison_status": "archive_punctuation",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 108,
+        "printed_page": 78,
+        "page_text_sha256": "05852a5a7eecda75273a1ff7e7063bff138ef1b6b192a717d21d9e6d6ab6e5c2",
+        "start": 139,
+        "end": 457,
+        "clause_text_sha256": "2e43f74153aab7c62716d13d05d952a1df2c360017e18cf7c7fafac061e341af",
+        "text": "Administratoris dioecesani remotio Sanctae Sedi reservatur; renuntiatio quae forte ab ipso fiat, authentica forma exhibenda est collegio ad electionem competenti, neque acceptatione eget; remoto aut renuntiante Administratore dioecesano, aut eodem defuncto, alius eligatur Administrator dioecesanus ad normam can. 421.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "4ec3d7f7d31af6a199038bead8d23445382d23831ca1bfe4447b51bd2c48f344",
+          "start": 146,
+          "end": 468,
+          "clause_text_sha256": "f13d9dbe38a34b76c489896b128494019ace4dae936595927c874c14aa4c2ec0",
+          "text": "Administratoris dioecesani remotio Sanctae Sedi reservatur; \nrenuntiatio quae forte ab ipso fiat, authentica forma exhibenda est \ncollegio ad electionem competenti, neque acceptatione eget; remoto \naut renuntiante Administratore dioecesano, aut eodem defuncto, alius \neligatur Administrator dioecesanus ad normam can. 421."
+        },
+        "visual_render_file": "tmp/w4-source-aas-108.png",
+        "visual_render_sha256": "6304ab512ffb0f9d1d8884e2d59bedc9a45c0480bbcf4b46cedc0b6b56e9bced"
+      },
+      "editorial_reading": "Administratoris dioecesani remotio Sanctae Sedi reservatur; renuntiatio quae forte ab ipso fiat, authentica forma exhibenda est collegio ad electionem competenti, neque acceptatione eget; remoto aut renuntiante Administratore dioecesano, aut eodem defuncto, alius eligatur Administrator dioecesanus ad normam can. 421.",
+      "changes": [
+        {
+          "observed": "reservatur renuntiatio",
+          "proposed": "reservatur; renuntiatio"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-430-P2",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:433:p1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 100401,
+        "end": 100629,
+        "clause_text_sha256": "005c34642bd531eb67c9c72beedc7c88660f21d7f7991accde9571901d0917ea",
+        "containing_canon_span": {
+          "start": 100385,
+          "end": 100691
+        },
+        "text": "Si utilitas id suadeat, praesertim in nationibus ubi numerosiores adsunt Ecclesiae particulares, provinciae ecclesiasticae vicinores, proponente Episcoporum conferentia, a Sancta Sede in regiones ecclesiasticas coniungi possunt."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+        "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+        "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+        "coordinate": "normalized_page_text",
+        "start": 1614,
+        "end": 1839,
+        "clause_text_sha256": "ee4509d427821a9f41fbc3df2ab2c1554026348d1ad5d1a1cd479b89b07f9074",
+        "containing_canon_span": {
+          "start": 1601,
+          "end": 1905
+        },
+        "text": "If it seems advantageous, especially in nations where particular churches are more numerous, the Holy See can unite neighboring ecclesiastical provinces into ecclesiastical regions at the request of the conference of bishops."
+      },
+      "source_comparison_status": "archive_transcription",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 108,
+        "printed_page": 78,
+        "page_text_sha256": "05852a5a7eecda75273a1ff7e7063bff138ef1b6b192a717d21d9e6d6ab6e5c2",
+        "start": 1349,
+        "end": 1578,
+        "clause_text_sha256": "b17ade214ff9030d501ec3a767cadf70f6bdc50dc635586ff66664614b218a56",
+        "text": "Si utilitas id suadeat, praesertim in nationibus ubi numerosiores adsunt Ecclesiae particulares, provinciae ecclesiasticae viciniores, proponente Episcoporum conferentia, a Sancta Sede in regiones ecclesiasticas coniungi possunt.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "4ec3d7f7d31af6a199038bead8d23445382d23831ca1bfe4447b51bd2c48f344",
+          "start": 1501,
+          "end": 1734,
+          "clause_text_sha256": "7a36af5e5b65d15fcf64a33caca7db92f02716dfbe913e4278726b3915ba4309",
+          "text": "Si utilitas id suadeat, praesertim in nationibus \nubi numerosiores adsunt Ecclesiae particulares, provinciae ecclesia-\nsticae viciniores, proponente Episcoporum conferentia, a Sancta Sede \nin regiones ecclesiasticas coniungi possunt."
+        },
+        "visual_render_file": "tmp/w4-source-aas-108.png",
+        "visual_render_sha256": "6304ab512ffb0f9d1d8884e2d59bedc9a45c0480bbcf4b46cedc0b6b56e9bced"
+      },
+      "editorial_reading": "Si utilitas id suadeat, praesertim in nationibus ubi numerosiores adsunt Ecclesiae particulares, provinciae ecclesiasticae viciniores, proponente Episcoporum conferentia, a Sancta Sede in regiones ecclesiasticas coniungi possunt.",
+      "changes": [
+        {
+          "observed": "vicinores",
+          "proposed": "viciniores"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_registry_id": "WEB-433-P1",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:434:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 100702,
+        "end": 101000,
+        "clause_text_sha256": "cb19f87d36728b6ebb005507b3c700175f85c3f9dba2d913a374a5c8f463cc4e",
+        "containing_canon_span": {
+          "start": 100691,
+          "end": 101001
+        },
+        "text": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates, eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+        "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+        "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+        "coordinate": "normalized_page_text",
+        "start": 1914,
+        "end": 2227,
+        "clause_text_sha256": "8575833e10f0953d89f78ce4a7ef8e6e68991d9c40ccafafd1497d347829e20f",
+        "containing_canon_span": {
+          "start": 1905,
+          "end": 2228
+        },
+        "text": "It belongs to a meeting of the bishops of an ecclesiastical region to foster cooperation and common pastoral action in the region. Nevertheless, such a meeting does not have the powers attributed to a conference of bishops in the canons of this Code unless the Holy See has specifically granted it certain powers."
+      },
+      "source_comparison_status": "archive_transcription_plus_erratum",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 108,
+        "printed_page": 78,
+        "page_text_sha256": "05852a5a7eecda75273a1ff7e7063bff138ef1b6b192a717d21d9e6d6ab6e5c2",
+        "start": 1651,
+        "end": 1950,
+        "clause_text_sha256": "8271504b97d909a3bb5dbc737642a5b356b6813ad07d6c55a3521813543b3a25",
+        "text": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere ; quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "4ec3d7f7d31af6a199038bead8d23445382d23831ca1bfe4447b51bd2c48f344",
+          "start": 1809,
+          "end": 2114,
+          "clause_text_sha256": "469a2699ff7f2092205889caa936ecfc69f64910b42ee310b39d1f563e1730ba",
+          "text": "Ad conventum Episcoporum regionis ecclesiasticae per-\ntinet cooperationem et actionem pastoralem communem in regione \nfovere ; quae tamen in canonibus huius Codicis conferentiae Episco-\nporum tribuuntur potestates eidem conventui non competunt, nisi \nquaedam specialiter a Sancta Sede ei concessa fuerint."
+        },
+        "visual_render_file": "tmp/w4-source-aas-108.png",
+        "visual_render_sha256": "6304ab512ffb0f9d1d8884e2d59bedc9a45c0480bbcf4b46cedc0b6b56e9bced"
+      },
+      "editorial_reading": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere; quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates, eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint.",
+      "changes": [
+        {
+          "observed": "fovere quae",
+          "proposed": "fovere; quae"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Vatican English separates cooperation from special-grant exception; archive Latin comma after potestates matches official 1983 erratum, while missing semicolon after fovere conflicts with original AAS. Authentic interpretation of cc434/452 recorded separately.",
+      "proposed_registry_id": "WEB-434-MAIN",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit.",
+      "official_erratum": {
+        "id": "AAS-1983-ERRATUM-434-MAIN",
+        "published_date": "1983-09-22",
+        "original_text": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere ; quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint.",
+        "replacement_from": "potestates eidem",
+        "replacement_to": "potestates, eidem",
+        "witness": {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+          "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+          "coordinate": "raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 352,
+          "printed_page": 322,
+          "page_text_sha256": "7aec1cbf01d50bead964f3792b011ddc767f5f57712784d8801615f50479821e",
+          "start": 1117,
+          "end": 1161,
+          "text": " »   434            »      potestates, eidem",
+          "clause_text_sha256": "6b1abe1abe431c91ab840564847f2ca48b1157a2692df0fe3995c5970a78fff8",
+          "visual_render_file": "tmp/w4-source-aas-352.png",
+          "visual_render_sha256": "4ba3166d7812b113a3c6b250c9dfa905918f678bf84c1090261f3efe1045d212"
+        },
+        "proposed_action": "Register official erratum with exact original clause and appendix row; preserve archive comma, restore semicolon after fovere. Use composite witness reconstructing independently verified source; source version/application date separately reviewed."
+      },
+      "authentic_interpretation": {
+        "kind": "nontextual_effect",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+        "source_sha256": "96102e569e9ad951209c297602696bbfa823bfbe4a1a01801c16e966235b3e1a",
+        "coordinate": "whitespace_normalized_sorted_PyMuPDF_page_text",
+        "page_zero_based": 387,
+        "printed_page": 388,
+        "page_text_sha256": "9e451af3a7a9f0d892e380b208e1ba43c2a15f6d840fcd095e65ee9e4ccae46a",
+        "exact_spans": {
+          "question": {
+            "start": 382,
+            "end": 583,
+            "text": "D. Utrum Episcopus auxiliaris munere Praesidis (aut Pro-Praesi­ dis) in Episcoporum conferentiis fungi possit. Utrum id possit in conventibus Episcoporum regionis ecclesiasticae, de quibus in can. 434.",
+            "clause_text_sha256": "549533f61798b30f508b408e1fcf8dd48b9676c2fd0467c7f236af39bf0f66be",
+            "raw_sorted_coordinate": {
+              "coordinate": "raw_sorted_PyMuPDF_page_text",
+              "page_zero_based": 387,
+              "page_text_sha256": "f9105bfab7b3dde36a3af78fbcdcddb2d1d86a73098bea910ad40417b3714977",
+              "start": 471,
+              "end": 676,
+              "text": "D. Utrum Episcopus auxiliaris munere Praesidis  (aut Pro-Praesi­\ndis) in Episcoporum conferentiis fungi possit.\n\n  Utrum id possit in conventibus Episcoporum regionis ecclesiasticae,\nde quibus in can. 434.",
+              "clause_text_sha256": "bfe1b998bd6ac073d9db1a7d20be0b584c15d59bbc58c15fcb70b1589d565046"
+            }
+          },
+          "answer": {
+            "start": 584,
+            "end": 608,
+            "text": "R. Negative ad utrumque.",
+            "clause_text_sha256": "63cc0e6b12be18e5d410e5e4652ceec7ce5a5f1200d60f1d483eab84610b4db6",
+            "raw_sorted_coordinate": {
+              "coordinate": "raw_sorted_PyMuPDF_page_text",
+              "page_zero_based": 387,
+              "page_text_sha256": "f9105bfab7b3dde36a3af78fbcdcddb2d1d86a73098bea910ad40417b3714977",
+              "start": 681,
+              "end": 706,
+              "text": "R.  Negative ad utrumque.",
+              "clause_text_sha256": "214c02a9cf4003793bee25bddfe28bfc0705edf9a53d1daf24765fb9c43cf24b"
+            }
+          },
+          "papal_publication_order": {
+            "start": 609,
+            "end": 761,
+            "text": "Summus Pontifex Ioannes Paulus II in Audientia diei 23 maii 1988 infrascripto impertita, de supradicta decisione certior factus, eam pu­ blicari iussit.",
+            "clause_text_sha256": "e647b390bf3d59ca642a5bfd25d9ac075ac76f95028708a5d2e0aab872454098",
+            "raw_sorted_coordinate": {
+              "coordinate": "raw_sorted_PyMuPDF_page_text",
+              "page_zero_based": 387,
+              "page_text_sha256": "f9105bfab7b3dde36a3af78fbcdcddb2d1d86a73098bea910ad40417b3714977",
+              "start": 710,
+              "end": 862,
+              "text": "Summus Pontifex Ioannes Paulus II in Audientia diei 23 maii 1988\ninfrascripto impertita, de supradicta decisione certior factus, eam pu­\nblicari iussit.",
+              "clause_text_sha256": "6880bf7694a2d6a3b6e10b83a35e880ae9270528c5a55d34d2d373789fd1bebc"
+            }
+          },
+          "commission_date": {
+            "start": 191,
+            "end": 381,
+            "text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando proposito in plenario coetu diei 19 ianuarii 1988 dubio, quod sequitur, respondendum esse censuerunt ut infra :",
+            "clause_text_sha256": "2637413be3c93cdf8fa7bea6c479173439f468abb5e0d869212ac3746d5e7f19",
+            "raw_sorted_coordinate": {
+              "coordinate": "raw_sorted_PyMuPDF_page_text",
+              "page_zero_based": 387,
+              "page_text_sha256": "f9105bfab7b3dde36a3af78fbcdcddb2d1d86a73098bea910ad40417b3714977",
+              "start": 273,
+              "end": 466,
+              "text": "Patres  Pontificiae Commissionis  Codici  Iuris Canonici Authentice\nInterpretando proposito in plenario coetu diei 19 ianuarii 1988 dubio,\nquod sequitur, respondendum esse censuerunt ut infra :",
+              "clause_text_sha256": "c19e9c95aeb29447438544f060d36febab85d3caf43cecc64efee2c91d92170f"
+            }
+          }
+        },
+        "commission_date": "1988-01-19",
+        "papal_publication_order_date": "1988-05-23",
+        "publication_citation": "AAS 81 (1989) 388",
+        "visual_render_file": "tmp/w4-source-ai434.png",
+        "visual_render_sha256": "24165e389e8ef470af2a8949d6295591c3a13a25374d597b482b2eb59a5ad18f",
+        "current_official_index": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann434-et-452.html",
+        "proposed_action": "Separate nontextual interpretation record applying negative answer to both auxiliary bishop chair/pro-chair roles, only with provision/version/temporal applicability established. Model conditional gate on verified scope; preserve archive c434 wording and no new primary identity. Translation unavailable as a verified independent English instrument witness.",
+        "current_official_detail_witness": {
+          "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann434-et-452.html",
+          "source_sha256": "867e4c167c1b2b17a40eb34ca9f03a68ec42716619d03ed3bd325957f099b1ae",
+          "local_ignored_cache_path": "data\\raw\\supplemental\\AI-434-452-current-dicastery.html",
+          "coordinate": "normalized_page_text",
+          "page_text_sha256": "9f3ce581b1c01581c97968a397f67220eab7d394d2c761c0dd7a22b5b43de637",
+          "start": 534,
+          "end": 758,
+          "text": "D. Utrum Episcopus auxiliaris munere Praesidis (aut Pro-Praesidis) in Episcoporum conferentiis fungi possit. Utrum id possit in conventibus Episcoporum regionis ecclesiasticae, de quibus in can. 434. R. Negative ad utrumque.",
+          "clause_text_sha256": "a9862d7d2ab608a31c60fd8a36874d88be193e071fa3479ff064e089b8c62a95",
+          "retrieval_date": "2026-12-21",
+          "qualification": "Current official Dicastery publication corroborates the historically published authentic reply; no independent individual law applicability certification."
+        },
+        "local_ignored_pdf_cache_path": "data\\raw\\supplemental\\AAS-81-1989-ocr.pdf",
+        "issue_date_witness": {
+          "coordinate": "raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 264,
+          "page_text_sha256": "d08d354c83d46de7af93b344b62f5bb5094e75ee33e1f5526211f87288f02d91",
+          "start": 0,
+          "end": 72,
+          "text": "Am. et vol. LXXXI            15 Martü 1989                          N. 3",
+          "clause_text_sha256": "0561daa739b632baff5fda8099a4016bb861d5cf8ca961df5d9df16055ef16e1",
+          "visual_render_file": "tmp/w4-source-ai434-issue-cover.png",
+          "visual_render_sha256": "430aa4f68d0ef9c55999910b9f5f144b2354cf3e33ce732d88ce0c1d14e49a45"
+        },
+        "issue_publication_date": "1989-03-15",
+        "issue_date_note": "Rendered AAS OCR issue cover reads 15 Martu with umlaut, 1989 N.3 (OCR rendering of Latin month Martii). This identifies publication issue, not a separately certified application/effective date."
+      }
+    },
+    {
+      "stable_id": "CIC:639:p1@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 186457,
+        "end": 186577,
+        "clause_text_sha256": "afd9ca6cdb371c83d019f5c8401942904aa64c210e77f0cf4411098fd96d5643",
+        "containing_canon_span": {
+          "start": 186441,
+          "end": 187212
+        },
+        "text": "Si persona iuridica debita et obligationes contraxerit etiam cum Superiorum licentia, ipsa tenetur de eisdem respondere."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+        "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+        "coordinate": "normalized_page_text",
+        "start": 16273,
+        "end": 16404,
+        "clause_text_sha256": "3d968c2552376cc408658ff5c0cd1cf6f260bbaff1840f5f9d1a73506a3a1d25",
+        "containing_canon_span": {
+          "start": 16260,
+          "end": 17208
+        },
+        "text": "If a juridic person has contracted debts and obligations even with the permission of the superiors, it is bound to answer for them."
+      },
+      "source_comparison_status": "same",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 147,
+        "printed_page": 117,
+        "page_text_sha256": "25bdc5524849b70ae2044a52dca7f5074ea317db24e0e9828a8915b583bbc0c5",
+        "start": 884,
+        "end": 1004,
+        "clause_text_sha256": "afd9ca6cdb371c83d019f5c8401942904aa64c210e77f0cf4411098fd96d5643",
+        "text": "Si persona iuridica debita et obligationes contraxerit etiam cum Superiorum licentia, ipsa tenetur de eisdem respondere.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "5a2be3240f26bb28d3d8c65b1bc6c38a3bdb8c04113ee63ced4a074fadc786c0",
+          "start": 902,
+          "end": 1024,
+          "clause_text_sha256": "65d5dad1189057fd956138792bfa2d2fff256c22b1b76faadd1df573099ba184",
+          "text": "Si persona iuridica debita et obligationes contra-\nxerit etiam cum Superiorum licentia, ipsa tenetur de eisdem respondere."
+        },
+        "visual_render_file": "tmp/w4-source-aas-147.png",
+        "visual_render_sha256": "79047d468d571b399e74148162abbea96896194b26e82dc9aa67a3ac2f4d3a8b"
+      },
+      "editorial_reading": "Si persona iuridica debita et obligationes contraxerit etiam cum Superiorum licentia, ipsa tenetur de eisdem respondere.",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    },
+    {
+      "stable_id": "CIC:639:p4@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 186874,
+        "end": 186989,
+        "clause_text_sha256": "3d446b4cb1fac4e46bfa9e1a3c77a32b1a53849096127d1015f0cb768a4d3fc5",
+        "containing_canon_span": {
+          "start": 186441,
+          "end": 187212
+        },
+        "text": "Firmum tamen esto, contra eum, in cuius rem aliquid ex inito contractu versum est, semper posse actionem instituti."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+        "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+        "coordinate": "normalized_page_text",
+        "start": 16794,
+        "end": 16920,
+        "clause_text_sha256": "723ebf6ebe0590022bb4b7cfcb96123694fa014e53a9f506677cbce25fed75bf",
+        "containing_canon_span": {
+          "start": 16260,
+          "end": 17208
+        },
+        "text": "It is a fixed rule, however, that an action can always be brought against one who has profited from the contract entered into."
+      },
+      "source_comparison_status": "archive_transcription_plus_pdf_ocr",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 147,
+        "printed_page": 117,
+        "page_text_sha256": "25bdc5524849b70ae2044a52dca7f5074ea317db24e0e9828a8915b583bbc0c5",
+        "start": 1302,
+        "end": 1416,
+        "clause_text_sha256": "d6d90b42fa2b658d5e24df7315db9186650442b612bc1ea64056d17a3f750a34",
+        "text": "Firmum tamen esto, contra.eum, in cuius rem aliquid ex inito contractu versum est, semper posse actionem institui.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "5a2be3240f26bb28d3d8c65b1bc6c38a3bdb8c04113ee63ced4a074fadc786c0",
+          "start": 1328,
+          "end": 1443,
+          "clause_text_sha256": "f9eb471b4f662832fec9b66206b5cbb3e29e567732c1300387a17cb8b8676a2b",
+          "text": "Firmum tamen esto, contra.eum, in cuius rem aliquid ex inito \ncontractu versum est, semper posse actionem institui."
+        },
+        "visual_render_file": "tmp/w4-source-aas-147.png",
+        "visual_render_sha256": "79047d468d571b399e74148162abbea96896194b26e82dc9aa67a3ac2f4d3a8b"
+      },
+      "editorial_reading": "Firmum tamen esto, contra eum, in cuius rem aliquid ex inito contractu versum est, semper posse actionem institui.",
+      "changes": [
+        {
+          "observed": "instituti",
+          "proposed": "institui"
+        }
+      ],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "pdf_ocr_anomaly": "AAS OCR-retypeset visibly prints contra.eum; archive contra eum and English syntax corroborate spacing. Preserve exact AAS slice, do not silently copy punctuation anomaly.",
+      "proposed_registry_id": "WEB-639-P4",
+      "proposed_generator_action": "Select exact alternate AAS witness with retained stable ID and raw archive source span/hash; separately retain editorial reading and OCR anomaly, if any. Populate source_correction_id from independently accepted registry, propagate raw and controlling witnesses to Stage5; no semantic mapping or legal-applicability credit."
+    },
+    {
+      "stable_id": "CIC:640:main@archive-be259afe3e25",
+      "archive_latin": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 187223,
+        "end": 187459,
+        "clause_text_sha256": "46e5015f6fc93c232a728681f2b577a06243541bb22a391f9f3988607e1ab65a",
+        "containing_canon_span": {
+          "start": 187212,
+          "end": 187460
+        },
+        "text": "Instituta, ratione habita singulorum locorum, testimonium caritatis et paupertatis quasi collectivum reddere satagant et pro viribus ex propriis bonis aliquid conferant ad Ecclesiae necessitatibus et egenorum sustentationi subveniendum."
+      },
+      "archive_english": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+        "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+        "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+        "coordinate": "normalized_page_text",
+        "start": 17217,
+        "end": 17492,
+        "clause_text_sha256": "57fccd80b589e66bd7134a760c7d8691f3caa234aae07b4e2ea29022f3978050",
+        "containing_canon_span": {
+          "start": 17208,
+          "end": 17493
+        },
+        "text": "Taking into account local conditions, institutes are to strive to give, as it were, a collective witness of charity and poverty and are to contribute according to their ability something from their own goods to provide for the needs of the Church and the support of the poor."
+      },
+      "source_comparison_status": "same",
+      "aas_ocr": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 147,
+        "printed_page": 117,
+        "page_text_sha256": "25bdc5524849b70ae2044a52dca7f5074ea317db24e0e9828a8915b583bbc0c5",
+        "start": 1650,
+        "end": 1886,
+        "clause_text_sha256": "46e5015f6fc93c232a728681f2b577a06243541bb22a391f9f3988607e1ab65a",
+        "text": "Instituta, ratione habita singulorum locorum, testimonium caritatis et paupertatis quasi collectivum reddere satagant et pro viribus ex propriis bonis aliquid conferant ad Ecclesiae necessitatibus et egenorum sustentationi subveniendum.",
+        "raw_coordinate": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_text_sha256": "5a2be3240f26bb28d3d8c65b1bc6c38a3bdb8c04113ee63ced4a074fadc786c0",
+          "start": 1682,
+          "end": 1923,
+          "clause_text_sha256": "4118a8b260e752944d41d709bcf36250521ab4130c91ea4d4ebbab7df478969a",
+          "text": "Instituta, ratione habita singulorum locorum, testimo-\nnium caritatis et paupertatis quasi collectivum reddere satagant et \npro viribus ex propriis bonis aliquid conferant ad Ecclesiae necessi-\ntatibus et egenorum sustentationi subveniendum."
+        },
+        "visual_render_file": "tmp/w4-source-aas-147.png",
+        "visual_render_sha256": "79047d468d571b399e74148162abbea96896194b26e82dc9aa67a3ac2f4d3a8b"
+      },
+      "editorial_reading": "Instituta, ratione habita singulorum locorum, testimonium caritatis et paupertatis quasi collectivum reddere satagant et pro viribus ex propriis bonis aliquid conferant ad Ecclesiae necessitatibus et egenorum sustentationi subveniendum.",
+      "changes": [],
+      "law_in_force_certified": false,
+      "qualified_interpretation_certified": false,
+      "translation_note": "Pinned archived English is corroborative, not independently certified as current or controlling. No invented alternate translation.",
+      "proposed_generator_action": "Preserve raw archive stable ID/source witness. No source correction registration; no count toward remediation."
+    }
+  ],
+  "record_count": 26,
+  "source_correction_candidate_count": 16,
+  "rejected_mojibake_claim_count": 6
+}

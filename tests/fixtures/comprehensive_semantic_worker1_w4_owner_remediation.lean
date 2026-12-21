@@ -106,7 +106,7 @@ theorem c411_grave_incapacity_independent_of_age (c : AuxiliaryResignationCase)
 
 theorem c411_support_requires_accepted_same_resignation (c : AuxiliaryResignationCase)
     (missing : Not (c.romanoPontiffAcceptedResignation c.resignationAcceptance c.role.officeholder c.role.scope.see c.resignation)) :
-    Not (AuxiliaryRetirementSupportByCanon411 c) := fun h => missing h.2.2.1
+    Not (AuxiliaryRetirementSupportByCanon411 c) := fun h => missing h.1.2.2.1
 #print axioms c411_support_requires_accepted_same_resignation
 
 -- c.412: complete pastoral inability and inability even by letters.
@@ -138,12 +138,13 @@ theorem c413p1_higher_ranked_person_blocks_list_choice (c : ImpededGovernanceCas
     person role rank
     (notCoad : Not (c.role = .coadjutor)) (earlier : rank < c.rank)
     (listed : c.listedAtRank c.list person rank)
-    (eligible : c.eligibleRoleAt person role c.impeded.scope.see c.impeded.scope.assessedAt) :
+    (eligible : c.eligibleRoleAt person role c.impeded.scope.see c.impeded.scope.assessedAt)
+    (available : c.listedPersonAvailableAt person c.impeded.scope.see c.impeded.scope.assessedAt) :
     Not (ImpededGovernanceByCanon413p1 c) := by
   intro h
   cases h.2.2.2 with
   | inl coad => exact notCoad coad.1
-  | inr alternative => exact alternative.2.2.2.2.2 person role rank earlier listed eligible
+  | inr alternative => exact alternative.2.2.2.2.2.2.2 person role rank earlier listed ⟨eligible, available⟩
 #print axioms c413p1_higher_ranked_person_blocks_list_choice
 
 theorem c413p1_missing_list_renewal_inadequate (c : ImpededGovernanceCase)
@@ -159,9 +160,10 @@ theorem c413p2_selection_duty_without_actual_selection (c : ImpededGovernanceCas
   ⟨duty, none⟩
 #print axioms c413p2_selection_duty_without_actual_selection
 
-theorem c413p2_available_list_blocks_fallback (c : ImpededGovernanceCase)
-    (available : c.listAvailable c.list c.impeded.scope.see c.impeded.scope.assessedAt) :
-    Not (ImpededGovernanceFallbackByCanon413p2 c) := fun h => h.2.2.2.2.1 available
+theorem c413p2_available_list_blocks_fallback (c : ImpededGovernanceCase) list
+    (operative : c.operativeStatutoryListAt list c.impeded.scope.see c.impeded.scope.assessedAt)
+    (available : c.listAvailable list c.impeded.scope.see c.impeded.scope.assessedAt) :
+    Not (ImpededGovernanceFallbackByCanon413p2 c) := fun h => h.2.2.2.2.1 list ⟨operative, available⟩
 #print axioms c413p2_available_list_blocks_fallback
 
 theorem c413p2_missing_priest_blocks_actual_selection (c : ImpededGovernanceCase)
@@ -232,16 +234,16 @@ theorem c416_successor_or_automatic_succession_prevents_continuing_vacancy
 -- c.417: an actual act before certain notice, from either statutory branch.
 theorem c417_death_branch_only_vicars (c : VicarActContinuityCase)
     (h : VicarContinuityByCanon417 c)
-    (noPontifical : Not (c.pontificalAct c.vacancy.vacancyEvent c.vacancy.scope.bishop c.vacancy.scope.see)) :
+    (death : c.vacancy.cause = .death) :
     c.actedAsVicarGeneralOrEpiscopal c.act c.actor c.vacancy.scope.see := by
-  cases h.2.2.2.2.2 with
-  | inl death => exact death.2
-  | inr pontifical => exact False.elim (noPontifical pontifical.1)
+  cases h.2.2.2.2 with
+  | inl deathRoute => exact deathRoute.2.2.2
+  | inr pontifical => exact False.elim (pontifical.2.1 death)
 #print axioms c417_death_branch_only_vicars
 
 theorem c417_certain_notice_already_received_blocks_continuity (c : VicarActContinuityCase) event time
     (actual : c.vacancy.scope.facts.facts.eventOccurred event time)
-    (notice : c.certainNoticeReceived event c.actor c.vacancy.vacancyEvent)
+    (notice : c.certainNoticeReceived event c.actor c.noticeTarget)
     (prior : time.tick <= c.actedAt.tick) : Not (VicarContinuityByCanon417 c) :=
   fun h => Nat.not_lt_of_ge prior (vicar_acts_remain_effective_before_certain_notice c h event time actual notice)
 #print axioms c417_certain_notice_already_received_blocks_continuity
@@ -249,9 +251,9 @@ theorem c417_certain_notice_already_received_blocks_continuity (c : VicarActCont
 -- c.418: duties from notice, old-see vacancy on actual new possession,
 -- and interim status/remuneration confined to the interval.
 theorem c418p1_actual_possession_causes_old_vacancy_even_if_late (c : EpiscopalTransferCase)
-    (duty : TransferPossessionByCanon418p1 c) (actual : ActualNewSeePossessionByCanon418p1 c)
+    (transfer : ActualEpiscopalTransferByCanon418 c) (actual : ActualNewSeePossessionByCanon418p1 c)
     (_late : c.twoMonthDeadline.tick < c.possessionAt.tick) :
-    OldSeeVacantAtNewPossessionByCanon418p1 c c.possessionAt := ⟨duty, actual, rfl⟩
+    OldSeeVacantAtNewPossessionByCanon418p1 c c.possessionAt := ⟨transfer, actual, rfl⟩
 #print axioms c418p1_actual_possession_causes_old_vacancy_even_if_late
 
 theorem c418p1_no_actual_possession_no_old_vacancy (c : EpiscopalTransferCase) time
@@ -266,7 +268,7 @@ theorem c418p1_late_possession_not_fulfillment (c : EpiscopalTransferCase)
 
 theorem c418p2_common_scope_ends_at_new_possession (c : EpiscopalTransferCase)
     (actual : ActualNewSeePossessionByCanon418p1 c) :
-    Not (TransferInterimScopeByCanon418p2 c) := fun h => h.2.2 actual
+    Not (TransferInterimScopeByCanon418p2 c) := fun h => h.2.2 c.newPossession c.possessionAt actual
 #print axioms c418p2_common_scope_ends_at_new_possession
 
 theorem c418p2i1_retained_vicar_power_not_ceased (c : EpiscopalTransferCase) vicar power
@@ -539,10 +541,13 @@ theorem c429_residence_duty_without_actual_residence (c : AdministratorStatusCas
 
 theorem c429_applicable_mass_duty_independent_of_actual_mass (c : AdministratorStatusCase)
     (acting : ActingAdministratorAt c)
-    (canon388 : c.canon388ApplicableMassDuty c.election.candidate c.election.vacancy.scope.see c.election.vacancy.scope.assessedAt)
+    (fromAcceptance : c.acceptedAt.tick <= c.obligationDay.tick)
+    (throughAssessment : c.obligationDay.tick <= c.election.vacancy.scope.assessedAt.tick)
+    (atDay : c.administratorAtObligationDay c.election.candidate c.election.vacancy.scope.see c.obligationDay)
+    (canon388 : c.canon388ApplicableMassDuty c.election.candidate c.election.vacancy.scope.see c.massObligation c.obligationDay)
     (none : Not (ActualAdministratorMassByCanon429 c)) :
     And (ApplicableMassObligationByCanon429 c) (Not (ActualAdministratorMassByCanon429 c)) :=
-  ⟨⟨acting, canon388⟩, none⟩
+  ⟨⟨acting, fromAcceptance, throughAssessment, atDay, canon388⟩, none⟩
 #print axioms c429_applicable_mass_duty_independent_of_actual_mass
 
 -- c.430: actual possession ends office, removal/resignation/death each
@@ -562,8 +567,9 @@ theorem c430p2_authentic_resignation_triggers_replacement_without_acceptance
     (c : AdministratorCessationCase) college
     (actual : ActualAdministratorEvent c)
     (competent : c.competentElectoralCollege college c.status.election.vacancy.scope.see c.occurredAt)
-    (presented : c.resignationAuthenticallyPresentedTo c.event c.status.election.candidate college c.status.election.vacancy.scope.see) :
-    AdministratorReplacementDutyByCanon430p2 c := Or.inr (Or.inl ⟨actual, college, competent, presented⟩)
+    (presented : c.resignationAuthenticallyPresentedTo c.event c.status.election.candidate college c.status.election.vacancy.scope.see)
+    (vacant : SameVacancyContinuesAtCessationByCanon430p2 c) :
+    AdministratorReplacementDutyByCanon430p2 c := And.intro vacant (Or.inr (Or.inl ⟨actual, college, competent, presented⟩))
 #print axioms c430p2_authentic_resignation_triggers_replacement_without_acceptance
 
 theorem c430p2_removal_requires_same_holy_see_act (c : AdministratorCessationCase)
@@ -572,8 +578,9 @@ theorem c430p2_removal_requires_same_holy_see_act (c : AdministratorCessationCas
 #print axioms c430p2_removal_requires_same_holy_see_act
 
 theorem c430p2_actual_death_triggers_new_election (c : AdministratorCessationCase)
-    (actual : ActualAdministratorEvent c) (died : c.administratorDied c.event c.status.election.candidate) :
-    AdministratorReplacementDutyByCanon430p2 c := Or.inr (Or.inr ⟨actual, died⟩)
+    (actual : ActualAdministratorEvent c) (died : c.administratorDied c.event c.status.election.candidate)
+    (vacant : SameVacancyContinuesAtCessationByCanon430p2 c) :
+    AdministratorReplacementDutyByCanon430p2 c := ⟨vacant, Or.inr (Or.inr ⟨actual, died⟩)⟩
 #print axioms c430p2_actual_death_triggers_new_election
 
 theorem c413p3_reporting_duty_survives_ended_impediment
@@ -596,7 +603,7 @@ theorem c426_only_vicar_general_powers (c : VacancyGovernanceCase) power
 
 theorem c430p2_replacement_deadline_same_cessation_notice (c : AdministratorReplacementElectionCase)
     (missing : Not (c.noticeOfAdministratorCessationTo c.notice c.cessation.event c.replacement.electoralCollege)) :
-    Not (ReplacementElectionByCanon430p2 c) := fun h => missing h.2.2.2.2.2.2.2.1
+    Not (ReplacementElectionByCanon430p2 c) := fun h => missing h.2.2.2.2.2.2.2.2.2.2.1
 #print axioms c430p2_replacement_deadline_same_cessation_notice
 
 open CanonLaw.Stage4.RegionalAndDiocesanCouncils
@@ -881,17 +888,17 @@ theorem c640_institute_duty_without_guaranteed_effort_or_contribution (c : Insti
   ⟨institute, noWitness, noContribution⟩
 #print axioms c640_institute_duty_without_guaranteed_effort_or_contribution
 
-theorem c640_zero_or_other_persons_goods_not_required_contribution (c : InstituteCharityCaseByCanon640)
-    (zero : c.amount = 0) : Not (AppropriateOwnGoodsContributionByCanon640 c) := by
+theorem c640_zero_or_other_persons_goods_not_required_contribution (c : InstituteCharityCaseByCanon640) event time
+    (zero : c.amount = 0) : Not (AppropriateOwnGoodsContributionByCanon640 c event time) := by
   intro h
   have positive := h.2.2.1
   rw [zero] at positive
   exact (Nat.not_lt_zero 0) positive
 #print axioms c640_zero_or_other_persons_goods_not_required_contribution
 
-theorem c640_contribution_requires_own_goods (c : InstituteCharityCaseByCanon640)
-    (missing : Not (c.ownsGoodsAt c.institute c.goods c.assessedAt)) :
-    Not (AppropriateOwnGoodsContributionByCanon640 c) := fun h => missing h.2.1
+theorem c640_contribution_requires_own_goods (c : InstituteCharityCaseByCanon640) event time
+    (missing : Not (c.ownsGoodsImmediatelyBeforeContribution event c.institute c.goods time)) :
+    Not (AppropriateOwnGoodsContributionByCanon640 c event time) := fun h => missing h.2.1
 #print axioms c640_contribution_requires_own_goods
 
 end Worker1.OwnerRemediation.W5

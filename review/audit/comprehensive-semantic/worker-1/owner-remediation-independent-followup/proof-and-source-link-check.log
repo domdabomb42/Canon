@@ -1,0 +1,1417 @@
+CanonLaw.Stage4.ConsecratedLife.ActualCollectiveWitnessEffortByCanon640
+  (c : CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640) : Prop
+CanonLaw.Stage4.ConsecratedLife.ActualContributionToChurchByCanon640
+  (c : CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640) : Prop
+CanonLaw.Stage4.ConsecratedLife.ActualContributionToPoorByCanon640
+  (c : CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640) : Prop
+CanonLaw.Stage4.ConsecratedLife.ActualEnrichmentActionByCanon639p4
+  (c : CanonLaw.Stage4.ConsecratedLife.EnrichmentActionCaseByCanon639p4) : Prop
+CanonLaw.Stage4.ConsecratedLife.AppropriateOwnGoodsContributionByCanon640
+  (c : CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640) (event : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+CanonLaw.Stage4.ConsecratedLife.EnrichmentActionAvailableByCanon639p4
+  (c : CanonLaw.Stage4.ConsecratedLife.EnrichmentActionCaseByCanon639p4) : Prop
+CanonLaw.Stage4.ConsecratedLife.EnrichmentActionCaseByCanon639p4 : Type
+CanonLaw.Stage4.ConsecratedLife.InstituteAlmsgivingByCanon640
+  (c : CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640) : Prop
+CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640 : Type
+CanonLaw.Stage4.ConsecratedLife.JuridicDebtCaseByCanon639p1 : Type
+CanonLaw.Stage4.ConsecratedLife.JuridicDebtLiabilityByCanon639p1
+  (c : CanonLaw.Stage4.ConsecratedLife.JuridicDebtCaseByCanon639p1) : Prop
+CanonLaw.Stage4.ConsecratedLife.action_available_against_contract_beneficiary_by_canon639p4
+  (c : CanonLaw.Stage4.ConsecratedLife.EnrichmentActionCaseByCanon639p4)
+  (h : CanonLaw.Stage4.ConsecratedLife.EnrichmentActionAvailableByCanon639p4 c) :
+  c.benefitFromContract c.contract c.benefit c.beneficiary
+CanonLaw.Stage4.ConsecratedLife.canon640_appropriate_contribution_uses_own_goods_and_means_at_transfer
+  (c : CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640) (event : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant)
+  (h : CanonLaw.Stage4.ConsecratedLife.AppropriateOwnGoodsContributionByCanon640 c event time) :
+  c.ownsGoodsImmediatelyBeforeContribution event c.institute c.goods time ∧
+    c.contributionAccordingToMeansImmediatelyBefore event c.institute c.goods c.amount time
+CanonLaw.Stage4.ConsecratedLife.juridic_person_answers_for_own_contracted_debt_by_canon639p1
+  (c : CanonLaw.Stage4.ConsecratedLife.JuridicDebtCaseByCanon639p1)
+  (h : CanonLaw.Stage4.ConsecratedLife.JuridicDebtLiabilityByCanon639p1 c) :
+  c.contractsOwnDebtOrObligation c.contract c.debtor c.obligation
+CanonLaw.Stage4.EpiscopalGovernance.AbsenceViolationByCanon410
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActingAdministratorAt
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorMassByCanon429
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorResidenceByCanon429
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualAssumedGovernanceByCanon413
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualCaretakerViolationByCanon428
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualConsultorSelectionByCanon413p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualDeathNoticeByCanon422
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualElectionNoticeByCanon422
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualEpiscopalTransferByCanon418
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualGovernanceAssumedByCanon419
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualHabitualReassignmentByCanon408p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalFunctionReassignmentCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualImmediateHolySeeReferralByCanon415
+  (c : CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualMissionVacancyByCanon420
+  (c : CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualNewSeePossessionByCanon418p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualNoticeByCanon413p3
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualProGovernanceByCanon420
+  (c : CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualSummonsByCanon419
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualTemporaryFinanceReplacementByCanon423p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualTransferRemunerationByCanon418p2i2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) (amount : Nat) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualVacancyCauseByCanon416
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ActualVacancyNoticeByCanon421
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationByCanon430p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorDeathByCanon430p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorDutyByCanon427p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) (duty : String) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionByCanon421
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionNormsByCanon424
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorEligibilityByCanon425
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorFallbackByCanon421p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorFinanceSeparationByCanon423p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorMassDutyByCanon429
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerByCanon427p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) (power : String) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerByCanon427p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerLimitsByCanon427p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) (matter : String) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorProfessionDutyByCanon427p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorRemovalByCanon430p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementDutyByCanon430p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementElectionCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceAndMassByCanon429
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceDutyByCanon429
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorResignationByCanon430p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorSuitabilityByCanon425p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AdministratorUniquenessByCanon423p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ApplicableMassObligationByCanon429
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AutomaticSuccessionByCanon409p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccessionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryAgeResignationRequestByCanon411
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryConferenceSupportDutyByCanon411
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityByCanon409p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryGraveCauseEarnestRequestByCanon411
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryPrimaryDiocesanSupportDutyByCanon411
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceByCanon410
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationByCanon411
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetiredFromSameSeeByCanon411
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetirementSupportByCanon411
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetirementSupportFulfilledByCanon411
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.Canon388DischargeRouteByCanon429
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) (event : CanonLaw.Ontology.EventId)
+  (celebrant : CanonLaw.Ontology.PhysicalPersonId) (time : CanonLaw.Ontology.Instant) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.CaretakerPowerByCanon426
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.CaretakerSpecificPowerByCanon426
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase) (power : String) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccessionCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.DeathContinuityReferenceByCanon417
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VicarActContinuityCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.DeathNoticeDutyByCanon422
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.DocumentInterferenceProhibitedByCanon428p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ElectionNoticeDutyByCanon422
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ElectionWithinEightDaysByCanon421p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ElectoralCollegeByCanon421
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.EpiscopalFunctionReassignmentCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.EpiscopalImpedimentCause : Type
+CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.FinanceConcurrentOfficeProhibitedByCanon423p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.FormerVicarPowerCeasesByCanon418p2i1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) (vicar : CanonLaw.Ontology.PhysicalPersonId)
+  (power : String) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.HabitualReassignmentViolationByCanon408p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalFunctionReassignmentCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceByCanon413p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceFallbackByCanon413p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernorNoticeByCanon413p3
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ImpededSeeCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.InnovationProhibitedByCanon428p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorCompetenceCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorDutyByCanon414
+  (c : CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorCompetenceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorLawByCanon414
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorPowerByCanon414
+  (c : CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorCompetenceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.InterimGovernanceByCanon419
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.InterimGovernanceSummonsByCanon419
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.InvalidAdministratorActCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.InvalidAdministratorRemedyByCanon425p3
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.InvalidCandidateConditionsByCanon425p3
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.InvalidMultipleElectionByCanon423p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ListCommunicationDutyByCanon413p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ListPreparationDutyByCanon413p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ListRenewalDutyByCanon413p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ListSecrecyDutyByCanon413p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.MetropolitanDesignationByCanon421p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.MetropolitanReferralByCanon415
+  (c : CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.MetropolitanRemedialDesignationByCanon425p3
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.MissedAdministratorElectionByCanon421p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyKind : Type
+CanonLaw.Stage4.EpiscopalGovernance.NewSeePossessionDutyByCanon418p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.NewSeePossessionEventByCanon418
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) (event : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.NoAvailableCoadjutorByCanon413
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.NoContraryProvisionByCanon413
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.NoHabitualReassignmentByCanon408p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalFunctionReassignmentCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.NoticeByCanon422 (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.NullAdministratorActByCanon425p3
+  (c : CanonLaw.Stage4.EpiscopalGovernance.InvalidAdministratorActCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.OldSeeVacantAtNewPossessionByCanon418p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) (time : CanonLaw.Ontology.Instant) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.OperativeOrderedListByCanon413p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.OrderedListByCanon413p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentByCanon415
+  (c : CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.PermittedAbsenceByCanon410
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.PontificalContinuityReferenceByCanon417
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VicarActContinuityCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.PrejudicialActProhibitedByCanon428p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.PriorToAdministratorByCanon419
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ProVicarVacancyByCanon420
+  (c : CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.ReplacementElectionByCanon430p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.RetainedAuxiliaryPowerByCanon409p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityCase) (power : String) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.SameVacancyContinuesAtCessationByCanon430p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.SeeImpedimentByCanon412 (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededSeeCase) :
+  Prop
+CanonLaw.Stage4.EpiscopalGovernance.SeeVacancyByCanon416
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.SeniorSuffraganDesignationByCanon421p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.SubordinateExerciseDutyByCanon409p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityCase) (power : String) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.SucceedsAsDiocesanBishopAtCanon409p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccessionCase) (time : CanonLaw.Ontology.Instant) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.SuccessorHasPossessionByCanon416
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.SuffraganReferralByCanon415
+  (c : CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.SuffraganRemedialDesignationByCanon425p3
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.TimelyReplacementElectionByCanon430p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementElectionCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.TransferDutyFulfilledByCanon418p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.TransferInterimScopeByCanon418p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.TransferInterimStatusByCanon418p2i1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.TransferNoticeContextByCanon418
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.TransferPossessionByCanon418p1
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.TransferRemunerationByCanon418p2i2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) (amount : Nat) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.VacancyCause : Type
+CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration : Type
+CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAt (c : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.VicarActContinuityCase : Type
+CanonLaw.Stage4.EpiscopalGovernance.VicarContinuityByCanon417
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VicarActContinuityCase) : Prop
+CanonLaw.Stage4.EpiscopalGovernance.accepted_administrator_election_confers_lawful_power
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerByCanon427p2 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.AdministratorProfessionDutyByCanon427p2 c
+CanonLaw.Stage4.EpiscopalGovernance.administrator_ceases_when_successor_takes_possession
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationByCanon430p1 c) :
+  c.status.election.vacancy.newBishopPossession c.event c.successor c.status.election.vacancy.scope.see
+CanonLaw.Stage4.EpiscopalGovernance.administrator_removal_is_reserved_to_holy_see
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorRemovalByCanon430p2 c) :
+  c.removedByHolySee c.event c.status.election.candidate c.status.election.vacancy.scope.see
+CanonLaw.Stage4.EpiscopalGovernance.administrator_valid_eligibility_requires_priest_age_and_no_prior_see_status
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorEligibilityByCanon425 c) :
+  c.isPriestAt c.candidate c.electedAt ∧
+    ∃ age, c.vacancy.scope.facts.ageAt c.candidate c.electedAt = some age ∧ 35 ≤ age.completedYears
+CanonLaw.Stage4.EpiscopalGovernance.canon408p2_competent_coadjutor_or_auxiliary_functions_not_habitually_reassigned
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalFunctionReassignmentCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.HabitualReassignmentViolationByCanon408p2 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.NoHabitualReassignmentByCanon408p2 c
+CanonLaw.Stage4.EpiscopalGovernance.canon409p2_auxiliary_keeps_only_former_vicar_power_under_administrator
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityCase) (power : String)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.RetainedAuxiliaryPowerByCanon409p2 c power) :
+  c.heldFormerPowerAsVicar c.auxiliary c.vacancy.scope.see c.vacancy.vacancyEvent power
+CanonLaw.Stage4.EpiscopalGovernance.canon410_coadjutor_and_auxiliaries_reside_in_diocese_with_limited_vacation
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.PermittedAbsenceByCanon410 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceByCanon410 c
+CanonLaw.Stage4.EpiscopalGovernance.canon411_coadjutor_and_auxiliary_resignation_uses_canons_401_and_402p2
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationByCanon411 c) :
+  (∃ age, c.role.scope.facts.ageAt c.role.officeholder c.role.scope.assessedAt = some age ∧ 75 ≤ age.completedYears) ∨
+    c.diminishedCapacityByIllHealthOrGraveCause c.role.officeholder c.role.scope.see c.role.scope.assessedAt
+CanonLaw.Stage4.EpiscopalGovernance.canon412_impeded_see_requires_canonical_cause_and_inability_even_to_write
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededSeeCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.SeeImpedimentByCanon412 c) :
+  c.actualCause c.cause c.scope.bishop c.scope.see c.scope.assessedAt ∧
+    c.completelyPreventedPastoralGovernance c.scope.bishop c.scope.see c.scope.assessedAt ∧
+      c.unableCommunicateEvenByLetter c.scope.bishop c.scope.see c.scope.assessedAt
+CanonLaw.Stage4.EpiscopalGovernance.canon413p1_interim_governance_list_is_ordered_communicated_renewed_and_secret
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.OrderedListByCanon413p1 c) :
+  c.listCommunicatedToMetropolitan c.list c.impeded.scope.see ∧
+    c.listRenewedAtLeastEveryThreeYears c.list c.impeded.scope.see c.impeded.scope.assessedAt ∧
+      c.listSecretWithChancellor c.list c.impeded.scope.see c.impeded.scope.assessedAt
+CanonLaw.Stage4.EpiscopalGovernance.canon413p2_without_coadjutor_or_list_consultors_choose_priest
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.ActualConsultorSelectionByCanon413p2 c) :
+  c.isPriestAt c.governor c.selectionAt
+CanonLaw.Stage4.EpiscopalGovernance.canon413p3_interim_governor_promptly_notifies_holy_see
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.ActualAssumedGovernanceByCanon413 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernorNoticeByCanon413p3 c
+CanonLaw.Stage4.EpiscopalGovernance.canon414_interim_pastoral_governor_has_administrator_power_and_duties
+  (c : CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorLawByCanon414 c) :
+  c.impedimentContinuesAt c.impeded.scope.see c.assessedAt
+CanonLaw.Stage4.EpiscopalGovernance.canon415_penal_bar_to_bishop_function_is_referred_to_holy_see
+  (c : CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentByCanon415 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.MetropolitanReferralByCanon415 c ∨
+    CanonLaw.Stage4.EpiscopalGovernance.SuffraganReferralByCanon415 c
+CanonLaw.Stage4.EpiscopalGovernance.canon418p1_actual_new_possession_vacates_old_see
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase)
+  (transfer : CanonLaw.Stage4.EpiscopalGovernance.ActualEpiscopalTransferByCanon418 c)
+  (actual : CanonLaw.Stage4.EpiscopalGovernance.ActualNewSeePossessionByCanon418p1 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.OldSeeVacantAtNewPossessionByCanon418p1 c c.possessionAt
+CanonLaw.Stage4.EpiscopalGovernance.canon418p1_fulfilled_transfer_observes_legal_deadline
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.TransferDutyFulfilledByCanon418p1 c) :
+  c.possessionAt.tick ≤ c.twoMonthDeadline.tick
+CanonLaw.Stage4.EpiscopalGovernance.canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) (vicar : CanonLaw.Ontology.PhysicalPersonId)
+  (power : String) (h : CanonLaw.Stage4.EpiscopalGovernance.FormerVicarPowerCeasesByCanon418p2i1 c vicar power) :
+  ¬c.retainedByCanon409p2 vicar c.scope.see power c.scope.assessedAt
+CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_actual_full_remuneration_preserves_entitlement
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) (amount : Nat)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.ActualTransferRemunerationByCanon418p2i2 c amount) :
+  CanonLaw.Stage4.EpiscopalGovernance.TransferRemunerationByCanon418p2i2 c amount
+CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_entitlement_is_full_office_remuneration
+  (c : CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase) (amount : Nat)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.TransferRemunerationByCanon418p2i2 c amount) :
+  c.fullOfficeRemuneration c.oldOffice amount
+CanonLaw.Stage4.EpiscopalGovernance.canon419_interim_governor_convokes_consultors_without_delay
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.InterimGovernanceSummonsByCanon419 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.ActualGovernanceAssumedByCanon419 c
+CanonLaw.Stage4.EpiscopalGovernance.canon420_vicar_or_prefect_designates_limited_pro_vicar_for_vacancy
+  (c : CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.ProVicarVacancyByCanon420 c) :
+  c.designatedOnlyForVacancy c.designationEvent c.incumbent c.proGovernor c.church c.kind
+CanonLaw.Stage4.EpiscopalGovernance.canon421p2_missed_election_deadline_devolves_designation
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorFallbackByCanon421p2 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.MissedAdministratorElectionByCanon421p2 c
+CanonLaw.Stage4.EpiscopalGovernance.canon422_death_and_election_are_reported_to_apostolic_see
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.NoticeByCanon422 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.DeathNoticeDutyByCanon422 c ∨
+    CanonLaw.Stage4.EpiscopalGovernance.ElectionNoticeDutyByCanon422 c
+CanonLaw.Stage4.EpiscopalGovernance.canon423p1_single_administrator_is_required_for_valid_election
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorUniquenessByCanon423p1 c) : c.candidateCount = 1
+CanonLaw.Stage4.EpiscopalGovernance.canon423p2_finance_officer_cannot_concurrently_be_administrator
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.ActualTemporaryFinanceReplacementByCanon423p2 c) :
+  c.replacementEconomus ≠ c.candidate
+CanonLaw.Stage4.EpiscopalGovernance.canon424_administrator_election_uses_canons_165_through_178
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionNormsByCanon424 c) (canon : Nat) :
+  165 ≤ canon →
+    canon ≤ 178 →
+      c.appliedElectionNorms canon c.election c.electoralCollege ∨
+        c.establishedNonapplicableElectionNorm canon c.election c.electoralCollege
+CanonLaw.Stage4.EpiscopalGovernance.canon425p2_administrator_is_priest_outstanding_in_doctrine_and_prudence
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorSuitabilityByCanon425p2 c) :
+  c.outstandingDoctrine c.candidate c.electedAt ∧ c.outstandingPrudence c.candidate c.electedAt
+CanonLaw.Stage4.EpiscopalGovernance.canon425p3_invalid_candidate_conditions_cause_designation_and_null_acts
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.InvalidAdministratorRemedyByCanon425p3 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.InvalidCandidateConditionsByCanon425p3 c
+CanonLaw.Stage4.EpiscopalGovernance.canon426_pre_administrator_governor_has_vicar_general_power
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.CaretakerPowerByCanon426 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.PriorToAdministratorByCanon419 c
+CanonLaw.Stage4.EpiscopalGovernance.canon427p1_administrator_power_excludes_natural_and_legal_exceptions
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase) (matter : String)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerLimitsByCanon427p1 c matter) :
+  ¬c.matterExceptedByNatureOrLaw matter c.election.vacancy.scope.see c.election.vacancy.scope.assessedAt
+CanonLaw.Stage4.EpiscopalGovernance.canon429_administrator_resides_and_applies_mass_for_people
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceAndMassByCanon429 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceDutyByCanon429 c ∧
+    CanonLaw.Stage4.EpiscopalGovernance.AdministratorMassDutyByCanon429 c
+CanonLaw.Stage4.EpiscopalGovernance.coadjutor_succession_requires_vacancy_and_possession
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccessionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.AutomaticSuccessionByCanon409p1 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.SucceedsAsDiocesanBishopAtCanon409p1 c c.vacancy.vacancyAt
+CanonLaw.Stage4.EpiscopalGovernance.diocesan_administrator_election_has_eight_day_deadline
+  (c : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.ElectionWithinEightDaysByCanon421p1 c) :
+  ∃ days, c.countedDaysSinceNotice c.receivedNotice c.electedAt days ∧ days ≤ 8
+CanonLaw.Stage4.EpiscopalGovernance.document_interference_through_another_is_prohibited
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase)
+  (hv : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAt c.vacancy) (ht : c.actedAt = c.vacancy.scope.assessedAt)
+  (hd : c.curialDocumentOf c.document c.vacancy.scope.see) (ha : c.actsThrough c.act c.actor c.intermediary)
+  (hr : c.removalDestructionOrAlteration c.act c.intermediary c.document) :
+  CanonLaw.Stage4.EpiscopalGovernance.DocumentInterferenceProhibitedByCanon428p2 c
+CanonLaw.Stage4.EpiscopalGovernance.innovation_in_vacant_see_is_prohibited
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase)
+  (hv : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAt c.vacancy) (ht : c.actedAt = c.vacancy.scope.assessedAt)
+  (hi : c.innovationInSee c.act c.actor c.vacancy.scope.see) :
+  CanonLaw.Stage4.EpiscopalGovernance.InnovationProhibitedByCanon428p1 c
+CanonLaw.Stage4.EpiscopalGovernance.prejudicial_governor_act_in_vacant_see_is_prohibited
+  (c : CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase)
+  (hv : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAt c.vacancy) (ht : c.actedAt = c.vacancy.scope.assessedAt)
+  (hg : c.interimGovernorAt c.actor c.vacancy.scope.see c.actedAt)
+  (hp : c.canPrejudiceDioceseOrEpiscopalRights c.act c.actor c.vacancy.scope.see) :
+  CanonLaw.Stage4.EpiscopalGovernance.PrejudicialActProhibitedByCanon428p2 c
+CanonLaw.Stage4.EpiscopalGovernance.see_vacancy_is_limited_to_listed_legal_causes
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.SeeVacancyByCanon416 c) :
+  CanonLaw.Stage4.EpiscopalGovernance.ActualVacancyCauseByCanon416 c
+CanonLaw.Stage4.EpiscopalGovernance.vicar_acts_remain_effective_before_certain_notice
+  (c : CanonLaw.Stage4.EpiscopalGovernance.VicarActContinuityCase)
+  (h : CanonLaw.Stage4.EpiscopalGovernance.VicarContinuityByCanon417 c) (event : CanonLaw.Ontology.EventId)
+  (time : CanonLaw.Ontology.Instant) :
+  c.vacancy.scope.facts.facts.eventOccurred event time →
+    c.certainNoticeReceived event c.actor c.noticeTarget → c.actedAt.tick < time.tick
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.AbuseReportingDutyByCanon436p1i1
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualAbuseReportByCanon436p1i1
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualMetropolitanVisitationByCanon436p1i2
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceAssignmentByCanon431p2
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceChangeByCanon431p3
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceFormationByCanon431p1
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualRegionalPersonalityErectionByCanon433p2
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase) (authority : CanonLaw.Ontology.SubjectId) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualRegionalUnionByCanon433p1
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualVigilanceByCanon436p1i1
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.AdministratorDesignationByCanon436p1i3
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipExcludedByAuthentic434And452
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.CanonicalProvinceAt
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceScope) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferencePowerUnavailableByCanon434
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase) (power : String) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanAdministratorDesignationByCanon436p1i3
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanEnumeratedCompetenceByCanon436p1
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeByCanon435
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialFacultyByCanon436p2
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialPowersByCanon436p2
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSuffraganScope
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanVisitationByCanon436p1i2
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentByCanon431p2
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityByCanon432p1
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeByCanon431p3
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeKind : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceCouncilAuthorityByCanon432p1
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationByCanon431p1
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationDutyByCanon431p1
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceMetropolitanAuthorityByCanon432p1
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincePersonalityByCanon432p2
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceScope) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceScope : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingLimitsByCanon434
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPastoralFunctionsDutyByCanon434
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPastoralFunctionsFulfilledByCanon434
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPersonalityByCanon433p2
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase) (authority : CanonLaw.Ontology.SubjectId) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionByCanon433p1
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase : Type
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.SpecialRegionalConferencePowerByCanon434
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase) (power : String) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.SuffraganVigilanceByCanon436p1i1
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase) : Prop
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationByCanon431p1 c) :
+  c.localPersonsAndPlacesConsidered c.churches c.scope.territory
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon431p2_particular_churches_in_province_territory_are_assigned_to_it
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentByCanon431p2 c) :
+  c.existsWithinProvinceTerritory c.church c.scope.territory c.scope.assessedAt
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon432p1_province_authority_belongs_to_council_and_metropolitan_under_law
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityByCanon432p1 c) :
+  c.provincialCouncilOf c.council c.scope.province c.scope.assessedAt ∧
+    c.metropolitanOf c.metropolitan c.scope.province c.scope.assessedAt
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon433p1_see_can_unite_neighboring_provinces_into_proposed_region
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualRegionalUnionByCanon433p1 c) :
+  CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionByCanon433p1 c
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon433p2_region_may_be_erected_as_juridic_person
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase) (authority : CanonLaw.Ontology.SubjectId)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPersonalityByCanon433p2 c authority) :
+  c.regionLegitimatelyExists c.region c.assessedAt
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon434_regional_meeting_has_no_conference_power_without_grant
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase) (power : String)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferencePowerUnavailableByCanon434 c power) :
+  ¬CanonLaw.Stage4.RegionalAndDiocesanCouncils.SpecialRegionalConferencePowerByCanon434 c power
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon435_metropolitan_office_is_attached_to_pontiff_approved_or_determined_see
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeByCanon435 c) :
+  c.officeAttachedToSee c.office c.archdiocese c.scope.assessedAt
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p1_lists_limited_metropolitan_competences_in_suffragan_dioceses
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanEnumeratedCompetenceByCanon436p1 m) :
+  CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSuffraganScope m
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p1i3_metropolitan_designates_administrator_in_statutory_fallback_cases
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanAdministratorDesignationByCanon436p1i3 m) :
+  CanonLaw.Stage4.EpiscopalGovernance.MetropolitanDesignationByCanon421p2 m.appointmentCase ∨
+    CanonLaw.Stage4.EpiscopalGovernance.MetropolitanRemedialDesignationByCanon425p3 m.appointmentCase
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p2_special_metropolitan_power_is_set_by_particular_law
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialFacultyByCanon436p2 m) :
+  m.particularLawDefinesSpecialPower m.particularLaw m.specialMatter m.metropolitan.archdiocese
+    m.metropolitan.scope.province m.metropolitan.scope.assessedAt
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.metropolitan_reports_abuses_and_safeguards_discipline
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.AbuseReportingDutyByCanon436p1i1 m) :
+  CanonLaw.Stage4.RegionalAndDiocesanCouncils.SuffraganVigilanceByCanon436p1i1 m
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.metropolitan_visits_only_after_approved_cause_and_neglect
+  (m : CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualMetropolitanVisitationByCanon436p1i2 m) :
+  CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanVisitationByCanon436p1i2 m
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.province_changes_are_reserved_to_supreme_authority_after_hearing
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeCase)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeByCanon431p3 c) :
+  c.isSupremeChurchAuthorityAt c.authority c.actAt
+CanonLaw.Stage4.RegionalAndDiocesanCouncils.province_personality_is_acquired_ipso_iure
+  (c : CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceScope)
+  (h : CanonLaw.Stage4.RegionalAndDiocesanCouncils.CanonicalProvinceAt c) :
+  CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincePersonalityByCanon432p2 c
+'CanonLaw.Stage4.ConsecratedLife.ActualCollectiveWitnessEffortByCanon640' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ActualContributionToChurchByCanon640' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ActualContributionToPoorByCanon640' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ActualEnrichmentActionByCanon639p4' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.AlienationByCanon638p3' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.AppropriateOwnGoodsContributionByCanon640' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.AssociatedNunsByCanon614' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.AutonomousModeratorStatusByCanon613p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.AutonomousMonasteryByCanon613' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.CanonicalSuperiorTermByCanon624' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ChangeOfWorksByCanon612' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ChapterConstitutionByCanon631p2p3' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.CharismaticFormsByCanon577' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.CollectivePovertyByCanon634p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.CommunityHouseByCanon608' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.CompetentInterpretationByCanon576' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ConsecratedLifeByCanon573p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ConsecratedState' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ConsecratedVirginAssociationAuthorityByCanon604p3' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ConsecratedVirginAssociationCompetence' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ConsecratedVocationByCanon574p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ConsecrationBond' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ConsecrationNotClericalByCanon588' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.CounselProfessionEndByCanon573p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.DiocesanConsentByCanon638p4' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.DivineCounselGiftByCanon575' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.EcclesialPlaceByCanon574p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.EnrichmentActionAvailableByCanon639p4' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.EnrichmentActionCaseByCanon639p4' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ErectionByCanon579' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ErectionByCanon579WrittenLicense2020' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ErectionOfInstitute' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.FirstHouseConsentByCanon609p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.FounderCharismByCanon578' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.GeneralChapterByCanon631' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.HolySeeApprovalByCanon583' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.HouseRightsByCanon611' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.HouseSuppressionByCanon616' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.HouseSustenanceByCanon610p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.HouseUtilityByCanon610p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteAdministrationByCanon638' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteAlmsgivingByCanon640' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteDebtByCanon639' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteEconomistByCanon636' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteElectionByCanon625' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteForm' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteGoodsByCanon635' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteGovernanceByCanon617' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteGovernanceProcedure' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteIdentity' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteIdentityByCanon573p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteJuridicPersonByCanon634p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.InstituteSuppressionByCanon584' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.JuridicDebtCaseByCanon639p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.JuridicDebtLiabilityByCanon639p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.MajorSuperiorByCanon620' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.MonasteryAccountsByCanon637' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.MonasterySpecialCareByCanon615' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.NunsMonasteryLicenseByCanon609p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.NunsMonasterySuppressionByCanon616p4' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.OrdinaryActsByCanon638p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.OrdinaryHouseSuppressionByCanon616p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.OrdinaryVisitationByCanon628p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.OtherAssembliesByCanon632' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ParticipationByCanon633' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ParticipationExpressionByCanon633p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ParticipationOrganFaithfulnessByCanon633p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.PersonalityByCanon634' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ProvinceByCanon621' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ReligiousAuthorityByCanon618' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ReligiousGovernanceNorms' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ReligiousHouseErectionByCanon609' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ReligiousLife' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ReligiousLifeByCanon607p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ReligiousWitnessByCanon607p3' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ReservedElectionPresidencyByCanon625p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.ResidenceByCanon629' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SoleHouseSuppressionByCanon616p2' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuiIurisHouseSuppressionByCanon616p3' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorAppointmentByCanon625' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorCommunityCareByCanon619' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorConstitutionByCanon625p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorCouncilByCanon627' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorEligibilityByCanon623' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorJurisdictionByCanon622' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorProvisionByCanon625' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorSelectionByCanon626' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorServiceByCanon618' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorTermByCanon624' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.SuperiorTransferByCanon624p3' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.VisitationByCanon628' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.action_available_against_contract_beneficiary_by_canon639p4' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon573p2_evangelical_counsels_seek_charity_perfection_and_church_service' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon573p2_profession_unites_faithful_to_church_by_charity' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon574p1_consecrated_life_has_recognized_place_in_church_life' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon574p2_special_vocation_is_related_to_church_mission' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon575_church_receives_divine_counsel_gift' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon576_competent_authority_interprets_and_regulates_counsels' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon577_consecrated_life_has_distinct_charismatic_forms' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon578_approved_founder_intent_and_sound_traditions_define_institute_identity' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon579_amendment_requires_prior_written_apostolic_license' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon604p3_association_recognition_competence_is_level_and_territory_bounded' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon607p3_public_witness_is_proportionate_to_institute_character' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon608_religious_community_lives_under_superior_with_eucharistic_center' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon609p2_nuns_monastery_requires_apostolic_license' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon610_house_erection_serves_church_and_secures_community_needs' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon611_bishop_consent_bounds_institute_rights_in_diocese' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon612_changed_apostolic_works_require_diocesan_consent_except_internal_change' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon613_autonomous_monastery_follows_own_moderator_regime' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon613p2_autonomous_house_moderator_is_major_superior' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon614_associated_nuns_monastery_retains_own_regime_and_defined_mutual_rights' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon615_qualifying_sui_iuris_monastery_remains_under_bishops_special_care' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon616p1_house_suppression_consults_bishop_and_preserves_donor_rights' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon616p2_goods_of_suppressed_only_house_are_determined_by_see' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon616p2_suppression_of_only_institute_house_is_reserved_to_see' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon616p3_sui_iuris_house_suppression_belongs_to_general_chapter' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon616p4_suppression_of_sui_iuris_nuns_monastery_is_reserved_to_see' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon618_superior_power_is_received_as_service_and_respects_person' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon619_superiors_build_prayerful_fraternal_community' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon620_major_superior_governs_institute_province_or_sui_iuris_house' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon621_province_is_canonically_erected_group_of_houses_under_superior' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon622_supreme_moderator_governs_all_while_other_superiors_are_limited' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon623_superior_candidate_meets_profession_period_set_by_proper_law' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon624_superior_terms_are_suitable_and_proper_law_limits_continuity' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon624p3_superior_may_be_removed_or_transferred_for_proper_cause' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon625_other_superior_appointment_respects_confirmation_or_consultation' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon625p1_supreme_moderator_is_designated_under_constitutions' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon625p2_bishop_presides_reserved_elections' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon626_selections_follow_law_and_exclude_favoritism' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon627_superior_uses_council_and_proper_law_sets_consultation_cases' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon628_visitations_are_regular_truthful_and_unobstructed' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon628p2_bishop_visits_reserved_monasteries_and_diocesan_houses' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon629_superiors_reside_in_their_own_house' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon630_member_conscience_is_free_and_superior_may_not_compel_disclosure' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon631_chapter_scope_and_member_suggestions_follow_constitutions' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon632_proper_law_defines_other_chapters_and_assemblies' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon633p1_participation_organs_faithfully_follow_law' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon633p2_organs_prudently_express_all_members_concern' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon634p2_institute_avoids_luxury_excess_profit_and_accumulation' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon636_economist_is_distinct_and_accountable' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon637_autonomous_monastery_accounts_annually_to_ordinary' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon638_administration_and_alienation_require_proper_law_and_written_licenses' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon638p2_ordinary_acts_follow_proper_law_designations' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon638p3_alienation_requires_written_permission_and_reserved_approvals' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon638p4_written_ordinary_consent_required_for_reserved_houses' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon639_debt_liability_follows_juridic_personal_and_transactional_capacity' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.canon640_appropriate_contribution_uses_own_goods_and_means_at_transfer' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.consecrated_state_alone_does_not_make_one_a_cleric' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.general_chapter_represents_institute_and_observes_universal_law' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.institute_election_observes_universal_and_proper_law' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.institute_erection_requires_prior_written_apostolic_license' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.institute_goods_are_administered_under_temporal_goods_law' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.institute_governance_has_moderator_chapter_and_proper_autonomy' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.institute_identity_includes_approved_charism_law_and_mission' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.juridic_person_answers_for_own_contracted_debt_by_canon639p1' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.legitimate_institute_decree_confers_juridic_personality' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.public_profession_recognized_by_authority_establishes_consecrated_state' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.religious_authority_and_obedience_remain_bounded_by_proper_law' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.religious_house_erection_requires_competent_superior_and_bishop_consent' does not depend on any axioms
+'CanonLaw.Stage4.ConsecratedLife.religious_institute_life_combines_public_vows_common_life_and_proper_law' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AbsenceLimitByCanon395p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AbsenceViolationByCanon410' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AbuseVigilanceByCanon392p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActingAdministratorAt' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorElection' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorEvent' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorMassByCanon429' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorResidenceByCanon429' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualAssumedGovernanceByCanon413' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualCaretakerViolationByCanon428' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualConsultorSelectionByCanon413p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualDeathNoticeByCanon422' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualElectionNoticeByCanon422' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualEpiscopalTransferByCanon418' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualGovernanceAssumedByCanon419' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualHabitualReassignmentByCanon408p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualImmediateHolySeeReferralByCanon415' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualMissionVacancyByCanon420' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualNewSeePossessionByCanon418p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualNoticeByCanon413p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualProGovernanceByCanon420' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualSummonsByCanon419' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualTemporaryFinanceReplacementByCanon423p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualTransferRemunerationByCanon418p2i2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualVacancyCauseByCanon416' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ActualVacancyNoticeByCanon421' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationByCanon430p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorDeathByCanon430p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorDutyByCanon427p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionByCanon421' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionNormsByCanon424' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorEligibilityByCanon425' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorFallbackByCanon421p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorFinanceSeparationByCanon423p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorMassDutyByCanon429' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerByCanon427p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerByCanon427p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerLimitsByCanon427p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorProfessionDutyByCanon427p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorRemovalByCanon430p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementDutyByCanon430p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementElectionCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceAndMassByCanon429' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceDutyByCanon429' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorResignationByCanon430p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorSuitabilityByCanon425p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AdministratorUniquenessByCanon423p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AgeResignationRequestByCanon401p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ApostolateCoordinationByCanon394p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ApplicableMassObligationByCanon429' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AssistanceByCanon405p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AutomaticSuccessionByCanon409p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryAbsenceReason' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryAgeResignationRequestByCanon411' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryAppointmentByCanon403p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryBishopGovernance' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryConferenceSupportDutyByCanon411' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityByCanon409p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryFacultyByCanon403p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryGraveCauseEarnestRequestByCanon411' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryNoSuccessionByCanon403p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryPossessionByCanon404p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryPrimaryDiocesanSupportDutyByCanon411' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceByCanon410' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationByCanon411' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetiredFromSameSeeByCanon411' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetirementSupportByCanon411' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetirementSupportFulfilledByCanon411' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRoleAt' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRoleCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryVicarAppointmentByCanon406p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.BishopDisciplineAndVisitation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.Canon388DischargeRouteByCanon429' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CaretakerPowerByCanon426' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintByCanon428' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CaretakerSpecificPowerByCanon426' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CoadjutorAppointmentByCanon403p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CoadjutorPossessionByCanon404p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CoadjutorPossessionByCanon404p1New' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CoadjutorRightsDutiesByCanon405p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccession' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccessionCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccessionRightByCanon403p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CoadjutorVicarGeneralByCanon406p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.CommonDisciplineByCanon392p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.DeathContinuityReferenceByCanon417' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.DeathNoticeDutyByCanon422' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.DifferentRitePastoralProvisionByCanon383p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.DiocesanBishopAtScope' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.DiocesanGovernanceScope' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.DiocesanPower' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.DocumentInterferenceProhibitedByCanon428p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EarlyReportExceptionByCanon399p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EcumenicalPastoralCareByCanon383p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ElectionNoticeDutyByCanon422' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ElectionWithinEightDaysByCanon421p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ElectoralCollegeByCanon421' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EmeritusByCanon402p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalEucharisticPresidencyByCanon389' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalFunctionReassignmentCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalImpedimentCause' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalMassApplication' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalPastoralCare' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalPastoralInclusivityByCanon383p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalPastoralOutreachByCanon383p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalResidence' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalResignation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.EquivalentCommunityGovernance' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.FaithIntegrityByCanon386p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.FaithfulApostolateByCanon394p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.FinanceConcurrentOfficeProhibitedByCanon423p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.FormerVicarPowerCeasesByCanon418p2i1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.HabitualReassignmentViolationByCanon408p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.HarmoniousServiceByCanon407p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.HolinessAndSacramentsByCanon387' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceByCanon413p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceFallbackByCanon413p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernorNoticeByCanon413p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ImpededSeeCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.IncapacityResignationRequestByCanon401p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InnovationProhibitedByCanon428p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorCompetenceCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorDutyByCanon414' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorLawByCanon414' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorPowerByCanon414' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InterimGovernanceByCanon419' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InterimGovernanceSummonsByCanon419' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InterimGovernorRole' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InvalidAdministratorActCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InvalidAdministratorRemedyByCanon425p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InvalidCandidateConditionsByCanon425p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.InvalidMultipleElectionByCanon423p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ListCommunicationDutyByCanon413p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ListPreparationDutyByCanon413p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ListRenewalDutyByCanon413p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ListSecrecyDutyByCanon413p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.LongAbsenceNoticeByCanon395p4' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.MetropolitanDesignationByCanon421p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.MetropolitanReferralByCanon415' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.MetropolitanRemedialDesignationByCanon425p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.MissedAdministratorElectionByCanon421p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyKind' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.MultipleDioceseMassByCanon388p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.MutualConsultationByCanon407p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NewSeePossessionDutyByCanon418p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NewSeePossessionEventByCanon418' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NoAvailableCoadjutorByCanon413' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NoContraryProvisionByCanon413' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NoExerciseBeforePossessionByCanon382p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NoHabitualReassignmentByCanon408p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NonBaptizedPastoralCareByCanon383p4' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NoticeByCanon422' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.NullAdministratorActByCanon425p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.OfficePossession' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.OldSeeVacantAtNewPossessionByCanon418p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.OmittedPeopleMassByCanon388p4' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.OperativeOrderedListByCanon413p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.OrderedListByCanon413p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.OtherCommunityEquivalentByCanon381p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.OutsidePontificalsByCanon390' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PastoralPowerByCanon381p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentByCanon415' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PeopleMassByCanon388p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PermittedAbsenceByCanon410' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PersonalPeopleMassByCanon388p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PontificalContinuityReferenceByCanon417' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PossessionActByCanon382p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PossessionDeadlineByCanon382p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PossessionLiturgicalRecommendationByCanon382p4' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PossessionUnderImpedimentByCanon404p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PowerExerciseByCanon391p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PowerKindsByCanon391p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PreferredConsultationByCanon407p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PrejudicialActProhibitedByCanon428p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PresbytersCareByCanon384' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.PriorToAdministratorByCanon419' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ProVicarVacancyByCanon420' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ReplacementElectionByCanon430p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ReportByCanon399p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.RepresentationByCanon393' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.RequiredEpiscopalFunctionsByCanon408p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.ResidenceByCanon395p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.RestrictedReligiousVisitByCanon397p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.RetainedAuxiliaryPowerByCanon409p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.RetiredBishopSupportByCanon402p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.RomanVisitByCanon400p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.RomanVisitExceptionByCanon400p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.RomanVisitMethodByCanon400p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SameVacancyContinuesAtCessationByCanon430p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SeeImpedimentByCanon412' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SeeVacancyByCanon416' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SeniorSuffraganDesignationByCanon421p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SolemnAbsenceByCanon395p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SubordinateExerciseDutyByCanon409p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SucceedsAsDiocesanBishopAtCanon409p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SuccessorHasPossessionByCanon416' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SuffraganReferralByCanon415' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.SuffraganRemedialDesignationByCanon425p3' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.TeachingByCanon386p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.TimelyReplacementElectionByCanon430p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.TransferDutyFulfilledByCanon418p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.TransferInterimScopeByCanon418p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.TransferInterimStatusByCanon418p2i1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.TransferNoticeContextByCanon418' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.TransferPossessionByCanon418p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.TransferRemunerationByCanon418p2i2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VacancyCause' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernor' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAt' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VicarActContinuityCase' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VicarContinuityByCanon417' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VisitScopeByCanon397p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VisitationAssistantsByCanon396p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VisitationDutyByCanon396p1' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VisitationMannerByCanon398' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.VocationsByCanon385' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.accepted_administrator_election_confers_lawful_power' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.accepted_resignation_retains_emeritus_title' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.administrator_ceases_when_successor_takes_possession' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.administrator_removal_is_reserved_to_holy_see' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.administrator_valid_eligibility_requires_priest_age_and_no_prior_see_status' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.age_seventy_five_triggers_request_to_submit_resignation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.bishop_represents_diocese_in_juridic_affairs' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon381p2_other_particular_church_pastor_is_equivalent_unless_exception' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon382p2_possession_deadline_depends_on_prior_consecration' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon382p4_liturgical_possession_act_is_recommended' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon383p1_bishop_cares_for_all_faithful_including_temporary_residents' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon383p1_bishop_extends_apostolic_care_to_faithful_limited_in_ordinary_access' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon383p1_bishop_extends_apostolic_care_to_faithful_who_left_practice' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon383p2_different_rite_faithful_receive_rite_appropriate_pastoral_care' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon383p3_non_catholic_siblings_receive_charity_and_ecumenical_care' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon383p4_bishop_witnesses_christian_charity_to_nonbaptized' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon384_bishop_protects_presbyters_and_provides_for_ministry_and_support' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon385_bishop_fosters_vocations_with_special_priestly_and_missionary_care' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon386p1_bishop_teaches_faith_and_morals_and_ensures_catechetical_observance' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon386p2_bishop_protects_faith_integrity_while_acknowledging_just_inquiry' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon387_bishop_models_holiness_and_nourishes_people_through_sacraments' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon388p1_bishop_applies_mass_for_people_on_sundays_and_holy_days' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon388p2_personal_mass_yields_only_to_legitimate_impediment' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon388p3_one_mass_suffices_for_multiple_entrusted_dioceses' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon388p4_omitted_people_masses_are_applied_as_soon_as_possible' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon389_bishop_frequently_presides_at_diocesan_eucharist' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon391p2_bishop_exercises_legislative_executive_and_judicial_power_by_lawful_routes' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon391p2_legislative_personal_executive_and_judicial_routes' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon392p1_bishop_promotes_common_discipline_and_urges_law' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon392p2_bishop_monitors_discipline_abuses_across_named_fields' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon394p1_apostolic_works_are_fostered_coordinated_and_respected' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon394p2_faithful_are_urged_to_apostolate_according_to_context' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon395p2_absence_is_time_limited_and_diocese_protected' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon395p3_sacred_day_absence_requires_grave_cause_and_see_permission' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon396p1_visit_is_annual_and_entire_diocese_is_covered_in_five_years' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon396p2_bishop_may_choose_clerical_visitation_assistants' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon397p1_diocesan_persons_institutions_and_sacred_things_are_visit_subjects' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon397p2_pontifical_religious_visitation_requires_express_legal_case' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon398_visitation_requires_due_diligence_without_unnecessary_cost' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon399p1_report_is_due_on_five_year_cycle_in_see_defined_form' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon399p2_early_governance_permits_one_occurrence_report_omission' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon400p1_report_year_visit_to_rome_and_pontiff_subject_to_exception' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon400p2_legitimate_impediment_allows_defined_substitute' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon400p3_vicar_may_use_proxy_and_prefect_is_not_bound' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon401p2_health_or_grave_cause_prompts_resignation_request' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon402p2_conference_secures_decent_retirement_with_diocesan_priority' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon403p1_auxiliary_appointment_responds_to_pastoral_need_and_bishop_request' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon403p2_serious_circumstances_condition_special_auxiliary_faculties' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon403p3_holy_see_coadjutor_appointment_carries_succession_right' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon403p3_holy_see_may_appoint_coadjutor_when_opportune' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon404p1_coadjutor_possession_requires_letters_consultors_and_record' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon404p2_auxiliary_possession_requires_letters_and_chancellor_record' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon404p3_complete_impediment_routes_letters_to_consultors' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon405p1_auxiliary_rights_and_obligations_follow_law_and_appointment_letters' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon405p2_coadjutor_and_special_auxiliary_assist_and_substitute' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon406p1_coadjutor_is_vicar_general_and_receives_special_mandate_matters' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon406p2_other_auxiliaries_receive_vicar_office_unless_letters_provide_otherwise' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon407p1_major_matters_require_mutual_consultation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon407p2_auxiliaries_are_preferred_for_major_pastoral_consultation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon407p3_auxiliary_service_requires_harmonious_cooperation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon408p1_required_episcopal_functions_are_performed_absent_just_impediment' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon408p2_competent_coadjutor_or_auxiliary_functions_not_habitually_reassigned' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon409p2_auxiliary_keeps_only_former_vicar_power_under_administrator' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon410_coadjutor_and_auxiliaries_reside_in_diocese_with_limited_vacation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon411_coadjutor_and_auxiliary_resignation_uses_canons_401_and_402p2' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon412_impeded_see_requires_canonical_cause_and_inability_even_to_write' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon413p1_interim_governance_list_is_ordered_communicated_renewed_and_secret' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon413p2_without_coadjutor_or_list_consultors_choose_priest' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon413p3_interim_governor_promptly_notifies_holy_see' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon414_interim_pastoral_governor_has_administrator_power_and_duties' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon415_penal_bar_to_bishop_function_is_referred_to_holy_see' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon418p1_actual_new_possession_vacates_old_see' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon418p1_fulfilled_transfer_observes_legal_deadline' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_actual_full_remuneration_preserves_entitlement' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_entitlement_is_full_office_remuneration' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon419_interim_governor_convokes_consultors_without_delay' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon420_vicar_or_prefect_designates_limited_pro_vicar_for_vacancy' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon421p2_missed_election_deadline_devolves_designation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon422_death_and_election_are_reported_to_apostolic_see' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon423p1_single_administrator_is_required_for_valid_election' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon423p2_finance_officer_cannot_concurrently_be_administrator' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon424_administrator_election_uses_canons_165_through_178' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon425p2_administrator_is_priest_outstanding_in_doctrine_and_prudence' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon425p3_invalid_candidate_conditions_cause_designation_and_null_acts' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon426_pre_administrator_governor_has_vicar_general_power' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon427p1_administrator_power_excludes_natural_and_legal_exceptions' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.canon429_administrator_resides_and_applies_mass_for_people' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.caretaker_preserves_vacant_diocese_and_avoids_prejudicial_acts' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.coadjutor_succession_requires_vacancy_and_possession' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.diocesan_administrator_election_has_eight_day_deadline' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.diocesan_bishop_observes_residence_obligation' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.diocesan_governance_uses_legislative_executive_and_judicial_power' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.diocesan_pastoral_function_has_ordinary_proper_immediate_power' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.document_interference_through_another_is_prohibited' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.innovation_in_vacant_see_is_prohibited' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.pontifical_functions_outside_diocese_require_permission' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.possession_is_effected_by_presentation_and_chapter_receipt' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.prejudicial_governor_act_in_vacant_see_is_prohibited' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.prolonged_illegitimate_absence_is_reported_to_apostolic_see' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.promoted_bishop_cannot_exercise_before_canonical_possession' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.see_vacancy_is_limited_to_listed_legal_causes' does not depend on any axioms
+'CanonLaw.Stage4.EpiscopalGovernance.vicar_acts_remain_effective_before_certain_notice' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.AbuseReportingDutyByCanon436p1i1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualAbuseReportByCanon436p1i1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualMetropolitanVisitationByCanon436p1i2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceAssignmentByCanon431p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceChangeByCanon431p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceFormationByCanon431p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualRegionalPersonalityErectionByCanon433p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualRegionalUnionByCanon433p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualVigilanceByCanon436p1i1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.AdministratorDesignationByCanon436p1i3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.AnnualConferenceMeetingByCanon453' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.AttendanceByCanon444p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipExcludedByAuthentic434And452' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryVoteByCanon454p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.BishopSuspendsSynodByCanon468p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CanonicalProvinceAt' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceAlternativeTerritoryByCanon448p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceDecree' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceDefaultTerritoryByCanon448p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceErectionReservationByCanon449p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceMeetingFacts' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceMemberStatusByCanon450' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceMembershipByCanon450p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceMembershipFacts' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceNatureByCanon447' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceOfficersAndPresidencyByCanon452p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceOfficersByCanon452' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceOperations' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferencePersonalityByCanon449p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferencePowerUnavailableByCanon434' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferencePresidencyByCanon452p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceReportByCanon456' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceReportingFacts' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceSecretariatFunctions' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceStatuteFacts' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceStatuteReviewByCanon451' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceStatutesByCanon451' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceTerritoryAndCouncilActs' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferenceVoteFacts' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConsultativeMembershipByCanon443p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConventionLeadershipRole' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CouncilActsAndDecreesByCanon446' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CouncilNoProxyByCanon444p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaActValidityByCanon474' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaAdministrationByCanon473p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaAppointmentByCanon470' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaCaseRoutingAndCoordination' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaCaseRoutingByCanon472' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaCompositionByCanon469' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaCompositionRuleByCanon469' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaModeratorDefaultByCanon473p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaOfficeDutyByCanon471' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaPastoralCoordinationByCanon473p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.CuriaPurposeByCanon469' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DecreeCompetenceByCanon455p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DecreeEffectByCanon455p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DecreeEffectByCanon455p4' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DecreeForceByCanon455p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DecreeValidityByCanon455p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeConferenceVoteByCanon454p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMemberByCanon443p1i3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeMembershipByCanon443p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DeliberativeVoteByCanon454p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanCuria' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynod' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodGovernance' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipants' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanSynodParticipation' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.DiocesanVicar' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.EcclesiasticalRegion' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.EpiscopalCouncilByCanon473p4' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.EpiscopalVicarScopeByCanon476' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.GeneralVicarNumberByCanon475p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.GuestInvitationByCanon443p6' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.HonorificTitleByCanon438' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ImpedimentNoticeByCanon444p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.InternationalConferenceConsultationByCanon459p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.InternationalProgramByCanon459p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.IpsoIureConferenceMemberByCanon450p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MeetingFrequencyByCanon453' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanAdministratorDesignationByCanon436p1i3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanAuthority' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanEnumeratedCompetenceByCanon436p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeByCanon435' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialFacultyByCanon436p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialPowersByCanon436p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSuffraganScope' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanVisitationByCanon436p1i2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.MultipleDioceseSynodByCanon461p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.NeighborConferenceCommunicationByCanon458i2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.NeighborRelationsByCanon459p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.NewPalliumByCanon437p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.NoOtherSuffraganGovernanceByCanon436p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.NotIpsoIureMemberByCanon450p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.OneSynodAcrossDiocesesByCanon461p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.OptionalTitularByCanon443p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.OtherRiteInviteeVoteByCanon450p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PalliumByCanon437p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PalliumRequestByCanon437p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PalliumTerritoryByCanon437p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilActsSentByCanon446' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilProcedure' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilPurposeByCanon445' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ParticularCouncilRules' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PermanentCouncilAgendaByCanon457' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PermanentCouncilDutyByCanon457' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PermanentCouncilFunctions' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PlenaryCompetenceByCanon441' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PlenaryConvocationByCanon441' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PlenaryCouncilByCanon439' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PlenaryCouncilByCanon439p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.PresbytersAndFaithfulByCanon443p4' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAndMetropolitan' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentByCanon431p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityByCanon432p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeByCanon431p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeKind' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceCouncilAuthorityByCanon432p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationByCanon431p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationDutyByCanon431p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceMetropolitanAuthorityByCanon432p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincePersonalityByCanon432p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceScope' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialBodiesByCanon443p5' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialCompetenceByCanon442p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialConvocationByCanon442p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialCouncilByCanon439p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialCouncilByCanon440p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialCouncilConveningByCanon440' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincialPresidencyByCanon442p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProxyByCanon444p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingLimitsByCanon434' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPastoralFunctionsDutyByCanon434' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPastoralFunctionsFulfilledByCanon434' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPersonalityByCanon433p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionByCanon433p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.ReportingAfterPlenaryByCanon456' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SecretariatNeighborTransmissionByCanon458i2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SecretariatRecordsByCanon458i1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SpecialConferenceMembershipByCanon450p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SpecialRegionalConferencePowerByCanon434' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.StatuteArchitectureByCanon451' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.StatuteDefinedOtherRiteVoteByCanon450p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.StatuteVoteByCanon454p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SuffraganVigilanceByCanon436p1i1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodCelebrationByCanon461p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodConvocationByCanon462p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodDefinitionByCanon460' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodDelegatedPresidencyByCanon462p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodDiscussionByCanon465' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodForanePresbyterSelectionByCanon463p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodFreeDiscussionByCanon465' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodInterruptionByCanon468p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodLayMemberSelectionByCanon463p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodLegislatorByCanon466' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodMandatoryAttendanceByCanon463' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodNatureByCanon460' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodNoProxyByCanon464' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodObserversByCanon463p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherMembersByCanon463p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodOtherRequiredMembersByCanon463p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodParticipantSelectionRulesByCanon463p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodReligiousSuperiorSelectionByCanon463p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodRequiredParticipantsByCanon463p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodSuspensionByCanon468' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.SynodTransmissionByCanon467' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VacancyBarsCouncilByCanon440p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarAppointmentByCanon477p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarCessationByCanon481p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarFacultiesByCanon479p3' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarGeneralPowerByCanon475' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarGeneralSupplement' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarIncompatibilityByCanon478p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarQualificationByCanon478p1' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarReplacementByCanon477p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarReportingAndConformityByCanon480' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarReportingByCanon480' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarReportingByCanon480Facts' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.VicarSuspensionByCanon481p2' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.adopted_neighbor_documents_are_communicated' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.annual_plenary_minimum_and_statutory_procedure' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.auxiliary_or_titular_member_does_not_gain_statute_deliberative_vote' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.bishop_convokes_synod_when_pastoral_circumstances_suggest' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon431p2_particular_churches_in_province_territory_are_assigned_to_it' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon432p1_province_authority_belongs_to_council_and_metropolitan_under_law' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon433p1_see_can_unite_neighboring_provinces_into_proposed_region' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon433p2_region_may_be_erected_as_juridic_person' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon434_regional_meeting_has_no_conference_power_without_grant' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon435_metropolitan_office_is_attached_to_pontiff_approved_or_determined_see' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p1_lists_limited_metropolitan_competences_in_suffragan_dioceses' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p1i3_metropolitan_designates_administrator_in_statutory_fallback_cases' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p2_special_metropolitan_power_is_set_by_particular_law' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon437p1_pallium_request_deadline_and_significance' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon437p2_pallium_use_is_confined_to_own_province_even_with_assent' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon437p3_transfer_to_new_metropolitan_see_requires_new_pallium' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon439p1_plenary_council_requires_conference_judgment_and_see_approval' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon439p2_national_boundary_province_uses_plenary_council_norm' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon440_provincial_council_follows_majority_bishops_judgment' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon441_conference_controls_plenary_convocation_place_president_and_agenda' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon442p1_metropolitan_controls_provincial_council_convocation_and_procedure' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon442p2_impeded_metropolitan_is_replaced_by_elected_suffragan_president' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1_three_bishop_classes_are_called_with_deliberative_vote' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1i1_diocesan_bishops_are_deliberative_members' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1i2_coadjutor_and_auxiliary_bishops_are_deliberative_members' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p1i3_special_function_titular_bishops_are_deliberative_members' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p2_resident_titular_bishop_may_be_called_with_deliberative_vote' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p3_designated_officials_and_superiors_have_consultative_vote' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p4_presbyters_and_faithful_are_consultative_and_capped_at_half' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p5_provincial_church_bodies_send_two_collegially_chosen_consultative_representatives' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon443p6_guests_may_be_invited_when_competent_judgment_finds_it_expedient' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon444p1_called_members_attend_unless_impeded_and_notify_president' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon444p1_impediment_is_reported_to_council_president' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon444p2_impeded_deliberative_member_proxy_has_only_consultative_vote' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon446_particular_council_sends_acts_and_waits_for_review_before_decrees' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon447_conference_is_permanent_group_jointly_serving_territorial_faithful' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon448p1_conference_generally_includes_all_national_particular_church_heads' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon448p2_see_may_establish_conference_scope_after_hearing_bishops' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon449p1_supreme_authority_alone_changes_conference_after_hearing_bishops' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon451_reviewed_statutes_provide_the_required_conference_organs' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon452p1_conference_elects_officers_by_statutes' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon452p2_president_or_impediment_replacement_presides_over_both_organs' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon454p1_auxiliary_without_listed_status_has_no_automatic_vote' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon455p2_force_requires_valid_vote_recognition_and_promulgation' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon455p2_missing_promulgation_blocks_force' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon455p2_missing_recognition_blocks_force' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon455p3_conference_determines_decree_promulgation_and_effective_time' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon455p4_without_delegated_competence_bishops_retain_power_and_unanimity_is_needed' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon459p1_conferences_foster_relations_for_shared_good' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon460_diocesan_synod_is_selected_assistance_for_whole_community' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon461p2_bishop_with_multiple_trusts_may_convocate_one_synod' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon462p2_bishop_presides_but_may_delegate_individual_sessions' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_forane_presbyter_selection_uses_local_souls_pastors' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_lay_member_selection_uses_council_or_bishop_route' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_member_selection_obeys_source_criteria' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_religious_superior_selection_number_and_method_are_set_by_bishop' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1_required_members_owe_participation' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i1_coadjutor_and_auxiliary_bishops_are_called' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i2_general_episcopal_and_judicial_vicars_are_called' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i3_cathedral_canons_are_called' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i4_presbyteral_council_members_are_called' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i6_major_seminary_rector_is_called' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p1i7_forane_vicars_are_called' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p2_bishop_may_call_other_clerics_consecrated_or_lay_faithful' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon463p3_non_catholic_observers_require_bishops_judgment_of_opportunity' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon468p1_bishop_may_suspend_or_dissolve_synod_by_prudent_judgment' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon469_curia_assists_bishop_in_governance_pastoral_administration_and_judicial_power' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon470_diocesan_bishop_appoints_curial_officeholders' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon471_curial_officeholders_promise_fidelity_and_observe_defined_secrecy' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon472_judicial_and_administrative_curial_matters_follow_distinct_books' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon473p1_diocesan_bishop_coordinates_business_for_people_of_god' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon473p2_bishop_coordinates_vicars_and_priest_moderator_curia' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon473p3_vicar_general_is_moderator_unless_local_circumstances_counsel_otherwise' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon473p4_bishop_may_create_council_of_general_and_episcopal_vicars' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon475p2_one_vicar_general_is_default_with_pastoral_exceptions' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon477p2_bishop_may_replace_absent_or_impeded_vicar' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon478p2_penitentiary_or_close_relative_cannot_receive_incompatible_vicar_office' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon479p3_habitual_faculties_and_rescripts_pass_to_vicar_within_competence' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon480_vicars_report_major_affairs_and_never_act_against_bishop_mind' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon481p1_canon406409_exception_blocks_vacancy_trigger' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.completed_plenary_triggers_report_and_decree_transmission' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.conference_general_decree_valid_adoption_requires_plenary_two_thirds_vote' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.conference_general_decrees_need_universal_authorization_or_special_mandate' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.conference_membership_includes_diocesan_equivalent_and_coadjutor_ordinaries' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.diocesan_and_coadjutor_bishops_have_deliberative_vote' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.diocesan_bishop_may_appoint_and_remove_vicar' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.diocesan_synod_members_consult_but_bishop_alone_legislates' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.entrusted_secretariat_records_are_circulated' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.episcopal_vicar_scope_is_bishop_determined_part_or_subject' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.impeded_synod_member_cannot_send_proxy' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.international_conference_program_hears_apostolic_see' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.invited_other_rite_ordinary_has_consultative_vote_unless_statutes_provide' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.juridic_effect_curia_act_requires_signature_and_notification' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.legitimate_conference_erection_confers_personality_by_law' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.mandatory_synod_member_attends_unless_legitimately_impeded' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.metropolitan_has_no_unspecified_governance_over_suffragan_dioceses' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.metropolitan_reports_abuses_and_safeguards_discipline' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.metropolitan_visits_only_after_approved_cause_and_neglect' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.other_titular_or_legate_is_not_member_by_law' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.particular_council_addresses_pastoral_needs' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.patriarchal_or_primate_title_alone_does_not_grant_governance' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.permanent_council_prepares_agenda_and_executes_plenary_decisions' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.plenary_meetings_are_held_at_least_annually' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.province_changes_are_reserved_to_supreme_authority_after_hearing' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.province_personality_is_acquired_ipso_iure' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.provincial_council_convocation_requires_majority_suffragan_consent' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.special_function_is_required_for_other_titular_membership' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.synod_members_have_free_discussion_of_questions' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.synodal_texts_are_sent_to_metropolitan_and_conference' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.temporary_governor_cannot_convocate_diocesan_synod' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.territorial_diocesan_or_equivalent_status_yields_membership_by_law' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.vacancy_or_impediment_interrupts_diocesan_synod' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.vacant_metropolitan_see_bars_provincial_council_convocation' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.vicar_general_has_ordinary_executive_power_over_whole_diocese' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.vicar_power_ends_with_expiry_removal_or_resignation' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.vicar_power_suspends_with_bishops_function' does not depend on any axioms
+'CanonLaw.Stage4.RegionalAndDiocesanCouncils.vicar_qualification_requires_priesthood_age_learning_and_reputation' does not depend on any axioms
