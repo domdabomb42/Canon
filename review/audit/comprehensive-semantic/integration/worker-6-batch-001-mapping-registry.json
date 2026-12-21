@@ -1,0 +1,1429 @@
+{
+  "version": "worker6-batch001-owner-mapping-v1",
+  "source_batch_commit": "70777bf467eb5344302e0bd5a8e2a3918bad54e2",
+  "owner_remediation_commits": [
+    "fad22fcbd3558bb0281404858fe6292a9c907e55",
+    "7eeec92c394b4b66a20512d248451f476bda51fd"
+  ],
+  "source_artifacts": [
+    {
+      "path": "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-mapping-proposal.json",
+      "sha256": "25efad1d454040d6ce794f43cdc8668f7e9e594ac96b46c8e5601fedee3a43fb"
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-mapping-delta.json",
+      "sha256": "98e5e7aeefd8fcf6eea4bf29a555d1b8fbef31457b3c08afb3cc44bb59fa4bc3"
+    }
+  ],
+  "independent_rereview": null,
+  "status": "owner_side_mapping_proposal; central source-span and translation remediation remain separate",
+  "primary_credit": 0,
+  "unique_provisions": 45,
+  "entries": [
+    {
+      "stable_id": "CIC:1562:p1@archive-7eb4bdf06c28",
+      "canon": 1562,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessTruthReminderByCanon1562p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessTruthReminderByCanon1562p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "truthReminderRequiredByCanon1562p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.truthReminderRequiredByCanon1562p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "truthReminderCompliesByCanon1562p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.truthReminderCompliesByCanon1562p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1562p1_actual_examination_requires_truth_reminder",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1562p1_actual_examination_requires_truth_reminder",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1562:p2@archive-7eb4bdf06c28",
+      "canon": 1562,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessOathReviewByCanon1562p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessOathReviewByCanon1562p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "oathProcedureCompliesByCanon1562p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.oathProcedureCompliesByCanon1562p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1562p2_refusing_witness_must_be_heard_without_oath",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1562p2_refusing_witness_must_be_heard_without_oath",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1563:main@archive-7eb4bdf06c28",
+      "canon": 1563,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "WitnessInquiryReviewByCanon1563",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.WitnessInquiryReviewByCanon1563",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessInquiryCompliesByCanon1563",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessInquiryCompliesByCanon1563",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1563_specific_case_questions_require_sources_and_precise_time",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1563_specific_case_questions_require_sources_and_precise_time",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1564:main@archive-7eb4bdf06c28",
+      "canon": 1564,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessQuestionFormByCanon1564",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessQuestionFormByCanon1564",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "witnessQuestionCompliesByCanon1564",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.witnessQuestionCompliesByCanon1564",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1564_question_requires_nondeceptive_nonoffensive_relevant_form",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1564_question_requires_nondeceptive_nonoffensive_relevant_form",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1566:main@archive-7eb4bdf06c28",
+      "canon": 1566,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "OralWitnessTestimonyReviewByCanon1566",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.OralWitnessTestimonyReviewByCanon1566",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "notesConsultationAvailableByCanon1566",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.notesConsultationAvailableByCanon1566",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "oralWitnessTestimonyCompliesByCanon1566",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.oralWitnessTestimonyCompliesByCanon1566",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1566_oral_testimony_and_brought_notes_exception",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1566_oral_testimony_and_brought_notes_exception",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1567:p1@archive-7eb4bdf06c28",
+      "canon": 1567,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessResponseRecordByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessResponseRecordByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "notaryResponseRecordRequiredByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.notaryResponseRecordRequiredByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "notaryResponseRecordCompliesByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.notaryResponseRecordCompliesByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "completedTapeRecordingRouteByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.completedTapeRecordingRouteByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p1_directly_relevant_response_requires_exact_notary_record_with_tape_exception",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p1_directly_relevant_response_requires_exact_notary_record_with_tape_exception",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1567:p2@archive-7eb4bdf06c28",
+      "canon": 1567,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "TapeRecordingReviewByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.TapeRecordingReviewByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "completedTapeRecordingRouteByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.completedTapeRecordingRouteByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p2_admitted_recording_requires_later_transcription_and_possible_signature",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p2_admitted_recording_requires_later_transcription_and_possible_signature",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p2_permission_is_conditional_on_later_writing_and_possible_signature",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p2_permission_is_conditional_on_later_writing_and_possible_signature",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "actualTapeRecordingUseCompliesByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.actualTapeRecordingUseCompliesByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p2_actual_recording_use_requires_completed_admitted_route",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p2_actual_recording_use_requires_completed_admitted_route",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1568:main@archive-7eb4bdf06c28",
+      "canon": 1568,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "TestimonyMinuteReviewByCanon1568",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.TestimonyMinuteReviewByCanon1568",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "testimonyMinuteCompliesByCanon1568",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.testimonyMinuteCompliesByCanon1568",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1568_notary_records_examination_acts_and_four_contents",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1568_notary_records_examination_acts_and_four_contents",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1569:p1@archive-7eb4bdf06c28",
+      "canon": 1569,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "DepositionReviewByCanon1569p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.DepositionReviewByCanon1569p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "depositionReviewCompliesByCanon1569p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.depositionReviewCompliesByCanon1569p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1569p1_review_requires_read_or_play_and_all_revision_opportunities",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1569p1_review_requires_read_or_play_and_all_revision_opportunities",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1569:p2@archive-7eb4bdf06c28",
+      "canon": 1569,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessSignatureStatusByCanon1473",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessSignatureStatusByCanon1473",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "DepositionSignaturesByCanon1569p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.DepositionSignaturesByCanon1569p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "witnessSignatureCompliesByCanon1473",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.witnessSignatureCompliesByCanon1473",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "depositionSignaturesComplyByCanon1569p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.depositionSignaturesComplyByCanon1569p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1569p2_completed_examination_requires_signatures_or_witness_exception",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1569p2_completed_examination_requires_signatures_or_witness_exception",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1569p2_inability_or_unwillingness_requires_1473_notation_and_attestation",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1569p2_inability_or_unwillingness_requires_1473_notation_and_attestation",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1570:main@archive-7eb4bdf06c28",
+      "canon": 1570,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "WitnessRecallOriginByCanon1570",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.WitnessRecallOriginByCanon1570",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "WitnessRecallReviewByCanon1570",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.WitnessRecallReviewByCanon1570",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessRecallAvailableByCanon1570",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessRecallAvailableByCanon1570",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1570_recall_gate_excludes_both_collusion_and_corruption",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1570_recall_gate_excludes_both_collusion_and_corruption",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1571:main@archive-7eb4bdf06c28",
+      "canon": 1571,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "WitnessReimbursementReviewByCanon1571",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.WitnessReimbursementReviewByCanon1571",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessExpenseReimbursementRequiredByCanon1571",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessExpenseReimbursementRequiredByCanon1571",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessProfitReimbursementRequiredByCanon1571",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessProfitReimbursementRequiredByCanon1571",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessReimbursementCompliesByCanon1571",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessReimbursementCompliesByCanon1571",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1571_both_testimony_linked_losses_reimbursed_as_equitably_assessed",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1571_both_testimony_linked_losses_reimbursed_as_equitably_assessed",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:main@archive-7eb4bdf06c28",
+      "canon": 1572,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityReviewCompliesByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityReviewCompliesByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityLettersComplyByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityLettersComplyByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:maini1@archive-7eb4bdf06c28",
+      "canon": 1572,
+      "clause": "maini1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityConditionCompliesByCanon1572i1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityConditionCompliesByCanon1572i1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i1_evaluation_requires_condition_and_honesty",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i1_evaluation_requires_condition_and_honesty",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:maini2@archive-7eb4bdf06c28",
+      "canon": 1572,
+      "clause": "maini2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityKnowledgeCompliesByCanon1572i2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityKnowledgeCompliesByCanon1572i2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i2_evaluation_requires_knowledge_source_distinctions",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i2_evaluation_requires_knowledge_source_distinctions",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:maini3@archive-7eb4bdf06c28",
+      "canon": 1572,
+      "clause": "maini3",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityConsistencyCompliesByCanon1572i3",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityConsistencyCompliesByCanon1572i3",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i3_evaluation_requires_consistency_or_variability_review",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i3_evaluation_requires_consistency_or_variability_review",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:maini4@archive-7eb4bdf06c28",
+      "canon": 1572,
+      "clause": "maini4",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityCorroborationCompliesByCanon1572i4",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityCorroborationCompliesByCanon1572i4",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i4_evaluation_requires_cowitness_and_other_proof_review",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i4_evaluation_requires_cowitness_and_other_proof_review",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1573:main@archive-7eb4bdf06c28",
+      "canon": 1573,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "singleWitnessFullProofAvailableByCanon1573",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.singleWitnessFullProofAvailableByCanon1573",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1573_full_proof_gate_includes_separate_circumstances_route",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1573_full_proof_gate_includes_separate_circumstances_route",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1575:main@archive-7eb4bdf06c28",
+      "canon": 1575,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "ExpertSelectionRouteByCanon1575",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertSelectionRouteByCanon1575",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "ExpertSelectionReviewByCanon1575",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertSelectionReviewByCanon1575",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertSelectionCompliesByCanon1575",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertSelectionCompliesByCanon1575",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1575_expert_selection_retains_appointment_and_existing_report_routes",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1575_expert_selection_retains_appointment_and_existing_report_routes",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1576:main@archive-7eb4bdf06c28",
+      "canon": 1576,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "ExpertExclusionReviewByCanon1576",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ExpertExclusionReviewByCanon1576",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertExclusionRequiredByCanon1576",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertExclusionRequiredByCanon1576",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertObjectionAvailableByCanon1576",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertObjectionAvailableByCanon1576",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertExclusionCompliesByCanon1576",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertExclusionCompliesByCanon1576",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1576_exclusion_and_objection_have_same_reviewed_witness_grounds",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1576_exclusion_and_objection_have_same_reviewed_witness_grounds",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1577:p1@archive-7eb4bdf06c28",
+      "canon": 1577,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "ExpertMandateReviewByCanon1577",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertMandateReviewByCanon1577",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertTaskDecreeCompliesByCanon1577p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertTaskDecreeCompliesByCanon1577p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1577p1_task_decree_requires_considering_submissions_when_made",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1577p1_task_decree_requires_considering_submissions_when_made",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1577:p2@archive-7eb4bdf06c28",
+      "canon": 1577,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "ExpertMandateReviewByCanon1577",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertMandateReviewByCanon1577",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertMaterialsComplyByCanon1577p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertMaterialsComplyByCanon1577p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1577p2_appointed_expert_requires_acts_and_needed_aids",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1577p2_appointed_expert_requires_acts_and_needed_aids",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1577:p3@archive-7eb4bdf06c28",
+      "canon": 1577,
+      "clause": "p3",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "ExpertMandateReviewByCanon1577",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertMandateReviewByCanon1577",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertDeadlineCompliesByCanon1577p3",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertDeadlineCompliesByCanon1577p3",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1577p3_deadlines_follow_hearing_the_expert",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1577p3_deadlines_follow_hearing_the_expert",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1578:p1@archive-7eb4bdf06c28",
+      "canon": 1578,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "ExpertReportFormByCanon1578p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertReportFormByCanon1578p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "ExpertReportFormReviewByCanon1578p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertReportFormReviewByCanon1578p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertReportFormCompliesByCanon1578p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertReportFormCompliesByCanon1578p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1578p1_joint_report_needs_judicial_order_each_signature_and_noted_differences",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1578p1_joint_report_needs_judicial_order_each_signature_and_noted_differences",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1578:p2@archive-7eb4bdf06c28",
+      "canon": 1578,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "ExpertReportContentsByCanon1578p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertReportContentsByCanon1578p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertReportContentsComplyByCanon1578p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertReportContentsComplyByCanon1578p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1578p2_report_requires_identity_method_and_conclusion_arguments",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1578p2_report_requires_identity_method_and_conclusion_arguments",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1578:p3@archive-7eb4bdf06c28",
+      "canon": 1578,
+      "clause": "p3",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "ExpertClarificationReviewByCanon1578p3",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ExpertClarificationReviewByCanon1578p3",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertClarificationSummonsAvailableByCanon1578p3",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertClarificationSummonsAvailableByCanon1578p3",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1578p3_availability_does_not_require_actual_summons",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1578p3_availability_does_not_require_actual_summons",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1579:p1@archive-7eb4bdf06c28",
+      "canon": 1579,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "ExpertConclusionReviewByCanon1579",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertConclusionReviewByCanon1579",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertConclusionsComplyByCanon1579p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertConclusionsComplyByCanon1579p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1579p1_expert_conclusions_and_other_circumstances_both_weighed",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1579p1_expert_conclusions_and_other_circumstances_both_weighed",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1579:p2@archive-7eb4bdf06c28",
+      "canon": 1579,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "ExpertConclusionReviewByCanon1579",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertConclusionReviewByCanon1579",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertDecisionReasonsComplyByCanon1579p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertDecisionReasonsComplyByCanon1579p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1579p2_decision_reasons_express_arguments_for_acceptance_or_rejection",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1579p2_decision_reasons_express_arguments_for_acceptance_or_rejection",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1580:main@archive-7eb4bdf06c28",
+      "canon": 1580,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "ExpertCompensationReviewByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ExpertCompensationReviewByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertCompensationRequiredByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertCompensationRequiredByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertCompensationCompliesByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertCompensationCompliesByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1580_equitable_determination_and_payment_are_both_required",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1580_equitable_determination_and_payment_are_both_required",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1581:p1@archive-7eb4bdf06c28",
+      "canon": 1581,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "PrivateExpertDesignationByCanon1581p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.PrivateExpertDesignationByCanon1581p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "privateExpertDesignationAvailableByCanon1581p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.privateExpertDesignationAvailableByCanon1581p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "privateExpertApprovalRequiredByCanon1581p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.privateExpertApprovalRequiredByCanon1581p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "approvedPrivateExpertByCanon1581p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.approvedPrivateExpertByCanon1581p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1581p1_designating_right_and_approval_are_distinct",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1581p1_designating_right_and_approval_are_distinct",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1581:p2@archive-7eb4bdf06c28",
+      "canon": 1581,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "PrivateExpertParticipationReviewByCanon1581p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.PrivateExpertParticipationReviewByCanon1581p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "privateExpertInspectionAvailableByCanon1581p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.privateExpertInspectionAvailableByCanon1581p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "privateExpertAttendanceAvailableByCanon1581p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.privateExpertAttendanceAvailableByCanon1581p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "privateExpertOwnReportAvailableByCanon1581p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.privateExpertOwnReportAvailableByCanon1581p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1581p2_own_report_is_independent_of_inspection_and_attendance_admission",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1581p2_own_report_is_independent_of_inspection_and_attendance_admission",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1582:main@archive-7eb4bdf06c28",
+      "canon": 1582,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "JudicialInspectionKindByCanon1582",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.JudicialInspectionKindByCanon1582",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "JudicialInspectionReviewByCanon1582",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.JudicialInspectionReviewByCanon1582",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "judicialInspectionOrderRequiredByCanon1582",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.judicialInspectionOrderRequiredByCanon1582",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "judicialInspectionOrderCompliesByCanon1582",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.judicialInspectionOrderCompliesByCanon1582",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1582_opportune_inspection_requires_hearing_and_descriptive_decree",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1582_opportune_inspection_requires_hearing_and_descriptive_decree",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1583:main@archive-7eb4bdf06c28",
+      "canon": 1583,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "JudicialInspectionRecordReviewByCanon1583",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.JudicialInspectionRecordReviewByCanon1583",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "judicialInspectionRecordRequiredByCanon1583",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.judicialInspectionRecordRequiredByCanon1583",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "judicialInspectionRecordCompliesByCanon1583",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.judicialInspectionRecordCompliesByCanon1583",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1583_record_duty_arises_at_completion_independent_of_drafting",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1583_record_duty_arises_at_completion_independent_of_drafting",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1585:main@archive-7eb4bdf06c28",
+      "canon": 1585,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "LegalPresumptionReviewByCanon1585",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.LegalPresumptionReviewByCanon1585",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "legalPresumptionShiftsBurdenByCanon1585",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.legalPresumptionShiftsBurdenByCanon1585",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "freedFromProofBurdenByCanon1585",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.freedFromProofBurdenByCanon1585",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "receivingProofBurdenByCanon1585",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.receivingProofBurdenByCanon1585",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1585_legal_favourable_presumption_shifts_proof_to_opponent",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1585_legal_favourable_presumption_shifts_proof_to_opponent",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1586:main@archive-7eb4bdf06c28",
+      "canon": 1586,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "humanPresumptionAvailableByCanon1586",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.humanPresumptionAvailableByCanon1586",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1586_nonstatutory_presumption_requires_certain_determinate_direct_connection",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1586_nonstatutory_presumption_requires_certain_determinate_direct_connection",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1587:main@archive-7eb4bdf06c28",
+      "canon": 1587,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "IncidentalCauseReviewByCanon1587",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalCauseReviewByCanon1587",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalCauseClassifiedByCanon1587",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalCauseClassifiedByCanon1587",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1587_incidental_classification_is_independent_of_libellus_omission",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1587_incidental_classification_is_independent_of_libellus_omission",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1588:main@archive-7eb4bdf06c28",
+      "canon": 1588,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "IncidentalSubmissionModeByCanon1588",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalSubmissionModeByCanon1588",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "IncidentalPetitionReviewByCanon1588",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalPetitionReviewByCanon1588",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPetitionCompliesByCanon1588",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPetitionCompliesByCanon1588",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1588_incidental_petition_requires_written_or_oral_submission",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1588_incidental_petition_requires_written_or_oral_submission",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1589:p1@archive-7eb4bdf06c28",
+      "canon": 1589,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "IncidentalDispositionByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalDispositionByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "IncidentalPreliminaryReviewByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalPreliminaryReviewByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalHearingRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalHearingRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPromptDecisionRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPromptDecisionRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalDispositionFromReviewedFindingsByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalDispositionFromReviewedFindingsByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalDispositionRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalDispositionRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPreliminaryDecisionCompliesByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPreliminaryDecisionCompliesByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1589p1_receipt_requires_hearing_and_disposition_requires_prior_hearing",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1589p1_receipt_requires_hearing_and_disposition_requires_prior_hearing",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1589:p2@archive-7eb4bdf06c28",
+      "canon": 1589,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "DeferredIncidentalIssueReviewByCanon1589p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.DeferredIncidentalIssueReviewByCanon1589p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "deferredIncidentalDecreeRequiredByCanon1589p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.deferredIncidentalDecreeRequiredByCanon1589p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "deferredIncidentalDecreeCompliesByCanon1589p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.deferredIncidentalDecreeCompliesByCanon1589p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1589p2_deferred_issue_requires_decree_directing_consideration_with_main_cause",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1589p2_deferred_issue_requires_decree_directing_consideration_with_main_cause",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1590:p1@archive-7eb4bdf06c28",
+      "canon": 1590,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "IncidentalSentenceProcessReviewByCanon1590p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalSentenceProcessReviewByCanon1590p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "oralIncidentalProcessRequiredByCanon1590p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.oralIncidentalProcessRequiredByCanon1590p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "oralIncidentalProcessCompliesByCanon1590p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.oralIncidentalProcessCompliesByCanon1590p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1590p1_sentence_route_requires_oral_process_absent_gravity_exception",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1590p1_sentence_route_requires_oral_process_absent_gravity_exception",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1590:p2@archive-7eb4bdf06c28",
+      "canon": 1590,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "IncidentalDelegatorByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.IncidentalDelegatorByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "IncidentalDecreeDelegationReviewByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.IncidentalDecreeDelegationReviewByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "incidentalDecreeDelegationAvailableByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.incidentalDecreeDelegationAvailableByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1590p2_delegation_recipient_is_auditor_or_president",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1590p2_delegation_recipient_is_auditor_or_president",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1590p2_delegation_available_to_tribunal_for_decree_route",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1590p2_delegation_available_to_tribunal_for_decree_route",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1591:main@archive-7eb4bdf06c28",
+      "canon": 1591,
+      "clause": "main",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "InterlocutoryChangeDecisionByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeDecisionByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "InterlocutoryChangeActionByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeActionByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "InterlocutoryChangeActorByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeActorByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "InterlocutoryChangeOriginByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeOriginByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "InterlocutoryChangeReviewByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeReviewByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "interlocutoryChangeAvailableByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.interlocutoryChangeAvailableByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1591_interlocutory_change_requires_qualified_actor_origin_and_prior_hearing",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1591_interlocutory_change_requires_qualified_actor_origin_and_prior_hearing",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1592:p1@archive-7eb4bdf06c28",
+      "canon": 1592,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "RespondentAbsenceReviewByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.RespondentAbsenceReviewByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "absenceDeclarationRequiredByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.absenceDeclarationRequiredByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "absenceDeclarationCompliesByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.absenceDeclarationCompliesByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1592p1_qualified_absence_requires_declaration_and_continuation_order",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1592p1_qualified_absence_requires_declaration_and_continuation_order",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "ScopedAbsenceDecreeReviewByCanon1592",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ScopedAbsenceDecreeReviewByCanon1592",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "absenceDeclarationSourceConditionsByCanon1592",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.absenceDeclarationSourceConditionsByCanon1592",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1592_linked_absence_declaration_retains_p2_citation_prerequisite",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1592_linked_absence_declaration_retains_p2_citation_prerequisite",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1592:p2@archive-7eb4bdf06c28",
+      "canon": 1592,
+      "clause": "p2",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "declarations": [
+        {
+          "name": "AbsenceDecreeCitationReviewByCanon1592p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.AbsenceDecreeCitationReviewByCanon1592p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "absenceDecreeCitationPrerequisiteByCanon1592p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.absenceDecreeCitationPrerequisiteByCanon1592p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "ScopedAbsenceDecreeReviewByCanon1592",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ScopedAbsenceDecreeReviewByCanon1592",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "absenceDeclarationSourceConditionsByCanon1592",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.absenceDeclarationSourceConditionsByCanon1592",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1592_linked_absence_declaration_retains_p2_citation_prerequisite",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1592_linked_absence_declaration_retains_p2_citation_prerequisite",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1593:p1@archive-7eb4bdf06c28",
+      "canon": 1593,
+      "clause": "p1",
+      "source_sha256_prefix": "7eb4bdf06c28",
+      "module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "declarations": [
+        {
+          "name": "LateProofReviewByCanon1600",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.LateProofReviewByCanon1600",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateProofGateSatisfiedByCanon1600",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateProofGateSatisfiedByCanon1600",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "LateRespondentReviewByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.LateRespondentReviewByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateResponseScopeByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateResponseScopeByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentConclusionsAvailableByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentConclusionsAvailableByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentProofAvailableByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentProofAvailableByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentProofAdmissionCompliesByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentProofAdmissionCompliesByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentDelayGuardCompliesByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentDelayGuardCompliesByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1593p1_late_response_preserves_conclusions_and_qualified_proof",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1593p1_late_response_preserves_conclusions_and_qualified_proof",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1593p1_actual_late_proof_admission_requires_positive_canon1600_review",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1593p1_actual_late_proof_admission_requires_positive_canon1600_review",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "primary_credit": 0
+    }
+  ]
+}

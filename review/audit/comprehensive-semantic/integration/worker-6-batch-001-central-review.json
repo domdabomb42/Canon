@@ -1,0 +1,78 @@
+{
+  "worker": 6,
+  "batch": 1,
+  "submission_commit": "70777bf467eb5344302e0bd5a8e2a3918bad54e2",
+  "owner_remediation_commits": [
+    "fad22fcbd3558bb0281404858fe6292a9c907e55",
+    "7eeec92c394b4b66a20512d248451f476bda51fd"
+  ],
+  "independent_review": {
+    "reviewer_worker": 2,
+    "initial_review_sha256": "9e8e9a258c640da161670186c9b3eae5a8331665e72c1bbd219e218ca5a69de5",
+    "followup_review_sha256": "9f095370bde1957eee3d373f527a2f1ab1b7edcab5298f572cef4844d68846a3",
+    "followup_disposition": "no remaining concrete Category 3 objection in revised source-relative scope"
+  },
+  "assignment_and_credit": {
+    "original_batch_provisions": 50,
+    "primary_assessment_credit_added": 0,
+    "original_receipts_or_grades_modified": false,
+    "owner_category3_issue_entries_verified": 47,
+    "unique_category3_provisions_remediated": 40,
+    "owner_category3_followup_entries": 7,
+    "mapping_rows_integrated": 45,
+    "associated_mapping_only_rows": 5
+  },
+  "central_verification": {
+    "commands": [
+      "lake -Kjobs=1 build CanonLaw.BookVII.Parallel.Agent2",
+      "lake env lean -j 1 review/audit/comprehensive-semantic/worker-3/SupplementalW6Batch001.lean",
+      "lake env lean -j 1 review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-proof-inspection.lean",
+      "python tools/build_worker6_b001_mapping_registry.py",
+      "python tools/stage4_book7_coverage.py",
+      "python -m unittest discover -s tests -p test_stage4_book7_worker6_owner_mappings.py -v"
+    ],
+    "lake_build_exit": 0,
+    "lake_build_jobs": 113,
+    "fixture_exit": 0,
+    "fixture_examples": 268,
+    "fixture_failures": 0,
+    "fixture_warnings": 1,
+    "proof_inspection_exit": 0,
+    "proof_declarations": 183,
+    "axiom_free_declarations": 176,
+    "propext_only_declarations": 7,
+    "other_axioms": 0,
+    "mapping_regression_tests_exit": 0,
+    "mapping_regression_tests": 3,
+    "evidence_directory": "review/audit/comprehensive-semantic/integration/worker-6-b001-central-verification",
+    "log_sha256": {
+      "lake-build.log": "e8c40aa641a26ee5927f1a7e434cfa075f1490bda827c31dcb2ee2fcd7018c9",
+      "regression-fixture.log": "ac74ec87fa03b2a019a1b6757a3643d4ddf3984d5f72cef58f3d450a028443de",
+      "proof-inspection.log": "94bb146b00458b092ff98c8adf01e99b419b259991b37da1d51438f2cfa8cd85"
+    }
+  },
+  "source_and_translation_dispositions": {
+    "canon1572_item3": {
+      "status": "source_overlap_corrected_and_regenerated",
+      "span": [53892, 53980],
+      "sha256": "1f8e293dc7bae3a68b35183a3a67788eb9c56d3e0adedd6835dd57a3239928eb"
+    },
+    "canon1572_item4": {
+      "status": "independent_disjoint_source_span_regenerated",
+      "span": [53981, 54066],
+      "sha256": "effb50eb8c53105fd33a0034b00835e73619d4a458ddc41128c813ae56ab199e"
+    },
+    "canon1575": {
+      "status": "open_category2_translation_scope_discrepancy",
+      "registry": "review/audit/comprehensive-semantic/integration/worker-6-batch-001-translation-dispositions.json",
+      "effect": "Exact Latin and English witnesses are preserved; no replacement translation or universal consultation rule is asserted. Qualified translation/canonical review remains outstanding."
+    }
+  },
+  "acceptance": {
+    "owner_category3_remediation": "integrated_and_centrally_verified",
+    "batch_semantic_completion": false,
+    "remaining_blocker": "CIC:1575:main Category 2 translation-scope discrepancy is explicitly open; primary receipt/grade remains unchanged and the batch receives no additional primary credit.",
+    "law_in_force_or_qualified_interpretation_claim": false,
+    "coverage_warning": "Generated mapping completeness and kernel proofs certify model-to-source links and proofs only within recorded witnesses; they do not certify the English translation, legislative history, current law in force, or legal interpretation."
+  }
+}

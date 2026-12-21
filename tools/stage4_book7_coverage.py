@@ -66,6 +66,13 @@ def build() -> dict:
         return declaration_kinds_by_file.get(relative or "", {}).get(name)
 
     parallel_mappings = assignment_mappings()
+    owner_mapping_registry = read(
+        "review/audit/comprehensive-semantic/integration/worker-6-batch-001-mapping-registry.json"
+    )
+    owner_mappings = {row["stable_id"]: row for row in owner_mapping_registry["entries"]}
+    translation_dispositions = read(
+        "review/audit/comprehensive-semantic/integration/worker-6-batch-001-translation-dispositions.json"
+    )["provisions"]
     clause_models = {
         (1400, "p1"): ["canon1400p1_person_right_or_juridic_fact_is_judiciable",
                         "canon1400p1i1_right_and_juridic_fact_have_distinct_scope",
@@ -427,14 +434,20 @@ def build() -> dict:
                     english_text = None
                     translation_witness = None
             module = f"Canon{n}"
-            mapped = clause_models.get((n, cid), [])
-            mapped = [name for name in mapped if name in special_decls]
             parallel_id = f"CIC:{n}:{cid}@archive-{(witness or {}).get('source_sha256', 'unspanned')[:12]}"
-            proposed = parallel_mappings.get(parallel_id, [])
-            if recovered:
-                proposed = parallel_mappings.get(f"CIC:{n}:{cid}@archive-unspanned", proposed)
-            mapped += [name for name, _ in proposed if name not in mapped]
-            mapping_paths = {name: module for name, module in proposed}
+            translation_disposition = translation_dispositions.get(parallel_id)
+            owner_mapping = owner_mappings.get(parallel_id)
+            if owner_mapping:
+                mapped = [item["name"] for item in owner_mapping["declarations"]]
+                mapping_paths = {item["name"]: item["module"] for item in owner_mapping["declarations"]}
+            else:
+                mapped = clause_models.get((n, cid), [])
+                mapped = [name for name in mapped if name in special_decls]
+                proposed = parallel_mappings.get(parallel_id, [])
+                if recovered:
+                    proposed = parallel_mappings.get(f"CIC:{n}:{cid}@archive-unspanned", proposed)
+                mapped += [name for name, _ in proposed if name not in mapped]
+                mapping_paths = {name: module for name, module in proposed}
             theorem_decls = [name for name in mapped
                              if declaration_kind(name, mapping_paths) in {"theorem", "lemma"}]
             complete = bool(theorem_decls and witness)
@@ -454,9 +467,12 @@ def build() -> dict:
                 "source_transcription_status": ("OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending"
                     if original_aas else "exact_clause_span_hash_verified" if witness else "no_unique_exact_clause_span"),
                 "agent_visual_collation": (original_aas or {}).get("agent_visual_collation"),
-                "alignment_status": ("original_1983_Latin_agent_visually_collated;_no_English_translation"
+                "alignment_status": ("translation_scope_discrepancy_open"
+                    if translation_disposition else
+                    "original_1983_Latin_agent_visually_collated;_no_English_translation"
                     if original_aas else "archive_English_earlier_wording;_see_registered_current_version_translation"
                     if earlier_english_wording else (selected or {}).get("alignment_status")),
+                "translation_scope_disposition": translation_disposition,
                 "source_inventory_snapshot_verified": reconciled.get("snapshot_verified", False),
                 "mathematical_formalization": "complete" if complete else ("partial" if mapped else "unstarted"),
                 "source_linked_clause_model": bool(mapped and witness),

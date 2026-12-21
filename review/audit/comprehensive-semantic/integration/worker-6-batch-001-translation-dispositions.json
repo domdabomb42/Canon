@@ -1,0 +1,34 @@
+{
+  "version": "worker6-batch001-translation-dispositions-v1",
+  "primary_credit": 0,
+  "review_limit": "Preserves the authoritative Latin and the supplied Vatican English witness verbatim. This record flags a translation-scope discrepancy and makes no independent legal interpretation or replacement translation.",
+  "provisions": {
+    "CIC:1575:main@archive-7eb4bdf06c28": {
+      "status": "open_category2_translation_scope_discrepancy",
+      "latin_witness": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 54523,
+        "end": 54658,
+        "text_sha256": "5e67332fe85e8f715889e96fd49c85accc2875f042d70a6be6acacc8713f3c99",
+        "text": "Iudicis est peritos nominare, auditis vel proponentibus partibus, aut, si casus ferat, relationes ab aliis peritis iam factas assumere."
+      },
+      "english_witness": {
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 25977,
+        "end": 26152,
+        "text_sha256": "6ae92a98a1a43bd79c4111c774a5d71f379b89ffa5d80025239be2f321af6b91",
+        "text": "After having heard the parties and their suggestions, it is for the judge to appoint the experts or, if the case warrants, to accept reports already drawn up by other experts."
+      },
+      "discrepancy": "The Latin places auditis vel proponentibus partibus with peritos nominare and then introduces acceptance of existing reports with aut. The supplied English places hearing before the full alternative and renders vel as and. The scope of consultation for adopting an existing report therefore differs in the two witnesses.",
+      "disposition": "Keep both supplied witnesses verbatim and label their scope difference. Do not silently amend the English or assert that prior consultation is universally unnecessary for report adoption; qualified canonical translation review is still required.",
+      "independent_review": {
+        "path": "../Canon-semantic-worker-2-w5-b001-remediation/review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/w6-b001-owner-remediation-independent-review.json",
+        "sha256": "9e8e9a258c640da161670186c9b3eae5a8331665e72c1bbd219e218ca5a69de5"
+      }
+    }
+  }
+}
