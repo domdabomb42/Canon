@@ -347,6 +347,75 @@
       "review_limits": "AAS issue dated 3 September 1987, audience 20 June and plenary 29 April. Cite named source-specific interpretation without current-law or individual effect-date certification. CDF instruction 1992 art12(4) corroborates printing requirement; AAS exact imprimenda controls over later HTML typo imprimendo.",
       "anchor_stable_id": "CIC:830:p3@archive-9184880a33a2",
       "current_applicability": "not_established_effective_date_and_case_applicability_not_certified"
+    },
+    {
+      "id": "authentic_interpretation_434_452_1988",
+      "effect_kind": "authentic_interpretation",
+      "related_cic_canons": [
+        434,
+        452
+      ],
+      "textual_replacement": false,
+      "summary": "The Pontifical Commission answered Negative ad utrumque to whether an auxiliary bishop may serve as president or pro-president of an episcopal conference or a meeting of bishops of an ecclesiastical region under canon 434.",
+      "decision_date": "1988-01-19",
+      "publication_order_date": "1988-05-23",
+      "aas_citation": "AAS, LXXXI (1989), p. 388",
+      "source_witnesses": [
+        {
+          "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/cann434-et-452.html",
+          "cache_path": "data/raw/instruments/cann434_et_452.html",
+          "source_sha256": "90295eae2ffc6b1224a288d9cb988cf50b2d6b49cd39df536591f5f21b027ae7",
+          "coordinates": {
+            "coordinate": "normalized_page_text",
+            "page_text_sha256": "7252732597e559603c80aede922f92b8d042339ffd57e3ec5522a82a91cf1a52",
+            "start": 321,
+            "end": 886,
+            "slice_text": "Patres Pontificiae Commissionis Codici luris Canonici Authentice Interpretando proposito in plenario coetu diei 19 ianuarii 1988 dubio, quod sequitur, respondendum esse censuerunt ut infra: D. Utrum Episcopus auxiliaris munere Praesidis (aut Pro-Praesidis) in Episcoporum conferentiis fungi possit. Utrum id possit in conventibus Episcoporum regionis ecclesiasticae, de quibus in can. 434. R. Negative ad utrumque. Summus Pontifex loannes Paulus II in Audientia diei 23 maii 1988 infrascripto impertita, de supradicta decisione certior factus, eam publicari iussit.",
+            "slice_sha256": "f3f66fdd9a9f7a1f3e29834d46f70a5bedd6a39f434e16f36ade76d02ad591e2"
+          },
+          "visual_collation": "Official Dicastery page checked against heading, questions, negative response, and papal publication order."
+        },
+        {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+          "cache_path": "data/raw/instruments/aas_81_1989.pdf",
+          "source_sha256": "96102e569e9ad951209c297602696bbfa823bfbe4a1a01801c16e966235b3e1a",
+          "coordinates": {
+            "coordinate": "normalized_pdf_page_text",
+            "page_index": 387,
+            "printed_page": 388,
+            "normalization": "PyMuPDF get_text() then whitespace collapse",
+            "page_text_sha256": "9e451af3a7a9f0d892e380b208e1ba43c2a15f6d840fcd095e65ee9e4ccae46a",
+            "slices": [
+              {
+                "start": 191,
+                "end": 381,
+                "slice_text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando proposito in plenario coetu diei 19 ianuarii 1988 dubio, quod sequitur, respondendum esse censuerunt ut infra :",
+                "slice_sha256": "2637413be3c93cdf8fa7bea6c479173439f468abb5e0d869212ac3746d5e7f19"
+              },
+              {
+                "start": 382,
+                "end": 608,
+                "slice_text": "D. Utrum Episcopus auxiliaris munere Praesidis (aut Pro-Praesi­ dis) in Episcoporum conferentiis fungi possit. Utrum id possit in conventibus Episcoporum regionis ecclesiasticae, de quibus in can. 434. R. Negative ad utrumque.",
+                "slice_sha256": "7d8063993c7eb9122cb8429ffeea7935377613ec373bf0986774ebdf53212774"
+              },
+              {
+                "start": 609,
+                "end": 761,
+                "slice_text": "Summus Pontifex Ioannes Paulus II in Audientia diei 23 maii 1988 infrascripto impertita, de supradicta decisione certior factus, eam pu­ blicari iussit.",
+                "slice_sha256": "e647b390bf3d59ca642a5bfd25d9ac075ac76f95028708a5d2e0aab872454098"
+              }
+            ]
+          },
+          "visual_collation": {
+            "render": "review/audit/comprehensive-semantic/integration/aas-1989-page-index-387.png",
+            "render_sha256": "d80b1d680523a8ae702ff91a2c2ca85f87df015b3439a7ae5fe62d58b45be7c1",
+            "result": "Printed AAS page 388 visibly contains the two questions and the response Negative ad utrumque."
+          }
+        }
+      ],
+      "law_in_force_certified": false,
+      "effective_date_status": "The source records the 1988 decision and its 1989 AAS publication; this record does not determine an effective date or certify present law-in-force status.",
+      "application_status": "Historical authentic-interpretation source is individually collated; Stage 4 modeling and present applicability remain under central review."
     }
   ]
 }

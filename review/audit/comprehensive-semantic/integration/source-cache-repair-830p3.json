@@ -1,0 +1,11 @@
+{
+  "source_id": "authentic_interpretation_830p3_1987",
+  "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can830-par3.html",
+  "cache_path": "data/raw/instruments/authentic_interpretation_830p3_1987_la.html",
+  "expected_sha256": "e5ca55e919b455947f7638fa457f6109a2625de2a37b4f7b95875d58eac7232e",
+  "preexisting_central_cache_sha256": "f6d81811c5555166bd20bd9b8a44838a351736bcc9a3dee784f9b58692f4cc80",
+  "preserved_preexisting_cache_copy": "review/audit/comprehensive-semantic/integration/source-cache-preexisting-mismatch-830p3.html",
+  "repair": "Restored the locked HTML bytes from the primary worktree. The prior central-worktree cache bytes were preserved separately and were not treated as the locked witness.",
+  "verification": "python -X utf8 tools/verify_authentic_interpretation_sources.py passed: 6 effects, 12 source witnesses verified.",
+  "limits": "This repairs the local source cache used by the existing source verifier; it does not certify effective date or current legal applicability."
+}

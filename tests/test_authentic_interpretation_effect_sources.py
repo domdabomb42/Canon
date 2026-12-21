@@ -12,7 +12,19 @@ from verify_authentic_interpretation_sources import verify_effect_registry  # no
 
 def test_collated_interpretation_sources_reconstruct_exact_locked_spans():
     result = verify_effect_registry()
-    assert result == {"effects": 5, "source_witnesses_verified": 10}
+    assert result == {"effects": 6, "source_witnesses_verified": 12}
+
+
+def test_canon434_authentic_interpretation_is_historically_collated_without_current_law_claim():
+    registry = json.loads((ROOT / "data/amendments/authentic_interpretation_effects.json").read_text(encoding="utf-8"))
+    row = next(effect for effect in registry["effects"]
+               if effect["id"] == "authentic_interpretation_434_452_1988")
+    assert row["related_cic_canons"] == [434, 452]
+    assert row["aas_citation"] == "AAS, LXXXI (1989), p. 388"
+    assert row["textual_replacement"] is False
+    assert row["law_in_force_certified"] is False
+    assert len(row["source_witnesses"]) == 2
+    assert any(w["source_url"].endswith("AAS-81-1989-ocr.pdf") for w in row["source_witnesses"])
 
 
 def test_canon705_audience_date_conflict_is_preserved_without_effective_date_claim():
