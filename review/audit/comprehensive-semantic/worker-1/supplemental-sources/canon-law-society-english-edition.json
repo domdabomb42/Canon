@@ -310,6 +310,87 @@
         "page_text_sha256": "1dd93732aeb33fc21f7ed96a09cba736577f8bc184c674a58d97a8f08603cc3d",
         "slice_sha256": "0862fd24b67f2d361ab6863776732c58eddac49528fedb7a8b65ca32e748e3b2"
       }
+    ],
+    "CIC:158:p1@reconciled": [
+      {
+        "page_index": 27,
+        "start": 1225,
+        "end": 1552,
+        "page_text_sha256": "1a6baa56afdcf73000b425acaf154190b5daf964a90df1e7732c88bc9eaba345",
+        "slice_sha256": "a7ce104db51354a917753016ceea412901a29e1dd58f539772f74dea8aca4151"
+      }
+    ],
+    "CIC:161:p2@reconciled": [
+      {
+        "page_index": 28,
+        "start": 192,
+        "end": 413,
+        "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+        "slice_sha256": "0d67bd242da59fe0932f0cddf5c0501a616ad7f71b3d30fefbe9ca226a637f04"
+      }
+    ],
+    "CIC:162:main@reconciled": [
+      {
+        "page_index": 28,
+        "start": 423,
+        "end": 795,
+        "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+        "slice_sha256": "9c42f2be5bd506dc63f76b64d0e465ea7162082c072d35d8f40f9f132bca6dba"
+      }
+    ],
+    "CIC:163:main@reconciled": [
+      {
+        "page_index": 28,
+        "start": 805,
+        "end": 1076,
+        "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+        "slice_sha256": "40e88dbaf60ab03f6f90889c1c9fd8f663f6501648a7dd52880dd5a654481177"
+      }
+    ],
+    "CIC:171:p1@reconciled": [
+      {
+        "page_index": 29,
+        "start": 1146,
+        "end": 1200,
+        "page_text_sha256": "93c333073a962f3650cc84734a62d4ec34ee87adb02f03264d7e738e0c581b48",
+        "slice_sha256": "6f843196530fb7ae2722f9dd2ca289c84020f6e3782c29bc828a2d49adb34e95"
+      }
+    ],
+    "CIC:172:p1i1@reconciled": [
+      {
+        "page_index": 29,
+        "start": 1725,
+        "end": 1890,
+        "page_text_sha256": "93c333073a962f3650cc84734a62d4ec34ee87adb02f03264d7e738e0c581b48",
+        "slice_sha256": "93b036673640dfb79c2f0ed963833bf03bf5364ac931cc897830f9de73f19185"
+      }
+    ],
+    "CIC:182:p2@reconciled": [
+      {
+        "page_index": 32,
+        "start": 693,
+        "end": 1064,
+        "page_text_sha256": "5fb87f1bc8f0d706bac7e3218ce7f1199670cb48d144ba484745d122fee874c6",
+        "slice_sha256": "deea46fc476c37932fd643a742f1064802b934fa8e99aee9a105420d181e7bad"
+      }
+    ],
+    "CIC:177:p2@reconciled": [
+      {
+        "page_index": 31,
+        "start": 173,
+        "end": 456,
+        "page_text_sha256": "458a270147ee243c5fc0334dc9bee1df688db9f048e228018921313da85cf44b",
+        "slice_sha256": "289d7239a440f16be4914c6b1c6ba8aba74da7a454a6be895dee3d154c184d84"
+      }
+    ],
+    "CIC:188:main@reconciled": [
+      {
+        "page_index": 33,
+        "start": 371,
+        "end": 537,
+        "page_text_sha256": "a30b9c506951552413ecb35dcc02632e2f81ed2036069cb66b83097a1ce696ab",
+        "slice_sha256": "adbd2bf955950fe5a8db902735506e8f46e6eed6fda88dfc0015051a21e2e0cd"
+      }
     ]
   },
   "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."

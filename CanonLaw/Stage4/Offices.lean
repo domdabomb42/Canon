@@ -17,7 +17,9 @@ def officeClassification (o : OfficeDefinition) : Prop :=
   o.stableFunction ∧ o.constitutedByOrdinance ∧ o.spiritualPurpose
 
 inductive ProvisionRoute where
-  | freeConferral | presentationAndInstallation
+  | freeConferral
+  /-- The canonically effective institution or appointment after presentation, not mere physical installation. -/
+  | presentationAndInstallation
   | electionAndConfirmation | postulationAndAdmission
   | simpleElectionAndAcceptance
   deriving Repr, DecidableEq

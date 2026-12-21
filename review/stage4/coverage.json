@@ -669,6 +669,28 @@
         "qualification": "Exact English archive witness retained; disqualification meaning follows Latin.",
         "controlling_witness": "Latin"
       },
+      "alternate_english_witness": {
+        "stable_id": "CIC:10:main@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 3,
+            "start": 905,
+            "end": 1049,
+            "page_text_sha256": "a8472bf9cf0e6f4cdaf076c1b214876bb2679a99bb08a228e2de848c070ec493",
+            "slice_sha256": "f3fe044552a295024e754a8d96781d55ed38c12650304a735de3f06ebeb35d31"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -824,6 +846,28 @@
         "english_reading": "Domicile or quasi-domicile and actual residence can be read with different conjunction scope.",
         "qualification": "Qualified review of territorial law and conjunction scope pending.",
         "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:12:p3@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 3,
+            "start": 1521,
+            "end": 1739,
+            "page_text_sha256": "a8472bf9cf0e6f4cdaf076c1b214876bb2679a99bb08a228e2de848c070ec493",
+            "slice_sha256": "11f5e23ef6f5da07c659b207bde23f97aa03069013cce8b6997737828edc1786"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -1283,6 +1327,28 @@
         "qualification": "Archived witnesses remain separate. The formal threshold follows the Latin conjunction; no independent authentic legal adjudication claimed.",
         "controlling_witness": "Latin"
       },
+      "alternate_english_witness": {
+        "stable_id": "CIC:17:main@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 4,
+            "start": 1746,
+            "end": 2053,
+            "page_text_sha256": "4556296994f24d136fe41ea2401299cee6c0cf48de519bded9e46491a04606ed",
+            "slice_sha256": "a17f436cdb325f8fe73746475bb47e29901750810d0b1223b98c2f8bc748eba6"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -1436,7 +1502,18 @@
           "end": 6235,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 5976,
+          "end": 6234,
+          "clause_text_sha256": "38e1fe7c174745a3c9b9ac40a78188c407d8e99c77d4c8818c115d3401f3bee9",
+          "containing_canon_span": {
+            "start": 5966,
+            "end": 6235
+          }
+        },
         "editorial_reading": "aut illi sit",
         "archive_text_retained": true
       },
@@ -1743,7 +1820,18 @@
           "end": 7562,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 7174,
+          "end": 7561,
+          "clause_text_sha256": "52d2f389a02150ae77c9e28c0eada5730da3396372e73b86474bbf6dd61945d9",
+          "containing_canon_span": {
+            "start": 7164,
+            "end": 7562
+          }
+        },
         "editorial_reading": "a competenti legislatore",
         "archive_text_retained": true
       },
@@ -2315,7 +2403,18 @@
           "end": 10730,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 10318,
+          "end": 10650,
+          "clause_text_sha256": "72c6a9fbe1763526ad044b16e66725aae48181239d2daa3972bc41d489340d51",
+          "containing_canon_span": {
+            "start": 10303,
+            "end": 10730
+          }
+        },
         "editorial_reading": "aut personae iura coarctant aut iura aliis quaesita laedunt aut adversantur legi in commodum privatorum",
         "archive_text_retained": true
       },
@@ -2476,7 +2575,18 @@
           "end": 11122,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 10889,
+          "end": 11121,
+          "clause_text_sha256": "8573b9928eadbdd659af01685052fa5799a3a0674d5d8b815989e2ba6df66f1e",
+          "containing_canon_span": {
+            "start": 10879,
+            "end": 11122
+          }
+        },
         "editorial_reading": "ius alteri quaesitum laedit aut legi consuetudinive probatae contrarius est",
         "archive_text_retained": true
       },
@@ -3074,7 +3184,18 @@
           "end": 13970,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 13858,
+          "end": 13969,
+          "clause_text_sha256": "275b31a67fa6989f19bb30589b237d49dbd864b08321730cd614aa816881fff4",
+          "containing_canon_span": {
+            "start": 13848,
+            "end": 13970
+          }
+        },
         "editorial_reading": "quoad res de quibus decernit et pro personis quibus datum est",
         "archive_text_retained": true
       },
@@ -3474,7 +3595,18 @@
           "end": 15731,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 15489,
+          "end": 15633,
+          "clause_text_sha256": "45cc97cd0cd7c9563973190102947c4a4bda3c55235cd76294de93fe27f6f271",
+          "containing_canon_span": {
+            "start": 15474,
+            "end": 15731
+          }
+        },
         "editorial_reading": "ab auctoritate competenti facta",
         "archive_text_retained": true
       },
@@ -3787,7 +3919,18 @@
           "end": 17031,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 16530,
+          "end": 16768,
+          "clause_text_sha256": "db450697354f9a7514fa12cb921c08d81f044d390181f078594caf93ee28fa95",
+          "containing_canon_span": {
+            "start": 16515,
+            "end": 17031
+          }
+        },
         "editorial_reading": "ad validitatem sunt exprimenda",
         "archive_text_retained": true
       },
@@ -3862,7 +4005,18 @@
           "end": 17031,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 16774,
+          "end": 16884,
+          "clause_text_sha256": "d5a352d1cbd83470fc24b59b6406220507b5df5d4fac77640b32bfc00dda875d",
+          "containing_canon_span": {
+            "start": 16515,
+            "end": 17031
+          }
+        },
         "editorial_reading": "obreptio seu expositio falsi, si ne una quidem causa",
         "archive_text_retained": true
       },
@@ -4018,7 +4172,18 @@
           "end": 18064,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 17313,
+          "end": 17534,
+          "clause_text_sha256": "1ecef0b3af84ef61f8238f1516039c280a3dd9be071625f921cccdca2f256c2e",
+          "containing_canon_span": {
+            "start": 17298,
+            "end": 18064
+          }
+        },
         "editorial_reading": "nisi facta denegationis mentione ; facta autem mentione, Ordinarius",
         "archive_text_retained": true
       },
@@ -4549,7 +4714,18 @@
           "end": 19792,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 19645,
+          "end": 19791,
+          "clause_text_sha256": "4a981051500ca899171a33c2d8c3526bf9c0344e9396cd0c5262058255d237a9",
+          "containing_canon_span": {
+            "start": 19635,
+            "end": 19792
+          }
+        },
         "editorial_reading": "tenetur",
         "archive_text_retained": true
       },
@@ -4980,7 +5156,18 @@
           "end": 21322,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 20869,
+          "end": 20965,
+          "clause_text_sha256": "eb14dead0977e1ee3c18f853b7ce9db4581990b0e29c7a1fdb0408c6d211cb35",
+          "containing_canon_span": {
+            "start": 20854,
+            "end": 21322
+          }
+        },
         "editorial_reading": "competenti auctoritate fuerit acceptata",
         "archive_text_retained": true
       },
@@ -6553,7 +6740,18 @@
           "end": 28832,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 28433,
+          "end": 28669,
+          "clause_text_sha256": "f4af1e4d8da1a2c0b281f3f06ce5623b6d851aa91b90ab248592c0cac2ebffad",
+          "containing_canon_span": {
+            "start": 28417,
+            "end": 28832
+          }
+        },
         "editorial_reading": "illius",
         "archive_text_retained": true
       },
@@ -7893,7 +8091,18 @@
           "end": 35120,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 34347,
+          "end": 34776,
+          "clause_text_sha256": "6ce026c7b7842f92f82bf593e29c70665d3ddafcd48565c9588e705edf2d2d6b",
+          "containing_canon_span": {
+            "start": 34259,
+            "end": 35120
+          }
+        },
         "editorial_reading": "suffragiorum partem",
         "archive_text_retained": true
       },
@@ -8059,7 +8268,18 @@
           "end": 35681,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 35136,
+          "end": 35488,
+          "clause_text_sha256": "578634d76d61744efb0919d7718ee0ddb819e6f997459a2aa3d2dd54e9248f3f",
+          "containing_canon_span": {
+            "start": 35120,
+            "end": 35681
+          }
+        },
         "editorial_reading": "Persona iuridica natura sua perpetua est; extinguitur tamen si a competenti auctoritate legitime supprimatur",
         "archive_text_retained": true
       },
@@ -8294,7 +8514,18 @@
           "end": 37037,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 36823,
+          "end": 37036,
+          "clause_text_sha256": "9f6efef5961fe6e243f8a7c68b6ce8229c3ab253a057b5cab8a342dbab6f7b04",
+          "containing_canon_span": {
+            "start": 36159,
+            "end": 37037
+          }
+        },
         "editorial_reading": "iisdem propria",
         "archive_text_retained": true
       },
@@ -8532,6 +8763,28 @@
         "english_reading": "Vatican English malice; CLSGBI alternative deceit.",
         "qualification": "Separate source witnesses; legal classification of actual dolo is case-specific.",
         "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:125:p2@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 21,
+            "start": 599,
+            "end": 890,
+            "page_text_sha256": "fc38e77fe0cb7a1c6774910299059f448ec1d66853036a099b1ae5d501bc8bd7",
+            "slice_sha256": "17dfe3da00cde416911e7ca224df17db5f629843740f71c21a052864a4c73564"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -8866,6 +9119,28 @@
         "qualification": "The Latin categories retain legal scope; alternate translation is independent evidence.",
         "controlling_witness": "Latin"
       },
+      "alternate_english_witness": {
+        "stable_id": "CIC:128:main@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 22,
+            "start": 715,
+            "end": 873,
+            "page_text_sha256": "5c55dffa813ec12064bab6e2e08fa90385cbe4f0a0f74444fdeeb248ab8a27f1",
+            "slice_sha256": "6fb59b3a4a6e9433723fae19a36f959f05c7ffb398a7408e2a0626b213a4cb33"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -8927,7 +9202,18 @@
           "end": 40104,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 39817,
+          "end": 40009,
+          "clause_text_sha256": "c85cad2f8c8c9763ac5c7bfa1bd7ab6b85857a51c091ba528f5e167f6b5b18c7",
+          "containing_canon_span": {
+            "start": 39801,
+            "end": 40104
+          }
+        },
         "editorial_reading": "habiles sunt",
         "archive_text_retained": true
       },
@@ -9303,7 +9589,18 @@
           "end": 41357,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 41162,
+          "end": 41356,
+          "clause_text_sha256": "b9b481a3ea991e7a3650b131152b99b39099fb3406d00daa8a59c18ebcd54068",
+          "containing_canon_span": {
+            "start": 41053,
+            "end": 41357
+          }
+        },
         "editorial_reading": "excedere non intellegitur delegatus qui alio modo",
         "archive_text_retained": true
       },
@@ -9662,7 +9959,18 @@
           "end": 43406,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 43010,
+          "end": 43405,
+          "clause_text_sha256": "fdf94cff945e793aa4faae5666ab907423e704db5a1f97010ae836d35d72abcf",
+          "containing_canon_span": {
+            "start": 42999,
+            "end": 43406
+          }
+        },
         "editorial_reading": "de favoribus",
         "archive_text_retained": true
       },
@@ -10226,7 +10534,18 @@
           "end": 45850,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 45707,
+          "end": 45849,
+          "clause_text_sha256": "986c2f8389900f0d9a2d700c62d210299fecf900f30d155d40fad0142632c50b",
+          "containing_canon_span": {
+            "start": 45339,
+            "end": 45850
+          }
+        },
         "editorial_reading": "delegata",
         "archive_text_retained": true
       },
@@ -10257,7 +10576,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.OrdinaryPowerContinuity.OrdinaryPowerCase",
         "CanonLaw.Stage4.OrdinaryPowerContinuity.CeasedByCanon143p1",
-        "CanonLaw.Stage4.OrdinaryPowerContinuity.effective_loss_of_attached_office_ends_ordinary_power"
+        "CanonLaw.Stage4.OrdinaryPowerContinuity.effective_loss_of_attached_office_ends_ordinary_power",
+        "CanonLaw.Stage4.OrdinaryPowerContinuity.earlier_office_loss_does_not_end_later_ordinary_power"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -10329,6 +10649,10 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.SuppliedExecutivePower.SupplyCase",
+        "CanonLaw.Stage4.SuppliedExecutivePower.SupplyQuestionId",
+        "CanonLaw.Stage4.SuppliedExecutivePower.CommonErrorReading",
+        "CanonLaw.Stage4.SuppliedExecutivePower.CommonErrorByCanon144",
+        "CanonLaw.Stage4.SuppliedExecutivePower.PositiveProbableDoubtByCanon144",
         "CanonLaw.Stage4.SuppliedExecutivePower.SupplyGroundByCanon144",
         "CanonLaw.Stage4.SuppliedExecutivePower.ExecutivePowerSuppliedByCanon144p1",
         "CanonLaw.Stage4.SuppliedExecutivePower.factual_common_error_supplies_both_forums",
@@ -10367,7 +10691,10 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.SuppliedExecutivePower.Faculty",
+        "CanonLaw.Stage4.SuppliedExecutivePower.SupplyTarget",
         "CanonLaw.Stage4.SuppliedExecutivePower.FacultySuppliedByCanon144p2",
+        "CanonLaw.Stage4.SuppliedExecutivePower.specified_faculty_uses_same_supply_ground",
+        "CanonLaw.Stage4.SuppliedExecutivePower.different_faculty_not_supplied_by_this_case",
         "CanonLaw.Stage4.SuppliedExecutivePower.canon966_faculty_uses_same_supply_ground"
       ],
       "source_provenance": {
@@ -10386,6 +10713,46 @@
         },
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
+      },
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-144-P2",
+        "canon": 144,
+        "provision": "p2",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 53,
+          "page_text_sha256": "504e0c51c6ea5198ca0aa4fc3c7ecc0142bc06ecc86b356b9bd292ea8f713491",
+          "start": 250,
+          "end": 332,
+          "clause_text_sha256": "ac7258224a9bd655afd287c41a205a0ed1b85ab30d94735876038295b7d518b6",
+          "text": "Eadem norma applicatur facultatibus de quibus in cann. 883, 96$, et I l l i , § 1."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 583,
+          "end": 633,
+          "clause_text_sha256": "0a67ea3549cdb0261ce8a0579af0556089cfaa71fb9e34f82e4b3345157ec7cb",
+          "text": "de quibus in cann. 882, 883, 966, et I l l i \n§ I-"
+        },
+        "original_reading": "de quibus in cann. 883, 96$, et I l l i , § 1.",
+        "corrected_reading": "de quibus in cann. 882, 883, 966, et I l l i \n§ I-",
+        "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "The exact original locked OCR slice lists 883, then recognizable 966 and 1111 glyph artifacts; the official erratum renders added 882 unambiguously, 883, 966, and ambiguous retypeset I l l i / § I-. The pinned Vatican archive and English identify c1111 §1 and provide the punctuation. Visual OCR glyph normalization is explicitly separated from exact PDF bytes and original physical printing collation. Coordinator independent collation, current applicability and qualified canonical interpretation remain pending.",
+        "ocr_reading_normalizations": [
+          {
+            "from": "I l l i \n§ I-",
+            "to": "1111, § 1.",
+            "classification": "ocr_glyph_normalization_corroborated_by_pinned_archive",
+            "independent_physical_transcription_pending": true
+          }
+        ],
+        "composed_latin_text": "Eadem norma applicatur facultatibus de quibus in cann. 882, 883, 966, et 1111, § 1."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -10480,7 +10847,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents",
+        "CanonLaw.Stage4.CanonicalOfficeProvision.CanonicalProvisionByCanon146",
         "CanonLaw.Stage4.CanonicalOfficeProvision.Canon146AcquisitionPrerequisites",
+        "CanonLaw.Stage4.CanonicalOfficeProvision.no_identified_canonical_provision_blocks_canon146",
         "CanonLaw.Stage4.CanonicalOfficeProvision.no_canonical_route_no_canon146_acquisition_prerequisite"
       ],
       "source_provenance": {
@@ -10511,11 +10880,16 @@
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "english_installation_vs_canonical_institution",
       "lean_module": "CanonLaw.Stage4.CanonicalOfficeProvision",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.CanonicalOfficeProvision.CompletedRouteByCanon147",
+        "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.occurredAt",
+        "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.competentProvisionAt",
+        "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.priorActAt",
+        "CanonLaw.Stage4.CanonicalOfficeProvision.ProvisionEvents.noConfirmationRequired",
+        "CanonLaw.Stage4.CanonicalOfficeProvision.completed_route_identifies_actual_provision_event",
         "CanonLaw.Stage4.CanonicalOfficeProvision.election_without_confirmation_and_acceptance_not_complete",
         "CanonLaw.Stage4.CanonicalOfficeProvision.identified_simple_election_and_acceptance_completes_canon147_route"
       ],
@@ -10534,7 +10908,36 @@
           "coordinate": "normalized_page_text"
         },
         "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "english_language_status": "english_installation_vs_canonical_institution"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_installation_vs_canonical_institution",
+        "source_based_reading": "Latin institutio is the canonical appointment or institution conferred by competent authority following presentation.",
+        "english_reading": "Vatican English installation; professional CLSGBI English appointment.",
+        "qualification": "A physical installation or taking possession alone is not the canonical appointment route. Both archived translations remain separate from the controlling Latin.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:147:main@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 26,
+            "start": 261,
+            "end": 689,
+            "page_text_sha256": "1dd93732aeb33fc21f7ed96a09cba736577f8bc184c674a58d97a8f08603cc3d",
+            "slice_sha256": "0862fd24b67f2d361ab6863776732c58eddac49528fedb7a8b65ca32e748e3b2"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -10555,7 +10958,7 @@
         "CanonLaw.Stage4.OfficeAuthorityAndPossession.HasCanon148Exception",
         "CanonLaw.Stage4.OfficeAuthorityAndPossession.CompetentToProvideByCanon148",
         "CanonLaw.Stage4.OfficeAuthorityAndPossession.structural_authority_without_exception_may_provide",
-        "CanonLaw.Stage4.OfficeAuthorityAndPossession.express_other_provision_blocks_canon148_default"
+        "CanonLaw.Stage4.OfficeAuthorityAndPossession.applicable_other_provision_blocks_canon148_default"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -10584,13 +10987,14 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.OfficeSuitability",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeSuitability.QualitySource",
         "CanonLaw.Stage4.OfficeSuitability.SuitabilityCase",
+        "CanonLaw.Stage4.OfficeSuitability.ApplicableQualityRequirement",
         "CanonLaw.Stage4.OfficeSuitability.AllRequiredQualitiesPresent",
         "CanonLaw.Stage4.OfficeSuitability.PromotableByCanon149p1",
         "CanonLaw.Stage4.OfficeSuitability.missing_communion_blocks_promotion"
@@ -10609,8 +11013,57 @@
           "end": 2295,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-149-P1",
+      "latin_text": "Ut ad officium ecclesiasticum quis promoveatur, debet esse in Ecclesiae communione necnon idoneus, scilicet iis qualitatibus praeditus, quae iure universali vel particulari aut lege fundationis ad idem officium requiruntur.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 53,
+        "page_text_sha256": "504e0c51c6ea5198ca0aa4fc3c7ecc0142bc06ecc86b356b9bd292ea8f713491",
+        "start": 1288,
+        "end": 1511,
+        "clause_text_sha256": "93962cd7d14477b2141cf606f602716e1c4b77f8f6c213f84db8e5129a678986"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-149-P1",
+        "archive_latin_text": "Ut ad officum ecclesiasticum quis promoveatur, debet esse in Ecclesiae communione necnon idoneus, scilicet iis qualitatibus praeditus, quae iure universali vel particulari aut lege fundationis ad idem officium requiruntur.",
+        "archive_observed": "officum",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 47398,
+          "end": 48034,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 47414,
+          "end": 47636,
+          "clause_text_sha256": "639816bf38ca61ebd580b955147befc65ca2d2499e75b762e3edd809088cd51e",
+          "containing_canon_span": {
+            "start": 47398,
+            "end": 48034
+          }
+        },
+        "editorial_reading": "officium",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 23, PDF page index 53",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Ut ad officium ecclesiasticum quis promoveatur, debet esse in Ecclesiae communione necnon idoneus, scilicet iis qualitatibus praeditus, quae iure universali vel particulari aut lege fundationis ad idem officium requiruntur.",
+        "corroboration": [],
+        "review_limit": "Primary coordinator verified the exact locked AAS p.23 page-index-53 clause and hash; it reads officium. The official English witness identifies an office and corroborates the correction. Preserve raw archived Latin separately. Source transcription only; physical printing, current applicability, and canonical interpretation remain unverified. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -10627,12 +11080,14 @@
       "lean_module": "CanonLaw.Stage4.OfficeSuitability",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeSuitability.ActualProvisionByCanon149",
         "CanonLaw.Stage4.OfficeSuitability.ExpressValidityDefect",
         "CanonLaw.Stage4.OfficeSuitability.NonexpressQualityDefect",
         "CanonLaw.Stage4.OfficeSuitability.InvalidForExpressQualityDefectByCanon149p2",
         "CanonLaw.Stage4.OfficeSuitability.ValidAgainstNonexpressQualityDefectByCanon149p2",
         "CanonLaw.Stage4.OfficeSuitability.RescindableForNonexpressDefectByCanon149p2",
         "CanonLaw.Stage4.OfficeSuitability.RescissionCase",
+        "CanonLaw.Stage4.OfficeSuitability.ActualRescissionDecision",
         "CanonLaw.Stage4.OfficeSuitability.RescissionRouteByCanon149p2",
         "CanonLaw.Stage4.OfficeSuitability.missing_expressly_validity_required_quality_invalidates",
         "CanonLaw.Stage4.OfficeSuitability.nonexpress_defect_is_valid_against_this_defect_but_rescindable",
@@ -10744,7 +11199,8 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy",
-        "CanonLaw.Stage4.SimpleOfficeNorms.Canon151DelayEndpoint",
+        "CanonLaw.Stage4.SimpleOfficeNorms.Canon151Duty",
+        "CanonLaw.Stage4.SimpleOfficeNorms.ActualProvisionByCanon151",
         "CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred",
         "CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied",
         "CanonLaw.Stage4.SimpleOfficeNorms.canon151_unjustified_delay_violates_duty",
@@ -10823,7 +11279,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyProvisionCase",
         "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.InvalidByCanon153p1",
-        "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.later_vacancy_does_not_validate_nonvacant_provision"
+        "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.later_vacancy_does_not_validate_nonvacant_provision",
+        "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.permitted_anticipatory_provision_excludes_canon153p1_invalidity"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -10857,7 +11314,10 @@
       "lean_module": "CanonLaw.Stage4.OfficeCompatibilityAndVacancy",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.SixMonthsPriorDateByCanon153p2",
         "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.AnticipatoryProvisionByCanon153p2",
+        "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.VacancyOfTermByCanon153p2",
+        "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.EffectDayByCanon153p2",
         "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.EffectTimeByCanon153p2",
         "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.anticipatory_provision_has_no_effect_before_vacancy",
         "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.provision_more_than_six_months_early_has_no_anticipatory_route"
@@ -10975,6 +11435,7 @@
         "CanonLaw.Stage4.SubstitutedOfficeProvision.substitute_does_not_gain_power_from_this_conferral",
         "CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_appointee_receives_ordinary_status",
         "CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_status_requires_completed_provision",
+        "CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_status_matches_ordinary_status",
         "CanonLaw.Stage4.SubstitutedOfficeProvision.no_completed_provision_no_canon155_status"
       ],
       "source_provenance": {
@@ -10994,6 +11455,37 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-155-MAIN",
+        "canon": 155,
+        "provision": "main",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 54,
+          "page_text_sha256": "cde4c73a194225f95364be6cc68e9779d96ab9b41e7d2e7ab22e0a3fe1279726",
+          "start": 1060,
+          "end": 1303,
+          "clause_text_sha256": "71cca6fd0286be8735ca0d7a2ff52242fa03dae3218ddff98cc6013bebde639f",
+          "text": "Qui, vicem alterius negligentis vel impediti supplens, officium confert, nullam inde potestatem acquirit in personam cui collatum est, sed huius condicio iuridica perinde constituitur, ac si provisio ad ordinariam iuris normam peracta fuisset."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 634,
+          "end": 645,
+          "clause_text_sha256": "635c8af03f8593be32ca93dbf89728ed6a7b8f1b1fbb0935703822cbe2038227",
+          "text": "neglegentis"
+        },
+        "original_reading": "negligentis",
+        "corrected_reading": "neglegentis",
+        "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Official erratum confirms spelling neglegentis already used by Vatican HTML. This spelling does not by itself alter provision semantics. Worker 1 visually collated the page and exact coordinates. Coordinator independent collation, physical-original transcription, individual applicability and qualified legal interpretation remain pending."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -11011,6 +11503,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting",
         "CanonLaw.Stage4.SimpleOfficeNorms.WritingModel",
+        "CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase",
+        "CanonLaw.Stage4.SimpleOfficeNorms.Canon156Duty",
         "CanonLaw.Stage4.SimpleOfficeNorms.recordsProvision",
         "CanonLaw.Stage4.SimpleOfficeNorms.canon156Written",
         "CanonLaw.Stage4.SimpleOfficeNorms.Canon156DutySatisfied",
@@ -11044,12 +11538,13 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_punctuation_corrected_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_exception_clause_punctuation",
       "lean_module": "CanonLaw.Stage4.SimpleOfficeNorms",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase",
+        "CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157",
         "CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence",
         "CanonLaw.Stage4.SimpleOfficeNorms.provisionWithCanon157Authority",
         "CanonLaw.Stage4.SimpleOfficeNorms.own_church_bishop_can_freely_confer",
@@ -11072,8 +11567,57 @@
           "end": 4064,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_punctuation_corrected_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_exception_clause_punctuation"
+      },
+      "source_correction_id": "WEB-157-MAIN",
+      "latin_text": "Nisi aliud explicite iure statuatur, Episcopi dioecesani est libera collatione providere officiis ecclesiasticis in propria Ecclesia particulari.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 54,
+        "page_text_sha256": "cde4c73a194225f95364be6cc68e9779d96ab9b41e7d2e7ab22e0a3fe1279726",
+        "start": 1382,
+        "end": 1527,
+        "clause_text_sha256": "4768b6b79aed6ca9e2cde9863186b111785bba95ac89194c69181f1cd8a02a9f"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-157-MAIN",
+        "archive_latin_text": "Nisi aliud explicite iure statuatur. Episcopi dioecesani est libera collatione providere officiis ecclesiasticis in propria Ecclesia particulari.",
+        "archive_observed": "statuatur.",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 49392,
+          "end": 49549,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 49403,
+          "end": 49548,
+          "clause_text_sha256": "401acc756395367fb953d3fdf39c803cea2c2552f6ccd3ad1bdcb11bcd6cbb06",
+          "containing_canon_span": {
+            "start": 49392,
+            "end": 49549
+          }
+        },
+        "editorial_reading": "statuatur,",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 24, PDF page index 54",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Nisi aliud explicite iure statuatur, Episcopi dioecesani est libera collatione providere officiis ecclesiasticis in propria Ecclesia particulari.",
+        "corroboration": [],
+        "review_limit": "Primary coordinator verified the exact locked AAS p.24 page-index-54 clause and hash; the clause ends statuatur, preserving the nisi conditional sentence. Official English corroborates the conditional structure. Preserve raw archive punctuation separately. Source transcription only; physical printing, current applicability, and canonical interpretation remain unverified. Physical print transcription, current applicability and qualified interpretation remain unresolved."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -11086,12 +11630,20 @@
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "english_installation_vs_canonical_institution",
       "lean_module": "CanonLaw.Stage4.PresentationAndElectionTime",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PresentationAndElectionTime.DeadlineModel",
         "CanonLaw.Stage4.PresentationAndElectionTime.PresentationCase",
+        "CanonLaw.Stage4.PresentationAndElectionTime.PresentationRightHolder",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualPresentationByCanon158p1",
+        "CanonLaw.Stage4.PresentationAndElectionTime.PresentationRightAndRecipientByCanon158p1",
+        "CanonLaw.Stage4.PresentationAndElectionTime.HasAlternateDeadlineByCanon158p1",
+        "CanonLaw.Stage4.PresentationAndElectionTime.PresentationTickOffsets",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualUsefulPresentationTicks",
+        "CanonLaw.Stage4.PresentationAndElectionTime.unaware_or_unable_ticks_do_not_count",
+        "CanonLaw.Stage4.PresentationAndElectionTime.WithinDefaultUsefulPresentationPeriod",
         "CanonLaw.Stage4.PresentationAndElectionTime.TimelyByCanon158p1",
         "CanonLaw.Stage4.PresentationAndElectionTime.wrong_installer_blocks_canon158_presentation",
         "CanonLaw.Stage4.PresentationAndElectionTime.late_without_contrary_law_blocks_canon158_presentation"
@@ -11111,7 +11663,36 @@
           "coordinate": "normalized_page_text"
         },
         "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "english_language_status": "english_installation_vs_canonical_institution"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_installation_vs_canonical_institution",
+        "source_based_reading": "Presentation must be made to the competent authority for canonical appointment to the specific office.",
+        "english_reading": "Vatican English install; professional CLSGBI English make an appointment.",
+        "qualification": "Canonical institution in this route is distinguished from physical installation or taking possession. The useful time condition follows c162, cc201–203.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:158:p1@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 27,
+            "start": 1225,
+            "end": 1552,
+            "page_text_sha256": "1a6baa56afdcf73000b425acaf154190b5daf964a90df1e7732c88bc9eaba345",
+            "slice_sha256": "a7ce104db51354a917753016ceea412901a29e1dd58f539772f74dea8aca4151"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -11165,11 +11746,21 @@
         "CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation",
         "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection",
         "CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection",
-        "CanonLaw.Stage4.GroupPresentationAftermath.ReferenceScope",
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase",
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2",
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2",
+        "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2",
+        "CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance",
+        "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation",
         "CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase",
-        "CanonLaw.Stage4.GroupPresentationAftermath.ScopeObligation",
-        "CanonLaw.Stage4.GroupPresentationAftermath.full_effects_reading_without_confirmation_gives_office",
-        "CanonLaw.Stage4.GroupPresentationAftermath.full_effects_reading_requiring_confirmation_has_identified_request"
+        "CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2",
+        "CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office",
+        "CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase",
+        "CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation",
+        "CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate",
+        "CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase",
+        "CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection",
+        "CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -11188,7 +11779,7 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
-      "interpretive_blocker": "The local witness does not identify the content and scope of every contrary law or statute permitted by cc.164 and 176. The c.158 reference to cc.178-179 also has unresolved office-effect scope in a presentation procedure. Ordinary, compromise, and identified-rule routes are modeled conditionally, but no source-grounded proof covers every exceptional procedure.",
+      "interpretive_blocker": "Actual applicable election rules and legitimate alternate statutes require independent legal evidence. The typed designation procedure is distinct from actual canonical institution after presentation; c.178 effects are conditional upon an independently established office election. Referenced provisions cc.165–179 undergo separate sequential primary assessment.",
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
     },
@@ -11204,7 +11795,11 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PresentationAndElectionTime.CandidateIntentionCase",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualRefusalByCanon159",
+        "CanonLaw.Stage4.PresentationAndElectionTime.RefusalTimingReviewedByCanon159",
         "CanonLaw.Stage4.PresentationAndElectionTime.DeclinedWithinEightUsefulDays",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ExpressConsentByCanon159",
+        "CanonLaw.Stage4.PresentationAndElectionTime.consulted_candidate_without_refusal_after_period_is_presentable",
         "CanonLaw.Stage4.PresentationAndElectionTime.PresentableByCanon159",
         "CanonLaw.Stage4.PresentationAndElectionTime.willing_candidate_with_no_declination_is_presentable",
         "CanonLaw.Stage4.PresentationAndElectionTime.unwilling_candidate_cannot_be_presented",
@@ -11244,6 +11839,7 @@
       "lean_declarations": [
         "CanonLaw.Stage4.SimpleOfficeNorms.PresentationTiming",
         "CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase",
+        "CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate",
         "CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed",
         "CanonLaw.Stage4.SimpleOfficeNorms.canon160_many_candidates_same_right",
         "CanonLaw.Stage4.SimpleOfficeNorms.canon160_timing_independent"
@@ -11281,6 +11877,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.SimpleOfficeNorms.Presenter",
+        "CanonLaw.Stage4.SimpleOfficeNorms.CollectiveMemberPresentation",
         "CanonLaw.Stage4.SimpleOfficeNorms.SelfPresentation",
         "CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed",
         "CanonLaw.Stage4.SimpleOfficeNorms.canon160_self_presentation_forbidden",
@@ -11320,6 +11917,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PresentationAndElectionTime.ReplacementCase",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualFirstUnsuitabilityFinding",
+        "CanonLaw.Stage4.PresentationAndElectionTime.EarlierUnsuitabilityReplacement",
+        "CanonLaw.Stage4.PresentationAndElectionTime.HasReplacementOverrideByCanon161p1",
         "CanonLaw.Stage4.PresentationAndElectionTime.FirstReplacementByCanon161p1",
         "CanonLaw.Stage4.PresentationAndElectionTime.late_replacement_after_unsuitability_is_unavailable"
       ],
@@ -11351,10 +11951,13 @@
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "english_installation_vs_canonical_institution",
       "lean_module": "CanonLaw.Stage4.PresentationAndElectionTime",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PresentationAndElectionTime.InstitutionAlreadyOccurredBy",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualTerminationBeforeInstitution",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualFirstTerminationNotice",
         "CanonLaw.Stage4.PresentationAndElectionTime.RenunciationOrDeathReplacementByCanon161p2",
         "CanonLaw.Stage4.PresentationAndElectionTime.renunciation_or_death_replacement_stays_within_notice_month",
         "CanonLaw.Stage4.PresentationAndElectionTime.replacement_after_known_notice_month_is_unavailable"
@@ -11374,7 +11977,36 @@
           "coordinate": "normalized_page_text"
         },
         "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "english_language_status": "english_installation_vs_canonical_institution"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_installation_vs_canonical_institution",
+        "source_based_reading": "The presented candidate renounces or dies before actual canonical institution.",
+        "english_reading": "Vatican English before the installation; professional CLSGBI English before the appointment is made.",
+        "qualification": "The legal appointment event is distinct from a later physical taking of possession.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:161:p2@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 28,
+            "start": 192,
+            "end": 413,
+            "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+            "slice_sha256": "0d67bd242da59fe0932f0cddf5c0501a616ad7f71b3d30fefbe9ca226a637f04"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -11387,15 +12019,28 @@
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "english_installation_vs_canonical_institution",
       "lean_module": "CanonLaw.Stage4.PresentationFailure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PresentationFailure.PresentationHistory",
+        "CanonLaw.Stage4.PresentationFailure.ReplacementWindow",
+        "CanonLaw.Stage4.PresentationFailure.ReplacementWindow.caseData",
+        "CanonLaw.Stage4.PresentationFailure.ReplacementWindow.triggerEstablished",
+        "CanonLaw.Stage4.PresentationFailure.InitialPresentationDeadlineElapsed",
+        "CanonLaw.Stage4.PresentationFailure.ReplacementDeadlineElapsed",
+        "CanonLaw.Stage4.PresentationFailure.ReplacementSatisfiesWindow",
+        "CanonLaw.Stage4.PresentationFailure.NoTimelyPresentationByCanon162",
+        "CanonLaw.Stage4.PresentationFailure.ActualUnsuitabilityFinding",
+        "CanonLaw.Stage4.PresentationFailure.TwiceUnsuitableByCanon162",
         "CanonLaw.Stage4.PresentationFailure.PresentationRightLostByCanon162",
-        "CanonLaw.Stage4.PresentationFailure.SubstituteProvisionCase",
-        "CanonLaw.Stage4.PresentationFailure.SubstituteProvisionByCanon162",
-        "CanonLaw.Stage4.PresentationFailure.two_unsuitable_candidates_lose_presentation_right",
-        "CanonLaw.Stage4.PresentationFailure.missing_proper_ordinary_assent_blocks_substitute_provision"
+        "CanonLaw.Stage4.PresentationFailure.FreeProvisionAfterPresentationLoss",
+        "CanonLaw.Stage4.PresentationFailure.ProperOrdinaryAssentByCanon162",
+        "CanonLaw.Stage4.PresentationFailure.FreeProvisionPermissionByCanon162",
+        "CanonLaw.Stage4.PresentationFailure.FreeProvisionByCanon162",
+        "CanonLaw.Stage4.PresentationFailure.two_distinct_unsuitable_presentations_lose_right",
+        "CanonLaw.Stage4.PresentationFailure.missing_ordinary_assent_blocks_free_provision",
+        "CanonLaw.Stage4.PresentationFailure.unlisted_timely_presentation_refutes_completed_history"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -11412,7 +12057,36 @@
           "coordinate": "normalized_page_text"
         },
         "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "english_language_status": "english_installation_vs_canonical_institution"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_installation_vs_canonical_institution",
+        "source_based_reading": "The authority competent to confer canonical institution may freely provide for the vacant office, with assent of the appointee's proper Ordinary.",
+        "english_reading": "Vatican English authority competent to install; CLSGBI English authority who is competent to appoint.",
+        "qualification": "Competence to confer juridic title is distinct from physical installation or taking possession.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:162:main@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 28,
+            "start": 423,
+            "end": 795,
+            "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+            "slice_sha256": "9c42f2be5bd506dc63f76b64d0e465ea7162082c072d35d8f40f9f132bca6dba"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -11424,14 +12098,20 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_word_spacing_corrected_aas_ocr",
+      "english_language_status": "english_installation_vs_canonical_institution",
       "lean_module": "CanonLaw.Stage4.PresentationAndElectionTime",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PresentationAndElectionTime.InstallationCase",
+        "CanonLaw.Stage4.PresentationAndElectionTime.SuitablePresentedByCanon163",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualAcceptanceByCanon163",
         "CanonLaw.Stage4.PresentationAndElectionTime.EligibleByCanon163",
+        "CanonLaw.Stage4.PresentationAndElectionTime.SeveralSuitableByCanon163",
         "CanonLaw.Stage4.PresentationAndElectionTime.InstallationDutyByCanon163",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualInstitutionByCanon163",
+        "CanonLaw.Stage4.PresentationAndElectionTime.InstallationDutyFulfilledByCanon163",
+        "CanonLaw.Stage4.PresentationAndElectionTime.no_eligible_and_no_several_suitable_no_canon163_duty",
         "CanonLaw.Stage4.PresentationAndElectionTime.installing_unpresented_candidate_does_not_fulfill_canon163"
       ],
       "source_provenance": {
@@ -11448,8 +12128,86 @@
           "end": 6095,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_word_spacing_corrected_aas_ocr",
+        "english_language_status": "english_installation_vs_canonical_institution"
+      },
+      "source_correction_id": "WEB-163-MAIN",
+      "latin_text": "Auctoritas, cui ad normam iuris competit praesentatum instituere, instituat legitime praesentatum quem idoneum reppererit et qui acceptaverit; quod si plures legitime praesentati idonei reperti sint, eorundem unum instituere debet.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 55,
+        "page_text_sha256": "4a0970107812411e37f8473fe1439fb70ab61eeb94a76fa1b67f827eb5dd1f29",
+        "start": 1152,
+        "end": 1383,
+        "clause_text_sha256": "9c0febf9e6544cfd9b0d60b3092b847cf7e05a9603732ae1653c278f0a97fc27"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-163-MAIN",
+        "archive_latin_text": "Auctoritas, cui ad normam iuris competit praesentatum instituere, instituat legitime praesentatum quem idoneum reppererit et qui acceptaverit; quod si plures legitime praesentati idonei repertisint, eorundem unum instituere debet.",
+        "archive_observed": "repertisint",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 51084,
+          "end": 51326,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 51095,
+          "end": 51325,
+          "clause_text_sha256": "a1f83fc4eec30acfece40522220221f1f105fa2187cb8fa48fcd13adcdc95314",
+          "containing_canon_span": {
+            "start": 51084,
+            "end": 51326
+          }
+        },
+        "editorial_reading": "reperti sint",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 25, PDF page index 55",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Auctoritas, cui ad normam iuris competit praesentatum instituere, instituat legitime praesentatum quem idoneum reppererit et qui acceptaverit; quod si plures legitime praesentati idonei reperti sint, eorundem unum instituere debet.",
+        "corroboration": [],
+        "review_limit": "Primary coordinator verified the exact locked AAS p.25 page-index-55 clause and hash; it reads reperti sint. The official English witness corroborates the separated verb phrase. Preserve raw archive text separately. Source transcription only; physical printing, current applicability, and canonical interpretation remain unverified. Physical print transcription, current applicability and qualified interpretation remain unresolved."
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_installation_vs_canonical_institution",
+        "source_based_reading": "Competent authority must confer canonical institution upon the legally presented suitable candidate who has accepted; if several suitable candidates have been legally presented it must appoint one of them.",
+        "english_reading": "Vatican English install; professional CLSGBI English appoint.",
+        "qualification": "Actual legal institution differs from physical installation or possession; choice among eligible persons does not itself confer office.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:163:main@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 28,
+            "start": 805,
+            "end": 1076,
+            "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+            "slice_sha256": "40e88dbaf60ab03f6f90889c1c9fd8f663f6501648a7dd52880dd5a654481177"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -11467,8 +12225,11 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PresentationAndElectionTime.ElectionDeadlineCase",
+        "CanonLaw.Stage4.PresentationAndElectionTime.FollowingElectionPrescript",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ContraryRuleByCanon164",
+        "CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionRuleByCanon164",
         "CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionRulesByCanon164",
-        "CanonLaw.Stage4.PresentationAndElectionTime.contrary_statute_blocks_default_election_deadline"
+        "CanonLaw.Stage4.PresentationAndElectionTime.contrary_rule_blocks_only_its_own_default_canon"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -11502,9 +12263,15 @@
       "lean_module": "CanonLaw.Stage4.PresentationAndElectionTime",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PresentationAndElectionTime.ContraryStatuteByCanon165",
+        "CanonLaw.Stage4.PresentationAndElectionTime.DefaultElectionDeadlineDutyByCanon165",
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualCompletedElectionByCanon165",
+        "CanonLaw.Stage4.PresentationAndElectionTime.TimelyCompletedElectionByCanon165",
         "CanonLaw.Stage4.PresentationAndElectionTime.ElectionOverdueByCanon165",
         "CanonLaw.Stage4.PresentationAndElectionTime.FreeProvisionDutyByCanon165",
-        "CanonLaw.Stage4.PresentationAndElectionTime.timely_election_blocks_default_canon165_takeover"
+        "CanonLaw.Stage4.PresentationAndElectionTime.ActualFreeProvisionByCanon165",
+        "CanonLaw.Stage4.PresentationAndElectionTime.timely_election_blocks_default_canon165_takeover",
+        "CanonLaw.Stage4.PresentationAndElectionTime.contrary_statute_blocks_default_election_deadline"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -11540,7 +12307,11 @@
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionConvocation.ConvocationCase",
         "CanonLaw.Stage4.ElectionConvocation.PersonalNoticePlaceValidByCanon166p1",
+        "CanonLaw.Stage4.ElectionConvocation.ConvocationPlan",
+        "CanonLaw.Stage4.ElectionConvocation.ConvocationCase.plan",
+        "CanonLaw.Stage4.ElectionConvocation.ActualCallToMemberByCanon166p1",
         "CanonLaw.Stage4.ElectionConvocation.ConvocationDutyByCanon166p1",
+        "CanonLaw.Stage4.ElectionConvocation.ConvocationDutyFulfilledByCanon166p1",
         "CanonLaw.Stage4.ElectionConvocation.member_not_called_violates_convocation_duty",
         "CanonLaw.Stage4.ElectionConvocation.valid_personal_notice_needs_identified_home_or_residence"
       ],
@@ -11619,6 +12390,7 @@
         "CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked",
         "CanonLaw.Stage4.ElectionBasics.AllOverlookedPresent",
         "CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3",
+        "CanonLaw.Stage4.ElectionBasics.more_than_third_overlooked_and_some_absent_invalidates",
         "CanonLaw.Stage4.ElectionBasics.more_than_third_absent_invalidates",
         "CanonLaw.Stage4.ElectionBasics.attendance_of_all_overlooked_prevents_canon166p3_invalidity",
         "CanonLaw.Stage4.ElectionBasics.exactly_one_third_not_more_than_third",
@@ -11656,8 +12428,13 @@
       "lean_module": "CanonLaw.Stage4.ElectionConvocation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionConvocation.VoteMode",
+        "CanonLaw.Stage4.ElectionConvocation.LegitimateConvocationForCanon167p1",
         "CanonLaw.Stage4.ElectionConvocation.VoteRightByCanon167p1",
+        "CanonLaw.Stage4.ElectionConvocation.StatutoryVotePermissionByCanon167p1",
         "CanonLaw.Stage4.ElectionConvocation.VoteModePermittedByCanon167p1",
+        "CanonLaw.Stage4.ElectionConvocation.ActualPermittedVoteByCanon167p1",
+        "CanonLaw.Stage4.ElectionConvocation.VoteModeExcludedByCanon167p1",
         "CanonLaw.Stage4.ElectionConvocation.legitimate_call_and_presence_establish_vote_right",
         "CanonLaw.Stage4.ElectionConvocation.proxy_without_statutory_exception_is_excluded"
       ],
@@ -11694,7 +12471,10 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionConvocation.WrittenVoteDutyByCanon167p2",
+        "CanonLaw.Stage4.ElectionConvocation.ActualTellerByCanon167p2",
+        "CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteRequestByCanon167p2",
         "CanonLaw.Stage4.ElectionConvocation.MeetsWrittenVoteDutyByCanon167p2",
+        "CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteByCanon167p2",
         "CanonLaw.Stage4.ElectionConvocation.sick_elector_in_house_requires_teller_request"
       ],
       "source_provenance": {
@@ -11731,6 +12511,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionBasics.ElectionCase",
         "CanonLaw.Stage4.ElectionBasics.Canon168OneVote",
+        "CanonLaw.Stage4.ElectionBasics.actual_ballot_cannot_be_omitted_from_own_name_roster",
+        "CanonLaw.Stage4.ElectionBasics.distinct_own_name_ballots_in_one_scrutiny_violate_canon168",
         "CanonLaw.Stage4.ElectionBasics.two_ballots_violate_canon168",
         "CanonLaw.Stage4.ElectionBasics.two_votes_in_distinct_rounds_respect_local_one_vote_rule",
         "CanonLaw.Stage4.ElectionBasics.several_titles_do_not_change_one_vote_limit"
@@ -11768,6 +12550,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionBasics.ElectionCase",
+        "CanonLaw.Stage4.ElectionBasics.ActualAdmissionByCanon169",
         "CanonLaw.Stage4.ElectionBasics.Canon169MemberAdmission",
         "CanonLaw.Stage4.ElectionBasics.InvalidByCanon169",
         "CanonLaw.Stage4.ElectionBasics.admitted_nonmember_violates_canon169",
@@ -11839,12 +12622,13 @@
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "english_wording_unusable_for_voting_incapacity",
       "lean_module": "CanonLaw.Stage4.ElectionBasics",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts",
         "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171",
+        "CanonLaw.Stage4.ElectionBasics.ExcludedAtActualCastByCanon171",
         "CanonLaw.Stage4.ElectionBasics.incapable_person_is_excluded_from_vote",
         "CanonLaw.Stage4.ElectionBasics.person_without_active_voice_is_excluded_from_vote",
         "CanonLaw.Stage4.ElectionBasics.sentenced_excommunicated_person_is_excluded_from_vote",
@@ -11867,7 +12651,36 @@
           "coordinate": "normalized_page_text"
         },
         "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "english_language_status": "english_wording_unusable_for_voting_incapacity"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_incapacity_heading_mistranscription",
+        "source_based_reading": "The following are legally incapable of casting a vote; the listed grounds exclude, rather than confer, voting capacity.",
+        "english_reading": "Vatican English heading effected to vote; professional CLSGBI legally incapable of casting a vote.",
+        "qualification": "Inhabiles denotes incapacity and §2 confirms nullity of the vote if an excluded person is admitted.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:171:p1@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 29,
+            "start": 1146,
+            "end": 1200,
+            "page_text_sha256": "93c333073a962f3650cc84734a62d4ec34ee87adb02f03264d7e738e0c581b48",
+            "slice_sha256": "6f843196530fb7ae2722f9dd2ca289c84020f6e3782c29bc828a2d49adb34e95"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -11954,6 +12767,10 @@
       "lean_module": "CanonLaw.Stage4.ElectionBasics",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionBasics.ExcommunicationInstrumentKind",
+        "CanonLaw.Stage4.ElectionBasics.ExcommunicationThroughCanon171n3",
+        "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedBySentence",
+        "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedByDecree",
         "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.sentenced",
         "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.decreed",
         "CanonLaw.Stage4.ElectionBasics.sentenced_excommunicated_person_is_excluded_from_vote",
@@ -11991,6 +12808,7 @@
       "lean_module": "CanonLaw.Stage4.ElectionBasics",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.notoriousDefection",
         "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.defected",
         "CanonLaw.Stage4.ElectionBasics.notorious_defection_excludes_vote"
       ],
@@ -12028,6 +12846,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionBasics.NullVoteByCanon171",
         "CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally",
+        "CanonLaw.Stage4.ElectionBasics.RemainingWinnerVotesByCanon171",
+        "CanonLaw.Stage4.ElectionBasics.InvalidByCanon171p2",
         "CanonLaw.Stage4.ElectionBasics.excluded_voter_vote_null",
         "CanonLaw.Stage4.ElectionBasics.Canon171NoEvidentException",
         "CanonLaw.Stage4.ElectionBasics.enough_votes_after_subtraction_precludes_canon171_exception",
@@ -12097,11 +12917,15 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_word_spacing_corrected_aas_ocr",
+      "english_language_status": "english_malice_vs_deceit",
       "lean_module": "CanonLaw.Stage4.ElectionBasics",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionBasics.CoercionMethod",
+        "CanonLaw.Stage4.ElectionBasics.CoercionCause",
+        "CanonLaw.Stage4.ElectionBasics.DirectedChoice",
+        "CanonLaw.Stage4.ElectionBasics.DirectedChoice.includes",
         "CanonLaw.Stage4.ElectionBasics.Canon172CoercedChoice",
         "CanonLaw.Stage4.ElectionBasics.direct_or_indirect_coercion_invalidates_vote"
       ],
@@ -12119,8 +12943,86 @@
           "end": 9340,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_word_spacing_corrected_aas_ocr",
+        "english_language_status": "english_malice_vs_deceit"
+      },
+      "source_correction_id": "WEB-172-P1I1",
+      "latin_text": "liberum ; ideoque invalidum est suffragium eius, qui metu gravi aut dolo, directe vel indirecte, adactus fuerit ad eligendam certam personam aut diversas personas disiunctive;",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 56,
+        "page_text_sha256": "d9d9d88b0f6906fee0a4e3f89c391034aae6500dc8c6520658e7b3c796f28658",
+        "start": 1707,
+        "end": 1882,
+        "clause_text_sha256": "84e1a587c99344bd84b2a91bbfb65dffe143ef11b4554cb53cf76de2b535abe8"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-172-P1I1",
+        "archive_latin_text": "liberum; ideoque invalidum est suffragium eius, qui metu gravi aut dolo, directe vel indirecte,adactus fuerit ad eligendam certam personam aut diversas personas disiunctive;",
+        "archive_observed": "indirecte,adactus",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 53765,
+          "end": 54129,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 53824,
+          "end": 53997,
+          "clause_text_sha256": "e66a04d52f9188cb0ef1cb4087cbb09c9dd1b0effee707e7da4e74dadfe37ccc",
+          "containing_canon_span": {
+            "start": 53765,
+            "end": 54129
+          }
+        },
+        "editorial_reading": "indirecte, adactus",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 26, PDF page index 56",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "liberum ; ideoque invalidum est suffragium eius, qui metu gravi aut dolo, directe vel indirecte, adactus fuerit ad eligendam certam personam aut diversas personas disiunctive;",
+        "corroboration": [],
+        "review_limit": "Primary coordinator verified the exact locked AAS p.26 page-index-56 clause and hash; it includes the word space in indirecte, adactus. Official English corroborates the phrase boundary. Preserve raw archive text separately. Source transcription only; physical printing, current applicability, and canonical interpretation remain unverified. Physical print transcription, current applicability and qualified interpretation remain unresolved."
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_malice_vs_deceit",
+        "source_based_reading": "Free vote required; grave fear or deceit causally inducing choice of a specific person or alternative persons directly or indirectly invalidates that vote.",
+        "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+        "qualification": "Dolus concerns legally relevant deceit or fraud; mere hostile intention does not itself establish this causal route.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:172:p1i1@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 29,
+            "start": 1725,
+            "end": 1890,
+            "page_text_sha256": "93c333073a962f3650cc84734a62d4ec34ee87adb02f03264d7e738e0c581b48",
+            "slice_sha256": "93b036673640dfb79c2f0ed963833bf03bf5364ac931cc897830f9de73f19185"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -12137,6 +13039,9 @@
       "lean_module": "CanonLaw.Stage4.ElectionBasics",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionBasics.VoteCondition",
+        "CanonLaw.Stage4.ElectionBasics.VoteCase.absolute",
+        "CanonLaw.Stage4.ElectionBasics.effectiveConditionsUnder172",
         "CanonLaw.Stage4.ElectionBasics.Canon172ValidForm",
         "CanonLaw.Stage4.ElectionBasics.missing_vote_formality_invalidates"
       ],

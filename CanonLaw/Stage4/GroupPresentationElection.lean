@@ -21,6 +21,10 @@ def PresentingBody.institution : PresentingBody → InstitutionId
   | .college id => ⟨id.key⟩
   | .group id => id
 
+def PresentingBody.rightHolder : PresentingBody → PresentationAndElectionTime.PresentationRightHolder
+  | .college id => .subject (.juridic id)
+  | .group id => .group id
+
 structure GroupElectionContext where
   presentation : PresentationAndElectionTime.PresentationCase
   convocation : ElectionConvocation.ConvocationCase
@@ -32,17 +36,36 @@ structure GroupElectionContext where
   authorizedRepresentative : representativeActsFor representative body
   presentationActor : presentation.presenter = representative
   bodyHasPresentationRight : PresentingBody → OfficeId → Prop
+  sameRightHolder : presentation.rightHolder = body.rightHolder
   agentExercisesBodyRight : bodyHasPresentationRight body presentation.office →
-    presentation.rightOfPresentation representative presentation.office
+    presentation.rightOfPresentation presentation.rightHolder presentation.office presentation.presentedAt ∧
+    presentation.authorizedPresenter representative presentation.rightHolder presentation.office presentation.presentedAt
   deadline : PresentationAndElectionTime.ElectionDeadlineCase
   sameElection : response.election = convocation.election
   deadlineCollege : deadline.college = convocation.election.college
   deadlineOffice : deadline.office = presentation.office
-  deadlineElectionTime : deadline.electionAt =
-    some convocation.election.event.occurredAt
+  selectionResultEvent : EventId
+  selectionResultTime : Instant
+  resultMatchesConvocation : selectionResultEvent = convocation.resultEvent
+  resultTimeMatchesConvocation : selectionResultTime = convocation.resultAt
+  resultFromElection : EventId → EventId → Prop
+  actualResultFromElection : resultFromElection selectionResultEvent convocation.election.event.id
+  deadlineCompletedElection : PresentationAndElectionTime.ActualCompletedElectionByCanon165
+    deadline selectionResultEvent selectionResultTime
+  selectionAfterOpening : convocation.election.event.occurredAt.tick ≤ selectionResultTime.tick
+  selectionBeforeNotice : selectionResultTime.tick ≤ response.notifiedAt.tick
   deadlineNotice : deadline.vacancyNotice = presentation.vacancyNotice
   deadlineNoticeTime : deadline.vacantNoticeAt = presentation.noticedAt
   deadlineFacts : deadline.facts = convocation.election.facts.facts
+  electionClock : PresentationAndElectionTime.UsefulTimeClock
+  clockStartsAtNotice : electionClock.start = deadline.vacantNoticeAt
+  clockMatchesDeadline : electionClock = deadline.electionClock
+  awareOfDesignationRightAt : PresentingBody → OfficeId → Instant → Prop
+  ableToDesignateAt : PresentingBody → OfficeId → Instant → Prop
+  designationClockAwareness : ∀ t, electionClock.awareAt t ↔
+    awareOfDesignationRightAt body presentation.office t
+  designationClockAbility : ∀ t, electionClock.ableAt t ↔
+    ableToDesignateAt body presentation.office t
   samePresentationFacts : presentation.facts =
     convocation.election.facts.facts
   sameOffice : presentation.office = response.office
@@ -89,14 +112,20 @@ structure OrdinaryGroupCase extends GroupElectionContext where
   firstTallyElection : firstTally.tally.election = convocation.election
   firstTallyBallots : firstTally.tally.ballots =
     proclamation.election.first.votes.map (fun pair => ballotAct 1 pair.1)
-  secondTally : ElectionRecord.TallyProcedureCase
-  secondTallyElection : secondTally.tally.election = convocation.election
-  secondTallyBallots : secondTally.tally.ballots =
-    proclamation.election.second.votes.map (fun pair => ballotAct 2 pair.1)
-  thirdTally : ElectionRecord.TallyProcedureCase
-  thirdTallyElection : thirdTally.tally.election = convocation.election
-  thirdTallyBallots : thirdTally.tally.ballots =
-    proclamation.election.third.votes.map (fun pair => ballotAct 3 pair.1)
+  secondTally : Option ElectionRecord.TallyProcedureCase
+  secondTallyLinked : ∀ tally, secondTally = some tally →
+    tally.tally.election = convocation.election ∧
+    tally.tally.ballots = proclamation.election.second.votes.map (fun pair => ballotAct 2 pair.1) ∧
+    proclamation.election.scrutinyHeld proclamation.election.eventId 2 proclamation.election.second.votes
+  secondTallyRequired : proclamation.election.scrutinyHeld proclamation.election.eventId 2
+    proclamation.election.second.votes → ∃ tally, secondTally = some tally
+  thirdTally : Option ElectionRecord.TallyProcedureCase
+  thirdTallyLinked : ∀ tally, thirdTally = some tally →
+    tally.tally.election = convocation.election ∧
+    tally.tally.ballots = proclamation.election.third.votes.map (fun pair => ballotAct 3 pair.1) ∧
+    proclamation.election.scrutinyHeld proclamation.election.eventId 3 proclamation.election.third.votes
+  thirdTallyRequired : proclamation.election.scrutinyHeld proclamation.election.eventId 3
+    proclamation.election.third.votes → ∃ tally, thirdTally = some tally
   archive : ElectionRecord.ElectionRecordCase
   archiveElection : archive.tellers.election = convocation.election
   eligibility : ElectionBasics.VoterEligibilityFacts
@@ -107,77 +136,71 @@ structure OrdinaryGroupCase extends GroupElectionContext where
   voteCaseVoter : ∀ voter act,
     act ∈ convocation.election.ballotActsBy voter →
       (voteCase act).voter = voter
-  /-- The excluded-vote review removes every ineligible voter who cast a
-  ballot, retaining the same meeting and candidate identities. -/
-  excludedVoters : List PhysicalPersonId
-  excludedDistinct : excludedVoters.Nodup
-  excludedExactly : ∀ p, p ∈ excludedVoters ↔
-    ElectionBasics.ExcludedByCanon171 eligibility p ∧
-      convocation.election.ballotActsBy p ≠ []
-  withoutExcluded : CollegialVoting.ElectionCase
-  sameMeetingAfterRemoval : withoutExcluded.meeting = proclamation.election.meeting
-  sameCandidatesAfterRemoval : withoutExcluded.candidates =
-    proclamation.election.candidates
-  sameEventAfterRemoval : withoutExcluded.eventId =
-    proclamation.election.eventId
-  firstAfterRemoval : withoutExcluded.first.votes =
-    proclamation.election.first.votes.filter
-      (fun pair => pair.1 ∉ excludedVoters)
-  secondAfterRemoval : withoutExcluded.second.votes =
-    proclamation.election.second.votes.filter
-      (fun pair => pair.1 ∉ excludedVoters)
-  thirdAfterRemoval : withoutExcluded.third.votes =
-    proclamation.election.third.votes.filter
-      (fun pair => pair.1 ∉ excludedVoters)
-  evidentInsufficiencyFinding : Prop
-  findingSound : evidentInsufficiencyFinding →
-    ¬ CollegialVoting.ElectedByCanon119n1 withoutExcluded
-      presentation.candidate
+  /-- Review only actual null ballots in the determining scrutiny. A voter
+  may be eligible at one scrutiny but ineligible at another. -/
+  exclusionReview : ElectionBasics.ExcludedVoteTally
+  sameEligibilityReview : exclusionReview.eligibility = eligibility
+  sameReviewWinner : exclusionReview.winner = presentation.candidate
+  sameReviewResult : exclusionReview.resultEvent = selectionResultEvent
+  sameReviewResultTime : exclusionReview.resultTime = selectionResultTime
+  decisiveRound : Nat
+  decisiveRoundMatches : convocation.election.roundOfScrutiny exclusionReview.scrutiny = decisiveRound
+  decisiveRoundValid : 1 ≤ decisiveRound ∧ decisiveRound ≤ 3
+  firstReviewBallots : decisiveRound = 1 → exclusionReview.ballots =
+    proclamation.election.first.votes.map (fun pair => ballotAct 1 pair.1)
+  secondReviewBallots : decisiveRound = 2 → exclusionReview.ballots =
+    proclamation.election.second.votes.map (fun pair => ballotAct 2 pair.1)
+  thirdReviewBallots : decisiveRound = 3 → exclusionReview.ballots =
+    proclamation.election.third.votes.map (fun pair => ballotAct 3 pair.1)
+  reviewChoiceMatchesBallot : ∀ act, act ∈ exclusionReview.ballots →
+    ballotChooses act (exclusionReview.creditedTo act)
 
 theorem ordinary_college_identity_agrees (c : OrdinaryGroupCase) :
     c.convocation.election.college =
       c.proclamation.election.meeting.college :=
   c.bodyCollege.symm.trans c.bodyVotingIdentity
 
-def OrdinaryTimingAndConvocation (c : OrdinaryGroupCase) : Prop :=
+def TimingAndConvocationBy (c : OrdinaryGroupCase) (ruleScope withinDeadline : Prop) : Prop :=
   c.bodyHasPresentationRight c.body c.presentation.office ∧
-  PresentationAndElectionTime.DefaultElectionRulesByCanon164 c.deadline ∧
-  c.convocation.election.event.occurredAt.tick ≤
-    (c.deadline.deadlines.threeUsefulMonthsAfter c.deadline.college
-      c.deadline.vacantNoticeAt).tick ∧
-  ElectionConvocation.ConvocationDutyByCanon166p1 c.convocation ∧
+  ruleScope ∧ withinDeadline ∧
+  ElectionConvocation.ConvocationDutyFulfilledByCanon166p1 c.convocation ∧
   (∀ p, ¬ ElectionConvocation.MustRescindByCanon166p2 c.convocation p) ∧
   ¬ ElectionBasics.InvalidByCanon166p3 c.convocation.election ∧
   ElectionConvocation.MeetsWrittenVoteDutyByCanon167p2 c.convocation ∧
-  (∀ p, ElectionConvocation.VoteModePermittedByCanon167p1 c.convocation p) ∧
-  (∀ p, c.convocation.election.ballotActsBy p ≠ [] →
-    ElectionConvocation.VoteRightByCanon167p1 c.convocation p ∨
-    (c.convocation.statutoryLetterOrProxyVote ∧
-      (c.convocation.ballotByLetter p ∨ c.convocation.ballotByProxy p)))
+  (∀ p act, act ∈ c.convocation.election.ballotActsBy p →
+    c.convocation.voteModeOf act = .writtenInHouse ∨
+    ElectionConvocation.ActualPermittedVoteByCanon167p1 c.convocation p act) ∧
+  (∀ p act, act ∈ c.convocation.election.ballotActsBy p → c.convocation.voteModeOf act = .writtenInHouse →
+    ElectionConvocation.ActualWrittenVoteByCanon167p2 c.convocation p act)
+
+def OrdinaryTimingAndConvocation (c : OrdinaryGroupCase) : Prop :=
+  TimingAndConvocationBy c
+    (PresentationAndElectionTime.DefaultElectionRulesByCanon164 c.deadline ∧
+      c.deadline.contraryStatuteSurveyComplete ∧ ¬ PresentationAndElectionTime.ContraryStatuteByCanon165 c.deadline)
+    (c.electionClock.withinDays c.selectionResultTime 90)
 
 def OrdinaryBallotIntegrity (c : OrdinaryGroupCase) : Prop :=
   ElectionBasics.Canon168OneVote c.convocation.election ∧
   ElectionBasics.Canon169MemberAdmission c.convocation.election ∧
   ¬ ElectionBasics.InvalidByCanon170 c.convocation.election ∧
-  (c.excludedVoters = [] ∨ ¬ c.evidentInsufficiencyFinding) ∧
+  ElectionBasics.Canon171NoEvidentException c.exclusionReview ∧
   (∀ p act, act ∈ c.convocation.election.ballotActsBy p →
     ElectionBasics.Canon172ValidForm (c.voteCase act))
 
 def OrdinaryTallyAndRecord (c : OrdinaryGroupCase) : Prop :=
   ElectionRecord.TellerDutyByCanon173p2 c.firstTally ∧
-  ElectionRecord.TellerDutyByCanon173p2 c.secondTally ∧
-  ElectionRecord.TellerDutyByCanon173p2 c.thirdTally ∧
   ¬ ElectionBasics.IneffectiveByCanon173p3 c.firstTally.tally ∧
-  ¬ ElectionBasics.IneffectiveByCanon173p3 c.secondTally.tally ∧
-  ¬ ElectionBasics.IneffectiveByCanon173p3 c.thirdTally.tally ∧
+  (∀ tally, c.secondTally = some tally →
+    ElectionRecord.TellerDutyByCanon173p2 tally ∧ ¬ ElectionBasics.IneffectiveByCanon173p3 tally.tally) ∧
+  (∀ tally, c.thirdTally = some tally →
+    ElectionRecord.TellerDutyByCanon173p2 tally ∧ ¬ ElectionBasics.IneffectiveByCanon173p3 tally.tally) ∧
   ElectionRecord.ElectionArchiveDutyByCanon173p4 c.archive
 
 def OrdinaryElectionOutcome (c : OrdinaryGroupCase) : Prop :=
   ElectionProclamation.ElectedByCanon176 c.proclamation
     c.presentation.candidate ∧
   ElectionProclamation.ProclamationDutySatisfiedByCanon176 c.proclamation
-    c.presentation.candidate ∧
-  ElectionResponse.TimelyAcceptanceByCanon177p1 c.response
+    c.presentation.candidate
 
 /-- An ordinary route records concrete prerequisites. This predicate does
 not purport to decide exceptional election procedures or later confirmation. -/
@@ -201,30 +224,29 @@ theorem first_ballot_majority_with_observed_procedure_designates
       (c.proclamation.election.first.votesFor c.presentation.candidate)
       c.proclamation.election.meeting.present.length)
     (announced : c.proclamation.announces c.proclamation.proclamation.id
-      c.presentation.candidate c.proclamation.election.meeting.college)
-    (accepted : ElectionResponse.TimelyAcceptanceByCanon177p1 c.response) :
+      c.presentation.candidate c.proclamation.election.meeting.college) :
     OrdinaryDesignationRequirements c := by
   have elected := ElectionProclamation.first_ballot_winner_is_canon176_winner
     c.proclamation c.presentation.candidate default quorum listed majority
-  exact ⟨timing, ballots, record, elected, ⟨elected, announced⟩, accepted⟩
+  exact ⟨timing, ballots, record, elected, ⟨elected, announced⟩⟩
 
 theorem ordinary_group_election_and_timely_agent_act_fit_canon158p1
     (c : OrdinaryGroupCase)
     (requirements : OrdinaryDesignationRequirements c)
+    (actual : PresentationAndElectionTime.ActualPresentationByCanon158p1 c.presentation)
     (toInstaller : c.presentation.presentedTo c.presentation.presentation
       c.presentation.installer)
-    (afterNotice : c.presentation.noticedAt.tick ≤
-      c.presentation.presentedAt.tick)
-    (noAlternate : c.presentation.alternateDeadline = none)
-    (withinPresentationDeadline : c.presentation.presentedAt.tick ≤
-      (c.presentation.deadlines.threeMonthsAfter
-        c.presentation.noticedAt).tick) :
+    (competent : c.presentation.competentToInstitute c.presentation.installer
+      c.presentation.office c.presentation.presentedAt)
+    (afterNotice : c.presentation.noticedAt.tick ≤ c.presentation.presentedAt.tick)
+    (review : c.presentation.alternateSurveyComplete)
+    (noAlternate : ¬ PresentationAndElectionTime.HasAlternateDeadlineByCanon158p1 c.presentation)
+    (withinPresentationDeadline : PresentationAndElectionTime.WithinDefaultUsefulPresentationPeriod c.presentation) :
     PresentationAndElectionTime.TimelyByCanon158p1 c.presentation := by
-  have bodyRight := requirements.1.1
-  have agentRight := c.agentExercisesBodyRight bodyRight
-  rw [← c.presentationActor] at agentRight
-  exact ⟨agentRight, toInstaller, afterNotice,
-    Or.inl ⟨noAlternate, withinPresentationDeadline⟩⟩
+  obtain ⟨right,agent⟩ := c.agentExercisesBodyRight requirements.1.1
+  rw [← c.presentationActor] at agent
+  exact ⟨actual,⟨right,agent,competent⟩,toInstaller,afterNotice,
+    Or.inl ⟨review,noAlternate,withinPresentationDeadline⟩⟩
 
 theorem ordinary_group_designation_has_same_candidate_as_election
     (c : OrdinaryGroupCase)
@@ -263,32 +285,23 @@ theorem ordinary_group_presentation_rejects_two_votes_in_one_round
     requirements.2.1.1
 
 theorem ordinary_group_presentation_rejects_excluded_voter
-    (c : OrdinaryGroupCase) (p : PhysicalPersonId)
-    (cast : c.convocation.election.ballotActsBy p ≠ [])
-    (excluded : ElectionBasics.ExcludedByCanon171 c.eligibility p)
-    (finding : c.evidentInsufficiencyFinding) :
-    ¬ OrdinaryDesignationRequirements c := by
+    (c : OrdinaryGroupCase) (null : c.exclusionReview.nullBallots ≠ [])
+    (finding : c.exclusionReview.evidentInsufficiencyFinding) : ¬ OrdinaryDesignationRequirements c := by
   intro requirements
-  have listed : p ∈ c.excludedVoters :=
-    (c.excludedExactly p).2 ⟨excluded, cast⟩
-  rcases requirements.2.1.2.2.2.1 with none | noFinding
-  · rw [none] at listed
-    cases listed
-  · exact noFinding finding
+  have rejected := ElectionBasics.sound_evident_insufficiency_triggers_canon171_exception
+    c.exclusionReview null finding
+  exact rejected.2.1 requirements.2.1.2.2.2.1
 
 theorem no_accepted_insufficiency_finding_keeps_canon171_route_open
-    (c : OrdinaryGroupCase)
-    (noFinding : ¬ c.evidentInsufficiencyFinding) :
-    c.excludedVoters = [] ∨ ¬ c.evidentInsufficiencyFinding :=
-  Or.inr noFinding
+    (c : OrdinaryGroupCase) (review : c.exclusionReview.evidenceReviewComplete)
+    (noFinding : ¬ c.exclusionReview.evidentInsufficiencyFinding) :
+    ElectionBasics.Canon171NoEvidentException c.exclusionReview := Or.inr (Or.inr ⟨review,noFinding⟩)
 
 theorem successful_election_after_exclusion_refutes_insufficiency_finding
     (c : OrdinaryGroupCase)
-    (sufficient : CollegialVoting.ElectedByCanon119n1 c.withoutExcluded
-      c.presentation.candidate) :
-    ¬ c.evidentInsufficiencyFinding := by
-  intro finding
-  exact c.findingSound finding sufficient
+    (sufficient : c.exclusionReview.required ≤ ElectionBasics.RemainingWinnerVotesByCanon171 c.exclusionReview) :
+    ¬ c.exclusionReview.evidentInsufficiencyFinding :=
+  fun finding => (Nat.not_lt_of_ge sufficient) (c.exclusionReview.findingSound finding)
 
 theorem ordinary_group_presentation_rejects_invalid_vote
     (c : OrdinaryGroupCase) (p : PhysicalPersonId) (act : ActId)
@@ -302,12 +315,11 @@ theorem ordinary_group_presentation_rejects_invalid_vote
 
 theorem election_after_useful_deadline_blocks_ordinary_designation
     (c : OrdinaryGroupCase)
-    (late : (c.deadline.deadlines.threeUsefulMonthsAfter c.deadline.college
-      c.deadline.vacantNoticeAt).tick <
-        c.convocation.election.event.occurredAt.tick) :
+    (late : 90 * 24 * c.electionClock.ticksPerHour ≤
+      c.electionClock.counted c.selectionResultTime) :
     ¬ OrdinaryDesignationRequirements c := by
   intro requirements
-  exact (Nat.not_le_of_gt late) requirements.1.2.2.1
+  exact (Nat.not_lt_of_ge late) requirements.1.2.2.1.2.2.2
 
 theorem one_act_cannot_be_counted_in_two_rounds
     (c : OrdinaryGroupCase)

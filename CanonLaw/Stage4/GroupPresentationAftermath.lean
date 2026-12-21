@@ -1,61 +1,88 @@
 import CanonLaw.Stage4.GroupPresentationRoutes
-import CanonLaw.Stage4.ElectionAcceptance
-import CanonLaw.Stage4.ElectionConfirmation
+import CanonLaw.Stage4.CanonicalOfficeProvision
 
-/-! C.158 §2's reference to cc.165–179 includes provisions governing
-consequences after the vote. The local witness does not itself resolve how
-those office effects interact with institution after presentation. This
-module keeps two readings explicit and proves only conditional consequences. -/
+/-! C.158 §2 calls for the applicable election procedure when selecting the
+person to present. Canonical institution after presentation remains an
+independent juridic act under cc.146–147 and 163. Office effects under c.178
+are conditional upon an independently established canonical office election. -/
 namespace CanonLaw.Stage4.GroupPresentationAftermath
 
 open CanonLaw.Ontology
 open CanonLaw.Stage4.GroupPresentationRoutes
-
-inductive ReferenceScope where
-  | designationProcedure
-  | electionAndOfficeEffects
-  deriving DecidableEq
+open CanonLaw.Stage4.CanonicalOfficeProvision
 
 structure AftermathCase where
   group : DemonstratedGroupDesignation
+
+inductive OfficeAcquiredFromDesignationAloneByCanon158p2
+    (_c : AftermathCase) : Prop
+
+theorem designation_alone_does_not_acquire_office (c : AftermathCase) :
+    ¬ OfficeAcquiredFromDesignationAloneByCanon158p2 c := by
+  intro acquired
+  cases acquired
+
+structure InstitutionAfterDesignationCase where
+  group : DemonstratedGroupDesignation
+  provision : ProvisionEvents
+  sameOffice : provision.provision.office.identity = group.route.presentation.office
+  sameCandidate : provision.provision.candidate = group.route.presentation.candidate
+  sameAuthority : provision.provision.authority = group.route.presentation.installer
+  institutionRoute : provision.provision.route = .presentationAndInstallation
+  sameFacts : provision.facts.facts = group.route.presentation.facts
+  linkedPresentation : provision.presentation group.route.presentation.presentation
+    provision.provision.office.identity provision.provision.candidate
+
+def ActualInstitutionAfterGroupDesignation (c : InstitutionAfterDesignationCase) : Prop :=
+  PresentationAndElectionTime.TimelyByCanon158p1 c.group.route.presentation ∧
+  ∃ time,
+    c.provision.institution c.provision.provisionAct c.group.route.presentation.presentation
+      c.provision.provision.office.identity c.provision.provision.candidate ∧
+    c.provision.competentProvisionAt time ∧
+    c.provision.priorActAt c.group.route.presentation.presentation
+      c.group.route.presentation.presentedAt time ∧
+    c.provision.occurredAt c.provision.provisionAct time ∧
+    time.tick ≤ c.provision.assessment.tick ∧
+    c.provision.canonicallyProvides c.provision.provisionAct
+      c.provision.provision.office.identity c.provision.provision.candidate time
+
+theorem actual_institution_supports_canonical_provision_gate
+    (c : InstitutionAfterDesignationCase) (actual : ActualInstitutionAfterGroupDesignation c) :
+    Canon146AcquisitionPrerequisites c.provision := by
+  obtain ⟨_,time,instituted,competent,prior,occurred,before,canonical⟩ := actual
+  exact ⟨.presentationInstitution c.group.route.presentation.presentation
+    c.group.route.presentation.presentedAt time c.institutionRoute c.linkedPresentation instituted competent
+    prior occurred before,⟨time,occurred,before,canonical⟩⟩
+
+theorem institution_requires_same_actual_presentation
+    (c : InstitutionAfterDesignationCase) (actual : ActualInstitutionAfterGroupDesignation c) :
+    PresentationAndElectionTime.ActualPresentationByCanon158p1 c.group.route.presentation :=
+  actual.1.1
+
+/-- A legal title independently established by a canonical office election
+may call for c.178. The designation is not that title by itself. -/
+structure IndependentOfficeElectionCase where
+  group : DemonstratedGroupDesignation
   accepted : ElectionAcceptance.AcceptedElectionCase
-  sameElection : accepted.election = group.route.response.election
   samePerson : accepted.person = group.route.presentation.candidate
   sameOffice : accepted.office = group.route.presentation.office
-  responseAct : group.route.response.response = some
-    (accepted.acceptance.id, .accepts, accepted.acceptanceEvent.occurredAt)
-  confirmation : Option ElectionConfirmation.ConfirmationCase
-  confirmationLinked : ∀ check,
-    confirmation = some check → check.accepted = accepted
+  independentlyQualifiesAsOfficeElection : EventId → OfficeId → PhysicalPersonId → Prop
 
-/-- This is a scope choice, not a legislative applicability finding. -/
-def ScopeObligation (c : AftermathCase) : ReferenceScope → Prop
-  | .designationProcedure => c.group.route.requirements
-  | .electionAndOfficeEffects =>
-      c.group.route.requirements ∧
-      (c.accepted.confirmationRequired →
-        ∃ check, c.confirmation = some check ∧
-          ElectionConfirmation.TimelyConfirmationRequestByCanon179p1 check ∧
-          ElectionConfirmation.ConfirmationWritingDutyByCanon179p3 check) ∧
-      (¬ c.accepted.confirmationRequired → c.confirmation = none)
+def ConditionalOfficeEffectFromIndependentElection
+    (c : IndependentOfficeElectionCase) (t : Instant)
+    (outcome : ElectionAcceptance.Canon178Outcome) : Prop :=
+  c.independentlyQualifiesAsOfficeElection c.accepted.election.event.id
+    c.accepted.office c.accepted.person ∧
+  ElectionAcceptance.Canon178Effect c.accepted t outcome
 
-theorem full_effects_reading_without_confirmation_gives_office
-    (c : AftermathCase)
-    (scope : ScopeObligation c .electionAndOfficeEffects)
-    (notRequired : ¬ c.accepted.confirmationRequired) :
-    ElectionAcceptance.ObtainsOfficeInFullRightByCanon178 c.accepted
-      c.accepted.acceptanceEvent.occurredAt ∧
-    c.confirmation = none := by
-  exact ⟨ElectionAcceptance.accepted_election_without_confirmation_gives_office_immediately
-    c.accepted notRequired, scope.2.2 notRequired⟩
-
-theorem full_effects_reading_requiring_confirmation_has_identified_request
-    (c : AftermathCase)
-    (scope : ScopeObligation c .electionAndOfficeEffects)
-    (required : c.accepted.confirmationRequired) :
-    ∃ check, c.confirmation = some check ∧
-      ElectionConfirmation.TimelyConfirmationRequestByCanon179p1 check ∧
-      ElectionConfirmation.ConfirmationWritingDutyByCanon179p3 check :=
-  scope.2.1 required
+theorem independent_office_election_can_have_canon178_effect
+    (c : IndependentOfficeElectionCase)
+    (qualifies : c.independentlyQualifiesAsOfficeElection c.accepted.election.event.id
+      c.accepted.office c.accepted.person)
+    (noConfirmation : ¬ c.accepted.confirmationRequired) :
+    ConditionalOfficeEffectFromIndependentElection c c.accepted.acceptanceEvent.occurredAt
+      .fullOffice :=
+  ⟨qualifies, ElectionAcceptance.accepted_election_without_confirmation_gives_office_immediately
+    c.accepted noConfirmation⟩
 
 end CanonLaw.Stage4.GroupPresentationAftermath

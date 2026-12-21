@@ -72,8 +72,7 @@ def CompromiseSelectionRequirements (c : CompromisePresentationCase) : Prop :=
   (∀ check, c.clericalCheck = some check →
     ¬ ElectionBasics.InvalidByCanon174p2 check) ∧
   ElectionProclamation.ProclamationDutySatisfiedByCanon176 c.selection
-    c.presentation.candidate ∧
-  ElectionResponse.TimelyAcceptanceByCanon177p1 c.response
+    c.presentation.candidate
 
 theorem unordained_commissioner_blocks_clerical_compromise
     (c : CompromisePresentationCase)

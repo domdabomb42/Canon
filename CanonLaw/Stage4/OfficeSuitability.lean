@@ -16,102 +16,138 @@ inductive QualitySource where
 
 structure SuitabilityCase where
   provision : OfficeProvision
+  facts : CoherentFacts
   provisionAct : ActId
   provisionActFor : ActId → OfficeId → PhysicalPersonId → Prop
   identifiedProvision : provisionActFor provisionAct provision.office.identity
     provision.candidate
   assessmentTime : Instant
   inChurchCommunion : PhysicalPersonId → Instant → Prop
+  sourceApplicable : QualitySource → ActId → OfficeId → Instant → Prop
+  qualitySurveyComplete : Prop
   requiredQuality : QualitySource → OfficeId → String → Prop
   possessesQuality : PhysicalPersonId → String → Instant → Prop
+  validityRequirementSurveyComplete : Prop
   expresslyRequiredForValidity : QualitySource → OfficeId → String → Prop
-  simonyInProvision : ActId → Prop
+  expressValidityImpliesRequirement : ∀ source quality,
+    expresslyRequiredForValidity source provision.office.identity quality →
+      requiredQuality source provision.office.identity quality
+  simonyInProvision : ActId → OfficeId → PhysicalPersonId → Instant → Prop
+
+def ApplicableQualityRequirement (c : SuitabilityCase) (source : QualitySource)
+    (quality : String) : Prop :=
+  c.sourceApplicable source c.provisionAct c.provision.office.identity c.assessmentTime ∧
+  c.requiredQuality source c.provision.office.identity quality
 
 def AllRequiredQualitiesPresent (c : SuitabilityCase) : Prop :=
-  ∀ source quality,
-    c.requiredQuality source c.provision.office.identity quality →
-      c.possessesQuality c.provision.candidate quality c.assessmentTime
+  c.qualitySurveyComplete ∧
+  ∀ source quality, ApplicableQualityRequirement c source quality →
+    c.possessesQuality c.provision.candidate quality c.assessmentTime
 
 def PromotableByCanon149p1 (c : SuitabilityCase) : Prop :=
   c.inChurchCommunion c.provision.candidate c.assessmentTime ∧
     AllRequiredQualitiesPresent c
 
+def ActualProvisionByCanon149 (c : SuitabilityCase) : Prop :=
+  ∃ event, c.facts.actEvent c.provisionAct = some event ∧
+    c.facts.facts.eventOccurred event c.assessmentTime
+
 def ExpressValidityDefect (c : SuitabilityCase) : Prop :=
   ∃ source quality,
-    c.requiredQuality source c.provision.office.identity quality ∧
+    ApplicableQualityRequirement c source quality ∧
     c.expresslyRequiredForValidity source c.provision.office.identity quality ∧
     ¬ c.possessesQuality c.provision.candidate quality c.assessmentTime
 
 def NonexpressQualityDefect (c : SuitabilityCase) : Prop :=
   ∃ source quality,
-    c.requiredQuality source c.provision.office.identity quality ∧
+    ApplicableQualityRequirement c source quality ∧
     ¬ c.expresslyRequiredForValidity source c.provision.office.identity quality ∧
     ¬ c.possessesQuality c.provision.candidate quality c.assessmentTime
 
 inductive InvalidForExpressQualityDefectByCanon149p2
     (c : SuitabilityCase) : Prop where
-  | express : ExpressValidityDefect c →
+  | express : ActualProvisionByCanon149 c → ExpressValidityDefect c →
       InvalidForExpressQualityDefectByCanon149p2 c
 
-/-- With no express validity defect, a missing nonexpress quality permits
-rescission; this is not a claim that every other validity condition holds. -/
+/-- A missing nonexpress quality allows rescission only when the actual relevant
+provision is identified and the other applicable validity requirements are surveyed. -/
 def RescindableForNonexpressDefectByCanon149p2
     (c : SuitabilityCase) : Prop :=
-  NonexpressQualityDefect c ∧ ¬ ExpressValidityDefect c
+  ActualProvisionByCanon149 c ∧ NonexpressQualityDefect c ∧
+  c.qualitySurveyComplete ∧ c.validityRequirementSurveyComplete ∧ ¬ ExpressValidityDefect c
 
 inductive ValidAgainstNonexpressQualityDefectByCanon149p2
     (c : SuitabilityCase) : Prop where
-  | nonexpressOnly :
-      NonexpressQualityDefect c →
-      ¬ ExpressValidityDefect c →
+  | nonexpressOnly : RescindableForNonexpressDefectByCanon149p2 c →
       ValidAgainstNonexpressQualityDefectByCanon149p2 c
 
 structure RescissionCase where
   suitability : SuitabilityCase
   decision : ActId
-  competentAuthorityDecree : ActId → OfficeId → Prop
-  administrativeTribunalSentence : ActId → OfficeId → Prop
+  decisionActor : SubjectId
+  decisionTime : Instant
+  competentAuthorityDecreeRescinds : ActId → ActId → SubjectId → OfficeId → PhysicalPersonId → Instant → Prop
+  administrativeTribunalSentenceRescinds : ActId → ActId → SubjectId → OfficeId → PhysicalPersonId → Instant → Prop
+
+def ActualRescissionDecision (c : RescissionCase) : Prop :=
+  (∃ event, c.suitability.facts.actEvent c.decision = some event ∧
+    c.suitability.facts.facts.eventOccurred event c.decisionTime) ∧
+  c.suitability.facts.facts.participant c.decision c.decisionActor .actor ∧
+  c.suitability.assessmentTime.tick ≤ c.decisionTime.tick
 
 inductive RescissionRouteByCanon149p2 (c : RescissionCase) : Prop where
   | competentDecree :
       RescindableForNonexpressDefectByCanon149p2 c.suitability →
-      c.competentAuthorityDecree c.decision
-        c.suitability.provision.office.identity →
+      ActualRescissionDecision c →
+      c.competentAuthorityDecreeRescinds c.decision c.suitability.provisionAct c.decisionActor
+        c.suitability.provision.office.identity c.suitability.provision.candidate c.decisionTime →
       RescissionRouteByCanon149p2 c
   | tribunalSentence :
       RescindableForNonexpressDefectByCanon149p2 c.suitability →
-      c.administrativeTribunalSentence c.decision
-        c.suitability.provision.office.identity →
+      ActualRescissionDecision c →
+      c.administrativeTribunalSentenceRescinds c.decision c.suitability.provisionAct c.decisionActor
+        c.suitability.provision.office.identity c.suitability.provision.candidate c.decisionTime →
       RescissionRouteByCanon149p2 c
 
 inductive InvalidForSimonyByCanon149p3
     (c : SuitabilityCase) : Prop where
-  | simony : c.simonyInProvision c.provisionAct →
+  | simony : ActualProvisionByCanon149 c →
+      c.simonyInProvision c.provisionAct c.provision.office.identity
+        c.provision.candidate c.assessmentTime →
       InvalidForSimonyByCanon149p3 c
 
 theorem missing_expressly_validity_required_quality_invalidates
     (c : SuitabilityCase) (source : QualitySource) (quality : String)
-    (required : c.requiredQuality source c.provision.office.identity quality)
+    (provision : ActualProvisionByCanon149 c)
+    (required : ApplicableQualityRequirement c source quality)
     (express : c.expresslyRequiredForValidity source
       c.provision.office.identity quality)
     (absent : ¬ c.possessesQuality c.provision.candidate quality c.assessmentTime) :
     InvalidForExpressQualityDefectByCanon149p2 c :=
-  .express ⟨source, quality, required, express, absent⟩
+  .express provision ⟨source, quality, required, express, absent⟩
 
 theorem nonexpress_defect_with_no_express_defect_is_rescindable
     (c : SuitabilityCase)
+    (actual : ActualProvisionByCanon149 c)
     (nonexpress : NonexpressQualityDefect c)
+    (survey : c.qualitySurveyComplete)
+    (validitySurvey : c.validityRequirementSurveyComplete)
     (noExpress : ¬ ExpressValidityDefect c) :
     RescindableForNonexpressDefectByCanon149p2 c :=
-  ⟨nonexpress, noExpress⟩
+  ⟨actual,nonexpress,survey,validitySurvey,noExpress⟩
 
 theorem nonexpress_defect_is_valid_against_this_defect_but_rescindable
     (c : SuitabilityCase)
+    (actual : ActualProvisionByCanon149 c)
     (nonexpress : NonexpressQualityDefect c)
+    (survey : c.qualitySurveyComplete)
+    (validitySurvey : c.validityRequirementSurveyComplete)
     (noExpress : ¬ ExpressValidityDefect c) :
     ValidAgainstNonexpressQualityDefectByCanon149p2 c ∧
       RescindableForNonexpressDefectByCanon149p2 c :=
-  ⟨.nonexpressOnly nonexpress noExpress, ⟨nonexpress, noExpress⟩⟩
+  let route := nonexpress_defect_with_no_express_defect_is_rescindable
+    c actual nonexpress survey validitySurvey noExpress
+  ⟨.nonexpressOnly route,route⟩
 
 theorem express_invalidity_and_nonexpress_rescission_routes_are_disjoint
     (c : SuitabilityCase)
@@ -119,22 +155,25 @@ theorem express_invalidity_and_nonexpress_rescission_routes_are_disjoint
     ¬ RescindableForNonexpressDefectByCanon149p2 c := by
   intro rescindable
   cases invalid with
-  | express defect => exact rescindable.2 defect
+  | express _ defect => exact rescindable.2.2.2.2 defect
 
 theorem competent_decree_can_rescind_nonexpress_quality_defect
     (c : RescissionCase)
     (defect : RescindableForNonexpressDefectByCanon149p2 c.suitability)
-    (decree : c.competentAuthorityDecree c.decision
-      c.suitability.provision.office.identity) :
+    (actual : ActualRescissionDecision c)
+    (decree : c.competentAuthorityDecreeRescinds c.decision c.suitability.provisionAct c.decisionActor
+      c.suitability.provision.office.identity c.suitability.provision.candidate c.decisionTime) :
     RescissionRouteByCanon149p2 c :=
-  .competentDecree defect decree
+  .competentDecree defect actual decree
 
 theorem simoniacal_provision_invalid_independently_of_qualities
     (c : SuitabilityCase)
-    (simony : c.simonyInProvision c.provisionAct)
+    (actual : ActualProvisionByCanon149 c)
+    (simony : c.simonyInProvision c.provisionAct c.provision.office.identity
+      c.provision.candidate c.assessmentTime)
     (_allQualities : AllRequiredQualitiesPresent c) :
     InvalidForSimonyByCanon149p3 c :=
-  .simony simony
+  .simony actual simony
 
 theorem missing_communion_blocks_promotion
     (c : SuitabilityCase)

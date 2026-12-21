@@ -58,6 +58,7 @@ class SixWorkerAssignmentTests(unittest.TestCase):
             "post_repair_latin_text", "post_repair_source_anomaly", "post_repair_source_witness",
             "source_correction_id", "source_transcription_status", "alternate_english_witness",
             "controlling_witness", "controlling_witness_latin_text", "official_erratum_witness",
+            "supplemental_c158p2_mapping_remediation",
             "related_repair_ids",
         }
         for prefix in self.manifest["existing_receipt_prefixes"]:
@@ -90,6 +91,12 @@ class SixWorkerAssignmentTests(unittest.TestCase):
                 self.assertFalse(removed, f"worker {worker} removed historic receipt fields: {historic['stable_id']}")
                 self.assertLessEqual(added, permitted_post_repair_fields,
                                      f"worker {worker} added undocumented receipt fields: {historic['stable_id']}")
+                if "supplemental_c158p2_mapping_remediation" in added:
+                    self.assertEqual(historic["stable_id"], "CIC:158:p2@reconciled")
+                    remediation = current["supplemental_c158p2_mapping_remediation"]
+                    self.assertEqual(remediation["primary_credit"], 0)
+                    self.assertEqual(remediation["prior_batch_commit"], "a375fe1")
+                    self.assertTrue(remediation["supplemental_current_mapping_evidence"])
 
     def test_balanced_remaining_workload_and_untouched_only_transfers(self):
         counts = list(self.manifest["remaining_workload_counts"].values())

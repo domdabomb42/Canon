@@ -15,24 +15,37 @@ structure OrdinaryPowerCase where
   office : OfficeId
   power : ActId
   jurisdiction : JurisdictionId
+  officeTenure : ActId
+  commencedAt : Instant
   assessment : Instant
-  ordinaryPowerOf : ActId → PhysicalPersonId → OfficeId → JurisdictionId → Prop
-  actualPower : ordinaryPowerOf power holder office jurisdiction
-  actualLossOfOffice : EventId → PhysicalPersonId → OfficeId → Prop
+  commencedByAssessment : commencedAt.tick ≤ assessment.tick
+  ordinaryPowerOf : ActId → PhysicalPersonId → OfficeId → JurisdictionId → ActId → Instant → Prop
+  actualPower : ordinaryPowerOf power holder office jurisdiction officeTenure commencedAt
+  actualLossOfOffice : EventId → PhysicalPersonId → OfficeId → ActId → Prop
 
 def CeasedByCanon143p1 (c : OrdinaryPowerCase) : Prop :=
   ∃ event time, c.facts.facts.eventOccurred event time ∧
-    time.tick ≤ c.assessment.tick ∧ c.actualLossOfOffice event c.holder c.office
+    c.commencedAt.tick ≤ time.tick ∧ time.tick ≤ c.assessment.tick ∧
+    c.actualLossOfOffice event c.holder c.office c.officeTenure
 
 theorem effective_loss_of_attached_office_ends_ordinary_power
     (c : OrdinaryPowerCase) (loss : OfficeLossPublicityCase)
     (sameHolder : loss.holder = c.holder) (sameOffice : loss.office = c.office)
-    (actual : c.actualLossOfOffice loss.loss.id loss.holder loss.office)
+    (actual : c.actualLossOfOffice loss.loss.id loss.holder loss.office c.officeTenure)
     (occurred : c.facts.facts.eventOccurred loss.loss.id loss.loss.occurredAt)
+    (afterCommencement : c.commencedAt.tick ≤ loss.loss.occurredAt.tick)
     (before : loss.loss.occurredAt.tick ≤ c.assessment.tick) :
     CeasedByCanon143p1 c := by
   rw [sameHolder,sameOffice] at actual
-  exact ⟨loss.loss.id,loss.loss.occurredAt,occurred,before,actual⟩
+  exact ⟨loss.loss.id,loss.loss.occurredAt,occurred,afterCommencement,before,actual⟩
+
+theorem earlier_office_loss_does_not_end_later_ordinary_power
+    (c : OrdinaryPowerCase)
+    (earlier : ∀ event time, c.facts.facts.eventOccurred event time →
+      c.actualLossOfOffice event c.holder c.office c.officeTenure →
+      time.tick < c.commencedAt.tick) : ¬ CeasedByCanon143p1 c := by
+  rintro ⟨event,time,occurred,afterCommencement,_,loss⟩
+  exact (Nat.not_lt_of_ge afterCommencement) (earlier event time occurred loss)
 
 inductive ChallengedOfficeAction where | removal | privation
   deriving DecidableEq
@@ -43,19 +56,25 @@ structure OrdinaryPowerChallengeCase where
   power : OrdinaryPowerCase
   challengedAction : ActId
   actionKind : ChallengedOfficeAction
+  actionEvent : Event
+  actionOccurred : eventCoherent power.facts actionEvent
+  officeActionEvent : ActId → EventId → Prop
+  actualOfficeActionEvent : officeActionEvent challengedAction actionEvent.id
   challenge : ActId
   challengeEvent : Event
   challengeOccurred : eventCoherent power.facts challengeEvent
   challengeActEvent : ActId → EventId → Prop
   actualChallengeEvent : challengeActEvent challenge challengeEvent.id
   challengeKind : ChallengeKind
-  lodgedBy : ActId → PhysicalPersonId → Prop
-  holderLodged : lodgedBy challenge power.holder
+  actionBeforeChallenge : actionEvent.occurredAt.tick ≤ challengeEvent.occurredAt.tick
+  challenger : SubjectId
+  lodgedBy : ActId → SubjectId → Prop
+  actuallyLodged : lodgedBy challenge challenger
   againstAction : ActId → ActId → Prop
   relevantChallenge : againstAction challenge challengedAction
-  actionAgainstOffice : ActId → OfficeId → ChallengedOfficeAction → Prop
-  relevantOffice : actionAgainstOffice challengedAction power.office actionKind
-  legitimate : ActId → ChallengeKind → Prop
+  actionAgainstOffice : ActId → PhysicalPersonId → OfficeId → ActId → ChallengedOfficeAction → Prop
+  relevantOffice : actionAgainstOffice challengedAction power.holder power.office power.officeTenure actionKind
+  legitimate : ActId → ChallengeKind → SubjectId → Prop
   challengeStillPending : ActId → Instant → Prop
   lawException : Option VersionId
   applicableException : VersionId → ActId → ActId → Instant → Prop
@@ -67,14 +86,14 @@ def SuspensionExceptionByCanon143p2 (c : OrdinaryPowerChallengeCase) : Prop :=
     c.exceptsSuspension law c.challenge c.power.power
 
 def DefaultSuspensionByCanon143p2 (c : OrdinaryPowerChallengeCase) : Prop :=
-  c.legitimate c.challenge c.challengeKind ∧
+  c.legitimate c.challenge c.challengeKind c.challenger ∧
   c.challengeEvent.occurredAt.tick ≤ c.power.assessment.tick ∧
   c.challengeStillPending c.challenge c.power.assessment ∧
   c.surveyComplete ∧ ¬ SuspensionExceptionByCanon143p2 c
 
 theorem legitimate_appeal_without_exception_suspends_ordinary_power
     (c : OrdinaryPowerChallengeCase)
-    (legitimate : c.legitimate c.challenge c.challengeKind)
+    (legitimate : c.legitimate c.challenge c.challengeKind c.challenger)
     (before : c.challengeEvent.occurredAt.tick ≤ c.power.assessment.tick)
     (pending : c.challengeStillPending c.challenge c.power.assessment)
     (survey : c.surveyComplete)

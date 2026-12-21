@@ -1,4 +1,5 @@
 import CanonLaw.Core.Coherence
+import CanonLaw.Sources.Identity
 
 /-! Local witness: `data/processed/reconciled-candidate-inventory.json`,
 cc.166 §3 and 168–170. These are local election conditions and invalidity
@@ -14,16 +15,32 @@ structure ElectionCase where
   occurrence : eventCoherent facts event
   college : InstitutionId
   member : PhysicalPersonId → InstitutionId → Prop
-  admitted : PhysicalPersonId → Prop
+  memberAt : PhysicalPersonId → InstitutionId → Instant → Prop
+  membershipAtOpening : ∀ p, member p college ↔ memberAt p college event.occurredAt
+  admitsPrincipal : EventId → PhysicalPersonId → InstitutionId → EventId → Prop
   titleConfersVote : PhysicalPersonId → String → Prop
+  /-- Ballots are indexed by the person in whose name the vote is cast,
+  independent of the physical actor of a legitimate proxy vote. -/
   ballotActsBy : PhysicalPersonId → List ActId
+  ballotPrincipal : ActId → PhysicalPersonId → Prop
+  principalUnique : ∀ act p q, ballotPrincipal act p → ballotPrincipal act q → p = q
   ballotRound : ActId → Nat
+  ballotScrutiny : ActId → EventId
+  roundOfScrutiny : EventId → Nat
+  scrutinyOfElection : EventId → EventId → Prop
   ballotsByDistinct : ∀ p, (ballotActsBy p).Nodup
   ballotOfElection : ActId → EventId → Prop
+  ballotActorFor : ActId → SubjectId → PhysicalPersonId → Prop
   ballotActors : ∀ p ballot, ballot ∈ ballotActsBy p →
-    facts.facts.participant ballot (.physical p) .actor
+    ∃ actor, facts.facts.participant ballot actor .actor ∧ ballotActorFor ballot actor p
   ballotsLinked : ∀ p ballot, ballot ∈ ballotActsBy p →
-    ballotOfElection ballot event.id
+    ballotOfElection ballot event.id ∧ ballotPrincipal ballot p ∧
+    scrutinyOfElection (ballotScrutiny ballot) event.id ∧ ballotRound ballot = roundOfScrutiny (ballotScrutiny ballot) ∧
+    (∃ occurredAt, facts.facts.eventOccurred (ballotScrutiny ballot) occurredAt) ∧
+    ∃ castEvent castTime, facts.actEvent ballot = some castEvent ∧ facts.facts.eventOccurred castEvent castTime
+  ballotsComplete : ∀ p ballot castEvent castTime, ballotOfElection ballot event.id →
+    ballotPrincipal ballot p → facts.actEvent ballot = some castEvent → facts.facts.eventOccurred castEvent castTime →
+    ballot ∈ ballotActsBy p
   freedomActuallyImpeded : EventId → Prop
   electorRoster : List PhysicalPersonId
   rosterDistinct : electorRoster.Nodup
@@ -31,6 +48,8 @@ structure ElectionCase where
   electors : Nat
   electorsMatchRoster : electors = electorRoster.length
   overlookedRoster : List PhysicalPersonId
+  omittedFromConvocation : EventId → PhysicalPersonId → Prop
+  overlookedExactly : ∀ p, p ∈ overlookedRoster ↔ member p college ∧ omittedFromConvocation event.id p
   overlookedDistinct : overlookedRoster.Nodup
   overlookedIncluded : ∀ p ∈ overlookedRoster, p ∈ electorRoster
   overlooked : Nat
@@ -51,6 +70,24 @@ def Canon168OneVote (c : ElectionCase) : Prop :=
   ∀ p first second,
     first ∈ c.ballotActsBy p → second ∈ c.ballotActsBy p →
       c.ballotRound first = c.ballotRound second → first = second
+
+theorem actual_ballot_cannot_be_omitted_from_own_name_roster
+    (c : ElectionCase) (p : PhysicalPersonId) (act : ActId) (event : EventId) (time : Instant)
+    (sameElection : c.ballotOfElection act c.event.id) (principal : c.ballotPrincipal act p)
+    (linked : c.facts.actEvent act = some event) (actual : c.facts.facts.eventOccurred event time) :
+    act ∈ c.ballotActsBy p := c.ballotsComplete p act event time sameElection principal linked actual
+
+theorem distinct_own_name_ballots_in_one_scrutiny_violate_canon168
+    (c : ElectionCase) (p : PhysicalPersonId) (first second : ActId)
+    (firstCast : first ∈ c.ballotActsBy p) (secondCast : second ∈ c.ballotActsBy p)
+    (distinct : first ≠ second) (sameScrutiny : c.ballotScrutiny first = c.ballotScrutiny second) :
+    ¬ Canon168OneVote c := by
+  intro compliant
+  have firstRound := (c.ballotsLinked p first firstCast).2.2.2.1
+  have secondRound := (c.ballotsLinked p second secondCast).2.2.2.1
+  apply distinct
+  apply compliant p first second firstCast secondCast
+  rw [firstRound,secondRound,sameScrutiny]
 
 theorem two_ballots_violate_canon168 (c : ElectionCase)
     (p : PhysicalPersonId) (first second : ActId)
@@ -105,38 +142,38 @@ theorem several_titles_do_not_change_one_vote_limit (c : ElectionCase)
     first = second :=
   compliant p first second firstCast secondCast sameRound
 
-/-- C.169 is a necessary validity condition, not sufficient validity of an
-election. -/
+/-- Admission is an actual admission of an elector's own vote, even if the
+admitted person never casts it. The actor of a purported proxy act is not by
+that fact admitted as an elector in his or her own name. -/
+def ActualAdmissionByCanon169 (c : ElectionCase) (p : PhysicalPersonId) (time : Instant) : Prop :=
+  ∃ event, c.facts.facts.eventOccurred event time ∧ c.admitsPrincipal event p c.college c.event.id
+
+/-- C.169 supplies an actual membership-based necessary validity condition
+for the election, without asserting sufficiency. -/
 def Canon169MemberAdmission (c : ElectionCase) : Prop :=
-  ∀ p, c.admitted p → c.member p c.college
+  ∀ p time, ActualAdmissionByCanon169 c p time → c.memberAt p c.college time
 
 inductive InvalidByCanon169 (c : ElectionCase) : Prop where
-  | outsiderAdmitted : (p : PhysicalPersonId) → c.admitted p →
-      ¬ c.member p c.college → InvalidByCanon169 c
+  | outsiderAdmitted : (p : PhysicalPersonId) → (time : Instant) →
+      ActualAdmissionByCanon169 c p time → ¬ c.memberAt p c.college time → InvalidByCanon169 c
 
 theorem admitted_nonmember_violates_canon169 (c : ElectionCase)
-    (p : PhysicalPersonId) (admitted : c.admitted p)
-    (outsider : ¬ c.member p c.college) :
-    ¬ Canon169MemberAdmission c := by
-  intro condition
-  exact outsider (condition p admitted)
+    (p : PhysicalPersonId) (time : Instant) (admitted : ActualAdmissionByCanon169 c p time)
+    (outsider : ¬ c.memberAt p c.college time) : ¬ Canon169MemberAdmission c :=
+  fun condition => outsider (condition p time admitted)
 
 theorem admitted_nonmember_invalidates_under_canon169 (c : ElectionCase)
-    (p : PhysicalPersonId) (admitted : c.admitted p)
-    (outsider : ¬ c.member p c.college) :
-    InvalidByCanon169 c :=
-  InvalidByCanon169.outsiderAdmitted p admitted outsider
+    (p : PhysicalPersonId) (time : Instant) (admitted : ActualAdmissionByCanon169 c p time)
+    (outsider : ¬ c.memberAt p c.college time) : InvalidByCanon169 c :=
+  InvalidByCanon169.outsiderAdmitted p time admitted outsider
 
 theorem member_only_admission_excludes_canon169_invalidity
-    (c : ElectionCase) (condition : Canon169MemberAdmission c) :
-    ¬ InvalidByCanon169 c := by
-  intro invalid
-  cases invalid with
-  | outsiderAdmitted p admitted outsider =>
-    exact outsider (condition p admitted)
+    (c : ElectionCase) (condition : Canon169MemberAdmission c) : ¬ InvalidByCanon169 c := by
+  rintro ⟨p,time,admitted,outsider⟩
+  exact outsider (condition p time admitted)
 
 theorem only_members_admitted_meets_canon169 (c : ElectionCase)
-    (allMembers : ∀ p, c.admitted p → c.member p c.college) :
+    (allMembers : ∀ p time, ActualAdmissionByCanon169 c p time → c.memberAt p c.college time) :
     Canon169MemberAdmission c := allMembers
 
 /-- C.170 requires an actual impediment, not just a complaint or report. -/
@@ -158,8 +195,17 @@ theorem no_actual_impediment_no_canon170_invalidity (c : ElectionCase)
 fear or fraud invalidates when it caused a directed choice, whether the
 pressure was direct or indirect. -/
 inductive CoercionMethod where | direct | indirect deriving DecidableEq, Repr
+inductive CoercionCause where | graveFear | deceit deriving DecidableEq, Repr
+inductive DirectedChoice where
+  | one (person : PhysicalPersonId)
+  | alternatives (persons : List PhysicalPersonId)
+
+def DirectedChoice.includes : DirectedChoice → PhysicalPersonId → Prop
+  | .one target, person => person = target
+  | .alternatives targets, person => targets.Nodup ∧ 2 ≤ targets.length ∧ person ∈ targets
 
 structure VoteCondition where
+  attachment : ActId
   attachedAt : Instant
   content : String
 
@@ -167,59 +213,31 @@ structure VoteCase where
   election : ElectionCase
   ballot : ActId
   voter : PhysicalPersonId
-  actor : election.facts.facts.participant ballot (.physical voter) .actor
+  cast : ballot ∈ election.ballotActsBy voter
+  castingActor : SubjectId
+  actor : election.facts.facts.participant ballot castingActor .actor
+  attributed : election.ballotActorFor ballot castingActor voter
   linked : election.ballotOfElection ballot election.event.id
-  coercedBy : CoercionMethod → Prop
-  graveFear : Prop
-  fraud : Prop
-  coercedToSpecificOrAlternativePersons : Prop
+  free : Prop
+  choiceAttributed : ActId → PhysicalPersonId → Prop
+  causedDirectedChoice : EventId → PhysicalPersonId → ActId → CoercionMethod → CoercionCause → DirectedChoice → Prop
   secret : Prop
   certain : Prop
-  absolute : Prop
   determined : Prop
   attachedConditions : List VoteCondition
+  conditionsDistinct : attachedConditions.Nodup
+  attachesConditionTo : VoteCondition → ActId → Prop
+  conditionsExactly : ∀ condition, condition ∈ attachedConditions ↔
+    attachesConditionTo condition ballot ∧ ∃ event,
+      election.facts.actEvent condition.attachment = some event ∧
+      election.facts.facts.eventOccurred event condition.attachedAt
 
 def Canon172CoercedChoice (c : VoteCase) : Prop :=
-  (∃ method, c.coercedBy method) ∧
-    (c.graveFear ∨ c.fraud) ∧
-    c.coercedToSpecificOrAlternativePersons
-
-def Canon172ValidForm (c : VoteCase) : Prop :=
-  ¬ Canon172CoercedChoice c ∧ c.secret ∧ c.certain ∧
-    c.absolute ∧ c.determined
-
-inductive InvalidByCanon172 (c : VoteCase) : Prop where
-  | coerced : Canon172CoercedChoice c → InvalidByCanon172 c
-  | unsecret : ¬ c.secret → InvalidByCanon172 c
-  | uncertain : ¬ c.certain → InvalidByCanon172 c
-  | conditional : ¬ c.absolute → InvalidByCanon172 c
-  | indeterminate : ¬ c.determined → InvalidByCanon172 c
-
-theorem direct_or_indirect_coercion_invalidates_vote (c : VoteCase)
-    (method : CoercionMethod) (coerced : c.coercedBy method)
-    (fearOrFraud : c.graveFear ∨ c.fraud)
-    (directed : c.coercedToSpecificOrAlternativePersons) :
-    InvalidByCanon172 c :=
-  InvalidByCanon172.coerced ⟨⟨method, coerced⟩, fearOrFraud, directed⟩
-
-theorem missing_vote_formality_invalidates (c : VoteCase)
-    (unsecret : ¬ c.secret ∨ ¬ c.certain ∨
-      ¬ c.absolute ∨ ¬ c.determined) : InvalidByCanon172 c := by
-  rcases unsecret with h | h | h | h
-  · exact InvalidByCanon172.unsecret h
-  · exact InvalidByCanon172.uncertain h
-  · exact InvalidByCanon172.conditional h
-  · exact InvalidByCanon172.indeterminate h
-
-theorem canon172_form_excludes_its_invalidity_routes (c : VoteCase)
-    (valid : Canon172ValidForm c) : ¬ InvalidByCanon172 c := by
-  intro invalid
-  cases invalid with
-  | coerced h => exact valid.1 h
-  | unsecret h => exact h valid.2.1
-  | uncertain h => exact h valid.2.2.1
-  | conditional h => exact h valid.2.2.2.1
-  | indeterminate h => exact h valid.2.2.2.2
+  ∃ compulsion atTime castEvent castTime method cause target person,
+    c.election.facts.facts.eventOccurred compulsion atTime ∧
+    c.election.facts.actEvent c.ballot = some castEvent ∧ c.election.facts.facts.eventOccurred castEvent castTime ∧
+    atTime.tick ≤ castTime.tick ∧ c.causedDirectedChoice compulsion c.voter c.ballot method cause target ∧
+    target.includes person ∧ c.choiceAttributed c.ballot person
 
 /-- Conditions attached before the election are dropped from the ballot's
 effective condition list. This says nothing about conditions attached later. -/
@@ -235,62 +253,129 @@ theorem preelection_condition_is_ignored (c : VoteCase)
   have notBefore := (List.mem_filter.mp included).2
   exact (Nat.not_le_of_gt before) (of_decide_eq_true notBefore)
 
-/-- C.171 §1 concerns capacity for this election at its occurrence. The
+/-- Absolutum is the absence of effective conditions, taking the expressly
+ignored pre-election conditions in §2 into account. Actual source-relative
+secrecy, certainty and determinacy remain separately classified. -/
+def VoteCase.absolute (c : VoteCase) : Prop := effectiveConditionsUnder172 c = []
+
+def Canon172ValidForm (c : VoteCase) : Prop :=
+  c.free ∧ ¬ Canon172CoercedChoice c ∧ c.secret ∧ c.certain ∧
+    c.absolute ∧ c.determined
+
+inductive InvalidByCanon172 (c : VoteCase) : Prop where
+  | unfree : ¬ c.free → InvalidByCanon172 c
+  | coerced : Canon172CoercedChoice c → InvalidByCanon172 c
+  | unsecret : ¬ c.secret → InvalidByCanon172 c
+  | uncertain : ¬ c.certain → InvalidByCanon172 c
+  | conditional : ¬ c.absolute → InvalidByCanon172 c
+  | indeterminate : ¬ c.determined → InvalidByCanon172 c
+
+theorem direct_or_indirect_coercion_invalidates_vote (c : VoteCase)
+    (coerced : Canon172CoercedChoice c) : InvalidByCanon172 c := InvalidByCanon172.coerced coerced
+
+theorem missing_vote_formality_invalidates (c : VoteCase)
+    (unsecret : ¬ c.secret ∨ ¬ c.certain ∨
+      ¬ c.absolute ∨ ¬ c.determined) : InvalidByCanon172 c := by
+  rcases unsecret with h | h | h | h
+  · exact InvalidByCanon172.unsecret h
+  · exact InvalidByCanon172.uncertain h
+  · exact InvalidByCanon172.conditional h
+  · exact InvalidByCanon172.indeterminate h
+
+theorem canon172_form_excludes_its_invalidity_routes (c : VoteCase)
+    (valid : Canon172ValidForm c) : ¬ InvalidByCanon172 c := by
+  intro invalid
+  cases invalid with
+  | unfree h => exact h valid.1
+  | coerced h => exact valid.2.1 h
+  | unsecret h => exact h valid.2.2.1
+  | uncertain h => exact h valid.2.2.2.1
+  | conditional h => exact h valid.2.2.2.2.1
+  | indeterminate h => exact h valid.2.2.2.2.2
+
+/-- C.171 §1 concerns capacity at the actual voting instant. The
 sentence and decree routes are distinct. -/
+inductive ExcommunicationInstrumentKind where
+  | judicialSentence | imposingDecree | declaringDecree
+  deriving DecidableEq
+
 structure VoterEligibilityFacts where
   election : ElectionCase
   capableOfHumanAct : PhysicalPersonId → Instant → Prop
-  activeVoice : PhysicalPersonId → InstitutionId → Instant → Prop
-  excommunicatedBySentence : PhysicalPersonId → Instant → Prop
-  excommunicatedByDecree : PhysicalPersonId → Instant → Prop
-  notoriousDefection : PhysicalPersonId → Instant → Prop
+  activeVoice : PhysicalPersonId → InstitutionId → EventId → Instant → Prop
+  excommunicationInstrument : ActId → PhysicalPersonId → ExcommunicationInstrumentKind → Instant → Prop
+  operativeExcommunicationThrough : ActId → PhysicalPersonId → Instant → Prop
+  defectedFromChurchCommunion : PhysicalPersonId → Instant → Prop
+  defectionFromChurchCommunionNotorious : PhysicalPersonId → Instant → Prop
+
+/-- This relation supplies the particular legal instrument and current
+operative effect as classified legal evidence. It does not determine when
+an excommunication is incurred, declared, suspended, or remitted. -/
+def ExcommunicationThroughCanon171n3 (c : VoterEligibilityFacts) (p : PhysicalPersonId)
+    (time : Instant) (kind : ExcommunicationInstrumentKind) : Prop :=
+  ∃ act event imposedAt, c.election.facts.actEvent act = some event ∧
+    c.election.facts.facts.eventOccurred event imposedAt ∧ imposedAt.tick ≤ time.tick ∧
+    c.excommunicationInstrument act p kind imposedAt ∧ c.operativeExcommunicationThrough act p time
+
+def VoterEligibilityFacts.excommunicatedBySentence (c : VoterEligibilityFacts)
+    (p : PhysicalPersonId) (time : Instant) : Prop :=
+  ExcommunicationThroughCanon171n3 c p time .judicialSentence
+
+def VoterEligibilityFacts.excommunicatedByDecree (c : VoterEligibilityFacts)
+    (p : PhysicalPersonId) (time : Instant) : Prop :=
+  ExcommunicationThroughCanon171n3 c p time .imposingDecree ∨
+  ExcommunicationThroughCanon171n3 c p time .declaringDecree
+
+def VoterEligibilityFacts.notoriousDefection (c : VoterEligibilityFacts)
+    (p : PhysicalPersonId) (time : Instant) : Prop :=
+  c.defectedFromChurchCommunion p time ∧ c.defectionFromChurchCommunionNotorious p time
 
 inductive ExcludedByCanon171 (c : VoterEligibilityFacts)
-    (p : PhysicalPersonId) : Prop where
-  | incapable : ¬ c.capableOfHumanAct p c.election.event.occurredAt →
-      ExcludedByCanon171 c p
-  | noActiveVoice : ¬ c.activeVoice p c.election.college
-      c.election.event.occurredAt → ExcludedByCanon171 c p
-  | sentenced : c.excommunicatedBySentence p c.election.event.occurredAt →
-      ExcludedByCanon171 c p
-  | decreed : c.excommunicatedByDecree p c.election.event.occurredAt →
-      ExcludedByCanon171 c p
-  | defected : c.notoriousDefection p c.election.event.occurredAt →
-      ExcludedByCanon171 c p
+    (p : PhysicalPersonId) (time : Instant) : Prop where
+  | incapable : ¬ c.capableOfHumanAct p time →
+      ExcludedByCanon171 c p time
+  | noActiveVoice : ¬ c.activeVoice p c.election.college c.election.event.id
+      time → ExcludedByCanon171 c p time
+  | sentenced : c.excommunicatedBySentence p time →
+      ExcludedByCanon171 c p time
+  | decreed : c.excommunicatedByDecree p time →
+      ExcludedByCanon171 c p time
+  | defected : c.notoriousDefection p time →
+      ExcludedByCanon171 c p time
 
 theorem incapable_person_is_excluded_from_vote
-    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
-    (incapable : ¬ c.capableOfHumanAct p c.election.event.occurredAt) :
-    ExcludedByCanon171 c p := .incapable incapable
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId) (time : Instant)
+    (incapable : ¬ c.capableOfHumanAct p time) :
+    ExcludedByCanon171 c p time := .incapable incapable
 
 theorem person_without_active_voice_is_excluded_from_vote
-    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
-    (absent : ¬ c.activeVoice p c.election.college c.election.event.occurredAt) :
-    ExcludedByCanon171 c p := .noActiveVoice absent
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId) (time : Instant)
+    (absent : ¬ c.activeVoice p c.election.college c.election.event.id time) :
+    ExcludedByCanon171 c p time := .noActiveVoice absent
 
 theorem sentenced_excommunicated_person_is_excluded_from_vote
-    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
-    (sentence : c.excommunicatedBySentence p c.election.event.occurredAt) :
-    ExcludedByCanon171 c p := .sentenced sentence
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId) (time : Instant)
+    (sentence : c.excommunicatedBySentence p time) :
+    ExcludedByCanon171 c p time := .sentenced sentence
 
 theorem decreed_excommunicated_person_is_excluded_from_vote
-    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
-    (decree : c.excommunicatedByDecree p c.election.event.occurredAt) :
-    ExcludedByCanon171 c p := .decreed decree
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId) (time : Instant)
+    (decree : c.excommunicatedByDecree p time) :
+    ExcludedByCanon171 c p time := .decreed decree
 
 theorem notorious_defection_excludes_vote
-    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
-    (defection : c.notoriousDefection p c.election.event.occurredAt) :
-    ExcludedByCanon171 c p := .defected defection
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId) (time : Instant)
+    (defection : c.notoriousDefection p time) :
+    ExcludedByCanon171 c p time := .defected defection
 
 theorem no_listed_ground_precludes_canon171_exclusion
-    (c : VoterEligibilityFacts) (p : PhysicalPersonId)
-    (capable : c.capableOfHumanAct p c.election.event.occurredAt)
-    (voice : c.activeVoice p c.election.college c.election.event.occurredAt)
-    (noSentence : ¬ c.excommunicatedBySentence p c.election.event.occurredAt)
-    (noDecree : ¬ c.excommunicatedByDecree p c.election.event.occurredAt)
-    (noDefection : ¬ c.notoriousDefection p c.election.event.occurredAt) :
-    ¬ ExcludedByCanon171 c p := by
+    (c : VoterEligibilityFacts) (p : PhysicalPersonId) (time : Instant)
+    (capable : c.capableOfHumanAct p time)
+    (voice : c.activeVoice p c.election.college c.election.event.id time)
+    (noSentence : ¬ c.excommunicatedBySentence p time)
+    (noDecree : ¬ c.excommunicatedByDecree p time)
+    (noDefection : ¬ c.notoriousDefection p time) :
+    ¬ ExcludedByCanon171 c p time := by
   intro exclusion
   cases exclusion with
   | incapable h => exact h capable
@@ -299,54 +384,84 @@ theorem no_listed_ground_precludes_canon171_exclusion
   | decreed h => exact noDecree h
   | defected h => exact noDefection h
 
-def NullVoteByCanon171 (c : VoterEligibilityFacts)
-    (p : PhysicalPersonId) (vote : ActId) : Prop :=
-  ExcludedByCanon171 c p ∧ vote ∈ c.election.ballotActsBy p
+def ExcludedAtActualCastByCanon171 (c : VoterEligibilityFacts) (p : PhysicalPersonId) (vote : ActId) : Prop :=
+  vote ∈ c.election.ballotActsBy p ∧ ∃ event time,
+    c.election.facts.actEvent vote = some event ∧ c.election.facts.facts.eventOccurred event time ∧
+    ExcludedByCanon171 c p time
 
-theorem excluded_voter_vote_null (c : VoterEligibilityFacts)
-    (p : PhysicalPersonId) (excluded : ExcludedByCanon171 c p)
-    (vote : ActId) (cast : vote ∈ c.election.ballotActsBy p) :
-    NullVoteByCanon171 c p vote ∧
-      c.election.ballotOfElection vote c.election.event.id :=
-  ⟨⟨excluded, cast⟩, c.election.ballotsLinked p vote cast⟩
+def NullVoteByCanon171 (c : VoterEligibilityFacts) (p : PhysicalPersonId) (vote : ActId) : Prop :=
+  vote ∈ c.election.ballotActsBy p ∧ ∃ castEvent castTime admittedAt,
+    c.election.facts.actEvent vote = some castEvent ∧ c.election.facts.facts.eventOccurred castEvent castTime ∧
+    ActualAdmissionByCanon169 c.election p admittedAt ∧ admittedAt.tick ≤ castTime.tick ∧
+    ExcludedByCanon171 c p castTime
 
-/-- C.171 §2's exception uses the tally after the excluded vote is removed
-and an accepted finding of evident insufficiency. `required` is supplied by
-the applicable election rule; c.171 does not itself set a majority. -/
+theorem excluded_voter_vote_null (c : VoterEligibilityFacts) (p : PhysicalPersonId) (vote : ActId)
+    (cast : vote ∈ c.election.ballotActsBy p) (event : EventId) (castTime admittedAt : Instant)
+    (linked : c.election.facts.actEvent vote = some event) (actual : c.election.facts.facts.eventOccurred event castTime)
+    (admitted : ActualAdmissionByCanon169 c.election p admittedAt) (before : admittedAt.tick ≤ castTime.tick)
+    (excluded : ExcludedByCanon171 c p castTime) : NullVoteByCanon171 c p vote :=
+  ⟨cast,event,castTime,admittedAt,linked,actual,admitted,before,excluded⟩
+
+/-- C.171 §2 removes the actual null votes from the decisive scrutiny. The
+required number after removal is supplied by an identified applicable legal
+rule, not an absolute majority imposed independently of that rule. -/
 structure ExcludedVoteTally where
   eligibility : VoterEligibilityFacts
-  voter : PhysicalPersonId
-  excluded : ExcludedByCanon171 eligibility voter
-  admitted : eligibility.election.admitted voter
-  vote : ActId
-  cast : vote ∈ eligibility.election.ballotActsBy voter
+  winner : PhysicalPersonId
+  scrutiny : EventId
+  resultEvent : EventId
+  resultTime : Instant
+  resultOccurred : eligibility.election.facts.facts.eventOccurred resultEvent resultTime
+  resultIdentifiesWinner : EventId → EventId → EventId → PhysicalPersonId → Prop
+  sameResult : resultIdentifiesWinner resultEvent eligibility.election.event.id scrutiny winner
+  scrutinyLinked : eligibility.election.scrutinyOfElection scrutiny eligibility.election.event.id
+  ballots : List ActId
+  ballotsDistinct : ballots.Nodup
+  countedInScrutiny : ActId → EventId → EventId → Prop
+  ballotsExactly : ∀ ballot, ballot ∈ ballots ↔
+    (∃ p, ballot ∈ eligibility.election.ballotActsBy p) ∧
+    eligibility.election.ballotScrutiny ballot = scrutiny ∧
+    countedInScrutiny ballot eligibility.election.event.id scrutiny
+  creditedTo : ActId → PhysicalPersonId
+  nullBallots : List ActId
+  nullDistinct : nullBallots.Nodup
+  nullExactly : ∀ ballot, ballot ∈ nullBallots ↔ ballot ∈ ballots ∧
+    ∃ p, NullVoteByCanon171 eligibility p ballot
+  ruleVersion : VersionId
+  ruleApplicable : VersionId → EventId → EventId → Instant → Prop
+  legalRuleApplies : ruleApplicable ruleVersion eligibility.election.event.id scrutiny resultTime
   required : Nat
-  electedVotesWithExcluded : Nat
-  electedVotesWithoutExcluded : Nat
-  voteForElected : Prop
-  countIfForElected : voteForElected →
-    electedVotesWithExcluded = electedVotesWithoutExcluded + 1
-  countIfForOther : ¬ voteForElected →
-    electedVotesWithExcluded = electedVotesWithoutExcluded
+  ruleRequiresNumber : VersionId → EventId → EventId → PhysicalPersonId → List ActId → Nat → Prop
+  requiredAfterRemoval : ruleRequiresNumber ruleVersion eligibility.election.event.id scrutiny winner
+    (ballots.filter (fun ballot => ballot ∉ nullBallots)) required
   evidentInsufficiencyFinding : Prop
-  findingSound : evidentInsufficiencyFinding → electedVotesWithoutExcluded < required
+  evidenceReviewComplete : Prop
+  findingSound : evidentInsufficiencyFinding →
+    ((ballots.filter (fun ballot => ballot ∉ nullBallots ∧ creditedTo ballot = winner)).length < required)
+
+def RemainingWinnerVotesByCanon171 (c : ExcludedVoteTally) : Nat :=
+  (c.ballots.filter (fun ballot => ballot ∉ c.nullBallots ∧ c.creditedTo ballot = c.winner)).length
+
+def InvalidByCanon171p2 (c : ExcludedVoteTally) : Prop :=
+  c.nullBallots ≠ [] ∧ c.evidentInsufficiencyFinding
 
 def Canon171NoEvidentException (c : ExcludedVoteTally) : Prop :=
-  ¬ c.evidentInsufficiencyFinding
+  c.nullBallots = [] ∨ c.required ≤ RemainingWinnerVotesByCanon171 c ∨
+  (c.evidenceReviewComplete ∧ ¬ c.evidentInsufficiencyFinding)
 
 theorem enough_votes_after_subtraction_precludes_canon171_exception
-    (c : ExcludedVoteTally)
-    (enough : c.required ≤ c.electedVotesWithoutExcluded) :
-    Canon171NoEvidentException c := by
-  intro finding
-  exact (Nat.not_lt_of_ge enough) (c.findingSound finding)
+    (c : ExcludedVoteTally) (enough : c.required ≤ RemainingWinnerVotesByCanon171 c) :
+    Canon171NoEvidentException c := Or.inr (Or.inl enough)
 
 theorem sound_evident_insufficiency_triggers_canon171_exception
-    (c : ExcludedVoteTally)
-    (finding : c.evidentInsufficiencyFinding) :
-    ¬ Canon171NoEvidentException c ∧
-      c.electedVotesWithoutExcluded < c.required :=
-  ⟨fun survives => survives finding, c.findingSound finding⟩
+    (c : ExcludedVoteTally) (null : c.nullBallots ≠ []) (finding : c.evidentInsufficiencyFinding) :
+    InvalidByCanon171p2 c ∧ ¬ Canon171NoEvidentException c ∧ RemainingWinnerVotesByCanon171 c < c.required := by
+  have insufficient : RemainingWinnerVotesByCanon171 c < c.required := c.findingSound finding
+  refine ⟨⟨null,finding⟩,?_,insufficient⟩
+  rintro (none | enough | ⟨_,noFinding⟩)
+  · exact null none
+  · exact (Nat.not_lt_of_ge enough) insufficient
+  · exact noFinding finding
 
 /-- More than one third overlooked is `electors < 3 * overlooked`.
 Actual attendance of all those overlooked defeats this invalidity route. -/
@@ -354,17 +469,21 @@ def MoreThanOneThirdOverlooked (c : ElectionCase) : Prop :=
   c.electors < 3 * c.overlooked
 
 def AllOverlookedPresent (c : ElectionCase) : Prop :=
-  c.overlookedActuallyPresent = c.overlooked
+  ∀ p, p ∈ c.overlookedRoster → c.actuallyPresent p
 
 inductive InvalidByCanon166p3 (c : ElectionCase) : Prop where
   | excessiveOmission : MoreThanOneThirdOverlooked c →
       ¬ AllOverlookedPresent c → InvalidByCanon166p3 c
 
-theorem more_than_third_absent_invalidates (c : ElectionCase)
-    (many : MoreThanOneThirdOverlooked c)
-    (someAbsent : ¬ AllOverlookedPresent c) :
+theorem more_than_third_overlooked_and_some_absent_invalidates (c : ElectionCase)
+    (many : MoreThanOneThirdOverlooked c) (p : PhysicalPersonId)
+    (overlooked : p ∈ c.overlookedRoster) (absent : ¬ c.actuallyPresent p) :
     InvalidByCanon166p3 c :=
-  InvalidByCanon166p3.excessiveOmission many someAbsent
+  InvalidByCanon166p3.excessiveOmission many (fun allPresent => absent (allPresent p overlooked))
+
+theorem more_than_third_absent_invalidates (c : ElectionCase)
+    (many : MoreThanOneThirdOverlooked c) (someAbsent : ¬ AllOverlookedPresent c) :
+    InvalidByCanon166p3 c := InvalidByCanon166p3.excessiveOmission many someAbsent
 
 theorem attendance_of_all_overlooked_prevents_canon166p3_invalidity
     (c : ElectionCase) (allPresent : AllOverlookedPresent c) :

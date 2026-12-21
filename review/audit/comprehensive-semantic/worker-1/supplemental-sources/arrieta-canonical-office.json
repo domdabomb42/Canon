@@ -1,0 +1,19 @@
+{
+  "url": "https://www.iusecclesiae.it/article/download/713/1306",
+  "retrieval_date": "2026-12-20",
+  "source_sha256": "1c14560f552bb4d4b10aa83cf4d6dc360030d3cb04989ca142d3b2a9dcf976bd",
+  "cache_path": "data/raw/supplemental/arrieta-canonical-office.pdf",
+  "page_index": 21,
+  "printed_page": 112,
+  "coordinate": "rendered_scanned_pdf_page",
+  "render_matrix": 1.6,
+  "render_sha256": "0d1b170f4a623025e92cc52499e3770b5664c947bcb43d79f4f8f4f2b138efcd",
+  "relevant_region_pixels": [
+    139,
+    765,
+    651,
+    900
+  ],
+  "classification": "scholarly_commentary_not_authentic_interpretation",
+  "finding": "Juan Ignacio Arrieta, Funzione pubblica e ufficio ecclesiastico, Ius Ecclesiae, printed p112 note 57. Visual scan distinguishes canonical title grant by institution after presentation from confirmation of election and other provision routes; section b distinguishes actual taking possession. PDF is image-only; no machine exact normalized text span asserted."
+}

@@ -1135,7 +1135,31 @@
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
-          ]
+          ],
+          "alternate_english_witness": {
+            "stable_id": "CIC:10:main@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 3,
+                "start": 905,
+                "end": 1049,
+                "page_text_sha256": "a8472bf9cf0e6f4cdaf076c1b214876bb2679a99bb08a228e2de848c070ec493",
+                "slice_sha256": "f3fe044552a295024e754a8d96781d55ed38c12650304a735de3f06ebeb35d31"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -1402,7 +1426,31 @@
             "jurisdiction_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
-          ]
+          ],
+          "alternate_english_witness": {
+            "stable_id": "CIC:12:p3@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 3,
+                "start": 1521,
+                "end": 1739,
+                "page_text_sha256": "a8472bf9cf0e6f4cdaf076c1b214876bb2679a99bb08a228e2de848c070ec493",
+                "slice_sha256": "11f5e23ef6f5da07c659b207bde23f97aa03069013cce8b6997737828edc1786"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -2163,7 +2211,31 @@
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
-          ]
+          ],
+          "alternate_english_witness": {
+            "stable_id": "CIC:17:main@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 4,
+                "start": 1746,
+                "end": 2053,
+                "page_text_sha256": "4556296994f24d136fe41ea2401299cee6c0cf48de519bded9e46491a04606ed",
+                "slice_sha256": "a17f436cdb325f8fe73746475bb47e29901750810d0b1223b98c2f8bc748eba6"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -14845,7 +14917,31 @@
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
-          ]
+          ],
+          "alternate_english_witness": {
+            "stable_id": "CIC:125:p2@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 21,
+                "start": 599,
+                "end": 890,
+                "page_text_sha256": "fc38e77fe0cb7a1c6774910299059f448ec1d66853036a099b1ae5d501bc8bd7",
+                "slice_sha256": "17dfe3da00cde416911e7ca224df17db5f629843740f71c21a052864a4c73564"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -15333,7 +15429,31 @@
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
-          ]
+          ],
+          "alternate_english_witness": {
+            "stable_id": "CIC:128:main@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 22,
+                "start": 715,
+                "end": 873,
+                "page_text_sha256": "5c55dffa813ec12064bab6e2e08fa90385cbe4f0a0f74444fdeeb248ab8a27f1",
+                "slice_sha256": "6fb59b3a4a6e9433723fae19a36f959f05c7ffb398a7408e2a0626b213a4cb33"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -17518,6 +17638,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.OrdinaryPowerContinuity",
           "stage4_theorems": [
+            "CanonLaw.Stage4.OrdinaryPowerContinuity.earlier_office_loss_does_not_end_later_ordinary_power",
             "CanonLaw.Stage4.OrdinaryPowerContinuity.effective_loss_of_attached_office_ends_ordinary_power"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
@@ -17691,7 +17812,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.SuppliedExecutivePower",
           "stage4_theorems": [
-            "CanonLaw.Stage4.SuppliedExecutivePower.canon966_faculty_uses_same_supply_ground"
+            "CanonLaw.Stage4.SuppliedExecutivePower.canon966_faculty_uses_same_supply_ground",
+            "CanonLaw.Stage4.SuppliedExecutivePower.different_faculty_not_supplied_by_this_case",
+            "CanonLaw.Stage4.SuppliedExecutivePower.specified_faculty_uses_same_supply_ground"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
@@ -17872,7 +17995,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.CanonicalOfficeProvision",
           "stage4_theorems": [
-            "CanonLaw.Stage4.CanonicalOfficeProvision.no_canonical_route_no_canon146_acquisition_prerequisite"
+            "CanonLaw.Stage4.CanonicalOfficeProvision.no_canonical_route_no_canon146_acquisition_prerequisite",
+            "CanonLaw.Stage4.CanonicalOfficeProvision.no_identified_canonical_provision_blocks_canon146"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
@@ -17941,6 +18065,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.CanonicalOfficeProvision",
           "stage4_theorems": [
+            "CanonLaw.Stage4.CanonicalOfficeProvision.completed_route_identifies_actual_provision_event",
             "CanonLaw.Stage4.CanonicalOfficeProvision.election_without_confirmation_and_acceptance_not_complete",
             "CanonLaw.Stage4.CanonicalOfficeProvision.identified_simple_election_and_acceptance_completes_canon147_route"
           ],
@@ -17956,7 +18081,38 @@
             "authority_requires_case_review",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "Latin institutio is the canonical appointment or institution conferred by competent authority following presentation.",
+            "english_reading": "Vatican English installation; professional CLSGBI English appointment.",
+            "qualification": "A physical installation or taking possession alone is not the canonical appointment route. Both archived translations remain separate from the controlling Latin.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:147:main@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 26,
+                "start": 261,
+                "end": 689,
+                "page_text_sha256": "1dd93732aeb33fc21f7ed96a09cba736577f8bc184c674a58d97a8f08603cc3d",
+                "slice_sha256": "0862fd24b67f2d361ab6863776732c58eddac49528fedb7a8b65ca32e748e3b2"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -18013,7 +18169,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.OfficeAuthorityAndPossession",
           "stage4_theorems": [
-            "CanonLaw.Stage4.OfficeAuthorityAndPossession.express_other_provision_blocks_canon148_default",
+            "CanonLaw.Stage4.OfficeAuthorityAndPossession.applicable_other_provision_blocks_canon148_default",
             "CanonLaw.Stage4.OfficeAuthorityAndPossession.structural_authority_without_exception_may_provide"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
@@ -18449,7 +18605,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.OfficeCompatibilityAndVacancy",
           "stage4_theorems": [
-            "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.later_vacancy_does_not_validate_nonvacant_provision"
+            "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.later_vacancy_does_not_validate_nonvacant_provision",
+            "CanonLaw.Stage4.OfficeCompatibilityAndVacancy.permitted_anticipatory_provision_excludes_canon153p1_invalidity"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
@@ -18693,6 +18850,7 @@
             "CanonLaw.Stage4.SubstitutedOfficeProvision.no_completed_provision_no_canon155_status",
             "CanonLaw.Stage4.SubstitutedOfficeProvision.substitute_does_not_gain_power_from_this_conferral",
             "CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_appointee_receives_ordinary_status",
+            "CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_status_matches_ordinary_status",
             "CanonLaw.Stage4.SubstitutedOfficeProvision.substituted_status_requires_completed_provision"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
@@ -18917,6 +19075,7 @@
           "stage4_module": "CanonLaw.Stage4.PresentationAndElectionTime",
           "stage4_theorems": [
             "CanonLaw.Stage4.PresentationAndElectionTime.late_without_contrary_law_blocks_canon158_presentation",
+            "CanonLaw.Stage4.PresentationAndElectionTime.unaware_or_unable_ticks_do_not_count",
             "CanonLaw.Stage4.PresentationAndElectionTime.wrong_installer_blocks_canon158_presentation"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
@@ -18932,7 +19091,38 @@
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "Presentation must be made to the competent authority for canonical appointment to the specific office.",
+            "english_reading": "Vatican English install; professional CLSGBI English make an appointment.",
+            "qualification": "Canonical institution in this route is distinguished from physical installation or taking possession. The useful time condition follows c162, cc201–203.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:158:p1@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 27,
+                "start": 1225,
+                "end": 1552,
+                "page_text_sha256": "1a6baa56afdcf73000b425acaf154190b5daf964a90df1e7732c88bc9eaba345",
+                "slice_sha256": "a7ce104db51354a917753016ceea412901a29e1dd58f539772f74dea8aca4151"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         },
         {
           "provision": "p2",
@@ -18969,8 +19159,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.GroupPresentationElection",
           "stage4_theorems": [
-            "CanonLaw.Stage4.GroupPresentationAftermath.full_effects_reading_requiring_confirmation_has_identified_request",
-            "CanonLaw.Stage4.GroupPresentationAftermath.full_effects_reading_without_confirmation_gives_office",
+            "CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate",
+            "CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office",
+            "CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect",
             "CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented",
             "CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule",
             "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election",
@@ -18989,7 +19180,9 @@
             "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_without_election_result_fails",
             "CanonLaw.Stage4.GroupPresentationElection.successful_election_after_exclusion_refutes_insufficiency_finding",
             "CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection",
-            "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection"
+            "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection",
+            "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation",
+            "CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
@@ -19063,6 +19256,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.PresentationAndElectionTime",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PresentationAndElectionTime.consulted_candidate_without_refusal_after_period_is_presentable",
             "CanonLaw.Stage4.PresentationAndElectionTime.timely_refusal_blocks_canon159_presentation",
             "CanonLaw.Stage4.PresentationAndElectionTime.unwilling_candidate_cannot_be_presented",
             "CanonLaw.Stage4.PresentationAndElectionTime.willing_candidate_with_no_declination_is_presentable"
@@ -19331,7 +19525,38 @@
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "The presented candidate renounces or dies before actual canonical institution.",
+            "english_reading": "Vatican English before the installation; professional CLSGBI English before the appointment is made.",
+            "qualification": "The legal appointment event is distinct from a later physical taking of possession.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:161:p2@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 28,
+                "start": 192,
+                "end": 413,
+                "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+                "slice_sha256": "0d67bd242da59fe0932f0cddf5c0501a616ad7f71b3d30fefbe9ca226a637f04"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -19392,8 +19617,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.PresentationFailure",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PresentationAndElectionTime.missing_proper_ordinary_assent_blocks_substitute_provision",
-            "CanonLaw.Stage4.PresentationAndElectionTime.two_unsuitable_candidates_lose_presentation_right"
+            "CanonLaw.Stage4.PresentationFailure.missing_ordinary_assent_blocks_free_provision",
+            "CanonLaw.Stage4.PresentationFailure.two_distinct_unsuitable_presentations_lose_right",
+            "CanonLaw.Stage4.PresentationFailure.unlisted_timely_presentation_refutes_completed_history"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
@@ -19408,7 +19634,38 @@
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "The authority competent to confer canonical institution may freely provide for the vacant office, with assent of the appointee's proper Ordinary.",
+            "english_reading": "Vatican English authority competent to install; CLSGBI English authority who is competent to appoint.",
+            "qualification": "Competence to confer juridic title is distinct from physical installation or taking possession.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:162:main@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 28,
+                "start": 423,
+                "end": 795,
+                "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+                "slice_sha256": "9c42f2be5bd506dc63f76b64d0e465ea7162082c072d35d8f40f9f132bca6dba"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -19462,7 +19719,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw.Stage4.PresentationAndElectionTime",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PresentationAndElectionTime.installing_unpresented_candidate_does_not_fulfill_canon163"
+            "CanonLaw.Stage4.PresentationAndElectionTime.installing_unpresented_candidate_does_not_fulfill_canon163",
+            "CanonLaw.Stage4.PresentationAndElectionTime.no_eligible_and_no_several_suitable_no_canon163_duty"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
@@ -19475,7 +19733,38 @@
           "unresolved_applicability": [
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_installation_vs_canonical_institution",
+            "source_based_reading": "Competent authority must confer canonical institution upon the legally presented suitable candidate who has accepted; if several suitable candidates have been legally presented it must appoint one of them.",
+            "english_reading": "Vatican English install; professional CLSGBI English appoint.",
+            "qualification": "Actual legal institution differs from physical installation or possession; choice among eligible persons does not itself confer office.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:163:main@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 28,
+                "start": 805,
+                "end": 1076,
+                "page_text_sha256": "56596c84ea4b0de46001ec059e61dbeaf62f247ef5fe93723bb366991b9dc739",
+                "slice_sha256": "40e88dbaf60ab03f6f90889c1c9fd8f663f6501648a7dd52880dd5a654481177"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -19531,7 +19820,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.PresentationAndElectionTime",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PresentationAndElectionTime.contrary_statute_blocks_default_election_deadline"
+            "CanonLaw.Stage4.PresentationAndElectionTime.contrary_rule_blocks_only_its_own_default_canon"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
@@ -19602,6 +19891,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.PresentationAndElectionTime",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PresentationAndElectionTime.contrary_statute_blocks_default_election_deadline",
             "CanonLaw.Stage4.PresentationAndElectionTime.timely_election_blocks_default_canon165_takeover"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
@@ -19794,7 +20084,8 @@
             "CanonLaw.Stage4.ElectionBasics.attendance_of_all_overlooked_prevents_canon166p3_invalidity",
             "CanonLaw.Stage4.ElectionBasics.exactly_one_third_cannot_trigger_canon166p3",
             "CanonLaw.Stage4.ElectionBasics.exactly_one_third_not_more_than_third",
-            "CanonLaw.Stage4.ElectionBasics.more_than_third_absent_invalidates"
+            "CanonLaw.Stage4.ElectionBasics.more_than_third_absent_invalidates",
+            "CanonLaw.Stage4.ElectionBasics.more_than_third_overlooked_and_some_absent_invalidates"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",
@@ -20000,6 +20291,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw.Stage4.ElectionBasics",
           "stage4_theorems": [
+            "CanonLaw.Stage4.ElectionBasics.actual_ballot_cannot_be_omitted_from_own_name_roster",
+            "CanonLaw.Stage4.ElectionBasics.distinct_own_name_ballots_in_one_scrutiny_violate_canon168",
             "CanonLaw.Stage4.ElectionBasics.several_titles_do_not_change_one_vote_limit",
             "CanonLaw.Stage4.ElectionBasics.two_ballots_violate_canon168",
             "CanonLaw.Stage4.ElectionBasics.two_votes_in_distinct_rounds_respect_local_one_vote_rule"
@@ -20220,7 +20513,38 @@
           "unresolved_applicability": [
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_incapacity_heading_mistranscription",
+            "source_based_reading": "The following are legally incapable of casting a vote; the listed grounds exclude, rather than confer, voting capacity.",
+            "english_reading": "Vatican English heading effected to vote; professional CLSGBI legally incapable of casting a vote.",
+            "qualification": "Inhabiles denotes incapacity and §2 confirms nullity of the vote if an excluded person is admitted.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:171:p1@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 29,
+                "start": 1146,
+                "end": 1200,
+                "page_text_sha256": "93c333073a962f3650cc84734a62d4ec34ee87adb02f03264d7e738e0c581b48",
+                "slice_sha256": "6f843196530fb7ae2722f9dd2ca289c84020f6e3782c29bc828a2d49adb34e95"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         },
         {
           "provision": "p1i1",
@@ -20594,7 +20918,38 @@
           "unresolved_applicability": [
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_malice_vs_deceit",
+            "source_based_reading": "Free vote required; grave fear or deceit causally inducing choice of a specific person or alternative persons directly or indirectly invalidates that vote.",
+            "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+            "qualification": "Dolus concerns legally relevant deceit or fraud; mere hostile intention does not itself establish this causal route.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:172:p1i1@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 29,
+                "start": 1725,
+                "end": 1890,
+                "page_text_sha256": "93c333073a962f3650cc84734a62d4ec34ee87adb02f03264d7e738e0c581b48",
+                "slice_sha256": "93b036673640dfb79c2f0ed963833bf03bf5364ac931cc897830f9de73f19185"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         },
         {
           "provision": "p1i2",

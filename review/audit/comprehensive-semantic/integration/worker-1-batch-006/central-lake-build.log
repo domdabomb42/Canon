@@ -1,0 +1,229 @@
+⚠ [1783/1991] Replayed CanonLaw.Proofs.LocalInteractions
+warning: CanonLaw/Proofs/LocalInteractions.lean:33:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1785/1991] Replayed CanonLaw.Review.BooksIIVII
+warning: CanonLaw/Review/BooksIIVII.lean:105:30: Variable name `permission` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _permission
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Review/BooksIIVII.lean:111:19: Variable name `existsFact` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _existsFact
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1849/1991] Replayed CanonLaw.Stage4.BookVSubstantive
+warning: CanonLaw/Stage4/BookVSubstantive.lean:33:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [BookVTemporalGoodsRegime] at regime
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CanonLaw/Stage4/BookVSubstantive.lean:533:5: Variable name `civil` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _civil
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookVSubstantive.lean:557:5: Variable name `mortis` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _mortis
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1931/1991] Replayed CanonLaw.Stage4.PresentationAndElectionTime
+warning: CanonLaw/Stage4/PresentationAndElectionTime.lean:144:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [1976/1991] Replayed CanonLaw.Stage4.BookIVSubstantive
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:104:5: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:503:5: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:953:5: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:954:5: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:3176:5: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:4377:5: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:4425:5: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:5334:5: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:5335:5: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1977/1991] Replayed CanonLaw.Stage4.PenalLaw
+warning: CanonLaw/Stage4/PenalLaw.lean:128:5: Variable name `omission` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _omission
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1978/1991] Replayed CanonLaw.BookVII.ProceduralRules
+warning: CanonLaw/BookVII/ProceduralRules.lean:92:51: Variable name `accusedPresent` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _accusedPresent
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/ProceduralRules.lean:136:4: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reservedPanelValid, reservedCauseRequiresThreeJudges] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/ProceduralRules.lean:233:39: Variable name `panel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _panel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1983/1991] Replayed CanonLaw.BookVII.Parallel.Agent2
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:191:5: Variable name `actor` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _actor
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:761:24: This simp argument is unused:
+  incidentalDecreeMayBeDelegated
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:1139:7: Variable name `years` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _years
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1985/1991] Replayed CanonLaw.BookVII.Parallel.Agent1
+warning: CanonLaw/BookVII/Parallel/Agent1.lean:536:5: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent1.lean:1101:5: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent1.lean:1691:28: Variable name `sanction` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sanction
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1989/1991] Replayed CanonLaw.BookVII.Parallel.Agent4
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:44:5: Variable name `knownDefect` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _knownDefect
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:496:24: Variable name `otherSpouseConsents` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _otherSpouseConsents
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:809:5: Variable name `eligible` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _eligible
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:812:72: This simp argument is unused:
+  eligible
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [juristActuallyInspectsProcessActs, juristMayInspectProcessActs, juristDeclines]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:827:5: Variable name `declines` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _declines
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:999:25: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:1415:19: Variable name `penalAppeal` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _penalAppeal
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:1455:5: Variable name `sentenceResJudicata` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sentenceResJudicata
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:1587:27: Variable name `start` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _start
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent4.lean:1740:32: Variable name `graveFault` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _graveFault
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (1991 jobs).
+

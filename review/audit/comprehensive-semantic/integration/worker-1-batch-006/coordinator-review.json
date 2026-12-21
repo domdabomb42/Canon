@@ -1,0 +1,54 @@
+{
+  "reviewer": "coordinator",
+  "worker": 1,
+  "worker_commit": "a375fe15f614c26ac2b7c71b4c6d17ff40204f9c",
+  "parent": "26ab81b52ad66cb889807c3b42ba4de61ed73611",
+  "assignment_generation": "six-worker-v2-20261220",
+  "batch_ordinal_range": [250, 300],
+  "receipt_count": 50,
+  "code_patch_sha256": "0f6936b7c5ae3b20b1a7f96fa2cb3e4d21b559362bb2c7387788fd4d5b75637c",
+  "central_decision": "integrated_and_verified",
+  "primary_grade_changes": 0,
+  "category_disposition": {
+    "CATEGORY_1": "Two genuine uncertainties accepted: CIC:144:p1@reconciled and CIC:144:p2@reconciled. Conditional branches remain explicit; neither interpretation is asserted.",
+    "CATEGORY_2": "Thirteen findings resolved. Four Latin correction records and two official errata registered; exact alternate English source slices verified; Stage 4 and Stage 5 regenerated.",
+    "CATEGORY_3": "Thirty findings resolved and reverified."
+  },
+  "source_review": {
+    "latin_corrections": ["WEB-149-P1", "WEB-157-MAIN", "WEB-163-MAIN", "WEB-172-P1I1"],
+    "official_errata": ["AAS-1983-ERRATUM-144-P2", "AAS-1983-ERRATUM-155-MAIN"],
+    "alternate_english_exact_slices_verified": 12,
+    "affected_stage4_coverage_regenerated": true,
+    "stage5_sync_identities": 3770,
+    "limits": "Pinned official AAS/OCR and archive evidence reviewed. Physical AAS printing collation, individual law-in-force status, and canonical legal outcomes are not certified."
+  },
+  "verification": {
+    "lake_build_exit": 0,
+    "lake_build_jobs": 1991,
+    "batch_fixture_exit": 0,
+    "bridge_supplemental_fixture_exit": 0,
+    "legacy_supplemental_fixture_exit": 0,
+    "batch_proof_audit_exit": 0,
+    "batch_proof_declarations": 472,
+    "batch_proof_violations": 0,
+    "whole_project_proof_audit_exit": 0,
+    "whole_project_declarations": 21083,
+    "whole_project_theorems": 9814,
+    "whole_project_proof_violations": 0,
+    "focused_python_tests": 29,
+    "reconciliation_unfinished_mapping_count": 0
+  },
+  "remaining_findings": {
+    "CATEGORY_1": ["CIC:144:p1@reconciled", "CIC:144:p2@reconciled"],
+    "CATEGORY_2": [],
+    "CATEGORY_3": [],
+    "blocking": false
+  },
+  "evidence_files": [
+    "central-lake-build.log",
+    "central-focused-tests.log",
+    "central-proof-audit.log",
+    "review.json",
+    "code.patch"
+  ]
+}

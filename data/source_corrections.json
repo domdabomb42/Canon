@@ -1435,6 +1435,110 @@
         "end": 1267,
         "clause_text_sha256": "c634f3d2740baf69606cd5cf9d87e80408552b5273d9c6a111983d902606d700"
       }
+    },
+    {
+      "id": "WEB-149-P1",
+      "canon": "149",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "officum",
+      "editorial_reading": "officium",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 23, PDF page index 53",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Primary coordinator verified the exact locked AAS p.23 page-index-53 clause and hash; it reads officium. The official English witness identifies an office and corroborates the correction. Preserve raw archived Latin separately. Source transcription only; physical printing, current applicability, and canonical interpretation remain unverified. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Ut ad officium ecclesiasticum quis promoveatur, debet esse in Ecclesiae communione necnon idoneus, scilicet iis qualitatibus praeditus, quae iure universali vel particulari aut lege fundationis ad idem officium requiruntur.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 53,
+        "page_text_sha256": "504e0c51c6ea5198ca0aa4fc3c7ecc0142bc06ecc86b356b9bd292ea8f713491",
+        "start": 1288,
+        "end": 1511,
+        "clause_text_sha256": "93962cd7d14477b2141cf606f602716e1c4b77f8f6c213f84db8e5129a678986"
+      }
+    },
+    {
+      "id": "WEB-157-MAIN",
+      "canon": "157",
+      "provision": "main",
+      "language": "latin",
+      "observed": "statuatur.",
+      "editorial_reading": "statuatur,",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 24, PDF page index 54",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Primary coordinator verified the exact locked AAS p.24 page-index-54 clause and hash; the clause ends statuatur, preserving the nisi conditional sentence. Official English corroborates the conditional structure. Preserve raw archive punctuation separately. Source transcription only; physical printing, current applicability, and canonical interpretation remain unverified. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Nisi aliud explicite iure statuatur, Episcopi dioecesani est libera collatione providere officiis ecclesiasticis in propria Ecclesia particulari.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 54,
+        "page_text_sha256": "cde4c73a194225f95364be6cc68e9779d96ab9b41e7d2e7ab22e0a3fe1279726",
+        "start": 1382,
+        "end": 1527,
+        "clause_text_sha256": "4768b6b79aed6ca9e2cde9863186b111785bba95ac89194c69181f1cd8a02a9f"
+      }
+    },
+    {
+      "id": "WEB-163-MAIN",
+      "canon": "163",
+      "provision": "main",
+      "language": "latin",
+      "observed": "repertisint",
+      "editorial_reading": "reperti sint",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 25, PDF page index 55",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Primary coordinator verified the exact locked AAS p.25 page-index-55 clause and hash; it reads reperti sint. The official English witness corroborates the separated verb phrase. Preserve raw archive text separately. Source transcription only; physical printing, current applicability, and canonical interpretation remain unverified. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "Auctoritas, cui ad normam iuris competit praesentatum instituere, instituat legitime praesentatum quem idoneum reppererit et qui acceptaverit; quod si plures legitime praesentati idonei reperti sint, eorundem unum instituere debet.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 55,
+        "page_text_sha256": "4a0970107812411e37f8473fe1439fb70ab61eeb94a76fa1b67f827eb5dd1f29",
+        "start": 1152,
+        "end": 1383,
+        "clause_text_sha256": "9c0febf9e6544cfd9b0d60b3092b847cf7e05a9603732ae1653c278f0a97fc27"
+      }
+    },
+    {
+      "id": "WEB-172-P1I1",
+      "canon": "172",
+      "provision": "p1i1",
+      "language": "latin",
+      "observed": "indirecte,adactus",
+      "editorial_reading": "indirecte, adactus",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 26, PDF page index 56",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "status": "vatican_aas_ocr_pdf_rendered_text_agent_collated_twice_raw_html_preserved",
+      "review_limit": "Primary coordinator verified the exact locked AAS p.26 page-index-56 clause and hash; it includes the word space in indirecte, adactus. Official English corroborates the phrase boundary. Preserve raw archive text separately. Source transcription only; physical printing, current applicability, and canonical interpretation remain unverified. Physical print transcription, current applicability and qualified interpretation remain unresolved.",
+      "controlling_witness_latin_text": "liberum ; ideoque invalidum est suffragium eius, qui metu gravi aut dolo, directe vel indirecte, adactus fuerit ad eligendam certam personam aut diversas personas disiunctive;",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 56,
+        "page_text_sha256": "d9d9d88b0f6906fee0a4e3f89c391034aae6500dc8c6520658e7b3c796f28658",
+        "start": 1707,
+        "end": 1882,
+        "clause_text_sha256": "84e1a587c99344bd84b2a91bbfb65dffe143ef11b4554cb53cf76de2b535abe8"
+      }
     }
   ],
   "official_errata_witnesses": [
@@ -2014,6 +2118,77 @@
       "semantic_effect": "Two official punctuation insertions clarify placement of the already-conditional imposed-or-declared phrase. No model change relative to the grammatical conditions of the original source identified. Frozen original text and identity retained.",
       "current_law_certified": false,
       "review_limit": "Both original and 22 Sep corrigendum are separately rendered collated in the same locked OCR-retypeset AAS PDF. Erratum table visual row includes canon 1355 paragraph 1; raw extraction has detached columns and row anchor pinned separately. Physical original and individual legal effect remain unverified."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-144-P2",
+      "canon": 144,
+      "provision": "p2",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 53,
+        "page_text_sha256": "504e0c51c6ea5198ca0aa4fc3c7ecc0142bc06ecc86b356b9bd292ea8f713491",
+        "start": 250,
+        "end": 332,
+        "clause_text_sha256": "ac7258224a9bd655afd287c41a205a0ed1b85ab30d94735876038295b7d518b6",
+        "text": "Eadem norma applicatur facultatibus de quibus in cann. 883, 96$, et I l l i , § 1."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 583,
+        "end": 633,
+        "clause_text_sha256": "0a67ea3549cdb0261ce8a0579af0556089cfaa71fb9e34f82e4b3345157ec7cb",
+        "text": "de quibus in cann. 882, 883, 966, et I l l i \n§ I-"
+      },
+      "original_reading": "de quibus in cann. 883, 96$, et I l l i , § 1.",
+      "corrected_reading": "de quibus in cann. 882, 883, 966, et I l l i \n§ I-",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "The exact original locked OCR slice lists 883, then recognizable 966 and 1111 glyph artifacts; the official erratum renders added 882 unambiguously, 883, 966, and ambiguous retypeset I l l i / § I-. The pinned Vatican archive and English identify c1111 §1 and provide the punctuation. Visual OCR glyph normalization is explicitly separated from exact PDF bytes and original physical printing collation. Coordinator independent collation, current applicability and qualified canonical interpretation remain pending.",
+      "ocr_reading_normalizations": [
+        {
+          "from": "I l l i \n§ I-",
+          "to": "1111, § 1.",
+          "classification": "ocr_glyph_normalization_corroborated_by_pinned_archive",
+          "independent_physical_transcription_pending": true
+        }
+      ],
+      "composed_latin_text": "Eadem norma applicatur facultatibus de quibus in cann. 882, 883, 966, et 1111, § 1."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-155-MAIN",
+      "canon": 155,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 54,
+        "page_text_sha256": "cde4c73a194225f95364be6cc68e9779d96ab9b41e7d2e7ab22e0a3fe1279726",
+        "start": 1060,
+        "end": 1303,
+        "clause_text_sha256": "71cca6fd0286be8735ca0d7a2ff52242fa03dae3218ddff98cc6013bebde639f",
+        "text": "Qui, vicem alterius negligentis vel impediti supplens, officium confert, nullam inde potestatem acquirit in personam cui collatum est, sed huius condicio iuridica perinde constituitur, ac si provisio ad ordinariam iuris normam peracta fuisset."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 634,
+        "end": 645,
+        "clause_text_sha256": "635c8af03f8593be32ca93dbf89728ed6a7b8f1b1fbb0935703822cbe2038227",
+        "text": "neglegentis"
+      },
+      "original_reading": "negligentis",
+      "corrected_reading": "neglegentis",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Official erratum confirms spelling neglegentis already used by Vatican HTML. This spelling does not by itself alter provision semantics. Worker 1 visually collated the page and exact coordinates. Coordinator independent collation, physical-original transcription, individual applicability and qualified legal interpretation remain pending."
     }
   ]
 }

@@ -28,9 +28,15 @@ structure AlternativeGroupCase extends GroupElectionContext where
   baselineResponse : baseline.response = response
   baselineBody : baseline.body = body
   rule : AlternativeElectionRule
-  versionGoverns : VersionId → InstitutionId → OfficeId → Prop
+  versionGoverns : VersionId → InstitutionId → OfficeId → EventId → Instant → Prop
   actualVersion : versionGoverns rule.version convocation.election.college
-    presentation.office
+    presentation.office convocation.election.event.id convocation.election.event.occurredAt
+  ruleWitnessMatches : rule.witness.version = rule.version
+  expresslyAuthorizesSelection : VersionId → InstitutionId → OfficeId → EventId → Prop
+  actualAlternative : expresslyAuthorizesSelection rule.version convocation.election.college
+    presentation.office convocation.election.event.id
+  timingRuleSurveyComplete : Prop
+  actualAlternateTimingRule : VersionId → InstitutionId → OfficeId → EventId → Instant → Prop
   recordedChoices : List RecordedChoice
   choicesMatchBallots : recordedChoices =
     (baseline.proclamation.election.first.votes.map
@@ -55,15 +61,26 @@ def SelectionByAlternativeRule (c : AlternativeGroupCase) : Prop :=
     (fun choice => (choice.voter, choice.candidate))) =
       some c.presentation.candidate
 
+def AlternativeElectionTiming (c : AlternativeGroupCase) : Prop :=
+  (c.timingRuleSurveyComplete ∧
+    (¬ ∃ law endpoint, c.actualAlternateTimingRule law c.convocation.election.college
+      c.presentation.office c.convocation.election.event.id endpoint) ∧
+    c.electionClock.withinDays c.selectionResultTime 90) ∨
+  ∃ law endpoint, c.actualAlternateTimingRule law c.convocation.election.college
+    c.presentation.office c.convocation.election.event.id endpoint ∧
+    c.selectionResultTime.tick ≤ endpoint.tick
+
 def AlternativeSelectionRequirements (c : AlternativeGroupCase) : Prop :=
-  OrdinaryTimingAndConvocation c.baseline ∧
+  TimingAndConvocationBy c.baseline
+    (c.expresslyAuthorizesSelection c.rule.version c.convocation.election.college
+      c.presentation.office c.convocation.election.event.id)
+    (AlternativeElectionTiming c) ∧
   OrdinaryBallotIntegrity c.baseline ∧
   OrdinaryTallyAndRecord c.baseline ∧
   SelectionByAlternativeRule c ∧
   c.baseline.proclamation.announces
     c.baseline.proclamation.proclamation.id c.presentation.candidate
-    c.baseline.proclamation.election.meeting.college ∧
-  ElectionResponse.TimelyAcceptanceByCanon177p1 c.response
+    c.baseline.proclamation.election.meeting.college
 
 theorem notified_candidate_is_computed_by_identified_rule
     (c : AlternativeGroupCase)

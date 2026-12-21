@@ -1,0 +1,3 @@
+import CanonLaw.Stage4.GroupPresentationCompromise
+
+#print axioms CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election

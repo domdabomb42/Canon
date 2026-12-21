@@ -18,6 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from bs4 import BeautifulSoup
+from alternate_english_witness import verify_witness
 from edition_registry import normalize as normalize_registered_text
 from edition_registry import split_registered_witness
 from source_parser import normalize as normalize_source_text
@@ -316,15 +317,32 @@ def translation_metadata(row: dict) -> dict:
     discrepancy = row.get("translation_semantic_discrepancy")
     if discrepancy:
         result["translation_semantic_discrepancy"] = discrepancy
+    alternate = row.get("alternate_english_witness")
+    if alternate:
+        stable_id = row_stable_id(row, row.get("canon", 0))
+        verified, status = verify_witness(ROOT, stable_id, alternate)
+        result.update({
+            "alternate_english_witness": alternate,
+            "alternate_english_span_verified": verified,
+            "alternate_english_witness_status": status,
+        })
     return result
 
 
 def sync_translation_metadata(provision: dict, row: dict) -> dict:
     """Refresh only translation provenance from the exact Stage 4 identity."""
     updated = dict(provision)
-    updated.update(translation_metadata(row))
-    if "translation_semantic_discrepancy" not in translation_metadata(row):
-        updated.pop("translation_semantic_discrepancy", None)
+    metadata = translation_metadata(row)
+    updated.update(metadata)
+    for key in ("translation_semantic_discrepancy", "alternate_english_witness",
+                "alternate_english_span_verified", "alternate_english_witness_status"):
+        if key not in metadata:
+            updated.pop(key, None)
+    issues = set(updated.get("unresolved_applicability", []))
+    issues.discard("alternate_english_witness_verification_pending")
+    if metadata.get("alternate_english_witness") and not metadata.get("alternate_english_span_verified"):
+        issues.add("alternate_english_witness_verification_pending")
+    updated["unresolved_applicability"] = sorted(issues)
     return updated
 
 
@@ -565,6 +583,17 @@ def verify_official_erratum(record: dict, canon: int, clause: str, latin: str,
     # pinned web edition collapses. Exact source slices remain checked below.
     punctuation = lambda text: re.sub(r" +(?=[;:,])", "", normalize_source_text(text))
     composed = original["text"].replace(old, new, 1)
+    # Exact raw OCR spans are checked below. A separately recorded glyph
+    # reading may reconcile extraction artifacts with the pinned archive;
+    # this does not establish physical-print transcription or applicability.
+    for reading in record.get("ocr_reading_normalizations", []):
+        before, after = reading.get("from"), reading.get("to")
+        if (reading.get("classification") != "ocr_glyph_normalization_corroborated_by_pinned_archive"
+                or reading.get("independent_physical_transcription_pending") is not True
+                or not isinstance(before, str) or not isinstance(after, str) or not before or not after
+                or new.count(before) != 1 or composed.count(before) != 1):
+            return False
+        composed = composed.replace(before, after, 1)
     for normalization in record.get("composition_normalizations", []):
         if normalization.get("operation") != "join_split_word_at_printed_linebreak":
             return False
@@ -924,6 +953,9 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
     translation_discrepancy = row.get("translation_semantic_discrepancy")
     if translation_discrepancy:
         issues.append("translation_semantic_discrepancy_requires_review")
+    translation_evidence = translation_metadata(row)
+    if translation_evidence.get("alternate_english_witness") and not translation_evidence.get("alternate_english_span_verified"):
+        issues.append("alternate_english_witness_verification_pending")
     if row.get("registered_version_comparison"):
         issues.append("registered_version_comparison_requires_review")
     if row.get("source_correction_id"):
@@ -996,7 +1028,7 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         "stable_id": row_stable_id(row, roster["canon"]),
         "source": source_ref(assessed_row, roster),
         "source_witness_status": witness_status,
-        **translation_metadata(row),
+        **translation_evidence,
         **({"official_erratum_witness": erratum, "official_erratum_span_verified": erratum_verified}
            if erratum else {}),
         **({"registered_alternate_extraction": source_anomaly,
