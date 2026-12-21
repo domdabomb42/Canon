@@ -1,0 +1,830 @@
+{
+  "primary_credit": 0,
+  "reviewer_worker": 2,
+  "worker_under_review": 1,
+  "base_commit": "731de316eeeaa697eb467bbc87a7d90a2d66b7f3",
+  "prior_review_sha256": "3c090ed4fac2a3f6bbd9b9c8934f03bbbd9580f748ade6a6e4b1748abf94c82a",
+  "working_patch_sha256": "83818d7c5911c1898fd2b25cb92331d33325e1f4cb7ce2e0cf7438a1199a2087",
+  "reviewed_file_hashes": {
+    "CanonLaw/Stage4/EpiscopalGovernance.lean": {
+      "expected": "4c7465facc6ba0f5bfe3c6c31ad4f762a59679fbe391bc781afc10a6df1cabf3",
+      "actual": "4c7465facc6ba0f5bfe3c6c31ad4f762a59679fbe391bc781afc10a6df1cabf3"
+    },
+    "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean": {
+      "expected": "ceddab592d095a9590a186c9db4e6e1894eaf5152b89b2043e8dd310d69bd389",
+      "actual": "ceddab592d095a9590a186c9db4e6e1894eaf5152b89b2043e8dd310d69bd389"
+    },
+    "CanonLaw/Stage4/ConsecratedLife.lean": {
+      "expected": "04ffe6f9e1d30d6e7051487b24b11e35c365e68dfdd3ae1c98507fcaee419430",
+      "actual": "04ffe6f9e1d30d6e7051487b24b11e35c365e68dfdd3ae1c98507fcaee419430"
+    },
+    "tools/stage4_book2_coverage.py": {
+      "expected": "23211dde365ec4433043bfdd832294d1692538fa2d7a6dcfb864b91e1188db10",
+      "actual": "23211dde365ec4433043bfdd832294d1692538fa2d7a6dcfb864b91e1188db10"
+    },
+    "tests/fixtures/comprehensive_semantic_worker1_w4_owner_remediation.lean": {
+      "expected": "15021feef04e6d1d08f7c610d91164e5c5744d12a9025e9944ccfc01c47305d2",
+      "actual": "15021feef04e6d1d08f7c610d91164e5c5744d12a9025e9944ccfc01c47305d2"
+    },
+    "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean": {
+      "expected": "f8bf6d8b6c7de1793385307e0b0477a12dbcffd77042c5fe9ef6688effe9e89a",
+      "actual": "f8bf6d8b6c7de1793385307e0b0477a12dbcffd77042c5fe9ef6688effe9e89a"
+    }
+  },
+  "draft_mapping_sha256": "df618cd944693c83fa6b8cd75de699c2419e945032213faf4b317e8523b76da9",
+  "draft_manifest_sha256": "e03ccc3578d0686a877eb435a2e1f07374e71f1f19c71ce2c60b936b5222d634",
+  "source_collation_sha256": "c84551c5894d9e8d61fed0f32522b7b1ab79d324c1248962b9915d7e9e6ea3c6",
+  "source_collation_verified_checks": 78,
+  "source_collation_results": [
+    {
+      "stable_id": "CIC:409:p1@archive-be259afe3e25",
+      "source_comparison_status": "same",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:409:p2@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-409-P2"
+    },
+    {
+      "stable_id": "CIC:410:main@archive-be259afe3e25",
+      "source_comparison_status": "archive_punctuation",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-410-MAIN"
+    },
+    {
+      "stable_id": "CIC:411:main@archive-be259afe3e25",
+      "source_comparison_status": "no_mojibake",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:413:p1@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription_plus_pdf_ocr",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-413-P1"
+    },
+    {
+      "stable_id": "CIC:413:p2@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-413-P2"
+    },
+    {
+      "stable_id": "CIC:413:p3@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-413-P3"
+    },
+    {
+      "stable_id": "CIC:414:main@archive-be259afe3e25",
+      "source_comparison_status": "material_cross_reference",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-414-MAIN"
+    },
+    {
+      "stable_id": "CIC:415:main@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-415-MAIN"
+    },
+    {
+      "stable_id": "CIC:416:main@archive-be259afe3e25",
+      "source_comparison_status": "same",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:417:main@archive-be259afe3e25",
+      "source_comparison_status": "same",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:418:p1@archive-be259afe3e25",
+      "source_comparison_status": "archive_punctuation",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-418-P1"
+    },
+    {
+      "stable_id": "CIC:418:p2@archive-be259afe3e25",
+      "source_comparison_status": "same",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:418:p2i1@archive-be259afe3e25",
+      "source_comparison_status": "no_mojibake",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:419:main@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-419-MAIN"
+    },
+    {
+      "stable_id": "CIC:421:p1@archive-be259afe3e25",
+      "source_comparison_status": "no_mojibake",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:425:p3@archive-be259afe3e25",
+      "source_comparison_status": "no_mojibake",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:427:p1@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-427-P1"
+    },
+    {
+      "stable_id": "CIC:428:p1@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-428-P1"
+    },
+    {
+      "stable_id": "CIC:428:p2@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-428-P2"
+    },
+    {
+      "stable_id": "CIC:430:p2@archive-be259afe3e25",
+      "source_comparison_status": "archive_punctuation",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-430-P2"
+    },
+    {
+      "stable_id": "CIC:433:p1@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-433-P1"
+    },
+    {
+      "stable_id": "CIC:434:main@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription_plus_erratum",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-434-MAIN"
+    },
+    {
+      "stable_id": "CIC:639:p1@archive-be259afe3e25",
+      "source_comparison_status": "same",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    },
+    {
+      "stable_id": "CIC:639:p4@archive-be259afe3e25",
+      "source_comparison_status": "archive_transcription_plus_pdf_ocr",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": "WEB-639-P4"
+    },
+    {
+      "stable_id": "CIC:640:main@archive-be259afe3e25",
+      "source_comparison_status": "same",
+      "archive_latin": true,
+      "archive_english": true,
+      "normalized_aas": true,
+      "source_proposal": null
+    }
+  ],
+  "fixture_theorem_count": 45,
+  "remaining_concrete_technical_objections_to_requested_followup": [],
+  "review_scope": "Read-only independent rereview of requested prior residuals. Source-relative implementation candidate accepted pending owner serial Lean build/fixture/proof rerun and coordinator integration. Source correction registration, exact source-history and canonical applicability reviews remain separate. No primary credit or revised grade.",
+  "records": [
+    {
+      "stable_id": "CIC:411:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Age-75 ordinary request and grave-cause earnest request now separate. Accepted same-see resignation yields independent competent conference and served-diocese primary support duties plus adequate/decent fulfillment. Primary diocesan duty independent of conference identification; matches c401/c402p2 incorporation.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetirementSupportByCanon411",
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetiredFromSameSeeByCanon411",
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationByCanon411",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon411_coadjutor_and_auxiliary_resignation_uses_canons_401_and_402p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryAgeResignationRequestByCanon411",
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryGraveCauseEarnestRequestByCanon411",
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryConferenceSupportDutyByCanon411",
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryPrimaryDiocesanSupportDutyByCanon411",
+          "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetirementSupportFulfilledByCanon411"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c411_age_request_at_exact_threshold",
+          "line": 12
+        },
+        {
+          "name": "c411_earnest_grave_cause_request_without_age_request",
+          "line": 17
+        },
+        {
+          "name": "c411_support_duties_with_unfulfilled_primary_support",
+          "line": 24
+        },
+        {
+          "name": "c411_support_actual_fulfillment",
+          "line": 31
+        },
+        {
+          "name": "c411_primary_diocesan_support_duty_without_competent_conference",
+          "line": 353
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:413:p1@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Selection uses identified operative statutory list, not full ancillary compliance. Earlier listed candidate excludes lower rank only when eligible and available; selected person available, survey complete. List preparation/renewal/communication/secrecy separately mapped.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.ListPreparationDutyByCanon413p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.OrderedListByCanon413p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.NoContraryProvisionByCanon413",
+          "CanonLaw.Stage4.EpiscopalGovernance.NoAvailableCoadjutorByCanon413",
+          "CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceByCanon413p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon413p1_interim_governance_list_is_ordered_communicated_renewed_and_secret",
+          "CanonLaw.Stage4.EpiscopalGovernance.OperativeOrderedListByCanon413p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.ListCommunicationDutyByCanon413p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.ListRenewalDutyByCanon413p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.ListSecrecyDutyByCanon413p1"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c413p1_list_choice_despite_ancillary_noncompliance",
+          "line": 39
+        },
+        {
+          "name": "c413p1_unavailable_selected_person_blocks_list_route",
+          "line": 56
+        },
+        {
+          "name": "c413p1_eligible_but_unavailable_prior_person_does_not_violate_order",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:413:p2@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Quantifies over every operative available list, preventing selected unavailable list bypass; fallback consultors selection remains separate from actual eligible priest selection.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualConsultorSelectionByCanon413p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceFallbackByCanon413p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon413p2_without_coadjutor_or_list_consultors_choose_priest"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c413p2_no_operative_available_list_gives_fallback",
+          "line": 72
+        },
+        {
+          "name": "c413p2_available_other_operative_list_blocks",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:413:p3@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Actual notice now depends on actual assumption; same assumption-specific notice event and prompt timing. Prior selection changes propagate.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualAssumedGovernanceByCanon413",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualNoticeByCanon413p3",
+          "CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernorNoticeByCanon413p3",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon413p3_interim_governor_promptly_notifies_holy_see"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c413p3_actual_notice_requires_assumed_governance",
+          "line": 320
+        },
+        {
+          "name": "c413p3_actual_prompt_notice_after_same_assumption",
+          "line": 324
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:414:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Actual assumption uses corrected c413 route, continuing impediment and actual interim care. AAS c413 crossreference source proposal remains separate; no c423 claim.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorCompetenceCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorPowerByCanon414",
+          "CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorDutyByCanon414",
+          "CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorLawByCanon414",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon414_interim_pastoral_governor_has_administrator_power_and_duties"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": []
+    },
+    {
+      "stable_id": "CIC:415:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Actual restriction event, qualified actor, same restriction-specific immediate recourse, actual event and ordering bounds. Duty independent of performance.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.MetropolitanReferralByCanon415",
+          "CanonLaw.Stage4.EpiscopalGovernance.SuffraganReferralByCanon415",
+          "CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentByCanon415",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon415_penal_bar_to_bishop_function_is_referred_to_holy_see",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualImmediateHolySeeReferralByCanon415"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c415_actual_metropolitan_immediate_referral",
+          "line": 87
+        },
+        {
+          "name": "c415_referral_duty_without_actual_referral",
+          "line": 97
+        },
+        {
+          "name": "c415_actual_senior_suffragan_immediate_referral",
+          "line": 331
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:417:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Death route targets same death vacancy; actual pontifical event separate notice target even before transfer effective vacancy. Correct per-actor certain notice survey.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.VicarActContinuityCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.VicarContinuityByCanon417",
+          "CanonLaw.Stage4.EpiscopalGovernance.vicar_acts_remain_effective_before_certain_notice",
+          "CanonLaw.Stage4.EpiscopalGovernance.DeathContinuityReferenceByCanon417",
+          "CanonLaw.Stage4.EpiscopalGovernance.PontificalContinuityReferenceByCanon417"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c417_pontifical_notice_target_distinct_from_effective_vacancy",
+          "line": 110
+        },
+        {
+          "name": "c417_wrong_notice_target_not_death_reference",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:418:p1@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Actual transfer, certain notice, obligation, deadline and actual possession distinct. Old-see vacancy solely actual same bishop/new-see possession after linked transfer rather than computed deadline; timely fulfillment requires claims and deadline.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualNewSeePossessionByCanon418p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferDutyFulfilledByCanon418p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.OldSeeVacantAtNewPossessionByCanon418p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferPossessionByCanon418p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon418p1_actual_new_possession_vacates_old_see",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon418p1_fulfilled_transfer_observes_legal_deadline",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualEpiscopalTransferByCanon418",
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferNoticeContextByCanon418",
+          "CanonLaw.Stage4.EpiscopalGovernance.NewSeePossessionDutyByCanon418p1",
+          "CanonLaw.Stage4.EpiscopalGovernance.NewSeePossessionEventByCanon418"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c418p1_old_vacancy_despite_unclassified_deadline",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:418:p2@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Quantified all actual same-bishop, same-new-see possessions, no selected event bypass and no legal deadline dependency in interim scope.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimScopeByCanon418p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.FormerVicarPowerCeasesByCanon418p2i1",
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimStatusByCanon418p2i1",
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferRemunerationByCanon418p2i2",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_entitlement_is_full_office_remuneration",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_actual_full_remuneration_preserves_entitlement",
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferNoticeContextByCanon418",
+          "CanonLaw.Stage4.EpiscopalGovernance.NewSeePossessionEventByCanon418",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualTransferRemunerationByCanon418p2i2"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c418p2_interim_with_unclassified_deadline",
+          "line": 131
+        },
+        {
+          "name": "c418p2_actual_other_possession_ends_all_interim_routes",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:418:p2i1@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Retained c409 power review and interim administrator status inherit corrected quantified temporal scope.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimScopeByCanon418p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.FormerVicarPowerCeasesByCanon418p2i1",
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimStatusByCanon418p2i1",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends",
+          "CanonLaw.Stage4.EpiscopalGovernance.NewSeePossessionEventByCanon418"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c418p1_old_vacancy_despite_unclassified_deadline",
+          "line": 125
+        },
+        {
+          "name": "c418p2_interim_with_unclassified_deadline",
+          "line": 131
+        },
+        {
+          "name": "c418p2_actual_other_possession_ends_all_interim_routes",
+          "line": 137
+        },
+        {
+          "name": "c418p2i2_actual_full_remuneration_receipt",
+          "line": 144
+        },
+        {
+          "name": "c418p2i2_full_entitlement_without_receipt",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:418:p2i2@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Full exact office remuneration entitlement and actual event-specific receipt distinct within interim scope.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimScopeByCanon418p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.TransferRemunerationByCanon418p2i2",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_entitlement_is_full_office_remuneration",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_actual_full_remuneration_preserves_entitlement",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualTransferRemunerationByCanon418p2i2"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c418p2i2_actual_full_remuneration_receipt",
+          "line": 144
+        },
+        {
+          "name": "c418p2i2_full_entitlement_without_receipt",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:420:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Actual same mission vacancy event, kind, incumbent/church, continuing vacancy and exact prior designated pro-governor. Separate actual assumption event for same vacancy.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyKind",
+          "CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.ProVicarVacancyByCanon420",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon420_vicar_or_prefect_designates_limited_pro_vicar_for_vacancy",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualMissionVacancyByCanon420",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualProGovernanceByCanon420"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c420_designated_pro_governor_actual_assumption",
+          "line": 161
+        },
+        {
+          "name": "c420_other_vacancy_cannot_supply_assumption",
+          "line": 167
+        },
+        {
+          "name": "c420_ended_vacancy_blocks_current_route",
+          "line": 176
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:422:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Election notice now binds same vacancy event, vacancy time, see and assessment; different same-see historical vacancy fails. Death and election duties independent.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.DeathNoticeDutyByCanon422",
+          "CanonLaw.Stage4.EpiscopalGovernance.ElectionNoticeDutyByCanon422",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualDeathNoticeByCanon422",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualElectionNoticeByCanon422",
+          "CanonLaw.Stage4.EpiscopalGovernance.NoticeByCanon422",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon422_death_and_election_are_reported_to_apostolic_see"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c422_same_vacancy_election_notice_duty",
+          "line": 181
+        },
+        {
+          "name": "c422_same_see_different_vacancy_blocks_election_notice",
+          "line": 189
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:429:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "The identified c388 occasion and credit predicate bind actual Mass to exact obligation. Same-day ordinary, legitimate impediment through another or personal other-day, and prompt make-up routes explicitly scoped. Credit and applicable legal-day review supplied, no aggregate omitted-Masses count or independent canonical validity certification.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.ApplicableMassObligationByCanon429",
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceDutyByCanon429",
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorMassDutyByCanon429",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorResidenceByCanon429",
+          "CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorMassByCanon429",
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceAndMassByCanon429",
+          "CanonLaw.Stage4.EpiscopalGovernance.canon429_administrator_resides_and_applies_mass_for_people",
+          "CanonLaw.Stage4.EpiscopalGovernance.Canon388DischargeRouteByCanon429"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c429_actual_mass_for_exact_obligation",
+          "line": 195
+        },
+        {
+          "name": "c429_earlier_other_obligation_not_credited",
+          "line": 205
+        },
+        {
+          "name": "c429_substitute_same_day_with_legitimate_impediment",
+          "line": 213
+        },
+        {
+          "name": "c429_personally_deferred_due_to_impediment",
+          "line": 220
+        },
+        {
+          "name": "c429_prompt_makeup_same_omitted_obligation",
+          "line": 226
+        },
+        {
+          "name": "c429_other_celebrant_without_legitimate_impediment_cannot_discharge",
+          "line": 341
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:430:p2@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Actual valid accepted office, serving immediately prior, continuing same vacancy at cessation, and exact vacancy event/time plus vacancy at replacement assessment. Different historical same-see vacancy excluded.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.EpiscopalGovernance",
+        "declarations": [
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementElectionCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.ReplacementElectionByCanon430p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.TimelyReplacementElectionByCanon430p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase",
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorResignationByCanon430p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorDeathByCanon430p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementDutyByCanon430p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.AdministratorRemovalByCanon430p2",
+          "CanonLaw.Stage4.EpiscopalGovernance.administrator_removal_is_reserved_to_holy_see",
+          "CanonLaw.Stage4.EpiscopalGovernance.SameVacancyContinuesAtCessationByCanon430p2"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c430p2_ended_vacancy_blocks_replacement_duty",
+          "line": 233
+        },
+        {
+          "name": "c430p2_same_see_different_vacancy_election_excluded",
+          "line": 238
+        },
+        {
+          "name": "c430p2_actual_cessation_requires_immediately_prior_service",
+          "line": 243
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:431:p1@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Formation duty on neighboring particular churches independent of proposal compliance and actual creation. Both purposes and local circumstances remain conforming-group criteria.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+        "declarations": [
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceScope",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationCase",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceFormationByCanon431p1",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationByCanon431p1",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationDutyByCanon431p1"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c431p1_formation_duty_without_compliant_proposal",
+          "line": 248
+        },
+        {
+          "name": "c431p1_non_neighboring_group_not_source_duty",
+          "line": 254
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:434:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Explicit pastoral function duty independent of actual cooperation/common action; already scoped grant limits unchanged. Source erratum and authentic reply separate coordinate evidence pending registration.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+        "declarations": [
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPastoralFunctionsFulfilledByCanon434",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.SpecialRegionalConferencePowerByCanon434",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferencePowerUnavailableByCanon434",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipCase",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipExcludedByAuthentic434And452",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingLimitsByCanon434",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon434_regional_meeting_has_no_conference_power_without_grant",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPastoralFunctionsDutyByCanon434"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c434_pastoral_functions_due_without_actual_cooperation",
+          "line": 258
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:436:p2@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Identified actual grant must remain operative for same metropolitan/province/matter/version at assessment. Expired or revoked grants blocked.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+        "declarations": [
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialFacultyByCanon436p2",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialPowersByCanon436p2",
+          "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p2_special_metropolitan_power_is_set_by_particular_law"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c436p2_actual_operative_grant",
+          "line": 265
+        },
+        {
+          "name": "c436p2_expired_or_revoked_grants_do_not_give_current_faculty",
+          "line": 276
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:640:main@archive-be259afe3e25",
+      "source_relative_disposition": "supported_pending_Lean_and_central_source_mapping_gate",
+      "reasoning": "Contribution own-goods and means immediately before actual event, not assessment. Separate event cases allow different amounts for Church and poor; follow-up regression constructs both actual outcomes in same institute, locality and assessment scope. Corrected prior defect; no aggregate full-fulfillment assertion.",
+      "draft_mapping": {
+        "module": "CanonLaw.Stage4.ConsecratedLife",
+        "declarations": [
+          "CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640",
+          "CanonLaw.Stage4.ConsecratedLife.ActualCollectiveWitnessEffortByCanon640",
+          "CanonLaw.Stage4.ConsecratedLife.AppropriateOwnGoodsContributionByCanon640",
+          "CanonLaw.Stage4.ConsecratedLife.ActualContributionToChurchByCanon640",
+          "CanonLaw.Stage4.ConsecratedLife.ActualContributionToPoorByCanon640",
+          "CanonLaw.Stage4.ConsecratedLife.InstituteAlmsgivingByCanon640",
+          "CanonLaw.Stage4.ConsecratedLife.canon640_appropriate_contribution_uses_own_goods_and_means_at_transfer"
+        ]
+      },
+      "regression_fixture": "tests/fixtures/comprehensive_semantic_worker1_w4_owner_followup.lean",
+      "regression_names": [
+        {
+          "name": "c640_actual_contribution_despite_later_assessment",
+          "line": 285
+        },
+        {
+          "name": "c640_other_persons_goods_at_actual_transfer_excluded",
+          "line": 291
+        },
+        {
+          "name": "c640_transfer_beyond_means_not_compliant",
+          "line": 298
+        },
+        {
+          "name": "c640_distinct_amounts_for_church_and_poor",
+          "line": 302
+        }
+      ]
+    }
+  ]
+}
