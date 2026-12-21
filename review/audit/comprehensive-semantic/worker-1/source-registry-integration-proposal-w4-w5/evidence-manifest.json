@@ -1,0 +1,19 @@
+{
+  "purpose": "source-only proposed registry append after exact archive/AAS verification",
+  "primary_credit": 0,
+  "parent_commit": "634991b37f45b7f41fc4716b0dbd42adb07b4827",
+  "checkpoint_completed": 401,
+  "checkpoint_sha256": "6bf9578cc45c2602aee8719dc95539a9d51011a44748840ae23dc91aa4825554",
+  "next_primary_id": "CIC:221:p1@archive-be259afe3e25",
+  "artifact_sha256": {
+    "review/audit/comprehensive-semantic/worker-1/source-registry-integration-proposal-w4-w5/proposal.json": "a1075d46a958f497c70b2ac813e2052bededb8cc029868fed501955d2fcfb13b",
+    "review/audit/comprehensive-semantic/worker-1/source-registry-integration-proposal-w4-w5/registry-generator-verification.json": "68c543f89c3a592907dfd9f19dc9005199db83b7284f4eb04d26cb0bd0555333",
+    "review/audit/comprehensive-semantic/worker-1/source-registry-integration-proposal-w4-w5/report.md": "9cdc7999e85cd4bff5d4409ffe5e9adc4a9f53e01c940077eeab0a6db6041df5"
+  },
+  "staged_git_blob_sha256": {
+    "review/audit/comprehensive-semantic/worker-1/source-registry-integration-proposal-w4-w5/proposal.json": "8d0c0fc674ad9b530e1a21697622c9b4aa4b10668701ff0dedd34ec87013aa4e",
+    "review/audit/comprehensive-semantic/worker-1/source-registry-integration-proposal-w4-w5/registry-generator-verification.json": "acdbda0f0ca8e157502eaca931d5383eccec6faa1ffa9695b50615b7a9dc0a7d",
+    "review/audit/comprehensive-semantic/worker-1/source-registry-integration-proposal-w4-w5/report.md": "0e4b37cd8d79e1ab573ca7b0c12e3ac47fc1c7907b88457d3dbf3259b42fdde5"
+  },
+  "central_registry_or_primary_receipt_edits": false
+}

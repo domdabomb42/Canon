@@ -1,0 +1,98 @@
+{
+  "read_only_in_memory_registry_append": true,
+  "book2_structural_provision_count": 1127,
+  "book2_mathematical_coverage": {
+    "complete_clause_witnesses": 1127,
+    "partial_clause_witnesses": 0,
+    "coverage_rate": 1.0,
+    "stage4_module_theorem_declarations": 1176,
+    "distinct_mapped_theorems": 1144
+  },
+  "verified": [
+    {
+      "stable_id": "CIC:409:p2@archive-be259afe3e25",
+      "source_correction_id": "WEB-409-P2",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:410:main@archive-be259afe3e25",
+      "source_correction_id": "WEB-410-MAIN",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:413:p2@archive-be259afe3e25",
+      "source_correction_id": "WEB-413-P2",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:413:p3@archive-be259afe3e25",
+      "source_correction_id": "WEB-413-P3",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:414:main@archive-be259afe3e25",
+      "source_correction_id": "WEB-414-MAIN",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:415:main@archive-be259afe3e25",
+      "source_correction_id": "WEB-415-MAIN",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:418:p1@archive-be259afe3e25",
+      "source_correction_id": "WEB-418-P1",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:419:main@archive-be259afe3e25",
+      "source_correction_id": "WEB-419-MAIN",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:427:p1@archive-be259afe3e25",
+      "source_correction_id": "WEB-427-P1",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:428:p1@archive-be259afe3e25",
+      "source_correction_id": "WEB-428-P1",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:428:p2@archive-be259afe3e25",
+      "source_correction_id": "WEB-428-P2",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:430:p2@archive-be259afe3e25",
+      "source_correction_id": "WEB-430-P2",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:433:p1@archive-be259afe3e25",
+      "source_correction_id": "WEB-433-P1",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact_clause_span_verified_in_locked_pdf"
+    },
+    {
+      "stable_id": "CIC:434:main@archive-be259afe3e25",
+      "source_correction_id": "WEB-434-MAIN",
+      "archive_source_identity_retained": true,
+      "controlling_source_verified": "exact composite + official erratum verified"
+    }
+  ],
+  "central_files_written": false
+}
