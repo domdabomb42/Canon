@@ -1,32 +1,32 @@
 {
-  "updated_at_utc": "2026-12-21T00:06:48.479615+00:00",
+  "updated_at_utc": "2026-12-21T00:07:47.894589+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1150,
-  "individually_compile_verified_receipts": 1150,
+  "primary_receipts_recorded": 1154,
+  "individually_compile_verified_receipts": 1154,
   "pending_receipts": 0,
-  "remaining": 2620,
+  "remaining": 2616,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 346,
-      "individually_compile_verified": 346,
-      "remaining": 446,
-      "next_id": "CIC:191:p1@reconciled",
+      "recorded": 347,
+      "individually_compile_verified": 347,
+      "remaining": 445,
+      "next_id": "CIC:191:p2@reconciled",
       "initial_severities": {
         "MINOR": 11,
         "PASS": 19,
         "MAJOR": 273,
         "UNRESOLVED": 24,
-        "CRITICAL": 19
+        "CRITICAL": 20
       },
       "final_severities": {
-        "PASS": 92,
+        "PASS": 93,
         "UNRESOLVED": 214,
         "MINOR": 40
       },
-      "corrections_reported": 303,
+      "corrections_reported": 304,
       "unresolved": 214,
       "verified_batches": [
         {
@@ -87,28 +87,28 @@
           "bridge_supplemental_regression_proofs": 1
         }
       ],
-      "provisional_rate_per_hour": 31.92,
-      "estimated_remaining_hours": 13.97
+      "provisional_rate_per_hour": 31.96,
+      "estimated_remaining_hours": 13.92
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 363,
-      "individually_compile_verified": 363,
-      "remaining": 433,
-      "next_id": "CIC:824:p2@archive-9184880a33a2",
+      "recorded": 364,
+      "individually_compile_verified": 364,
+      "remaining": 432,
+      "next_id": "CIC:825:p1@archive-9184880a33a2",
       "initial_severities": {
         "MAJOR": 292,
         "MINOR": 12,
         "PASS": 8,
         "UNRESOLVED": 1,
-        "CRITICAL": 50
+        "CRITICAL": 51
       },
       "final_severities": {
-        "PASS": 294,
+        "PASS": 295,
         "UNRESOLVED": 69
       },
-      "corrections_reported": 354,
+      "corrections_reported": 355,
       "unresolved": 69,
       "verified_batches": [
         {
@@ -193,29 +193,29 @@
           "residual_receipts_triaged": 0
         }
       ],
-      "provisional_rate_per_hour": 33.49,
-      "estimated_remaining_hours": 12.93
+      "provisional_rate_per_hour": 33.53,
+      "estimated_remaining_hours": 12.88
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 315,
-      "individually_compile_verified": 315,
-      "remaining": 447,
-      "next_id": "CIC:1362:p1i1@1983-aas-85cd71a9fcf1",
+      "recorded": 316,
+      "individually_compile_verified": 316,
+      "remaining": 446,
+      "next_id": "CIC:1362:p1i1@CIC:1362:whole:pascite_gregem_dei_2021",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 251,
+        "MAJOR": 252,
         "CRITICAL": 9
       },
       "final_severities": {
-        "PASS": 262,
+        "PASS": 263,
         "UNRESOLVED": 49,
         "MINOR": 4
       },
-      "corrections_reported": 277,
+      "corrections_reported": 278,
       "unresolved": 49,
       "verified_batches": [
         1,
@@ -225,8 +225,8 @@
         5,
         6
       ],
-      "provisional_rate_per_hour": 29.06,
-      "estimated_remaining_hours": 15.38
+      "provisional_rate_per_hour": 29.11,
+      "estimated_remaining_hours": 15.32
     },
     {
       "worker": 4,
@@ -248,7 +248,7 @@
       "unresolved": 32,
       "verified_batches": [],
       "provisional_rate_per_hour": 3.87,
-      "estimated_remaining_hours": 111.23
+      "estimated_remaining_hours": 111.4
     },
     {
       "worker": 5,
@@ -270,61 +270,61 @@
       "unresolved": 27,
       "verified_batches": [],
       "provisional_rate_per_hour": 2.86,
-      "estimated_remaining_hours": 154.54
+      "estimated_remaining_hours": 154.78
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 53,
-      "individually_compile_verified": 53,
-      "remaining": 421,
-      "next_id": "CIC:1594:maini3@archive-7eb4bdf06c28",
+      "recorded": 54,
+      "individually_compile_verified": 54,
+      "remaining": 420,
+      "next_id": "CIC:1595:p1@archive-7eb4bdf06c28",
       "initial_severities": {
-        "MAJOR": 33,
+        "MAJOR": 34,
         "PASS": 19,
         "CRITICAL": 1
       },
       "final_severities": {
-        "UNRESOLVED": 34,
+        "UNRESOLVED": 35,
         "PASS": 19
       },
       "corrections_reported": 0,
-      "unresolved": 34,
+      "unresolved": 35,
       "verified_batches": [],
-      "provisional_rate_per_hour": 4.89,
-      "estimated_remaining_hours": 86.1
+      "provisional_rate_per_hour": 4.97,
+      "estimated_remaining_hours": 84.43
     }
   ],
   "initial_severities": {
     "MINOR": 41,
     "PASS": 97,
-    "MAJOR": 896,
+    "MAJOR": 898,
     "UNRESOLVED": 37,
-    "CRITICAL": 79
+    "CRITICAL": 81
   },
   "final_severities": {
-    "PASS": 681,
-    "UNRESOLVED": 425,
+    "PASS": 684,
+    "UNRESOLVED": 426,
     "MINOR": 44
   },
-  "corrections_reported_by_workers": 935,
-  "distinct_reported_repair_ids": 823,
+  "corrections_reported_by_workers": 938,
+  "distinct_reported_repair_ids": 826,
   "reported_repair_kind_receipts": {
     "pending_classification": 77,
-    "combined": 538,
-    "substantive_model": 298,
+    "combined": 539,
+    "substantive_model": 300,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 437,
-    "substantive_model": 274,
+    "combined": 438,
+    "substantive_model": 276,
     "source_provenance": 23,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 714,
+  "distinct_reported_substantive_model_repair_ids": 717,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -657,10 +657,10 @@
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 425,
-  "residual_nonpass_receipts": 469,
+  "unresolved_receipts": 426,
+  "residual_nonpass_receipts": 470,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 425,
+    "UNRESOLVED": 426,
     "MINOR": 44
   },
   "integrated_batches": [
@@ -2937,7 +2937,7 @@
     "CATEGORY_3_resolved_issues": 23,
     "CATEGORY_2_resolved_issues": 29,
     "CATEGORY_2_blocked_source_issues": 4,
-    "CATEGORY_3_blocked_external_issues": 89
+    "CATEGORY_3_blocked_external_issues": 90
   },
   "unresolved_policy_failures": [
     {
@@ -6461,6 +6461,14 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "c.1594 i2 states that noncompliance with the second citation gives rise to a presumption that the petitioner renounced the instance, according to cc.1524-1525. The mapped rule models immediate deterministic waiver from a Boolean secondCitationIgnored input and does not preserve the presumption or conditions supplied by those cross-referenced canons."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1594:maini3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1594-I3-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1594 i3 directs that c.1593 be observed when the petitioner later intervenes in the process. The mapped latePlaintiffReentryAllowed gate checks only later appearance and that the instance remains pending; it does not apply c.1593?s late-entry submissions, timing boundary, or post-decision remedies."
     }
   ],
   "unresolved_policy_errors": [],

@@ -36470,5 +36470,79 @@
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
     "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
     "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1594:maini3@archive-7eb4bdf06c28",
+    "meaning": "If the petitioner later wishes to intervene in the process, the rule of c.1593 is to be observed.",
+    "comparison": "The mapped predicate allows later reentry when the petitioner appears later and the instance is still pending. It does not link to or enforce the c.1593 conditions and remedies for later participation.",
+    "counterexample": "A later appearance while the case remains pending passes the gate regardless of whether c.1593?s conditions for submissions and proofs are observed.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested an explicit application of c.1593 to later intervention rather than a pending-state gate alone.",
+    "regression": "CIC1594maini3Check.lean compiles later appearance/pending-state boundaries; the mapped declaration has no c.1593 application or result input.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1594maini3Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1594 i3 directs that c.1593 be observed when the petitioner later intervenes in the process. The mapped latePlaintiffReentryAllowed gate checks only later appearance and that the instance remains pending; it does not apply c.1593?s late-entry submissions, timing boundary, or post-decision remedies.",
+    "specific_reason": "c.1594 i3 directs that c.1593 be observed when the petitioner later intervenes in the process. The mapped latePlaintiffReentryAllowed gate checks only later appearance and that the instance remains pending; it does not apply c.1593?s late-entry submissions, timing boundary, or post-decision remedies.",
+    "supporting_evidence": [
+      "Latin pinned i3 span/hash: data/raw/8074cb56d53601e7.html 59914-59979 2ed321d34a60c34f27a6fb9c878c2016fc60b44aaa788477f84fd7c4ef6b83ce.",
+      "English pinned i3 span/hash: data/raw/31eef94cd49c2c7c.html 32485-32573 dc6dbac8e1511007032b89ed247f019522aa8679574134edcc281143ea1250e4.",
+      "Parallel/Agent2.lean latePlaintiffReentryAllowed only checks plaintiffAppearsLater and instanceStillPending; c.1593 is not an input or imported condition in the mapped theorem."
+    ],
+    "attempted_repairs": [
+      "Compared the express cross-reference to c.1593 against mapped reentry function and theorem.",
+      "Compiled positive and negative later-appearance/pending-state examples.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should model that later intervention follows c.1593, including the appropriate pre-decision submissions or post-decision remedy branches, rather than treating pending status as the only condition.",
+    "canon": 1594,
+    "clause": "maini3",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1594maini3_later_entry_uses_canon1593_rule"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "2ed321d34a60c34f27a6fb9c878c2016fc60b44aaa788477f84fd7c4ef6b83ce",
+      "span": [
+        59914,
+        59979
+      ],
+      "exact_span": "quod si postea in processu intervenire velit, servetur can. 1593.",
+      "text": "quod si postea in processu intervenire velit, servetur can. 1593."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "dc6dbac8e1511007032b89ed247f019522aa8679574134edcc281143ea1250e4",
+      "span": [
+        32485,
+        32573
+      ],
+      "exact_span": "if the petitioner later wishes to intervene in the process, can. 1593 is to be observed.",
+      "text": "if the petitioner later wishes to intervene in the process, can. 1593 is to be observed."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:07:05.144747+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1594maini3Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1594maini3Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1594maini3_later_entry_uses_canon1593_rule": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
   }
 ]
