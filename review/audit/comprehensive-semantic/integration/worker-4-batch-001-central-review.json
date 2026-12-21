@@ -620,10 +620,44 @@
   "limits": "This is a rejection of the frozen batch for integration; the receipts and frozen hashes remain historical evidence. No provision is centrally integrated or semantically certified by this review.",
   "visual_collation": {
     "pinned_aas_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-    "render": "review/audit/comprehensive-semantic/integration/aas-1983-page-index-105.png",
-    "render_sha256": "0e7b17e34b9f09bf28dde2e5e0b04d8376d09604103687a2f223caa68ca013b6",
-    "pdf_page_index": 105,
-    "printed_page": 75,
-    "visual_result": "Direct visual collation confirms c.413 ?2 ?eligere?, c.414 ?ad normam can. 413?, and c.415 ?recurrat? in the AAS witness."
+    "renderer": "PyMuPDF at 1.75x",
+    "pages": [
+      {
+        "pdf_page_index": 104,
+        "printed_page": 74,
+        "render": "review/audit/comprehensive-semantic/integration/aas-1983-page-index-104.png",
+        "render_sha256": "aa166b0b05ae8fdc4c722d57b5a13799dad32221848e6c5834f44148a785d82f",
+        "visible_scope": "canons 405?409"
+      },
+      {
+        "pdf_page_index": 105,
+        "printed_page": 75,
+        "render": "review/audit/comprehensive-semantic/integration/aas-1983-page-index-105.png",
+        "render_sha256": "0e7b17e34b9f09bf28dde2e5e0b04d8376d09604103687a2f223caa68ca013b6",
+        "visible_scope": "canons 410?415"
+      },
+      {
+        "pdf_page_index": 106,
+        "printed_page": 76,
+        "render": "review/audit/comprehensive-semantic/integration/aas-1983-page-index-106.png",
+        "render_sha256": "48055e8f19e011d8fcb5f3ac929867305dc3dfe70f44111b73413c752782ff74",
+        "visible_scope": "canons 416?421"
+      },
+      {
+        "pdf_page_index": 107,
+        "printed_page": 77,
+        "render": "review/audit/comprehensive-semantic/integration/aas-1983-page-index-107.png",
+        "render_sha256": "6ecf4e0b0ed5bd465d065bc405e3652802140ceb3c45a8e392c9937fce3f4b1c",
+        "visible_scope": "canons 422?429"
+      },
+      {
+        "pdf_page_index": 108,
+        "printed_page": 78,
+        "render": "review/audit/comprehensive-semantic/integration/aas-1983-page-index-108.png",
+        "render_sha256": "889c87bb911ff48faff795cb9c4c89528022c7ea72e3ca3b599def2b95f6d9ff",
+        "visible_scope": "canons 430?434"
+      }
+    ],
+    "result": "Rendered pages 74?78 and visually collated exact source context for the archive/AAS differences and c.434 source wording. The separate 1988 authentic interpretation remains a distinct witness."
   }
 }
