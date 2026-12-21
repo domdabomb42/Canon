@@ -1,0 +1,28 @@
+{
+  "classification": "historical_and_professional_interpretive_evidence_not_applicability_certification",
+  "historical": {
+    "url": "https://press.vatican.va/archive/aas/documents/AAS-09-II-1917-ocr.pdf",
+    "cache_path": "data/raw/supplemental/aas-1917-code-ocr.pdf",
+    "sha256": "228bd819d1ae87d550e5dce0e8c10ca8ff1cce972d6374dca913384af8d70aa7",
+    "page_index": 41,
+    "coordinate": "normalized_pymupdf_sorted_page_text",
+    "page_sha256": "f2b669ca1cad5c931a2b213a828d5b29969d4240bf259e13350ed9cc986afb18",
+    "start": 556,
+    "end": 763,
+    "slice_sha256": "f68cb6b079d9a65d741ce689964067ea55b416973eb5366531b7bb9740ef16e3"
+  },
+  "morrisey": {
+    "url": "https://www.chausa.org/docs/default-source/health-progress/canon-law-loss-of-an-ecclesiastical-office.pdf",
+    "cache_path": "data/raw/supplemental/morrisey-loss-office.pdf",
+    "sha256": "b55af5794f4bba24ca646a5db7fffa42cf2f4eb6b109df0b95f002a2d9d2e8a4",
+    "publication": "Francis G. Morrisey, OMI, PhD, JCD, Canon Law: Loss of an Ecclesiastical Office, Health Progress, March-April 2015, p75",
+    "page_index": 1,
+    "coordinate": "normalized_pymupdf_page_text",
+    "page_sha256": "5f79fa3480d28ee26ab14503d0e2b8097a2b84b08c8cadb7a350b7938c028174",
+    "start": 336,
+    "end": 645,
+    "slice_sha256": "61a037d08122feb801b2cb7acca506f90c0518fa25022a23732968555a859041"
+  },
+  "retrieval_date": "2026-12-20",
+  "limits": "1917 c190 explicitly notification required; 1983 c189 p3 omits notification for acceptances. Commentary identifies acceptance-now/deferred-effect and general acceptance effect; c54 decree notice and other applicable law may require notice. Neither historical law nor commentary is a current authoritative interpretation applicable to every office."
+}

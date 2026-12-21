@@ -1,7 +1,7 @@
 {
   "worker": 2,
-  "completed": 350,
-  "next_id": "CIC:816:p1@archive-9184880a33a2",
+  "completed": 400,
+  "next_id": "CIC:838:p1@archive-853b93dd0ad7",
   "assigned": 796,
   "verified_batches": [
     {
@@ -86,7 +86,7 @@
       "residual_receipts_triaged": 0
     }
   ],
-  "updated_at": "2026-12-20T22:42:13.911014+00:00",
+  "updated_at": "2026-12-21T01:27:26.214700+00:00",
   "pending_compile": 0,
   "assignment_generation": "six-worker-v2-20261220"
 }

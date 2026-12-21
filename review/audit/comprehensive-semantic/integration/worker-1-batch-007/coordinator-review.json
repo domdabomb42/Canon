@@ -1,0 +1,196 @@
+{
+  "reviewer": "primary_coordinator",
+  "worker": 1,
+  "batch": 7,
+  "worker_commit": "f6d0901a75f153ade2db0a66749cf763273d26a9",
+  "parent": "764e3461fbd790d36302e78a503e106b7af993d7",
+  "assignment_generation": "six-worker-v2-20261220",
+  "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "ordinal_range": [
+    300,
+    350
+  ],
+  "receipt_count": 50,
+  "status": "integrated_and_verified",
+  "central_verification": {
+    "passed": true,
+    "steps": [
+      {
+        "name": "lake-build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "exit_code": 0,
+        "log_sha256": "0f606bce15b5f297eb8319cda892ccf0da22113cbdc75df9f0eb5ad471ef8b5b",
+        "finished_utc": "2026-12-21T01:36:50.096522+00:00"
+      },
+      {
+        "name": "proof-audit",
+        "command": [
+          "C:\\Program Files\\Python310\\python.exe",
+          "-X",
+          "utf8",
+          "tools/audit.py"
+        ],
+        "exit_code": 0,
+        "log_sha256": "ddffbffb28ac81e8f487ffd8caade2fb7c5ad855ab6195fcc11f179a66529aa7",
+        "finished_utc": "2026-12-21T01:37:49.684249+00:00"
+      },
+      {
+        "name": "regression-01",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "tests/fixtures/comprehensive_semantic_worker_1_batch_006.lean"
+        ],
+        "exit_code": 0,
+        "log_sha256": "80ac78453f5304a695ef8d16f5918c3f5c55a541c7759b3faeb4147b25356fb4",
+        "finished_utc": "2026-12-21T01:37:59.159838+00:00"
+      },
+      {
+        "name": "regression-02",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean"
+        ],
+        "exit_code": 0,
+        "log_sha256": "3aa2ccb2eda67ded22b06128b34e0e3e73344fbd9cb950e70e6f5b0544999dcc",
+        "finished_utc": "2026-12-21T01:38:05.776607+00:00"
+      },
+      {
+        "name": "book-1-coverage",
+        "command": [
+          "C:\\Program Files\\Python310\\python.exe",
+          "-X",
+          "utf8",
+          "tools/stage4_coverage.py"
+        ],
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "finished_utc": "2026-12-21T01:38:07.996617+00:00"
+      },
+      {
+        "name": "reconciliation",
+        "command": [
+          "C:\\Program Files\\Python310\\python.exe",
+          "-X",
+          "utf8",
+          "tools/reconcile_stage4_witnesses.py"
+        ],
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "finished_utc": "2026-12-21T01:38:09.026661+00:00"
+      },
+      {
+        "name": "seven-book-assessment",
+        "command": [
+          "C:\\Program Files\\Python310\\python.exe",
+          "-X",
+          "utf8",
+          "tools/stage4_seven_book_assessment.py"
+        ],
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "finished_utc": "2026-12-21T01:38:10.097316+00:00"
+      },
+      {
+        "name": "python-tests",
+        "command": [
+          "C:\\Program Files\\Python310\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_comprehensive_semantic_worker1_batch007_sources.py",
+          "tests/test_stage4_declaration_provenance.py",
+          "tests/test_stage4_reconciliation.py"
+        ],
+        "exit_code": 0,
+        "log_sha256": "2cdf1c87d769fec729fb0f83252b4043d858e703b88d8df742e4926c2ad0fffb",
+        "finished_utc": "2026-12-21T01:38:19.680533+00:00"
+      }
+    ],
+    "scoped_proof_audit": {
+      "declarations_inspected": 523,
+      "source_token_violations": 0,
+      "unresolved_mappings": 0,
+      "missing_axiom_inspections": 0,
+      "unapproved_axiom_dependencies": 0
+    },
+    "full_proof_audit": {
+      "declarations": 21244,
+      "theorems": 9820,
+      "violations": 0
+    },
+    "regression_fixtures": [
+      "tests/fixtures/comprehensive_semantic_worker_1_batch_006.lean",
+      "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+      "tests/fixtures/comprehensive_semantic_worker_1_bridge_supplemental_006.lean",
+      "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+      "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_006.lean"
+    ],
+    "python_tests": 20
+  },
+  "source_evidence": {
+    "corrections": [
+      "WEB-178-MAIN",
+      "WEB-179-P1",
+      "WEB-190-P1"
+    ],
+    "official_errata": [
+      "AAS-1983-ERRATUM-174-P3"
+    ],
+    "source_based_tests_passed": 9,
+    "source_policy": "OCR-retypeset coordinates preserved; physical print, law-in-force and qualified interpretation not inferred."
+  },
+  "category_disposition": {
+    "CATEGORY_1": [
+      {
+        "stable_id": "CIC:181:p1@reconciled",
+        "decision": "accepted_genuine_uncertainty",
+        "issue_id": "interpretation-CIC:181:p1@reconciled",
+        "limits": "Conditional valid-only and all-cast denominators remain explicit. The coordinator selects neither."
+      },
+      {
+        "stable_id": "CIC:189:p3@reconciled",
+        "decision": "accepted_genuine_uncertainty",
+        "issue_id": "interpretation-CIC:189:p3@reconciled",
+        "limits": "Immediate acceptance, legally relevant notification, and lawful deferred effect remain conditional. The coordinator selects no universal effect instant."
+      }
+    ],
+    "CATEGORY_2": [
+      {
+        "decision": "resolved_and_reverified",
+        "count": 8,
+        "issue_ids": [
+          "translation-CIC:173:p3@reconciled",
+          "source-CIC:174:p3@reconciled",
+          "translation-CIC:177:p2@reconciled-cognita-knowledge-scope",
+          "source-CIC:178:main@reconciled",
+          "source-CIC:179:p1@reconciled",
+          "translation-CIC:182:p2@reconciled-dolus",
+          "translation-CIC:188:main@reconciled-dolo",
+          "source-WEB-190-P1"
+        ]
+      }
+    ],
+    "CATEGORY_3": [
+      {
+        "decision": "resolved_and_reverified",
+        "count": 27,
+        "evidence": "all 27 issue dispositions independently reviewed; central scoped audit, full build, positive/negative/boundary fixture checks passed"
+      }
+    ]
+  },
+  "primary_grade_changes": 0,
+  "limits": "48 provisions are semantically verified; two retain accepted, explicitly conditional Category 1 interpretive uncertainties. No correctness percentage is inferred from compile or proof counts."
+}

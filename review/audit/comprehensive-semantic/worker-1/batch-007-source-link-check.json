@@ -1,0 +1,40 @@
+{
+  "batch": 7,
+  "worker": 1,
+  "disposition": "passed",
+  "mapped_names_checked": 359,
+  "supplemental_prior_mappings_checked": 192,
+  "supplemental_prior_provisions": 24,
+  "direct_lean_exit": 0,
+  "unapproved_axiom_dependencies": {},
+  "helper_exit": 0,
+  "helper_inspected_declarations": 614,
+  "helper_generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:175:maini1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.priorRevocation"
+    },
+    {
+      "stable_id": "CIC:175:maini2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.unmetCondition"
+    },
+    {
+      "stable_id": "CIC:175:maini3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.nullCompletedElection"
+    },
+    {
+      "stable_id": "CIC:181:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.PostulationTally.denominator"
+    }
+  ],
+  "regression_proofs": 258,
+  "legacy_supplemental_regression_proofs": 54,
+  "legacy006_supplemental_regression_proofs": 17,
+  "bridge_supplemental_regression_proofs": 1,
+  "prior001_regression_proofs": 70,
+  "prior002_regression_proofs": 85,
+  "prior003_regression_proofs": 90,
+  "prior004_regression_proofs": 84,
+  "prior005_regression_proofs": 164,
+  "prior006_regression_proofs": 225
+}

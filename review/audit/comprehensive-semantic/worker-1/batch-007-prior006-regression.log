@@ -1,0 +1,229 @@
+'worker1_c143p1_actual_loss_at_assessment' does not depend on any axioms
+'worker1_c143p1_prior_loss_does_not_end_new_power' does not depend on any axioms
+'worker1_c143p1_no_loss_of_same_tenure' does not depend on any axioms
+'worker1_c143p1_future_loss_does_not_end_power_yet' does not depend on any axioms
+'worker1_c143p2_legitimate_other_appellant_at_boundary' does not depend on any axioms
+'worker1_c143p2_future_challenge_no_default_suspension' does not depend on any axioms
+'worker1_c143p2_resolved_challenge_no_default_suspension' does not depend on any axioms
+'worker1_c143p2_unselected_applicable_exception' does not depend on any axioms
+'worker1_c143p2_incomplete_exception_review' does not depend on any axioms
+'worker1_c144p1_actual_common_error_both_forums' does not depend on any axioms
+'worker1_c144p1_virtual_common_error_inclusive_reading' does not depend on any axioms
+'worker1_c144p1_virtual_basis_alone_strict_reading' does not depend on any axioms
+'worker1_c144p1_same_question_doubt_suffices' does not depend on any axioms
+'worker1_c144p1_noncoincident_doubts_cannot_supply' does not depend on any axioms
+'worker1_c144p2_each_listed_faculty_scoped_both_forums' does not depend on any axioms
+'worker1_c144p2_c966_ground_cannot_supply_marriage_faculty' does not depend on any axioms
+'worker1_c144p2_executive_ground_not_automatic_faculty' does not depend on any axioms
+'worker1_c144p2_no_same_ground_no_faculty' does not depend on any axioms
+'worker1_c144p2_listed_canons_are_exactly_four' depends on axioms: [propext]
+'worker1_c145p1_ecclesiastical_decree_constitutes_office' does not depend on any axioms
+'worker1_c145p1_distinct_sources_cannot_combine' does not depend on any axioms
+'worker1_c145p1_missing_spiritual_purpose' does not depend on any axioms
+'worker1_c145p2_unselected_constituting_law_right' does not depend on any axioms
+'worker1_c145p2_same_decree_constitutes_and_confers_obligation' does not depend on any axioms
+'worker1_c145p2_different_time_not_simultaneous_decree' does not depend on any axioms
+'worker1_c146_complete_route_without_actual_provision_insufficient' does not depend on any axioms
+'worker1_c146_generic_unsuitability_not_local_automatic_invalidation' does not depend on any axioms
+'worker1_c146_future_provision_cannot_support_present_acquisition' does not depend on any axioms
+'worker1_c147_free_conferral_same_actual_provision' does not depend on any axioms
+'worker1_c147_presentation_institution_link' does not depend on any axioms
+'worker1_c147_election_confirmation_same_election' does not depend on any axioms
+'worker1_c147_postulation_admission_same_postulation' does not depend on any axioms
+'worker1_c147_simple_election_actual_acceptance' does not depend on any axioms
+'worker1_c147_confirmation_required_blocks_simple_election' does not depend on any axioms
+'worker1_c147_no_prior_same_presentation_blocks_institution' does not depend on any axioms
+'worker1_c147_future_final_provision_no_completed_route' does not depend on any axioms
+'worker1_c148_structural_competence_before_actual_provision' does not depend on any axioms
+'worker1_c148_actual_unselected_law_blocks_default' does not depend on any axioms
+'worker1_c148_no_suppression_authority_no_default' does not depend on any axioms
+'worker1_c149p1_communion_and_complete_applicable_qualities' does not depend on any axioms
+'worker1_c149p1_missing_applicable_quality_blocks_promotion' does not depend on any axioms
+'worker1_c149p1_incomplete_requirements_survey_no_positive_gate' does not depend on any axioms
+'worker1_c149p1_inapplicable_source_not_quality_requirement' does not depend on any axioms
+'worker1_c149p2_actual_express_defect_invalid' does not depend on any axioms
+'worker1_c149p2_nonexpress_defect_actual_provision_rescindable' does not depend on any axioms
+'worker1_c149p2_invalidity_needs_actual_provision' does not depend on any axioms
+'worker1_c149p2_incomplete_validity_survey_no_rescindable_conclusion' does not depend on any axioms
+'worker1_c149p2_no_actual_rescission_does_not_negate_eligibility' does not depend on any axioms
+'worker1_c149p2_actual_same_provision_tribunal_sentence' does not depend on any axioms
+'worker1_c149p3_simoniacal_actual_provision_despite_qualities' does not depend on any axioms
+'worker1_c149p3_unperformed_provision_no_actual_invalidity' does not depend on any axioms
+'worker1_c149p3_missing_same_provision_simony' does not depend on any axioms
+'worker1_c150_prospective_bar_without_actual_conferral' does not depend on any axioms
+'worker1_c150_actual_conferral_unordained_both_requirements' does not depend on any axioms
+'worker1_c150_full_care_without_necessary_priestly_exercise' does not depend on any axioms
+'worker1_c150_priest_at_conferral_no_local_bar' does not depend on any axioms
+'worker1_c151_unjustified_elapsed_deferral' does not depend on any axioms
+'worker1_c151_actual_same_vacancy_filled_at_feasible_instant' does not depend on any axioms
+'worker1_c151_assessment_instant_not_elapsed_delay' does not depend on any axioms
+'worker1_c151_complete_review_and_all_delays_grave_cause' does not depend on any axioms
+'worker1_c151_unknown_provision_survey_no_proved_deferral' does not depend on any axioms
+'worker1_c152_three_office_combination_without_declared_pair_conflict' does not depend on any axioms
+'worker1_c152_prospective_prohibition_without_actual_conferral' does not depend on any axioms
+'worker1_c152_actual_conferral_in_incompatible_combination' does not depend on any axioms
+'worker1_c152_jointly_fulfillable_no_local_conflict' does not depend on any axioms
+'worker1_c153p1_nonvacant_without_exception_stays_invalid' does not depend on any axioms
+'worker1_c153p1_permitted_anticipation_not_nonvacancy_invalidity' does not depend on any axioms
+'worker1_c153p1_unknown_term_exception_review_no_invalidity' does not depend on any axioms
+'worker1_c153p2_exact_calendar_boundary_inclusive' does not depend on any axioms
+'worker1_c153p2_preceding_calendar_date_too_early' does not depend on any axioms
+'worker1_c153p2_six_calendar_months_not_arbitrary_days' does not depend on any axioms
+'worker1_c153p2_missing_corresponding_day_uses_month_end' depends on axioms: [propext]
+'worker1_c153p2_scheduled_expiration_not_actual_vacancy' does not depend on any axioms
+'worker1_c153p2_actual_vacancy_day_and_time_effect' does not depend on any axioms
+'worker1_c153p2_anticipation_without_actual_vacancy_yet' does not depend on any axioms
+'worker1_c153p3_actual_promise_has_no_juridic_effect' does not depend on any axioms
+'worker1_c153p3_independent_provision_not_derived_from_promise' does not depend on any axioms
+'worker1_c154_prior_proper_declaration_same_letter' does not depend on any axioms
+'worker1_c154_late_declaration_no_permission' does not depend on any axioms
+'worker1_c154_wrong_conferral_letter_no_local_permission' does not depend on any axioms
+'worker1_c154_legally_vacant_despite_possession' does not depend on any axioms
+'worker1_c155_actual_substitution_no_derivative_power' does not depend on any axioms
+'worker1_c155_status_matches_ordinary_for_same_appointee_time' does not depend on any axioms
+'worker1_c155_qualified_but_not_actually_conferred_no_status' does not depend on any axioms
+'worker1_c155_independent_power_title_not_extinguished' does not depend on any axioms
+'worker1_c156_actual_provision_duty_without_generic_completion' does not depend on any axioms
+'worker1_c156_same_office_candidate_wrong_act_record' does not depend on any axioms
+'worker1_c156_future_record_not_past_compliance' does not depend on any axioms
+'worker1_c156_actual_same_record_satisfies' does not depend on any axioms
+'worker1_c157_own_juridic_church_proposed_free_conferral' does not depend on any axioms
+'worker1_c157_explicit_applicable_law_blocks_default' does not depend on any axioms
+'worker1_c157_not_own_church_no_default' does not depend on any axioms
+'worker1_c157_incomplete_law_survey' does not depend on any axioms
+'worker1_c158p1_default_useful_time_correct_authority' does not depend on any axioms
+'worker1_c158p1_unaware_or_unable_ticks_zero' depends on axioms: [propext]
+'worker1_c158p1_full_ninety_useful_days_elapsed' does not depend on any axioms
+'worker1_c158p1_unknown_useful_status_no_default' does not depend on any axioms
+'worker1_c158p1_unselected_actual_legitimate_alternate' does not depend on any axioms
+'worker1_c158p1_wrong_authority_even_if_named_recipient' does not depend on any axioms
+'worker1_c158p1_not_yet_actual_presentation' does not depend on any axioms
+'worker1_c158p2_designation_duty_without_demonstrated_selection' depends on axioms: [propext]
+'worker1_c158p2_verified_designation_same_body_and_candidate_act' depends on axioms: [propext]
+'worker1_c158p2_only_actual_scrutiny_requires_tally' depends on axioms: [propext]
+'worker1_c158p2_held_second_scrutiny_requires_actual_tally' depends on axioms: [propext]
+'worker1_c158p2_elapsed_full_useful_period_no_ordinary_selection' depends on axioms: [propext]
+'worker1_c158p2_required_confirmation_not_omitted' depends on axioms: [propext]
+'worker1_c158p2_designation_not_full_office' depends on axioms: [propext]
+'worker1_c158p2_actual_institution_same_appointment' depends on axioms: [propext]
+'worker1_c158p2_no_institution_for_exact_presentation' depends on axioms: [propext]
+'worker1_c158p2_no_independent_office_election_no_conditional_effect' depends on axioms: [propext]
+'worker1_c159_elapsed_reviewed_silence_without_express_consent' does not depend on any axioms
+'worker1_c159_actual_express_consent' does not depend on any axioms
+'worker1_c159_silence_before_expiry_not_permission' does not depend on any axioms
+'worker1_c159_actual_unselected_timely_refusal_blocks' does not depend on any axioms
+'worker1_c159_actual_unwilling_blocks_even_after_period' does not depend on any axioms
+'worker1_c160p1_single_nominee_same_right' does not depend on any axioms
+'worker1_c160p1_multiple_simultaneous_or_successive' does not depend on any axioms
+'worker1_c160p1_right_lost_at_later_nomination_blocks_slate' does not depend on any axioms
+'worker1_c160p2_physical_self_even_through_agent' does not depend on any axioms
+'worker1_c160p2_self_actor_without_genuine_collective_designation' does not depend on any axioms
+'worker1_c160p2_genuine_collective_member_exception' does not depend on any axioms
+'worker1_c160p2_unapproved_representative_no_permission' does not depend on any axioms
+'worker1_c161p1_first_distinct_candidate_within_useful_month' does not depend on any axioms
+'worker1_c161p1_prior_actual_replacement_exhausts_default' does not depend on any axioms
+'worker1_c161p1_full_useful_month_elapsed_blocks_default' does not depend on any axioms
+'worker1_c161p1_same_candidate_no_default' does not depend on any axioms
+'worker1_c161p1_actual_override_may_authorize_replacement' does not depend on any axioms
+'worker1_c161p2_actual_termination_first_notice_useful_month' does not depend on any axioms
+'worker1_c161p2_actual_prior_institution_blocks_termination_route' does not depend on any axioms
+'worker1_c161p2_later_notice_not_first' does not depend on any axioms
+'worker1_c161p2_full_thirty_useful_days_elapsed_no_route' does not depend on any axioms
+'worker1_c162_expired_initial_window_without_timely_presentation' does not depend on any axioms
+'worker1_c162_no_actual_elapsed_window_blocks_omission' does not depend on any axioms
+'worker1_c162_timely_initial_does_not_discharge_expired_replacement' does not depend on any axioms
+'worker1_c162_complete_history_includes_actual_replacement' does not depend on any axioms
+'worker1_c162_timely_exercise_blocks_omission_all_windows' does not depend on any axioms
+'worker1_c162_two_distinct_act_findings_lose_same_case_right' does not depend on any axioms
+'worker1_c162_provision_permission_without_actual_provision' does not depend on any axioms
+'worker1_c162_missing_proper_ordinary_assent_blocks_permission' does not depend on any axioms
+'worker1_c163_single_accepted_candidate_triggers_duty' does not depend on any axioms
+'worker1_c163_plural_route_and_single_actual_appointment' does not depend on any axioms
+'worker1_c163_unaccepted_single_candidate_no_duty' does not depend on any axioms
+'worker1_c163_duty_does_not_perform_institution' does not depend on any axioms
+'worker1_c163_unpresented_candidate_appointment_not_fulfillment' does not depend on any axioms
+'worker1_c163_same_candidate_multiple_presentations_not_plural' does not depend on any axioms
+'worker1_c164_canonical_election_observes_undisplaced_prescript' depends on axioms: [propext]
+'worker1_c164_contrary_p2_does_not_remove_p1_default' depends on axioms: [propext, Quot.sound]
+'worker1_c164_incomplete_survey_blocks_default' depends on axioms: [propext]
+'worker1_c164_following_prescript_boundary' depends on axioms: [propext, Quot.sound]
+'worker1_c165_default_duty_before_election' depends on axioms: [propext]
+'worker1_c165_full_useful_period_and_successive_authority_duty' depends on axioms: [propext]
+'worker1_c165_actual_timely_result_blocks_takeover' depends on axioms: [propext]
+'worker1_c165_actual_contrary_statute_blocks_default' depends on axioms: [propext]
+'worker1_c165_opening_does_not_establish_timely_result' does not depend on any axioms
+'worker1_c165_completed_election_at_full_useful_period_not_timely' does not depend on any axioms
+'worker1_c165_duty_not_actual_free_provision' depends on axioms: [propext]
+'worker1_c166p1_presider_duty_exists_before_any_notice' does not depend on any axioms
+'worker1_c166p1_personal_call_quasidomicile_at_actual_delivery' does not depend on any axioms
+'worker1_c166p1_actual_nonpersonal_call_no_place_requirement' does not depend on any axioms
+'worker1_c166p1_no_call_does_not_remove_duty' does not depend on any axioms
+'worker1_c166p1_wrong_actual_personal_place_blocks_validity' does not depend on any axioms
+'worker1_c166p2_confirmed_election_timely_recourse_requires_rescission' does not depend on any axioms
+'worker1_c166p2_prior_actual_notice_defeats_later_notice' does not depend on any axioms
+'worker1_c166p2_third_day_last_tick_is_timely' depends on axioms: [propext, Quot.sound]
+'worker1_c166p2_after_continuous_three_day_period_is_late' does not depend on any axioms
+'worker1_c166p2_duty_not_actual_rescission' does not depend on any axioms
+'worker1_c166p2_excessive_omission_nullity_blocks_local_validity' does not depend on any axioms
+'worker1_c166p3_four_of_nine_omitted_one_absent_invalidates' depends on axioms: [propext]
+'worker1_c166p3_all_actual_omitted_attend_no_local_nullity' does not depend on any axioms
+'worker1_c166p3_three_of_nine_not_more_than_one_third' depends on axioms: [propext]
+'worker1_c166p3_same_election_omission_cannot_be_unlisted' does not depend on any axioms
+'worker1_c167p1_presence_at_legally_announced_meeting_gives_right' does not depend on any axioms
+'worker1_c167p1_wrong_announced_day_or_place_blocks_default_right' does not depend on any axioms
+'worker1_c167p1_letter_statute_does_not_authorize_proxy' does not depend on any axioms
+'worker1_c167p1_reviewed_no_statute_establishes_proxy_exclusion' does not depend on any axioms
+'worker1_c167p1_written_in_house_not_remote_statutory_permission' does not depend on any axioms
+'worker1_c167p2_sick_elector_same_house_triggers_request_duty' does not depend on any axioms
+'worker1_c167p2_illness_without_inability_no_duty' does not depend on any axioms
+'worker1_c167p2_other_house_does_not_trigger_duty' does not depend on any axioms
+'worker1_c167p2_duty_remains_despite_missing_request' does not depend on any axioms
+'worker1_c167p2_actual_written_vote_requires_ballot_beyond_request' does not depend on any axioms
+'worker1_c167p2_no_designated_teller_no_actual_request' does not depend on any axioms
+'worker1_c168_two_titles_same_scrutiny_violate_own_name_limit' does not depend on any axioms
+'worker1_c168_actual_vote_in_same_person_name_cannot_be_omitted' does not depend on any axioms
+'worker1_c168_distinct_scrutinies_local_one_vote_limit' depends on axioms: [propext]
+'worker1_c168_same_ballot_cannot_belong_to_distinct_principals' does not depend on any axioms
+'worker1_c169_outsider_admission_without_cast_invalidates' does not depend on any axioms
+'worker1_c169_later_membership_does_not_repair_earlier_outsider_admission' does not depend on any axioms
+'worker1_c169_member_only_admission_excludes_local_nullity' does not depend on any axioms
+'worker1_c169_actual_event_must_admit_person_to_same_election' does not depend on any axioms
+'worker1_c170_actual_impediment_alone_triggers_local_nullity' does not depend on any axioms
+'worker1_c170_other_election_impediment_not_this_nullity' does not depend on any axioms
+'worker1_c170_allegation_without_actual_impediment_not_nullity' does not depend on any axioms
+'worker1_c171p1_incapacity_at_cast_instant_excludes_even_if_opening_capable' does not depend on any axioms
+'worker1_c171p1_no_listed_ground_at_cast_excludes_local_exclusion' does not depend on any axioms
+'worker1_c171p1_exclusion_at_actual_cast_scoped_to_ballot' does not depend on any axioms
+'worker1_c171p1i1_actual_human_act_incapacity_is_exclusion' does not depend on any axioms
+'worker1_c171p1i1_earlier_incapacity_not_cast_time_incapacity' does not depend on any axioms
+'worker1_c171p1i2_unrelated_election_voice_not_this_election_voice' does not depend on any axioms
+'worker1_c171p1i2_voice_without_actual_vote_not_exclusion' does not depend on any axioms
+'worker1_c171p1i3_actual_judicial_sentence_current_effect_exclusion' does not depend on any axioms
+'worker1_c171p1i3_imposing_or_declaring_decree_independent' does not depend on any axioms
+'worker1_c171p1i3_no_operative_instrument_blocks_ground' does not depend on any axioms
+'worker1_c171p1i3_undelivered_penalty_document_not_instrument_route' does not depend on any axioms
+'worker1_c171p1i4_actual_notorious_church_defection_exclusion' does not depend on any axioms
+'worker1_c171p1i4_notoriety_without_actual_defection_not_ground' does not depend on any axioms
+'worker1_c171p1i4_actual_defection_without_notoriety_not_ground' does not depend on any axioms
+'worker1_c171p2_actual_admitted_excluded_vote_null' does not depend on any axioms
+'worker1_c171p2_no_actual_admission_blocks_this_null_vote' does not depend on any axioms
+'worker1_c171p2_null_ballot_in_decisive_scrutiny_cannot_be_retained' depends on axioms: [propext]
+'worker1_c171p2_ballot_from_another_scrutiny_not_removed_here' depends on axioms: [propext]
+'worker1_c171p2_exact_remaining_required_number_precludes_exception' depends on axioms: [propext]
+'worker1_c171p2_actual_null_ballot_and_established_insufficiency_invalidity' depends on axioms: [propext]
+'worker1_c171p2_incomplete_finding_review_does_not_certify_survival' depends on axioms: [propext]
+'worker1_c172p1_all_form_requirements_exclude_local_invalidities' does not depend on any axioms
+'worker1_c172p1_negative_freedom_even_without_specific_coercion_invalid' does not depend on any axioms
+'worker1_c172p1_actual_ballot_principal_not_identical_actor_requirement' does not depend on any axioms
+'worker1_c172p1i1_actual_direct_grave_fear_specific_person_null' does not depend on any axioms
+'worker1_c172p1i1_indirect_deceit_alternative_persons_null' does not depend on any axioms
+'worker1_c172p1i1_no_actual_same_ballot_causal_direction_no_this_route' does not depend on any axioms
+'worker1_c172p1i1_one_person_not_multiple_disjunctive_targets' depends on axioms: [propext]
+tests/fixtures/comprehensive_semantic_worker_1_batch_006.lean:2111:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'worker1_c172p1i2_all_actual_conditions_preelection_absolute' depends on axioms: [propext]
+'worker1_c172p1i2_condition_at_opening_prevents_absolute_vote' depends on axioms: [propext, Quot.sound]
+'worker1_c172p1i2_form_requirements_are_conjunctive' does not depend on any axioms
+'worker1_c172p1i2_actual_condition_on_other_ballot_not_in_roster' does not depend on any axioms

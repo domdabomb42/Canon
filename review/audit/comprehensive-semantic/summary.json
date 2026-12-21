@@ -1,11 +1,11 @@
 {
-  "updated_at_utc": "2026-12-21T01:13:38.102033+00:00",
+  "updated_at_utc": "2026-12-21T01:40:13.733645+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1251,
-  "individually_compile_verified_receipts": 1251,
+  "primary_receipts_recorded": 1270,
+  "individually_compile_verified_receipts": 1270,
   "pending_receipts": 0,
-  "remaining": 2519,
+  "remaining": 2500,
   "workers": [
     {
       "worker": 1,
@@ -100,28 +100,28 @@
           "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 29.28,
-      "estimated_remaining_hours": 15.09
+      "provisional_rate_per_hour": 28.23,
+      "estimated_remaining_hours": 15.65
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 393,
-      "individually_compile_verified": 393,
-      "remaining": 403,
-      "next_id": "CIC:835:p2@archive-853b93dd0ad7",
+      "recorded": 400,
+      "individually_compile_verified": 400,
+      "remaining": 396,
+      "next_id": "CIC:838:p1@archive-853b93dd0ad7",
       "initial_severities": {
-        "MAJOR": 305,
+        "MAJOR": 310,
         "MINOR": 12,
-        "PASS": 9,
+        "PASS": 10,
         "UNRESOLVED": 1,
-        "CRITICAL": 66
+        "CRITICAL": 67
       },
       "final_severities": {
-        "PASS": 324,
+        "PASS": 331,
         "UNRESOLVED": 69
       },
-      "corrections_reported": 383,
+      "corrections_reported": 389,
       "unresolved": 69,
       "verified_batches": [
         {
@@ -206,29 +206,29 @@
           "residual_receipts_triaged": 0
         }
       ],
-      "provisional_rate_per_hour": 32.88,
-      "estimated_remaining_hours": 12.26
+      "provisional_rate_per_hour": 32.27,
+      "estimated_remaining_hours": 12.27
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 334,
-      "individually_compile_verified": 334,
-      "remaining": 428,
-      "next_id": "CIC:1366:main@1983-aas-85cd71a9fcf1",
+      "recorded": 336,
+      "individually_compile_verified": 336,
+      "remaining": 426,
+      "next_id": "CIC:1367:main@1983-aas-85cd71a9fcf1",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 267,
+        "MAJOR": 269,
         "CRITICAL": 12
       },
       "final_severities": {
-        "PASS": 281,
+        "PASS": 283,
         "UNRESOLVED": 49,
         "MINOR": 4
       },
-      "corrections_reported": 296,
+      "corrections_reported": 298,
       "unresolved": 49,
       "verified_batches": [
         1,
@@ -238,106 +238,107 @@
         5,
         6
       ],
-      "provisional_rate_per_hour": 27.94,
-      "estimated_remaining_hours": 15.32
+      "provisional_rate_per_hour": 27.11,
+      "estimated_remaining_hours": 15.72
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 59,
-      "individually_compile_verified": 59,
-      "remaining": 414,
-      "next_id": "CIC:441:main@archive-be259afe3e25",
+      "recorded": 62,
+      "individually_compile_verified": 62,
+      "remaining": 411,
+      "next_id": "CIC:441:maini3@archive-be259afe3e25",
       "initial_severities": {
-        "PASS": 13,
+        "PASS": 14,
         "MAJOR": 45,
-        "MINOR": 1
+        "MINOR": 1,
+        "UNRESOLVED": 2
       },
       "final_severities": {
-        "PASS": 14,
-        "UNRESOLVED": 45
+        "PASS": 15,
+        "UNRESOLVED": 47
       },
       "corrections_reported": 1,
-      "unresolved": 45,
+      "unresolved": 47,
       "verified_batches": [],
-      "provisional_rate_per_hour": 4.94,
-      "estimated_remaining_hours": 83.87
+      "provisional_rate_per_hour": 5.0,
+      "estimated_remaining_hours": 82.17
     },
     {
       "worker": 5,
       "assigned": 473,
-      "recorded": 46,
-      "individually_compile_verified": 46,
-      "remaining": 427,
-      "next_id": "CIC:1084:p1@archive-853b93dd0ad7",
+      "recorded": 50,
+      "individually_compile_verified": 50,
+      "remaining": 423,
+      "next_id": "CIC:1085:p2@archive-853b93dd0ad7",
       "initial_severities": {
-        "PASS": 21,
-        "MAJOR": 22,
+        "PASS": 23,
+        "MAJOR": 24,
         "UNRESOLVED": 3
       },
       "final_severities": {
-        "UNRESOLVED": 34,
-        "PASS": 12
+        "UNRESOLVED": 36,
+        "PASS": 14
       },
       "corrections_reported": 0,
-      "unresolved": 34,
+      "unresolved": 36,
       "verified_batches": [],
-      "provisional_rate_per_hour": 3.85,
-      "estimated_remaining_hours": 110.95
+      "provisional_rate_per_hour": 4.03,
+      "estimated_remaining_hours": 104.87
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 69,
-      "individually_compile_verified": 69,
-      "remaining": 405,
-      "next_id": "CIC:1600:p2@archive-7eb4bdf06c28",
+      "recorded": 72,
+      "individually_compile_verified": 72,
+      "remaining": 402,
+      "next_id": "CIC:1602:p1@archive-7eb4bdf06c28",
       "initial_severities": {
-        "MAJOR": 44,
-        "PASS": 20,
+        "MAJOR": 46,
+        "PASS": 21,
         "CRITICAL": 5
       },
       "final_severities": {
-        "UNRESOLVED": 49,
-        "PASS": 20
+        "UNRESOLVED": 51,
+        "PASS": 21
       },
       "corrections_reported": 0,
-      "unresolved": 49,
+      "unresolved": 51,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.77,
-      "estimated_remaining_hours": 70.16
+      "provisional_rate_per_hour": 5.81,
+      "estimated_remaining_hours": 69.21
     }
   ],
   "initial_severities": {
     "MINOR": 41,
-    "PASS": 111,
-    "MAJOR": 959,
-    "UNRESOLVED": 37,
-    "CRITICAL": 103
+    "PASS": 116,
+    "MAJOR": 970,
+    "UNRESOLVED": 39,
+    "CRITICAL": 104
   },
   "final_severities": {
-    "PASS": 746,
-    "UNRESOLVED": 460,
+    "PASS": 759,
+    "UNRESOLVED": 466,
     "MINOR": 45
   },
-  "corrections_reported_by_workers": 987,
-  "distinct_reported_repair_ids": 867,
+  "corrections_reported_by_workers": 995,
+  "distinct_reported_repair_ids": 875,
   "reported_repair_kind_receipts": {
     "pending_classification": 77,
-    "combined": 562,
-    "substantive_model": 326,
+    "combined": 565,
+    "substantive_model": 331,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 456,
-    "substantive_model": 299,
+    "combined": 459,
+    "substantive_model": 304,
     "source_provenance": 23,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 758,
+  "distinct_reported_substantive_model_repair_ids": 766,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -670,10 +671,10 @@
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 460,
-  "residual_nonpass_receipts": 505,
+  "unresolved_receipts": 466,
+  "residual_nonpass_receipts": 511,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 460,
+    "UNRESOLVED": 466,
     "MINOR": 45
   },
   "integrated_batches": [
@@ -3059,39 +3060,209 @@
       "main_full_project_proof_theorems": 9814,
       "main_full_project_proof_violations": 0,
       "alternate_english_exact_slices_verified": 12
+    },
+    {
+      "worker": 1,
+      "worker_commit": "f6d0901a75f153ade2db0a66749cf763273d26a9",
+      "parent": "764e3461fbd790d36302e78a503e106b7af993d7",
+      "start_inclusive": 300,
+      "end_exclusive": 350,
+      "count": 50,
+      "patch_sha256": "d3c01f8b9cd7541b3b52c8b0b705c6277360ed4a2fa29db21c07c87f8b2268e1",
+      "status": "integrated_and_verified",
+      "worker_batch_reviewed": true,
+      "central_review_record": "review/audit/comprehensive-semantic/integration/worker-1-batch-007/coordinator-review.json",
+      "main_commit": "pending selective commit",
+      "verified_at_utc": "2026-12-21T01:39:53.392412+00:00",
+      "main_lake_build_exit": 0,
+      "main_regression_exit": 0,
+      "main_proof_audit_exit": 0,
+      "main_proof_declarations": 523,
+      "main_proof_violations": 0,
+      "main_focused_python_tests": 20,
+      "additional_focused_python_tests": 0,
+      "stage4_coverage_regenerated": true,
+      "stage5_refreshed": true,
+      "source_registry_effects": 4,
+      "source_witnesses_verified": 50,
+      "open_category_1_uncertainties": [
+        "CIC:181:p1@reconciled",
+        "CIC:189:p3@reconciled"
+      ],
+      "open_category_2_blockers": [],
+      "open_category_3_blockers": [],
+      "reviewed_policy_counts": {
+        "CATEGORY_1_accepted_uncertainty": 2,
+        "CATEGORY_2_resolved": 8,
+        "CATEGORY_3_resolved": 27
+      },
+      "primary_grade_changes": 0,
+      "completion_gates_satisfied": false,
+      "downstream_stage_artifacts_pending_final_rebuild": true,
+      "independent_390_item_validation_completed": false,
+      "main_full_project_proof_declarations": 21244,
+      "main_full_project_proof_theorems": 9820,
+      "main_full_project_proof_violations": 0,
+      "alternate_english_exact_slices_verified": 3,
+      "batch_receipt_ids": [
+        "CIC:172:p2@reconciled",
+        "CIC:173:p1@reconciled",
+        "CIC:173:p2@reconciled",
+        "CIC:173:p3@reconciled",
+        "CIC:173:p4@reconciled",
+        "CIC:174:p1@reconciled",
+        "CIC:174:p2@reconciled",
+        "CIC:174:p3@reconciled",
+        "CIC:175:main@reconciled",
+        "CIC:175:maini1@reconciled",
+        "CIC:175:maini2@reconciled",
+        "CIC:175:maini3@reconciled",
+        "CIC:176:main@reconciled",
+        "CIC:177:p1@reconciled",
+        "CIC:177:p2@reconciled",
+        "CIC:178:main@reconciled",
+        "CIC:179:p1@reconciled",
+        "CIC:179:p2@reconciled",
+        "CIC:179:p3@reconciled",
+        "CIC:179:p4@reconciled",
+        "CIC:179:p5@reconciled",
+        "CIC:180:p1@reconciled",
+        "CIC:180:p2@reconciled",
+        "CIC:181:p1@reconciled",
+        "CIC:181:p2@reconciled",
+        "CIC:182:p1@reconciled",
+        "CIC:182:p2@reconciled",
+        "CIC:182:p3@reconciled",
+        "CIC:182:p4@reconciled",
+        "CIC:183:p1@reconciled",
+        "CIC:183:p2@reconciled",
+        "CIC:183:p3@reconciled",
+        "CIC:184:p1@reconciled",
+        "CIC:184:p2@reconciled",
+        "CIC:184:p3@reconciled",
+        "CIC:185:main@reconciled",
+        "CIC:186:main@reconciled",
+        "CIC:187:main@reconciled",
+        "CIC:188:main@reconciled",
+        "CIC:189:p1@reconciled",
+        "CIC:189:p2@reconciled",
+        "CIC:189:p3@reconciled",
+        "CIC:189:p4@reconciled",
+        "CIC:190:p1@reconciled",
+        "CIC:190:p2@reconciled",
+        "CIC:190:p3@reconciled",
+        "CIC:191:p1@reconciled",
+        "CIC:191:p2@reconciled",
+        "CIC:192:main@reconciled",
+        "CIC:193:p1@reconciled"
+      ],
+      "paths_changed": [
+        "CanonLaw/Stage4/ElectionAcceptance.lean",
+        "CanonLaw/Stage4/ElectionBasics.lean",
+        "CanonLaw/Stage4/ElectionCompromise.lean",
+        "CanonLaw/Stage4/ElectionConfirmation.lean",
+        "CanonLaw/Stage4/ElectionConvocation.lean",
+        "CanonLaw/Stage4/ElectionProclamation.lean",
+        "CanonLaw/Stage4/ElectionRecord.lean",
+        "CanonLaw/Stage4/ElectionResponse.lean",
+        "CanonLaw/Stage4/GroupPresentationAftermath.lean",
+        "CanonLaw/Stage4/GroupPresentationAlternativeRule.lean",
+        "CanonLaw/Stage4/GroupPresentationCompromise.lean",
+        "CanonLaw/Stage4/GroupPresentationElection.lean",
+        "CanonLaw/Stage4/GroupPresentationRoutes.lean",
+        "CanonLaw/Stage4/OfficeContinuity.lean",
+        "CanonLaw/Stage4/OfficeLossRoutes.lean",
+        "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+        "CanonLaw/Stage4/OfficeRemoval.lean",
+        "CanonLaw/Stage4/OfficeResignationProcedure.lean",
+        "CanonLaw/Stage4/OfficeTransfer.lean",
+        "CanonLaw/Stage4/PostulationProcedure.lean",
+        "CanonLaw/Stage4/SimpleOfficeNorms.lean",
+        "review/audit/comprehensive-semantic/worker-1/assessments.jsonl",
+        "review/audit/comprehensive-semantic/worker-1/audit_worker.py",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-bridge-supplemental-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-build.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-evidence-manifest.json",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-legacy-remediation-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-legacy-supplemental-006-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-prior001-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-prior002-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-prior003-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-prior004-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-prior005-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-prior006-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-proof-inspection.json",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-proof-inspection.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-proof-inspection.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-python-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-python-source-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-regression.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-report.md",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-source-link-check.json",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-source-link-check.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-source-link-check.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-stage5-source-proposal-test.log",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-supplemental-mapping-dependencies.json",
+        "review/audit/comprehensive-semantic/worker-1/batch-007-supplemental-mappings.json",
+        "review/audit/comprehensive-semantic/worker-1/checkpoint.json",
+        "review/audit/comprehensive-semantic/worker-1/progress.md",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/batch-007-proposed-source-registry-delta.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/c189-acceptance-effect-evidence.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/canon-law-society-english-edition.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/ofm-c181-counting.json",
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/vatican-french-canon173.json",
+        "review/audit/comprehensive-semantic/worker-1/unresolved_triage.jsonl",
+        "review/audit/comprehensive-semantic/worker-1/unresolved_triage.schema-corrections.json",
+        "review/audit/comprehensive-semantic/worker-1/unresolved_triage.superseded-schema-error.jsonl",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_006.lean",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+        "tests/test_comprehensive_semantic_worker1_batch007_sources.py",
+        "tools/stage4_coverage.py"
+      ],
+      "code_and_regression_paths": [
+        "CanonLaw/Stage4/ElectionAcceptance.lean",
+        "CanonLaw/Stage4/ElectionBasics.lean",
+        "CanonLaw/Stage4/ElectionCompromise.lean",
+        "CanonLaw/Stage4/ElectionConfirmation.lean",
+        "CanonLaw/Stage4/ElectionConvocation.lean",
+        "CanonLaw/Stage4/ElectionProclamation.lean",
+        "CanonLaw/Stage4/ElectionRecord.lean",
+        "CanonLaw/Stage4/ElectionResponse.lean",
+        "CanonLaw/Stage4/GroupPresentationAftermath.lean",
+        "CanonLaw/Stage4/GroupPresentationAlternativeRule.lean",
+        "CanonLaw/Stage4/GroupPresentationCompromise.lean",
+        "CanonLaw/Stage4/GroupPresentationElection.lean",
+        "CanonLaw/Stage4/GroupPresentationRoutes.lean",
+        "CanonLaw/Stage4/OfficeContinuity.lean",
+        "CanonLaw/Stage4/OfficeLossRoutes.lean",
+        "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+        "CanonLaw/Stage4/OfficeRemoval.lean",
+        "CanonLaw/Stage4/OfficeResignationProcedure.lean",
+        "CanonLaw/Stage4/OfficeTransfer.lean",
+        "CanonLaw/Stage4/PostulationProcedure.lean",
+        "CanonLaw/Stage4/SimpleOfficeNorms.lean",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_006.lean",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+        "tests/test_comprehensive_semantic_worker1_batch007_sources.py",
+        "tools/stage4_coverage.py"
+      ]
     }
   ],
-  "integrated_provisions": 950,
+  "integrated_provisions": 1000,
   "unresolved_policy_counts": {
-    "integrated_semantically_verified_provisions": 637,
-    "integrated_corrected_reverified_provisions": 583,
-    "CATEGORY_3_review_pending_issues": 117,
-    "CATEGORY_1_review_pending_issues": 30,
+    "integrated_semantically_verified_provisions": 685,
+    "integrated_corrected_reverified_provisions": 631,
+    "CATEGORY_3_resolved_issues": 82,
+    "CATEGORY_1_accepted_uncertainty_issues": 18,
+    "CATEGORY_3_review_pending_issues": 88,
     "unclassified_residual_provisions": 192,
-    "CATEGORY_2_review_pending_issues": 38,
-    "CATEGORY_1_accepted_uncertainty_issues": 14,
-    "CATEGORY_3_resolved_issues": 53,
-    "CATEGORY_2_resolved_issues": 42,
+    "CATEGORY_2_review_pending_issues": 32,
+    "CATEGORY_1_review_pending_issues": 26,
+    "CATEGORY_2_resolved_issues": 50,
     "CATEGORY_2_blocked_source_issues": 4,
-    "CATEGORY_3_blocked_external_issues": 124
+    "CATEGORY_3_blocked_external_issues": 130
   },
   "unresolved_policy_failures": [
-    {
-      "worker": 1,
-      "stable_id": "CIC:4:main@reconciled",
-      "issue_id": "worker1-c4-main",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:4:main@reconciled",
-      "issue_id": "interpretation-CIC:4:main@reconciled",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
     {
       "worker": 1,
       "stable_id": "CIC:5:p1@reconciled",
@@ -3125,22 +3296,6 @@
       "worker": 1,
       "stable_id": "CIC:7:main@reconciled",
       "reason": "empty issue list lacks independent no-open-issue review"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:8:p1@reconciled",
-      "issue_id": "worker1-c8-p1",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:8:p1@reconciled",
-      "issue_id": "interpretation-CIC:8:p1@reconciled",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
     },
     {
       "worker": 1,
@@ -4197,302 +4352,6 @@
       "reason": "independent canonical review not accepted"
     },
     {
-      "worker": 1,
-      "stable_id": "CIC:173:p2@reconciled",
-      "issue_id": "worker1-c173p2-actual-scrutiny-paper-count-and-teller-actions",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:173:p3@reconciled",
-      "issue_id": "worker1-c173p3-actual-voters-and-excess-ballot-ineffectiveness",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:173:p3@reconciled",
-      "issue_id": "translation-CIC:173:p3@reconciled",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:173:p4@reconciled",
-      "issue_id": "worker1-c173p4-complete-acts-same-signed-record-and-diligent-preservation",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:174:p1@reconciled",
-      "issue_id": "worker1-c174p1-actual-unanimous-commission-and-independent-exercise",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:174:p2@reconciled",
-      "issue_id": "worker1-c174p2-actual-all-clerical-body-and-commissioner-ordination",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:174:p3@reconciled",
-      "issue_id": "worker1-c174p3-actual-conditions-and-distinct-law-observance-duty",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:174:p3@reconciled",
-      "issue_id": "source-CIC:174:p3@reconciled",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:175:main@reconciled",
-      "issue_id": "worker1-c175-main-actual-transfer-cessation-and-person-specific-right-return",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:176:main@reconciled",
-      "issue_id": "worker1-c176-default-result-and-actual-presider-proclamation-separation",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:177:p1@reconciled",
-      "issue_id": "worker1-c177-first-notice-actual-response-and-expired-clock",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:177:p2@reconciled",
-      "issue_id": "worker1-c177p2-actual-nonacceptance-right-loss-and-calendar-month",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:177:p2@reconciled",
-      "issue_id": "translation-CIC:177:p2@reconciled-cognita-knowledge-scope",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:178:main@reconciled",
-      "issue_id": "worker1-c178-lawful-office-election-timely-acceptance-confirmation-title",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:178:main@reconciled",
-      "issue_id": "source-CIC:178:main@reconciled",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:179:p1@reconciled",
-      "issue_id": "worker1-c179p1-actual-confirmation-request-expiry-and-proved-impediment",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:179:p1@reconciled",
-      "issue_id": "source-CIC:179:p1@reconciled",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:179:p2@reconciled",
-      "issue_id": "worker1-c179p2-actual-competent-suitability-finding-and-denial",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:179:p4@reconciled",
-      "issue_id": "worker1-c179p4-actual-intimation-office-administration-prohibition-nullity",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:179:p5@reconciled",
-      "issue_id": "worker1-c179p5-first-intimation-office-title-and-exact-contrary-law",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:181:p1@reconciled",
-      "issue_id": "worker1-c181p1-complete-scrutiny-tally-conditional-denominator",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:181:p1@reconciled",
-      "issue_id": "interpretation-CIC:181:p1@reconciled",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:182:p1@reconciled",
-      "issue_id": "worker1-c182p1-postulation-actual-president-submission-and-higher-authority-duty",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:182:p2@reconciled",
-      "issue_id": "worker1-c182p2-elapsed-transmission-nullity-and-scoped-forfeiture-excuses",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:182:p2@reconciled",
-      "issue_id": "translation-CIC:182:p2@reconciled-dolus",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:182:p4@reconciled",
-      "issue_id": "worker1-c182p4-actual-made-postulation-same-authority-consent-and-electors-revocation",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:183:p2@reconciled",
-      "issue_id": "worker1-c183p2-actual-admission-first-notice-and-c177p1-response",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:183:p3@reconciled",
-      "issue_id": "worker1-c183p3-immediate-office-effect-of-first-timely-operative-admission-acceptance",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:184:p1@reconciled",
-      "issue_id": "worker1-c184p1-six-office-loss-causes-same-tenure-effective-event",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:188:main@reconciled",
-      "issue_id": "worker1-c188-actual-resignation-same-causal-fear-deceit-error-simony",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:188:main@reconciled",
-      "issue_id": "translation-CIC:188:main@reconciled-dolo",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:189:p3@reconciled",
-      "issue_id": "worker1-c189p3-calendar-deadline-actual-acceptance-communication-conditional-effect-date",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:189:p3@reconciled",
-      "issue_id": "interpretation-CIC:189:p3@reconciled",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:189:p4@reconciled",
-      "issue_id": "worker1-c189p4-prospective-revocation-before-effect-and-other-title",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:190:p1@reconciled",
-      "issue_id": "worker1-c190p1-same-issuer-simultaneous-provision-rights-and-prospective-transfer",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:190:p1@reconciled",
-      "issue_id": "source-WEB-190-P1",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:192:main@reconciled",
-      "issue_id": "worker1-c192-actual-decree-or-removal-by-law-same-tenure-contract-right",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
       "worker": 2,
       "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
       "issue_id": "W2-c643-any-sacred-bond-scope",
@@ -5461,6 +5320,22 @@
       "reason": "resolution lacks central verification"
     },
     {
+      "worker": 3,
+      "stable_id": "CIC:1362:p1i1@CIC:1362:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1362p1i1-2021-Latin-exact-alternate-extraction",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1362:p3@CIC:1362:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1362p3-2021-Latin-exact-alternate-extraction",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
       "worker": 4,
       "stable_id": "CIC:409:p2@archive-be259afe3e25",
       "issue_id": "W4-c409p2-retention-scope",
@@ -5869,6 +5744,22 @@
       "reason": "The source requires a provincial council for the province?s particular churches when a majority of diocesan bishops judges it opportune, expressly ?without prejudice to c. 439 ?2.? The predicate uses only provincial-council/same-province scope and majority-opportune judgment to derive convening. It does not carry forward c. 439 ?2?s rule for provinces whose boundaries coincide with the nation, including application of ?1?s conference judgment and Apostolic See approval. Thus the express cross-canon reservation is not preserved in the mapped relation."
     },
     {
+      "worker": 4,
+      "stable_id": "CIC:441:main@archive-be259afe3e25",
+      "issue_id": "W4-c441-main-missing-conference-president-selection-actor",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The heading `Episcoporum conferentiae est:` attributes the enumerated acts, including selection of the plenary-council president, to the episcopal conference. The aggregate predicate represents conference convocation, place selection, agenda/duration, and Apostolic See approval, but its president component is only `presidentChosenFromDiocesanBishops`; no predicate links the selection action to the conference. The finding is limited to this actor relation. The source and translation witness hashes are retained; translation language and law-in-force status are not certified."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:441:maini1@archive-be259afe3e25",
+      "issue_id": "W4-c441-maini1-missing-conference-convoking-actor",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "This list item states the act `convocare concilium plenarium` under c. 441?s heading assigning the listed acts to the episcopal conference. The mapped aggregate predicate?s first conjunct is only `plenaryCouncilConvenes`; the mapped `ParticularCouncilRules` field set has no conference-convokes-plenary predicate. The result therefore states the event but does not preserve the conference as its convoking actor. This finding is limited to the p1 item?s actor link; it does not assess additional conditions not stated in this item."
+    },
+    {
       "worker": 5,
       "stable_id": "CIC:639:p1@archive-be259afe3e25",
       "issue_id": "w5-c639p1-aggregate-scope",
@@ -6147,6 +6038,22 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "The source states that the conference of bishops is free to establish a higher age for licit marriage. The mapped predicate only says that if a higher age has been set, the parties meet it; it does not represent the conference’s permission/capacity or a theorem of that scope. The modeled result is a limited consequence rule, not the source’s competence statement."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1084:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1084p1-coeundi-qualifier-implicit",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source concerns impotence to have intercourse (coeundi), whether absolute or relative and on either spouse's part. The model has generic antecedent/perpetual and absolute-or-relative impotence flags but no explicit inability-to-have-intercourse qualifier or defined mapping that makes those flags denote that source-specific condition."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1084:p3@archive-853b93dd0ad7",
+      "issue_id": "w5-c1084p3-c1098-reservation-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "SterilityByCanon1084p3 unconditionally maps sterility to no prohibition and no invalidity. It does not preserve the source’s express c1098 reservation, and a cross-input fixture shows that the current p3 predicate can conflict with the separately modeled c1098 invalidity rule under overlapping assumptions."
     },
     {
       "worker": 6,
@@ -6539,6 +6446,22 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "c.1600 ?1 i3 allows new proof in all cases where it is likely the sentence will be unjust unless the proof is admitted, for the grounds in c.1645 ?2 nn.1-3. The shared OR predicate does not model those referenced grounds or likelihood as distinct inputs, and permits i1 or i2 conditions alone to satisfy this i3 row."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1600:p3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1600-P3-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1600 ?3 requires publication of new proofs while observing c.1598 ?1. The mapped rule requires only generic publication and party access and has no dependency or conditions representing the detailed c.1598 ?1 decree, scope, nullity, advocate-copy, and narrow nondisclosure/defense safeguards."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1601:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1601-MAIN-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1601 requires a suitable period after conclusion of the cause for presenting defenses or observations. `judgeSetsDefensePeriod` accepts only causeConcluded and a periodSet Boolean; it encodes existence of a set period, but no duration or suitability criterion, so an unsuitable period is indistinguishable from a suitable one."
     }
   ],
   "unresolved_policy_errors": [],

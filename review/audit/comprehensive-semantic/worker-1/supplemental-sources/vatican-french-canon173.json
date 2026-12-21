@@ -1,0 +1,20 @@
+{
+  "classification": "separate_vatican_french_translation_corroborating_lexical_scope",
+  "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/fra/documents/cic_libro1_cann164-179_fr.html",
+  "retrieval_date": "2026-12-20",
+  "source_sha256": "0aaed0ca479c6efed1c24296d5dea494eb5e8d601dd51b0173a6481b51bfb68f",
+  "cache_path": "data/raw/supplemental/vatican-french-canons164-179.html",
+  "coordinate": "normalized_beautifulsoup_document_text",
+  "page_text_sha256": "8aeca4c105dd57aedef1866d5e6fd907fb5e21a38dab8836ff4c8e3fbf1b7e33",
+  "slices_by_stable_id": {
+    "CIC:173:p3@reconciled": [
+      {
+        "start": 4082,
+        "end": 4154,
+        "clause_text_sha256": "3526c41e3b45c0d7082cdb91a8b73bb276d0a8ae177bd75e2e4e2c2c22cf75e3"
+      }
+    ]
+  },
+  "limits": "French translation uses votants in §3 (persons voting), separately from electeurs in §2. This corroborates Latin eligentium rather than replacing the controlling Latin or Vatican archive English. No law-in-force or qualified interpretation certification.",
+  "encoding": "iso-8859-1"
+}

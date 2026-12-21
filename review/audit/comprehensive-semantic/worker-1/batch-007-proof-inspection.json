@@ -1,0 +1,53 @@
+{
+  "worker": 1,
+  "batch": 7,
+  "count": 50,
+  "modules": [
+    "CanonLaw/Stage4/ElectionAcceptance.lean",
+    "CanonLaw/Stage4/ElectionBasics.lean",
+    "CanonLaw/Stage4/ElectionCompromise.lean",
+    "CanonLaw/Stage4/ElectionConfirmation.lean",
+    "CanonLaw/Stage4/ElectionConvocation.lean",
+    "CanonLaw/Stage4/ElectionProclamation.lean",
+    "CanonLaw/Stage4/ElectionRecord.lean",
+    "CanonLaw/Stage4/ElectionResponse.lean",
+    "CanonLaw/Stage4/GroupPresentationAftermath.lean",
+    "CanonLaw/Stage4/GroupPresentationAlternativeRule.lean",
+    "CanonLaw/Stage4/GroupPresentationCompromise.lean",
+    "CanonLaw/Stage4/GroupPresentationElection.lean",
+    "CanonLaw/Stage4/GroupPresentationRoutes.lean",
+    "CanonLaw/Stage4/OfficeContinuity.lean",
+    "CanonLaw/Stage4/OfficeLossRoutes.lean",
+    "CanonLaw/Stage4/OfficeNoticeAndEmeritus.lean",
+    "CanonLaw/Stage4/OfficeRemoval.lean",
+    "CanonLaw/Stage4/OfficeResignationProcedure.lean",
+    "CanonLaw/Stage4/OfficeTransfer.lean",
+    "CanonLaw/Stage4/PostulationProcedure.lean",
+    "CanonLaw/Stage4/SimpleOfficeNorms.lean"
+  ],
+  "source_token_violations": [],
+  "unresolved_mappings": [],
+  "generated_declarations_checked_directly": [
+    {
+      "stable_id": "CIC:175:maini1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.priorRevocation"
+    },
+    {
+      "stable_id": "CIC:175:maini2@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.unmetCondition"
+    },
+    {
+      "stable_id": "CIC:175:maini3@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.nullCompletedElection"
+    },
+    {
+      "stable_id": "CIC:181:p1@reconciled",
+      "mapped_name": "CanonLaw.Stage4.ElectionBasics.PostulationTally.denominator"
+    }
+  ],
+  "declarations_inspected": 614,
+  "missing_axiom_inspections": [],
+  "unapproved_axiom_dependencies": {},
+  "lean_exit_code": 0,
+  "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+}

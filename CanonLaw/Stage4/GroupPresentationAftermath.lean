@@ -71,18 +71,20 @@ structure IndependentOfficeElectionCase where
 def ConditionalOfficeEffectFromIndependentElection
     (c : IndependentOfficeElectionCase) (t : Instant)
     (outcome : ElectionAcceptance.Canon178Outcome) : Prop :=
-  c.independentlyQualifiesAsOfficeElection c.accepted.election.event.id
+  c.independentlyQualifiesAsOfficeElection c.accepted.resultEvent
     c.accepted.office c.accepted.person ∧
   ElectionAcceptance.Canon178Effect c.accepted t outcome
 
 theorem independent_office_election_can_have_canon178_effect
     (c : IndependentOfficeElectionCase)
-    (qualifies : c.independentlyQualifiesAsOfficeElection c.accepted.election.event.id
+    (qualifies : c.independentlyQualifiesAsOfficeElection c.accepted.resultEvent
       c.accepted.office c.accepted.person)
+    (title : ElectionAcceptance.AcceptedElectionTitleByCanon178 c.accepted)
+    (review : c.accepted.confirmationSurveyComplete)
     (noConfirmation : ¬ c.accepted.confirmationRequired) :
     ConditionalOfficeEffectFromIndependentElection c c.accepted.acceptanceEvent.occurredAt
       .fullOffice :=
   ⟨qualifies, ElectionAcceptance.accepted_election_without_confirmation_gives_office_immediately
-    c.accepted noConfirmation⟩
+    c.accepted title review noConfirmation⟩
 
 end CanonLaw.Stage4.GroupPresentationAftermath

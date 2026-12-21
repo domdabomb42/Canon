@@ -34296,6 +34296,160 @@
     }
   },
   {
+    "worker": 4,
+    "stable_id": "CIC:441:main@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The heading `Episcoporum conferentiae est:` attributes the enumerated acts, including selection of the plenary-council president, to the episcopal conference. The aggregate predicate represents conference convocation, place selection, agenda/duration, and Apostolic See approval, but its president component is only `presidentChosenFromDiocesanBishops`; no predicate links the selection action to the conference. The finding is limited to this actor relation. The source and translation witness hashes are retained; translation language and law-in-force status are not certified.",
+    "boundary_case": "The model can assert that a president is selected from among diocesan bishops and that the Apostolic See approves the president without recording which actor selected that president. Other conference-attributed acts in the aggregate do not supply the missing actor link for president selection.",
+    "regression": "`c441_heading_model_only_states_bare_president_selection` projects `presidentChosenFromDiocesanBishops` from the aggregate predicate; it exposes no conference-selection proposition. The focused fixture compiled exit 0 and `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The main heading?s attribution of president selection to the conference is not represented by the mapped president-selection predicate.",
+    "specific_reason": "The heading `Episcoporum conferentiae est:` attributes the enumerated acts, including selection of the plenary-council president, to the episcopal conference. The aggregate predicate represents conference convocation, place selection, agenda/duration, and Apostolic See approval, but its president component is only `presidentChosenFromDiocesanBishops`; no predicate links the selection action to the conference. The finding is limited to this actor relation. The source and translation witness hashes are retained; translation language and law-in-force status are not certified.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [103610,103639) clause hash 8f0125e3518f700868638b80e52dca9669ae3aa14677855156fb35042e1567e4; exact wording: Episcoporum conferentiae est:",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5027,5063) clause hash 3aef4ddfc148364417367d43f4681a0c811745cd5308e3c0451ce31d5f8fb0d6; language unverified: It is for the conference of bishops:",
+      "PlenaryCompetenceByCanon441 contains `presidentChosenFromDiocesanBishops` and `apostolicSeeApprovesPresident`; it contains no conference-selects-president field or equivalent relation.",
+      "Worker4.Batch001.c441_heading_model_only_states_bare_president_selection compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the heading-level actor attribution in the exact pinned Latin with the aggregate predicate, its fields, and its theorem output.",
+      "Compiled a focused projection of the president component and inspected axiom dependencies; no conference-selection relation is present in the declared model."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Add an explicit conference-selects-president relation while retaining diocesan-bishop eligibility and Apostolic See approval; test selection attribution separately from approval."
+    ],
+    "recommended_resolution": "Represent the conference as the actor selecting the president from among diocesan bishops, with the separate Apostolic See approval condition preserved; add a boundary showing candidate eligibility and See approval alone do not establish conference selection.",
+    "canon": 441,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "PlenaryCompetenceByCanon441",
+      "canon441_conference_controls_plenary_convocation_place_president_and_agenda"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 103610,
+      "end": 103639,
+      "clause_text_sha256": "8f0125e3518f700868638b80e52dca9669ae3aa14677855156fb35042e1567e4",
+      "containing_canon_span": {
+        "start": 103599,
+        "end": 104007
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Episcoporum conferentiae est:"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5027,
+      "end": 5063,
+      "clause_text_sha256": "3aef4ddfc148364417367d43f4681a0c811745cd5308e3c0451ce31d5f8fb0d6",
+      "containing_canon_span": {
+        "start": 5018,
+        "end": 5455
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "It is for the conference of bishops:"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:13:48.777358+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed projection of current president component; confirmed missing conference actor relation",
+    "verified_mapping_axiom_dependencies": {
+      "PlenaryCompetenceByCanon441": [],
+      "canon441_conference_controls_plenary_convocation_place_president_and_agenda": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:441:maini1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "This list item states the act `convocare concilium plenarium` under c. 441?s heading assigning the listed acts to the episcopal conference. The mapped aggregate predicate?s first conjunct is only `plenaryCouncilConvenes`; the mapped `ParticularCouncilRules` field set has no conference-convokes-plenary predicate. The result therefore states the event but does not preserve the conference as its convoking actor. This finding is limited to the p1 item?s actor link; it does not assess additional conditions not stated in this item.",
+    "boundary_case": "The mapped rule can conclude `plenaryCouncilConvenes` without any proposition identifying the conference as the actor that convokes it. The source item, read under its heading, assigns that act to the conference. The older unmapped `PlenaryConvocationByCanon441` declaration is not the declaration named in this inventory mapping.",
+    "regression": "`c441p1i1_mapped_output_only_states_plenary_council_convenes` projects the mapped aggregate?s first conjunct, `plenaryCouncilConvenes`; the focused fixture compiled exit 0 and `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped p1 output does not identify the episcopal conference as the actor that convokes the plenary council.",
+    "specific_reason": "This list item states the act `convocare concilium plenarium` under c. 441?s heading assigning the listed acts to the episcopal conference. The mapped aggregate predicate?s first conjunct is only `plenaryCouncilConvenes`; the mapped `ParticularCouncilRules` field set has no conference-convokes-plenary predicate. The result therefore states the event but does not preserve the conference as its convoking actor. This finding is limited to the p1 item?s actor link; it does not assess additional conditions not stated in this item.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [103643,103673) clause hash 8ef979e9efe36845a4ea4cbe30dbd2d098343ab9d127b11cca65c7f0ee2e2230; exact wording: convocare concilium plenarium;",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5067,5096) clause hash d4659bb3dfc4864d372f9232273e1136571007152c413cabfb9f8ce3e3a27e20; language unverified: to convoke a plenary council;",
+      "Mapped PlenaryCompetenceByCanon441 uses `plenaryCouncilConvenes` as the first output and does not specify an actor; the mapped structure has no conference-convokes-plenary field.",
+      "Worker4.Batch001.c441p1i1_mapped_output_only_states_plenary_council_convenes compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the exact p1 Latin action with the mapped aggregate?s first output, its target structure fields, and the theorem output.",
+      "Compiled a focused projection and checked its axiom dependencies; the mapped proposition expresses convening but not the conference actor."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Add an explicit conference-convokes-plenary relation for this output and retain a regression that distinguishes an actual convocation from the conference?s authority to convoke."
+    ],
+    "recommended_resolution": "Represent the conference as convoking the plenary council in the mapped p1 relation, preserving the distinction between the actor/competence and the event of convocation; add a boundary where a council is convoked but the conference is not identified as convoker.",
+    "canon": 441,
+    "clause": "maini1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "PlenaryCompetenceByCanon441",
+      "canon441_conference_controls_plenary_convocation_place_president_and_agenda"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 103643,
+      "end": 103673,
+      "clause_text_sha256": "8ef979e9efe36845a4ea4cbe30dbd2d098343ab9d127b11cca65c7f0ee2e2230",
+      "containing_canon_span": {
+        "start": 103599,
+        "end": 104007
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "convocare concilium plenarium;"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5067,
+      "end": 5096,
+      "clause_text_sha256": "d4659bb3dfc4864d372f9232273e1136571007152c413cabfb9f8ce3e3a27e20",
+      "containing_canon_span": {
+        "start": 5018,
+        "end": 5455
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "to convoke a plenary council;"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:24:39.432589+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed mapped-output projection; confirmed event output lacks conference actor attribution",
+    "verified_mapping_axiom_dependencies": {
+      "PlenaryCompetenceByCanon441": [],
+      "canon441_conference_controls_plenary_convocation_place_president_and_agenda": []
+    }
+  },
+  {
     "worker": 5,
     "stable_id": "CIC:639:p1@archive-be259afe3e25",
     "initial_severity": "PASS",
@@ -36827,6 +36981,156 @@
     "recommended_resolution": "Worker 2 should model the conference’s permission/authority to establish a higher licitness age separately from the party-side condition that applies after a higher age is established; keep real conference measures and law-in-force status unasserted."
   },
   {
+    "worker": 5,
+    "stable_id": "CIC:1084:p1@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned clause specifies antecedent and perpetual impotence to have intercourse, on the part of either man or woman, absolute or relative, and states its marriage-invalidating consequence. The model represents antecedent/perpetual and absolute-or-relative conditions and connects their conjunction to `marriageInvalid`. It does not explicitly state that the modeled impotence is impotence to have intercourse (`coeundi`), or define the generic input as the source-qualified condition. The review does not assert that any actual marriage is null or invalid.",
+    "boundary_case": "The fixture checks the current antecedent/perpetual plus absolute-or-relative trigger and its modeled invalidity output, along with a no-trigger vacuity case and the contrary-output negative. These tests verify only the current predicate behavior; they cannot test the absent coeundi qualifier. No actual party facts or nullity determination are made.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-047-check.lean: targeted compile passed modeled trigger-to-output and negative/vacuous boundaries; mapped theorem reports no axioms.",
+    "unresolved": "Category 3 ownership blocker: Worker 2 owns Matrimony.lean. Request an explicit c.1084p1 input or documented definition binding the antecedent/perpetual impotence fact to inability to have intercourse; preserve the source’s male-or-female and absolute-or-relative scope. Keep actual validity application within qualified review.",
+    "canon": 1084,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.ImpotenceByCanon1084p1",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1084p1_antecedent_perpetual_impotence_requires_invalidity"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 82335,
+        "end": 82490
+      },
+      "clause_text_sha256": "f97c724971db78e6faed922f8ef13c9558b5c04dd3244ef656da1b7ee8eb6676",
+      "text": "Impotentia coeundi antecedens et perpetua, sive ex parte viri sive ex parte mulieris, sive absoluta sive relativa, matrimonium ex ipsa eius natura dirimit."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 33971,
+        "end": 34140
+      },
+      "clause_text_sha256": "bee0b9d08d7f0c26ca5849b7aafbc96a205ade33fba9cded58b07b48daaf3cd6",
+      "text": "Antecedent and perpetual impotence to have intercourse, whether on the part of the man or the woman, whether absolute or relative, nullifies marriage by its very nature."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:14:15Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-047-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-047-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.ImpotenceByCanon1084p1",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1084p1_antecedent_perpetual_impotence_requires_invalidity"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; antecedent/perpetual and absolute-or-relative trigger maps to invalidity output, coeundi qualifier absent",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1084p1_antecedent_perpetual_impotence_requires_invalidity": []
+    },
+    "specific_reason": "The source-specific object `impotentia coeundi` is not explicitly represented in either generic impotence input, so the model’s scope cannot be independently verified against that qualifier.",
+    "supporting_evidence": [
+      "Pinned Latin c.1084 p1 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 82335-82490, clause SHA f97c724971db78e6faed922f8ef13c9558b5c04dd3244ef656da1b7ee8eb6676: source explicitly says `Impotentia coeundi`, antecedent and perpetual, whether man or woman, absolute or relative.",
+      "Pinned English c.1084 p1 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 33971-34140, clause SHA bee0b9d08d7f0c26ca5849b7aafbc96a205ade33fba9cded58b07b48daaf3cd6; translation status remains unverified.",
+      "ImpotenceByCanon1084p1 is `(antecedentPerpetualImpotence AND impotenceAbsoluteOrRelative) -> marriageInvalid`. The existing theorem follows this implication and no axioms are used.",
+      "Neither generic input names or defines inability to have intercourse, and the fixture cannot test that absent qualifier. No actual marriage-validity or nullity determination is made."
+    ],
+    "attempted_repairs": [
+      "Compared exact source qualifiers with all c1084p1 fields and the mapped implication; compiled positive/negative predicate checks. No shared edit because Worker 2 owns Matrimony.lean and actual validity remains a qualified-review boundary."
+    ],
+    "recommended_resolution": "Worker 2 should make the source-specific coeundi condition explicit or document a precise predicate definition while preserving either-party and absolute/relative scope. Do not infer a real marriage’s nullity."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1084:p3@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source states that sterility neither prohibits nor nullifies marriage, while expressly preserving c.1098. The model maps sterility unconditionally to both `Not marriageProhibited` and `Not marriageInvalid`; it does not include a c.1098 exception condition. c.1098 is modeled separately through a deception/quality trigger to `marriageInvalid`, so the unconditional p3 predicate can conflict with that predicate when both are assumed. This is a source-to-model boundary finding only; no legal conclusion about any actual marriage or sterility is made.",
+    "boundary_case": "The fixture checks the model’s two sterility outputs and a cross-input case where the p3 no-invalidity conclusion conflicts with the separate c1098 trigger. This demonstrates that the current predicate does not preserve the explicit c1098 carveout. The combined inputs are proof-level hypotheses, not facts about a person or case.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-049-check.lean: targeted compile passed the p3 outcome and c1098 cross-input contradiction; both mapped declarations report no axioms.",
+    "unresolved": "Category 3 ownership blocker: Worker 2 owns Matrimony.lean. Request that SterilityByCanon1084p3 preserve the c1098 exception so the no-prohibition/no-invalidity conclusion does not override the c1098 trigger, with positive and cross-boundary regressions. Keep actual nullity application within qualified review.",
+    "canon": 1084,
+    "clause": "p3",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.SterilityByCanon1084p3",
+      "CanonLaw.Stage4.Matrimony.DolusByCanon1098",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1084p3_sterility_does_not_prohibit_or_invalidate",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1098_dolus_quality_deception_requires_invalidity"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 82647,
+        "end": 82724
+      },
+      "clause_text_sha256": "7144b8db3017dcaef02c8ceec343050c8154ae14c0ceaefb96ee0c4b20387ce2",
+      "text": "Sterilitas matrimonium nec prohibet nec dirimit, firmo praescripto can. 1098."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 34327,
+        "end": 34427
+      },
+      "clause_text_sha256": "c13054d3c6400f29ac1fa0ed4ba72fda5be5bca733e7ad4efa5069108042068f",
+      "text": "Sterility neither prohibits nor nullifies marriage, without prejudice to the prescript of can. 1098."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:25:08Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-049-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-049-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.SterilityByCanon1084p3",
+      "CanonLaw.Stage4.Matrimony.DolusByCanon1098",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1084p3_sterility_does_not_prohibit_or_invalidate",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1098_dolus_quality_deception_requires_invalidity"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; sterility outcomes verified and c1098 reservation shown missing through cross-input boundary",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1084p3_sterility_does_not_prohibit_or_invalidate": [],
+      "CanonLaw.Stage4.BookIVSubstantive.canon1098_dolus_quality_deception_requires_invalidity": []
+    },
+    "specific_reason": "The source expressly preserves c1098, while the p3 model is unconditional and can conflict with the separately modeled c1098 outcome under overlapping hypotheses.",
+    "supporting_evidence": [
+      "Pinned Latin c.1084 p3 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 82647-82724, clause SHA 7144b8db3017dcaef02c8ceec343050c8154ae14c0ceaefb96ee0c4b20387ce2: source says sterility neither prohibits nor nullifies, without prejudice to c1098.",
+      "Pinned English c.1084 p3 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 34327-34427, clause SHA c13054d3c6400f29ac1fa0ed4ba72fda5be5bca733e7ad4efa5069108042068f; translation status remains unverified.",
+      "SterilityByCanon1084p3 is `sterility -> (Not marriageProhibited AND Not marriageInvalid)`; no c1098 field or guard appears in its definition.",
+      "DolusByCanon1098 separately maps a deception and gravely perturbing quality to `marriageInvalid`. The compiled fixture combines that predicate with the unconditional p3 predicate to expose a model-level conflict; no real case is inferred.",
+      "Both mapped theorem declarations report no axioms, and the evidence is limited to source/model mapping."
+    ],
+    "attempted_repairs": [
+      "Inspected c1084p3 and c1098 definitions and compiled their cross-input boundary. No shared code edit because Worker 2 owns Matrimony.lean; no canonical or factual nullity conclusion was made."
+    ],
+    "recommended_resolution": "Worker 2 should encode the c1098 reservation so the sterility rule’s exception is preserved. Keep actual c1098 applicability and marriage-nullity determinations within qualified review."
+  },
+  {
     "worker": 6,
     "stable_id": "CIC:1562:p1@archive-7eb4bdf06c28",
     "meaning": "Section 1 places on the judge the duty to call the witness?s attention to the grave obligation to tell the whole and only truth. It does not condition that reminder on the separate oath procedure in ?2.",
@@ -39221,8 +39525,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "passed: first batch source checker verified 50 provisions / 100 Latin-English spans; pinned bytes, normalized offsets, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39293,8 +39597,8 @@
       "canon1594_failure_to_obey_second_citation_waives_instance": []
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39367,8 +39671,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39439,8 +39743,8 @@
       "canon1595_unexcused_absence_assigns_costs": []
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39511,8 +39815,8 @@
       "canon1595p2_when_both_parties_are_absent_they_are_solidarily_bound_for_costs": []
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39585,8 +39889,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39659,8 +39963,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39733,8 +40037,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39805,8 +40109,8 @@
       "canon1598_after_evidence_parties_get_access_to_acts": []
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39879,8 +40183,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -39953,8 +40257,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -40027,8 +40331,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -40099,8 +40403,8 @@
       "canon1599p3_judge_decrees_conclusion_regardless_of_how_it_occurred": []
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -40171,8 +40475,8 @@
       "canon1600p1_postconclusion_proof_is_limited_to_enumerated_reasons": []
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -40245,8 +40549,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -40319,8 +40623,8 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   },
   {
     "worker": 6,
@@ -40393,7 +40697,152 @@
       ]
     },
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
-    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
-    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 69",
+    "source_link_checker_result": "passed: 69 provisions, 138 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1600:p3@archive-7eb4bdf06c28",
+    "meaning": "New proofs are to be published according to the procedures and safeguards in c.1598 ?1.",
+    "comparison": "The mapped newProofPublishedWithPartyAccess predicate requires a proofPublished flag and a partiesGivenAccess flag. It does not invoke c.1598 ?1 or expose its specific access method, decree, unknown-act scope, nullity, copies, or narrow secrecy exception with defense protection.",
+    "counterexample": "A Boolean publication plus generic party access passes without the c.1598 ?1 requirements being satisfied or even represented.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested an explicit dependency on the full c.1598 ?1 publication/access procedure rather than only generic access.",
+    "regression": "CIC1600p3Check.lean compiles publication/access positive and negative cases; mapped predicate has no c.1598 procedure input.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p3Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1600 ?3 requires publication of new proofs while observing c.1598 ?1. The mapped rule requires only generic publication and party access and has no dependency or conditions representing the detailed c.1598 ?1 decree, scope, nullity, advocate-copy, and narrow nondisclosure/defense safeguards.",
+    "specific_reason": "c.1600 ?3 requires publication of new proofs while observing c.1598 ?1. The mapped rule requires only generic publication and party access and has no dependency or conditions representing the detailed c.1598 ?1 decree, scope, nullity, advocate-copy, and narrow nondisclosure/defense safeguards.",
+    "supporting_evidence": [
+      "Latin pinned p3 span/hash: data/raw/8074cb56d53601e7.html 62887-62941 dd09ad5d5c71864411edcabd67ac58cec31355eca65ab0bc5b3d417d99a965de.",
+      "English pinned p3 span/hash: data/raw/31eef94cd49c2c7c.html 35824-35882 97860b5e8698cd7c8f18679c8ecdf6ac127a58cce61db125f9e03168b0622bf9.",
+      "Parallel/Agent2.lean newProofPublishedWithPartyAccess has only publication and party-access booleans; no c.1598 ?1 dependency is referenced."
+    ],
+    "attempted_repairs": [
+      "Compared the explicit c.1598 ?1 cross-reference to the mapped publication/access predicate.",
+      "Compiled positive and negative checks for publication and access.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should make publication of new proof comply with the full c.1598 ?1 procedure, including the applicable access and confidentiality protections; link or reuse that gate instead of a generic party-access flag.",
+    "canon": 1600,
+    "clause": "p3",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1600p3_new_proof_is_published_subject_to_party_access"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "dd09ad5d5c71864411edcabd67ac58cec31355eca65ab0bc5b3d417d99a965de",
+      "span": [
+        62887,
+        62941
+      ],
+      "exact_span": "Novae probationes publicentur, servato can. 1598, § 1.",
+      "text": "Novae probationes publicentur, servato can. 1598, § 1."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "97860b5e8698cd7c8f18679c8ecdf6ac127a58cce61db125f9e03168b0622bf9",
+      "span": [
+        35824,
+        35882
+      ],
+      "exact_span": "New proofs are to be published according to can. 1598, §1.",
+      "text": "New proofs are to be published according to can. 1598, §1."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:28:18.659277+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1600p3Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1600p3Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1600p3_new_proof_is_published_subject_to_party_access": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 71",
+    "source_link_checker_result": "passed: 71 provisions, 142 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1601:main@archive-7eb4bdf06c28",
+    "meaning": "After the cause is concluded, the judge must set a suitable period for submitting defense briefs or observations.",
+    "comparison": "The mapped `judgeSetsDefensePeriod` is the conjunction of causeConcluded and periodSet. The focused fixture confirms the conclusion gate and period-presence gate, but the declaration has no input or condition for whether the selected period is congruous/suitable for the required filings.",
+    "counterexample": "With causeConcluded=true and periodSet=true, the model returns true regardless of whether the interval is too short to present defenses or observations; no minimum or adequacy predicate can be checked.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because ProceduralRules.lean is Worker 3-owned. Requested a period-quality/adequacy input or explicit suitable-period condition while preserving the judge?s discretion to set a fitting interval.",
+    "regression": "CIC1601Check.lean compiles the conclusion/period truth table; declaration axiom inspection is empty. The fixture exposes no duration or suitability parameter.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1601Check.lean (exit 0); theorem reports no axiom dependencies.",
+    "unresolved_reason": "c.1601 requires a suitable period after conclusion of the cause for presenting defenses or observations. `judgeSetsDefensePeriod` accepts only causeConcluded and a periodSet Boolean; it encodes existence of a set period, but no duration or suitability criterion, so an unsuitable period is indistinguishable from a suitable one.",
+    "specific_reason": "c.1601 requires a suitable period after conclusion of the cause for presenting defenses or observations. `judgeSetsDefensePeriod` accepts only causeConcluded and a periodSet Boolean; it encodes existence of a set period, but no duration or suitability criterion, so an unsuitable period is indistinguishable from a suitable one.",
+    "supporting_evidence": [
+      "Latin pinned main span/hash: data/raw/8074cb56d53601e7.html 62954-63072 a403ef5ef3d14c4decec62463ea71e4432076c8efbf8c83354e9670a8be7a190.",
+      "English pinned main span/hash: data/raw/31eef94cd49c2c7c.html 35893-36021 ab984527b4882efb9aa2158818758c5c704f7adf23a34af7bcb11ccbbfdca27a.",
+      "ProceduralRules.lean judgeSetsDefensePeriod takes only two booleans and returns their conjunction; no suitability or interval duration input is represented."
+    ],
+    "attempted_repairs": [
+      "Compared the pinned Latin and English source spans to the mapped declaration and implementation.",
+      "Compiled positive and negative truth-table cases for cause conclusion and period presence.",
+      "Inspected theorem dependencies; no axioms are used.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should represent the judge-set period as a suitable interval for defense briefs/observations (or expose a suitability/adequacy predicate) and add a regression rejecting an inadequate interval.",
+    "canon": 1601,
+    "clause": "main",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/ProceduralRules.lean",
+    "mapped_declarations": [
+      "canon1601_concluded_cause_requires_defense_period"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "a403ef5ef3d14c4decec62463ea71e4432076c8efbf8c83354e9670a8be7a190",
+      "span": [
+        62954,
+        63072
+      ],
+      "exact_span": "Facta conclusione in causa, iudex congruum temporis spatium praestituat ad defensiones vel animadversiones exhibendas.",
+      "text": "Facta conclusione in causa, iudex congruum temporis spatium praestituat ad defensiones vel animadversiones exhibendas."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "ab984527b4882efb9aa2158818758c5c704f7adf23a34af7bcb11ccbbfdca27a",
+      "span": [
+        35893,
+        36021
+      ],
+      "exact_span": "After the conclusion of the case, the judge is to determine a suitable period of time to present defense briefs or observations.",
+      "text": "After the conclusion of the case, the judge is to determine a suitable period of time to present defense briefs or observations."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:39:46.920243+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1601Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1601Check.lean",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 72",
+    "source_link_checker_result": "passed: 72 provisions, 144 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   }
 ]

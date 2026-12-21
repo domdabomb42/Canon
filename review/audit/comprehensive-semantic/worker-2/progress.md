@@ -1,13 +1,13 @@
 # Worker 2
 
-350/796 individually assessed.
+400/796 individually assessed.
 
-Initial grades: {'MAJOR': 282, 'MINOR': 12, 'PASS': 8, 'UNRESOLVED': 1, 'CRITICAL': 47}.
+Initial grades: {'MAJOR': 310, 'MINOR': 12, 'PASS': 10, 'UNRESOLVED': 1, 'CRITICAL': 67}.
 
-Final grades: {'PASS': 281, 'UNRESOLVED': 69}.
+Final grades: {'PASS': 331, 'UNRESOLVED': 69}.
 
-Corrections: 341.
+Corrections: 389.
 
 Unresolved: 69.
 
-Next: CIC:816:p1@archive-9184880a33a2.
+Next: CIC:838:p1@archive-853b93dd0ad7.

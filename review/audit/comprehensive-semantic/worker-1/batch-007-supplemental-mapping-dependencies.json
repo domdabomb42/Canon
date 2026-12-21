@@ -1,0 +1,363 @@
+{
+  "CIC:150:main@reconciled": {
+    "CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon150": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon150_excludes_unordained": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon150_invalidation_requires_both_office_conditions": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon150_no_invalidation_for_priest": []
+  },
+  "CIC:151:main@reconciled": {
+    "CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon151Duty": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.ActualProvisionByCanon151": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon151_unjustified_delay_violates_duty": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon151_grave_cause_satisfies_this_condition": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon151_no_delay_satisfies_this_condition": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon151_at_first_feasible_instant_not_delayed": []
+  },
+  "CIC:156:main@reconciled": {
+    "CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.WritingModel": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon156Duty": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.recordsProvision": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon156Written": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon156DutySatisfied": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.completed_provision_without_matching_writing_violates_canon156": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.matching_writing_satisfies_canon156": []
+  },
+  "CIC:157:main@reconciled": {
+    "CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.provisionWithCanon157Authority": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.own_church_bishop_can_freely_confer": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_default": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.outside_particular_church_blocks_canon157_default": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.bishop_default_and_other_grounds_support_provision": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_provision_route": []
+  },
+  "CIC:158:p2@reconciled": {
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryTimingAndConvocation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryBallotIntegrity": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryTallyAndRecord": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryElectionOutcome": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_designation_has_same_candidate_as_election": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_without_election_result_fails": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_two_votes_in_one_round": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_excluded_voter": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.no_accepted_insufficiency_finding_keeps_canon171_route_open": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.successful_election_after_exclusion_refutes_insufficiency_finding": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_invalid_vote": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.election_after_useful_deadline_blocks_ordinary_designation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.one_act_cannot_be_counted_in_two_rounds": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_college_identity_agrees": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.first_ballot_majority_with_observed_procedure_designates": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase": [],
+    "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule": [],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect": [
+      "propext"
+    ]
+  },
+  "CIC:160:p1@reconciled": {
+    "CanonLaw.Stage4.SimpleOfficeNorms.PresentationTiming": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_many_candidates_same_right": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_timing_independent": []
+  },
+  "CIC:160:p2@reconciled": {
+    "CanonLaw.Stage4.SimpleOfficeNorms.Presenter": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.CollectiveMemberPresentation": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.SelfPresentation": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_self_presentation_forbidden": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_physical_holder_cannot_nominate_self": [],
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_college_may_present_member": []
+  },
+  "CIC:166:p1@reconciled": {
+    "CanonLaw.Stage4.ElectionConvocation.ConvocationCase": [],
+    "CanonLaw.Stage4.ElectionConvocation.PersonalNoticePlaceValidByCanon166p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.ConvocationPlan": [],
+    "CanonLaw.Stage4.ElectionConvocation.ConvocationCase.plan": [],
+    "CanonLaw.Stage4.ElectionConvocation.ActualCallToMemberByCanon166p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.ConvocationDutyByCanon166p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.ConvocationDutyFulfilledByCanon166p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.member_not_called_violates_convocation_duty": [],
+    "CanonLaw.Stage4.ElectionConvocation.valid_personal_notice_needs_identified_home_or_residence": []
+  },
+  "CIC:166:p2@reconciled": {
+    "CanonLaw.Stage4.ElectionConvocation.OmittedAbsentByCanon166p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.FirstElectionNoticeByCanon166p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.RecourseWithinThreeDaysByCanon166p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.TimelyProvedRecourseByCanon166p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.MustRescindByCanon166p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.ActualRescissionByCanon166p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.ValidAgainstOmissionByCanon166p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.omission_below_one_third_preserves_this_validity_route": [],
+    "CanonLaw.Stage4.ElectionConvocation.confirmation_does_not_remove_timely_rescission_duty": [],
+    "CanonLaw.Stage4.ElectionConvocation.late_recourses_do_not_trigger_canon166p2": []
+  },
+  "CIC:166:p3@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.ElectionCase": [],
+    "CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked": [],
+    "CanonLaw.Stage4.ElectionBasics.AllOverlookedPresent": [],
+    "CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3": [],
+    "CanonLaw.Stage4.ElectionBasics.more_than_third_overlooked_and_some_absent_invalidates": [],
+    "CanonLaw.Stage4.ElectionBasics.more_than_third_absent_invalidates": [],
+    "CanonLaw.Stage4.ElectionBasics.attendance_of_all_overlooked_prevents_canon166p3_invalidity": [],
+    "CanonLaw.Stage4.ElectionBasics.exactly_one_third_not_more_than_third": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.ElectionBasics.exactly_one_third_cannot_trigger_canon166p3": [
+      "propext"
+    ]
+  },
+  "CIC:167:p1@reconciled": {
+    "CanonLaw.Stage4.ElectionConvocation.VoteMode": [],
+    "CanonLaw.Stage4.ElectionConvocation.LegitimateConvocationForCanon167p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.VoteRightByCanon167p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.StatutoryVotePermissionByCanon167p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.VoteModePermittedByCanon167p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.ActualPermittedVoteByCanon167p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.VoteModeExcludedByCanon167p1": [],
+    "CanonLaw.Stage4.ElectionConvocation.legitimate_call_and_presence_establish_vote_right": [],
+    "CanonLaw.Stage4.ElectionConvocation.proxy_without_statutory_exception_is_excluded": []
+  },
+  "CIC:167:p2@reconciled": {
+    "CanonLaw.Stage4.ElectionConvocation.WrittenVoteDutyByCanon167p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.ActualTellerByCanon167p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteRequestByCanon167p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.MeetsWrittenVoteDutyByCanon167p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteByCanon167p2": [],
+    "CanonLaw.Stage4.ElectionConvocation.sick_elector_in_house_requires_teller_request": []
+  },
+  "CIC:168:main@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.ElectionCase": [],
+    "CanonLaw.Stage4.ElectionBasics.Canon168OneVote": [],
+    "CanonLaw.Stage4.ElectionBasics.actual_ballot_cannot_be_omitted_from_own_name_roster": [],
+    "CanonLaw.Stage4.ElectionBasics.distinct_own_name_ballots_in_one_scrutiny_violate_canon168": [],
+    "CanonLaw.Stage4.ElectionBasics.two_ballots_violate_canon168": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.ElectionBasics.two_votes_in_distinct_rounds_respect_local_one_vote_rule": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.ElectionBasics.several_titles_do_not_change_one_vote_limit": []
+  },
+  "CIC:169:main@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.ElectionCase": [],
+    "CanonLaw.Stage4.ElectionBasics.ActualAdmissionByCanon169": [],
+    "CanonLaw.Stage4.ElectionBasics.Canon169MemberAdmission": [],
+    "CanonLaw.Stage4.ElectionBasics.InvalidByCanon169": [],
+    "CanonLaw.Stage4.ElectionBasics.admitted_nonmember_violates_canon169": [],
+    "CanonLaw.Stage4.ElectionBasics.admitted_nonmember_invalidates_under_canon169": [],
+    "CanonLaw.Stage4.ElectionBasics.member_only_admission_excludes_canon169_invalidity": []
+  },
+  "CIC:170:main@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.ElectionCase": [],
+    "CanonLaw.Stage4.ElectionBasics.InvalidByCanon170": [],
+    "CanonLaw.Stage4.ElectionBasics.actual_impediment_invalidates_election": [],
+    "CanonLaw.Stage4.ElectionBasics.no_actual_impediment_no_canon170_invalidity": []
+  },
+  "CIC:171:p1@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts": [],
+    "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171": [],
+    "CanonLaw.Stage4.ElectionBasics.ExcludedAtActualCastByCanon171": [],
+    "CanonLaw.Stage4.ElectionBasics.incapable_person_is_excluded_from_vote": [],
+    "CanonLaw.Stage4.ElectionBasics.person_without_active_voice_is_excluded_from_vote": [],
+    "CanonLaw.Stage4.ElectionBasics.sentenced_excommunicated_person_is_excluded_from_vote": [],
+    "CanonLaw.Stage4.ElectionBasics.decreed_excommunicated_person_is_excluded_from_vote": [],
+    "CanonLaw.Stage4.ElectionBasics.notorious_defection_excludes_vote": [],
+    "CanonLaw.Stage4.ElectionBasics.no_listed_ground_precludes_canon171_exclusion": []
+  },
+  "CIC:171:p1i1@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.incapable": [],
+    "CanonLaw.Stage4.ElectionBasics.incapable_person_is_excluded_from_vote": []
+  },
+  "CIC:171:p1i2@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.noActiveVoice": [],
+    "CanonLaw.Stage4.ElectionBasics.person_without_active_voice_is_excluded_from_vote": []
+  },
+  "CIC:171:p1i3@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.ExcommunicationInstrumentKind": [],
+    "CanonLaw.Stage4.ElectionBasics.ExcommunicationThroughCanon171n3": [],
+    "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedBySentence": [],
+    "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.excommunicatedByDecree": [],
+    "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.sentenced": [],
+    "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.decreed": [],
+    "CanonLaw.Stage4.ElectionBasics.sentenced_excommunicated_person_is_excluded_from_vote": [],
+    "CanonLaw.Stage4.ElectionBasics.decreed_excommunicated_person_is_excluded_from_vote": []
+  },
+  "CIC:171:p1i4@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts.notoriousDefection": [],
+    "CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171.defected": [],
+    "CanonLaw.Stage4.ElectionBasics.notorious_defection_excludes_vote": []
+  },
+  "CIC:171:p2@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.NullVoteByCanon171": [],
+    "CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.ElectionBasics.RemainingWinnerVotesByCanon171": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.ElectionBasics.InvalidByCanon171p2": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.ElectionBasics.excluded_voter_vote_null": [],
+    "CanonLaw.Stage4.ElectionBasics.Canon171NoEvidentException": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.ElectionBasics.enough_votes_after_subtraction_precludes_canon171_exception": [
+      "propext"
+    ],
+    "CanonLaw.Stage4.ElectionBasics.sound_evident_insufficiency_triggers_canon171_exception": [
+      "propext"
+    ]
+  },
+  "CIC:172:p1@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.VoteCase": [],
+    "CanonLaw.Stage4.ElectionBasics.Canon172ValidForm": [],
+    "CanonLaw.Stage4.ElectionBasics.InvalidByCanon172": [],
+    "CanonLaw.Stage4.ElectionBasics.canon172_form_excludes_its_invalidity_routes": []
+  },
+  "CIC:172:p1i1@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.CoercionMethod": [],
+    "CanonLaw.Stage4.ElectionBasics.CoercionCause": [],
+    "CanonLaw.Stage4.ElectionBasics.DirectedChoice": [],
+    "CanonLaw.Stage4.ElectionBasics.DirectedChoice.includes": [],
+    "CanonLaw.Stage4.ElectionBasics.Canon172CoercedChoice": [],
+    "CanonLaw.Stage4.ElectionBasics.direct_or_indirect_coercion_invalidates_vote": []
+  },
+  "CIC:172:p1i2@reconciled": {
+    "CanonLaw.Stage4.ElectionBasics.VoteCondition": [],
+    "CanonLaw.Stage4.ElectionBasics.VoteCase.absolute": [],
+    "CanonLaw.Stage4.ElectionBasics.effectiveConditionsUnder172": [],
+    "CanonLaw.Stage4.ElectionBasics.Canon172ValidForm": [],
+    "CanonLaw.Stage4.ElectionBasics.missing_vote_formality_invalidates": []
+  }
+}

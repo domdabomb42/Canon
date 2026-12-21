@@ -78,9 +78,7 @@ def AlternativeSelectionRequirements (c : AlternativeGroupCase) : Prop :=
   OrdinaryBallotIntegrity c.baseline ∧
   OrdinaryTallyAndRecord c.baseline ∧
   SelectionByAlternativeRule c ∧
-  c.baseline.proclamation.announces
-    c.baseline.proclamation.proclamation.id c.presentation.candidate
-    c.baseline.proclamation.election.meeting.college
+  ElectionProclamation.ActualProclamationByCanon176 c.baseline.proclamation c.presentation.candidate
 
 theorem notified_candidate_is_computed_by_identified_rule
     (c : AlternativeGroupCase)

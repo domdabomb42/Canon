@@ -1,0 +1,25 @@
+{
+  "source_url": "https://ofm.org/uploads/Statutes%20for%20the%20canonical%20visitation%20EN%202022.pdf",
+  "retrieval_date": "2026-12-20",
+  "source_sha256": "b53d4a593b5a6feae63f12965d222b6a153f4f3afebe19e726498118c724984a",
+  "source_byte_count": 507564,
+  "cache_path": "data/raw/supplemental/ofm-visitation-statutes-2022-en.pdf",
+  "classification": "particular_order_statutes_supplemental_interpretive_evidence",
+  "title": "Statutes for the Canonical Visitation EN 2022",
+  "page_index": 33,
+  "coordinate": "normalized_pymupdf_sorted_page_text",
+  "page_sha256": "9c2f1996a76950d9ceb4b2e4c0cb9e3fd6f02da3600ff31f4a0be502907739f0",
+  "slices": [
+    {
+      "start": 290,
+      "end": 2217,
+      "sha256": "e0d4c1de89b326151457290c38ecfb8ba3932749a7addf3da5def2593ded36c7"
+    },
+    {
+      "start": 2024,
+      "end": 2217,
+      "sha256": "db86b24e29217ebc692e70e5537c0f62685019d3b1591241aa59e399c34297fb"
+    }
+  ],
+  "review_limit": "Rendered page independently read; particular Order practice is evidence for valid-votes counting, not an authentic universal determination or current applicability certification. It discusses various counting treatments for invalid/blank votes and abstentions."
+}

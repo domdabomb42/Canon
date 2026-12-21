@@ -1,0 +1,614 @@
+'CanonLaw.Stage4.ElectionAcceptance.AcceptedElectionCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.AcceptedElectionTitleByCanon178' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.Canon178Effect' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.Canon178Outcome' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.ObtainsOfficeInFullRightByCanon178' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.ObtainsOnlyRightToOfficeByCanon178' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.accepted_election_needing_confirmation_gives_only_right' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.accepted_election_without_confirmation_gives_office_immediately' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.full_office_and_right_only_routes_are_disjoint' does not depend on any axioms
+'CanonLaw.Stage4.ElectionAcceptance.no_canon178_effect_precedes_acceptance' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ActualAdmissionByCanon169' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ActualTellerDesignationByCanon173p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.AllClericalBodyByCanon174p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.AllOverlookedPresent' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon168OneVote' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon169MemberAdmission' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon171NoEvidentException' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.Canon172CoercedChoice' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon172ValidForm' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon173TellersReady' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon181BallotEffect' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon181FormulaEffect' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon181PostulationHasForce' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.Canon181ThresholdByReading' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ClericalCompromiseCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.CoercionCause' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.CoercionMethod' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.CommissionerOrdinationDutyByCanon174p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.DirectedChoice' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.EffectivePostulationVoteByCanon181p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ElectionCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ElectionTally' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ExcludedAtActualCastByCanon171' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ExcludedByCanon171' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ExcludedVoteTally' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.ExcommunicationInstrumentKind' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.ExcommunicationThroughCanon171n3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.IneffectiveByCanon173p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon166p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon169' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon170' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon171p2' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon172' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.InvalidByCanon174p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.MoreThanOneThirdOverlooked' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.NullVoteByCanon171' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.PostulationDenominator' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.PostulationFormula' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.PostulationTally' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.PostulationTally.denominator' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.PostulationVoteCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.PostulationWordingCompliesByCanon181p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.PostulationWordingDutyByCanon181p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.RemainingWinnerVotesByCanon171' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.TellerDesignationDutyByCanon173p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.TellerDesignationPlan' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.TellersCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.VoteCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.VoteCondition' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.VoterEligibilityFacts' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.actual_ballot_cannot_be_omitted_from_own_name_roster' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.actual_condition_at_or_after_election_not_ignored_by_canon172p2' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.actual_impediment_invalidates_election' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.admitted_nonmember_invalidates_under_canon169' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.admitted_nonmember_violates_canon169' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.all_commissioners_ordained_excludes_canon174p2_invalidity' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.alternative_formula_with_impediment_postulates' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.alternative_formula_without_impediment_elects' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.attendance_of_all_overlooked_prevents_canon166p3_invalidity' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.below_two_thirds_cannot_force_postulation' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.canon172_form_excludes_its_invalidity_routes' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.decreed_excommunicated_person_is_excluded_from_vote' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.direct_or_indirect_coercion_invalidates_vote' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.distinct_own_name_ballots_in_one_scrutiny_violate_canon168' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.effectiveConditionsUnder172' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.enough_votes_after_subtraction_precludes_canon171_exception' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.equal_ballots_and_electors_not_excessive' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.exact_two_thirds_suffices_for_postulation' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.exactly_one_third_cannot_trigger_canon166p3' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.exactly_one_third_not_more_than_third' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.excess_votes_make_balloting_ineffective' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.excluded_voter_vote_null' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.explicit_postulation_formula_has_postulation_effect' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.incapable_person_is_excluded_from_vote' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.listed_teller_has_actual_designation_before_election' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.member_only_admission_excludes_canon169_invalidity' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.missing_vote_formality_invalidates' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.mixed_body_excludes_canon174p2_invalidity' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.more_than_third_absent_invalidates' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.more_than_third_overlooked_and_some_absent_invalidates' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.no_actual_impediment_no_canon170_invalidity' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.no_listed_ground_precludes_canon171_exclusion' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.notorious_defection_excludes_vote' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.one_teller_does_not_meet_canon173' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.only_members_admitted_meets_canon169' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.person_without_active_voice_is_excluded_from_vote' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.preelection_condition_is_ignored' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.sentenced_excommunicated_person_is_excluded_from_vote' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.several_titles_do_not_change_one_vote_limit' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.sound_evident_insufficiency_triggers_canon171_exception' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.two_ballots_violate_canon168' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.two_designated_member_tellers_meet_canon173' does not depend on any axioms
+'CanonLaw.Stage4.ElectionBasics.two_votes_in_distinct_rounds_respect_local_one_vote_rule' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionBasics.unordained_compromise_elector_invalidates' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ActualCommissionerExercise' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ActualCompromiseElectionByCanon174p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ActualRevocationBeforeExerciseByCanon175n1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ActualWrittenConsentByCanon174p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.AuthorizedCompromiseByCanon174p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.nullCompletedElection' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.priorRevocation' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.unmetCondition' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.CompromiseCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.CompromiseCeasedByCanon175' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.CompromiseExerciseCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.CompromiseTransferCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ConditionId' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ContraryCompromiseRuleByCanon174p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.EffectiveConditionsByCanon174p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ElectionLawObservanceDutyByCanon174p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ElectionLawObservedByCanon174p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.InvalidByCanon174p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.MatterIntactByCanon175n1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.NullCompletedCompromiseElectionByCanon175n3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.UnfulfilledConditionByCanon175n2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ValidAgainstConditionsByCanon174p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.VoteRightReturnsByCanon175' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.WrittenUnanimousTransferByCanon174p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.ceased_compromise_returns_right_to_actual_transferor' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.completed_null_election_returns_electoral_right' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.condition_contrary_to_law_is_treated_as_unattached' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.missing_one_electors_written_consent_blocks_compromise' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.outsider_commissioner_is_not_excluded_merely_as_outsider' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.prior_group_revocation_returns_electoral_right' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.prior_or_simultaneous_exercise_prevents_matter_intact' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.unfulfilled_lawful_condition_blocks_compromise_validity_route' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.unlawful_condition_cannot_trigger_canon175_unmet_condition_route' does not depend on any axioms
+'CanonLaw.Stage4.ElectionCompromise.unmet_lawful_condition_returns_electoral_right' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ActualAdministrationByCanon179p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ActualConfirmationByCanon179p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ActualConfirmationRequestByCanon179p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ActualDenialByCanon179p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ActualNotificationByCanon179' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ActualSuitabilityFindingByCanon179p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.AdministrationForbiddenByCanon179p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ConfirmationCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ConfirmationRequestDutyByCanon179p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.ConfirmationWritingDutyByCanon179p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.DefaultOfficeAcquisitionByCanon179p5' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.DenialViolatesCanon179p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.DeprivedOfElectionRightsByCanon179p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.DutyToGiveConfirmationInWritingByCanon179p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.FirstConfirmationNoticeByCanon179p5' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.FullOfficeByCanon179p5' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.IdentifiedAdministrationNoticeByCanon179p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.JustImpedimentProvedByCanon179p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.MayAdministerByCanon179p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.MustNotDenyAtByCanon179p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.MustNotDenyByCanon179p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.NotifiedConfirmationByCanon179' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.NullAdministrationByCanon179p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.TimelyConfirmationRequestByCanon179p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.WrittenConfirmationByCanon179p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.WrittenFormOfConfirmationByCanon179p3' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.absence_of_notice_blocks_administration_permission' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.administration_before_confirmation_notice_is_null' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.denying_suitable_lawful_election_violates_canon179' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.identified_canon179_notice_matches_existing_administration_prerequisite' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.identified_written_confirmation_notice_opens_administration_route' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.just_impediment_blocks_canon179_deprivation' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.no_request_without_proved_impediment_forfeits_rights' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.notified_confirmation_confers_full_office_by_default' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.oral_confirmation_does_not_meet_writing_duty' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.suitability_and_lawful_election_bar_denial' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConfirmation.unnnoticed_confirmation_cannot_confer_by_canon179p5' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ActualCallToMemberByCanon166p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ActualPermittedVoteByCanon167p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ActualRescissionByCanon166p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ActualTellerByCanon167p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteByCanon167p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ActualWrittenVoteRequestByCanon167p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ConvocationCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ConvocationDutyByCanon166p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ConvocationDutyFulfilledByCanon166p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ConvocationPlan' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.FirstElectionNoticeByCanon166p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.LegitimateConvocationForCanon167p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.MeetsWrittenVoteDutyByCanon167p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.MustRescindByCanon166p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.OmittedAbsentByCanon166p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.PersonalNoticePlaceValidByCanon166p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.RecourseWithinThreeDaysByCanon166p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.StatutoryVotePermissionByCanon167p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.TimelyProvedRecourseByCanon166p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.ValidAgainstOmissionByCanon166p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.VoteMode' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.VoteModeExcludedByCanon167p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.VoteModePermittedByCanon167p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.VoteRightByCanon167p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.WrittenVoteDutyByCanon167p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.confirmation_does_not_remove_timely_rescission_duty' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.late_recourses_do_not_trigger_canon166p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.legitimate_call_and_presence_establish_vote_right' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.member_not_called_violates_convocation_duty' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.omission_below_one_third_preserves_this_validity_route' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.proxy_without_statutory_exception_is_excluded' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.sick_elector_in_house_requires_teller_request' does not depend on any axioms
+'CanonLaw.Stage4.ElectionConvocation.valid_personal_notice_needs_identified_home_or_residence' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.ActualProclamationByCanon176' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.DefaultProclamationRuleByCanon176' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.ElectedByCanon176' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.ProclamationCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.ProclamationDutyByCanon176' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.ProclamationDutySatisfiedByCanon176' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.announcement_of_other_candidate_does_not_satisfy_winner_duty' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.first_ballot_winner_is_canon176_winner' does not depend on any axioms
+'CanonLaw.Stage4.ElectionProclamation.no_quorum_blocks_canon176_default_result' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ActualAccurateTranscriptionByCanon173p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ActualCollectionByCanon173p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ActualCorrespondenceExaminationByCanon173p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ActualPaperScrutinyByCanon173p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ActualPublicAnnouncementByCanon173p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ActualSignatureByCanon173p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ActualSignedRecordArchivedByCanon173p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ActualVoteCount' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.CreditedBallotPapers' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ElectionArchiveDutyByCanon173p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ElectionArchiveDutyFulfilledByCanon173p4' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.ElectionRecordCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.TallyProcedureCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.TellerDutyByCanon173p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.TellerDutyFulfilledByCanon173p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.announced_count_must_equal_actual_count' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.mismatched_ballot_count_must_be_recorded_as_mismatch' depends on axioms: [propext]
+'CanonLaw.Stage4.ElectionRecord.unarchived_act_violates_canon173_archive_duty' does not depend on any axioms
+'CanonLaw.Stage4.ElectionRecord.unsigned_teller_record_violates_canon173_archive_duty' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.ActualResponseByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.ActualTimelyNewElectionByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.ElectionResponseCase' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.ElectionWithoutEffectByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.ExpiredUnacceptedAtByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.FirstKnowledgeOfNonacceptanceByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.FirstReceivedNoticeByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.ImmediateNotificationByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.MayBeReelectedByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.MeetsNewElectionDutyByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.NewElectionDeadlineByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.NewElectionDutyByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.NonacceptanceAtByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.NotAcceptedByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.NotificationDutyByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.RejectedAtByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.RejectedByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.ResponseDutyByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.ResponseKind' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.RightFromElectionByCanon177p2' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.TimelyAcceptanceByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.TimelyResponseActByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.TimelyResponseByCanon177p1' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.late_new_election_does_not_meet_canon177_deadline' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.late_response_does_not_restore_timely_acceptance' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.later_acceptance_cannot_reverse_rejection_of_same_election' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.nonacceptance_excludes_right_from_that_election' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.previous_nonacceptance_does_not_bar_an_otherwise_eligible_candidate' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.rejection_excludes_right_from_that_election' does not depend on any axioms
+'CanonLaw.Stage4.ElectionResponse.silence_through_eight_useful_days_leaves_election_without_effect' does not depend on any axioms
+'CanonLaw.Stage4.GroupPresentationAftermath.ActualInstitutionAfterGroupDesignation' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.AftermathCase' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.ConditionalOfficeEffectFromIndependentElection' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.IndependentOfficeElectionCase' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.InstitutionAfterDesignationCase' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.OfficeAcquiredFromDesignationAloneByCanon158p2' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.actual_institution_supports_canonical_provision_gate' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.designation_alone_does_not_acquire_office' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAftermath.institution_requires_same_actual_presentation' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule' does not depend on any axioms
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionTiming' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeSelectionRequirements' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.RecordedChoice' does not depend on any axioms
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase' does not depend on any axioms
+'CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationCompromise.invalid_commissioner_procedure_blocks_compromise_designation' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.GroupElectionContext' does not depend on any axioms
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryBallotIntegrity' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryDesignationRequirements' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryElectionOutcome' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryGroupCase' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryTallyAndRecord' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.OrdinaryTimingAndConvocation' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.PresentingBody' does not depend on any axioms
+'CanonLaw.Stage4.GroupPresentationElection.TimingAndConvocationBy' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.election_after_useful_deadline_blocks_ordinary_designation' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.first_ballot_majority_with_observed_procedure_designates' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.no_accepted_insufficiency_finding_keeps_canon171_route_open' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.one_act_cannot_be_counted_in_two_rounds' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_college_identity_agrees' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_designation_has_same_candidate_as_election' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_excluded_voter' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_invalid_vote' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_rejects_two_votes_in_one_round' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.ordinary_group_presentation_without_election_result_fails' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.presented_candidate_is_on_election_ballot' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationElection.successful_election_after_exclusion_refutes_insufficiency_finding' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.DemonstratedGroupDesignation' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.DesignationRoute' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationByCanon158p2' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCase' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationCompliesByCanon158p2' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.GroupDesignationDutyByCanon158p2' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.canon158p2_demonstrated_route_yields_presentation_and_selection' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_presentation' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_has_identified_selection' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.demonstrated_designation_is_scoped_to_same_holder_and_presentation' depends on axioms: [propext]
+'CanonLaw.Stage4.GroupPresentationRoutes.missing_demonstrated_designation_blocks_compliance' depends on axioms: [propext]
+'CanonLaw.Stage4.OfficeContinuity.ActualNoticeOfEffectiveLossByCanon184p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.ApplicableLossExceptionByCanon184p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.Canon184PromptNoticeDutySatisfied' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.EarliestFeasibleNotice' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.GrantorExpiryCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.NotLostByGrantorExpiryByCanon184p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.OfficeLossPublicityCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.PromptNoticeOwedByCanon184p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.every_provision_right_holder_must_receive_prompt_notice' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.express_law_exception_blocks_canon184_default_continuity' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.grantor_authority_expiry_alone_does_not_end_office' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.missing_notice_to_one_right_holder_violates_canon184p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeContinuity.notice_before_effective_loss_cannot_satisfy_canon184p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.DeprivationPermittedByCanon196p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.EffectByCanon196p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.EffectiveOfficeLossGroundByCanon184p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.OfficeLossEffectCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.OfficeLossGround' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.OfficeLostByCanon184p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.PenalOfficeDeprivation' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.communicated_term_expiry_loses_identified_office' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.effective_resignation_loses_same_office' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.no_applicable_penal_norm_blocks_canon196_deprivation_route' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.penal_deprivation_effect_persists_after_identified_start' does not depend on any axioms
+'CanonLaw.Stage4.OfficeLossRoutes.penal_deprivation_without_effective_start_has_no_effect' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.ActualAcceptedResignationCausingLossByCanon185' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.ActualWrittenExpiryCommunicationByCanon186' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon186ExpiryGround' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon190p3TransferPrerequisite' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon193p4RemovalPrerequisite' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.EmeritusCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.ExpiryReason' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.FirstWrittenExpiryNoticeByCanon186' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.MayConferEmeritusByCanon185' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeActionKind' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeActionNoticeCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeCommunication' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeExpiryCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeLossEffectiveAtByCanon186' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.RemovalEffectPrerequisite' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.TransferEffectPrerequisite' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenEffectPrerequisite' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenEffectPrerequisiteAt' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenOfficeCommunication' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.age_related_office_loss_allows_emeritus_title' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.canon186_loss_takes_effect_at_notice_time' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.compliant_notice_effects_term_or_age_loss' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.no_notice_no_canon186_term_or_age_effect' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.no_notice_prevents_canon190_and_canon193_effect_prerequisites' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.no_notice_prevents_transfer_or_removal_effect_route' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.oral_notice_cannot_effect_canon186_loss' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.oral_removal_notice_cannot_meet_canon193p4' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.oral_transfer_notice_cannot_meet_canon190p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.transfer_notice_does_not_meet_removal_prerequisite' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.unaccepted_resignation_alone_does_not_allow_emeritus' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_effect_prerequisite_is_for_same_action_and_holder' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_removal_notice_meets_canon193p4' does not depend on any axioms
+'CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_transfer_notice_meets_canon190p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.Canon193RemovalPrerequisite' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.ContractRightRetainedUnderCanon192' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.ContractRightsPreservedByCanon192' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.DecreeRemovalCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.DutyToArrangeSupportByCanon195' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.GraveCauseByCanon193p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.OfficeTenure' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.PrescribedRemovalProcedureObservedByCanon193p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.RemovalByCanon192' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.RemovalSubjectCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.RemovedHolderSupportCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.SuitableSupportPlanByCanon195' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.TenureRemovalCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.c624_exception_requires_its_own_permission' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.canon194_removal_supplies_canon192_law_route' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.competent_legitimate_decree_removes_by_canon192' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.decree_removal_does_not_erase_contract_right' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.discretionary_removal_requires_same_grantor_just_cause_and_law' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.fixed_term_early_removal_uses_grave_procedure_route' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.indefinite_tenure_requires_grave_cause_and_procedure' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.non_supporting_office_has_no_canon195_support_duty' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.other_support_provision_blocks_default_canon195_route' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.removal_from_supporting_office_creates_support_duty' does not depend on any axioms
+'CanonLaw.Stage4.OfficeRemoval.unsupported_decree_and_absent_canon194_ground_do_not_remove' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.AcceptanceAllowedByCanon189p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.AcceptanceDutyByCanon189p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.AcceptanceEffectReading' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.AcceptanceForbiddenByCanon189p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ActualAcceptanceByCanon189p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ActualAcceptanceNotificationByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ActualCommunicationByResignantByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ActualLawfulRevocationByCanon189p4' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.EffectByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.EffectDateOfAcceptanceByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.FirstAcceptanceNotificationByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.FirstCommunicationByResignantByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.FormValidByCanon189p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.LegallyOperativeResignationByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.OralResignationWithTwoWitnessesByCanon189p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.PriorResignationDoesNotBarOtherTitleByCanon189p4' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ReacquiredByOtherTitleByCanon189p4' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ResignationForm' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ResignationMadeToProperAuthorityByCanon189p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ResignationRequiresAcceptanceByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ResignationWithoutForceByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.RevocableAtByCanon189p4' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.RevocableByCanon189p4' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.RevocationForbiddenAtByCanon189p4' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.ThreeMonthAcceptanceDeadlineByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.TimelyAcceptanceActByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.TimelyAcceptanceByCanon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.acceptance_after_three_months_has_no_canon189_effect' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.acceptance_without_proportionate_cause_violates_canon189' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.identified_timely_acceptance_gives_resignation_effect_under_canon189p3' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.no_other_title_no_canon189_reacquisition_route' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.oral_resignation_with_one_witness_lacks_valid_form' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.revocation_after_effect_is_unavailable' does not depend on any axioms
+'CanonLaw.Stage4.OfficeResignationProcedure.writing_still_requires_correct_provision_authority' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.ActualCanonicalPossessionByCanon191' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.ActualContraryAuthorityDirectionByCanon191p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.ActualRemunerationPaymentByCanon191p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.ApplicableContraryVacancyLawByCanon191p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.Canon190IssuerHasBothProvisionRights' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.Canon190Prerequisites' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.Canon190UnwillingHolderProtected' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.DefaultPriorOfficeVacancyByCanon191p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.FirstCanonicalPossessionByCanon191' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.GraveTransferCauseByCanon190p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.HolderObjectionRightPreservedByCanon190p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.MayTransferByCanon190p1' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.PrescribedTransferProcedureObservedByCanon190p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.PriorOfficeRemunerationDueByCanon191' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.PriorOfficeVacatedAtByCanon191' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.PriorOfficeVacatedByCanon191' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.RemunerationId' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.RightToPresentContraryArgumentsByCanon190p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.TransferAuthorityCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.TransferCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.TransferPossessionCase' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.TransferUnwillingByCanon190p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.TransferWillingByCanon190p2' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.both_office_provision_rights_are_necessary' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.canonical_possession_vacates_prior_office_by_default' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.contrary_authority_direction_blocks_default_vacancy' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.no_notice_prevents_canon190_prerequisites' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.prior_salary_is_due_between_transfer_and_possession' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.prior_salary_route_ends_at_possession' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.unwilling_transfer_needs_grave_cause_procedure_and_objections' does not depend on any axioms
+'CanonLaw.Stage4.OfficeTransfer.written_notice_is_necessary_for_effective_transfer' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ActualConsentedRevocationByCanon182p4' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ActualDispositionByCanon183' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ActualPostulatingVoteByCanon180p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ActualPostulationResponseByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ActualReceivedAdmissionNoticeByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ActualRevocationConsentByCanon182p4' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ActualSubmissionByCanon182p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.AdmissionNotificationDutyByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.AdmissionObligationFromPostulationAloneByCanon182p3' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.AdmittedAndNotifiedByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.AdmittedByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.AdmittedOfficePostulationTitleByCanon183p3' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.AdmittedPostulationWithoutEffectByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.AuthorityNotObligedToAdmitByCanon182p3' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.CollegeLosesRightByCanon182p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.CollegeLosesSpecifiedRightByCanon182p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.CommissionerPostulationAllowedByCanon180p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.CommissionerPostulationCase' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ConfirmationRequiredForPostulation' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.CorrectRecipientByCanon182p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ElectiveRightKind' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ElectorMayPostulateByCanon180p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ElectoralRightReturnsByCanon183p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.ElectoralRightReturnsToByCanon183p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.FirstReceivedAdmissionNoticeByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.FirstTimelyAcceptanceByCanon183p3' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.FullOfficeByCanon183p3' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.IdentifiedRevocationByCanon182p4' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.NotAdmittedByCanon183p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.NullPostulationByCanon182p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PostulableByCanon180p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PostulationCase' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PostulationDecision' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PostulationEligibilityCase' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PostulationMadeToAuthorityByCanon182p4' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PostulationResponseDutyByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PostulationSubmissionDutyByCanon182p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PresiderFailureCause' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.PresiderFailureProvedByCanon182p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.RevocationPermittedByCanon182p4' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.RevocationWithoutConsentForbiddenByCanon182p4' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.RightFromPostulationAloneByCanon182p3' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.SuperiorDispensationPetitionDutyByCanon182p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.SuperiorDispensationPetitionFulfilledByCanon182p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.TimelyAcceptanceByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.TimelyPostulationResponseActByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.TimelyResponseByCanon183p2' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.TimelySubmissionByCanon182p1' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.admitted_postulation_accepted_on_time_confers_full_office' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.competent_nonadmission_returns_right_to_college' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.identified_canon182_revocation_matches_existing_permission' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.identified_submission_and_consented_revocation_enters_canon182_route' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.late_postulation_remains_null_despite_proved_excuse' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.mere_postulation_does_not_bind_competent_authority_to_admit' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.noncustomary_dispensation_blocks_canon180_postulation_route' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.notification_without_timely_response_does_not_establish_acceptance' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.postulation_alone_confers_no_office_right' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.proved_presider_negligence_avoids_college_forfeiture' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.unconsented_postulation_revocation_is_unavailable' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.unexpressed_compromise_cannot_authorize_postulation' does not depend on any axioms
+'CanonLaw.Stage4.PostulationProcedure.wrong_recipient_blocks_canon182_submission' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.ActualConferralByCanon150' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.ActualProvisionByCanon151' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.CannotValidlyConferByCanon150' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon151Duty' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon156Duty' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon156DutySatisfied' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.CollectiveMemberPresentation' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.DeceitCausesResignation' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.DeclarationModel' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.EnforceableUnderCanon194' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.GraveUnjustFearCausesResignation' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.HasCompetentDeclaration' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon150' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon188' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.PermittedByCanon187' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.PresentationTiming' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.Presenter' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.RemovalCase' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.RemovalDeclaration' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.RemovalRoute' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.RemovedByCanon194' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.ResignationCase' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.ResignationEligibilityCase' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.SelfPresentation' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.SimoniacResignation' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.SubstantialErrorCausesResignation' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.WritingModel' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.attempted_marriage_enforcement_needs_declaration' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.attempted_marriage_removes_by_law' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.automatic_removal_need_not_be_enforceable' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.bishop_default_and_other_grounds_support_provision' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon150_excludes_unordained' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon150_invalidation_requires_both_office_conditions' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon150_no_invalidation_for_priest' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon151_at_first_feasible_instant_not_delayed' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon151_grave_cause_satisfies_this_condition' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon151_no_delay_satisfies_this_condition' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon151_unjustified_delay_violates_duty' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon156Written' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_college_may_present_member' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_many_candidates_same_right' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_physical_holder_cannot_nominate_self' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_self_presentation_forbidden' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon160_timing_independent' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon187_permission_does_not_cancel_canon188' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon188_fear_requires_gravity_and_injustice' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.canon188_invalidity_routes' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.capable_holder_with_just_cause_may_resign' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.civil_only_marriage_attempt_still_removes' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.clerical_loss_needs_no_canon194_declaration' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.clerical_state_loss_removes_by_law' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.competent_declaration_enables_canon194_enforcement' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.completed_provision_without_matching_writing_violates_canon156' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_default' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_provision_route' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.grave_fear_alone_does_not_trigger_canon188' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.matching_record_fulfills_canon156' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.matching_writing_satisfies_canon156' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.missing_writing_is_possible' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.outside_particular_church_blocks_canon157_default' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.own_church_bishop_can_freely_confer' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.provisionWithCanon157Authority' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.public_defection_enforcement_needs_declaration' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.public_defection_removes_by_law' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.recordsProvision' does not depend on any axioms
+'CanonLaw.Stage4.SimpleOfficeNorms.unrelated_records_do_not_fulfill_canon156' does not depend on any axioms

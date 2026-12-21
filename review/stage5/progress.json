@@ -19164,7 +19164,6 @@
             "CanonLaw.Stage4.GroupPresentationAftermath.independent_office_election_can_have_canon178_effect",
             "CanonLaw.Stage4.GroupPresentationAlternativeRule.different_selected_candidate_cannot_be_presented",
             "CanonLaw.Stage4.GroupPresentationAlternativeRule.notified_candidate_is_computed_by_identified_rule",
-            "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election",
             "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate",
             "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise",
             "CanonLaw.Stage4.GroupPresentationElection.election_after_useful_deadline_blocks_ordinary_designation",
@@ -21223,7 +21222,34 @@
           "unresolved_applicability": [
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_elector_scope_clarified_by_voters",
+            "source_based_reading": "Excess actual ballots over the number of persons actually voting in the particular scrutiny renders that balloting ineffective.",
+            "english_reading": "Vatican English number of electors can be overread as all college members; the separate Vatican French uses votants in §3.",
+            "qualification": "Latin eligentium refers to persons electing; §2 electorum and c166 electorate-wide threshold are kept distinct. The French source is corroborative and does not establish present applicability.",
+            "controlling_witness": "Latin",
+            "corroborating_translation_witness": {
+              "classification": "separate_vatican_french_translation_corroborating_lexical_scope",
+              "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/fra/documents/cic_libro1_cann164-179_fr.html",
+              "retrieval_date": "2026-12-20",
+              "source_sha256": "0aaed0ca479c6efed1c24296d5dea494eb5e8d601dd51b0173a6481b51bfb68f",
+              "cache_path": "data/raw/supplemental/vatican-french-canons164-179.html",
+              "coordinate": "normalized_beautifulsoup_document_text",
+              "page_text_sha256": "8aeca4c105dd57aedef1866d5e6fd907fb5e21a38dab8836ff4c8e3fbf1b7e33",
+              "slices_by_stable_id": {
+                "CIC:173:p3@reconciled": [
+                  {
+                    "start": 4082,
+                    "end": 4154,
+                    "clause_text_sha256": "3526c41e3b45c0d7082cdb91a8b73bb276d0a8ae177bd75e2e4e2c2c22cf75e3"
+                  }
+                ]
+              },
+              "limits": "French translation uses votants in §3 (persons voting), separately from electeurs in §2. This corroborates Latin eligentium rather than replacing the controlling Latin or Vatican archive English. No law-in-force or qualified interpretation certification.",
+              "encoding": "iso-8859-1"
+            }
+          }
         },
         {
           "provision": "p4",
@@ -21884,7 +21910,38 @@
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "literal_latin_knowledge_scope_preserved",
+            "source_based_reading": "A cognita nonacceptatione: from the time nonacceptance becomes known to the same responsible group or college.",
+            "english_reading": "Vatican English notification; professional English notified of non-acceptance.",
+            "qualification": "Actual knowledge can arise through notification but the Latin does not add a formal-notice requirement. Source-based reading and actual recognized knowledge event remain explicit.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:177:p2@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 31,
+                "start": 173,
+                "end": 456,
+                "page_text_sha256": "458a270147ee243c5fc0334dc9bee1df688db9f048e228018921313da85cf44b",
+                "slice_sha256": "289d7239a440f16be4914c6b1c6ba8aba74da7a454a6be895dee3d154c184d84"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -22650,7 +22707,38 @@
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_malice_vs_deceit_in_presider_omission",
+            "source_based_reading": "Proved just impediment preventing timely transmission, or dolus or negligence causally resulting in the president's failure to send, prevents the college's deprivation for this occasion.",
+            "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+            "qualification": "The predicate retains dolus as an externally classified canonically relevant cause of the identified omission. It does not infer dolus from hostility or impose an unexpressed particular deception target.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:182:p2@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 32,
+                "start": 693,
+                "end": 1064,
+                "page_text_sha256": "5fb87f1bc8f0d706bac7e3218ce7f1199670cb48d144ba484745d122fee874c6",
+                "slice_sha256": "deea46fc476c37932fd643a742f1064802b934fa8e99aee9a105420d181e7bad"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         },
         {
           "provision": "p3",
@@ -23401,7 +23489,38 @@
           "unresolved_applicability": [
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "english_malice_vs_deceit",
+            "source_based_reading": "Resignation made as a result of grave fear unjustly inflicted, dolo, substantial error, or simony is invalid ipso iure.",
+            "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+            "qualification": "Dolo concerns independently established juridically relevant deceit causally inducing the identified resignation, not mere hostility.",
+            "controlling_witness": "Latin"
+          },
+          "alternate_english_witness": {
+            "stable_id": "CIC:188:main@reconciled",
+            "source_id": "CLSGI-EN-UPDATED-EDITION",
+            "classification": "separate_professional_english_translation_witness",
+            "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+            "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+            "retrieval_date": "2026-12-20",
+            "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+            "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "slices": [
+              {
+                "page_index": 33,
+                "start": 371,
+                "end": 537,
+                "page_text_sha256": "a30b9c506951552413ecb35dcc02632e2f81ed2036069cb66b83097a1ce696ab",
+                "slice_sha256": "adbd2bf955950fe5a8db902735506e8f46e6eed6fda88dfc0015051a21e2e0cd"
+              }
+            ],
+            "law_in_force_certified": false,
+            "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+          },
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified"
         }
       ],
       "mechanically_assessed": true,
@@ -23789,7 +23908,8 @@
           "stage4_theorems": [
             "CanonLaw.Stage4.OfficeNoticeAndEmeritus.no_notice_prevents_canon190_and_canon193_effect_prerequisites",
             "CanonLaw.Stage4.OfficeNoticeAndEmeritus.oral_transfer_notice_cannot_meet_canon190p3",
-            "CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_transfer_notice_meets_canon190p3"
+            "CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_transfer_notice_meets_canon190p3",
+            "CanonLaw.Stage4.OfficeTransfer.written_notice_is_necessary_for_effective_transfer"
           ],
           "stage4_formalization_status": "complete_relative_to_local_witness",
           "stage5_status": "assessed_pending_integration",

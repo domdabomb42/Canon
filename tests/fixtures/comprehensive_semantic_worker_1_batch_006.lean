@@ -1040,10 +1040,10 @@ theorem worker1_c158p2_verified_designation_same_body_and_candidate_act
 
 open CanonLaw.Stage4.GroupPresentationElection in
 theorem worker1_c158p2_only_actual_scrutiny_requires_tally
-    (c : OrdinaryGroupCase) (firstDuty : CanonLaw.Stage4.ElectionRecord.TellerDutyByCanon173p2 c.firstTally)
+    (c : OrdinaryGroupCase) (firstDuty : CanonLaw.Stage4.ElectionRecord.TellerDutyFulfilledByCanon173p2 c.firstTally)
     (firstValid : ¬ CanonLaw.Stage4.ElectionBasics.IneffectiveByCanon173p3 c.firstTally.tally)
     (secondAbsent : c.secondTally = none) (thirdAbsent : c.thirdTally = none)
-    (archive : CanonLaw.Stage4.ElectionRecord.ElectionArchiveDutyByCanon173p4 c.archive) :
+    (archive : CanonLaw.Stage4.ElectionRecord.ElectionArchiveDutyFulfilledByCanon173p4 c.archive) :
     OrdinaryTallyAndRecord c := by
   refine ⟨firstDuty,firstValid,?_ ,?_,archive⟩
   · intro tally selected
@@ -1109,7 +1109,7 @@ theorem worker1_c158p2_no_institution_for_exact_presentation
 open CanonLaw.Stage4.GroupPresentationAftermath in
 theorem worker1_c158p2_no_independent_office_election_no_conditional_effect
     (c : IndependentOfficeElectionCase) time outcome
-    (none : ¬ c.independentlyQualifiesAsOfficeElection c.accepted.election.event.id
+    (none : ¬ c.independentlyQualifiesAsOfficeElection c.accepted.resultEvent
       c.accepted.office c.accepted.person) :
     ¬ ConditionalOfficeEffectFromIndependentElection c time outcome :=
   fun effect => none effect.1

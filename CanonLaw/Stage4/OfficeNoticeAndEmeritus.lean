@@ -21,15 +21,18 @@ structure OfficeCommunication where
   kind : OfficeActionKind
   holder : PhysicalPersonId
   office : OfficeId
-  actionAffects : ActId → PhysicalPersonId → OfficeId → OfficeActionKind → Prop
-  affected : actionAffects action.id holder office kind
+  tenure : ActId
+  actionAffects : ActId → ActId → PhysicalPersonId → OfficeId → OfficeActionKind → Prop
+  affected : actionAffects action.id tenure holder office kind
   writtenNotice : Act
   noticeEvent : Event
   noticeCoherent : actCoherent facts writtenNotice
   noticeOccurred : eventCoherent facts noticeEvent
   noticeEventMatches : writtenNotice.event = noticeEvent.id
-  noticeOf : ActId → ActId → Prop
-  linkedNotice : noticeOf writtenNotice.id action.id
+  noticeOf : ActId → ActId → ActId → PhysicalPersonId → OfficeId → OfficeActionKind → Prop
+  linkedNotice : noticeOf writtenNotice.id action.id tenure holder office kind
+  legallyIntimated : EventId → ActId → ActId → PhysicalPersonId → OfficeId → Prop
+  actualIntimation : legallyIntimated noticeEvent.id writtenNotice.id action.id holder office
   recipient : facts.facts.participant writtenNotice.id (.physical holder) .recipient
   actionBeforeNotice : occurrence.occurredAt.tick ≤ noticeEvent.occurredAt.tick
   isWritten : ActId → Prop
@@ -82,22 +85,29 @@ theorem transfer_notice_does_not_meet_removal_prerequisite
   cases prerequisite with
   | communicated removal _ => cases transfer.symm.trans removal
 
-/-- The option records whether any communication was made. It prevents an
-uncommunicated action from satisfying either effect prerequisite merely
-because every represented notice is written. -/
+/-- A query about intimation is scoped to exactly the action, holder,
+office and title. Actual communications are independently identified,
+not reduced to a selected optional notice. -/
 structure OfficeActionNoticeCase where
+  facts : CoherentFacts
   action : ActId
   kind : OfficeActionKind
   holder : PhysicalPersonId
-  notice : Option OfficeCommunication
-  noticeCoherent : ∀ c, notice = some c →
-    c.action.id = action ∧ c.kind = kind ∧ c.holder = holder
+  office : OfficeId
+  tenure : ActId
+  assessmentAt : Instant
+  recognizedNotice : OfficeCommunication → Prop
+  noticeCoherent : ∀ n, recognizedNotice n →
+    n.action.id = action ∧ n.kind = kind ∧ n.holder = holder ∧
+    n.office = office ∧ n.tenure = tenure ∧ n.facts = facts ∧
+    n.noticeEvent.occurredAt.tick ≤ assessmentAt.tick
 
-inductive WrittenEffectPrerequisite (c : OfficeActionNoticeCase) : Prop where
-  | communicated (notice : OfficeCommunication) :
-      c.notice = some notice →
-      notice.isWritten notice.writtenNotice.id →
-      WrittenEffectPrerequisite c
+def WrittenEffectPrerequisiteAt (c : OfficeActionNoticeCase) (time : Instant) : Prop :=
+  ∃ notice, c.recognizedNotice notice ∧ notice.isWritten notice.writtenNotice.id ∧
+    notice.noticeEvent.occurredAt.tick ≤ time.tick
+
+def WrittenEffectPrerequisite (c : OfficeActionNoticeCase) : Prop :=
+  WrittenEffectPrerequisiteAt c c.assessmentAt
 
 def Canon190p3TransferPrerequisite (c : OfficeActionNoticeCase) : Prop :=
   c.kind = .transfer ∧ WrittenEffectPrerequisite c
@@ -106,32 +116,25 @@ def Canon193p4RemovalPrerequisite (c : OfficeActionNoticeCase) : Prop :=
   c.kind = .removal ∧ WrittenEffectPrerequisite c
 
 theorem no_notice_prevents_transfer_or_removal_effect_route
-    (c : OfficeActionNoticeCase) (absent : c.notice = none) :
+    (c : OfficeActionNoticeCase) (absent : ∀ notice, ¬ c.recognizedNotice notice) :
     ¬ WrittenEffectPrerequisite c := by
-  intro prerequisite
-  cases prerequisite with
-  | communicated notice present _ =>
-    rw [absent] at present
-    cases present
+  rintro ⟨notice,present,_,_⟩
+  exact absent notice present
 
 theorem no_notice_prevents_canon190_and_canon193_effect_prerequisites
-    (c : OfficeActionNoticeCase) (absent : c.notice = none) :
-    ¬ Canon190p3TransferPrerequisite c ∧
-      ¬ Canon193p4RemovalPrerequisite c := by
-  have noWritten := no_notice_prevents_transfer_or_removal_effect_route c absent
-  exact ⟨fun h => noWritten h.2, fun h => noWritten h.2⟩
+    (c : OfficeActionNoticeCase) (absent : ∀ notice, ¬ c.recognizedNotice notice) :
+    ¬ Canon190p3TransferPrerequisite c ∧ ¬ Canon193p4RemovalPrerequisite c :=
+  ⟨fun transfer => no_notice_prevents_transfer_or_removal_effect_route c absent transfer.2,
+    fun removal => no_notice_prevents_transfer_or_removal_effect_route c absent removal.2⟩
 
 theorem written_effect_prerequisite_is_for_same_action_and_holder
-    (c : OfficeActionNoticeCase)
-    (prerequisite : WrittenEffectPrerequisite c) :
+    (c : OfficeActionNoticeCase) (prerequisite : WrittenEffectPrerequisite c) :
     ∃ notice : OfficeCommunication,
-      notice.action.id = c.action ∧ notice.kind = c.kind ∧
-      notice.holder = c.holder ∧
-      notice.isWritten notice.writtenNotice.id := by
-  cases prerequisite with
-  | communicated notice present written =>
-    rcases c.noticeCoherent notice present with ⟨action, kind, holder⟩
-    exact ⟨notice, action, kind, holder, written⟩
+      notice.action.id = c.action ∧ notice.kind = c.kind ∧ notice.holder = c.holder ∧
+      notice.office = c.office ∧ notice.tenure = c.tenure ∧ notice.isWritten notice.writtenNotice.id := by
+  obtain ⟨notice,present,written,_⟩ := prerequisite
+  obtain ⟨action,kind,holder,office,tenure,_,_⟩ := c.noticeCoherent notice present
+  exact ⟨notice,action,kind,holder,office,tenure,written⟩
 
 /-- C.185 requires an actual loss of the identified office. The fact of
 accepted resignation is attached to its act; title eligibility is not an
@@ -140,40 +143,49 @@ structure EmeritusCase where
   facts : CoherentFacts
   person : PhysicalPersonId
   office : OfficeId
+  tenure : ActId
   loss : Event
   lossOccurred : eventCoherent facts loss
-  lostOffice : EventId → PhysicalPersonId → OfficeId → Prop
-  actualLoss : lostOffice loss.id person office
-  dueToAge : EventId → PhysicalPersonId → Prop
-  resignation : Option ActId
-  resignationOf : ActId → PhysicalPersonId → OfficeId → Prop
-  resignationAccepted : ActId → Prop
-  resignationCausedLoss : ActId → EventId → Prop
+  lostOffice : EventId → ActId → PhysicalPersonId → OfficeId → Prop
+  actualLoss : lostOffice loss.id tenure person office
+  dueToAge : EventId → ActId → PhysicalPersonId → OfficeId → Prop
+  resignationOf : ActId → ActId → PhysicalPersonId → OfficeId → Prop
+  resignationAcceptedBy : ActId → ActId → SubjectId → Prop
+  competentToAcceptAt : SubjectId → ActId → PhysicalPersonId → OfficeId → Instant → Prop
+  resignationCausedLoss : ActId → ActId → EventId → Prop
+
+def ActualAcceptedResignationCausingLossByCanon185 (c : EmeritusCase) (resignation acceptance : ActId) : Prop :=
+  ∃ resignationEvent resignationTime acceptanceEvent acceptanceTime authority,
+    c.facts.actEvent resignation = some resignationEvent ∧
+    c.facts.facts.eventOccurred resignationEvent resignationTime ∧
+    c.facts.facts.participant resignation (.physical c.person) .actor ∧
+    c.resignationOf resignation c.tenure c.person c.office ∧
+    c.facts.actEvent acceptance = some acceptanceEvent ∧
+    c.facts.facts.eventOccurred acceptanceEvent acceptanceTime ∧
+    c.facts.facts.participant acceptance authority .actor ∧
+    c.competentToAcceptAt authority c.tenure c.person c.office acceptanceTime ∧
+    c.resignationAcceptedBy acceptance resignation authority ∧
+    c.resignationCausedLoss resignation acceptance c.loss.id ∧
+    resignationTime.tick ≤ acceptanceTime.tick ∧ acceptanceTime.tick ≤ c.loss.occurredAt.tick
 
 inductive MayConferEmeritusByCanon185 (c : EmeritusCase) : Prop where
-  | age : c.dueToAge c.loss.id c.person → MayConferEmeritusByCanon185 c
-  | acceptedResignation (act : ActId) :
-      c.resignation = some act →
-      c.resignationOf act c.person c.office →
-      c.resignationAccepted act →
-      c.resignationCausedLoss act c.loss.id →
+  | age : c.dueToAge c.loss.id c.tenure c.person c.office → MayConferEmeritusByCanon185 c
+  | acceptedResignation (resignation acceptance : ActId) :
+      ActualAcceptedResignationCausingLossByCanon185 c resignation acceptance →
       MayConferEmeritusByCanon185 c
 
 theorem age_related_office_loss_allows_emeritus_title
-    (c : EmeritusCase) (age : c.dueToAge c.loss.id c.person) :
-    MayConferEmeritusByCanon185 c :=
-  .age age
+    (c : EmeritusCase) (age : c.dueToAge c.loss.id c.tenure c.person c.office) :
+    MayConferEmeritusByCanon185 c := .age age
 
 theorem unaccepted_resignation_alone_does_not_allow_emeritus
-    (c : EmeritusCase)
-    (notAge : ¬ c.dueToAge c.loss.id c.person)
-    (noAcceptedResignation : ∀ act, ¬ c.resignationAccepted act) :
+    (c : EmeritusCase) (notAge : ¬ c.dueToAge c.loss.id c.tenure c.person c.office)
+    (noAcceptedResignation : ∀ resignation acceptance, ¬ ActualAcceptedResignationCausingLossByCanon185 c resignation acceptance) :
     ¬ MayConferEmeritusByCanon185 c := by
   intro eligible
   cases eligible with
   | age age => exact notAge age
-  | acceptedResignation act _ _ accepted _ =>
-    exact noAcceptedResignation act accepted
+  | acceptedResignation resignation acceptance actual => exact noAcceptedResignation resignation acceptance actual
 
 /-- C.186 attaches effect of term or age loss to an actual written
 communication by competent authority. The age threshold is supplied by the
@@ -184,77 +196,68 @@ structure OfficeExpiryCase where
   facts : CoherentFacts
   person : PhysicalPersonId
   office : OfficeId
-  ageCase : CanonLaw.Stage4.Pilot97.Case
-  sameFacts : ageCase.model = facts
+  tenure : ActId
   reason : ExpiryReason
-  termEnd : Option Instant
-  requiredAgeYears : Option Nat
-  notice : Option Act
-  noticeEvent : Event
-  occurred : eventCoherent facts noticeEvent
-  competentAuthority : SubjectId → OfficeId → Prop
-  issuer : SubjectId
-  issuerActor : ∀ act, notice = some act →
-    facts.facts.participant act.id issuer .actor
-  recipient : ∀ act, notice = some act →
-    facts.facts.participant act.id (.physical person) .recipient
-  noticeCoherent : ∀ act, notice = some act → actCoherent facts act
-  noticeEventMatches : ∀ act, notice = some act →
-    act.event = noticeEvent.id
+  assessmentAt : Instant
+  predeterminedTermEnd : ActId → PhysicalPersonId → OfficeId → Instant → Prop
+  legallyRequiredAge : VersionId → ActId → PhysicalPersonId → OfficeId → Instant → Nat → Prop
+  ageAt : Instant → CanonLaw.Stage4.Pilot97.Case
+  sameFacts : ∀ time, (ageAt time).model = facts
+  ageTime : ∀ time, (ageAt time).instant = time
+  previouslyHeldThisTenure : ActId → PhysicalPersonId → OfficeId → Instant → Prop
+  competentAuthority : SubjectId → ActId → OfficeId → Instant → Prop
   written : ActId → Prop
+  communicatesExpiryLoss : ActId → ActId → PhysicalPersonId → OfficeId → ExpiryReason → Prop
+  noticeReviewComplete : Prop
 
-def Canon186ExpiryGround (c : OfficeExpiryCase) : Prop :=
+def Canon186ExpiryGround (c : OfficeExpiryCase) (t : Instant) : Prop :=
   match c.reason with
-  | .term => ∃ endTime, c.termEnd = some endTime ∧
-      endTime.tick ≤ c.noticeEvent.occurredAt.tick
-  | .age => ∃ threshold years,
-      c.requiredAgeYears = some threshold ∧
-      CanonLaw.Stage4.Pilot97.validatedCompletedYears
-        c.ageCase c.person years ∧ threshold ≤ years ∧
-      c.ageCase.instant = c.noticeEvent.occurredAt
+  | .term => ∃ endTime, c.predeterminedTermEnd c.tenure c.person c.office endTime ∧ endTime.tick ≤ t.tick
+  | .age => ∃ source threshold years, c.legallyRequiredAge source c.tenure c.person c.office t threshold ∧
+      CanonLaw.Stage4.Pilot97.validatedCompletedYears (c.ageAt t) c.person years ∧ threshold ≤ years
 
-inductive OfficeLossEffectiveAtByCanon186 (c : OfficeExpiryCase)
-    (t : Instant) : Prop where
-  | writtenCommunication (act : Act) :
-      c.notice = some act →
-      c.competentAuthority c.issuer c.office →
-      c.written act.id →
-      Canon186ExpiryGround c →
-      t = c.noticeEvent.occurredAt →
-      OfficeLossEffectiveAtByCanon186 c t
+def ActualWrittenExpiryCommunicationByCanon186 (c : OfficeExpiryCase)
+    (act : ActId) (event : EventId) (t : Instant) : Prop :=
+  c.facts.actEvent act = some event ∧ c.facts.facts.eventOccurred event t ∧
+  (∃ issuer, c.facts.facts.participant act issuer .actor ∧ c.competentAuthority issuer c.tenure c.office t) ∧
+  c.facts.facts.participant act (.physical c.person) .recipient ∧
+  c.written act ∧ c.communicatesExpiryLoss act c.tenure c.person c.office c.reason ∧
+  Canon186ExpiryGround c t ∧
+  (∃ prior, c.previouslyHeldThisTenure c.tenure c.person c.office prior ∧ prior.tick ≤ t.tick) ∧
+  t.tick ≤ c.assessmentAt.tick
+
+def FirstWrittenExpiryNoticeByCanon186 (c : OfficeExpiryCase) (act : ActId) (event : EventId) (t : Instant) : Prop :=
+  ActualWrittenExpiryCommunicationByCanon186 c act event t ∧ c.noticeReviewComplete ∧
+  ∀ other otherEvent when, ActualWrittenExpiryCommunicationByCanon186 c other otherEvent when →
+    t.tick ≤ when.tick
+
+def OfficeLossEffectiveAtByCanon186 (c : OfficeExpiryCase) (t : Instant) : Prop :=
+  ∃ act event, FirstWrittenExpiryNoticeByCanon186 c act event t
 
 theorem no_notice_no_canon186_term_or_age_effect
-    (c : OfficeExpiryCase) (absent : c.notice = none)
-    (t : Instant) : ¬ OfficeLossEffectiveAtByCanon186 c t := by
-  intro effective
-  cases effective with
-  | writtenCommunication act present _ _ _ _ =>
-    rw [absent] at present
-    cases present
+    (c : OfficeExpiryCase) (t : Instant)
+    (absent : ∀ act event, ¬ ActualWrittenExpiryCommunicationByCanon186 c act event t) :
+    ¬ OfficeLossEffectiveAtByCanon186 c t := by
+  rintro ⟨act,event,first⟩
+  exact absent act event first.1
 
 theorem oral_notice_cannot_effect_canon186_loss
-    (c : OfficeExpiryCase)
-    (oral : ∀ act, c.notice = some act → ¬ c.written act.id)
-    (t : Instant) : ¬ OfficeLossEffectiveAtByCanon186 c t := by
-  intro effective
-  cases effective with
-  | writtenCommunication act present _ written _ _ =>
-    exact oral act present written
+    (c : OfficeExpiryCase) (t : Instant)
+    (oral : ∀ act, ¬ c.written act) :
+    ¬ OfficeLossEffectiveAtByCanon186 c t := by
+  rintro ⟨act,event,first⟩
+  exact oral act first.1.2.2.2.2.1
 
 theorem canon186_loss_takes_effect_at_notice_time
     (c : OfficeExpiryCase) (t : Instant)
     (effective : OfficeLossEffectiveAtByCanon186 c t) :
-    t = c.noticeEvent.occurredAt := by
-  cases effective with
-  | writtenCommunication _ _ _ _ _ time => exact time
+    ∃ act event, c.facts.actEvent act = some event ∧ c.facts.facts.eventOccurred event t := by
+  obtain ⟨act,event,first⟩ := effective
+  exact ⟨act,event,first.1.1,first.1.2.1⟩
 
 theorem compliant_notice_effects_term_or_age_loss
-    (c : OfficeExpiryCase) (act : Act)
-    (present : c.notice = some act)
-    (competent : c.competentAuthority c.issuer c.office)
-    (written : c.written act.id)
-    (ground : Canon186ExpiryGround c) :
-    OfficeLossEffectiveAtByCanon186 c c.noticeEvent.occurredAt :=
-  .writtenCommunication act present competent written ground rfl
+    (c : OfficeExpiryCase) (act : ActId) (event : EventId) (time : Instant)
+    (first : FirstWrittenExpiryNoticeByCanon186 c act event time) :
+    OfficeLossEffectiveAtByCanon186 c time := ⟨act,event,first⟩
 
 end CanonLaw.Stage4.OfficeNoticeAndEmeritus

@@ -11734,9 +11734,10 @@
         "CanonLaw.Stage4.GroupPresentationElection.ordinary_group_election_and_timely_agent_act_fit_canon158p1",
         "CanonLaw.Stage4.GroupPresentationCompromise.CompromisePresentationCase",
         "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseSelectionRequirements",
+        "CanonLaw.Stage4.GroupPresentationCompromise.CompromiseElectionTimely",
         "CanonLaw.Stage4.GroupPresentationCompromise.unordained_commissioner_blocks_clerical_compromise",
         "CanonLaw.Stage4.GroupPresentationCompromise.revoked_compromise_cannot_designate_candidate",
-        "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_counted_election",
+        "CanonLaw.Stage4.GroupPresentationCompromise.compromise_candidate_matches_actual_commission_election",
         "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeElectionRule",
         "CanonLaw.Stage4.GroupPresentationAlternativeRule.AlternativeGroupCase",
         "CanonLaw.Stage4.GroupPresentationAlternativeRule.SelectionByAlternativeRule",
@@ -12348,7 +12349,11 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionConvocation.OmittedAbsentByCanon166p2",
+        "CanonLaw.Stage4.ElectionConvocation.FirstElectionNoticeByCanon166p2",
+        "CanonLaw.Stage4.ElectionConvocation.RecourseWithinThreeDaysByCanon166p2",
+        "CanonLaw.Stage4.ElectionConvocation.TimelyProvedRecourseByCanon166p2",
         "CanonLaw.Stage4.ElectionConvocation.MustRescindByCanon166p2",
+        "CanonLaw.Stage4.ElectionConvocation.ActualRescissionByCanon166p2",
         "CanonLaw.Stage4.ElectionConvocation.ValidAgainstOmissionByCanon166p2",
         "CanonLaw.Stage4.ElectionConvocation.omission_below_one_third_preserves_this_validity_route",
         "CanonLaw.Stage4.ElectionConvocation.confirmation_does_not_remove_timely_rescission_duty",
@@ -13079,7 +13084,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionBasics.VoteCondition",
         "CanonLaw.Stage4.ElectionBasics.effectiveConditionsUnder172",
-        "CanonLaw.Stage4.ElectionBasics.preelection_condition_is_ignored"
+        "CanonLaw.Stage4.ElectionBasics.preelection_condition_is_ignored",
+        "CanonLaw.Stage4.ElectionBasics.actual_condition_at_or_after_election_not_ignored_by_canon172p2"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -13113,8 +13119,12 @@
       "lean_module": "CanonLaw.Stage4.ElectionBasics",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionBasics.TellerDesignationPlan",
+        "CanonLaw.Stage4.ElectionBasics.TellerDesignationDutyByCanon173p1",
         "CanonLaw.Stage4.ElectionBasics.TellersCase",
+        "CanonLaw.Stage4.ElectionBasics.ActualTellerDesignationByCanon173p1",
         "CanonLaw.Stage4.ElectionBasics.Canon173TellersReady",
+        "CanonLaw.Stage4.ElectionBasics.listed_teller_has_actual_designation_before_election",
         "CanonLaw.Stage4.ElectionBasics.one_teller_does_not_meet_canon173",
         "CanonLaw.Stage4.ElectionBasics.two_designated_member_tellers_meet_canon173"
       ],
@@ -13152,7 +13162,13 @@
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionRecord.TallyProcedureCase",
         "CanonLaw.Stage4.ElectionRecord.ActualVoteCount",
+        "CanonLaw.Stage4.ElectionRecord.CreditedBallotPapers",
+        "CanonLaw.Stage4.ElectionRecord.ActualCollectionByCanon173p2",
+        "CanonLaw.Stage4.ElectionRecord.ActualCorrespondenceExaminationByCanon173p2",
+        "CanonLaw.Stage4.ElectionRecord.ActualPaperScrutinyByCanon173p2",
+        "CanonLaw.Stage4.ElectionRecord.ActualPublicAnnouncementByCanon173p2",
         "CanonLaw.Stage4.ElectionRecord.TellerDutyByCanon173p2",
+        "CanonLaw.Stage4.ElectionRecord.TellerDutyFulfilledByCanon173p2",
         "CanonLaw.Stage4.ElectionRecord.mismatched_ballot_count_must_be_recorded_as_mismatch",
         "CanonLaw.Stage4.ElectionRecord.announced_count_must_equal_actual_count"
       ],
@@ -13210,6 +13226,33 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "translation_semantic_discrepancy": {
+        "status": "english_elector_scope_clarified_by_voters",
+        "source_based_reading": "Excess actual ballots over the number of persons actually voting in the particular scrutiny renders that balloting ineffective.",
+        "english_reading": "Vatican English number of electors can be overread as all college members; the separate Vatican French uses votants in §3.",
+        "qualification": "Latin eligentium refers to persons electing; §2 electorum and c166 electorate-wide threshold are kept distinct. The French source is corroborative and does not establish present applicability.",
+        "controlling_witness": "Latin",
+        "corroborating_translation_witness": {
+          "classification": "separate_vatican_french_translation_corroborating_lexical_scope",
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/fra/documents/cic_libro1_cann164-179_fr.html",
+          "retrieval_date": "2026-12-20",
+          "source_sha256": "0aaed0ca479c6efed1c24296d5dea494eb5e8d601dd51b0173a6481b51bfb68f",
+          "cache_path": "data/raw/supplemental/vatican-french-canons164-179.html",
+          "coordinate": "normalized_beautifulsoup_document_text",
+          "page_text_sha256": "8aeca4c105dd57aedef1866d5e6fd907fb5e21a38dab8836ff4c8e3fbf1b7e33",
+          "slices_by_stable_id": {
+            "CIC:173:p3@reconciled": [
+              {
+                "start": 4082,
+                "end": 4154,
+                "clause_text_sha256": "3526c41e3b45c0d7082cdb91a8b73bb276d0a8ae177bd75e2e4e2c2c22cf75e3"
+              }
+            ]
+          },
+          "limits": "French translation uses votants in §3 (persons voting), separately from electeurs in §2. This corroborates Latin eligentium rather than replacing the controlling Latin or Vatican archive English. No law-in-force or qualified interpretation certification.",
+          "encoding": "iso-8859-1"
+        }
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -13265,6 +13308,8 @@
         "CanonLaw.Stage4.ElectionCompromise.CompromiseCase",
         "CanonLaw.Stage4.ElectionCompromise.WrittenUnanimousTransferByCanon174p1",
         "CanonLaw.Stage4.ElectionCompromise.AuthorizedCompromiseByCanon174p1",
+        "CanonLaw.Stage4.ElectionCompromise.CompromiseExerciseCase",
+        "CanonLaw.Stage4.ElectionCompromise.ActualCompromiseElectionByCanon174p1",
         "CanonLaw.Stage4.ElectionCompromise.missing_one_electors_written_consent_blocks_compromise",
         "CanonLaw.Stage4.ElectionCompromise.outsider_commissioner_is_not_excluded_merely_as_outsider"
       ],
@@ -13301,7 +13346,10 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionBasics.ClericalCompromiseCase",
+        "CanonLaw.Stage4.ElectionBasics.AllClericalBodyByCanon174p2",
+        "CanonLaw.Stage4.ElectionBasics.CommissionerOrdinationDutyByCanon174p2",
         "CanonLaw.Stage4.ElectionBasics.InvalidByCanon174p2",
+        "CanonLaw.Stage4.ElectionBasics.mixed_body_excludes_canon174p2_invalidity",
         "CanonLaw.Stage4.ElectionBasics.unordained_compromise_elector_invalidates",
         "CanonLaw.Stage4.ElectionBasics.all_commissioners_ordained_excludes_canon174p2_invalidity"
       ],
@@ -13338,8 +13386,11 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionCompromise.ConditionId",
+        "CanonLaw.Stage4.ElectionCompromise.ElectionLawObservanceDutyByCanon174p3",
+        "CanonLaw.Stage4.ElectionCompromise.ElectionLawObservedByCanon174p3",
         "CanonLaw.Stage4.ElectionCompromise.EffectiveConditionsByCanon174p3",
         "CanonLaw.Stage4.ElectionCompromise.ValidAgainstConditionsByCanon174p3",
+        "CanonLaw.Stage4.ElectionCompromise.InvalidByCanon174p3",
         "CanonLaw.Stage4.ElectionCompromise.condition_contrary_to_law_is_treated_as_unattached",
         "CanonLaw.Stage4.ElectionCompromise.unfulfilled_lawful_condition_blocks_compromise_validity_route"
       ],
@@ -13359,6 +13410,37 @@
         },
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
+      },
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-174-P3",
+        "canon": 174,
+        "provision": "p3",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 57,
+          "page_text_sha256": "78d9c060a63b5f1feb676a9f5bdf371982cba6828ebb225ada37803bdad07192",
+          "start": 886,
+          "end": 1110,
+          "clause_text_sha256": "7eb59383d7a3778dd4da496ddd49f8885bb287e61fbb9e41b826fce0e5000a4a",
+          "text": "Compromissarii debent iuris praescripta de electione servare atque, ad validitatem electionis, condiciones compromisso appositas, iuri non contrarias, observare; condiciones autem iuri contrariae pro non appositae habeantur."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 647,
+          "end": 664,
+          "clause_text_sha256": "29e0ac56f4ef3a893338e75af8447752ce7ed5948681d16055a9503dbbf4c0d0",
+          "text": "pro non appositis"
+        },
+        "original_reading": "pro non appositae",
+        "corrected_reading": "pro non appositis",
+        "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Original and errata pages independently visually collated. Archive Vatican HTML already matches corrected wording. Exact printed OCR provenance maintained; physical printing, applicability and qualified interpretation remain pending."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -13413,7 +13495,11 @@
       "lean_module": "CanonLaw.Stage4.ElectionCompromise",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.ElectionCompromise.CompromiseCeasedByCanon175.priorRevocation",
+        "CanonLaw.Stage4.ElectionCompromise.ActualCommissionerExercise",
+        "CanonLaw.Stage4.ElectionCompromise.MatterIntactByCanon175n1",
+        "CanonLaw.Stage4.ElectionCompromise.ActualRevocationBeforeExerciseByCanon175n1",
+        "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.priorRevocation",
+        "CanonLaw.Stage4.ElectionCompromise.prior_or_simultaneous_exercise_prevents_matter_intact",
         "CanonLaw.Stage4.ElectionCompromise.prior_group_revocation_returns_electoral_right"
       ],
       "source_provenance": {
@@ -13448,7 +13534,8 @@
       "lean_module": "CanonLaw.Stage4.ElectionCompromise",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.ElectionCompromise.CompromiseCeasedByCanon175.unmetCondition",
+        "CanonLaw.Stage4.ElectionCompromise.UnfulfilledConditionByCanon175n2",
+        "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.unmetCondition",
         "CanonLaw.Stage4.ElectionCompromise.unmet_lawful_condition_returns_electoral_right",
         "CanonLaw.Stage4.ElectionCompromise.unlawful_condition_cannot_trigger_canon175_unmet_condition_route"
       ],
@@ -13484,7 +13571,8 @@
       "lean_module": "CanonLaw.Stage4.ElectionCompromise",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.ElectionCompromise.CompromiseCeasedByCanon175.nullCompletedElection",
+        "CanonLaw.Stage4.ElectionCompromise.NullCompletedCompromiseElectionByCanon175n3",
+        "CanonLaw.Stage4.ElectionCompromise.CessationGroundByCanon175.nullCompletedElection",
         "CanonLaw.Stage4.ElectionCompromise.completed_null_election_returns_electoral_right"
       ],
       "source_provenance": {
@@ -13520,7 +13608,10 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionProclamation.ProclamationCase",
+        "CanonLaw.Stage4.ElectionProclamation.DefaultProclamationRuleByCanon176",
         "CanonLaw.Stage4.ElectionProclamation.ElectedByCanon176",
+        "CanonLaw.Stage4.ElectionProclamation.ProclamationDutyByCanon176",
+        "CanonLaw.Stage4.ElectionProclamation.ActualProclamationByCanon176",
         "CanonLaw.Stage4.ElectionProclamation.ProclamationDutySatisfiedByCanon176",
         "CanonLaw.Stage4.ElectionProclamation.first_ballot_winner_is_canon176_winner",
         "CanonLaw.Stage4.ElectionProclamation.no_quorum_blocks_canon176_default_result"
@@ -13558,7 +13649,12 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionResponse.ElectionResponseCase",
+        "CanonLaw.Stage4.ElectionResponse.NotificationDutyByCanon177p1",
+        "CanonLaw.Stage4.ElectionResponse.FirstReceivedNoticeByCanon177p1",
         "CanonLaw.Stage4.ElectionResponse.ImmediateNotificationByCanon177p1",
+        "CanonLaw.Stage4.ElectionResponse.ResponseDutyByCanon177p1",
+        "CanonLaw.Stage4.ElectionResponse.ActualResponseByCanon177p1",
+        "CanonLaw.Stage4.ElectionResponse.TimelyResponseActByCanon177p1",
         "CanonLaw.Stage4.ElectionResponse.TimelyResponseByCanon177p1",
         "CanonLaw.Stage4.ElectionResponse.TimelyAcceptanceByCanon177p1",
         "CanonLaw.Stage4.ElectionResponse.ElectionWithoutEffectByCanon177p1",
@@ -13593,14 +13689,20 @@
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "english_knowledge_scope_literal_latin",
       "lean_module": "CanonLaw.Stage4.ElectionResponse",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionResponse.RejectedByCanon177p2",
         "CanonLaw.Stage4.ElectionResponse.NotAcceptedByCanon177p2",
+        "CanonLaw.Stage4.ElectionResponse.RejectedAtByCanon177p2",
+        "CanonLaw.Stage4.ElectionResponse.ExpiredUnacceptedAtByCanon177p2",
+        "CanonLaw.Stage4.ElectionResponse.NonacceptanceAtByCanon177p2",
         "CanonLaw.Stage4.ElectionResponse.RightFromElectionByCanon177p2",
+        "CanonLaw.Stage4.ElectionResponse.FirstKnowledgeOfNonacceptanceByCanon177p2",
         "CanonLaw.Stage4.ElectionResponse.NewElectionDutyByCanon177p2",
+        "CanonLaw.Stage4.ElectionResponse.NewElectionDeadlineByCanon177p2",
+        "CanonLaw.Stage4.ElectionResponse.ActualTimelyNewElectionByCanon177p2",
         "CanonLaw.Stage4.ElectionResponse.MeetsNewElectionDutyByCanon177p2",
         "CanonLaw.Stage4.ElectionResponse.MayBeReelectedByCanon177p2",
         "CanonLaw.Stage4.ElectionResponse.nonacceptance_excludes_right_from_that_election",
@@ -13621,7 +13723,36 @@
           "coordinate": "normalized_page_text"
         },
         "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "english_language_status": "english_knowledge_scope_literal_latin"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "literal_latin_knowledge_scope_preserved",
+        "source_based_reading": "A cognita nonacceptatione: from the time nonacceptance becomes known to the same responsible group or college.",
+        "english_reading": "Vatican English notification; professional English notified of non-acceptance.",
+        "qualification": "Actual knowledge can arise through notification but the Latin does not add a formal-notice requirement. Source-based reading and actual recognized knowledge event remain explicit.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:177:p2@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 31,
+            "start": 173,
+            "end": 456,
+            "page_text_sha256": "458a270147ee243c5fc0334dc9bee1df688db9f048e228018921313da85cf44b",
+            "slice_sha256": "289d7239a440f16be4914c6b1c6ba8aba74da7a454a6be895dee3d154c184d84"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -13633,12 +13764,13 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_spelling_corrected_aas_ocr_with_separate_ocr_artifact",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.ElectionAcceptance",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionAcceptance.AcceptedElectionCase",
+        "CanonLaw.Stage4.ElectionAcceptance.AcceptedElectionTitleByCanon178",
         "CanonLaw.Stage4.ElectionAcceptance.Canon178Outcome",
         "CanonLaw.Stage4.ElectionAcceptance.Canon178Effect",
         "CanonLaw.Stage4.ElectionAcceptance.ObtainsOfficeInFullRightByCanon178",
@@ -13662,8 +13794,46 @@
           "end": 12198,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_spelling_corrected_aas_ocr_with_separate_ocr_artifact",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-178-MAIN",
+      "latin_text": "Electus, acceptata electione, quae confirmatione non egeat, oflicium pleno iure statim obtinet; secus non acquirit nisi ius ad rem.",
+      "source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 57,
+        "page_text_sha256": "78d9c060a63b5f1feb676a9f5bdf371982cba6828ebb225ada37803bdad07192",
+        "start": 1997,
+        "end": 2128,
+        "clause_text_sha256": "21175642ebc7140f34dd037e608cfc15040313f74cd4ef39b99b427209dd17c9",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-178-MAIN",
+        "archive_latin_text": "Electus, acceptata electione, quae confirmatione non egeat, officium pleno iure statim obtinet; secus non aquirit nisi ius ad rem.",
+        "archive_observed": "aquirit",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 56249,
+          "end": 56391,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "acquirit",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 27, PDF p57",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Electus, acceptata electione, quae confirmatione non egeat, oflicium pleno iure statim obtinet; secus non acquirit nisi ius ad rem.",
+        "corroboration": [],
+        "review_limit": "The rendered locked OCR-retypeset AAS supports acquirit; its separately erroneous oflicium is retained in exact PDF witness, while archive officium and English office corroborate intended noun. Editorial archive correction only aquirit -> acquirit. Physical printing, applicability and legal interpretation remain independently pending."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -13675,13 +13845,16 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_word_spacing_corrected_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.ElectionConfirmation",
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.ElectionConfirmation.ConfirmationCase",
+        "CanonLaw.Stage4.ElectionConfirmation.ConfirmationRequestDutyByCanon179p1",
+        "CanonLaw.Stage4.ElectionConfirmation.ActualConfirmationRequestByCanon179p1",
         "CanonLaw.Stage4.ElectionConfirmation.TimelyConfirmationRequestByCanon179p1",
+        "CanonLaw.Stage4.ElectionConfirmation.JustImpedimentProvedByCanon179p1",
         "CanonLaw.Stage4.ElectionConfirmation.DeprivedOfElectionRightsByCanon179p1",
         "CanonLaw.Stage4.ElectionConfirmation.just_impediment_blocks_canon179_deprivation",
         "CanonLaw.Stage4.ElectionConfirmation.no_request_without_proved_impediment_forfeits_rights"
@@ -13700,8 +13873,61 @@
           "end": 13160,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_word_spacing_corrected_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-179-P1",
+      "latin_text": "Electus, si electio confirmatione indigeat, intra octiduum utile a die acceptatae electionis confirmationem ab auctori- tate competenti petere per se vel per alium debet ; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text_slices",
+        "join_rule": "single_space",
+        "slices": [
+          {
+            "page_zero_based": 57,
+            "page_text_sha256": "78d9c060a63b5f1feb676a9f5bdf371982cba6828ebb225ada37803bdad07192",
+            "start": 2145,
+            "end": 2264,
+            "text": "Electus, si electio confirmatione indigeat, intra octiduum utile a die acceptatae electionis confirmationem ab auctori-",
+            "text_sha256": "d4814fb9a6454db69b22df54ebe61b13f774a775772d40648fca77b0d80cc557"
+          },
+          {
+            "page_zero_based": 58,
+            "page_text_sha256": "ebe43feedbd1605ee66f57badc02b9b559de1a4f9b5610cfa83efea1f8e0935a",
+            "start": 34,
+            "end": 189,
+            "text": "tate competenti petere per se vel per alium debet ; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse.",
+            "text_sha256": "b126dac6fee4900ae5bbea73020cb57db7f628b0a04bcabb3955956f6259516e"
+          }
+        ],
+        "clause_text_sha256": "fe71727d89f5d8576ad75890919509dec7b2ba7535bcca72035ee6ad4d6bc76e"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-179-P1",
+        "archive_latin_text": "Electus, si electio confirmatione indigeat, intra octiduum utilea die acceptatae electionis confirmationem ab auctoritate competenti petere per se vel per alium debet; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse.",
+        "archive_observed": "utilea die",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 56391,
+          "end": 57142,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "utile a die",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed pages 27–28, PDF pp57–58",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Electus, si electio confirmatione indigeat, intra octiduum utile a die acceptatae electionis confirmationem ab auctori- tate competenti petere per se vel per alium debet ; secus omni iure privatur, nisi probaverit se a petenda confirmatione iusto impedimento detentum fuisse.",
+        "corroboration": [],
+        "review_limit": "Rendered locked OCR-retypeset pp57–58 confirms the missing archive space. Exact normalized page slices joined with the supported single_space rule retain visible page-break word split auctori- tate; this is not asserted as editorial spelling. Dehyphenated reading separately reconstructs auctoritate from both exact segments. Raw archive already has auctoritate. Physical print and applicability remain pending."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -13718,7 +13944,10 @@
       "lean_module": "CanonLaw.Stage4.ElectionConfirmation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionConfirmation.ActualSuitabilityFindingByCanon179p2",
+        "CanonLaw.Stage4.ElectionConfirmation.MustNotDenyAtByCanon179p2",
         "CanonLaw.Stage4.ElectionConfirmation.MustNotDenyByCanon179p2",
+        "CanonLaw.Stage4.ElectionConfirmation.ActualDenialByCanon179p2",
         "CanonLaw.Stage4.ElectionConfirmation.DenialViolatesCanon179p2",
         "CanonLaw.Stage4.ElectionConfirmation.denying_suitable_lawful_election_violates_canon179"
       ],
@@ -13754,6 +13983,9 @@
       "lean_module": "CanonLaw.Stage4.ElectionConfirmation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionConfirmation.ActualConfirmationByCanon179p3",
+        "CanonLaw.Stage4.ElectionConfirmation.WrittenFormOfConfirmationByCanon179p3",
+        "CanonLaw.Stage4.ElectionConfirmation.DutyToGiveConfirmationInWritingByCanon179p3",
         "CanonLaw.Stage4.ElectionConfirmation.ConfirmationWritingDutyByCanon179p3",
         "CanonLaw.Stage4.ElectionConfirmation.WrittenConfirmationByCanon179p3",
         "CanonLaw.Stage4.ElectionConfirmation.oral_confirmation_does_not_meet_writing_duty"
@@ -13790,7 +14022,10 @@
       "lean_module": "CanonLaw.Stage4.ElectionConfirmation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionConfirmation.ActualNotificationByCanon179",
         "CanonLaw.Stage4.ElectionConfirmation.NotifiedConfirmationByCanon179",
+        "CanonLaw.Stage4.ElectionConfirmation.AdministrationForbiddenByCanon179p4",
+        "CanonLaw.Stage4.ElectionConfirmation.ActualAdministrationByCanon179p4",
         "CanonLaw.Stage4.ElectionConfirmation.NullAdministrationByCanon179p4",
         "CanonLaw.Stage4.ElectionConfirmation.MayAdministerByCanon179p4",
         "CanonLaw.Stage4.ElectionConfirmation.absence_of_notice_blocks_administration_permission",
@@ -13830,6 +14065,8 @@
       "lean_module": "CanonLaw.Stage4.ElectionConfirmation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionConfirmation.FirstConfirmationNoticeByCanon179p5",
+        "CanonLaw.Stage4.ElectionConfirmation.DefaultOfficeAcquisitionByCanon179p5",
         "CanonLaw.Stage4.ElectionConfirmation.FullOfficeByCanon179p5",
         "CanonLaw.Stage4.ElectionConfirmation.notified_confirmation_confers_full_office_by_default",
         "CanonLaw.Stage4.ElectionConfirmation.unnnoticed_confirmation_cannot_confer_by_canon179p5"
@@ -13867,7 +14104,10 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PostulationProcedure.PostulationCase",
+        "CanonLaw.Stage4.PostulationProcedure.PostulationEligibilityCase",
+        "CanonLaw.Stage4.PostulationProcedure.ElectorMayPostulateByCanon180p1",
         "CanonLaw.Stage4.PostulationProcedure.PostulableByCanon180p1",
+        "CanonLaw.Stage4.PostulationProcedure.ActualPostulatingVoteByCanon180p1",
         "CanonLaw.Stage4.PostulationProcedure.noncustomary_dispensation_blocks_canon180_postulation_route"
       ],
       "source_provenance": {
@@ -13902,6 +14142,7 @@
       "lean_module": "CanonLaw.Stage4.PostulationProcedure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PostulationProcedure.CommissionerPostulationCase",
         "CanonLaw.Stage4.PostulationProcedure.CommissionerPostulationAllowedByCanon180p2",
         "CanonLaw.Stage4.PostulationProcedure.unexpressed_compromise_cannot_authorize_postulation"
       ],
@@ -13937,7 +14178,10 @@
       "lean_module": "CanonLaw.Stage4.ElectionBasics",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.ElectionBasics.PostulationDenominator",
         "CanonLaw.Stage4.ElectionBasics.PostulationTally",
+        "CanonLaw.Stage4.ElectionBasics.PostulationTally.denominator",
+        "CanonLaw.Stage4.ElectionBasics.Canon181ThresholdByReading",
         "CanonLaw.Stage4.ElectionBasics.Canon181PostulationHasForce",
         "CanonLaw.Stage4.ElectionBasics.exact_two_thirds_suffices_for_postulation",
         "CanonLaw.Stage4.ElectionBasics.below_two_thirds_cannot_force_postulation"
@@ -13977,6 +14221,9 @@
         "CanonLaw.Stage4.ElectionBasics.PostulationVoteCase",
         "CanonLaw.Stage4.ElectionBasics.PostulationFormula",
         "CanonLaw.Stage4.ElectionBasics.Canon181FormulaEffect",
+        "CanonLaw.Stage4.ElectionBasics.PostulationWordingDutyByCanon181p2",
+        "CanonLaw.Stage4.ElectionBasics.PostulationWordingCompliesByCanon181p2",
+        "CanonLaw.Stage4.ElectionBasics.EffectivePostulationVoteByCanon181p2",
         "CanonLaw.Stage4.ElectionBasics.explicit_postulation_formula_has_postulation_effect",
         "CanonLaw.Stage4.ElectionBasics.alternative_formula_without_impediment_elects",
         "CanonLaw.Stage4.ElectionBasics.alternative_formula_with_impediment_postulates"
@@ -14013,7 +14260,12 @@
       "lean_module": "CanonLaw.Stage4.PostulationProcedure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PostulationProcedure.ConfirmationRequiredForPostulation",
         "CanonLaw.Stage4.PostulationProcedure.CorrectRecipientByCanon182p1",
+        "CanonLaw.Stage4.PostulationProcedure.PostulationSubmissionDutyByCanon182p1",
+        "CanonLaw.Stage4.PostulationProcedure.ActualSubmissionByCanon182p1",
+        "CanonLaw.Stage4.PostulationProcedure.SuperiorDispensationPetitionDutyByCanon182p1",
+        "CanonLaw.Stage4.PostulationProcedure.SuperiorDispensationPetitionFulfilledByCanon182p1",
         "CanonLaw.Stage4.PostulationProcedure.TimelySubmissionByCanon182p1",
         "CanonLaw.Stage4.PostulationProcedure.wrong_recipient_blocks_canon182_submission"
       ],
@@ -14045,12 +14297,16 @@
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "english_malice_vs_deceit_in_presider_omission",
       "lean_module": "CanonLaw.Stage4.PostulationProcedure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PostulationProcedure.PresiderFailureCause",
+        "CanonLaw.Stage4.PostulationProcedure.PresiderFailureProvedByCanon182p2",
         "CanonLaw.Stage4.PostulationProcedure.NullPostulationByCanon182p2",
         "CanonLaw.Stage4.PostulationProcedure.CollegeLosesRightByCanon182p2",
+        "CanonLaw.Stage4.PostulationProcedure.ElectiveRightKind",
+        "CanonLaw.Stage4.PostulationProcedure.CollegeLosesSpecifiedRightByCanon182p2",
         "CanonLaw.Stage4.PostulationProcedure.proved_presider_negligence_avoids_college_forfeiture",
         "CanonLaw.Stage4.PostulationProcedure.late_postulation_remains_null_despite_proved_excuse"
       ],
@@ -14069,7 +14325,36 @@
           "coordinate": "normalized_page_text"
         },
         "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "english_language_status": "english_malice_vs_deceit_in_presider_omission"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_malice_vs_deceit_in_presider_omission",
+        "source_based_reading": "Proved just impediment preventing timely transmission, or dolus or negligence causally resulting in the president's failure to send, prevents the college's deprivation for this occasion.",
+        "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+        "qualification": "The predicate retains dolus as an externally classified canonically relevant cause of the identified omission. It does not infer dolus from hostility or impose an unexpressed particular deception target.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:182:p2@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 32,
+            "start": 693,
+            "end": 1064,
+            "page_text_sha256": "5fb87f1bc8f0d706bac7e3218ce7f1199670cb48d144ba484745d122fee874c6",
+            "slice_sha256": "deea46fc476c37932fd643a742f1064802b934fa8e99aee9a105420d181e7bad"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -14087,6 +14372,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PostulationProcedure.RightFromPostulationAloneByCanon182p3",
+        "CanonLaw.Stage4.PostulationProcedure.AdmissionObligationFromPostulationAloneByCanon182p3",
+        "CanonLaw.Stage4.PostulationProcedure.AuthorityNotObligedToAdmitByCanon182p3",
+        "CanonLaw.Stage4.PostulationProcedure.mere_postulation_does_not_bind_competent_authority_to_admit",
         "CanonLaw.Stage4.PostulationProcedure.postulation_alone_confers_no_office_right"
       ],
       "source_provenance": {
@@ -14121,7 +14409,11 @@
       "lean_module": "CanonLaw.Stage4.PostulationProcedure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PostulationProcedure.PostulationMadeToAuthorityByCanon182p4",
+        "CanonLaw.Stage4.PostulationProcedure.ActualRevocationConsentByCanon182p4",
         "CanonLaw.Stage4.PostulationProcedure.RevocationPermittedByCanon182p4",
+        "CanonLaw.Stage4.PostulationProcedure.RevocationWithoutConsentForbiddenByCanon182p4",
+        "CanonLaw.Stage4.PostulationProcedure.ActualConsentedRevocationByCanon182p4",
         "CanonLaw.Stage4.PostulationProcedure.unconsented_postulation_revocation_is_unavailable",
         "CanonLaw.Stage4.PostulationProcedure.IdentifiedRevocationByCanon182p4",
         "CanonLaw.Stage4.PostulationProcedure.identified_submission_and_consented_revocation_enters_canon182_route",
@@ -14159,8 +14451,10 @@
       "lean_module": "CanonLaw.Stage4.PostulationProcedure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PostulationProcedure.ActualDispositionByCanon183",
         "CanonLaw.Stage4.PostulationProcedure.NotAdmittedByCanon183p1",
         "CanonLaw.Stage4.PostulationProcedure.ElectoralRightReturnsByCanon183p1",
+        "CanonLaw.Stage4.PostulationProcedure.ElectoralRightReturnsToByCanon183p1",
         "CanonLaw.Stage4.PostulationProcedure.competent_nonadmission_returns_right_to_college"
       ],
       "source_provenance": {
@@ -14196,7 +14490,14 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.PostulationProcedure.AdmittedByCanon183p2",
+        "CanonLaw.Stage4.PostulationProcedure.AdmissionNotificationDutyByCanon183p2",
+        "CanonLaw.Stage4.PostulationProcedure.ActualReceivedAdmissionNoticeByCanon183p2",
+        "CanonLaw.Stage4.PostulationProcedure.FirstReceivedAdmissionNoticeByCanon183p2",
         "CanonLaw.Stage4.PostulationProcedure.AdmittedAndNotifiedByCanon183p2",
+        "CanonLaw.Stage4.PostulationProcedure.PostulationResponseDutyByCanon183p2",
+        "CanonLaw.Stage4.PostulationProcedure.ActualPostulationResponseByCanon183p2",
+        "CanonLaw.Stage4.PostulationProcedure.TimelyPostulationResponseActByCanon183p2",
+        "CanonLaw.Stage4.PostulationProcedure.AdmittedPostulationWithoutEffectByCanon183p2",
         "CanonLaw.Stage4.PostulationProcedure.TimelyResponseByCanon183p2",
         "CanonLaw.Stage4.PostulationProcedure.TimelyAcceptanceByCanon183p2",
         "CanonLaw.Stage4.PostulationProcedure.notification_without_timely_response_does_not_establish_acceptance"
@@ -14233,6 +14534,8 @@
       "lean_module": "CanonLaw.Stage4.PostulationProcedure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PostulationProcedure.FirstTimelyAcceptanceByCanon183p3",
+        "CanonLaw.Stage4.PostulationProcedure.AdmittedOfficePostulationTitleByCanon183p3",
         "CanonLaw.Stage4.PostulationProcedure.FullOfficeByCanon183p3",
         "CanonLaw.Stage4.PostulationProcedure.admitted_postulation_accepted_on_time_confers_full_office"
       ],
@@ -14269,6 +14572,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeLossRoutes.PenalOfficeDeprivation",
+        "CanonLaw.Stage4.OfficeLossRoutes.OfficeLossGround",
+        "CanonLaw.Stage4.OfficeLossRoutes.OfficeLossEffectCase",
+        "CanonLaw.Stage4.OfficeLossRoutes.EffectiveOfficeLossGroundByCanon184p1",
         "CanonLaw.Stage4.OfficeLossRoutes.OfficeLostByCanon184p1",
         "CanonLaw.Stage4.OfficeLossRoutes.communicated_term_expiry_loses_identified_office",
         "CanonLaw.Stage4.OfficeLossRoutes.effective_resignation_loses_same_office"
@@ -14306,6 +14612,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeContinuity.GrantorExpiryCase",
+        "CanonLaw.Stage4.OfficeContinuity.ApplicableLossExceptionByCanon184p2",
         "CanonLaw.Stage4.OfficeContinuity.NotLostByGrantorExpiryByCanon184p2",
         "CanonLaw.Stage4.OfficeContinuity.grantor_authority_expiry_alone_does_not_end_office",
         "CanonLaw.Stage4.OfficeContinuity.express_law_exception_blocks_canon184_default_continuity"
@@ -14343,7 +14650,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeContinuity.OfficeLossPublicityCase",
+        "CanonLaw.Stage4.OfficeContinuity.PromptNoticeOwedByCanon184p3",
         "CanonLaw.Stage4.OfficeContinuity.EarliestFeasibleNotice",
+        "CanonLaw.Stage4.OfficeContinuity.ActualNoticeOfEffectiveLossByCanon184p3",
         "CanonLaw.Stage4.OfficeContinuity.Canon184PromptNoticeDutySatisfied",
         "CanonLaw.Stage4.OfficeContinuity.every_provision_right_holder_must_receive_prompt_notice",
         "CanonLaw.Stage4.OfficeContinuity.missing_notice_to_one_right_holder_violates_canon184p3",
@@ -14382,6 +14691,7 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.EmeritusCase",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.ActualAcceptedResignationCausingLossByCanon185",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.MayConferEmeritusByCanon185",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.age_related_office_loss_allows_emeritus_title",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.unaccepted_resignation_alone_does_not_allow_emeritus"
@@ -14421,6 +14731,8 @@
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeExpiryCase",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.ExpiryReason",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon186ExpiryGround",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.ActualWrittenExpiryCommunicationByCanon186",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.FirstWrittenExpiryNoticeByCanon186",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeLossEffectiveAtByCanon186",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.no_notice_no_canon186_term_or_age_effect",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.oral_notice_cannot_effect_canon186_loss",
@@ -14459,6 +14771,7 @@
       "lean_module": "CanonLaw.Stage4.SimpleOfficeNorms",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.SimpleOfficeNorms.ResignationEligibilityCase",
         "CanonLaw.Stage4.SimpleOfficeNorms.ResignationCase",
         "CanonLaw.Stage4.SimpleOfficeNorms.PermittedByCanon187",
         "CanonLaw.Stage4.SimpleOfficeNorms.capable_holder_with_just_cause_may_resign",
@@ -14492,10 +14805,14 @@
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "english_malice_vs_deceit",
       "lean_module": "CanonLaw.Stage4.SimpleOfficeNorms",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.SimpleOfficeNorms.GraveUnjustFearCausesResignation",
+        "CanonLaw.Stage4.SimpleOfficeNorms.DeceitCausesResignation",
+        "CanonLaw.Stage4.SimpleOfficeNorms.SubstantialErrorCausesResignation",
+        "CanonLaw.Stage4.SimpleOfficeNorms.SimoniacResignation",
         "CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon188",
         "CanonLaw.Stage4.SimpleOfficeNorms.canon188_fear_requires_gravity_and_injustice",
         "CanonLaw.Stage4.SimpleOfficeNorms.canon188_invalidity_routes",
@@ -14517,7 +14834,36 @@
           "coordinate": "normalized_page_text"
         },
         "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "english_language_status": "english_malice_vs_deceit"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "english_malice_vs_deceit",
+        "source_based_reading": "Resignation made as a result of grave fear unjustly inflicted, dolo, substantial error, or simony is invalid ipso iure.",
+        "english_reading": "Vatican English malice; professional CLSGBI deceit.",
+        "qualification": "Dolo concerns independently established juridically relevant deceit causally inducing the identified resignation, not mere hostility.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:188:main@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 33,
+            "start": 371,
+            "end": 537,
+            "page_text_sha256": "a30b9c506951552413ecb35dcc02632e2f81ed2036069cb66b83097a1ce696ab",
+            "slice_sha256": "adbd2bf955950fe5a8db902735506e8f46e6eed6fda88dfc0015051a21e2e0cd"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -14536,6 +14882,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeResignationProcedure.OfficeResignationProcedure",
         "CanonLaw.Stage4.OfficeResignationProcedure.ResignationForm",
+        "CanonLaw.Stage4.OfficeResignationProcedure.ResignationMadeToProperAuthorityByCanon189p1",
+        "CanonLaw.Stage4.OfficeResignationProcedure.OralResignationWithTwoWitnessesByCanon189p1",
         "CanonLaw.Stage4.OfficeResignationProcedure.FormValidByCanon189p1",
         "CanonLaw.Stage4.OfficeResignationProcedure.oral_resignation_with_one_witness_lacks_valid_form",
         "CanonLaw.Stage4.OfficeResignationProcedure.writing_still_requires_correct_provision_authority"
@@ -14573,6 +14921,8 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeResignationProcedure.AcceptanceAllowedByCanon189p2",
+        "CanonLaw.Stage4.OfficeResignationProcedure.AcceptanceForbiddenByCanon189p2",
+        "CanonLaw.Stage4.OfficeResignationProcedure.ActualAcceptanceByCanon189p2",
         "CanonLaw.Stage4.OfficeResignationProcedure.AcceptanceDutyByCanon189p2",
         "CanonLaw.Stage4.OfficeResignationProcedure.acceptance_without_proportionate_cause_violates_canon189"
       ],
@@ -14608,7 +14958,18 @@
       "lean_module": "CanonLaw.Stage4.OfficeResignationProcedure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeResignationProcedure.ResignationRequiresAcceptanceByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.ThreeMonthAcceptanceDeadlineByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.TimelyAcceptanceActByCanon189p3",
         "CanonLaw.Stage4.OfficeResignationProcedure.TimelyAcceptanceByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.ResignationWithoutForceByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.LegallyOperativeResignationByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.AcceptanceEffectReading",
+        "CanonLaw.Stage4.OfficeResignationProcedure.ActualAcceptanceNotificationByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.FirstAcceptanceNotificationByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.EffectDateOfAcceptanceByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.ActualCommunicationByResignantByCanon189p3",
+        "CanonLaw.Stage4.OfficeResignationProcedure.FirstCommunicationByResignantByCanon189p3",
         "CanonLaw.Stage4.OfficeResignationProcedure.EffectByCanon189p3",
         "CanonLaw.Stage4.OfficeResignationProcedure.acceptance_after_three_months_has_no_canon189_effect",
         "CanonLaw.Stage4.OfficeResignationProcedure.identified_timely_acceptance_gives_resignation_effect_under_canon189p3"
@@ -14645,7 +15006,11 @@
       "lean_module": "CanonLaw.Stage4.OfficeResignationProcedure",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeResignationProcedure.RevocableAtByCanon189p4",
         "CanonLaw.Stage4.OfficeResignationProcedure.RevocableByCanon189p4",
+        "CanonLaw.Stage4.OfficeResignationProcedure.ActualLawfulRevocationByCanon189p4",
+        "CanonLaw.Stage4.OfficeResignationProcedure.RevocationForbiddenAtByCanon189p4",
+        "CanonLaw.Stage4.OfficeResignationProcedure.PriorResignationDoesNotBarOtherTitleByCanon189p4",
         "CanonLaw.Stage4.OfficeResignationProcedure.ReacquiredByOtherTitleByCanon189p4",
         "CanonLaw.Stage4.OfficeResignationProcedure.revocation_after_effect_is_unavailable",
         "CanonLaw.Stage4.OfficeResignationProcedure.no_other_title_no_canon189_reacquisition_route"
@@ -14677,11 +15042,13 @@
       "mathematical_formalization": "complete_relative_to_local_witness",
       "legislative_applicability": "not_certified",
       "independent_legal_interpretation": "not_approved",
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+      "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling",
       "lean_module": "CanonLaw.Stage4.OfficeTransfer",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeTransfer.TransferAuthorityCase",
+        "CanonLaw.Stage4.OfficeTransfer.MayTransferByCanon190p1",
         "CanonLaw.Stage4.OfficeTransfer.TransferCase",
         "CanonLaw.Stage4.OfficeTransfer.Canon190IssuerHasBothProvisionRights",
         "CanonLaw.Stage4.OfficeTransfer.Canon190Prerequisites",
@@ -14701,8 +15068,46 @@
           "end": 17770,
           "coordinate": "normalized_page_text"
         },
-        "alignment_status": "unreviewed_same_id",
-        "english_language_status": "language_unverified"
+        "alignment_status": "latin_archive_typo_confirmed_aas_ocr",
+        "english_language_status": "english_matches_aas_ocr_corrected_latin_spelling"
+      },
+      "source_correction_id": "WEB-190-P1",
+      "latin_text": "Translatio ab eo tantum fieri potest, qui ius habet providendi officio quod amittitur et simul officio quod committitur.",
+      "source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 60,
+        "page_text_sha256": "8d44dc6beeb905c51569f8f118316d1f188995d6312ab6d4b6dd38179f042511",
+        "start": 237,
+        "end": 357,
+        "clause_text_sha256": "c9e68c9ec01aa01dd6f56aa478add1c088bd048f9a75faff9e610c9a0a91cfa1",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-190-P1",
+        "archive_latin_text": "Translatio ab eo tantum fieri potest, qui ius habet providendi officio quod amittitur et simul officio quod comittitur.",
+        "archive_observed": "comittitur",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 60688,
+          "end": 61058,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": null,
+        "editorial_reading": "committitur",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 30, PDF p60",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Translatio ab eo tantum fieri potest, qui ius habet providendi officio quod amittitur et simul officio quod committitur.",
+        "corroboration": [],
+        "review_limit": "Rendered locked AAS OCR p60 visually confirms committitur; raw archive omits second m. English conforms. Physical print, individual applicability and legal interpretation remain pending."
       },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
@@ -14719,6 +15124,12 @@
       "lean_module": "CanonLaw.Stage4.OfficeTransfer",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeTransfer.TransferWillingByCanon190p2",
+        "CanonLaw.Stage4.OfficeTransfer.TransferUnwillingByCanon190p2",
+        "CanonLaw.Stage4.OfficeTransfer.RightToPresentContraryArgumentsByCanon190p2",
+        "CanonLaw.Stage4.OfficeTransfer.GraveTransferCauseByCanon190p2",
+        "CanonLaw.Stage4.OfficeTransfer.PrescribedTransferProcedureObservedByCanon190p2",
+        "CanonLaw.Stage4.OfficeTransfer.HolderObjectionRightPreservedByCanon190p2",
         "CanonLaw.Stage4.OfficeTransfer.Canon190UnwillingHolderProtected",
         "CanonLaw.Stage4.OfficeTransfer.unwilling_transfer_needs_grave_cause_procedure_and_objections"
       ],
@@ -14756,7 +15167,10 @@
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeCommunication",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeActionNoticeCase",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenEffectPrerequisiteAt",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenEffectPrerequisite",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon190p3TransferPrerequisite",
+        "CanonLaw.Stage4.OfficeTransfer.written_notice_is_necessary_for_effective_transfer",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_transfer_notice_meets_canon190p3",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.oral_transfer_notice_cannot_meet_canon190p3",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.no_notice_prevents_canon190_and_canon193_effect_prerequisites"
@@ -14794,6 +15208,12 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeTransfer.TransferPossessionCase",
+        "CanonLaw.Stage4.OfficeTransfer.ActualCanonicalPossessionByCanon191",
+        "CanonLaw.Stage4.OfficeTransfer.FirstCanonicalPossessionByCanon191",
+        "CanonLaw.Stage4.OfficeTransfer.ApplicableContraryVacancyLawByCanon191p1",
+        "CanonLaw.Stage4.OfficeTransfer.ActualContraryAuthorityDirectionByCanon191p1",
+        "CanonLaw.Stage4.OfficeTransfer.DefaultPriorOfficeVacancyByCanon191p1",
+        "CanonLaw.Stage4.OfficeTransfer.PriorOfficeVacatedAtByCanon191",
         "CanonLaw.Stage4.OfficeTransfer.PriorOfficeVacatedByCanon191",
         "CanonLaw.Stage4.OfficeTransfer.canonical_possession_vacates_prior_office_by_default",
         "CanonLaw.Stage4.OfficeTransfer.contrary_authority_direction_blocks_default_vacancy"
@@ -14830,7 +15250,9 @@
       "lean_module": "CanonLaw.Stage4.OfficeTransfer",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeTransfer.RemunerationId",
         "CanonLaw.Stage4.OfficeTransfer.PriorOfficeRemunerationDueByCanon191",
+        "CanonLaw.Stage4.OfficeTransfer.ActualRemunerationPaymentByCanon191p2",
         "CanonLaw.Stage4.OfficeTransfer.prior_salary_is_due_between_transfer_and_possession",
         "CanonLaw.Stage4.OfficeTransfer.prior_salary_route_ends_at_possession"
       ],
@@ -14866,9 +15288,11 @@
       "lean_module": "CanonLaw.Stage4.OfficeRemoval",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeRemoval.RemovalSubjectCase",
         "CanonLaw.Stage4.OfficeRemoval.DecreeRemovalCase",
         "CanonLaw.Stage4.OfficeRemoval.RemovalByCanon192",
         "CanonLaw.Stage4.OfficeRemoval.ContractRightRetainedUnderCanon192",
+        "CanonLaw.Stage4.OfficeRemoval.ContractRightsPreservedByCanon192",
         "CanonLaw.Stage4.OfficeRemoval.competent_legitimate_decree_removes_by_canon192",
         "CanonLaw.Stage4.OfficeRemoval.canon194_removal_supplies_canon192_law_route",
         "CanonLaw.Stage4.OfficeRemoval.unsupported_decree_and_absent_canon194_ground_do_not_remove",
@@ -14908,6 +15332,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeRemoval.TenureRemovalCase",
         "CanonLaw.Stage4.OfficeRemoval.OfficeTenure",
+        "CanonLaw.Stage4.OfficeRemoval.GraveCauseByCanon193p1",
+        "CanonLaw.Stage4.OfficeRemoval.PrescribedRemovalProcedureObservedByCanon193p1",
         "CanonLaw.Stage4.OfficeRemoval.Canon193RemovalPrerequisite",
         "CanonLaw.Stage4.OfficeRemoval.indefinite_tenure_requires_grave_cause_and_procedure"
       ],
