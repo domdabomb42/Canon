@@ -1,0 +1,64 @@
+{
+  "source_batch_commit": "70777bf467eb5344302e0bd5a8e2a3918bad54e2",
+  "owner_base_commit": "b7185a45aa12655443edbe0b99b7daae859495c1",
+  "scope": "40 confirmed Category 3 defects, 32 originally UNRESOLVED plus eight previously PASS; three additional related c1572 item-specific mapping improvements, zero extra primary credit. No changes to Worker6 frozen receipts, primary assignment, source registry, generator, or dirty W3 worktree.",
+  "request_sha256": "e5e77cfba475b6d5af10fa2a1bb1cb7c49045cbdef1c86555322f90ba1f3f3da",
+  "original_W6_frozen_receipt_sha256_lf": "d7bfeece866694fa0d0616b523ff58390504cfe3ff6a2ac6d678a846a6ad41fd",
+  "mapping_delta_count": 43,
+  "category3_remediation_count": 40,
+  "category3_original_unresolved_count": 32,
+  "category3_original_pass_count": 8,
+  "associated_scope_mapping_count": 3,
+  "primary_credit": 0,
+  "first_gate": "Build 113 jobs, 212 fixture examples and 158 declarations passed. Self-review tightened c1569p1 timing, c1575 and c1577p1 consultation, c1582 prior hearing, c1589p1 actual disposition prerequisite.",
+  "final_gate": "Targeted 113-job Agent2 build, 215 Lean example regressions with all 40 clause blocks having >=3 examples, and all 158 new declarations checked; 153 none, 5 propext; all exit 0.",
+  "pending": "Independent coordinator integration of owned code, 43 exact mapping proposals and the separately owned source/translation correction. Retain previous aggregate API for legacy caller compatibility; Stage 4 exact new mappings must be used for this audit. No complete-source, law-in-force, or qualified canonical interpretation claim.",
+  "hashes": {
+    "CanonLaw/BookVII/ProceduralRules.lean": {
+      "working_bytes_sha256": "876614b36bc6a859726ce255d8867fb06ef12876c235d353cc3e0323535d9e31",
+      "lf_bytes_sha256": "0bdccbeb8f7bfa7514206991d8b0b157050f93befeb62fd65216a821f0bff40a"
+    },
+    "CanonLaw/BookVII/Parallel/Agent2.lean": {
+      "working_bytes_sha256": "81e70af1aa25732af9ea0417b80341c4a413513f50a53b0173468671c1b2dddd",
+      "lf_bytes_sha256": "389b691dc1541560b365fe96391c06acbc3bff7fad7a579f215bdc20c3d4c4fe"
+    },
+    "review/audit/comprehensive-semantic/worker-3/SupplementalW6Batch001.lean": {
+      "working_bytes_sha256": "25b1e28b7a90f0bd4352d040b1e8a536ed68b00be3c471373af6140605e7f6c8",
+      "lf_bytes_sha256": "34098bb91fdc08d0f9a2326f9ddc55c5b458f214a0b361569fefbd10bd820c2b"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-mapping-proposal.json": {
+      "working_bytes_sha256": "25efad1d454040d6ce794f43cdc8668f7e9e594ac96b46c8e5601fedee3a43fb",
+      "lf_bytes_sha256": "fc7bfcc8e16caad87ae8a03a9ba63bf70af2ffc46cf2f2abd855f834e339d0dd"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-proof-inspection.lean": {
+      "working_bytes_sha256": "6e87bb988a4663096234c60320fa3cabe9d85114fc72df014960e086ceb45e4e",
+      "lf_bytes_sha256": "b663f08dd91e67ce45f24d8800836b5ad24a0465798ff7bbdf67404f86e2977a"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-final-build.log": {
+      "working_bytes_sha256": "97f1fa144ef7a0d806e232e2cdeb7f7d5d6eda974d4656a2ef603d02f39595c3",
+      "lf_bytes_sha256": "97f1fa144ef7a0d806e232e2cdeb7f7d5d6eda974d4656a2ef603d02f39595c3"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-final-fixture.log": {
+      "working_bytes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lf_bytes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-final-proof-inspection.log": {
+      "working_bytes_sha256": "204c4f98f49bbe24f4e277c2ef4f7017dff8b6ca25d6b482d974c3ea90516740",
+      "lf_bytes_sha256": "204c4f98f49bbe24f4e277c2ef4f7017dff8b6ca25d6b482d974c3ea90516740"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-proof-summary.json": {
+      "working_bytes_sha256": "7cf52c12f805ba8687b6e6809b166ff937f8c1337117499414ad7587b9887edf",
+      "lf_bytes_sha256": "abb267edf4ac8f57540462bfdfb20a7e8c7e8507b6d087a82aca5e402f4c4761"
+    }
+  },
+  "supplemental_journal_sha256": "611a4f4749795aed1425c8b4bc2d9961b4c447c23d455a92129c014bab8adbe9",
+  "artifact_normalization": {
+    "compiled_fixture_working_sha256_before_final_eof_whitespace_trim": "b5d625aa29dde4a7dc8033d9071d79f942e9d9a5b75c0c2716cf2f25ff55b0a6",
+    "fixture_working_sha256_after_trim": "25b1e28b7a90f0bd4352d040b1e8a536ed68b00be3c471373af6140605e7f6c8",
+    "qualification": "Only surplus blank lines at EOF of already compiled fixture removed; declarations and all 215 examples byte-for-byte unchanged. Logs decoded and line terminators normalized with raw encoding hashes retained. No modeling change after successful Lean run.",
+    "normalized_logs": [
+      "w6-b001-owner-build.log",
+      "w6-b001-owner-proof-inspection.log"
+    ]
+  }
+}

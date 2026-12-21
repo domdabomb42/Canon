@@ -1,0 +1,1381 @@
+{
+  "source_batch_commit": "70777bf467eb5344302e0bd5a8e2a3918bad54e2",
+  "owner_worker": 3,
+  "worker_under_review": 6,
+  "primary_credit": 0,
+  "status": "proposed_for_coordinator_integration",
+  "scope": "Only declaration mapping deltas. Source-span and translation corrections are centrally owned. Keep original stable identities and receipt grades.",
+  "mappings": [
+    {
+      "stable_id": "CIC:1562:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1562_truth_duty_and_oath_or_refusal_are_recorded"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessTruthReminderByCanon1562p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessTruthReminderByCanon1562p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "truthReminderRequiredByCanon1562p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.truthReminderRequiredByCanon1562p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "truthReminderCompliesByCanon1562p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.truthReminderCompliesByCanon1562p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1562p1_actual_examination_requires_truth_reminder",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1562p1_actual_examination_requires_truth_reminder",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Independent examination-triggered duty to remind witness of grave whole-and-only-truth duty, and actual reminder compliance. No oath dependency.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1562:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1562_truth_duty_and_oath_or_refusal_are_recorded"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessOathReviewByCanon1562p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessOathReviewByCanon1562p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "oathProcedureCompliesByCanon1562p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.oathProcedureCompliesByCanon1562p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1562p2_refusing_witness_must_be_heard_without_oath",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1562p2_refusing_witness_must_be_heard_without_oath",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Reviewed c1532 oath-required classification and actual offering, separate actual refusal requiring hearing without oath. No p1 reminder prerequisite.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1563:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1563_judge_tests_identity_relation_source_and_time_of_knowledge"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessInquiryReviewByCanon1563",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.WitnessInquiryReviewByCanon1563",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessInquiryCompliesByCanon1563",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessInquiryCompliesByCanon1563",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1563_specific_case_questions_require_sources_and_precise_time",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1563_specific_case_questions_require_sources_and_precise_time",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Actual judicial examination requires first identity verification and relationship inquiry; precise source/time inquiries conditional on specific case questions.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1564:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1564_proper_question_satisfies_all_form_constraints"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessQuestionFormByCanon1564",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessQuestionFormByCanon1564",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "witnessQuestionCompliesByCanon1564",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.witnessQuestionCompliesByCanon1564",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1564_question_requires_nondeceptive_nonoffensive_relevant_form",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1564_question_requires_nondeceptive_nonoffensive_relevant_form",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Eight individually testable source constraints including distinct captious/deceptive/nonleading, capacity, offense, relevance.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1566:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1566_witness_gives_oral_testimony_without_reading_except_accounts"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "OralWitnessTestimonyReviewByCanon1566",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.OralWitnessTestimonyReviewByCanon1566",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "notesConsultationAvailableByCanon1566",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.notesConsultationAvailableByCanon1566",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "oralWitnessTestimonyCompliesByCanon1566",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.oralWitnessTestimonyCompliesByCanon1566",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1566_oral_testimony_and_brought_notes_exception",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1566_oral_testimony_and_brought_notes_exception",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Oral delivery whenever testifying, written material reading confined to calculations/accounts; consultation limited to notes brought by witness.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1567:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1567_testimony_record_requires_notary_and_substance"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessResponseRecordByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessResponseRecordByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "notaryResponseRecordRequiredByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.notaryResponseRecordRequiredByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "notaryResponseRecordCompliesByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.notaryResponseRecordCompliesByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p1_directly_relevant_response_requires_immediate_exact_notary_record",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p1_directly_relevant_response_requires_immediate_exact_notary_record",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Notary immediately reduces actual response to writing, exact words obligatory at least for directly relevant matter.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1568:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1568_notary_records_oath_attendance_added_questions_and_events"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "TestimonyMinuteReviewByCanon1568",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.TestimonyMinuteReviewByCanon1568",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "testimonyMinuteCompliesByCanon1568",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.testimonyMinuteCompliesByCanon1568",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1568_notary_records_examination_acts_and_four_contents",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1568_notary_records_examination_acts_and_four_contents",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Actual witness examination requires notary record in its acts, and all four content groups.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1569:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1569_deposition_act_requires_review_and_all_signatures"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "DepositionReviewByCanon1569p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.DepositionReviewByCanon1569p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "depositionReviewCompliesByCanon1569p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.depositionReviewCompliesByCanon1569p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1569p1_review_requires_read_or_play_and_all_revision_opportunities",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1569p1_review_requires_read_or_play_and_all_revision_opportunities",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Completed examination requires actual review at its end, written-read or recording-play plus all four revision opportunities; no p2 signature conditions.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1569:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1569_deposition_act_requires_review_and_all_signatures"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "DepositionSignaturesByCanon1569p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.DepositionSignaturesByCanon1569p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "depositionSignaturesComplyByCanon1569p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.depositionSignaturesComplyByCanon1569p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1569p2_completed_examination_requires_three_signatures",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1569p2_completed_examination_requires_three_signatures",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Completed examination requires signatures of witness, judge, notary; independent of p1 review.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1570:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1570_reexamination_requires_prepublication_usefulness_and_no_risk"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessRecallOriginByCanon1570",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.WitnessRecallOriginByCanon1570",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "WitnessRecallReviewByCanon1570",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.WitnessRecallReviewByCanon1570",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessRecallAvailableByCanon1570",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessRecallAvailableByCanon1570",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1570_recall_gate_excludes_both_collusion_and_corruption",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1570_recall_gate_excludes_both_collusion_and_corruption",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Prior examination, prepublication, either authorized origin, judge necessary/useful judgment, both no danger of collusion and no danger of corruption; permission distinct from actual recall.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1571:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1571_witness_reimbursement_includes_expense_and_lost_profit"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessReimbursementReviewByCanon1571",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.WitnessReimbursementReviewByCanon1571",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessExpenseReimbursementRequiredByCanon1571",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessExpenseReimbursementRequiredByCanon1571",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessProfitReimbursementRequiredByCanon1571",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessProfitReimbursementRequiredByCanon1571",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "witnessReimbursementCompliesByCanon1571",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.witnessReimbursementCompliesByCanon1571",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1571_both_testimony_linked_losses_reimbursed_as_equitably_assessed",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1571_both_testimony_linked_losses_reimbursed_as_equitably_assessed",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Testimony-linked incurred expenses and lost profit independently require equitable judicial assessment and actual reimbursement as assessed; no arithmetic determination of equity.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1572main_credibility_review_separates_coherence_knowledge_condition_and_relation"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "credibilityReviewCompliesByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityReviewCompliesByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityLettersComplyByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityLettersComplyByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "When judge evaluates testimony, testimonial letters requested if needed and four source factors considered, not presumed favorable. New shared structure in ProceduralRules.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:maini1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "WitnessCredibilityFactors",
+        "credibilityAssessmentComplete",
+        "canon1572_complete_credibility_review_checks_all_factors"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityConditionCompliesByCanon1572i1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityConditionCompliesByCanon1572i1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i1_evaluation_requires_condition_and_honesty",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i1_evaluation_requires_condition_and_honesty",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Associated scope improvement: distinct condition/honesty review only during evaluation, independent of other fields.",
+      "classification": "associated_factor_scope_mapping",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:maini2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "WitnessCredibilityFactors",
+        "credibilityAssessmentComplete",
+        "canon1572_complete_credibility_review_checks_all_factors"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityKnowledgeCompliesByCanon1572i2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityKnowledgeCompliesByCanon1572i2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i2_evaluation_requires_knowledge_source_distinctions",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i2_evaluation_requires_knowledge_source_distinctions",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Associated scope improvement: personal knowledge, opinion, rumor, hearsay reviewed only during evaluation; independent other items.",
+      "classification": "associated_factor_scope_mapping",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:maini3@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "WitnessCredibilityFactors",
+        "credibilityAssessmentComplete",
+        "canon1572_complete_credibility_review_checks_all_factors"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityConsistencyCompliesByCanon1572i3",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityConsistencyCompliesByCanon1572i3",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i3_evaluation_requires_consistency_or_variability_review",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i3_evaluation_requires_consistency_or_variability_review",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Associated scope improvement: distinct consistency/variability review. Correct source boundary handled separately by coordinator.",
+      "classification": "associated_factor_scope_mapping",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1573:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1573_single_witness_full_proof_requires_qualified_exception"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "singleWitnessFullProofAvailableByCanon1573",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.singleWitnessFullProofAvailableByCanon1573",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1573_full_proof_gate_includes_separate_circumstances_route",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1573_full_proof_gate_includes_separate_circumstances_route",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Full-proof gate allows either qualified official-matter witness or reviewed circumstances suggesting otherwise, without concluding actual evidentiary proof.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1575:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1575_expert_appointment_requires_judicial_selection_and_hearing"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertSelectionRouteByCanon1575",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertSelectionRouteByCanon1575",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "ExpertSelectionReviewByCanon1575",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertSelectionReviewByCanon1575",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertSelectionCompliesByCanon1575",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertSelectionCompliesByCanon1575",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1575_expert_selection_retains_appointment_and_existing_report_routes",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1575_expert_selection_retains_appointment_and_existing_report_routes",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Judge appointment after hearing parties or on their proposal, or warranted adoption of previously made report by another expert.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1576:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1576_expert_exclusion_uses_witness_exclusion_grounds"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertExclusionReviewByCanon1576",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ExpertExclusionReviewByCanon1576",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertExclusionRequiredByCanon1576",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertExclusionRequiredByCanon1576",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertObjectionAvailableByCanon1576",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertObjectionAvailableByCanon1576",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertExclusionCompliesByCanon1576",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertExclusionCompliesByCanon1576",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1576_exclusion_and_objection_have_same_reviewed_witness_grounds",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1576_exclusion_and_objection_have_same_reviewed_witness_grounds",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Separate reviewed witness-equivalent exclusion requirement and objection permission, not gated by request or actual order; actual exclusion distinct.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1577:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1577_expert_mandate_requires_questions_material_and_deadline"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertMandateReviewByCanon1577",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertMandateReviewByCanon1577",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertTaskDecreeCompliesByCanon1577p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertTaskDecreeCompliesByCanon1577p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1577p1_task_decree_requires_considering_submissions_when_made",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1577p1_task_decree_requires_considering_submissions_when_made",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Appointed expert task decree and consideration of actual litigant submissions when defining tasks, independent of materials/deadline.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1577:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1577_expert_mandate_requires_questions_material_and_deadline"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertMandateReviewByCanon1577",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertMandateReviewByCanon1577",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertMaterialsComplyByCanon1577p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertMaterialsComplyByCanon1577p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1577p2_appointed_expert_requires_acts_and_needed_aids",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1577p2_appointed_expert_requires_acts_and_needed_aids",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Actual appointed expert receives case acts and needed documents/aids, independent of other paragraphs.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1577:p3@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1577_expert_mandate_requires_questions_material_and_deadline"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertMandateReviewByCanon1577",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertMandateReviewByCanon1577",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertDeadlineCompliesByCanon1577p3",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertDeadlineCompliesByCanon1577p3",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1577p3_deadlines_follow_hearing_the_expert",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1577p3_deadlines_follow_hearing_the_expert",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Judge hears expert before setting both examination completion and report deadline, independent of other paragraphs.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1578:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1578_expert_report_requires_separate_or_authorized_joint_report_and_basis"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertReportFormByCanon1578p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertReportFormByCanon1578p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "ExpertReportFormReviewByCanon1578p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertReportFormReviewByCanon1578p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertReportFormCompliesByCanon1578p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertReportFormCompliesByCanon1578p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1578p1_joint_report_needs_judicial_order_each_signature_and_noted_differences",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1578p1_joint_report_needs_judicial_order_each_signature_and_noted_differences",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Separate reports by default; authorized joint report actually prepared, signed by each, differences carefully noted if present.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1578:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1578_expert_report_requires_separate_or_authorized_joint_report_and_basis"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertReportContentsByCanon1578p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertReportContentsByCanon1578p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertReportContentsComplyByCanon1578p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertReportContentsComplyByCanon1578p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1578p2_report_requires_identity_method_and_conclusion_arguments",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1578p2_report_requires_identity_method_and_conclusion_arguments",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Clearly disclose identity evidence, manner and method, principal conclusion arguments, separate from p1 form.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1578:p3@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1578p3_expert_may_be_recalled_for_needed_explanation"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertClarificationReviewByCanon1578p3",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ExpertClarificationReviewByCanon1578p3",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertClarificationSummonsAvailableByCanon1578p3",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertClarificationSummonsAvailableByCanon1578p3",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1578p3_availability_does_not_require_actual_summons",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1578p3_availability_does_not_require_actual_summons",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Conditional ability to summon expert for later explanations deemed necessary, independent of actual summons.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1579:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1579_expert_conclusion_requires_whole_record_and_reasons"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertConclusionReviewByCanon1579",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertConclusionReviewByCanon1579",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertConclusionsComplyByCanon1579p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertConclusionsComplyByCanon1579p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1579p1_expert_conclusions_and_other_circumstances_both_weighed",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1579p1_expert_conclusions_and_other_circumstances_both_weighed",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Actual evaluation requires careful consideration of expert conclusions and other case circumstances, without p2 reasons.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1579:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1579_expert_conclusion_requires_whole_record_and_reasons"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertConclusionReviewByCanon1579",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.ExpertConclusionReviewByCanon1579",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "expertDecisionReasonsComplyByCanon1579p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.expertDecisionReasonsComplyByCanon1579p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1579p2_decision_reasons_express_arguments_for_acceptance_or_rejection",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1579p2_decision_reasons_express_arguments_for_acceptance_or_rejection",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "When reasons given, require expressed grounds for accepting/rejecting expert conclusions, separate from p1.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1580:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1580_expert_fees_require_equitable_judicial_determination_and_respect_for_law"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertCompensationReviewByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ExpertCompensationReviewByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertCompensationRequiredByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertCompensationRequiredByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertCompensationCompliesByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertCompensationCompliesByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1580_equitable_determination_and_payment_are_both_required",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1580_equitable_determination_and_payment_are_both_required",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Expert service triggers equitable judicial expense and fee determination respecting particular law and actual payment as determined.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1581:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1581_private_expert_requires_judicial_approval"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "PrivateExpertDesignationByCanon1581p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.PrivateExpertDesignationByCanon1581p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "privateExpertDesignationAvailableByCanon1581p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.privateExpertDesignationAvailableByCanon1581p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "privateExpertApprovalRequiredByCanon1581p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.privateExpertApprovalRequiredByCanon1581p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "approvedPrivateExpertByCanon1581p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.approvedPrivateExpertByCanon1581p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1581p1_designating_right_and_approval_are_distinct",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1581p1_designating_right_and_approval_are_distinct",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Right of party to designate before actual approval, approval required of designated candidate and actual approved status distinct.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1581:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1581p2_private_expert_inspection_requires_admission_and_necessity",
+        "canon1581p2_private_expert_may_submit_report"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "PrivateExpertParticipationReviewByCanon1581p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.PrivateExpertParticipationReviewByCanon1581p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "privateExpertInspectionAvailableByCanon1581p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.privateExpertInspectionAvailableByCanon1581p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "privateExpertAttendanceAvailableByCanon1581p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.privateExpertAttendanceAvailableByCanon1581p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "privateExpertOwnReportAvailableByCanon1581p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.privateExpertOwnReportAvailableByCanon1581p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1581p2_own_report_is_independent_of_inspection_and_attendance_admission",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1581p2_own_report_is_independent_of_inspection_and_attendance_admission",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Approved private expert, necessary inspection if judge admits, attendance if admitted independently of necessity, own report available regardless of either permission.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1582:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1582_judicial_inspection_requires_decree_prior_hearing_and_description"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "JudicialInspectionKindByCanon1582",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.JudicialInspectionKindByCanon1582",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "JudicialInspectionReviewByCanon1582",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.JudicialInspectionReviewByCanon1582",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "judicialInspectionOrderRequiredByCanon1582",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.judicialInspectionOrderRequiredByCanon1582",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "judicialInspectionOrderCompliesByCanon1582",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.judicialInspectionOrderCompliesByCanon1582",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1582_opportune_inspection_requires_hearing_and_descriptive_decree",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1582_opportune_inspection_requires_hearing_and_descriptive_decree",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Visits/inspections deemed opportune by judge to decide cause require parties heard before decree summarizing scope.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1583:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1583_completed_recognition_is_recorded"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "JudicialInspectionRecordReviewByCanon1583",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.JudicialInspectionRecordReviewByCanon1583",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "judicialInspectionRecordRequiredByCanon1583",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.judicialInspectionRecordRequiredByCanon1583",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "judicialInspectionRecordCompliesByCanon1583",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.judicialInspectionRecordCompliesByCanon1583",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1583_record_duty_arises_at_completion_independent_of_drafting",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1583_record_duty_arises_at_completion_independent_of_drafting",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Completed recognition triggers record drafting duty, not proof record was actually drafted.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1585:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1585_legal_presumption_shifts_opposing_burden"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "LegalPresumptionReviewByCanon1585",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.LegalPresumptionReviewByCanon1585",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "legalPresumptionShiftsBurdenByCanon1585",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.legalPresumptionShiftsBurdenByCanon1585",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "freedFromProofBurdenByCanon1585",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.freedFromProofBurdenByCanon1585",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "receivingProofBurdenByCanon1585",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.receivingProofBurdenByCanon1585",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1585_legal_favourable_presumption_shifts_proof_to_opponent",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1585_legal_favourable_presumption_shifts_proof_to_opponent",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Actual favorable legal presumption and opposed distinct parties release the favorable party and assign burden to named opponent.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1586:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1586_nonstatutory_presumption_requires_certain_connected_fact"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "humanPresumptionAvailableByCanon1586",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.humanPresumptionAvailableByCanon1586",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1586_nonstatutory_presumption_requires_certain_determinate_direct_connection",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1586_nonstatutory_presumption_requires_certain_determinate_direct_connection",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Certainty, determinateness, and directly connected fact each separately required, not merely generic relation.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1587:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1587_incidental_cause_requires_citation_and_connected_question"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "IncidentalCauseReviewByCanon1587",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalCauseReviewByCanon1587",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalCauseClassifiedByCanon1587",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalCauseClassifiedByCanon1587",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1587_incidental_classification_is_independent_of_libellus_omission",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1587_incidental_classification_is_independent_of_libellus_omission",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Trial begun by citation, subsequently proposed question and qualified relation normally requiring earlier resolution; inclusion in original libellus does not prevent classification.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1588:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1588_incidental_petition_requires_connection_and_competent_judge"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "IncidentalSubmissionModeByCanon1588",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalSubmissionModeByCanon1588",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "IncidentalPetitionReviewByCanon1588",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalPetitionReviewByCanon1588",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPetitionCompliesByCanon1588",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPetitionCompliesByCanon1588",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1588_incidental_petition_requires_written_or_oral_submission",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1588_incidental_petition_requires_written_or_oral_submission",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Written or oral proposal with connection stated before judge competent for principal cause.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1589:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1589_incidental_preliminary_decision_requires_basis_and_need"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "IncidentalDispositionByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalDispositionByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "IncidentalPreliminaryReviewByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalPreliminaryReviewByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPromptDecisionRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPromptDecisionRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalDispositionRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalDispositionRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPreliminaryDecisionCompliesByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPreliminaryDecisionCompliesByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Received petition and hearing trigger prompt ruling; actual disposition cannot precede those safeguards; reviewed foundation and relation determine threshold rejection or admission, reviewed gravity determines interlocutory sentence/decree.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1589:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1589p2_unneeded_incidental_issue_is_reserved_for_final_cause_decision"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "DeferredIncidentalIssueReviewByCanon1589p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.DeferredIncidentalIssueReviewByCanon1589p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "deferredIncidentalDecreeRequiredByCanon1589p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.deferredIncidentalDecreeRequiredByCanon1589p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "deferredIncidentalDecreeCompliesByCanon1589p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.deferredIncidentalDecreeCompliesByCanon1589p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1589p2_deferred_issue_requires_decree_directing_consideration_with_main_cause",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1589p2_deferred_issue_requires_decree_directing_consideration_with_main_cause",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Judge determines need not resolve earlier, triggers actual decree directing consideration with principal cause.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1590:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1590_grave_issue_may_exclude_oral_incidental_process"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "IncidentalSentenceProcessReviewByCanon1590p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalSentenceProcessReviewByCanon1590p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "oralIncidentalProcessRequiredByCanon1590p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.oralIncidentalProcessRequiredByCanon1590p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "oralIncidentalProcessCompliesByCanon1590p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.oralIncidentalProcessCompliesByCanon1590p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1590p1_sentence_route_requires_oral_process_absent_gravity_exception",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1590p1_sentence_route_requires_oral_process_absent_gravity_exception",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Sentence-resolution trigger and judge gravity-based exception, otherwise oral norms obligatory; actual compliance separate.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1590:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1590p2_incidental_decree_may_be_committed_to_auditor_or_president"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "IncidentalDecreeDelegationReviewByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.IncidentalDecreeDelegationReviewByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "incidentalDecreeDelegationAvailableByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.incidentalDecreeDelegationAvailableByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1590p2_delegation_recipient_is_auditor_or_president",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1590p2_delegation_recipient_is_auditor_or_president",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Decree-resolution trigger and delegation available only to auditor or president, not tribunal to itself.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1591:main@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1591_interlocutory_change_requires_open_cause_and_just_cause"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "InterlocutoryChangeDecisionByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeDecisionByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "InterlocutoryChangeActionByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeActionByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "InterlocutoryChangeActorByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeActorByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "InterlocutoryChangeOriginByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeOriginByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "InterlocutoryChangeReviewByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.InterlocutoryChangeReviewByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "interlocutoryChangeAvailableByCanon1591",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.interlocutoryChangeAvailableByCanon1591",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1591_interlocutory_change_requires_qualified_actor_origin_and_prior_hearing",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1591_interlocutory_change_requires_qualified_actor_origin_and_prior_hearing",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Principal cause open, actual decision kind and requested action, authorized judge/tribunal, party request/ex officio, just reason and prior parties hearing.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1592:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1592_absence_declaration_requires_valid_service_and_no_excuse"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "RespondentAbsenceReviewByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.RespondentAbsenceReviewByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "absenceDeclarationRequiredByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.absenceDeclarationRequiredByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "absenceDeclarationCompliesByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.absenceDeclarationCompliesByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1592p1_qualified_absence_requires_declaration_and_continuation_order",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1592p1_qualified_absence_requires_declaration_and_continuation_order",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Cited respondent nonappearance without suitable excuse or reviewed c1507p1 nonresponse, procedural prerequisites, actual declaration and order continuing through definitive sentence/execution.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1592:p2@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "old_mapping": [
+        "canon1592p2_absence_decree_requires_proof_of_timely_legal_service"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "AbsenceDecreeCitationReviewByCanon1592p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.AbsenceDecreeCitationReviewByCanon1592p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "absenceDecreeCitationPrerequisiteByCanon1592p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.absenceDecreeCitationPrerequisiteByCanon1592p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "repair_scope": "Legitimate timely actual citation receipt with judge proof before decree and new citation issued if needed; equal/after timestamps fail.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1593:p1@archive-7eb4bdf06c28",
+      "old_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "old_mapping": [
+        "canon1593_late_entry_before_definition_preserves_submissions"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "LateRespondentReviewByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.LateRespondentReviewByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateResponseScopeByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateResponseScopeByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentConclusionsAvailableByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentConclusionsAvailableByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentProofAvailableByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentProofAvailableByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentDelayGuardCompliesByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentDelayGuardCompliesByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1593p1_late_response_preserves_conclusions_and_qualified_proof",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1593p1_late_response_preserves_conclusions_and_qualified_proof",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "repair_scope": "Late appearance or response before definition, conclusion availability and proof subject to c1600, judge guard against intentional prolonged unnecessary delay.",
+      "classification": "CATEGORY_3",
+      "primary_credit": 0
+    }
+  ]
+}

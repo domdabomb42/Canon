@@ -1977,4 +1977,561 @@ theorem penal_procedure_alone_cannot_create_book_vi_liability
   intro h
   exact notLiable h.2.2.1
 
+/-! Source-scoped witness and expert procedure. Each fact describes the same
+examination, report, person or case indicated by the respective record.
+Permission or duty is independent of the separate fact of its exercise or
+fulfilment. These models refine the earlier aggregate projection predicates. -/
+
+structure WitnessTruthReminderByCanon1562p1 where
+  judgeExaminesWitness : Bool
+  judgeRemindedGraveWholeAndOnlyTruthDuty : Bool
+  deriving DecidableEq, Repr
+
+def truthReminderRequiredByCanon1562p1 (c : WitnessTruthReminderByCanon1562p1) : Bool :=
+  c.judgeExaminesWitness
+
+def truthReminderCompliesByCanon1562p1 (c : WitnessTruthReminderByCanon1562p1) : Bool :=
+  !truthReminderRequiredByCanon1562p1 c || c.judgeRemindedGraveWholeAndOnlyTruthDuty
+
+theorem canon1562p1_actual_examination_requires_truth_reminder
+    (c : WitnessTruthReminderByCanon1562p1) (examining : c.judgeExaminesWitness = true) :
+    truthReminderCompliesByCanon1562p1 c = c.judgeRemindedGraveWholeAndOnlyTruthDuty := by
+  simp [truthReminderCompliesByCanon1562p1, truthReminderRequiredByCanon1562p1, examining]
+
+structure WitnessOathReviewByCanon1562p2 where
+  oathRequiredAccordingToCanon1532 : Bool
+  judgeOfferedOath : Bool
+  witnessRefusedOath : Bool
+  witnessHeardWithoutOath : Bool
+  deriving DecidableEq, Repr
+
+def oathProcedureCompliesByCanon1562p2 (c : WitnessOathReviewByCanon1562p2) : Prop :=
+  (c.oathRequiredAccordingToCanon1532 = true → c.judgeOfferedOath = true) ∧
+  (c.witnessRefusedOath = true → c.witnessHeardWithoutOath = true)
+
+theorem canon1562p2_refusing_witness_must_be_heard_without_oath
+    (c : WitnessOathReviewByCanon1562p2) (complies : oathProcedureCompliesByCanon1562p2 c)
+    (refuses : c.witnessRefusedOath = true) : c.witnessHeardWithoutOath = true :=
+  complies.2 refuses
+
+structure WitnessQuestionFormByCanon1564 where
+  brief : Bool
+  adaptedToWitnessCapacity : Bool
+  coversNoMultipleMatters : Bool
+  notCaptious : Bool
+  notDeceptive : Bool
+  notSuggestingAnswer : Bool
+  notOffensive : Bool
+  relevantToPendingCause : Bool
+  deriving DecidableEq, Repr
+
+def witnessQuestionCompliesByCanon1564 (q : WitnessQuestionFormByCanon1564) : Prop :=
+  q.brief = true ∧ q.adaptedToWitnessCapacity = true ∧ q.coversNoMultipleMatters = true ∧
+  q.notCaptious = true ∧ q.notDeceptive = true ∧ q.notSuggestingAnswer = true ∧
+  q.notOffensive = true ∧ q.relevantToPendingCause = true
+
+theorem canon1564_question_requires_nondeceptive_nonoffensive_relevant_form
+    (q : WitnessQuestionFormByCanon1564) (complies : witnessQuestionCompliesByCanon1564 q) :
+    q.notCaptious = true ∧ q.notDeceptive = true ∧ q.notOffensive = true ∧
+      q.relevantToPendingCause = true :=
+  ⟨complies.2.2.2.1, complies.2.2.2.2.1, complies.2.2.2.2.2.2.1, complies.2.2.2.2.2.2.2⟩
+
+structure WitnessResponseRecordByCanon1567p1 where
+  actualWitnessResponse : Bool
+  notaryReducedResponseToWriting : Bool
+  immediatelyRecorded : Bool
+  directlyTouchesTrialMatter : Bool
+  exactTestimonyWordsRecorded : Bool
+  deriving DecidableEq, Repr
+
+def notaryResponseRecordRequiredByCanon1567p1 (c : WitnessResponseRecordByCanon1567p1) : Bool :=
+  c.actualWitnessResponse
+
+def notaryResponseRecordCompliesByCanon1567p1 (c : WitnessResponseRecordByCanon1567p1) : Prop :=
+  c.actualWitnessResponse = true →
+    c.notaryReducedResponseToWriting = true ∧ c.immediatelyRecorded = true ∧
+      (c.directlyTouchesTrialMatter = true → c.exactTestimonyWordsRecorded = true)
+
+theorem canon1567p1_directly_relevant_response_requires_immediate_exact_notary_record
+    (c : WitnessResponseRecordByCanon1567p1) (complies : notaryResponseRecordCompliesByCanon1567p1 c)
+    (response : c.actualWitnessResponse = true) (direct : c.directlyTouchesTrialMatter = true) :
+    c.notaryReducedResponseToWriting = true ∧ c.immediatelyRecorded = true ∧ c.exactTestimonyWordsRecorded = true :=
+  ⟨(complies response).1, (complies response).2.1, (complies response).2.2 direct⟩
+
+structure DepositionReviewByCanon1569p1 where
+  examinationConcluded : Bool
+  reviewPerformedAtEndOfExamination : Bool
+  writtenDepositionReadToWitness : Bool
+  recordedDepositionPlayedToWitness : Bool
+  opportunityToAdd : Bool
+  opportunityToDelete : Bool
+  opportunityToCorrect : Bool
+  opportunityToVary : Bool
+  deriving DecidableEq, Repr
+
+def depositionReviewCompliesByCanon1569p1 (c : DepositionReviewByCanon1569p1) : Prop :=
+  c.examinationConcluded = true →
+    c.reviewPerformedAtEndOfExamination = true ∧
+    (c.writtenDepositionReadToWitness = true ∨ c.recordedDepositionPlayedToWitness = true) ∧
+      c.opportunityToAdd = true ∧ c.opportunityToDelete = true ∧
+      c.opportunityToCorrect = true ∧ c.opportunityToVary = true
+
+theorem canon1569p1_review_requires_read_or_play_and_all_revision_opportunities
+    (c : DepositionReviewByCanon1569p1) (complies : depositionReviewCompliesByCanon1569p1 c)
+    (concluded : c.examinationConcluded = true) :
+    c.reviewPerformedAtEndOfExamination = true ∧
+    (c.writtenDepositionReadToWitness = true ∨ c.recordedDepositionPlayedToWitness = true) ∧
+      c.opportunityToAdd = true ∧ c.opportunityToDelete = true ∧
+      c.opportunityToCorrect = true ∧ c.opportunityToVary = true := complies concluded
+
+structure DepositionSignaturesByCanon1569p2 where
+  examinationCompleted : Bool
+  witnessSigned : Bool
+  judgeSigned : Bool
+  notarySigned : Bool
+  deriving DecidableEq, Repr
+
+def depositionSignaturesComplyByCanon1569p2 (c : DepositionSignaturesByCanon1569p2) : Prop :=
+  c.examinationCompleted = true →
+    c.witnessSigned = true ∧ c.judgeSigned = true ∧ c.notarySigned = true
+
+theorem canon1569p2_completed_examination_requires_three_signatures
+    (c : DepositionSignaturesByCanon1569p2) (complies : depositionSignaturesComplyByCanon1569p2 c)
+    (complete : c.examinationCompleted = true) :
+    c.witnessSigned = true ∧ c.judgeSigned = true ∧ c.notarySigned = true := complies complete
+
+structure WitnessCredibilityReviewByCanon1572 where
+  judgeEvaluatesTestimony : Bool
+  testimonialLettersNeeded : Bool
+  testimonialLettersRequested : Bool
+  conditionAndHonestyConsidered : Bool
+  personalKnowledgeOpinionRumorHearsayConsidered : Bool
+  consistencyAndVariabilityConsidered : Bool
+  coWitnessesAndOtherProofConsidered : Bool
+  deriving DecidableEq, Repr
+
+def credibilityLettersComplyByCanon1572 (c : WitnessCredibilityReviewByCanon1572) : Prop :=
+  c.judgeEvaluatesTestimony = true → c.testimonialLettersNeeded = true → c.testimonialLettersRequested = true
+
+def credibilityConditionCompliesByCanon1572i1 (c : WitnessCredibilityReviewByCanon1572) : Prop :=
+  c.judgeEvaluatesTestimony = true → c.conditionAndHonestyConsidered = true
+
+def credibilityKnowledgeCompliesByCanon1572i2 (c : WitnessCredibilityReviewByCanon1572) : Prop :=
+  c.judgeEvaluatesTestimony = true → c.personalKnowledgeOpinionRumorHearsayConsidered = true
+
+def credibilityConsistencyCompliesByCanon1572i3 (c : WitnessCredibilityReviewByCanon1572) : Prop :=
+  c.judgeEvaluatesTestimony = true → c.consistencyAndVariabilityConsidered = true
+
+def credibilityCorroborationCompliesByCanon1572i4 (c : WitnessCredibilityReviewByCanon1572) : Prop :=
+  c.judgeEvaluatesTestimony = true → c.coWitnessesAndOtherProofConsidered = true
+
+def credibilityReviewCompliesByCanon1572 (c : WitnessCredibilityReviewByCanon1572) : Prop :=
+  credibilityLettersComplyByCanon1572 c ∧ credibilityConditionCompliesByCanon1572i1 c ∧
+  credibilityKnowledgeCompliesByCanon1572i2 c ∧ credibilityConsistencyCompliesByCanon1572i3 c ∧
+  credibilityCorroborationCompliesByCanon1572i4 c
+
+theorem canon1572_review_requires_conditional_letters_and_four_factors
+    (c : WitnessCredibilityReviewByCanon1572) (complies : credibilityReviewCompliesByCanon1572 c) :
+    credibilityLettersComplyByCanon1572 c ∧ credibilityConditionCompliesByCanon1572i1 c ∧
+    credibilityKnowledgeCompliesByCanon1572i2 c ∧ credibilityConsistencyCompliesByCanon1572i3 c ∧
+    credibilityCorroborationCompliesByCanon1572i4 c := complies
+
+theorem canon1572i1_evaluation_requires_condition_and_honesty
+    (c : WitnessCredibilityReviewByCanon1572) (h : credibilityConditionCompliesByCanon1572i1 c)
+    (evaluating : c.judgeEvaluatesTestimony = true) : c.conditionAndHonestyConsidered = true := h evaluating
+
+theorem canon1572i2_evaluation_requires_knowledge_source_distinctions
+    (c : WitnessCredibilityReviewByCanon1572) (h : credibilityKnowledgeCompliesByCanon1572i2 c)
+    (evaluating : c.judgeEvaluatesTestimony = true) : c.personalKnowledgeOpinionRumorHearsayConsidered = true := h evaluating
+
+theorem canon1572i3_evaluation_requires_consistency_or_variability_review
+    (c : WitnessCredibilityReviewByCanon1572) (h : credibilityConsistencyCompliesByCanon1572i3 c)
+    (evaluating : c.judgeEvaluatesTestimony = true) : c.consistencyAndVariabilityConsidered = true := h evaluating
+
+/-- Gate only: the alternative circumstances are reviewed facts; neither
+route proves that the testimony actually merits full proof. -/
+def singleWitnessFullProofAvailableByCanon1573
+    (qualifiedWitness officialMatter circumstancesSuggestOtherwise : Bool) : Bool :=
+  (qualifiedWitness && officialMatter) || circumstancesSuggestOtherwise
+
+theorem canon1573_full_proof_gate_includes_separate_circumstances_route
+    (qualified official circumstances : Bool) :
+    singleWitnessFullProofAvailableByCanon1573 qualified official circumstances = true ↔
+      (qualified = true ∧ official = true) ∨ circumstances = true := by
+  cases qualified <;> cases official <;> cases circumstances <;> decide
+
+
+inductive ExpertSelectionRouteByCanon1575 where
+  | newAppointment | adoptionOfExistingReport
+  deriving DecidableEq, Repr
+
+structure ExpertSelectionReviewByCanon1575 where
+  route : ExpertSelectionRouteByCanon1575
+  judgeMakesSelection : Bool
+  partiesHeardBeforeAppointment : Bool
+  partiesProposedExpertsForAppointment : Bool
+  caseWarrantsExistingReport : Bool
+  reportAlreadyMadeByOtherExpert : Bool
+  deriving DecidableEq, Repr
+
+def expertSelectionCompliesByCanon1575 (c : ExpertSelectionReviewByCanon1575) : Prop :=
+  c.judgeMakesSelection = true ∧
+  match c.route with
+  | .newAppointment => c.partiesHeardBeforeAppointment = true ∨ c.partiesProposedExpertsForAppointment = true
+  | .adoptionOfExistingReport => c.caseWarrantsExistingReport = true ∧ c.reportAlreadyMadeByOtherExpert = true
+
+theorem canon1575_expert_selection_retains_appointment_and_existing_report_routes
+    (c : ExpertSelectionReviewByCanon1575) (h : expertSelectionCompliesByCanon1575 c) :
+    c.judgeMakesSelection = true ∧
+    (match c.route with
+    | .newAppointment => c.partiesHeardBeforeAppointment = true ∨ c.partiesProposedExpertsForAppointment = true
+    | .adoptionOfExistingReport => c.caseWarrantsExistingReport = true ∧ c.reportAlreadyMadeByOtherExpert = true) := h
+
+structure ExpertMandateReviewByCanon1577 where
+  expertAppointed : Bool
+  litigantsMadeSubmissions : Bool
+  judgeConsideredSubmissionsWhenDefiningTasks : Bool
+  judgeDefinedIndividualTasksByDecree : Bool
+  actsOfCauseProvided : Bool
+  allNeededDocumentsAndAidsProvided : Bool
+  judgeHeardExpertBeforeSettingTime : Bool
+  examinationDeadlineFixed : Bool
+  reportDeadlineFixed : Bool
+  deriving DecidableEq, Repr
+
+def expertTaskDecreeCompliesByCanon1577p1 (c : ExpertMandateReviewByCanon1577) : Prop :=
+  c.expertAppointed = true →
+    (c.litigantsMadeSubmissions = true → c.judgeConsideredSubmissionsWhenDefiningTasks = true) ∧
+    c.judgeDefinedIndividualTasksByDecree = true
+
+def expertMaterialsComplyByCanon1577p2 (c : ExpertMandateReviewByCanon1577) : Prop :=
+  c.expertAppointed = true → c.actsOfCauseProvided = true ∧ c.allNeededDocumentsAndAidsProvided = true
+
+def expertDeadlineCompliesByCanon1577p3 (c : ExpertMandateReviewByCanon1577) : Prop :=
+  c.expertAppointed = true →
+    c.judgeHeardExpertBeforeSettingTime = true ∧ c.examinationDeadlineFixed = true ∧ c.reportDeadlineFixed = true
+
+theorem canon1577p1_task_decree_requires_considering_submissions_when_made
+    (c : ExpertMandateReviewByCanon1577) (h : expertTaskDecreeCompliesByCanon1577p1 c)
+    (appointed : c.expertAppointed = true) :
+    (c.litigantsMadeSubmissions = true → c.judgeConsideredSubmissionsWhenDefiningTasks = true) ∧
+    c.judgeDefinedIndividualTasksByDecree = true := h appointed
+
+theorem canon1577p2_appointed_expert_requires_acts_and_needed_aids
+    (c : ExpertMandateReviewByCanon1577) (h : expertMaterialsComplyByCanon1577p2 c)
+    (appointed : c.expertAppointed = true) :
+    c.actsOfCauseProvided = true ∧ c.allNeededDocumentsAndAidsProvided = true := h appointed
+
+theorem canon1577p3_deadlines_follow_hearing_the_expert
+    (c : ExpertMandateReviewByCanon1577) (h : expertDeadlineCompliesByCanon1577p3 c)
+    (appointed : c.expertAppointed = true) :
+    c.judgeHeardExpertBeforeSettingTime = true ∧ c.examinationDeadlineFixed = true ∧
+    c.reportDeadlineFixed = true := h appointed
+
+inductive ExpertReportFormByCanon1578p1 where
+  | separateReports | jointReport
+  deriving DecidableEq, Repr
+
+structure ExpertReportFormReviewByCanon1578p1 where
+  form : ExpertReportFormByCanon1578p1
+  eachExpertPreparedDistinctReport : Bool
+  judgeOrderedJointReport : Bool
+  jointReportPrepared : Bool
+  everyExpertSignedJointReport : Bool
+  differencesOfOpinionExist : Bool
+  differencesCarefullyNoted : Bool
+  deriving DecidableEq, Repr
+
+def expertReportFormCompliesByCanon1578p1 (c : ExpertReportFormReviewByCanon1578p1) : Prop :=
+  match c.form with
+  | .separateReports => c.eachExpertPreparedDistinctReport = true ∧ c.judgeOrderedJointReport = false
+  | .jointReport => c.judgeOrderedJointReport = true ∧ c.jointReportPrepared = true ∧
+      c.everyExpertSignedJointReport = true ∧
+      (c.differencesOfOpinionExist = true → c.differencesCarefullyNoted = true)
+
+theorem canon1578p1_joint_report_needs_judicial_order_each_signature_and_noted_differences
+    (c : ExpertReportFormReviewByCanon1578p1) (h : expertReportFormCompliesByCanon1578p1 c)
+    (joint : c.form = .jointReport) :
+    c.judgeOrderedJointReport = true ∧ c.jointReportPrepared = true ∧
+    c.everyExpertSignedJointReport = true ∧
+    (c.differencesOfOpinionExist = true → c.differencesCarefullyNoted = true) := by
+  simpa [expertReportFormCompliesByCanon1578p1, joint] using h
+
+structure ExpertReportContentsByCanon1578p2 where
+  identityEvidenceClearlyDisclosed : Bool
+  mannerAndMethodClearlyDisclosed : Bool
+  principalArgumentsForConclusionsClearlyDisclosed : Bool
+  deriving DecidableEq, Repr
+
+def expertReportContentsComplyByCanon1578p2 (c : ExpertReportContentsByCanon1578p2) : Prop :=
+  c.identityEvidenceClearlyDisclosed = true ∧ c.mannerAndMethodClearlyDisclosed = true ∧
+    c.principalArgumentsForConclusionsClearlyDisclosed = true
+
+theorem canon1578p2_report_requires_identity_method_and_conclusion_arguments
+    (c : ExpertReportContentsByCanon1578p2) (h : expertReportContentsComplyByCanon1578p2 c) :
+    c.identityEvidenceClearlyDisclosed = true ∧ c.mannerAndMethodClearlyDisclosed = true ∧
+    c.principalArgumentsForConclusionsClearlyDisclosed = true := h
+
+structure ExpertConclusionReviewByCanon1579 where
+  judgeEvaluatesExpertConclusions : Bool
+  conclusionsCarefullyWeighed : Bool
+  otherCauseCircumstancesCarefullyWeighed : Bool
+  judgeGivingDecisionReasons : Bool
+  judgeExpressedArgumentsForAcceptanceOrRejection : Bool
+  deriving DecidableEq, Repr
+
+def expertConclusionsComplyByCanon1579p1 (c : ExpertConclusionReviewByCanon1579) : Prop :=
+  c.judgeEvaluatesExpertConclusions = true →
+    c.conclusionsCarefullyWeighed = true ∧ c.otherCauseCircumstancesCarefullyWeighed = true
+
+def expertDecisionReasonsComplyByCanon1579p2 (c : ExpertConclusionReviewByCanon1579) : Prop :=
+  c.judgeGivingDecisionReasons = true → c.judgeExpressedArgumentsForAcceptanceOrRejection = true
+
+theorem canon1579p1_expert_conclusions_and_other_circumstances_both_weighed
+    (c : ExpertConclusionReviewByCanon1579) (h : expertConclusionsComplyByCanon1579p1 c)
+    (evaluates : c.judgeEvaluatesExpertConclusions = true) :
+    c.conclusionsCarefullyWeighed = true ∧ c.otherCauseCircumstancesCarefullyWeighed = true := h evaluates
+
+theorem canon1579p2_decision_reasons_express_arguments_for_acceptance_or_rejection
+    (c : ExpertConclusionReviewByCanon1579) (h : expertDecisionReasonsComplyByCanon1579p2 c)
+    (reasons : c.judgeGivingDecisionReasons = true) :
+    c.judgeExpressedArgumentsForAcceptanceOrRejection = true := h reasons
+
+structure PrivateExpertDesignationByCanon1581p1 where
+  designatorIsParty : Bool
+  partyActuallyDesignatedExpert : Bool
+  judgeApprovedDesignatedExpert : Bool
+  deriving DecidableEq, Repr
+
+def privateExpertDesignationAvailableByCanon1581p1 (c : PrivateExpertDesignationByCanon1581p1) : Bool :=
+  c.designatorIsParty
+
+def privateExpertApprovalRequiredByCanon1581p1 (c : PrivateExpertDesignationByCanon1581p1) : Bool :=
+  c.designatorIsParty && c.partyActuallyDesignatedExpert
+
+def approvedPrivateExpertByCanon1581p1 (c : PrivateExpertDesignationByCanon1581p1) : Bool :=
+  privateExpertApprovalRequiredByCanon1581p1 c && c.judgeApprovedDesignatedExpert
+
+theorem canon1581p1_designating_right_and_approval_are_distinct
+    (c : PrivateExpertDesignationByCanon1581p1) : privateExpertDesignationAvailableByCanon1581p1 c = c.designatorIsParty ∧
+    approvedPrivateExpertByCanon1581p1 c =
+      (c.designatorIsParty && c.partyActuallyDesignatedExpert && c.judgeApprovedDesignatedExpert) := ⟨rfl, rfl⟩
+
+structure LegalPresumptionReviewByCanon1585 where
+  favourableParty : String
+  opposingParty : String
+  partiesActuallyOpposedInCase : Bool
+  presumptionEstablishedByLaw : Bool
+  inFavourOfNamedParty : Bool
+  deriving DecidableEq, Repr
+
+def legalPresumptionShiftsBurdenByCanon1585 (c : LegalPresumptionReviewByCanon1585) : Bool :=
+  (c.favourableParty != c.opposingParty) && c.partiesActuallyOpposedInCase &&
+  c.presumptionEstablishedByLaw && c.inFavourOfNamedParty
+
+def freedFromProofBurdenByCanon1585 (c : LegalPresumptionReviewByCanon1585) : Option String :=
+  if legalPresumptionShiftsBurdenByCanon1585 c then some c.favourableParty else none
+
+def receivingProofBurdenByCanon1585 (c : LegalPresumptionReviewByCanon1585) : Option String :=
+  if legalPresumptionShiftsBurdenByCanon1585 c then some c.opposingParty else none
+
+theorem canon1585_legal_favourable_presumption_shifts_proof_to_opponent
+    (c : LegalPresumptionReviewByCanon1585) (h : legalPresumptionShiftsBurdenByCanon1585 c = true) :
+    freedFromProofBurdenByCanon1585 c = some c.favourableParty ∧
+    receivingProofBurdenByCanon1585 c = some c.opposingParty := by
+  simp [freedFromProofBurdenByCanon1585, receivingProofBurdenByCanon1585, h]
+
+def humanPresumptionAvailableByCanon1586 (certain determinate directlyConnectedToDisputedMatter : Bool) : Bool :=
+  certain && determinate && directlyConnectedToDisputedMatter
+
+theorem canon1586_nonstatutory_presumption_requires_certain_determinate_direct_connection
+    (certain determinate direct : Bool) :
+    humanPresumptionAvailableByCanon1586 certain determinate direct = true ↔
+    certain = true ∧ determinate = true ∧ direct = true := by
+  cases certain <;> cases determinate <;> cases direct <;> decide
+
+
+structure IncidentalCauseReviewByCanon1587 where
+  trialBegunByCitation : Bool
+  questionSubsequentlyProposed : Bool
+  relatedInWayNormallyRequiringResolutionBeforePrincipalQuestion : Bool
+  expresslyIncludedInOriginalLibellus : Bool
+  deriving DecidableEq, Repr
+
+/-- The original libellus's omission is not a necessary condition. The
+qualified relation to the principal cause does not assert that every
+incidental question in fact must first be resolved. -/
+def incidentalCauseClassifiedByCanon1587 (c : IncidentalCauseReviewByCanon1587) : Bool :=
+  c.trialBegunByCitation && c.questionSubsequentlyProposed &&
+    c.relatedInWayNormallyRequiringResolutionBeforePrincipalQuestion
+
+theorem canon1587_incidental_classification_is_independent_of_libellus_omission
+    (c : IncidentalCauseReviewByCanon1587) :
+    incidentalCauseClassifiedByCanon1587 { c with expresslyIncludedInOriginalLibellus := true } =
+      incidentalCauseClassifiedByCanon1587 { c with expresslyIncludedInOriginalLibellus := false } := rfl
+
+inductive IncidentalSubmissionModeByCanon1588 where
+  | written | oral | neither
+  deriving DecidableEq, Repr
+
+structure IncidentalPetitionReviewByCanon1588 where
+  mode : IncidentalSubmissionModeByCanon1588
+  connectionToPrincipalCauseIndicated : Bool
+  beforeJudgeCompetentForPrincipalCause : Bool
+  deriving DecidableEq, Repr
+
+def incidentalPetitionCompliesByCanon1588 (c : IncidentalPetitionReviewByCanon1588) : Prop :=
+  (c.mode = .written ∨ c.mode = .oral) ∧
+  c.connectionToPrincipalCauseIndicated = true ∧ c.beforeJudgeCompetentForPrincipalCause = true
+
+theorem canon1588_incidental_petition_requires_written_or_oral_submission
+    (c : IncidentalPetitionReviewByCanon1588) (h : incidentalPetitionCompliesByCanon1588 c) :
+    c.mode = .written ∨ c.mode = .oral := h.1
+
+inductive IncidentalDispositionByCanon1589p1 where
+  | rejectAtThreshold | admitByInterlocutorySentence | admitByDecree
+  deriving DecidableEq, Repr
+
+structure IncidentalPreliminaryReviewByCanon1589p1 where
+  petitionReceived : Bool
+  partiesHeard : Bool
+  judgeFoundQuestionApparentlyFounded : Bool
+  judgeFoundPrincipalCauseConnection : Bool
+  judgeFoundGravityRequiresInterlocutorySentence : Bool
+  judgeDecidedPromptly : Bool
+  disposition : Option IncidentalDispositionByCanon1589p1
+  deriving DecidableEq, Repr
+
+def incidentalPromptDecisionRequiredByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) : Bool :=
+  c.petitionReceived && c.partiesHeard
+
+def incidentalDispositionRequiredByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) :
+    IncidentalDispositionByCanon1589p1 :=
+  if c.judgeFoundQuestionApparentlyFounded && c.judgeFoundPrincipalCauseConnection then
+    if c.judgeFoundGravityRequiresInterlocutorySentence then .admitByInterlocutorySentence else .admitByDecree
+  else .rejectAtThreshold
+
+def incidentalPreliminaryDecisionCompliesByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) : Prop :=
+  (c.disposition.isSome = true → incidentalPromptDecisionRequiredByCanon1589p1 c = true) ∧
+  (incidentalPromptDecisionRequiredByCanon1589p1 c = true →
+    c.judgeDecidedPromptly = true ∧ c.disposition = some (incidentalDispositionRequiredByCanon1589p1 c))
+
+theorem canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition
+    (c : IncidentalPreliminaryReviewByCanon1589p1) (h : incidentalPreliminaryDecisionCompliesByCanon1589p1 c)
+    (received : c.petitionReceived = true) (heard : c.partiesHeard = true) :
+    c.judgeDecidedPromptly = true ∧ c.disposition = some (incidentalDispositionRequiredByCanon1589p1 c) :=
+  h.2 (by simp [incidentalPromptDecisionRequiredByCanon1589p1, received, heard])
+
+structure IncidentalSentenceProcessReviewByCanon1590p1 where
+  incidentalQuestionMustBeResolvedBySentence : Bool
+  judgeChoseOtherwiseBecauseOfGravity : Bool
+  oralContentiousProcessNormsObserved : Bool
+  deriving DecidableEq, Repr
+
+def oralIncidentalProcessRequiredByCanon1590p1 (c : IncidentalSentenceProcessReviewByCanon1590p1) : Bool :=
+  c.incidentalQuestionMustBeResolvedBySentence && !c.judgeChoseOtherwiseBecauseOfGravity
+
+def oralIncidentalProcessCompliesByCanon1590p1 (c : IncidentalSentenceProcessReviewByCanon1590p1) : Prop :=
+  oralIncidentalProcessRequiredByCanon1590p1 c = true → c.oralContentiousProcessNormsObserved = true
+
+theorem canon1590p1_sentence_route_requires_oral_process_absent_gravity_exception
+    (c : IncidentalSentenceProcessReviewByCanon1590p1) (sentence : c.incidentalQuestionMustBeResolvedBySentence = true)
+    (ordinary : c.judgeChoseOtherwiseBecauseOfGravity = false) :
+    oralIncidentalProcessRequiredByCanon1590p1 c = true := by
+  simp [oralIncidentalProcessRequiredByCanon1590p1, sentence, ordinary]
+
+inductive InterlocutoryChangeDecisionByCanon1591 where
+  | decree | interlocutorySentence | otherDecision
+  deriving DecidableEq, Repr
+
+inductive InterlocutoryChangeActionByCanon1591 where
+  | revoke | reform
+  deriving DecidableEq, Repr
+
+inductive InterlocutoryChangeActorByCanon1591 where
+  | judge | tribunal | other
+  deriving DecidableEq, Repr
+
+inductive InterlocutoryChangeOriginByCanon1591 where
+  | partyRequest | exOfficio | other
+  deriving DecidableEq, Repr
+
+structure InterlocutoryChangeReviewByCanon1591 where
+  principalCauseNotFinished : Bool
+  decision : InterlocutoryChangeDecisionByCanon1591
+  action : InterlocutoryChangeActionByCanon1591
+  actor : InterlocutoryChangeActorByCanon1591
+  origin : InterlocutoryChangeOriginByCanon1591
+  justReason : Bool
+  partiesPreviouslyHeard : Bool
+  deriving DecidableEq, Repr
+
+def interlocutoryChangeAvailableByCanon1591 (c : InterlocutoryChangeReviewByCanon1591) : Prop :=
+  c.principalCauseNotFinished = true ∧
+  (c.decision = .decree ∨ c.decision = .interlocutorySentence) ∧
+  (c.actor = .judge ∨ c.actor = .tribunal) ∧ (c.origin = .partyRequest ∨ c.origin = .exOfficio) ∧
+  c.justReason = true ∧ c.partiesPreviouslyHeard = true
+
+theorem canon1591_interlocutory_change_requires_qualified_actor_origin_and_prior_hearing
+    (c : InterlocutoryChangeReviewByCanon1591) (h : interlocutoryChangeAvailableByCanon1591 c) :
+    (c.actor = .judge ∨ c.actor = .tribunal) ∧
+    (c.origin = .partyRequest ∨ c.origin = .exOfficio) ∧ c.partiesPreviouslyHeard = true :=
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2⟩
+
+structure RespondentAbsenceReviewByCanon1592p1 where
+  respondentCited : Bool
+  respondentDidNotAppear : Bool
+  noSuitableAbsenceExcuse : Bool
+  reviewedNonresponseUnderCanon1507p1 : Bool
+  applicableProceduralPrerequisitesSatisfied : Bool
+  judgeDeclaredRespondentAbsent : Bool
+  judgeOrderedProceedThroughDefinitiveSentenceAndExecution : Bool
+  deriving DecidableEq, Repr
+
+/-- The nonresponse route is supplied as a reviewed c.1507 §1 fact.
+The gate does not adjudicate applicability of c.1507 or other safeguards. -/
+def absenceDeclarationRequiredByCanon1592p1 (c : RespondentAbsenceReviewByCanon1592p1) : Prop :=
+  c.respondentCited = true ∧
+    ((c.respondentDidNotAppear = true ∧ c.noSuitableAbsenceExcuse = true) ∨
+      c.reviewedNonresponseUnderCanon1507p1 = true) ∧
+      c.applicableProceduralPrerequisitesSatisfied = true
+
+def absenceDeclarationCompliesByCanon1592p1 (c : RespondentAbsenceReviewByCanon1592p1) : Prop :=
+  absenceDeclarationRequiredByCanon1592p1 c →
+    c.judgeDeclaredRespondentAbsent = true ∧
+    c.judgeOrderedProceedThroughDefinitiveSentenceAndExecution = true
+
+theorem canon1592p1_qualified_absence_requires_declaration_and_continuation_order
+    (c : RespondentAbsenceReviewByCanon1592p1) (h : absenceDeclarationCompliesByCanon1592p1 c)
+    (ground : absenceDeclarationRequiredByCanon1592p1 c) :
+    c.judgeDeclaredRespondentAbsent = true ∧
+    c.judgeOrderedProceedThroughDefinitiveSentenceAndExecution = true := h ground
+
+structure LateRespondentReviewByCanon1593p1 where
+  respondentSubsequentlyAppeared : Bool
+  respondentSubsequentlyResponded : Bool
+  beforeCauseDefinition : Bool
+  proofAdmissibilityUnderCanon1600Reviewed : Bool
+  judgeActedToPreventIntentionalProlongedUnnecessaryDelay : Bool
+  deriving DecidableEq, Repr
+
+def lateResponseScopeByCanon1593p1 (c : LateRespondentReviewByCanon1593p1) : Bool :=
+  (c.respondentSubsequentlyAppeared || c.respondentSubsequentlyResponded) && c.beforeCauseDefinition
+
+def lateRespondentConclusionsAvailableByCanon1593p1 (c : LateRespondentReviewByCanon1593p1) : Bool :=
+  lateResponseScopeByCanon1593p1 c
+
+def lateRespondentProofAvailableByCanon1593p1 (c : LateRespondentReviewByCanon1593p1) : Bool :=
+  lateResponseScopeByCanon1593p1 c && c.proofAdmissibilityUnderCanon1600Reviewed
+
+def lateRespondentDelayGuardCompliesByCanon1593p1 (c : LateRespondentReviewByCanon1593p1) : Prop :=
+  lateResponseScopeByCanon1593p1 c = true → c.judgeActedToPreventIntentionalProlongedUnnecessaryDelay = true
+
+theorem canon1593p1_late_response_preserves_conclusions_and_qualified_proof
+    (c : LateRespondentReviewByCanon1593p1) (scope : lateResponseScopeByCanon1593p1 c = true) :
+    lateRespondentConclusionsAvailableByCanon1593p1 c = true ∧
+    lateRespondentProofAvailableByCanon1593p1 c = c.proofAdmissibilityUnderCanon1600Reviewed := by
+  simp [lateRespondentConclusionsAvailableByCanon1593p1, lateRespondentProofAvailableByCanon1593p1, scope]
+
+
 end CanonLaw.BookVII.ProceduralRules
