@@ -1,0 +1,37 @@
+[
+  {
+    "file": "followup-matrimony-initial-parser-error.log",
+    "original_sha256": "3f6b3bfaae44b6d0af64c494929ea9de9a06cb0490020cf668397e2e028da408",
+    "utf8_lf_sha256": "2774c250b143e739bf60c41952a075ca47995a2bdf5766f2999c2837978084a9"
+  },
+  {
+    "file": "followup-matrimony-build.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utf8_lf_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "followup-bookiv-build.log",
+    "original_sha256": "dfb0fc622beff8a3fcbf3cf2ed6c0e1a0d953be9858d045760a79a7a9b3b9548",
+    "utf8_lf_sha256": "79ab11ce3500292a7e0dac5028463aa212b23992450673190cb36557e4d91233"
+  },
+  {
+    "file": "followup-stage5-build.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utf8_lf_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "followup-regression.log",
+    "original_sha256": "36fb2f6bb3650132b340ae2c04c9922a0673ff5553f312da27278ee3d977e159",
+    "utf8_lf_sha256": "67d33a177148e38436c5177b9a02a33fcdfffa765501f65d82532c75cada49fb"
+  },
+  {
+    "file": "followup-proof-inspection.log",
+    "original_sha256": "f6aa33e4800859795837736e7799fc4d5f068141b42151c4187d35dc5692d73b",
+    "utf8_lf_sha256": "35cccdcecb4cb97b430c947612f9d9935ac3efd269873df1d35666f1acba5bb2"
+  },
+  {
+    "file": "followup-existing-semantic-fixture.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utf8_lf_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -2617,7 +2617,12 @@ theorem canon1068_qualified_affirmation_without_sufficiency_fails
     (qualified : QualifiedMarriageAffirmationByCanon1068 m)
     (missing : Not m.affirmationSufficesAsEvidenceUnderCanon1068) :
     Not (DeathDangerMarriageProofByCanon1068 m) :=
-  fun h => missing (h qualified)
+  fun h => missing (h.mpr qualified)
+
+theorem canon1068_contrary_indications_exclude_source_specific_sufficiency
+    (m : DeathDangerMarriageProofCase) (h : DeathDangerMarriageProofByCanon1068 m)
+    (contrary : m.contraryIndicationsExist) : Not m.affirmationSufficesAsEvidenceUnderCanon1068 :=
+  fun sufficient => (h.mp sufficient).2.2.1 contrary
 
 theorem canon1069_known_impediment_without_report_fails
     (m : MarriageImpedimentReportingCase)
@@ -2729,7 +2734,7 @@ theorem canon1078p1_reserved_impediment_blocks_ordinary_dispensation
     (m : MarriageImpedimentDispensationCase) (rule : OrdinaryDispensationScopeByCanon1078p1 m)
     (reserved : ReservedMarriageImpedimentsByCanon1078p2 m) :
     Not m.ordinaryHasDispensingFacultyUnderCanon1078p1 :=
-  fun faculty => ((rule.1.mp faculty).2.2.2.1) reserved
+  fun faculty => ((rule.mp faculty).2.2.2.1) reserved
 
 theorem canon1078p2i1_missing_reserved_order_or_vow_route_fails
     (m : MarriageImpedimentDispensationCase)
@@ -2812,18 +2817,18 @@ theorem canon1081_missing_dispensation_report_blocks_record
 
 theorem canon1082_internal_dispensation_without_secret_register_fails
     (m : InternalMarriageDispensationRecordCase)
-    (scope : m.dispensationActuallyGrantedFromOccultImpediment ∧
-      m.forumIsNonsacramentalInternalForum ∧ Not m.penitentiaryRescriptProvidesOtherwise)
+    (scope : m.dispensationActuallyGrantedFromOccultImpediment ∧ m.forumIsNonsacramentalInternalForum)
+    (noRegisterOverride : Not m.penitentiaryRescriptOverridesSecretRegisterRequirement)
     (missing : Not m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive) :
     Not (InternalForumDispensationRecordByCanon1082 m) :=
-  fun h => missing (h scope).1
+  fun rule => missing ((rule scope).1 noRegisterOverride)
 
 theorem canon1083p1_underage_male_party_fails_marriage_age_rule
     (m : MarriageAgeRuleCase) (rule : MarriageAgeByCanon1083p1 m)
     (underAge : Not (m.malePartyCompletedAge >= 16))
-    (noDispensation : Not m.lawfulApplicableDispensationFromAgeImpediment) :
+    (noDispensation : Not m.lawfulApplicableDispensationFromMalePartyAgeImpediment) :
     Not m.ageRuleAllowsValidContracting :=
-  fun allowed => (rule allowed).elim (fun ages => underAge ages.1) noDispensation
+  fun allowed => (rule allowed).1.elim underAge noDispensation
 
 theorem canon1083p2_higher_conference_age_without_requirement_fails
     (m : ConferenceMarriageAgeRuleCase) (rule : HigherMarriageAgeByCanon1083p2 m)
@@ -4533,7 +4538,7 @@ theorem canon1080p1_qualified_prepared_danger_case_has_emergency_faculty
 
 theorem canon1080p2_convalidation_danger_without_emergency_power_fails
     (m : ImmediateMarriageDispensationCase)
-    (qualified : m.delayRisksProbableGraveEvil ∧ m.noTimeForRecourseToApostolicSeeOrLocalOrdinary ∧
+    (qualified : m.delayRisksProbableGraveEvil ∧ NoTimelyCompetentRecourseByCanon1080p2 m ∧
       CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m)
     (missing : Not m.convalidationDispensationFacultyUnderCanon1080p2) :
     Not (MarriageConvalidationDispensationByCanon1080p2 m) :=

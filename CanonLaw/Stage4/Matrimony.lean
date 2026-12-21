@@ -572,7 +572,7 @@ def QualifiedMarriageAffirmationByCanon1068 (m : DeathDangerMarriageProofCase) :
 /-- The qualifying affirmation suffices as evidence; the conditions do
 not require the parties to make the affirmation. -/
 def DeathDangerMarriageProofByCanon1068 (m : DeathDangerMarriageProofCase) : Prop :=
-  QualifiedMarriageAffirmationByCanon1068 m → m.affirmationSufficesAsEvidenceUnderCanon1068
+  m.affirmationSufficesAsEvidenceUnderCanon1068 ↔ QualifiedMarriageAffirmationByCanon1068 m
 
 inductive ImpedimentDisclosureRecipient where
   | pastor
@@ -781,12 +781,21 @@ def ReservedMarriageImpedimentsByCanon1078p2 (m : MarriageImpedimentDispensation
 def ConsanguinityExcludedFromDispensationByCanon1078p3 (m : MarriageImpedimentDispensationCase) : Prop :=
   m.consanguinityDirectLine ∨ m.consanguinityCollateralSecondDegree
 
+/-- Canon 1078 section 1 identifies the ordinary's dispensation faculty for
+this subject and impediment. Liceity, validity and actual exercise of an
+individual grant have other applicable requirements, including canon 90. -/
 def OrdinaryDispensationScopeByCanon1078p1 (m : MarriageImpedimentDispensationCase) : Prop :=
-  (m.ordinaryHasDispensingFacultyUnderCanon1078p1 ↔
+  m.ordinaryHasDispensingFacultyUnderCanon1078p1 ↔
     m.actorIsLocalOrdinary ∧ (m.partyIsOwnSubjectWhereverResiding ∨ m.partyActuallyPresentInOwnTerritory) ∧
       m.impedimentOfEcclesiasticalLaw ∧ Not (ReservedMarriageImpedimentsByCanon1078p2 m) ∧
-      Not (ConsanguinityExcludedFromDispensationByCanon1078p3 m)) ∧
-  (m.ordinaryHasDispensingFacultyUnderCanon1078p1 → m.actorMayLawfullyGrantDispensationFromThisImpediment)
+      Not (ConsanguinityExcludedFromDispensationByCanon1078p3 m)
+
+theorem canon1078p1_faculty_scope_independent_of_actual_or_lawful_grant
+    (m : MarriageImpedimentDispensationCase) (lawful actual : Prop) :
+    OrdinaryDispensationScopeByCanon1078p1
+      { m with
+        actorMayLawfullyGrantDispensationFromThisImpediment := lawful
+        dispensationActuallyGranted := actual } ↔ OrdinaryDispensationScopeByCanon1078p1 m := Iff.rfl
 
 theorem canon1078p2_reserved_impediment_is_one_of_the_listed_classes
     (m : MarriageImpedimentDispensationCase) (reserved : ReservedMarriageImpedimentsByCanon1078p2 m) :
@@ -925,7 +934,9 @@ structure ImmediateMarriageDispensationCase where
   actorIsConfessor : Prop
   prescribedCanon1079p2ConditionsForThisActorInCanon1080CaseObserved : Prop
   prescribedCanon1079p3ConditionsForThisConfessorInCanon1080CaseObserved : Prop
-  noTimeForRecourseToApostolicSeeOrLocalOrdinary : Prop
+  noTimeForRecourseToApostolicSee : Prop
+  localOrdinaryCompetentToDispenseThisImpediment : Prop
+  noTimeForRecourseToLocalOrdinary : Prop
   immediateMarriageDispensationFacultyUnderCanon1080p1 : Prop
   convalidationDispensationFacultyUnderCanon1080p2 : Prop
   dispensationActuallyGranted : Prop
@@ -956,14 +967,20 @@ def ImmediateMarriageDispensationByCanon1080p1 (m : ImmediateMarriageDispensatio
       m.cannotObtainDispensationFromCompetentAuthorityInTime ∧
       CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m
 
+/-- A timely recourse opportunity to a local Ordinary who lacks competence
+for the identified impediment does not supply a competent alternative. -/
+def NoTimelyCompetentRecourseByCanon1080p2 (m : ImmediateMarriageDispensationCase) : Prop :=
+  m.noTimeForRecourseToApostolicSee ∧
+    (m.localOrdinaryCompetentToDispenseThisImpediment → m.noTimeForRecourseToLocalOrdinary)
+
 def MarriageConvalidationDispensationByCanon1080p2 (m : ImmediateMarriageDispensationCase) : Prop :=
   m.convalidationDispensationFacultyUnderCanon1080p2 ↔
-    m.delayRisksProbableGraveEvil ∧ m.noTimeForRecourseToApostolicSeeOrLocalOrdinary ∧
+    m.delayRisksProbableGraveEvil ∧ NoTimelyCompetentRecourseByCanon1080p2 m ∧
       CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m
 
 theorem canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty
     (m : ImmediateMarriageDispensationCase) (rule : MarriageConvalidationDispensationByCanon1080p2 m)
-    (qualified : m.delayRisksProbableGraveEvil ∧ m.noTimeForRecourseToApostolicSeeOrLocalOrdinary ∧
+    (qualified : m.delayRisksProbableGraveEvil ∧ NoTimelyCompetentRecourseByCanon1080p2 m ∧
       CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m) :
     m.convalidationDispensationFacultyUnderCanon1080p2 := rule.mpr qualified
 
@@ -987,22 +1004,27 @@ def DispensationRecordByCanon1081 (m : ExternalMarriageDispensationRecordCase) :
 structure InternalMarriageDispensationRecordCase where
   dispensationActuallyGrantedFromOccultImpediment : Prop
   forumIsNonsacramentalInternalForum : Prop
-  penitentiaryRescriptProvidesOtherwise : Prop
+  penitentiaryRescriptOverridesSecretRegisterRequirement : Prop
+  penitentiaryRescriptOverridesNoFurtherExternalDispensationEffect : Prop
   dispensationMustBeRecordedInBookKeptInSecretCuriaArchive : Prop
   formerlyOccultImpedimentLaterBecomesPublic : Prop
   furtherExternalForumDispensationNeededForThatSameImpediment : Prop
 
+/-- An applicable Penitentiary rescript can provide otherwise to its reviewed
+scope. A rescript overriding one default effect does not erase the other. -/
 def InternalForumDispensationRecordByCanon1082 (m : InternalMarriageDispensationRecordCase) : Prop :=
-  m.dispensationActuallyGrantedFromOccultImpediment ∧ m.forumIsNonsacramentalInternalForum ∧
-    Not m.penitentiaryRescriptProvidesOtherwise →
-      m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive ∧
-      (m.formerlyOccultImpedimentLaterBecomesPublic →
-        Not m.furtherExternalForumDispensationNeededForThatSameImpediment)
+  m.dispensationActuallyGrantedFromOccultImpediment ∧ m.forumIsNonsacramentalInternalForum →
+    (Not m.penitentiaryRescriptOverridesSecretRegisterRequirement →
+      m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive) ∧
+    (Not m.penitentiaryRescriptOverridesNoFurtherExternalDispensationEffect ∧
+      m.formerlyOccultImpedimentLaterBecomesPublic →
+      Not m.furtherExternalForumDispensationNeededForThatSameImpediment)
 
 structure MarriageAgeRuleCase where
   malePartyCompletedAge : Nat
   femalePartyCompletedAge : Nat
-  lawfulApplicableDispensationFromAgeImpediment : Prop
+  lawfulApplicableDispensationFromMalePartyAgeImpediment : Prop
+  lawfulApplicableDispensationFromFemalePartyAgeImpediment : Prop
   ageRuleAllowsValidContracting : Prop
 
 def MarriageAgeThresholdMetByCanon1083p1 (m : MarriageAgeRuleCase) : Prop :=
@@ -1013,7 +1035,8 @@ impediment is concerned, subject to an independently established applicable
 dispensation. No sufficient condition for marriage validity is asserted. -/
 def MarriageAgeByCanon1083p1 (m : MarriageAgeRuleCase) : Prop :=
   m.ageRuleAllowsValidContracting →
-    MarriageAgeThresholdMetByCanon1083p1 m ∨ m.lawfulApplicableDispensationFromAgeImpediment
+    (m.malePartyCompletedAge >= 16 ∨ m.lawfulApplicableDispensationFromMalePartyAgeImpediment) ∧
+    (m.femalePartyCompletedAge >= 14 ∨ m.lawfulApplicableDispensationFromFemalePartyAgeImpediment)
 
 structure ConferenceMarriageAgeRuleCase where
   authorityIsCompetentEpiscopalConference : Prop
@@ -1602,7 +1625,7 @@ theorem canon1077p2_only_supreme_authority_can_add_diriment_clause
 theorem canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments
     (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
     (faculty : m.ordinaryHasDispensingFacultyUnderCanon1078p1) :
-    Not (ReservedMarriageImpedimentsByCanon1078p2 m) := ((h.1.mp faculty).2.2.2).1
+    Not (ReservedMarriageImpedimentsByCanon1078p2 m) := ((h.mp faculty).2.2.2).1
 
 theorem canon1078p2i1_orders_and_pontifical_vows_are_reserved
     (m : MarriageImpedimentDispensationCase) (h : ReservedImpedimentByCanon1078p2i1 m) :
@@ -1628,17 +1651,27 @@ theorem canon1082_nonsacramental_internal_dispensation_requires_secret_register
     (m : InternalMarriageDispensationRecordCase) (h : InternalForumDispensationRecordByCanon1082 m)
     (dispensation : m.dispensationActuallyGrantedFromOccultImpediment)
     (forum : m.forumIsNonsacramentalInternalForum)
-    (noRescript : Not m.penitentiaryRescriptProvidesOtherwise) :
-    m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive ∧
-      (m.formerlyOccultImpedimentLaterBecomesPublic →
-        Not m.furtherExternalForumDispensationNeededForThatSameImpediment) :=
-  h ⟨dispensation, forum, noRescript⟩
+    (noRegisterOverride : Not m.penitentiaryRescriptOverridesSecretRegisterRequirement) :
+    m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive :=
+  (h (And.intro dispensation forum)).1 noRegisterOverride
+
+theorem canon1082_later_publicity_needs_no_additional_external_grant_absent_applicable_override
+    (m : InternalMarriageDispensationRecordCase) (h : InternalForumDispensationRecordByCanon1082 m)
+    (dispensation : m.dispensationActuallyGrantedFromOccultImpediment)
+    (forum : m.forumIsNonsacramentalInternalForum)
+    (noExternalOverride : Not m.penitentiaryRescriptOverridesNoFurtherExternalDispensationEffect)
+    (publicLater : m.formerlyOccultImpedimentLaterBecomesPublic) :
+    Not m.furtherExternalForumDispensationNeededForThatSameImpediment :=
+  (h (And.intro dispensation forum)).2 (And.intro noExternalOverride publicLater)
 
 theorem canon1083p1_minimum_age_thresholds_are_separate_by_sex
     (m : MarriageAgeRuleCase) (h : MarriageAgeByCanon1083p1 m)
     (allowed : m.ageRuleAllowsValidContracting)
-    (noDispensation : Not m.lawfulApplicableDispensationFromAgeImpediment) :
-    MarriageAgeThresholdMetByCanon1083p1 m := (h allowed).elim id (fun dispensation => False.elim (noDispensation dispensation))
+    (noMaleDispensation : Not m.lawfulApplicableDispensationFromMalePartyAgeImpediment)
+    (noFemaleDispensation : Not m.lawfulApplicableDispensationFromFemalePartyAgeImpediment) :
+    MarriageAgeThresholdMetByCanon1083p1 m :=
+  And.intro ((h allowed).1.elim id (fun dispensation => False.elim (noMaleDispensation dispensation)))
+    ((h allowed).2.elim id (fun dispensation => False.elim (noFemaleDispensation dispensation)))
 
 theorem canon1083p2_conference_higher_age_is_a_liceity_rule
     (m : ConferenceMarriageAgeRuleCase) (h : HigherMarriageAgeByCanon1083p2 m) :
@@ -1935,7 +1968,7 @@ theorem canon1067_conference_sets_marriage_investigation_procedure
 theorem canon1068_death_danger_uses_party_affirmation_when_other_proof_absent
     (m : DeathDangerMarriageProofCase) (h : DeathDangerMarriageProofByCanon1068 m)
     (qualified : QualifiedMarriageAffirmationByCanon1068 m) :
-    m.affirmationSufficesAsEvidenceUnderCanon1068 := h qualified
+    m.affirmationSufficesAsEvidenceUnderCanon1068 := h.mpr qualified
 
 theorem canon1069_faithful_owes_known_impediment_disclosure
     (m : MarriageImpedimentReportingCase) (h : ImpedimentReportingByCanon1069 m)

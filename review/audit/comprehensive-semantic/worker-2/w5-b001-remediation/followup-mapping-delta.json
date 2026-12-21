@@ -1,0 +1,229 @@
+{
+  "primary_credit": 0,
+  "base_owner_commit": "fe702a9f9f7faebb2957d8d8d81481b4d36ef713",
+  "mapping_deltas": [
+    {
+      "stable_id": "CIC:1068:main@archive-853b93dd0ad7",
+      "old_mapping": [
+        "CanonLaw.Stage4.Matrimony.DeathDangerMarriageProofCase",
+        "CanonLaw.Stage4.Matrimony.QualifiedMarriageAffirmationByCanon1068",
+        "CanonLaw.Stage4.Matrimony.DeathDangerMarriageProofByCanon1068",
+        "CanonLaw.Stage4.Matrimony.canon1068_death_danger_uses_party_affirmation_when_other_proof_absent",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1068_qualified_affirmation_without_sufficiency_fails"
+      ],
+      "proposed_mapping": [
+        "CanonLaw.Stage4.Matrimony.DeathDangerMarriageProofCase",
+        "CanonLaw.Stage4.Matrimony.QualifiedMarriageAffirmationByCanon1068",
+        "CanonLaw.Stage4.Matrimony.DeathDangerMarriageProofByCanon1068",
+        "CanonLaw.Stage4.Matrimony.canon1068_death_danger_uses_party_affirmation_when_other_proof_absent",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1068_qualified_affirmation_without_sufficiency_fails",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1068_contrary_indications_exclude_source_specific_sufficiency"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 76996,
+        "end": 77199,
+        "clause_text_sha256": "6be6e2358d2f9fa373fcb62fe84eb2b59849ccceae72a1c845ed49bbeb0245bc",
+        "containing_canon_span": {
+          "start": 76984,
+          "end": 77200
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 28103,
+        "end": 28357,
+        "clause_text_sha256": "354300f17c5bbd6b3512f8a2e708bae090c3b7a4fb1391be4ab2aad92e3b09d2",
+        "containing_canon_span": {
+          "start": 28093,
+          "end": 28358
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1078:p1@archive-853b93dd0ad7",
+      "old_mapping": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentDispensationCase",
+        "CanonLaw.Stage4.Matrimony.ReservedMarriageImpedimentsByCanon1078p2",
+        "CanonLaw.Stage4.Matrimony.ConsanguinityExcludedFromDispensationByCanon1078p3",
+        "CanonLaw.Stage4.Matrimony.OrdinaryDispensationScopeByCanon1078p1",
+        "CanonLaw.Stage4.Matrimony.canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1078p1_reserved_impediment_blocks_ordinary_dispensation"
+      ],
+      "proposed_mapping": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentDispensationCase",
+        "CanonLaw.Stage4.Matrimony.ReservedMarriageImpedimentsByCanon1078p2",
+        "CanonLaw.Stage4.Matrimony.ConsanguinityExcludedFromDispensationByCanon1078p3",
+        "CanonLaw.Stage4.Matrimony.OrdinaryDispensationScopeByCanon1078p1",
+        "CanonLaw.Stage4.Matrimony.canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments",
+        "CanonLaw.Stage4.Matrimony.canon1078p1_faculty_scope_independent_of_actual_or_lawful_grant",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1078p1_reserved_impediment_blocks_ordinary_dispensation"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79317,
+        "end": 79539,
+        "clause_text_sha256": "2cf419de774eb74c3a137c564059bd397a80f4a474b4f42550dcbdc44dcd85f8",
+        "containing_canon_span": {
+          "start": 79300,
+          "end": 79899
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 30737,
+        "end": 30958,
+        "clause_text_sha256": "7d6640d50f831b17a04e6d9a2f334e7aefde8c65bdeb42ef08c3139374fa0207",
+        "containing_canon_span": {
+          "start": 30723,
+          "end": 31355
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1080:p2@archive-853b93dd0ad7",
+      "old_mapping": [
+        "CanonLaw.Stage4.Matrimony.ImmediateMarriageDispensationCase",
+        "CanonLaw.Stage4.Matrimony.CompetentActorByCanon1080",
+        "CanonLaw.Stage4.Matrimony.DispensableImpedimentByCanon1080",
+        "CanonLaw.Stage4.Matrimony.MarriageConvalidationDispensationByCanon1080p2",
+        "CanonLaw.Stage4.Matrimony.canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1080p2_convalidation_danger_without_emergency_power_fails"
+      ],
+      "proposed_mapping": [
+        "CanonLaw.Stage4.Matrimony.ImmediateMarriageDispensationCase",
+        "CanonLaw.Stage4.Matrimony.CompetentActorByCanon1080",
+        "CanonLaw.Stage4.Matrimony.DispensableImpedimentByCanon1080",
+        "CanonLaw.Stage4.Matrimony.NoTimelyCompetentRecourseByCanon1080p2",
+        "CanonLaw.Stage4.Matrimony.MarriageConvalidationDispensationByCanon1080p2",
+        "CanonLaw.Stage4.Matrimony.canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1080p2_convalidation_danger_without_emergency_power_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 81285,
+        "end": 81501,
+        "clause_text_sha256": "547cb7c4d987678f6cddc7ecabe2e88e45332c91729baa172ef7d8d8b9cddcfa",
+        "containing_canon_span": {
+          "start": 80835,
+          "end": 81502
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 32838,
+        "end": 33077,
+        "clause_text_sha256": "6ae157c0a14efd130dd0abb378bc73f91a9ed9b20364097312b07a40832a7c66",
+        "containing_canon_span": {
+          "start": 32331,
+          "end": 33078
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1082:main@archive-853b93dd0ad7",
+      "old_mapping": [
+        "CanonLaw.Stage4.Matrimony.InternalMarriageDispensationRecordCase",
+        "CanonLaw.Stage4.Matrimony.InternalForumDispensationRecordByCanon1082",
+        "CanonLaw.Stage4.Matrimony.canon1082_nonsacramental_internal_dispensation_requires_secret_register",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1082_internal_dispensation_without_secret_register_fails"
+      ],
+      "proposed_mapping": [
+        "CanonLaw.Stage4.Matrimony.InternalMarriageDispensationRecordCase",
+        "CanonLaw.Stage4.Matrimony.InternalForumDispensationRecordByCanon1082",
+        "CanonLaw.Stage4.Matrimony.canon1082_nonsacramental_internal_dispensation_requires_secret_register",
+        "CanonLaw.Stage4.Matrimony.canon1082_later_publicity_needs_no_additional_external_grant_absent_applicable_override",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1082_internal_dispensation_without_secret_register_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 81715,
+        "end": 82012,
+        "clause_text_sha256": "4e612fe40f30219285799ea75e4280a55e83d5e83861fc3311480201b00393ce",
+        "containing_canon_span": {
+          "start": 81703,
+          "end": 82013
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 33306,
+        "end": 33640,
+        "clause_text_sha256": "f61997abdcf3a87bbe7015b135da916a9fead48c4059aff76c2499ab0d227389",
+        "containing_canon_span": {
+          "start": 33296,
+          "end": 33641
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1083:p1@archive-853b93dd0ad7",
+      "old_mapping": [
+        "CanonLaw.Stage4.Matrimony.MarriageAgeRuleCase",
+        "CanonLaw.Stage4.Matrimony.MarriageAgeThresholdMetByCanon1083p1",
+        "CanonLaw.Stage4.Matrimony.MarriageAgeByCanon1083p1",
+        "CanonLaw.Stage4.Matrimony.canon1083p1_minimum_age_thresholds_are_separate_by_sex",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1083p1_underage_male_party_fails_marriage_age_rule"
+      ],
+      "proposed_mapping": [
+        "CanonLaw.Stage4.Matrimony.MarriageAgeRuleCase",
+        "CanonLaw.Stage4.Matrimony.MarriageAgeThresholdMetByCanon1083p1",
+        "CanonLaw.Stage4.Matrimony.MarriageAgeByCanon1083p1",
+        "CanonLaw.Stage4.Matrimony.canon1083p1_minimum_age_thresholds_are_separate_by_sex",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1083p1_underage_male_party_fails_marriage_age_rule"
+      ],
+      "signature_changed": true,
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 82079,
+        "end": 82209,
+        "clause_text_sha256": "eb7b4b124cf266ea0be19512b1a5eea45545827a426593cded61b73aaa3eee29",
+        "containing_canon_span": {
+          "start": 82062,
+          "end": 82318
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 33698,
+        "end": 33853,
+        "clause_text_sha256": "21069095d6bbe1c62e9be56e38e1993964896538e026801a19e71b7ac3c438cf",
+        "containing_canon_span": {
+          "start": 33684,
+          "end": 33957
+        }
+      }
+    }
+  ],
+  "all_exact_mapped_probe_count": 172
+}

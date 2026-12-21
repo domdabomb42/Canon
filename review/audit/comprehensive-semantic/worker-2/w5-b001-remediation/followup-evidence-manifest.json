@@ -1,0 +1,85 @@
+{
+  "worker": 2,
+  "primary_credit": 0,
+  "prior_owner_remediation_commit": "fe702a9f9f7faebb2957d8d8d81481b4d36ef713",
+  "parent_commit": "55d779deb0e539d66f7bfac39f34d068766415f3",
+  "primary_checkpoint_unchanged": 417,
+  "artifacts": {
+    "CanonLaw/Stage4/BookIVSubstantive.lean": {
+      "committed_blob_sha256": "f25a7a57e1a6dc22a1c9319128bb798d0dc280a3ec068badc56dfe69cc9b96d0",
+      "bytes": 220146
+    },
+    "CanonLaw/Stage4/Matrimony.lean": {
+      "committed_blob_sha256": "f5c5bf70d6f4fb91c349cc8b840d2d6ca5c773dabcb82bdaac7cd5d4abe8b0db",
+      "bytes": 111354
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/c1078p1-c90-followup-source-evidence.json": {
+      "committed_blob_sha256": "a941aa661a3e8343d46a337f846f92383a0b6d58a939954f6f852e9b1ead9822",
+      "bytes": 3827
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-bookiv-build.log": {
+      "committed_blob_sha256": "79ab11ce3500292a7e0dac5028463aa212b23992450673190cb36557e4d91233",
+      "bytes": 3293
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-existing-semantic-fixture.log": {
+      "committed_blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-log-encoding.json": {
+      "committed_blob_sha256": "91eef71cd6b1a42c6bc3fca0bf0391f2e243b3537cb879a88f7f530ef0a06830",
+      "bytes": 1649
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-mapping-delta.json": {
+      "committed_blob_sha256": "c1195af3574ca1cb24821371ded389cc5fd303dfbcbbc6f71e92162e4e197b8f",
+      "bytes": 11980
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-matrimony-build.log": {
+      "committed_blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-matrimony-initial-parser-error.log": {
+      "committed_blob_sha256": "2774c250b143e739bf60c41952a075ca47995a2bdf5766f2999c2837978084a9",
+      "bytes": 82
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-private-coverage-check.json": {
+      "committed_blob_sha256": "0e6bc08668fd529ff2e154410879516d4362fb9dc4b35eaf68d51536ee2b9518",
+      "bytes": 16165
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-proof-inspection.lean": {
+      "committed_blob_sha256": "4807b2d9edb60b8af465f62ae7a90cdcc61e2784866226ac7fe041bfc69f423d",
+      "bytes": 15945
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-proof-inspection.log": {
+      "committed_blob_sha256": "35cccdcecb4cb97b430c947612f9d9935ac3efd269873df1d35666f1acba5bb2",
+      "bytes": 18917
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-regression.log": {
+      "committed_blob_sha256": "67d33a177148e38436c5177b9a02a33fcdfffa765501f65d82532c75cada49fb",
+      "bytes": 11878
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-remediation.jsonl": {
+      "committed_blob_sha256": "cf20c24c90af0c2eccfeb5d5391567f54c132f82c4899b262ffed0613f351028",
+      "bytes": 8712
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-stage5-build.log": {
+      "committed_blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/followup-verification-summary.json": {
+      "committed_blob_sha256": "a985c59d193a0f0942f1675486d2a4ad9a59e130a1683d2fc8efd2c9650695e9",
+      "bytes": 17940
+    },
+    "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/w5-followup-other-source-evidence.json": {
+      "committed_blob_sha256": "f750ba55aaaebb9b44cefb8c538b2aa773d032efba1888786f2a6535e6f30425",
+      "bytes": 13411
+    },
+    "tests/fixtures/comprehensive_semantic_worker_5_batch_001_remediation.lean": {
+      "committed_blob_sha256": "31c7898b3bd7be013c99f194c157e06b3efe2cdd620400becb337153af776d94",
+      "bytes": 65982
+    },
+    "tools/stage4_book4_coverage.py": {
+      "committed_blob_sha256": "ad527249df5922951a71d53b020a4e02b32a79f06e95c4aab9d6892b401817b5",
+      "bytes": 218951
+    }
+  }
+}

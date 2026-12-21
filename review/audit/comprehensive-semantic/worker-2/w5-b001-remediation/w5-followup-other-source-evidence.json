@@ -1,0 +1,193 @@
+{
+  "worker": 2,
+  "primary_credit": 0,
+  "source_clauses": [
+    {
+      "stable_id": "CIC:1068:main@archive-853b93dd0ad7",
+      "latin_text": "In periculo mortis, si aliae probationes haberi nequeant, sufficit, nisi contraria adsint indicia, affirmatio contrahentium, si casus ferat etiam iurata, se baptizatos esse et nullo detineri impedimento.",
+      "english_text": "In danger of death and if other proofs cannot be obtained, the aYrmation of the contracting parties, even sworn if the case warrants it, that they are baptized and are prevented by no impediment is sufficient unless there are indications to the contrary.",
+      "evidence": {
+        "source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+          "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "coordinate": "normalized_page_text",
+          "start": 76996,
+          "end": 77199,
+          "clause_text_sha256": "6be6e2358d2f9fa373fcb62fe84eb2b59849ccceae72a1c845ed49bbeb0245bc",
+          "containing_canon_span": {
+            "start": 76984,
+            "end": 77200
+          },
+          "exact_witness_text": "In periculo mortis, si aliae probationes haberi nequeant, sufficit, nisi contraria adsint indicia, affirmatio contrahentium, si casus ferat etiam iurata, se baptizatos esse et nullo detineri impedimento."
+        },
+        "translation_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+          "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "coordinate": "normalized_page_text",
+          "start": 28103,
+          "end": 28357,
+          "clause_text_sha256": "354300f17c5bbd6b3512f8a2e708bae090c3b7a4fb1391be4ab2aad92e3b09d2",
+          "containing_canon_span": {
+            "start": 28093,
+            "end": 28358
+          },
+          "exact_witness_text": "In danger of death and if other proofs cannot be obtained, the aYrmation of the contracting parties, even sworn if the case warrants it, that they are baptized and are prevented by no impediment is sufficient unless there are indications to the contrary."
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1080:p2@archive-853b93dd0ad7",
+      "latin_text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicum vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet.",
+      "english_text": "This power is valid even to convalidate a marriage if there is the same danger in delay and there is insufficient time to make recourse to the Apostolic See or to the local ordinary concerning impediments from which he is able to dispense.",
+      "evidence": {
+        "source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+          "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "coordinate": "normalized_page_text",
+          "start": 81285,
+          "end": 81501,
+          "clause_text_sha256": "547cb7c4d987678f6cddc7ecabe2e88e45332c91729baa172ef7d8d8b9cddcfa",
+          "containing_canon_span": {
+            "start": 80835,
+            "end": 81502
+          },
+          "exact_witness_text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicum vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+        },
+        "translation_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+          "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "coordinate": "normalized_page_text",
+          "start": 32838,
+          "end": 33077,
+          "clause_text_sha256": "6ae157c0a14efd130dd0abb378bc73f91a9ed9b20364097312b07a40832a7c66",
+          "containing_canon_span": {
+            "start": 32331,
+            "end": 33078
+          },
+          "exact_witness_text": "This power is valid even to convalidate a marriage if there is the same danger in delay and there is insufficient time to make recourse to the Apostolic See or to the local ordinary concerning impediments from which he is able to dispense."
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1082:main@archive-853b93dd0ad7",
+      "latin_text": "Nisi aliud ferat Paenitentiariae rescriptum, dispensatio in foro interno non sacramentali concessa super impedimento occulto, adnotetur in libro, qui in secreto curiae archivo asservandus est, nec alia dispensatio pro foro externo est necessaria, si postea occultum impedimentum publicum evaserit.",
+      "english_text": "Unless a rescript of the Penitentiary provides otherwise, a dispensation from an occult impediment granted in the non-sacramental internal forum is to be noted in a book which must be kept in the secret archive of the curia; no other dispensation for the external forum is necessary if afterwards the occult impediment becomes public.",
+      "evidence": {
+        "source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+          "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "coordinate": "normalized_page_text",
+          "start": 81715,
+          "end": 82012,
+          "clause_text_sha256": "4e612fe40f30219285799ea75e4280a55e83d5e83861fc3311480201b00393ce",
+          "containing_canon_span": {
+            "start": 81703,
+            "end": 82013
+          },
+          "exact_witness_text": "Nisi aliud ferat Paenitentiariae rescriptum, dispensatio in foro interno non sacramentali concessa super impedimento occulto, adnotetur in libro, qui in secreto curiae archivo asservandus est, nec alia dispensatio pro foro externo est necessaria, si postea occultum impedimentum publicum evaserit."
+        },
+        "translation_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+          "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "coordinate": "normalized_page_text",
+          "start": 33306,
+          "end": 33640,
+          "clause_text_sha256": "f61997abdcf3a87bbe7015b135da916a9fead48c4059aff76c2499ab0d227389",
+          "containing_canon_span": {
+            "start": 33296,
+            "end": 33641
+          },
+          "exact_witness_text": "Unless a rescript of the Penitentiary provides otherwise, a dispensation from an occult impediment granted in the non-sacramental internal forum is to be noted in a book which must be kept in the secret archive of the curia; no other dispensation for the external forum is necessary if afterwards the occult impediment becomes public."
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1083:p1@archive-853b93dd0ad7",
+      "latin_text": "Vir ante decimum sextum aetatis annum completum, mulier ante decimum quartum item completum, matrimonium valide inire non possunt.",
+      "english_text": "A man before he has completed his sixteenth year of age and a woman before she has completed her fourteenth year of age cannot enter into a valid marriage.",
+      "evidence": {
+        "source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+          "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "coordinate": "normalized_page_text",
+          "start": 82079,
+          "end": 82209,
+          "clause_text_sha256": "eb7b4b124cf266ea0be19512b1a5eea45545827a426593cded61b73aaa3eee29",
+          "containing_canon_span": {
+            "start": 82062,
+            "end": 82318
+          },
+          "exact_witness_text": "Vir ante decimum sextum aetatis annum completum, mulier ante decimum quartum item completum, matrimonium valide inire non possunt."
+        },
+        "translation_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+          "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "coordinate": "normalized_page_text",
+          "start": 33698,
+          "end": 33853,
+          "clause_text_sha256": "21069095d6bbe1c62e9be56e38e1993964896538e026801a19e71b7ac3c438cf",
+          "containing_canon_span": {
+            "start": 33684,
+            "end": 33957
+          },
+          "exact_witness_text": "A man before he has completed his sixteenth year of age and a woman before she has completed her fourteenth year of age cannot enter into a valid marriage."
+        }
+      }
+    }
+  ],
+  "c1080p2_controlling_composite_proposal": {
+    "id": "WEB-1080-P2",
+    "canon": "1080",
+    "provision": "p2",
+    "language": "latin",
+    "observed": "Sedem Apostolicum vel",
+    "editorial_reading": "Sedem Apostolicam vel",
+    "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "controlling_witness_location": "printed p.190 (PDF zero-based 220), official 22 September 1983 erratum printed p.324 (PDF zero-based 354)",
+    "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "status": "proposed_vatican_aas_ocr_original_and_official_erratum_composite_agent_collated_raw_html_preserved",
+    "review_limit": "Rendered original clause has Apostolicam, vel; official printed erratum removes comma and preserves Apostolicam; frozen archive Apostolicum vel differs. Preserve exact archived text and stable identity. Source-relative wording correction; no change of legal scope and no effective-date certification. Coordinator independent registration pending.",
+    "controlling_witness_latin_text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet.",
+    "controlling_witness_coordinates": {
+      "coordinate": "official_erratum_composite",
+      "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "clause_text_sha256": "814b318626e01a98c88aa1413aab9fdc39dac8846c6a9e3856bf74c64ef03248",
+      "replacement_from": "Apostolicam, vel",
+      "replacement_to": "Apostolicam vel",
+      "slices": [
+        {
+          "role": "original_clause",
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 220,
+          "page_text_sha256": "e40d47c3e3a3ba1387b09bf4ddb7588c4493c54e8e3ce5054e0291c923ee14a8",
+          "start": 1723,
+          "end": 1940,
+          "clause_text_sha256": "f8bc4517f1958e7113d2ef384574570b59e083ac12a4dc60c2c6b64a5079d94f",
+          "text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam, vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+        },
+        {
+          "role": "published_erratum",
+          "coordinate": "raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 354,
+          "page_text_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+          "start": 479,
+          "end": 527,
+          "clause_text_sha256": "9e92c9dcf8810d71a95b9624f3863ddeb0499c1c865eb5cf9c746f23eebffa25",
+          "text": "1080,   2             ))    Apostolicam   vel  »"
+        }
+      ]
+    }
+  },
+  "scope": "Exact source-relative conditional scope refinements following independent review. c1068 sufficient route subject to absence of contrary indications, not general proof admissibility; c1080p2 time for recourse to authority competent for same impediment; c1082 exception applied only to independently reviewed relevant rescript scope; c1083p1 each party statutory age threshold separately qualified by applicable valid dispensation. No law-in-force conclusion."
+}

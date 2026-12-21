@@ -1,0 +1,55 @@
+{
+  "worker": 2,
+  "primary_credit": 0,
+  "prior_owner_commit": "fe702a9f9f7faebb2957d8d8d81481b4d36ef713",
+  "scope": "c1078 p1 faculty authority and exception scope only; c90 p1 insufficient cause illicitness (and invalidity in appropriate issuer case), c90 p2 adjudicated doubt cause-specific route, unknown separately. No independent exercise validity/liceity or law-in-force claims.",
+  "clause_witnesses": [
+    {
+      "stable_id": "CIC:90:p1@reconciled",
+      "latin_text": "A lege ecclesiastica ne dispensetur sine iusta et rationabili causa, habita ratione adiunctorum casus et gravitatis legis a qua dispensatur; alias dispensatio illicita est, nisi ab ipso legislatore eiusve superiore data sit, etiam invalida.",
+      "english_text": "One is not to be dispensed from an ecclesiastical law without a just and reasonable cause, after taking into account the circumstances of the case and the gravity of the law from which dispensation is given; otherwise the dispensation is illicit and, unless it is given by the legislator himself or his superior, also invalid.",
+      "evidence": {}
+    },
+    {
+      "stable_id": "CIC:90:p2@reconciled",
+      "latin_text": "Dispensatio in dubio de sufficientia causae valide et licite conceditur.",
+      "english_text": "In a case of doubt concerning the sufficiency of the cause, a dispensation is granted validly and licitly.",
+      "evidence": {}
+    },
+    {
+      "stable_id": "CIC:1078:p1@archive-853b93dd0ad7",
+      "latin_text": "Ordinarius loci proprios subditos ubique commorantes et omnes in proprio territorio actu degentes ab omnibus impedimentis iuris ecclesiastici dispensare potest, exceptis iis, quorum dispensatio Sedi Apostolicae reservatur.",
+      "english_text": "The local ordinary can dispense his own subjects residing anywhere and all actually present in his own territory from all impediments of ecclesiastical law except those whose dispensation is reserved to the Apostolic See.",
+      "evidence": {
+        "source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+          "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "coordinate": "normalized_page_text",
+          "start": 79317,
+          "end": 79539,
+          "clause_text_sha256": "2cf419de774eb74c3a137c564059bd397a80f4a474b4f42550dcbdc44dcd85f8",
+          "containing_canon_span": {
+            "start": 79300,
+            "end": 79899
+          },
+          "exact_witness_text": "Ordinarius loci proprios subditos ubique commorantes et omnes in proprio territorio actu degentes ab omnibus impedimentis iuris ecclesiastici dispensare potest, exceptis iis, quorum dispensatio Sedi Apostolicae reservatur."
+        },
+        "translation_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+          "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+          "coordinate": "normalized_page_text",
+          "start": 30737,
+          "end": 30958,
+          "clause_text_sha256": "7d6640d50f831b17a04e6d9a2f334e7aefde8c65bdeb42ef08c3139374fa0207",
+          "containing_canon_span": {
+            "start": 30723,
+            "end": 31355
+          },
+          "exact_witness_text": "The local ordinary can dispense his own subjects residing anywhere and all actually present in his own territory from all impediments of ecclesiastical law except those whose dispensation is reserved to the Apostolic See."
+        }
+      }
+    }
+  ]
+}

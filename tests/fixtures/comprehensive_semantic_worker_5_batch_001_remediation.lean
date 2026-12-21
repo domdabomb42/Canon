@@ -1,9 +1,10 @@
 import CanonLaw.Stage4.Matrimony
+import CanonLaw.Stage4.DispensationCause
 import CanonLaw.Stage4.BookIVSubstantive
 import CanonLaw.Stage5.BooksIVVIIApplicability
 
 open CanonLaw.Stage4.Matrimony
-open CanonLaw.Stage4.BookIVSubstantive
+open CanonLaw.Stage4.BookIVSubstantive CanonLaw.Stage4.DispensationCause
 
 -- c.1064: same pastoral assistance, local ordinary, conditional consultation.
 example (m : MarriageAssistanceOrganizationCase) (h : OrganizedMarriageAssistanceByCanon1064 m)
@@ -103,7 +104,7 @@ example : InvestigationProcedureByCanon1067
 -- c.1068: actual qualifying affirmation is sufficient evidence; not a duty to affirm.
 example (m : DeathDangerMarriageProofCase) (h : DeathDangerMarriageProofByCanon1068 m)
     (qualified : QualifiedMarriageAffirmationByCanon1068 m) :
-    m.affirmationSufficesAsEvidenceUnderCanon1068 := h qualified
+    m.affirmationSufficesAsEvidenceUnderCanon1068 := h.mpr qualified
 
 example (m : DeathDangerMarriageProofCase) (qualified : QualifiedMarriageAffirmationByCanon1068 m)
     (missing : ¬ m.affirmationSufficesAsEvidenceUnderCanon1068) :
@@ -120,6 +121,26 @@ example : DeathDangerMarriageProofByCanon1068
       contractingPartiesAffirmTheyAreBaptized := False, contractingPartiesAffirmTheyAreFreeOfImpediment := False,
       circumstancesWarrantSwornAffirmation := False, affirmationSworn := False,
       affirmationSufficesAsEvidenceUnderCanon1068 := False } := by
+  simp [DeathDangerMarriageProofByCanon1068, QualifiedMarriageAffirmationByCanon1068]
+
+example (m : DeathDangerMarriageProofCase) (h : DeathDangerMarriageProofByCanon1068 m)
+    (contrary : m.contraryIndicationsExist) : Not m.affirmationSufficesAsEvidenceUnderCanon1068 :=
+  canon1068_contrary_indications_exclude_source_specific_sufficiency m h contrary
+
+-- Even with qualified affirmation facts except a contrary indication, the
+-- c.1068 evidence route cannot be certified as sufficient.
+example : Not (DeathDangerMarriageProofByCanon1068
+    { deathDanger := True, otherProofsCannotBeObtained := True, contraryIndicationsExist := True,
+      contractingPartiesAffirmTheyAreBaptized := True, contractingPartiesAffirmTheyAreFreeOfImpediment := True,
+      circumstancesWarrantSwornAffirmation := True, affirmationSworn := True,
+      affirmationSufficesAsEvidenceUnderCanon1068 := True }) := by
+  simp [DeathDangerMarriageProofByCanon1068, QualifiedMarriageAffirmationByCanon1068]
+
+example : DeathDangerMarriageProofByCanon1068
+    { deathDanger := True, otherProofsCannotBeObtained := True, contraryIndicationsExist := False,
+      contractingPartiesAffirmTheyAreBaptized := True, contractingPartiesAffirmTheyAreFreeOfImpediment := True,
+      circumstancesWarrantSwornAffirmation := False, affirmationSworn := False,
+      affirmationSufficesAsEvidenceUnderCanon1068 := True } := by
   simp [DeathDangerMarriageProofByCanon1068, QualifiedMarriageAffirmationByCanon1068]
 
 -- c.1069: duty to disclose known impediment to either specified recipient before celebration.
@@ -396,33 +417,67 @@ example (m : MarriageImpedimentAuthorityCase) (actor : m.authority)
     (grant : m.canAddDirimentClauseToMarriageProhibition actor) :
     ¬ DirimentClauseAuthorityByCanon1077p2 m := fun h => notSupreme ((h actor).mp grant)
 
--- c.1078 p1: faculty is tied to the source-named people and impediment class.
+-- c.1078 p1: the faculty scope, independent of cause-specific and other exercise requirements.
 example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
     (actor : m.actorIsLocalOrdinary) (ownSubject : m.partyIsOwnSubjectWhereverResiding)
     (ecclesiastical : m.impedimentOfEcclesiasticalLaw)
-    (notReserved : ¬ ReservedMarriageImpedimentsByCanon1078p2 m)
-    (dispensable : ¬ ConsanguinityExcludedFromDispensationByCanon1078p3 m) :
-    m.ordinaryHasDispensingFacultyUnderCanon1078p1 ∧ m.actorMayLawfullyGrantDispensationFromThisImpediment :=
-  let faculty := h.1.mpr ⟨actor, Or.inl ownSubject, ecclesiastical, notReserved, dispensable⟩
-  ⟨faculty, h.2 faculty⟩
+    (notReserved : Not (ReservedMarriageImpedimentsByCanon1078p2 m))
+    (dispensable : Not (ConsanguinityExcludedFromDispensationByCanon1078p3 m)) :
+    m.ordinaryHasDispensingFacultyUnderCanon1078p1 :=
+  h.mpr (And.intro actor (And.intro (Or.inl ownSubject) (And.intro ecclesiastical (And.intro notReserved dispensable))))
 
 example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
     (actor : m.actorIsLocalOrdinary) (present : m.partyActuallyPresentInOwnTerritory)
     (ecclesiastical : m.impedimentOfEcclesiasticalLaw)
-    (notReserved : ¬ ReservedMarriageImpedimentsByCanon1078p2 m)
-    (dispensable : ¬ ConsanguinityExcludedFromDispensationByCanon1078p3 m) :
+    (notReserved : Not (ReservedMarriageImpedimentsByCanon1078p2 m))
+    (dispensable : Not (ConsanguinityExcludedFromDispensationByCanon1078p3 m)) :
     m.ordinaryHasDispensingFacultyUnderCanon1078p1 :=
-  h.1.mpr ⟨actor, Or.inr present, ecclesiastical, notReserved, dispensable⟩
+  h.mpr (And.intro actor (And.intro (Or.inr present) (And.intro ecclesiastical (And.intro notReserved dispensable))))
 
 example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
-    (notSubject : ¬ m.partyIsOwnSubjectWhereverResiding) (notPresent : ¬ m.partyActuallyPresentInOwnTerritory) :
-    ¬ m.ordinaryHasDispensingFacultyUnderCanon1078p1 :=
-  fun faculty => (h.1.mp faculty).2.1.elim notSubject notPresent
+    (notSubject : Not m.partyIsOwnSubjectWhereverResiding) (notPresent : Not m.partyActuallyPresentInOwnTerritory) :
+    Not m.ordinaryHasDispensingFacultyUnderCanon1078p1 :=
+  fun faculty => (h.mp faculty).2.1.elim notSubject notPresent
 
 example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
     (reserved : ReservedMarriageImpedimentsByCanon1078p2 m) :
-    ¬ m.ordinaryHasDispensingFacultyUnderCanon1078p1 :=
+    Not m.ordinaryHasDispensingFacultyUnderCanon1078p1 :=
   canon1078p1_reserved_impediment_blocks_ordinary_dispensation m h reserved
+
+-- The same faculty classification persists if an actual grant is illicit.
+example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m) :
+    OrdinaryDispensationScopeByCanon1078p1
+      { m with
+        actorMayLawfullyGrantDispensationFromThisImpediment := False
+        dispensationActuallyGranted := True } :=
+  (canon1078p1_faculty_scope_independent_of_actual_or_lawful_grant m False True).mpr h
+
+-- The c.90 facts refer to the separately reviewed grant; the local c.1078
+-- faculty scope does not certify its exercise or same-act legal applicability.
+example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
+    (faculty : m.ordinaryHasDispensingFacultyUnderCanon1078p1) (c : CauseCase)
+    (sufficient : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .sufficient) :
+    And m.ordinaryHasDispensingFacultyUnderCanon1078p1 (JustReasonableCauseAssessed c) :=
+  And.intro (h.mpr (h.mp faculty)) (sufficient_status_in_coherent_assessment_includes_context c sufficient)
+
+example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
+    (faculty : m.ordinaryHasDispensingFacultyUnderCanon1078p1) (c : CauseCase)
+    (insufficient : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .insufficient) :
+    And m.ordinaryHasDispensingFacultyUnderCanon1078p1 (IllicitForInsufficientCauseByCanon90p1 c) :=
+  And.intro (h.mpr (h.mp faculty)) (.insufficient insufficient)
+
+example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
+    (faculty : m.ordinaryHasDispensingFacultyUnderCanon1078p1) (c : CauseCase)
+    (doubt : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .doubtOfSufficiency) :
+    And m.ordinaryHasDispensingFacultyUnderCanon1078p1 (ValidAndLicitUnderDoubtByCanon90p2 c) :=
+  And.intro (h.mpr (h.mp faculty)) (adjudicated_doubt_gives_valid_and_licit_canon90_route c doubt)
+
+example (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
+    (faculty : m.ordinaryHasDispensingFacultyUnderCanon1078p1) (c : CauseCase)
+    (unknown : c.assessment c.matter.proposedAct.identity c.matter.proposedAct.issuedAt = .unknown) :
+    And m.ordinaryHasDispensingFacultyUnderCanon1078p1
+      (And (Not (IllicitForInsufficientCauseByCanon90p1 c)) (Not (ValidAndLicitUnderDoubtByCanon90p2 c))) :=
+  And.intro (h.mpr (h.mp faculty)) (unknown_cause_does_not_create_insufficient_cause_finding c unknown)
 
 -- c.1078 p2 and its two items: this same reservation excludes ordinary competence.
 example (m : MarriageImpedimentDispensationCase)
@@ -582,7 +637,7 @@ example (m : ImmediateMarriageDispensationCase) (h : ImmediateMarriageDispensati
 -- c.1080 p2: convalidation has same scope but different triggering facts.
 example (m : ImmediateMarriageDispensationCase) (h : MarriageConvalidationDispensationByCanon1080p2 m)
     (danger : m.delayRisksProbableGraveEvil)
-    (recourseUnavailable : m.noTimeForRecourseToApostolicSeeOrLocalOrdinary)
+    (recourseUnavailable : NoTimelyCompetentRecourseByCanon1080p2 m)
     (actor : CompetentActorByCanon1080 m) (dispensable : DispensableImpedimentByCanon1080 m)
     (_notPrepared : ¬ m.impedimentDiscoveredWhenAllPreparedForWedding) :
     m.convalidationDispensationFacultyUnderCanon1080p2 := h.mpr ⟨danger, recourseUnavailable, actor, dispensable⟩
@@ -593,9 +648,30 @@ example (m : ImmediateMarriageDispensationCase) (h : MarriageConvalidationDispen
   fun faculty => (h.mp faculty).2.2.2.2.1 reserved
 
 example (m : ImmediateMarriageDispensationCase) (h : MarriageConvalidationDispensationByCanon1080p2 m)
-    (timely : ¬ m.noTimeForRecourseToApostolicSeeOrLocalOrdinary) :
+    (timely : ¬ NoTimelyCompetentRecourseByCanon1080p2 m) :
     ¬ m.convalidationDispensationFacultyUnderCanon1080p2 :=
   fun faculty => timely (h.mp faculty).2.1
+
+-- Recourse to a local Ordinary without competence for the same impediment
+-- is not an available competent route, but a timely competent route blocks it.
+example (m : ImmediateMarriageDispensationCase)
+    (noSeeRecourse : m.noTimeForRecourseToApostolicSee)
+    (ordinaryNotCompetent : Not m.localOrdinaryCompetentToDispenseThisImpediment)
+    (_ordinaryReachable : Not m.noTimeForRecourseToLocalOrdinary) :
+    NoTimelyCompetentRecourseByCanon1080p2 m :=
+  And.intro noSeeRecourse (fun ordinaryCompetent => False.elim (ordinaryNotCompetent ordinaryCompetent))
+
+example (m : ImmediateMarriageDispensationCase)
+    (ordinaryCompetent : m.localOrdinaryCompetentToDispenseThisImpediment)
+    (ordinaryReachable : Not m.noTimeForRecourseToLocalOrdinary) :
+    Not (NoTimelyCompetentRecourseByCanon1080p2 m) :=
+  fun unavailable => ordinaryReachable (unavailable.2 ordinaryCompetent)
+
+example (m : ImmediateMarriageDispensationCase) (h : MarriageConvalidationDispensationByCanon1080p2 m)
+    (ordinaryCompetent : m.localOrdinaryCompetentToDispenseThisImpediment)
+    (ordinaryReachable : Not m.noTimeForRecourseToLocalOrdinary) :
+    Not m.convalidationDispensationFacultyUnderCanon1080p2 :=
+  fun faculty => ordinaryReachable ((h.mp faculty).2.1.2 ordinaryCompetent)
 
 -- c.1081: duty attaches to actual external-forum grant by named actor.
 example (m : ExternalMarriageDispensationRecordCase) (h : DispensationRecordByCanon1081 m)
@@ -617,48 +693,92 @@ example : DispensationRecordByCanon1081
       dispensationMustBeEnteredInMarriageRegister := True, reportActuallySent := False,
       recordActuallyMade := False } := by simp [DispensationRecordByCanon1081]
 
--- c.1082: nonsacramental internal forum, no contrary rescript, future public impediment.
+-- c.1082: nonsacramental internal forum and independently scoped rescript exceptions.
 example (m : InternalMarriageDispensationRecordCase) (h : InternalForumDispensationRecordByCanon1082 m)
     (dispensed : m.dispensationActuallyGrantedFromOccultImpediment)
     (forum : m.forumIsNonsacramentalInternalForum)
-    (noRescript : ¬ m.penitentiaryRescriptProvidesOtherwise)
+    (noRegisterOverride : Not m.penitentiaryRescriptOverridesSecretRegisterRequirement)
+    (noExternalOverride : Not m.penitentiaryRescriptOverridesNoFurtherExternalDispensationEffect)
     (publicLater : m.formerlyOccultImpedimentLaterBecomesPublic) :
-    m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive ∧
-      ¬ m.furtherExternalForumDispensationNeededForThatSameImpediment :=
-  ⟨(h ⟨dispensed, forum, noRescript⟩).1, (h ⟨dispensed, forum, noRescript⟩).2 publicLater⟩
+    And m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive
+      (Not m.furtherExternalForumDispensationNeededForThatSameImpediment) :=
+  And.intro (canon1082_nonsacramental_internal_dispensation_requires_secret_register m h dispensed forum noRegisterOverride)
+    (canon1082_later_publicity_needs_no_additional_external_grant_absent_applicable_override
+      m h dispensed forum noExternalOverride publicLater)
 
 example (m : InternalMarriageDispensationRecordCase) (h : InternalForumDispensationRecordByCanon1082 m)
-    (scope : m.dispensationActuallyGrantedFromOccultImpediment ∧ m.forumIsNonsacramentalInternalForum ∧
-      ¬ m.penitentiaryRescriptProvidesOtherwise)
+    (scope : And m.dispensationActuallyGrantedFromOccultImpediment m.forumIsNonsacramentalInternalForum)
+    (noExternalOverride : Not m.penitentiaryRescriptOverridesNoFurtherExternalDispensationEffect)
     (publicLater : m.formerlyOccultImpedimentLaterBecomesPublic)
     (need : m.furtherExternalForumDispensationNeededForThatSameImpediment) :
-    False := (h scope).2 publicLater need
+    False := (h scope).2 (And.intro noExternalOverride publicLater) need
 
-example (m : InternalMarriageDispensationRecordCase) (excepted : m.penitentiaryRescriptProvidesOtherwise) :
-    InternalForumDispensationRecordByCanon1082 m := fun h => False.elim (h.2.2 excepted)
+-- An external-effect-only override cannot eliminate the register duty.
+example (m : InternalMarriageDispensationRecordCase) (h : InternalForumDispensationRecordByCanon1082 m)
+    (scope : And m.dispensationActuallyGrantedFromOccultImpediment m.forumIsNonsacramentalInternalForum)
+    (_externalOverride : m.penitentiaryRescriptOverridesNoFurtherExternalDispensationEffect)
+    (noRegisterOverride : Not m.penitentiaryRescriptOverridesSecretRegisterRequirement) :
+    m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive := (h scope).1 noRegisterOverride
 
-example (m : InternalMarriageDispensationRecordCase) (notNonsacramental : ¬ m.forumIsNonsacramentalInternalForum) :
-    InternalForumDispensationRecordByCanon1082 m := fun h => False.elim (notNonsacramental h.2.1)
+-- A register-only override cannot eliminate the later publicity consequence.
+example (m : InternalMarriageDispensationRecordCase) (h : InternalForumDispensationRecordByCanon1082 m)
+    (scope : And m.dispensationActuallyGrantedFromOccultImpediment m.forumIsNonsacramentalInternalForum)
+    (_registerOverride : m.penitentiaryRescriptOverridesSecretRegisterRequirement)
+    (noExternalOverride : Not m.penitentiaryRescriptOverridesNoFurtherExternalDispensationEffect)
+    (publicLater : m.formerlyOccultImpedimentLaterBecomesPublic) :
+    Not m.furtherExternalForumDispensationNeededForThatSameImpediment :=
+  (h scope).2 (And.intro noExternalOverride publicLater)
 
--- c.1083 p1: exact completed ages, condition for valid contracting under age rule.
+example (m : InternalMarriageDispensationRecordCase)
+    (registerOverride : m.penitentiaryRescriptOverridesSecretRegisterRequirement)
+    (externalOverride : m.penitentiaryRescriptOverridesNoFurtherExternalDispensationEffect) :
+    InternalForumDispensationRecordByCanon1082 m :=
+  fun _ => And.intro (fun absent => False.elim (absent registerOverride))
+    (fun scope => False.elim (scope.1 externalOverride))
+
+example (m : InternalMarriageDispensationRecordCase) (notNonsacramental : Not m.forumIsNonsacramentalInternalForum) :
+    InternalForumDispensationRecordByCanon1082 m := fun scope => False.elim (notNonsacramental scope.2)
+
+-- c.1083 p1: each unmet threshold requires its own applicable dispensation.
 example (m : MarriageAgeRuleCase) (h : MarriageAgeByCanon1083p1 m)
-    (allowed : m.ageRuleAllowsValidContracting) (noDispensation : ¬ m.lawfulApplicableDispensationFromAgeImpediment) :
-    m.malePartyCompletedAge >= 16 ∧ m.femalePartyCompletedAge >= 14 := (h allowed).elim id (fun dispensation => False.elim (noDispensation dispensation))
+    (allowed : m.ageRuleAllowsValidContracting)
+    (noMaleDispensation : Not m.lawfulApplicableDispensationFromMalePartyAgeImpediment)
+    (noFemaleDispensation : Not m.lawfulApplicableDispensationFromFemalePartyAgeImpediment) :
+    MarriageAgeThresholdMetByCanon1083p1 m :=
+  canon1083p1_minimum_age_thresholds_are_separate_by_sex m h allowed noMaleDispensation noFemaleDispensation
 
 example (m : MarriageAgeRuleCase) (h : MarriageAgeByCanon1083p1 m)
-    (underAge : m.femalePartyCompletedAge < 14) (noDispensation : ¬ m.lawfulApplicableDispensationFromAgeImpediment) :
-    ¬ m.ageRuleAllowsValidContracting :=
-  fun allowed => (h allowed).elim (fun ages => (Nat.not_le_of_lt underAge) ages.2) noDispensation
+    (underAge : m.femalePartyCompletedAge < 14) (noDispensation : Not m.lawfulApplicableDispensationFromFemalePartyAgeImpediment) :
+    Not m.ageRuleAllowsValidContracting :=
+  fun allowed => (h allowed).2.elim (Nat.not_le_of_lt underAge) noDispensation
 
 example : MarriageAgeByCanon1083p1
     { malePartyCompletedAge := 15, femalePartyCompletedAge := 14,
-      lawfulApplicableDispensationFromAgeImpediment := True, ageRuleAllowsValidContracting := True } := by
+      lawfulApplicableDispensationFromMalePartyAgeImpediment := True,
+      lawfulApplicableDispensationFromFemalePartyAgeImpediment := False,
+      ageRuleAllowsValidContracting := True } := by
   simp [MarriageAgeByCanon1083p1]
 
 example : MarriageAgeThresholdMetByCanon1083p1
     { malePartyCompletedAge := 16, femalePartyCompletedAge := 14,
-      lawfulApplicableDispensationFromAgeImpediment := False, ageRuleAllowsValidContracting := False } := by
+      lawfulApplicableDispensationFromMalePartyAgeImpediment := False,
+      lawfulApplicableDispensationFromFemalePartyAgeImpediment := False,
+      ageRuleAllowsValidContracting := False } := by
   simp [MarriageAgeThresholdMetByCanon1083p1]
+
+example : Not (MarriageAgeByCanon1083p1
+    { malePartyCompletedAge := 15, femalePartyCompletedAge := 13,
+      lawfulApplicableDispensationFromMalePartyAgeImpediment := True,
+      lawfulApplicableDispensationFromFemalePartyAgeImpediment := False,
+      ageRuleAllowsValidContracting := True }) := by
+  simp [MarriageAgeByCanon1083p1]
+
+example : MarriageAgeByCanon1083p1
+    { malePartyCompletedAge := 15, femalePartyCompletedAge := 13,
+      lawfulApplicableDispensationFromMalePartyAgeImpediment := True,
+      lawfulApplicableDispensationFromFemalePartyAgeImpediment := True,
+      ageRuleAllowsValidContracting := True } := by
+  simp [MarriageAgeByCanon1083p1]
 
 -- c.1083 p2: authority's capability and licit-age requirement, not proof of actual issuance.
 example (m : ConferenceMarriageAgeRuleCase) (h : HigherMarriageAgeByCanon1083p2 m)
@@ -765,6 +885,7 @@ example (c : CanonLaw.Stage5.LegislativeApplicability.Case) (m : RestrictedMarri
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1067_missing_conference_procedure_blocks_investigation
 #print axioms CanonLaw.Stage4.Matrimony.canon1068_death_danger_uses_party_affirmation_when_other_proof_absent
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1068_qualified_affirmation_without_sufficiency_fails
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon1068_contrary_indications_exclude_source_specific_sufficiency
 #print axioms CanonLaw.Stage4.Matrimony.canon1069_faithful_owes_known_impediment_disclosure
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1069_known_impediment_without_report_fails
 #print axioms CanonLaw.Stage4.Matrimony.canon1070_investigator_owes_prompt_authentic_result_notice
@@ -805,6 +926,7 @@ example (c : CanonLaw.Stage5.LegislativeApplicability.Case) (m : RestrictedMarri
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1077p2_missing_supreme_diriment_authority_fails
 #print axioms CanonLaw.Stage4.Matrimony.canon1077p2_only_supreme_authority_can_add_diriment_clause
 #print axioms CanonLaw.Stage4.Matrimony.canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments
+#print axioms CanonLaw.Stage4.Matrimony.canon1078p1_faculty_scope_independent_of_actual_or_lawful_grant
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1078p1_reserved_impediment_blocks_ordinary_dispensation
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1078p2_missing_both_reserved_impediment_routes_fails
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1078p2i1_missing_reserved_order_or_vow_route_fails
@@ -827,6 +949,7 @@ example (c : CanonLaw.Stage5.LegislativeApplicability.Case) (m : RestrictedMarri
 #print axioms CanonLaw.Stage4.Matrimony.canon1081_owes_immediate_external_dispensation_report_and_registration
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1082_internal_dispensation_without_secret_register_fails
 #print axioms CanonLaw.Stage4.Matrimony.canon1082_nonsacramental_internal_dispensation_requires_secret_register
+#print axioms CanonLaw.Stage4.Matrimony.canon1082_later_publicity_needs_no_additional_external_grant_absent_applicable_override
 #print axioms CanonLaw.Stage4.Matrimony.canon1083p1_minimum_age_thresholds_are_separate_by_sex
 #print axioms CanonLaw.Stage4.BookIVSubstantive.canon1083p1_underage_male_party_fails_marriage_age_rule
 #print axioms CanonLaw.Stage4.Matrimony.canon1083p2_conference_higher_age_is_a_liceity_rule
