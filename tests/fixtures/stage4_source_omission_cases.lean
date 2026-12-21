@@ -176,11 +176,11 @@ example (p : ParishChangeCaseByCanon515p2)
   canon515p2_missing_presbyteral_hearing_blocks_compliant_parish_change p change missing
 
 example (a : ApostolicActionScopeByCanon216)
-    (h : ScopedApostolicActionRightByCanon216 a)
-    (faithful : a.faithfulParticipatesInEcclesialMission)
-    (withinState : a.initiativeAccordingToStateAndCondition) :
-    a.rightToPromoteOrSustainApostolicAction :=
-  canon216_faithful_may_promote_or_sustain_scoped_apostolic_action a h faithful withinState
+    (state : a.hasStateAt a.mission.baptismalPerson.person a.faithfulState a.mission.baptismalPerson.assessedAt)
+    (scope : a.initiativeAccordingToStateAndCondition a.mission.baptismalPerson.person a.undertaking a.faithfulState
+      a.mission.baptismalPerson.condition a.mission.baptismalPerson.assessedAt) :
+    ScopedApostolicActionRightByCanon216 a :=
+  canon216_faithful_may_promote_or_sustain_scoped_apostolic_action a state scope
 
 example : Not (22 >= 23) := by decide
 example : 23 >= 23 := by decide

@@ -1,0 +1,193 @@
+{
+  "corrections": [
+    {
+      "id": "WEB-201-P2",
+      "canon": "201",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "per sequenti competit, ut ignoranti aut agere non valenti noncurrat",
+      "editorial_reading": "persequenti competit, ut ignoranti aut agere non valenti non currat",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 32, PDF p62",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR page 62 confirms line-break per-/sequenti normalized to persequenti and non currat. Archive erroneous word divisions preserved in raw provenance. No physical-print, individual applicability or legal interpretation certification.",
+      "controlling_witness_latin_text": "Tempus utile intellegitur quod ita ius suum exercenti aut persequenti competit, ut ignoranti aut agere non valenti non currat.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 62,
+        "page_text_sha256": "132c582e5a28ba4db9835a3e4bcef1313f553ebe3a983e8bfe49e1a8520722e4",
+        "start": 218,
+        "end": 344,
+        "clause_text_sha256": "9d654dcfcabe4ae5a1039b6d3ff00796f0a431050f868158bfbd15dc20fe8079",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    {
+      "id": "WEB-203-P1",
+      "canon": "203",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "inito diei",
+      "editorial_reading": "initio diei",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "printed page 32, PDF p62",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann200-203_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR page 62 confirms initio diei; raw archive inito preserved; English beginning of the day corroborates. Physical print and legal applicability remain pending.",
+      "controlling_witness_latin_text": "Dies a quo non computatur in termino, nisi huius initium coincidat cum initio diei aut aliud expresse in iure caveatur.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 62,
+        "page_text_sha256": "132c582e5a28ba4db9835a3e4bcef1313f553ebe3a983e8bfe49e1a8520722e4",
+        "start": 741,
+        "end": 860,
+        "clause_text_sha256": "15dc83890ad265cca1e5ecebd1db8e9091c20040e7318b382a2aa5da38ebc3f1",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    {
+      "id": "WEB-204-P1",
+      "canon": "204",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "mission emexercendam",
+      "editorial_reading": "missionem exercendam",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF p63, printed page 33",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann204-207_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Locked rendered OCR visual collation and normalized exact text coordinates. Archive raw spelling preserved. No physical print, individual applicability or legal interpretation certification.",
+      "controlling_witness_latin_text": "Christifideles sunt qui, utpote per baptismum Christo incorporati, in populum Dei sunt constituti, atque hac ratione muneris Christi sacerdotalis, prophetici et regalis suo modo participes facti, secundum propriam cuiusque condicionem, ad missionem exercendam vocantur, quam Deus Ecclesiae in mundo adimplendam concredidit.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 63,
+        "page_text_sha256": "4e9633761afe761d60b737c5576117b70a122e2df1eb418db8bf7bbd9cd1dff8",
+        "start": 24,
+        "end": 347,
+        "clause_text_sha256": "0a71e98a9a66a132d0efca5dd6c649725d18a651099b0d9c55cd7f67d2354e47",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    {
+      "id": "WEB-206-P2",
+      "canon": "206",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "advitam",
+      "editorial_reading": "ad vitam",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF p63, printed page 33",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann204-207_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Locked rendered OCR visual collation and normalized exact text coordinates. Archive raw spelling preserved. No physical print, individual applicability or legal interpretation certification.",
+      "controlling_witness_latin_text": "Catechumenorum specialem curam habet Ecclesia quae, dum eos ad vitam ducendam evangelicam invitat eosque ad sacros ritus celebrandos introducit, eisdem varias iam largitur praerogativas, quae christianorum sunt propriae.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 63,
+        "page_text_sha256": "4e9633761afe761d60b737c5576117b70a122e2df1eb418db8bf7bbd9cd1dff8",
+        "start": 1021,
+        "end": 1241,
+        "clause_text_sha256": "c1c37fc9a4c66bbc5f26f27e42bf3a4d90ffc517532dafe057e30f962e0d1df2",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    {
+      "id": "WEB-212-P3",
+      "canon": "212",
+      "provision": "p3",
+      "language": "latin",
+      "observed": "hisquae",
+      "editorial_reading": "his quae",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF p64, printed page 34",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Locked rendered OCR visual collation and normalized exact text coordinates. Archive raw spelling preserved. No physical print, individual applicability or legal interpretation certification.",
+      "controlling_witness_latin_text": "Pro scientia, competentia et praestantia quibus pollent, ipsis ius est, immo et aliquando officium, ut sententiam suam de his quae ad bonum Ecclesiae pertinent sacris Pastoribus manifestent eamque, salva fidei morumque integritate ac reverentia erga Pastores, attentisque communi utilitate et personarum dignitate, ceteris christifidelibus notam faciant.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 64,
+        "page_text_sha256": "afe7f65b9a6ccb32008bde3d520dbaadf8436900e46c800207052b032116580b",
+        "start": 1303,
+        "end": 1657,
+        "clause_text_sha256": "00bcdc350ae917018053aaf6bf4b5c3c6479c2e72b85f52f07333c5cbda34ae8",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    {
+      "id": "WEB-218-MAIN",
+      "canon": "218",
+      "provision": "main",
+      "language": "latin",
+      "observed": "inquibus",
+      "editorial_reading": "in quibus",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF p65, printed page 35",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Locked rendered OCR visual collation and normalized exact text coordinates. Archive raw spelling preserved. No physical print, individual applicability or legal interpretation certification.",
+      "controlling_witness_latin_text": "Qui disciplinis sacris incumbunt iusta libertate fruuntur inquirendi necnon mentem suam prudenter in iis aperiendi, in quibus peritia gaudent, servato debito erga Ecclesiae magisterium obsequio.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 65,
+        "page_text_sha256": "672d0f3376d0f2cf9af9eec090254e54d7089da772576a8b3d062c29c32a538e",
+        "start": 856,
+        "end": 1050,
+        "clause_text_sha256": "efaf6bd8650f915edcb584198494e5c395c0a47cf38f56305f46a68a77f16721",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    }
+  ],
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-211-MAIN",
+      "canon": 211,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 64,
+        "page_text_sha256": "afe7f65b9a6ccb32008bde3d520dbaadf8436900e46c800207052b032116580b",
+        "start": 768,
+        "end": 929,
+        "clause_text_sha256": "557a7b9ec35575b3ebec8c59ba3a431a3b90985395a6aa0e5fd6854539669d57",
+        "text": "Omnes christifideles officium habent et ius adlaborandi ut divinum salutis nuntium ad universos homines omnium temporum ac totius orbis magis magisque perveniat."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 666,
+        "end": 677,
+        "clause_text_sha256": "7ef7c0383dfd936b5168932184d1da3e1520128aead83dc7f63886d2f5ea3564",
+        "text": "allaborandi"
+      },
+      "original_reading": "adlaborandi",
+      "corrected_reading": "allaborandi",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Visual original and appendix row c211 confirmed. Vatican HTML already corrected. Raw appendix columns and association verified visually. Physical print, effect date applicability and interpretation pending."
+    }
+  ]
+}

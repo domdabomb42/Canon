@@ -2,9 +2,9 @@
   "worker": 1,
   "assignment_generation": "six-worker-v2-20261220",
   "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
-  "completed": 350,
-  "assessed": 350,
-  "next_id": "CIC:193:p2@reconciled",
+  "completed": 400,
+  "assessed": 400,
+  "next_id": "CIC:220:main@archive-be259afe3e25",
   "assigned": 792,
   "verified_batches": [
     {
@@ -78,5 +78,16 @@
       "evidence_manifest": "batch-007-evidence-manifest.json"
     }
   ],
-  "pending_compile": 0
+  "pending_compile": 0,
+  "pending_batch_verification": {
+    "batch": 8,
+    "count": 50,
+    "start_id": "CIC:193:p2@reconciled",
+    "end_id": "CIC:219:main@archive-be259afe3e25",
+    "individual_compiles_passed": 50,
+    "regression_proofs_authored": 233,
+    "report": "batch-008-report.md",
+    "evidence_manifest": "batch-008-evidence-manifest.json",
+    "status": "awaiting_coordinator_full_build_proof_and_source_integration_verification"
+  }
 }

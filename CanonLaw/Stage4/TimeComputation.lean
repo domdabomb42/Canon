@@ -12,54 +12,52 @@ inductive Unit where | day | week | month | year deriving DecidableEq, Repr
 inductive Mode where | continuous | useful deriving DecidableEq, Repr
 inductive RightAction where | exercise | pursue deriving DecidableEq, Repr
 
-/-- Express contrary law is a separate input to c.200, never inferred from
-failure to find a contrary source. -/
-structure Context where
-  rightHolder : PhysicalPersonId
-  right : CanonLaw.Stage4.Pilot98.RightId
-  action : RightAction
-  interval : Interval
-  mode : Mode
-  contraryRule : Option String
-  calendarSpecified : Bool
+structure LegalPeriodId where key : String deriving DecidableEq, Repr
 
-def defaultRulesApply (c : Context) : Prop := c.contraryRule = none
+inductive ComputationSubject where
+  | rightAction (holder : SubjectId) (right : CanonLaw.Stage4.Pilot98.RightId) (action : RightAction)
+  | otherLegalPeriod (id : LegalPeriodId)
+  deriving DecidableEq
 
-/-- C.200 chooses the default computation rules only after a selected
-source witness has been checked for an express contrary provision. The
-candidate and expressness are distinct from law-in-force certification. -/
+inductive ComputationAspect where
+  | runningTime | startOfDay | unitDuration (unit : Unit)
+  | initialDay | finalDay | calendarEndpoint
+  deriving DecidableEq, Repr
+
+/-- C.200 selects computation for the identified subject, period and
+aspect. A provided exception candidate is not a complete source survey. -/
 structure ComputationSourceCase where
   selectedLaw : VersionId
+  subject : ComputationSubject
+  interval : Interval
+  aspect : ComputationAspect
   contraryCandidate : Option VersionId
-  expresslyChangesReckoning : VersionId → VersionId → Prop
+  applicableContraryLaw : VersionId → VersionId → ComputationSubject → Interval → ComputationAspect → Prop
+  expresslyChangesReckoning : VersionId → VersionId → ComputationSubject → Interval → ComputationAspect → Prop
   witnessSurveyComplete : Prop
+  selectedApplicableContraryRule : VersionId → ComputationSubject → Interval → ComputationAspect → Prop
+
+def ExpressContraryProvisionByCanon200 (c : ComputationSourceCase) (provision : VersionId) : Prop :=
+  c.applicableContraryLaw c.selectedLaw provision c.subject c.interval c.aspect ∧
+  c.expresslyChangesReckoning c.selectedLaw provision c.subject c.interval c.aspect
 
 def HasExpressContraryByCanon200 (c : ComputationSourceCase) : Prop :=
-  ∃ provision, c.contraryCandidate = some provision ∧
-    c.expresslyChangesReckoning c.selectedLaw provision
+  ∃ provision, ExpressContraryProvisionByCanon200 c provision
 
 inductive ComputationRuleByCanon200 (c : ComputationSourceCase) : Prop where
   | default : c.witnessSurveyComplete →
       ¬ HasExpressContraryByCanon200 c → ComputationRuleByCanon200 c
   | express (provision : VersionId) :
-      c.contraryCandidate = some provision →
-      c.expresslyChangesReckoning c.selectedLaw provision →
-      ComputationRuleByCanon200 c
+      ExpressContraryProvisionByCanon200 c provision → ComputationRuleByCanon200 c
 
 def UsesDefaultComputation (c : ComputationSourceCase) : Prop :=
   c.witnessSurveyComplete ∧ ¬ HasExpressContraryByCanon200 c
 
 theorem express_contrary_provision_displaces_default_computation
     (c : ComputationSourceCase) (provision : VersionId)
-    (candidate : c.contraryCandidate = some provision)
-    (express : c.expresslyChangesReckoning c.selectedLaw provision) :
-    ComputationRuleByCanon200 c ∧ ¬ UsesDefaultComputation c := by
-  have contrary : HasExpressContraryByCanon200 c :=
-    ⟨provision, candidate, express⟩
-  constructor
-  · exact .express provision candidate express
-  · intro default
-    exact default.2 contrary
+    (express : ExpressContraryProvisionByCanon200 c provision) :
+    ComputationRuleByCanon200 c ∧ ¬ UsesDefaultComputation c :=
+  ⟨.express provision express, fun deflt => deflt.2 ⟨provision, express⟩⟩
 
 theorem complete_survey_without_express_exception_uses_default
     (c : ComputationSourceCase)
@@ -70,76 +68,125 @@ theorem complete_survey_without_express_exception_uses_default
 theorem unsurveyed_witness_does_not_establish_default
     (c : ComputationSourceCase)
     (noSurvey : ¬ c.witnessSurveyComplete) :
-    ¬ UsesDefaultComputation c := by
-  intro default
-  exact noSurvey default.1
+    ¬ UsesDefaultComputation c :=
+  fun deflt => noSurvey deflt.1
 
-/-- The source decision selects the exception field used by the common
-computation context. A candidate is installed only when its express effect
-has been established; an incomplete survey cannot produce the default route. -/
+/-- Selecting a particular express provision additionally requires legal
+evidence identifying the operative rule; competing rules are not silently
+resolved by a selected candidate. -/
 inductive ComputationSelection (source : ComputationSourceCase) : Type where
   | default : source.witnessSurveyComplete →
       ¬ HasExpressContraryByCanon200 source → ComputationSelection source
   | express (provision : VersionId) :
-      source.contraryCandidate = some provision →
-      source.expresslyChangesReckoning source.selectedLaw provision →
+      ExpressContraryProvisionByCanon200 source provision →
+      source.selectedApplicableContraryRule provision source.subject source.interval source.aspect →
       ComputationSelection source
 
-def contextForCanon200 (base : Context) (source : ComputationSourceCase)
-    (decision : ComputationSelection source) : Context :=
+def ComputationSelection.contraryRule {source : ComputationSourceCase}
+    (decision : ComputationSelection source) : Option String :=
   match decision with
-  | .default _ _ => { base with contraryRule := none }
-  | .express provision _ _ => { base with contraryRule := some provision.key }
+  | .default _ _ => none
+  | .express provision _ _ => some provision.key
+
+/-- A right-specific computation context retains the scoped, evidenced
+source decision, rather than an independently set optional exception. -/
+structure Context where
+  rightHolder : SubjectId
+  right : CanonLaw.Stage4.Pilot98.RightId
+  action : RightAction
+  interval : Interval
+  mode : Mode
+  source : ComputationSourceCase
+  decision : ComputationSelection source
+  sourceSubject : source.subject = .rightAction rightHolder right action
+  sourcePeriod : source.interval = interval
+
+def Context.contraryRule (c : Context) : Option String := c.decision.contraryRule
+
+def defaultRulesApply (c : Context) : Prop := c.contraryRule = none
+
+def DefaultComputationAuthorizedFor (c : Context) (aspect : ComputationAspect) : Prop :=
+  c.source.aspect = aspect ∧ defaultRulesApply c
+
+def contextForCanon200 (base : Context) (source : ComputationSourceCase)
+    (sameSubject : source.subject = .rightAction base.rightHolder base.right base.action)
+    (samePeriod : source.interval = base.interval)
+    (_sameAspect : source.aspect = base.source.aspect)
+    (decision : ComputationSelection source) : Context :=
+  { rightHolder := base.rightHolder
+    right := base.right
+    action := base.action
+    interval := base.interval
+    mode := base.mode
+    source := source
+    decision := decision
+    sourceSubject := sameSubject
+    sourcePeriod := samePeriod }
 
 theorem surveyed_default_selects_canon201_to_203_rules
     (base : Context) (source : ComputationSourceCase)
+    (sameSubject : source.subject = .rightAction base.rightHolder base.right base.action)
+    (samePeriod : source.interval = base.interval) (sameAspect : source.aspect = base.source.aspect)
     (survey : source.witnessSurveyComplete)
     (noExpress : ¬ HasExpressContraryByCanon200 source) :
-    defaultRulesApply (contextForCanon200 base source
+    defaultRulesApply (contextForCanon200 base source sameSubject samePeriod sameAspect
       (.default survey noExpress)) := by
   rfl
 
 theorem express_exception_displaces_canon201_to_203_default
     (base : Context) (source : ComputationSourceCase)
+    (sameSubject : source.subject = .rightAction base.rightHolder base.right base.action)
+    (samePeriod : source.interval = base.interval) (sameAspect : source.aspect = base.source.aspect)
     (provision : VersionId)
-    (candidate : source.contraryCandidate = some provision)
-    (express : source.expresslyChangesReckoning source.selectedLaw provision) :
-    ¬ defaultRulesApply (contextForCanon200 base source
-      (.express provision candidate express)) := by
-  simp [defaultRulesApply, contextForCanon200]
+    (express : ExpressContraryProvisionByCanon200 source provision)
+    (selected : source.selectedApplicableContraryRule provision source.subject source.interval source.aspect) :
+    ¬ defaultRulesApply (contextForCanon200 base source sameSubject samePeriod sameAspect
+      (.express provision express selected)) := by
+  simp [defaultRulesApply, Context.contraryRule, contextForCanon200, ComputationSelection.contraryRule]
 
 theorem canon200_decision_preserves_computation_subject
     (base : Context) (source : ComputationSourceCase)
+    (sameSubject : source.subject = .rightAction base.rightHolder base.right base.action)
+    (samePeriod : source.interval = base.interval) (sameAspect : source.aspect = base.source.aspect)
     (decision : ComputationSelection source) :
-    (contextForCanon200 base source decision).rightHolder = base.rightHolder ∧
-    (contextForCanon200 base source decision).interval = base.interval := by
-  cases decision <;> simp [contextForCanon200]
+    (contextForCanon200 base source sameSubject samePeriod sameAspect decision).rightHolder = base.rightHolder ∧
+    (contextForCanon200 base source sameSubject samePeriod sameAspect decision).interval = base.interval ∧
+    (contextForCanon200 base source sameSubject samePeriod sameAspect decision).source.aspect = base.source.aspect :=
+  ⟨rfl, rfl, sameAspect⟩
 
 /-- Awareness and ability are positive supplied facts at an instant. -/
 structure ExerciseFacts where
-  aware : PhysicalPersonId → CanonLaw.Stage4.Pilot98.RightId → RightAction → Instant → Prop
-  able : PhysicalPersonId → CanonLaw.Stage4.Pilot98.RightId → RightAction → Instant → Prop
+  holdsRight : SubjectId → CanonLaw.Stage4.Pilot98.RightId → Instant → Prop
+  usefulTimeBelongsTo : SubjectId → CanonLaw.Stage4.Pilot98.RightId → RightAction → Interval → Prop
+  aware : SubjectId → CanonLaw.Stage4.Pilot98.RightId → RightAction → Instant → Prop
+  able : SubjectId → CanonLaw.Stage4.Pilot98.RightId → RightAction → Instant → Prop
+
+/-- C.201 section 2 concerns actual legal entitlement to exercise or
+pursue one's own right, not whether a willing holder actually acts. For
+juridic holders the required awareness/ability is contextually evidenced
+through their legitimate representation. -/
+def UsefulTimeRunsAt (c : Context) (f : ExerciseFacts) (t : Instant) : Prop :=
+  f.usefulTimeBelongsTo c.rightHolder c.right c.action c.interval ∧
+  f.holdsRight c.rightHolder c.right t ∧
+  f.aware c.rightHolder c.right c.action t ∧
+  f.able c.rightHolder c.right c.action t
 
 def runsAt (c : Context) (f : ExerciseFacts) (t : Instant) : Prop :=
   match c.mode with
   | .continuous => True
-  | .useful =>
-      f.aware c.rightHolder c.right c.action t ∧
-        f.able c.rightHolder c.right c.action t
+  | .useful => UsefulTimeRunsAt c f t
 
 def withinPeriod (c : Context) (t : Instant) : Prop :=
   c.interval.start.tick ≤ t.tick ∧ t.tick ≤ c.interval.finish.tick
 
 def countsAt (c : Context) (f : ExerciseFacts) (t : Instant) : Prop :=
-  withinPeriod c t ∧ runsAt c f t
+  DefaultComputationAuthorizedFor c .runningTime ∧ withinPeriod c t ∧ runsAt c f t
 
 theorem useful_requires_awareness (c : Context) (f : ExerciseFacts) (t : Instant)
     (h : c.mode = .useful) (running : runsAt c f t) :
     f.aware c.rightHolder c.right c.action t := by
-  have both : f.aware c.rightHolder c.right c.action t ∧
-      f.able c.rightHolder c.right c.action t := by
-    simpa [runsAt, h] using running
-  exact both.1
+  have eligible : UsefulTimeRunsAt c f t := by simpa [runsAt, h] using running
+  exact eligible.2.2.1
 
 theorem useful_blocked_by_inability (c : Context) (f : ExerciseFacts) (t : Instant)
     (h : c.mode = .useful)
@@ -147,156 +194,302 @@ theorem useful_blocked_by_inability (c : Context) (f : ExerciseFacts) (t : Insta
     ¬ runsAt c f t := by
   simp only [runsAt, h]
   intro running
-  exact unable running.2
+  exact unable running.2.2.2
 
 theorem continuous_counts_every_interior_instant (c : Context)
     (f : ExerciseFacts) (t : Instant) (h : c.mode = .continuous)
+    (authorized : DefaultComputationAuthorizedFor c .runningTime)
     (inside : withinPeriod c t) : countsAt c f t := by
-  exact ⟨inside, by simp [runsAt, h]⟩
+  exact ⟨authorized, inside, by simp [runsAt, h]⟩
 
 theorem useful_unaware_instant_not_counted (c : Context)
     (f : ExerciseFacts) (t : Instant) (h : c.mode = .useful)
     (unaware : ¬ f.aware c.rightHolder c.right c.action t) :
     ¬ countsAt c f t := by
   intro counted
-  exact unaware (useful_requires_awareness c f t h counted.2)
+  exact unaware (useful_requires_awareness c f t h counted.2.2)
 
 theorem useful_able_and_aware_counts (c : Context)
     (f : ExerciseFacts) (t : Instant) (h : c.mode = .useful)
+    (authorized : DefaultComputationAuthorizedFor c .runningTime)
     (inside : withinPeriod c t)
+    (timeBelongs : f.usefulTimeBelongsTo c.rightHolder c.right c.action c.interval)
+    (rightHeld : f.holdsRight c.rightHolder c.right t)
     (aware : f.aware c.rightHolder c.right c.action t)
     (able : f.able c.rightHolder c.right c.action t) :
     countsAt c f t := by
-  exact ⟨inside, by simpa [runsAt, h] using And.intro aware able⟩
+  refine ⟨authorized, inside, ?_⟩
+  rw [runsAt, h]
+  exact ⟨timeBelongs, rightHeld, aware, able⟩
 
 theorem useful_count_is_within_continuous_count (c : Context)
     (f : ExerciseFacts) (t : Instant)
     (counted : countsAt c f t) :
     countsAt { c with mode := .continuous } f t := by
-  exact ⟨counted.1, by simp [runsAt]⟩
+  exact ⟨counted.1, counted.2.1, by simp [runsAt]⟩
 
 theorem outside_period_never_counted (c : Context) (f : ExerciseFacts)
     (t : Instant) (outside : ¬ withinPeriod c t) :
     ¬ countsAt c f t := by
   intro counted
-  exact outside counted.1
+  exact outside counted.2.1
 
 theorem continuous_can_run_when_useful_stops (c : Context)
     (f : ExerciseFacts) (t : Instant) (useful : c.mode = .useful)
+    (authorized : DefaultComputationAuthorizedFor c .runningTime)
     (inside : withinPeriod c t)
     (unaware : ¬ f.aware c.rightHolder c.right c.action t) :
     countsAt { c with mode := .continuous } f t ∧
       ¬ countsAt c f t := by
-  exact ⟨⟨inside, by simp [runsAt]⟩,
+  exact ⟨⟨authorized, inside, by simp [runsAt]⟩,
     useful_unaware_instant_not_counted c f t useful unaware⟩
 
-/-- c.202 fixes day/week size. Month/year sizes are fixed only when the
-calendar rule is not selected; calendar reckoning has no default conversion. -/
-def fixedHours (c : Context) : Unit → Option Nat
-  | .day => some 24
-  | .week => some (7 * 24)
-  | .month => if c.mode = .continuous || c.calendarSpecified then none else some (30 * 24)
-  | .year => if c.mode = .continuous || c.calendarSpecified then none else some (365 * 24)
+/-- A unit's legal reckoning is separate from its arithmetic conversion
+to hours. Calendar designation is tied to a verified applicable rule
+and the precise period, not a freely selected Boolean. -/
+structure DurationReckoningCase where
+  source : ComputationSourceCase
+  unit : Unit
+  sourceAspect : source.aspect = .unitDuration unit
+  mode : Mode
+  calendarRuleApplies : VersionId → ComputationSubject → Interval → Unit → Prop
+  lawSpecifiesCalendar : VersionId → ComputationSubject → Interval → Unit → Prop
+  calendarRuleSurveyComplete : Prop
+  daySource : ComputationSourceCase
+  daySourceSubject : daySource.subject = source.subject
+  daySourcePeriod : daySource.interval = source.interval
+  daySourceAspect : daySource.aspect = .unitDuration .day
 
-theorem continuous_month_needs_calendar (c : Context) (h : c.mode = .continuous) :
-    fixedHours c .month = none := by simp [fixedHours, h]
+def CalendarSpecifiedByCanon202 (c : DurationReckoningCase) : Prop :=
+  ∃ law, c.calendarRuleApplies law c.source.subject c.source.interval c.unit ∧
+    c.lawSpecifiesCalendar law c.source.subject c.source.interval c.unit
 
-theorem noncalendar_month_hours (c : Context) (h : c.mode = .useful)
-    (noCalendar : c.calendarSpecified = false) :
-    fixedHours c .month = some (30 * 24) := by simp [fixedHours, h, noCalendar]
+def NoncalendarReckoningByCanon202 (c : DurationReckoningCase) : Prop :=
+  c.mode = .useful ∧ c.calendarRuleSurveyComplete ∧ ¬ CalendarSpecifiedByCanon202 c
 
-theorem continuous_year_needs_calendar (c : Context) (h : c.mode = .continuous) :
-    fixedHours c .year = none := by simp [fixedHours, h]
+/-- Continuous months and years always take the calendar convention
+under the applicable default computation rule, even absent an express
+calendar designation. The actual corresponding date remains separate. -/
+def CalendarReckoningRequiredByCanon202p2 (c : DurationReckoningCase) : Prop :=
+  UsesDefaultComputation c.source ∧ c.mode = .continuous ∧
+  (c.unit = .month ∨ c.unit = .year)
 
-/-- C.202 §1 gives the default day a midnight start and 24 continuous
-hours. The midnight instant is supplied by the calendar model; no civil
-timezone or date-to-instant conversion is chosen here. -/
+def CalendarReckoningByCanon202 (c : DurationReckoningCase) : Prop :=
+  CalendarReckoningRequiredByCanon202p2 c ∨
+  (UsesDefaultComputation c.source ∧ c.mode = .useful ∧
+    (c.unit = .month ∨ c.unit = .year) ∧ CalendarSpecifiedByCanon202 c)
+
+inductive FixedUnitDaysByCanon202 (c : DurationReckoningCase) : Nat → Prop where
+  | week : c.unit = .week → UsesDefaultComputation c.source → FixedUnitDaysByCanon202 c 7
+  | month : c.unit = .month → UsesDefaultComputation c.source →
+      NoncalendarReckoningByCanon202 c → FixedUnitDaysByCanon202 c 30
+  | year : c.unit = .year → UsesDefaultComputation c.source →
+      NoncalendarReckoningByCanon202 c → FixedUnitDaysByCanon202 c 365
+
+/-- The conversion of days into hours additionally requires the legal
+default 24-hour day in the same subject and period. -/
+def fixedHours (c : DurationReckoningCase) (hours : Nat) : Prop :=
+  (c.unit = .day ∧ UsesDefaultComputation c.source ∧ hours = 24) ∨
+  (UsesDefaultComputation c.daySource ∧
+    ∃ days, FixedUnitDaysByCanon202 c days ∧ hours = days * 24)
+
+theorem continuous_month_needs_calendar (c : DurationReckoningCase)
+    (_month : c.unit = .month) (continuous : c.mode = .continuous) :
+    ¬ FixedUnitDaysByCanon202 c 30 := by
+  intro fixed
+  cases fixed with
+  | month _ _ ordinary => cases continuous.symm.trans ordinary.1
+
+theorem noncalendar_month_hours (c : DurationReckoningCase)
+    (month : c.unit = .month)
+    (defaultRule : UsesDefaultComputation c.source)
+    (ordinary : NoncalendarReckoningByCanon202 c)
+    (dayDefault : UsesDefaultComputation c.daySource) :
+    fixedHours c (30 * 24) :=
+  Or.inr ⟨dayDefault, 30, .month month defaultRule ordinary, rfl⟩
+
+theorem continuous_year_needs_calendar (c : DurationReckoningCase)
+    (_year : c.unit = .year) (continuous : c.mode = .continuous) :
+    ¬ FixedUnitDaysByCanon202 c 365 := by
+  intro fixed
+  cases fixed with
+  | year _ _ ordinary => cases continuous.symm.trans ordinary.1
+
+/-- Day start and day duration are independently scoped. An express other
+start can be selected without changing the 24-hour default duration. -/
 structure DayStartCase where
+  startSource : ComputationSourceCase
+  startAspect : startSource.aspect = .startOfDay
+  durationSource : ComputationSourceCase
+  durationAspect : durationSource.aspect = .unitDuration .day
+  sameSubject : startSource.subject = durationSource.subject
+  samePeriod : startSource.interval = durationSource.interval
   midnight : Instant
   isMidnight : Instant → Prop
   midnightFact : isMidnight midnight
-  expressDifferentStart : Option Instant
+  expressDifferentStart : VersionId → ComputationSubject → Interval → Instant → Prop
+
+inductive LegalDayStartByCanon202 (c : DayStartCase) : Instant → Prop where
+  | default : UsesDefaultComputation c.startSource → LegalDayStartByCanon202 c c.midnight
+  | express (provision : VersionId) (start : Instant) :
+      ExpressContraryProvisionByCanon200 c.startSource provision →
+      c.startSource.selectedApplicableContraryRule provision c.startSource.subject c.startSource.interval c.startSource.aspect →
+      c.expressDifferentStart provision c.startSource.subject c.startSource.interval start →
+      LegalDayStartByCanon202 c start
 
 structure LegalDay where
   startsAt : Instant
   continuousHours : Nat
 
-def canon202LegalDay (c : DayStartCase) : LegalDay :=
-  ⟨c.expressDifferentStart.getD c.midnight, 24⟩
+def canon202LegalDay (c : DayStartCase) (day : LegalDay) : Prop :=
+  LegalDayStartByCanon202 c day.startsAt ∧
+  UsesDefaultComputation c.durationSource ∧ day.continuousHours = 24
 
 def canon202WeekHours : Nat := 7 * 24
 
 theorem default_day_starts_at_supplied_midnight (c : DayStartCase)
-    (noOverride : c.expressDifferentStart = none) :
-    (canon202LegalDay c).startsAt = c.midnight ∧
-      c.isMidnight (canon202LegalDay c).startsAt := by
-  simp [canon202LegalDay, noOverride, c.midnightFact]
+    (startDefault : UsesDefaultComputation c.startSource)
+    (durationDefault : UsesDefaultComputation c.durationSource) :
+    canon202LegalDay c ⟨c.midnight, 24⟩ ∧ c.isMidnight c.midnight :=
+  ⟨⟨.default startDefault, durationDefault, rfl⟩, c.midnightFact⟩
 
 theorem express_day_start_overrides_midnight (c : DayStartCase)
-    (other : Instant) (override : c.expressDifferentStart = some other) :
-    (canon202LegalDay c).startsAt = other := by
-  simp [canon202LegalDay, override]
+    (provision : VersionId) (other : Instant)
+    (express : ExpressContraryProvisionByCanon200 c.startSource provision)
+    (selected : c.startSource.selectedApplicableContraryRule provision c.startSource.subject c.startSource.interval c.startSource.aspect)
+    (override : c.expressDifferentStart provision c.startSource.subject c.startSource.interval other) :
+    LegalDayStartByCanon202 c other :=
+  .express provision other express selected override
 
 theorem canon202_day_and_week_have_fixed_continuous_hours
-    (c : DayStartCase) :
-    (canon202LegalDay c).continuousHours = 24 ∧
-      canon202WeekHours = 168 := by
-  constructor
-  · rfl
-  · decide
+    (c : DayStartCase) (day : LegalDay)
+    (valid : canon202LegalDay c day) :
+    day.continuousHours = 24 ∧ canon202WeekHours = 168 :=
+  ⟨valid.2.2, by decide⟩
 
 theorem calendar_specification_displaces_fixed_month_and_year
-    (c : Context) (calendar : c.calendarSpecified = true) :
-    fixedHours c .month = none ∧ fixedHours c .year = none := by
-  cases mode : c.mode <;>
-    simp [fixedHours, calendar, mode]
+    (c : DurationReckoningCase) (calendar : CalendarSpecifiedByCanon202 c) :
+    ¬ FixedUnitDaysByCanon202 c 30 ∧ ¬ FixedUnitDaysByCanon202 c 365 := by
+  constructor
+  · intro fixed
+    cases fixed with
+    | month _ _ ordinary => exact ordinary.2.2 calendar
+  · intro fixed
+    cases fixed with
+    | year _ _ ordinary => exact ordinary.2.2 calendar
 
-theorem useful_noncalendar_year_hours (c : Context)
-    (useful : c.mode = .useful)
-    (noCalendar : c.calendarSpecified = false) :
-    fixedHours c .year = some (365 * 24) := by
-  simp [fixedHours, useful, noCalendar]
+theorem useful_noncalendar_year_hours (c : DurationReckoningCase)
+    (year : c.unit = .year)
+    (defaultRule : UsesDefaultComputation c.source)
+    (ordinary : NoncalendarReckoningByCanon202 c)
+    (dayDefault : UsesDefaultComputation c.daySource) :
+    fixedHours c (365 * 24) :=
+  Or.inr ⟨dayDefault, 365, .year year defaultRule ordinary, rfl⟩
 
 theorem continuous_time_overrides_noncalendar_month_setting
-    (c : Context) (continuous : c.mode = .continuous)
-    (_notSpecified : c.calendarSpecified = false) :
-    fixedHours c .month = none ∧ fixedHours c .year = none := by
-  simp [fixedHours, continuous]
+    (c : DurationReckoningCase) (continuous : c.mode = .continuous) :
+    ¬ FixedUnitDaysByCanon202 c 30 ∧ ¬ FixedUnitDaysByCanon202 c 365 := by
+  constructor
+  · intro fixed
+    cases fixed with
+    | month _ _ ordinary => cases continuous.symm.trans ordinary.1
+  · intro fixed
+    cases fixed with
+    | year _ _ ordinary => cases continuous.symm.trans ordinary.1
 
-/-- c.203's first-day exception and final-day default are distinct. -/
-def countInitialDay (beginsAtDayStart expressInclusion : Bool) : Bool :=
-  beginsAtDayStart || expressInclusion
+theorem continuous_calendar_reckoning_defeats_fixed_hours
+    (c : DurationReckoningCase) (hours : Nat)
+    (calendar : CalendarReckoningRequiredByCanon202p2 c) :
+    ¬ fixedHours c hours := by
+  intro fixed
+  obtain ⟨_, continuous, unit⟩ := calendar
+  rcases fixed with ⟨day, _, _⟩ | ⟨_, days, duration, _⟩
+  · rcases unit with month | year
+    · cases day.symm.trans month
+    · cases day.symm.trans year
+  · cases duration with
+    | week week _ =>
+      rcases unit with month | year
+      · cases week.symm.trans month
+      · cases week.symm.trans year
+    | month _ _ ordinary => cases continuous.symm.trans ordinary.1
+    | year _ _ ordinary => cases continuous.symm.trans ordinary.1
 
-def countFinalDay (contraryEstablished : Bool) : Bool := !contraryEstablished
+/-- The initial day decision refers to the actual start of the period
+and the legally identified beginning of that same day. -/
+structure InitialDayCase where
+  source : ComputationSourceCase
+  sourceAspect : source.aspect = .initialDay
+  day : DayStartCase
+  dayStart : Instant
+  legalDayStart : LegalDayStartByCanon202 day dayStart
+  daySubject : day.startSource.subject = source.subject
+  dayPeriod : day.startSource.interval = source.interval
+  instantIsOnDay : Instant → Instant → Prop
+  periodStartOnDay : instantIsOnDay source.interval.start dayStart
+  expressInitialInclusion : VersionId → ComputationSubject → Interval → Bool → Prop
 
-theorem initial_day_excluded_by_default : countInitialDay false false = false := rfl
-theorem final_day_included_by_default : countFinalDay false = true := rfl
-theorem initial_exception_does_not_change_final_day (b : Bool) :
-    countInitialDay b true = true ∧ countFinalDay false = true := by cases b <;> decide
+inductive InitialDaySelection (c : InitialDayCase) : Type where
+  | default : UsesDefaultComputation c.source → InitialDaySelection c
+  | express (provision : VersionId) (includeDay : Bool) :
+      ExpressContraryProvisionByCanon200 c.source provision →
+      c.source.selectedApplicableContraryRule provision c.source.subject c.source.interval c.source.aspect →
+      c.expressInitialInclusion provision c.source.subject c.source.interval includeDay →
+      InitialDaySelection c
 
-/-- `interiorDays` excludes both endpoint dates. The same-date case counts
-that date once even when both endpoint rules include it. -/
-def countedCalendarDays (interiorDays : Nat) (sameDate beginsAtDayStart
-    expressInitialInclusion contraryFinalRule : Bool) : Nat :=
-  let initial := countInitialDay beginsAtDayStart expressInitialInclusion
-  let final := countFinalDay contraryFinalRule
+def countInitialDay (c : InitialDayCase) (decision : InitialDaySelection c) : Bool :=
+  match decision with
+  | .default _ => decide (c.source.interval.start = c.dayStart)
+  | .express _ includeDay _ _ _ => includeDay
+
+structure FinalDayCase where
+  source : ComputationSourceCase
+  sourceAspect : source.aspect = .finalDay
+  finalDate : CalendarDate
+  expressFinalInclusion : VersionId → ComputationSubject → Interval → CalendarDate → Bool → Prop
+
+inductive FinalDaySelection (c : FinalDayCase) : Type where
+  | default : UsesDefaultComputation c.source → FinalDaySelection c
+  | express (provision : VersionId) (includeDay : Bool) :
+      ExpressContraryProvisionByCanon200 c.source provision →
+      c.source.selectedApplicableContraryRule provision c.source.subject c.source.interval c.source.aspect →
+      c.expressFinalInclusion provision c.source.subject c.source.interval c.finalDate includeDay →
+      FinalDaySelection c
+
+def countFinalDay (c : FinalDayCase) (decision : FinalDaySelection c) : Bool :=
+  match decision with
+  | .default _ => true
+  | .express _ includeDay _ _ _ => includeDay
+
+theorem initial_day_excluded_by_default (c : InitialDayCase)
+    (defaultRule : UsesDefaultComputation c.source)
+    (notBeginning : c.source.interval.start ≠ c.dayStart) :
+    countInitialDay c (.default defaultRule) = false := by
+  simp [countInitialDay, notBeginning]
+
+theorem final_day_included_by_default (c : FinalDayCase) (defaultRule : UsesDefaultComputation c.source) :
+    countFinalDay c (.default defaultRule) = true := rfl
+
+/-- Raw arithmetic on separately determined endpoint inclusions. It
+counts the same date at most once; it does not decide legal priority
+if initial/final inclusion conditions concern the same date. -/
+def countedCalendarDays (interiorDays : Nat) (sameDate initialIncluded finalIncluded : Bool) : Nat :=
   if sameDate then
-    if initial || final then 1 else 0
+    if initialIncluded || finalIncluded then 1 else 0
   else
-    interiorDays + (if initial then 1 else 0) + (if final then 1 else 0)
+    interiorDays + (if initialIncluded then 1 else 0) + (if finalIncluded then 1 else 0)
 
 theorem default_distinct_endpoint_count (interiorDays : Nat) :
-    countedCalendarDays interiorDays false false false false =
-      interiorDays + 1 := by simp [countedCalendarDays, countInitialDay, countFinalDay]
+    countedCalendarDays interiorDays false false true =
+      interiorDays + 1 := by simp [countedCalendarDays]
 
 theorem express_initial_inclusion_adds_one (interiorDays : Nat) :
-    countedCalendarDays interiorDays false false true false =
-      interiorDays + 2 := by simp [countedCalendarDays, countInitialDay, countFinalDay]
+    countedCalendarDays interiorDays false true true =
+      interiorDays + 2 := by simp [countedCalendarDays]
 
-theorem same_date_not_double_counted (beginning express contrary : Bool) :
-    countedCalendarDays 0 true beginning express contrary ≤ 1 := by
-  cases beginning <;> cases express <;> cases contrary <;>
-    decide
+theorem same_date_not_double_counted (initial final : Bool) :
+    countedCalendarDays 0 true initial final ≤ 1 := by
+  cases initial <;> cases final <;> decide
 
 /-- A calendar model supplies target months, years, week endpoints and actual
 month lengths. Canon 203 does not itself choose Gregorian or civil reckoning. -/
@@ -340,7 +533,11 @@ def finalEndpoint? (model : CalendarModel) (startDate : CalendarDate)
 The contract does not select a civil or canonical calendar. -/
 structure CalendarCorrespondence where
   model : CalendarModel
+  validDate : CalendarDate → Prop
+  validDateDayBounds : ∀ date, validDate date → 0 < date.day ∧ date.day ≤ model.lastDay date.year date.month
   ordinalDay : CalendarDate → Nat
+  ordinalDayInjective : ∀ left right, validDate left → validDate right →
+    ordinalDay left = ordinalDay right → left = right
   monthSerial : Nat → Nat → Nat
   weeksAdvanceSevenDays : ∀ date n,
     ordinalDay (model.weeksLater date n) = ordinalDay date + 7 * n
@@ -355,78 +552,135 @@ structure CalendarCorrespondence where
 def CalendarPeriod.positive : CalendarPeriod → Prop
   | .weeks n | .months n | .years n => 0 < n
 
-/-- The legal c.203 §2 rule concerns at least one whole calendar unit.
-`defaultFinalEndpoint` remains useful as raw arithmetic for zero units, but
-that raw input is not promoted to a legal final day. -/
-inductive Canon203p2FinalDay (calendar : CalendarCorrespondence)
-    (startDate : CalendarDate) (period : CalendarPeriod)
-    (contrary : Option FinalEndpoint) : FinalEndpoint → Prop where
-  | byCalendar : contrary = none → period.positive →
-      Canon203p2FinalDay calendar startDate period contrary
-        (defaultFinalEndpoint calendar.model startDate period)
+def CalendarPeriod.unit : CalendarPeriod → Unit
+  | .weeks _ => .week
+  | .months _ => .month
+  | .years _ => .year
+
+/-- The exact referent of the day bearing the same number is a qualified
+interpretive choice when the triggering day is excluded. Neither reading
+is selected by default in this model. -/
+inductive CalendarAnchorReading where
+  | triggeringDate
+  | firstCountedDate
+  deriving DecidableEq, Repr
+
+structure CalendarEndpointCase where
+  source : ComputationSourceCase
+  sourceAspect : source.aspect = .calendarEndpoint
+  initial : InitialDayCase
+  initialDecision : InitialDaySelection initial
+  initialSubjectMatches : initial.source.subject = source.subject
+  initialPeriodMatches : initial.source.interval = source.interval
+  calendar : CalendarCorrespondence
+  triggerDate : CalendarDate
+  firstCountedDate : CalendarDate
+  dateOfInstant : Instant → CalendarDate → Prop
+  actualTriggerDate : dateOfInstant source.interval.start triggerDate
+  validTrigger : calendar.validDate triggerDate
+  validFirstCounted : calendar.validDate firstCountedDate
+  firstCountedDateRule : calendar.ordinalDay firstCountedDate =
+    calendar.ordinalDay triggerDate + (if countInitialDay initial initialDecision then 0 else 1)
+  reading : CalendarAnchorReading
+  period : CalendarPeriod
+  duration : DurationReckoningCase
+  sameDurationSubject : duration.source.subject = source.subject
+  sameDurationPeriod : duration.source.interval = source.interval
+  sameDurationUnit : duration.unit = period.unit
+  usefulCalendarSpanUninterrupted : Prop
+  expressEndpoint : VersionId → ComputationSubject → Interval → FinalEndpoint → Prop
+
+def CalendarAnchorDateByCanon203p2 (c : CalendarEndpointCase) : CalendarDate :=
+  match c.reading with
+  | .triggeringDate => c.triggerDate
+  | .firstCountedDate => c.firstCountedDate
+
+def CalendarPeriodAuthorizedByCanon203p2 (c : CalendarEndpointCase) : Prop :=
+  c.period.positive ∧
+  (c.duration.mode = .continuous ∨ c.usefulCalendarSpanUninterrupted) ∧
+  match c.period with
+  | .weeks _ => FixedUnitDaysByCanon202 c.duration 7
+  | .months _ | .years _ => CalendarReckoningByCanon202 c.duration
+
+/-- These default endpoint requirements apply only to a legally identified
+calendar period for which direct calendar advancement is justified. Raw
+calendar arithmetic remains available but does not certify a deadline. -/
+inductive Canon203p2FinalDay (c : CalendarEndpointCase) : FinalEndpoint → Prop where
+  | byCalendar : UsesDefaultComputation c.source →
+      CalendarPeriodAuthorizedByCanon203p2 c →
+      c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date →
+      Canon203p2FinalDay c (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period)
+
+def ExpressFinalEndpointByCanon203p2 (c : CalendarEndpointCase)
+    (provision : VersionId) (endpoint : FinalEndpoint) : Prop :=
+  ExpressContraryProvisionByCanon200 c.source provision ∧
+  c.source.selectedApplicableContraryRule provision c.source.subject c.source.interval c.source.aspect ∧
+  c.expressEndpoint provision c.source.subject c.source.interval endpoint ∧
+  c.calendar.validDate endpoint.date
 
 theorem positive_week_period_ends_after_seven_times_n_days
-    (calendar : CalendarCorrespondence) (date : CalendarDate)
-    (n : Nat) (positive : 0 < n) :
-    Canon203p2FinalDay calendar date (.weeks n) none
-      (defaultFinalEndpoint calendar.model date (.weeks n)) ∧
-    calendar.ordinalDay
-      (defaultFinalEndpoint calendar.model date (.weeks n)).date =
-      calendar.ordinalDay date + 7 * n := by
-  constructor
-  · exact .byCalendar rfl positive
-  · exact calendar.weeksAdvanceSevenDays date n
+    (c : CalendarEndpointCase) (n : Nat) (weeks : c.period = .weeks n)
+    (defaultRule : UsesDefaultComputation c.source)
+    (authorized : CalendarPeriodAuthorizedByCanon203p2 c)
+    (valid : c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date) :
+    Canon203p2FinalDay c (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period) ∧
+    c.calendar.ordinalDay (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date =
+      c.calendar.ordinalDay (CalendarAnchorDateByCanon203p2 c) + 7 * n := by
+  refine ⟨.byCalendar defaultRule authorized valid, ?_⟩
+  rw [weeks]
+  exact c.calendar.weeksAdvanceSevenDays _ n
 
 theorem positive_month_period_ends_in_corresponding_month
-    (calendar : CalendarCorrespondence) (date : CalendarDate)
-    (n : Nat) (positive : 0 < n) :
-    Canon203p2FinalDay calendar date (.months n) none
-      (defaultFinalEndpoint calendar.model date (.months n)) ∧
-    calendar.monthSerial
-      (defaultFinalEndpoint calendar.model date (.months n)).date.year
-      (defaultFinalEndpoint calendar.model date (.months n)).date.month =
-      calendar.monthSerial date.year date.month + n := by
-  constructor
-  · exact .byCalendar rfl positive
-  · exact calendar.monthsAdvanceSerial date n
+    (c : CalendarEndpointCase) (n : Nat) (months : c.period = .months n)
+    (defaultRule : UsesDefaultComputation c.source)
+    (authorized : CalendarPeriodAuthorizedByCanon203p2 c)
+    (valid : c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date) :
+    Canon203p2FinalDay c (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period) ∧
+    c.calendar.monthSerial (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date.year
+      (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date.month =
+      c.calendar.monthSerial (CalendarAnchorDateByCanon203p2 c).year (CalendarAnchorDateByCanon203p2 c).month + n := by
+  refine ⟨.byCalendar defaultRule authorized valid, ?_⟩
+  rw [months]
+  exact c.calendar.monthsAdvanceSerial _ n
 
 theorem positive_year_period_ends_in_corresponding_year_and_month
-    (calendar : CalendarCorrespondence) (date : CalendarDate)
-    (n : Nat) (positive : 0 < n) :
-    Canon203p2FinalDay calendar date (.years n) none
-      (defaultFinalEndpoint calendar.model date (.years n)) ∧
-    (defaultFinalEndpoint calendar.model date (.years n)).date.year =
-      date.year + n ∧
-    (defaultFinalEndpoint calendar.model date (.years n)).date.month =
-      date.month := by
-  refine ⟨.byCalendar rfl positive, ?_, ?_⟩
-  · exact calendar.yearsAdvanceNumber date n
-  · exact calendar.yearsRetainMonth date n
+    (c : CalendarEndpointCase) (n : Nat) (years : c.period = .years n)
+    (defaultRule : UsesDefaultComputation c.source)
+    (authorized : CalendarPeriodAuthorizedByCanon203p2 c)
+    (valid : c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date) :
+    Canon203p2FinalDay c (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period) ∧
+    (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date.year =
+      (CalendarAnchorDateByCanon203p2 c).year + n ∧
+    (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date.month =
+      (CalendarAnchorDateByCanon203p2 c).month := by
+  refine ⟨.byCalendar defaultRule authorized valid, ?_, ?_⟩
+  · rw [years]; exact c.calendar.yearsAdvanceNumber _ n
+  · rw [years]; exact c.calendar.yearsRetainMonth _ n
 
 theorem every_canon203p2_endpoint_finishes_with_its_final_day
-    (calendar : CalendarCorrespondence) (date : CalendarDate)
-    (period : CalendarPeriod) (contrary : Option FinalEndpoint)
-    (endpoint : FinalEndpoint)
-    (valid : Canon203p2FinalDay calendar date period contrary endpoint) :
-    endpoint.endsWithDay = true := by
-  cases valid with
-  | byCalendar _ _ => cases period <;> rfl
+    (c : CalendarEndpointCase) (endpoint : FinalEndpoint)
+    (valid : Canon203p2FinalDay c endpoint) : endpoint.endsWithDay = true := by
+  cases valid
+  cases c.period <;> rfl
 
 theorem zero_length_calendar_period_is_not_canon203p2_period
-    (calendar : CalendarCorrespondence) (date : CalendarDate)
-    (endpoint : FinalEndpoint) :
-    ¬ Canon203p2FinalDay calendar date (.weeks 0) none endpoint := by
+    (c : CalendarEndpointCase) (endpoint : FinalEndpoint)
+    (zero : c.period = .weeks 0) :
+    ¬ Canon203p2FinalDay c endpoint := by
   intro valid
   cases valid with
-  | byCalendar _ positive => exact (Nat.not_lt_zero 0) positive
+  | byCalendar _ authorized _ =>
+      have positive := authorized.1
+      rw [zero] at positive
+      exact (Nat.not_lt_zero 0) positive
 
 theorem contrary_endpoint_has_no_default_canon203p2_route
-    (calendar : CalendarCorrespondence) (date : CalendarDate)
-    (period : CalendarPeriod) (other endpoint : FinalEndpoint) :
-    ¬ Canon203p2FinalDay calendar date period (some other) endpoint := by
+    (c : CalendarEndpointCase) (other endpoint : FinalEndpoint) provision
+    (express : ExpressFinalEndpointByCanon203p2 c provision other) :
+    ¬ Canon203p2FinalDay c endpoint := by
   intro valid
   cases valid with
-  | byCalendar noContrary _ => cases noContrary
+  | byCalendar defaultRule _ _ => exact defaultRule.2 ⟨provision, express.1⟩
 
 theorem missing_day_uses_month_end (original last : Nat) (h : last < original) :
     correspondingOrLast original last = last := by
@@ -471,9 +725,23 @@ theorem year_endpoint_missing_day (model : CalendarModel)
         (model.yearsLater startDate n).2 := by
   simp [defaultFinalEndpoint, missing_day_uses_month_end, h]
 
-theorem initial_day_exception (express : Bool) :
-    countInitialDay true express = true := by cases express <;> decide
+theorem initial_day_exception (c : InitialDayCase)
+    (defaultRule : UsesDefaultComputation c.source)
+    (beginning : c.source.interval.start = c.dayStart) :
+    countInitialDay c (.default defaultRule) = true := by
+  simp [countInitialDay, beginning]
 
-theorem final_day_contrary_rule : countFinalDay true = false := rfl
+theorem express_initial_day_controls_inclusion (c : InitialDayCase)
+    (provision : VersionId) (includeDay : Bool)
+    (express : ExpressContraryProvisionByCanon200 c.source provision)
+    (selected : c.source.selectedApplicableContraryRule provision c.source.subject c.source.interval c.source.aspect)
+    (specified : c.expressInitialInclusion provision c.source.subject c.source.interval includeDay) :
+    countInitialDay c (.express provision includeDay express selected specified) = includeDay := rfl
+
+theorem final_day_contrary_rule (c : FinalDayCase) provision includeDay
+    (express : ExpressContraryProvisionByCanon200 c.source provision)
+    (selected : c.source.selectedApplicableContraryRule provision c.source.subject c.source.interval c.source.aspect)
+    (specified : c.expressFinalInclusion provision c.source.subject c.source.interval c.finalDate includeDay) :
+    countFinalDay c (.express provision includeDay express selected specified) = includeDay := rfl
 
 end CanonLaw.Stage4.TimeComputation

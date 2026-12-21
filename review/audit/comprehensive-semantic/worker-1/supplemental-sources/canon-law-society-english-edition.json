@@ -391,6 +391,15 @@
         "page_text_sha256": "a30b9c506951552413ecb35dcc02632e2f81ed2036069cb66b83097a1ce696ab",
         "slice_sha256": "adbd2bf955950fe5a8db902735506e8f46e6eed6fda88dfc0015051a21e2e0cd"
       }
+    ],
+    "CIC:199:maini7@reconciled": [
+      {
+        "page_index": 35,
+        "start": 1299,
+        "end": 1482,
+        "page_text_sha256": "3fec33d8f9bb5dbfa210b6ed32ede2a8392d1437f4aee22f563300f57b579893",
+        "slice_sha256": "7df5f13bc8ce6fcab7fb1b04c8c30e2f87b8d1561df63f66b82430c6918114f1"
+      }
     ]
   },
   "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."

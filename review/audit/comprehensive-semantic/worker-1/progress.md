@@ -1,9 +1,11 @@
 # Worker 1
 
-350/792 provision comparisons recorded.
+400/792 provision comparisons recorded.
 
-Initial severity counts: {'MINOR': 11, 'PASS': 19, 'MAJOR': 276, 'UNRESOLVED': 24, 'CRITICAL': 20}.
+Initial severity counts: {'MINOR': 11, 'PASS': 20, 'MAJOR': 314, 'UNRESOLVED': 24, 'CRITICAL': 31}.
 
-Corrections: 307. Pending compilation: 0.
+Corrections: 356. Pending compilation: 0.
 
-Next: CIC:193:p2@reconciled.
+Next: CIC:220:main@archive-be259afe3e25.
+
+Batch 008 at 50 individually verified provisions; cumulative build, direct mappings, proof audit and central source integration pending. No next provision claimed.

@@ -461,34 +461,83 @@ inductive RemovalRoute where
   | clericalLoss | publicDefection | marriageAttempt
   deriving DecidableEq, Repr
 
+/-- The legal loss routes referenced by c.290, distinct from the
+unchanging sacramental character of valid sacred ordination. -/
+inductive ClericalStateLossRoute where
+  | judicialSentenceOfInvalidOrdination
+  | administrativeDecreeOfInvalidOrdination
+  | legitimatelyImposedDismissal
+  | apostolicSeeRescript
+  deriving Repr, DecidableEq
+
 structure RemovalCase where
   facts : CoherentFacts
   person : PhysicalPersonId
   office : OfficeId
+  tenure : ActId
   heldTime : Instant
   assessmentTime : Instant
   heldOffice : facts.facts.officeHeld person office heldTime
+  tenureHeldAt : ActId → PhysicalPersonId → OfficeId → Instant → Prop
+  actualPriorTenure : tenureHeldAt tenure person office heldTime
+  tenureHeldImmediatelyBefore : ActId → PhysicalPersonId → OfficeId → Instant → Prop
   timeOrder : heldTime.tick ≤ assessmentTime.tick
-  publiclyDefectedFromFaith : PhysicalPersonId → Instant → Prop
-  publiclyDefectedFromCommunion : PhysicalPersonId → Instant → Prop
+  legallyEffectiveClericalStateLoss : ActId → EventId → PhysicalPersonId → Instant → ClericalStateLossRoute → Prop
+  defectedFromCatholicFaith : EventId → PhysicalPersonId → Instant → Prop
+  defectedFromChurchCommunion : EventId → PhysicalPersonId → Instant → Prop
+  actualDefectionPublic : EventId → PhysicalPersonId → Instant → Prop
   attemptedMarriage : PhysicalPersonId → EventId → Prop
   civilOnlyAttempt : EventId → Prop
 
-def RemovalGround (c : RemovalCase) : RemovalRoute → Prop
+/-- A triggering ground must occur while the identified tenure is held,
+no earlier than the recorded prior holding and by the assessment time. -/
+def HeldTenureAtRemovalGroundByCanon194 (c : RemovalCase) (groundTime : Instant) : Prop :=
+  c.heldTime.tick ≤ groundTime.tick ∧
+  groundTime.tick ≤ c.assessmentTime.tick ∧
+  c.tenureHeldImmediatelyBefore c.tenure c.person c.office groundTime
+
+/-- C.194 section 1 n.1 needs proved legal loss of state, rather than
+merely absence of a positive cleric status fact. The legal effectiveness
+of the identified c.290 route is explicit evidence, pending its independent
+source and application review. -/
+def ActualClericalStateLossByCanon194p1i1 (c : RemovalCase) (time : Instant) : Prop :=
+  ∃ act actEvent actTime lossEvent route earlier,
+    c.facts.actEvent act = some actEvent ∧
+    c.facts.facts.eventOccurred actEvent actTime ∧
+    actTime.tick ≤ time.tick ∧
+    c.facts.facts.eventOccurred lossEvent time ∧
+    earlier.tick < time.tick ∧
+    c.facts.facts.hasStatus c.person .cleric earlier ∧
+    c.legallyEffectiveClericalStateLoss act lossEvent c.person time route
+
+/-- Either actual defection must be publicly manifested in the same
+identified event. The c.194 section 2 declaration is separate. -/
+def ActualPublicDefectionEventByCanon194 (c : RemovalCase) (event : EventId) (time : Instant) : Prop :=
+  c.facts.facts.eventOccurred event time ∧
+    c.actualDefectionPublic event c.person time ∧
+    (c.defectedFromCatholicFaith event c.person time ∨
+      c.defectedFromChurchCommunion event c.person time)
+
+def ActualPublicDefectionByCanon194p1i2 (c : RemovalCase) (time : Instant) : Prop :=
+  ∃ event, ActualPublicDefectionEventByCanon194 c event time
+
+def ActualMarriageAttemptEventByCanon194 (c : RemovalCase) (event : EventId) (time : Instant) : Prop :=
+  c.attemptedMarriage c.person event ∧
+    c.facts.facts.hasStatus c.person .cleric time ∧
+    c.facts.facts.eventOccurred event time
+
+def RemovalGroundAt (c : RemovalCase) (route : RemovalRoute) (groundTime : Instant) : Prop :=
+  HeldTenureAtRemovalGroundByCanon194 c groundTime ∧
+  match route with
   | .clericalLoss =>
-      ∃ earlier lossTime, earlier.tick < lossTime.tick ∧
-        lossTime.tick ≤ c.assessmentTime.tick ∧
-        c.facts.facts.hasStatus c.person .cleric earlier ∧
-        ¬ c.facts.facts.hasStatus c.person .cleric lossTime
+      ActualClericalStateLossByCanon194p1i1 c groundTime
   | .publicDefection =>
-      ∃ eventTime, eventTime.tick ≤ c.assessmentTime.tick ∧
-        (c.publiclyDefectedFromFaith c.person eventTime ∨
-          c.publiclyDefectedFromCommunion c.person eventTime)
+      ActualPublicDefectionByCanon194p1i2 c groundTime
   | .marriageAttempt =>
-      ∃ event eventTime, c.attemptedMarriage c.person event ∧
-        c.facts.facts.hasStatus c.person .cleric eventTime ∧
-        c.facts.facts.eventOccurred event eventTime ∧
-        eventTime.tick ≤ c.assessmentTime.tick
+      ∃ event, ActualMarriageAttemptEventByCanon194 c event groundTime
+
+def RemovalGround (c : RemovalCase) (route : RemovalRoute) : Prop :=
+  ∃ groundTime, RemovalGroundAt c route groundTime
 
 def RemovedByCanon194 (c : RemovalCase) : Prop :=
   ∃ route, RemovalGround c route
@@ -511,28 +560,47 @@ theorem civil_only_marriage_attempt_still_removes (c : RemovalCase)
     (_civilOnly : c.civilOnlyAttempt event)
     (cleric : c.facts.facts.hasStatus c.person .cleric eventTime)
     (occurred : c.facts.facts.eventOccurred event eventTime)
-    (beforeAssessment : eventTime.tick ≤ c.assessmentTime.tick) :
+    (heldTenure : HeldTenureAtRemovalGroundByCanon194 c eventTime) :
     RemovedByCanon194 c :=
   attempted_marriage_removes_by_law c
-    ⟨event, eventTime, attempted, cleric, occurred, beforeAssessment⟩
+    ⟨eventTime, heldTenure, event, attempted, cleric, occurred⟩
 
 structure RemovalDeclaration where
   subject : PhysicalPersonId
   office : OfficeId
+  tenure : ActId
   route : RemovalRoute
+  groundEvent : EventId
+  groundTime : Instant
   issuer : SubjectId
   act : ActId
+  declarationEvent : EventId
+  declaredAt : Instant
 
 structure DeclarationModel where
   established : RemovalDeclaration → Prop
-  competentFor : SubjectId → OfficeId → Prop
+  competentFor : SubjectId → ActId → PhysicalPersonId → OfficeId → Instant → Prop
+
+def DeclaredGroundEventByCanon194p2 (c : RemovalCase) (d : RemovalDeclaration) : Prop :=
+  HeldTenureAtRemovalGroundByCanon194 c d.groundTime ∧
+  match d.route with
+  | .clericalLoss => False
+  | .publicDefection => ActualPublicDefectionEventByCanon194 c d.groundEvent d.groundTime
+  | .marriageAttempt => ActualMarriageAttemptEventByCanon194 c d.groundEvent d.groundTime
+
+def ActualDeclarationOfSameRemovalByCanon194p2 (m : DeclarationModel) (c : RemovalCase)
+    (route : RemovalRoute) (d : RemovalDeclaration) : Prop :=
+  m.established d ∧ d.subject = c.person ∧ d.office = c.office ∧
+  d.tenure = c.tenure ∧ d.route = route ∧ DeclaredGroundEventByCanon194p2 c d ∧
+  c.facts.actEvent d.act = some d.declarationEvent ∧
+  c.facts.facts.eventOccurred d.declarationEvent d.declaredAt ∧
+  c.facts.facts.participant d.act d.issuer .actor ∧
+  d.groundTime.tick ≤ d.declaredAt.tick ∧ d.declaredAt.tick ≤ c.assessmentTime.tick ∧
+  m.competentFor d.issuer d.tenure d.subject d.office d.declaredAt
 
 def HasCompetentDeclaration (m : DeclarationModel) (c : RemovalCase)
     (route : RemovalRoute) : Prop :=
-  ∃ declaration, m.established declaration ∧
-    declaration.subject = c.person ∧ declaration.office = c.office ∧
-    declaration.route = route ∧
-    m.competentFor declaration.issuer c.office
+  ∃ declaration, ActualDeclarationOfSameRemovalByCanon194p2 m c route declaration
 
 /-- C.194 §2 requires a competent declaration for enforcement of routes 2
 and 3. The first route has no such requirement in this provision. -/
@@ -560,11 +628,9 @@ theorem attempted_marriage_enforcement_needs_declaration
 theorem competent_declaration_enables_canon194_enforcement
     (m : DeclarationModel) (c : RemovalCase) (route : RemovalRoute)
     (ground : RemovalGround c route) (d : RemovalDeclaration)
-    (established : m.established d) (subject : d.subject = c.person)
-    (office : d.office = c.office) (sameRoute : d.route = route)
-    (competent : m.competentFor d.issuer c.office) :
+    (declared : ActualDeclarationOfSameRemovalByCanon194p2 m c route d) :
     EnforceableUnderCanon194 m c route :=
-  ⟨ground, Or.inr ⟨d, established, subject, office, sameRoute, competent⟩⟩
+  ⟨ground, Or.inr ⟨d, declared⟩⟩
 
 theorem clerical_loss_needs_no_canon194_declaration
     (m : DeclarationModel) (c : RemovalCase)
@@ -577,11 +643,11 @@ theorem automatic_removal_need_not_be_enforceable
     ∃ m : DeclarationModel,
       RemovedByCanon194 c ∧
       ¬ EnforceableUnderCanon194 m c .publicDefection := by
-  let m : DeclarationModel := ⟨fun _ => False, fun _ _ => False⟩
+  let m : DeclarationModel := ⟨fun _ => False, fun _ _ _ _ _ => False⟩
   refine ⟨m, public_defection_removes_by_law c ground, ?_⟩
   intro enforceable
-  obtain ⟨declaration, established, _⟩ :=
+  obtain ⟨_, declaration⟩ :=
     public_defection_enforcement_needs_declaration m c enforceable
-  exact established
+  exact declaration.1
 
 end CanonLaw.Stage4.SimpleOfficeNorms
