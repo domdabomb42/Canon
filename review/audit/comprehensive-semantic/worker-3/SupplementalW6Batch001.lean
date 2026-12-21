@@ -62,17 +62,56 @@ example : ¬ oralWitnessTestimonyCompliesByCanon1566 ⟨true,true,true,true,true
 example : ¬ oralWitnessTestimonyCompliesByCanon1566 ⟨true,false,true,true,true,true⟩ := by
   simp [oralWitnessTestimonyCompliesByCanon1566, notesConsultationAvailableByCanon1566]
 
--- CIC:1567:p1: notary record, immediacy and exact words for trial material.
-example : notaryResponseRecordCompliesByCanon1567p1 ⟨true,true,true,true,true⟩ := by
-  simp [notaryResponseRecordCompliesByCanon1567p1]
-example : ¬ notaryResponseRecordCompliesByCanon1567p1 ⟨true,true,false,true,true⟩ := by
-  simp [notaryResponseRecordCompliesByCanon1567p1]
-example : ¬ notaryResponseRecordCompliesByCanon1567p1 ⟨true,false,true,true,true⟩ := by
-  simp [notaryResponseRecordCompliesByCanon1567p1]
-example : ¬ notaryResponseRecordCompliesByCanon1567p1 ⟨true,true,true,true,false⟩ := by
-  simp [notaryResponseRecordCompliesByCanon1567p1]
-example : notaryResponseRecordCompliesByCanon1567p1 ⟨true,true,true,false,false⟩ := by
-  simp [notaryResponseRecordCompliesByCanon1567p1]
+-- CIC:1567:p1 and p2 cross-reference: immediate writing or completed tape route.
+def noTape1567 : TapeRecordingReviewByCanon1567p2 := ⟨false,false,false,false,false⟩
+def validTape1567 : TapeRecordingReviewByCanon1567p2 := ⟨true,true,true,true,true⟩
+def immediate1567 : WitnessResponseRecordByCanon1567p1 := ⟨true,true,true,true,true,noTape1567⟩
+def delayed1567 : WitnessResponseRecordByCanon1567p1 := ⟨true,true,false,true,true,validTape1567⟩
+example : notaryResponseRecordCompliesByCanon1567p1 immediate1567 := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, immediate1567]
+example : ¬ notaryResponseRecordCompliesByCanon1567p1 { immediate1567 with immediatelyRecorded := false } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, completedTapeRecordingRouteByCanon1567p2, immediate1567, noTape1567]
+example : ¬ notaryResponseRecordCompliesByCanon1567p1 { immediate1567 with notaryReducedResponseToWriting := false } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, immediate1567]
+example : ¬ notaryResponseRecordCompliesByCanon1567p1 { immediate1567 with exactTestimonyWordsRecorded := false } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, immediate1567]
+example : notaryResponseRecordCompliesByCanon1567p1 { immediate1567 with directlyTouchesTrialMatter := false, exactTestimonyWordsRecorded := false } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, immediate1567]
+example : completedTapeRecordingRouteByCanon1567p2 validTape1567 := by
+  simp [completedTapeRecordingRouteByCanon1567p2, validTape1567]
+example : notaryResponseRecordCompliesByCanon1567p1 delayed1567 := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, completedTapeRecordingRouteByCanon1567p2, delayed1567, validTape1567]
+example : ¬ notaryResponseRecordCompliesByCanon1567p1 { delayed1567 with tapeRecordingReview := { validTape1567 with tapeRecordingAdmitted := false } } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, completedTapeRecordingRouteByCanon1567p2, delayed1567, validTape1567]
+example : ¬ notaryResponseRecordCompliesByCanon1567p1 { delayed1567 with tapeRecordingReview := { validTape1567 with responsesLaterTranscribed := false } } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, completedTapeRecordingRouteByCanon1567p2, delayed1567, validTape1567]
+example : ¬ notaryResponseRecordCompliesByCanon1567p1 { delayed1567 with tapeRecordingReview := { validTape1567 with deponentSignedTranscription := false } } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, completedTapeRecordingRouteByCanon1567p2, delayed1567, validTape1567]
+example : notaryResponseRecordCompliesByCanon1567p1 { delayed1567 with tapeRecordingReview := { validTape1567 with deponentSignaturePossible := false, deponentSignedTranscription := false } } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, completedTapeRecordingRouteByCanon1567p2, delayed1567, validTape1567]
+example : ¬ notaryResponseRecordCompliesByCanon1567p1 { delayed1567 with exactTestimonyWordsRecorded := false } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, completedTapeRecordingRouteByCanon1567p2, delayed1567, validTape1567]
+
+-- CIC:1567:p2: conditional permission and actual-use compliance separate.
+example : tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2 true true true = true := rfl
+example : tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2 true false false = true := rfl
+example : tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2 false true true = false := rfl
+example : tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2 true true false = false := rfl
+example : actualTapeRecordingUseCompliesByCanon1567p2 noTape1567 := by
+  simp [actualTapeRecordingUseCompliesByCanon1567p2, noTape1567]
+example : actualTapeRecordingUseCompliesByCanon1567p2 validTape1567 := by
+  simp [actualTapeRecordingUseCompliesByCanon1567p2, completedTapeRecordingRouteByCanon1567p2, validTape1567]
+example : ¬ actualTapeRecordingUseCompliesByCanon1567p2 { validTape1567 with tapeRecordingAdmitted := false } := by
+  simp [actualTapeRecordingUseCompliesByCanon1567p2, completedTapeRecordingRouteByCanon1567p2, validTape1567]
+example : ¬ actualTapeRecordingUseCompliesByCanon1567p2 { validTape1567 with responsesLaterTranscribed := false } := by
+  simp [actualTapeRecordingUseCompliesByCanon1567p2, completedTapeRecordingRouteByCanon1567p2, validTape1567]
+example : ¬ actualTapeRecordingUseCompliesByCanon1567p2 { validTape1567 with deponentSignedTranscription := false } := by
+  simp [actualTapeRecordingUseCompliesByCanon1567p2, completedTapeRecordingRouteByCanon1567p2, validTape1567]
+example : notaryResponseRecordCompliesByCanon1567p1 { immediate1567 with tapeRecordingReview := { validTape1567 with tapeRecordingAdmitted := false } } := by
+  simp [notaryResponseRecordCompliesByCanon1567p1, immediate1567]
+example : ¬ actualTapeRecordingUseCompliesByCanon1567p2
+    { immediate1567 with tapeRecordingReview := { validTape1567 with tapeRecordingAdmitted := false } }.tapeRecordingReview := by
+  simp [actualTapeRecordingUseCompliesByCanon1567p2, completedTapeRecordingRouteByCanon1567p2, immediate1567, validTape1567]
 
 -- CIC:1568: notary record in acts and relevant witness-examination content.
 def complete1568 : TestimonyMinuteReviewByCanon1568 := ⟨true,true,true,true,true,true⟩
@@ -96,11 +135,20 @@ example : ¬ depositionReviewCompliesByCanon1569p1 { complete1569p1 with opportu
 example : ¬ depositionReviewCompliesByCanon1569p1 { complete1569p1 with opportunityToVary := false } := by simp [depositionReviewCompliesByCanon1569p1, complete1569p1]
 example : depositionReviewCompliesByCanon1569p1 ⟨false,false,false,false,false,false,false,false⟩ := by simp [depositionReviewCompliesByCanon1569p1]
 
--- CIC:1569:p2: three signatures with no separate review input.
-example : depositionSignaturesComplyByCanon1569p2 ⟨true,true,true,true⟩ := by simp [depositionSignaturesComplyByCanon1569p2]
-example : ¬ depositionSignaturesComplyByCanon1569p2 ⟨true,false,true,true⟩ := by simp [depositionSignaturesComplyByCanon1569p2]
-example : ¬ depositionSignaturesComplyByCanon1569p2 ⟨true,true,true,false⟩ := by simp [depositionSignaturesComplyByCanon1569p2]
-example : depositionSignaturesComplyByCanon1569p2 ⟨false,false,false,false⟩ := by simp [depositionSignaturesComplyByCanon1569p2]
+-- CIC:1569:p2: ordinary signatures or c1473 substitute for witness only.
+def signed1569 : DepositionSignaturesByCanon1569p2 := ⟨true,.signed,true,true,false,false,false,false⟩
+def unable1569 : DepositionSignaturesByCanon1569p2 := ⟨true,.unable,true,true,true,true,true,true⟩
+example : depositionSignaturesComplyByCanon1569p2 signed1569 := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, signed1569]
+example : depositionSignaturesComplyByCanon1569p2 unable1569 := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, unable1569]
+example : depositionSignaturesComplyByCanon1569p2 { unable1569 with witnessSignatureStatus := .unwilling } := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, unable1569]
+example : ¬ depositionSignaturesComplyByCanon1569p2 { unable1569 with witnessSignatureStatus := .missingWithoutReason } := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, unable1569]
+example : ¬ depositionSignaturesComplyByCanon1569p2 { unable1569 with inabilityOrUnwillingnessNotedInActs := false } := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, unable1569]
+example : ¬ depositionSignaturesComplyByCanon1569p2 { unable1569 with actReadVerbatimToWitness := false } := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, unable1569]
+example : ¬ depositionSignaturesComplyByCanon1569p2 { unable1569 with judgeAttestedVerbatimReadingAndMissingSignatureReason := false } := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, unable1569]
+example : ¬ depositionSignaturesComplyByCanon1569p2 { unable1569 with witnessSignatureStatus := .unwilling, notaryAttestedVerbatimReadingAndMissingSignatureReason := false } := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, unable1569]
+example : ¬ depositionSignaturesComplyByCanon1569p2 { unable1569 with judgeSigned := false } := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, unable1569]
+example : ¬ depositionSignaturesComplyByCanon1569p2 { signed1569 with notarySigned := false } := by simp [depositionSignaturesComplyByCanon1569p2, witnessSignatureCompliesByCanon1473, signed1569]
+example : depositionSignaturesComplyByCanon1569p2 ⟨false,.missingWithoutReason,false,false,false,false,false,false⟩ := by simp [depositionSignaturesComplyByCanon1569p2]
 
 -- CIC:1570: recall after earlier examination, initiation alternatives, no two dangers.
 def recall1570 : WitnessRecallReviewByCanon1570 := ⟨true,true,.partyRequest,true,true,true⟩
@@ -120,14 +168,18 @@ example : ¬ witnessReimbursementCompliesByCanon1571 { assessed1571 with judgeEq
 example : witnessReimbursementCompliesByCanon1571 { assessed1571 with profitLostForGivingTestimony := false, actualProfitReimbursed := 0 } := by simp [witnessReimbursementCompliesByCanon1571, assessed1571]
 
 -- CIC:1572 main and items 1-4: conditional letter request, factor-specific review.
-def review1572 : WitnessCredibilityReviewByCanon1572 := ⟨true,false,false,true,true,true,true⟩
+def review1572 : WitnessCredibilityReviewByCanon1572 := ⟨true,false,false,false,true,true,true,true⟩
 example : credibilityReviewCompliesByCanon1572 review1572 := by
   simp [credibilityReviewCompliesByCanon1572, credibilityLettersComplyByCanon1572,
     credibilityConditionCompliesByCanon1572i1, credibilityKnowledgeCompliesByCanon1572i2,
     credibilityConsistencyCompliesByCanon1572i3, credibilityCorroborationCompliesByCanon1572i4, review1572]
 example : ¬ credibilityLettersComplyByCanon1572 { review1572 with testimonialLettersNeeded := true } := by
   simp [credibilityLettersComplyByCanon1572, review1572]
-example : credibilityLettersComplyByCanon1572 { review1572 with testimonialLettersNeeded := true, testimonialLettersRequested := true } := by
+example : ¬ credibilityLettersComplyByCanon1572 { review1572 with testimonialLettersNeeded := true, testimonialLettersRequested := true } := by
+  simp [credibilityLettersComplyByCanon1572, review1572]
+example : credibilityLettersComplyByCanon1572 { review1572 with testimonialLettersNeeded := true, testimonialLettersRequested := true, testimonialLettersRequestedBeforeConsideration := true } := by
+  simp [credibilityLettersComplyByCanon1572, review1572]
+example : credibilityLettersComplyByCanon1572 { review1572 with judgeEvaluatesTestimony := false, testimonialLettersNeeded := true } := by
   simp [credibilityLettersComplyByCanon1572, review1572]
 example : credibilityConditionCompliesByCanon1572i1 review1572 := by simp [credibilityConditionCompliesByCanon1572i1, review1572]
 example : ¬ credibilityConditionCompliesByCanon1572i1 { review1572 with conditionAndHonestyConsidered := false } := by simp [credibilityConditionCompliesByCanon1572i1, review1572]
@@ -138,6 +190,7 @@ example : credibilityKnowledgeCompliesByCanon1572i2 { review1572 with conditionA
 example : credibilityConsistencyCompliesByCanon1572i3 review1572 := by simp [credibilityConsistencyCompliesByCanon1572i3, review1572]
 example : ¬ credibilityConsistencyCompliesByCanon1572i3 { review1572 with consistencyAndVariabilityConsidered := false } := by simp [credibilityConsistencyCompliesByCanon1572i3, review1572]
 example : credibilityConsistencyCompliesByCanon1572i3 { review1572 with coWitnessesAndOtherProofConsidered := false } := by simp [credibilityConsistencyCompliesByCanon1572i3, review1572]
+example : credibilityCorroborationCompliesByCanon1572i4 { review1572 with consistencyAndVariabilityConsidered := false } := by simp [credibilityCorroborationCompliesByCanon1572i4, review1572]
 example : ¬ credibilityCorroborationCompliesByCanon1572i4 { review1572 with coWitnessesAndOtherProofConsidered := false } := by simp [credibilityCorroborationCompliesByCanon1572i4, review1572]
 example : credibilityCorroborationCompliesByCanon1572i4 { review1572 with judgeEvaluatesTestimony := false, coWitnessesAndOtherProofConsidered := false } := by simp [credibilityCorroborationCompliesByCanon1572i4]
 
@@ -230,14 +283,20 @@ example : expertDecisionReasonsComplyByCanon1579p2 ⟨true,false,false,true,true
 example : ¬ expertDecisionReasonsComplyByCanon1579p2 ⟨true,true,true,true,false⟩ := by simp [expertDecisionReasonsComplyByCanon1579p2]
 example : expertDecisionReasonsComplyByCanon1579p2 ⟨true,true,true,false,false⟩ := by simp [expertDecisionReasonsComplyByCanon1579p2]
 
--- CIC:1580: actual payment of expenses and fees as equitably determined, particular law.
-def comp1580 : ExpertCompensationReviewByCanon1580 := ⟨true,true,true,true,3,9,3,9⟩
-example : expertCompensationCompliesByCanon1580 comp1580 := by simp [expertCompensationCompliesByCanon1580, comp1580]
-example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with paidFees := 8 } := by simp [expertCompensationCompliesByCanon1580, comp1580]
-example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with paidExpenses := 2 } := by simp [expertCompensationCompliesByCanon1580, comp1580]
-example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with particularLawRespected := false } := by simp [expertCompensationCompliesByCanon1580, comp1580]
-example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with judgeEquitablyDeterminedFees := false } := by simp [expertCompensationCompliesByCanon1580, comp1580]
-example : expertCompensationCompliesByCanon1580 ⟨false,false,false,false,0,0,0,0⟩ := by simp [expertCompensationCompliesByCanon1580]
+-- CIC:1580: each payable class, actual payment, particular law and equitable determination.
+def comp1580 : ExpertCompensationReviewByCanon1580 := ⟨true,true,true,true,true,true,true,3,9,3,9⟩
+example : expertCompensationCompliesByCanon1580 comp1580 := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with paidFees := 8 } := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with paidExpenses := 2 } := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with particularLawRespected := false } := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with judgeEquitablyDeterminedFees := false } := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : expertCompensationCompliesByCanon1580 { comp1580 with reviewedFeesDueUnderParticularLaw := false, judgeEquitablyDeterminedFees := false, paidFees := 0 } := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : expertCompensationCompliesByCanon1580 { comp1580 with reviewedExpensesDueUnderParticularLaw := false, judgeEquitablyDeterminedExpenses := false, paidExpenses := 0 } := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : expertCompensationRequiredByCanon1580 { comp1580 with reviewedExpensesDueUnderParticularLaw := false, reviewedFeesDueUnderParticularLaw := false } = false := rfl
+example : expertCompensationRequiredByCanon1580 { comp1580 with expertServicesRendered := false, reviewedFeesDueUnderParticularLaw := false } = true := rfl
+example : ¬ expertCompensationCompliesByCanon1580 { comp1580 with expertServicesRendered := false, reviewedFeesDueUnderParticularLaw := false, paidExpenses := 0 } := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : expertCompensationCompliesByCanon1580 { comp1580 with expertServicesRendered := false, reviewedFeesDueUnderParticularLaw := false, paidFees := 0 } := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580, comp1580]
+example : expertCompensationCompliesByCanon1580 ⟨false,false,false,false,false,false,false,0,0,0,0⟩ := by simp [expertCompensationCompliesByCanon1580, expertCompensationRequiredByCanon1580]
 
 -- CIC:1581:p1: designation right, approval prerequisite and actual approval are separate.
 example : privateExpertDesignationAvailableByCanon1581p1 ⟨true,false,false⟩ = true := rfl
@@ -298,15 +357,22 @@ example : ¬ incidentalPetitionCompliesByCanon1588 ⟨.oral,false,true⟩ := by 
 example : ¬ incidentalPetitionCompliesByCanon1588 ⟨.written,true,false⟩ := by simp [incidentalPetitionCompliesByCanon1588]
 
 -- CIC:1589:p1: prompt ruling after petition/hearing; rejection or correct admission route.
-def preliminary1589 : IncidentalPreliminaryReviewByCanon1589p1 := ⟨true,true,true,true,true,true,some .admitByInterlocutorySentence⟩
-example : incidentalPreliminaryDecisionCompliesByCanon1589p1 preliminary1589 := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, incidentalDispositionRequiredByCanon1589p1, preliminary1589]
-example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with disposition := some .admitByDecree } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, incidentalDispositionRequiredByCanon1589p1, preliminary1589]
-example : incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with judgeFoundGravityRequiresInterlocutorySentence := false, disposition := some .admitByDecree } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, incidentalDispositionRequiredByCanon1589p1, preliminary1589]
-example : incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with judgeFoundPrincipalCauseConnection := false, disposition := some .rejectAtThreshold } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, incidentalDispositionRequiredByCanon1589p1, preliminary1589]
-example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with judgeDecidedPromptly := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
+def preliminary1589 : IncidentalPreliminaryReviewByCanon1589p1 := ⟨true,true,true,true,true,true,true,some .admitByInterlocutorySentence⟩
+example : incidentalPreliminaryDecisionCompliesByCanon1589p1 preliminary1589 := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, incidentalDispositionRequiredByCanon1589p1, incidentalDispositionFromReviewedFindingsByCanon1589p1, preliminary1589]
+example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with disposition := some .admitByDecree } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, incidentalDispositionRequiredByCanon1589p1, incidentalDispositionFromReviewedFindingsByCanon1589p1, preliminary1589]
+example : incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with judgeFoundGravityRequiresInterlocutorySentence := false, disposition := some .admitByDecree } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, incidentalDispositionRequiredByCanon1589p1, incidentalDispositionFromReviewedFindingsByCanon1589p1, preliminary1589]
+example : incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with judgeFoundPrincipalCauseConnection := false, disposition := some .rejectAtThreshold } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, incidentalDispositionRequiredByCanon1589p1, incidentalDispositionFromReviewedFindingsByCanon1589p1, preliminary1589]
+example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with judgeDecidedAsPromptlyAsPossible := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
 example : incidentalPromptDecisionRequiredByCanon1589p1 { preliminary1589 with partiesHeard := false } = false := rfl
-example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with partiesHeard := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
-example : incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with partiesHeard := false, disposition := none, judgeDecidedPromptly := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
+example : incidentalDispositionRequiredByCanon1589p1 { preliminary1589 with partiesHeard := false } = none := rfl
+example : incidentalDispositionRequiredByCanon1589p1 { preliminary1589 with petitionReceived := false } = none := rfl
+example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with partiesHeard := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
+example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with partiesHeard := false, partiesHeardBeforeDisposition := false, disposition := none, judgeDecidedAsPromptlyAsPossible := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
+
+example : incidentalHearingRequiredByCanon1589p1 { preliminary1589 with partiesHeard := false } = true := rfl
+example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with partiesHeardBeforeDisposition := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
+example : ¬ incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with petitionReceived := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
+example : incidentalPreliminaryDecisionCompliesByCanon1589p1 { preliminary1589 with petitionReceived := false, partiesHeard := false, partiesHeardBeforeDisposition := false, disposition := none, judgeDecidedAsPromptlyAsPossible := false } := by simp [incidentalPreliminaryDecisionCompliesByCanon1589p1, incidentalHearingRequiredByCanon1589p1, incidentalPromptDecisionRequiredByCanon1589p1, preliminary1589]
 
 -- CIC:1589:p2: decree directs consideration with principal cause where deferred.
 example : deferredIncidentalDecreeRequiredByCanon1589p2 ⟨true,false⟩ = true := rfl
@@ -321,11 +387,13 @@ example : oralIncidentalProcessCompliesByCanon1590p1 ⟨true,false,true⟩ := by
 example : oralIncidentalProcessCompliesByCanon1590p1 ⟨true,true,false⟩ := by simp [oralIncidentalProcessCompliesByCanon1590p1, oralIncidentalProcessRequiredByCanon1590p1]
 example : oralIncidentalProcessRequiredByCanon1590p1 ⟨false,false,false⟩ = false := rfl
 
--- CIC:1590:p2: decree can be delegated to either lawful recipient, not tribunal to itself.
-example : incidentalDecreeDelegationAvailableByCanon1590p2 ⟨true,.auditorByDelegation⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
-example : incidentalDecreeDelegationAvailableByCanon1590p2 ⟨true,.presidentByDelegation⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
-example : ¬ incidentalDecreeDelegationAvailableByCanon1590p2 ⟨true,.tribunalByDecree⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
-example : ¬ incidentalDecreeDelegationAvailableByCanon1590p2 ⟨false,.auditorByDelegation⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
+-- CIC:1590:p2: tribunal actor can delegate decree route to auditor or president.
+example : incidentalDecreeDelegationAvailableByCanon1590p2 ⟨true,.tribunal,.auditorByDelegation⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
+example : incidentalDecreeDelegationAvailableByCanon1590p2 ⟨true,.tribunal,.presidentByDelegation⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
+example : ¬ incidentalDecreeDelegationAvailableByCanon1590p2 ⟨true,.tribunal,.tribunalByDecree⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
+example : ¬ incidentalDecreeDelegationAvailableByCanon1590p2 ⟨false,.tribunal,.auditorByDelegation⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
+example : ¬ incidentalDecreeDelegationAvailableByCanon1590p2 ⟨true,.other,.auditorByDelegation⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
+example : ¬ incidentalDecreeDelegationAvailableByCanon1590p2 ⟨true,.other,.presidentByDelegation⟩ := by simp [incidentalDecreeDelegationAvailableByCanon1590p2]
 
 -- CIC:1591: qualified actors/origins and both decree/sentence/revoke/reform branches.
 def change1591 : InterlocutoryChangeReviewByCanon1591 := ⟨true,.decree,.revoke,.judge,.partyRequest,true,true⟩
@@ -343,6 +411,7 @@ example : absenceDeclarationRequiredByCanon1592p1 absent1592 := by simp [absence
 example : absenceDeclarationRequiredByCanon1592p1 { absent1592 with respondentDidNotAppear := false, noSuitableAbsenceExcuse := false, reviewedNonresponseUnderCanon1507p1 := true } := by simp [absenceDeclarationRequiredByCanon1592p1, absent1592]
 example : ¬ absenceDeclarationRequiredByCanon1592p1 { absent1592 with noSuitableAbsenceExcuse := false } := by simp [absenceDeclarationRequiredByCanon1592p1, absent1592]
 example : ¬ absenceDeclarationRequiredByCanon1592p1 { absent1592 with respondentCited := false } := by simp [absenceDeclarationRequiredByCanon1592p1, absent1592]
+example : ¬ absenceDeclarationRequiredByCanon1592p1 { absent1592 with applicableProceduralPrerequisitesSatisfied := false } := by simp [absenceDeclarationRequiredByCanon1592p1, absent1592]
 example : absenceDeclarationCompliesByCanon1592p1 absent1592 := by simp [absenceDeclarationCompliesByCanon1592p1, absenceDeclarationRequiredByCanon1592p1, absent1592]
 example : ¬ absenceDeclarationCompliesByCanon1592p1 { absent1592 with judgeDeclaredRespondentAbsent := false } := by simp [absenceDeclarationCompliesByCanon1592p1, absenceDeclarationRequiredByCanon1592p1, absent1592]
 example : ¬ absenceDeclarationCompliesByCanon1592p1 { absent1592 with judgeOrderedProceedThroughDefinitiveSentenceAndExecution := false } := by simp [absenceDeclarationCompliesByCanon1592p1, absenceDeclarationRequiredByCanon1592p1, absent1592]
@@ -356,13 +425,29 @@ example : ¬ absenceDecreeCitationPrerequisiteByCanon1592p2 { service1592 with p
 example : ¬ absenceDecreeCitationPrerequisiteByCanon1592p2 { service1592 with newCitationNeededToEstablishReceipt := true } := by simp [absenceDecreeCitationPrerequisiteByCanon1592p2, service1592]
 example : absenceDecreeCitationPrerequisiteByCanon1592p2 { service1592 with newCitationNeededToEstablishReceipt := true, newCitationActuallyIssuedWhenNeeded := true } := by simp [absenceDecreeCitationPrerequisiteByCanon1592p2, service1592]
 
--- CIC:1593:p1: late appearance or response, predefinition, c1600 proof reservation and anti-delay duty.
-def late1593 : LateRespondentReviewByCanon1593p1 := ⟨true,false,true,true,true⟩
+-- CIC:1592 linked p1/p2: same proposed decree, grounds and timely prior receipt proof.
+example : absenceDeclarationSourceConditionsByCanon1592 ⟨absent1592,service1592,true⟩ := by
+  simp [absenceDeclarationSourceConditionsByCanon1592, absenceDeclarationRequiredByCanon1592p1, absenceDecreeCitationPrerequisiteByCanon1592p2, absent1592, service1592]
+example : ¬ absenceDeclarationSourceConditionsByCanon1592 ⟨absent1592,service1592,false⟩ := by
+  simp [absenceDeclarationSourceConditionsByCanon1592]
+example : ¬ absenceDeclarationSourceConditionsByCanon1592 ⟨absent1592,{ service1592 with judgeHasProofOfThatTimelyLegitimateReceipt := false },true⟩ := by
+  simp [absenceDeclarationSourceConditionsByCanon1592, absenceDeclarationRequiredByCanon1592p1, absenceDecreeCitationPrerequisiteByCanon1592p2, absent1592, service1592]
+example : ¬ absenceDeclarationSourceConditionsByCanon1592 ⟨absent1592,{ service1592 with proofEstablishedAt := 11 },true⟩ := by
+  simp [absenceDeclarationSourceConditionsByCanon1592, absenceDeclarationRequiredByCanon1592p1, absenceDecreeCitationPrerequisiteByCanon1592p2, absent1592, service1592]
+
+-- CIC:1593:p1: late response before definition and positive reviewed proof classification.
+def late1593 : LateRespondentReviewByCanon1593p1 := ⟨true,false,true,.reviewedAdmissible,false,true⟩
 example : lateRespondentConclusionsAvailableByCanon1593p1 late1593 = true := rfl
 example : lateRespondentProofAvailableByCanon1593p1 { late1593 with respondentSubsequentlyAppeared := false, respondentSubsequentlyResponded := true } = true := rfl
-example : lateRespondentProofAvailableByCanon1593p1 { late1593 with proofAdmissibilityUnderCanon1600Reviewed := false } = false := rfl
-example : lateRespondentConclusionsAvailableByCanon1593p1 { late1593 with proofAdmissibilityUnderCanon1600Reviewed := false } = true := rfl
+example : lateRespondentProofAvailableByCanon1593p1 { late1593 with proofReviewUnderCanon1600 := .reviewedOutsideScope } = true := rfl
+example : lateRespondentProofAvailableByCanon1593p1 { late1593 with proofReviewUnderCanon1600 := .reviewedInadmissible } = false := rfl
+example : lateRespondentProofAvailableByCanon1593p1 { late1593 with proofReviewUnderCanon1600 := .notReviewed } = false := rfl
+example : lateRespondentConclusionsAvailableByCanon1593p1 { late1593 with proofReviewUnderCanon1600 := .reviewedInadmissible } = true := rfl
 example : lateRespondentProofAvailableByCanon1593p1 { late1593 with beforeCauseDefinition := false } = false := rfl
+example : lateRespondentProofAdmissionCompliesByCanon1593p1 { late1593 with proofActuallyAdmittedThroughLateRespondentRoute := true } := by simp [lateRespondentProofAdmissionCompliesByCanon1593p1, lateRespondentProofAvailableByCanon1593p1, lateProofGateSatisfiedByCanon1600, lateResponseScopeByCanon1593p1, late1593]
+example : ¬ lateRespondentProofAdmissionCompliesByCanon1593p1 { late1593 with proofReviewUnderCanon1600 := .reviewedInadmissible, proofActuallyAdmittedThroughLateRespondentRoute := true } := by simp [lateRespondentProofAdmissionCompliesByCanon1593p1, lateRespondentProofAvailableByCanon1593p1, lateProofGateSatisfiedByCanon1600, lateResponseScopeByCanon1593p1, late1593]
+example : ¬ lateRespondentProofAdmissionCompliesByCanon1593p1 { late1593 with proofReviewUnderCanon1600 := .notReviewed, proofActuallyAdmittedThroughLateRespondentRoute := true } := by simp [lateRespondentProofAdmissionCompliesByCanon1593p1, lateRespondentProofAvailableByCanon1593p1, lateProofGateSatisfiedByCanon1600, lateResponseScopeByCanon1593p1, late1593]
+example : lateRespondentProofAdmissionCompliesByCanon1593p1 { late1593 with proofReviewUnderCanon1600 := .reviewedInadmissible } := by simp [lateRespondentProofAdmissionCompliesByCanon1593p1, late1593]
 example : lateRespondentDelayGuardCompliesByCanon1593p1 late1593 := by simp [lateRespondentDelayGuardCompliesByCanon1593p1, lateResponseScopeByCanon1593p1, late1593]
 example : ¬ lateRespondentDelayGuardCompliesByCanon1593p1 { late1593 with judgeActedToPreventIntentionalProlongedUnnecessaryDelay := false } := by simp [lateRespondentDelayGuardCompliesByCanon1593p1, lateResponseScopeByCanon1593p1, late1593]
 

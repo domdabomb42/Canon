@@ -1,0 +1,55 @@
+⚠ [110/113] Replayed CanonLaw.Stage4.PenalLaw
+warning: CanonLaw/Stage4/PenalLaw.lean:128:5: Variable name `omission` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _omission
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/PenalLaw.lean:3148:5: Variable name `resumed` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _resumed
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [111/113] Built CanonLaw.BookVII.ProceduralRules (12s)
+warning: CanonLaw/BookVII/ProceduralRules.lean:92:51: Variable name `accusedPresent` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _accusedPresent
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/ProceduralRules.lean:136:4: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reservedPanelValid, reservedCauseRequiresThreeJudges] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/ProceduralRules.lean:233:39: Variable name `panel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _panel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [112/113] Built CanonLaw.BookVII.SentenceProcedure (4.1s)
+⚠ [113/113] Built CanonLaw.BookVII.Parallel.Agent2 (10s)
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:191:5: Variable name `actor` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _actor
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:761:24: This simp argument is unused:
+  incidentalDecreeMayBeDelegated
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CanonLaw/BookVII/Parallel/Agent2.lean:1139:7: Variable name `years` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _years
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (113 jobs).

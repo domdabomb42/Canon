@@ -2036,12 +2036,56 @@ theorem canon1564_question_requires_nondeceptive_nonoffensive_relevant_form
       q.relevantToPendingCause = true :=
   ⟨complies.2.2.2.1, complies.2.2.2.2.1, complies.2.2.2.2.2.2.1, complies.2.2.2.2.2.2.2⟩
 
+/-- Source-bounded conditional permission, with prospective facts about later
+transcription and signature if possible supplied by the caller. No actual
+recording or subsequent fulfillment is inferred from this availability. -/
+def tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2
+    (laterTranscriptionProvided signaturePossible signatureIfPossibleProvided : Bool) : Bool :=
+  laterTranscriptionProvided && (!signaturePossible || signatureIfPossibleProvided)
+
+theorem canon1567p2_permission_is_conditional_on_later_writing_and_possible_signature
+    (laterWritten canSign signatureProvided : Bool) :
+    tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2 laterWritten canSign signatureProvided = true ↔
+    laterWritten = true ∧ (canSign = false ∨ signatureProvided = true) := by
+  cases laterWritten <;> cases canSign <;> cases signatureProvided <;> decide
+
+structure TapeRecordingReviewByCanon1567p2 where
+  tapeRecordingActuallyUsed : Bool
+  tapeRecordingAdmitted : Bool
+  responsesLaterTranscribed : Bool
+  deponentSignaturePossible : Bool
+  deponentSignedTranscription : Bool
+  deriving DecidableEq, Repr
+
+/-- Completed exceptional route, scoped to the same response; permission to
+record alone is not actual later transcription or possible signature. -/
+def completedTapeRecordingRouteByCanon1567p2 (c : TapeRecordingReviewByCanon1567p2) : Prop :=
+  c.tapeRecordingActuallyUsed = true ∧ c.tapeRecordingAdmitted = true ∧
+  c.responsesLaterTranscribed = true ∧
+  (c.deponentSignaturePossible = true → c.deponentSignedTranscription = true)
+
+theorem canon1567p2_admitted_recording_requires_later_transcription_and_possible_signature
+    (c : TapeRecordingReviewByCanon1567p2) (h : completedTapeRecordingRouteByCanon1567p2 c) :
+    c.responsesLaterTranscribed = true ∧
+    (c.deponentSignaturePossible = true → c.deponentSignedTranscription = true) := h.2.2
+
+/-- The actual-use gate is separate from permission and from complying by
+ordinary immediate writing under p1. An unadmitted or unfulfilled recording
+cannot be certified even when p1's ordinary writing was completed. -/
+def actualTapeRecordingUseCompliesByCanon1567p2 (c : TapeRecordingReviewByCanon1567p2) : Prop :=
+  c.tapeRecordingActuallyUsed = true → completedTapeRecordingRouteByCanon1567p2 c
+
+theorem canon1567p2_actual_recording_use_requires_completed_admitted_route
+    (c : TapeRecordingReviewByCanon1567p2) (h : actualTapeRecordingUseCompliesByCanon1567p2 c)
+    (used : c.tapeRecordingActuallyUsed = true) : completedTapeRecordingRouteByCanon1567p2 c := h used
+
 structure WitnessResponseRecordByCanon1567p1 where
   actualWitnessResponse : Bool
   notaryReducedResponseToWriting : Bool
   immediatelyRecorded : Bool
   directlyTouchesTrialMatter : Bool
   exactTestimonyWordsRecorded : Bool
+  tapeRecordingReview : TapeRecordingReviewByCanon1567p2
   deriving DecidableEq, Repr
 
 def notaryResponseRecordRequiredByCanon1567p1 (c : WitnessResponseRecordByCanon1567p1) : Bool :=
@@ -2049,14 +2093,25 @@ def notaryResponseRecordRequiredByCanon1567p1 (c : WitnessResponseRecordByCanon1
 
 def notaryResponseRecordCompliesByCanon1567p1 (c : WitnessResponseRecordByCanon1567p1) : Prop :=
   c.actualWitnessResponse = true →
-    c.notaryReducedResponseToWriting = true ∧ c.immediatelyRecorded = true ∧
+    c.notaryReducedResponseToWriting = true ∧
+      (c.immediatelyRecorded = true ∨ completedTapeRecordingRouteByCanon1567p2 c.tapeRecordingReview) ∧
       (c.directlyTouchesTrialMatter = true → c.exactTestimonyWordsRecorded = true)
 
-theorem canon1567p1_directly_relevant_response_requires_immediate_exact_notary_record
+theorem canon1567p1_directly_relevant_response_requires_exact_notary_record_with_tape_exception
     (c : WitnessResponseRecordByCanon1567p1) (complies : notaryResponseRecordCompliesByCanon1567p1 c)
     (response : c.actualWitnessResponse = true) (direct : c.directlyTouchesTrialMatter = true) :
-    c.notaryReducedResponseToWriting = true ∧ c.immediatelyRecorded = true ∧ c.exactTestimonyWordsRecorded = true :=
+    c.notaryReducedResponseToWriting = true ∧
+    (c.immediatelyRecorded = true ∨ completedTapeRecordingRouteByCanon1567p2 c.tapeRecordingReview) ∧
+    c.exactTestimonyWordsRecorded = true :=
   ⟨(complies response).1, (complies response).2.1, (complies response).2.2 direct⟩
+
+/-- Ordinary immediate-writing route when the exceptional recording route is absent. -/
+theorem canon1567p1_directly_relevant_response_requires_immediate_exact_notary_record
+    (c : WitnessResponseRecordByCanon1567p1) (complies : notaryResponseRecordCompliesByCanon1567p1 c)
+    (response : c.actualWitnessResponse = true) (direct : c.directlyTouchesTrialMatter = true)
+    (noTapeRoute : ¬ completedTapeRecordingRouteByCanon1567p2 c.tapeRecordingReview) :
+    c.notaryReducedResponseToWriting = true ∧ c.immediatelyRecorded = true ∧ c.exactTestimonyWordsRecorded = true :=
+  ⟨(complies response).1, Or.resolve_right (complies response).2.1 noTapeRoute, (complies response).2.2 direct⟩
 
 structure DepositionReviewByCanon1569p1 where
   examinationConcluded : Bool
@@ -2084,26 +2139,63 @@ theorem canon1569p1_review_requires_read_or_play_and_all_revision_opportunities
       c.opportunityToAdd = true ∧ c.opportunityToDelete = true ∧
       c.opportunityToCorrect = true ∧ c.opportunityToVary = true := complies concluded
 
+inductive WitnessSignatureStatusByCanon1473 where
+  | signed | unable | unwilling | missingWithoutReason
+  deriving DecidableEq, Repr
+
 structure DepositionSignaturesByCanon1569p2 where
   examinationCompleted : Bool
-  witnessSigned : Bool
+  witnessSignatureStatus : WitnessSignatureStatusByCanon1473
   judgeSigned : Bool
   notarySigned : Bool
+  inabilityOrUnwillingnessNotedInActs : Bool
+  actReadVerbatimToWitness : Bool
+  judgeAttestedVerbatimReadingAndMissingSignatureReason : Bool
+  notaryAttestedVerbatimReadingAndMissingSignatureReason : Bool
   deriving DecidableEq, Repr
+
+/-- The c.1473 substitute applies only to a witness unable or unwilling to
+sign. It does not dispense the judge and notary from their own signatures. -/
+def witnessSignatureCompliesByCanon1473 (c : DepositionSignaturesByCanon1569p2) : Prop :=
+  match c.witnessSignatureStatus with
+  | .signed => True
+  | .unable | .unwilling => c.inabilityOrUnwillingnessNotedInActs = true ∧
+      c.actReadVerbatimToWitness = true ∧ c.judgeAttestedVerbatimReadingAndMissingSignatureReason = true ∧
+      c.notaryAttestedVerbatimReadingAndMissingSignatureReason = true
+  | .missingWithoutReason => False
 
 def depositionSignaturesComplyByCanon1569p2 (c : DepositionSignaturesByCanon1569p2) : Prop :=
   c.examinationCompleted = true →
-    c.witnessSigned = true ∧ c.judgeSigned = true ∧ c.notarySigned = true
+    witnessSignatureCompliesByCanon1473 c ∧ c.judgeSigned = true ∧ c.notarySigned = true
+
+theorem canon1569p2_completed_examination_requires_signatures_or_witness_exception
+    (c : DepositionSignaturesByCanon1569p2) (complies : depositionSignaturesComplyByCanon1569p2 c)
+    (complete : c.examinationCompleted = true) :
+    witnessSignatureCompliesByCanon1473 c ∧ c.judgeSigned = true ∧ c.notarySigned = true := complies complete
 
 theorem canon1569p2_completed_examination_requires_three_signatures
     (c : DepositionSignaturesByCanon1569p2) (complies : depositionSignaturesComplyByCanon1569p2 c)
-    (complete : c.examinationCompleted = true) :
-    c.witnessSigned = true ∧ c.judgeSigned = true ∧ c.notarySigned = true := complies complete
+    (complete : c.examinationCompleted = true)
+    (ordinary : c.witnessSignatureStatus = .signed) :
+    c.witnessSignatureStatus = .signed ∧ c.judgeSigned = true ∧ c.notarySigned = true :=
+  ⟨ordinary, (complies complete).2⟩
+
+theorem canon1569p2_inability_or_unwillingness_requires_1473_notation_and_attestation
+    (c : DepositionSignaturesByCanon1569p2) (complies : depositionSignaturesComplyByCanon1569p2 c)
+    (complete : c.examinationCompleted = true)
+    (exception : c.witnessSignatureStatus = .unable ∨ c.witnessSignatureStatus = .unwilling) :
+    c.inabilityOrUnwillingnessNotedInActs = true ∧ c.actReadVerbatimToWitness = true ∧
+    c.judgeAttestedVerbatimReadingAndMissingSignatureReason = true ∧
+    c.notaryAttestedVerbatimReadingAndMissingSignatureReason = true := by
+  rcases exception with unable | unwilling
+  · simpa [witnessSignatureCompliesByCanon1473, unable] using (complies complete).1
+  · simpa [witnessSignatureCompliesByCanon1473, unwilling] using (complies complete).1
 
 structure WitnessCredibilityReviewByCanon1572 where
   judgeEvaluatesTestimony : Bool
   testimonialLettersNeeded : Bool
   testimonialLettersRequested : Bool
+  testimonialLettersRequestedBeforeConsideration : Bool
   conditionAndHonestyConsidered : Bool
   personalKnowledgeOpinionRumorHearsayConsidered : Bool
   consistencyAndVariabilityConsidered : Bool
@@ -2111,7 +2203,8 @@ structure WitnessCredibilityReviewByCanon1572 where
   deriving DecidableEq, Repr
 
 def credibilityLettersComplyByCanon1572 (c : WitnessCredibilityReviewByCanon1572) : Prop :=
-  c.judgeEvaluatesTestimony = true → c.testimonialLettersNeeded = true → c.testimonialLettersRequested = true
+  c.judgeEvaluatesTestimony = true → c.testimonialLettersNeeded = true →
+    c.testimonialLettersRequested = true ∧ c.testimonialLettersRequestedBeforeConsideration = true
 
 def credibilityConditionCompliesByCanon1572i1 (c : WitnessCredibilityReviewByCanon1572) : Prop :=
   c.judgeEvaluatesTestimony = true → c.conditionAndHonestyConsidered = true
@@ -2147,6 +2240,10 @@ theorem canon1572i2_evaluation_requires_knowledge_source_distinctions
 theorem canon1572i3_evaluation_requires_consistency_or_variability_review
     (c : WitnessCredibilityReviewByCanon1572) (h : credibilityConsistencyCompliesByCanon1572i3 c)
     (evaluating : c.judgeEvaluatesTestimony = true) : c.consistencyAndVariabilityConsidered = true := h evaluating
+
+theorem canon1572i4_evaluation_requires_cowitness_and_other_proof_review
+    (c : WitnessCredibilityReviewByCanon1572) (h : credibilityCorroborationCompliesByCanon1572i4 c)
+    (evaluating : c.judgeEvaluatesTestimony = true) : c.coWitnessesAndOtherProofConsidered = true := h evaluating
 
 /-- Gate only: the alternative circumstances are reviewed facts; neither
 route proves that the testimony actually merits full proof. -/
@@ -2395,32 +2492,53 @@ inductive IncidentalDispositionByCanon1589p1 where
 structure IncidentalPreliminaryReviewByCanon1589p1 where
   petitionReceived : Bool
   partiesHeard : Bool
+  partiesHeardBeforeDisposition : Bool
   judgeFoundQuestionApparentlyFounded : Bool
   judgeFoundPrincipalCauseConnection : Bool
   judgeFoundGravityRequiresInterlocutorySentence : Bool
-  judgeDecidedPromptly : Bool
+  judgeDecidedAsPromptlyAsPossible : Bool
   disposition : Option IncidentalDispositionByCanon1589p1
   deriving DecidableEq, Repr
+
+def incidentalHearingRequiredByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) : Bool :=
+  c.petitionReceived
 
 def incidentalPromptDecisionRequiredByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) : Bool :=
   c.petitionReceived && c.partiesHeard
 
-def incidentalDispositionRequiredByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) :
+def incidentalDispositionFromReviewedFindingsByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) :
     IncidentalDispositionByCanon1589p1 :=
   if c.judgeFoundQuestionApparentlyFounded && c.judgeFoundPrincipalCauseConnection then
     if c.judgeFoundGravityRequiresInterlocutorySentence then .admitByInterlocutorySentence else .admitByDecree
   else .rejectAtThreshold
 
+/-- No disposition is demanded before the source's petition/hearing trigger. -/
+def incidentalDispositionRequiredByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) :
+    Option IncidentalDispositionByCanon1589p1 :=
+  if incidentalPromptDecisionRequiredByCanon1589p1 c then some (incidentalDispositionFromReviewedFindingsByCanon1589p1 c)
+  else none
+
 def incidentalPreliminaryDecisionCompliesByCanon1589p1 (c : IncidentalPreliminaryReviewByCanon1589p1) : Prop :=
-  (c.disposition.isSome = true → incidentalPromptDecisionRequiredByCanon1589p1 c = true) ∧
+  (incidentalHearingRequiredByCanon1589p1 c = true → c.partiesHeard = true) ∧
+  (c.disposition.isSome = true → incidentalPromptDecisionRequiredByCanon1589p1 c = true ∧
+    c.partiesHeardBeforeDisposition = true) ∧
   (incidentalPromptDecisionRequiredByCanon1589p1 c = true →
-    c.judgeDecidedPromptly = true ∧ c.disposition = some (incidentalDispositionRequiredByCanon1589p1 c))
+    c.judgeDecidedAsPromptlyAsPossible = true ∧ c.disposition = incidentalDispositionRequiredByCanon1589p1 c)
 
 theorem canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition
     (c : IncidentalPreliminaryReviewByCanon1589p1) (h : incidentalPreliminaryDecisionCompliesByCanon1589p1 c)
     (received : c.petitionReceived = true) (heard : c.partiesHeard = true) :
-    c.judgeDecidedPromptly = true ∧ c.disposition = some (incidentalDispositionRequiredByCanon1589p1 c) :=
-  h.2 (by simp [incidentalPromptDecisionRequiredByCanon1589p1, received, heard])
+    c.judgeDecidedAsPromptlyAsPossible = true ∧
+    c.disposition = some (incidentalDispositionFromReviewedFindingsByCanon1589p1 c) := by
+  have required : incidentalPromptDecisionRequiredByCanon1589p1 c = true := by
+    simp [incidentalPromptDecisionRequiredByCanon1589p1, received, heard]
+  simpa [incidentalDispositionRequiredByCanon1589p1, required] using h.2.2 required
+
+theorem canon1589p1_receipt_requires_hearing_and_disposition_requires_prior_hearing
+    (c : IncidentalPreliminaryReviewByCanon1589p1) (h : incidentalPreliminaryDecisionCompliesByCanon1589p1 c) :
+    (c.petitionReceived = true → c.partiesHeard = true) ∧
+    (c.disposition.isSome = true → incidentalPromptDecisionRequiredByCanon1589p1 c = true ∧
+      c.partiesHeardBeforeDisposition = true) := ⟨h.1, h.2.1⟩
 
 structure IncidentalSentenceProcessReviewByCanon1590p1 where
   incidentalQuestionMustBeResolvedBySentence : Bool
@@ -2507,11 +2625,23 @@ theorem canon1592p1_qualified_absence_requires_declaration_and_continuation_orde
     c.judgeDeclaredRespondentAbsent = true ∧
     c.judgeOrderedProceedThroughDefinitiveSentenceAndExecution = true := h ground
 
+/-- A reviewed c.1600 classification for the same proposed proof. Being
+outside that canon's scope and satisfying its applicable requirements are
+separate positive routes; an unreviewed or inadmissible proof cannot pass. -/
+inductive LateProofReviewByCanon1600 where
+  | reviewedOutsideScope | reviewedAdmissible | reviewedInadmissible | notReviewed
+  deriving DecidableEq, Repr
+
+def lateProofGateSatisfiedByCanon1600 : LateProofReviewByCanon1600 → Bool
+  | .reviewedOutsideScope | .reviewedAdmissible => true
+  | .reviewedInadmissible | .notReviewed => false
+
 structure LateRespondentReviewByCanon1593p1 where
   respondentSubsequentlyAppeared : Bool
   respondentSubsequentlyResponded : Bool
   beforeCauseDefinition : Bool
-  proofAdmissibilityUnderCanon1600Reviewed : Bool
+  proofReviewUnderCanon1600 : LateProofReviewByCanon1600
+  proofActuallyAdmittedThroughLateRespondentRoute : Bool
   judgeActedToPreventIntentionalProlongedUnnecessaryDelay : Bool
   deriving DecidableEq, Repr
 
@@ -2522,7 +2652,10 @@ def lateRespondentConclusionsAvailableByCanon1593p1 (c : LateRespondentReviewByC
   lateResponseScopeByCanon1593p1 c
 
 def lateRespondentProofAvailableByCanon1593p1 (c : LateRespondentReviewByCanon1593p1) : Bool :=
-  lateResponseScopeByCanon1593p1 c && c.proofAdmissibilityUnderCanon1600Reviewed
+  lateResponseScopeByCanon1593p1 c && lateProofGateSatisfiedByCanon1600 c.proofReviewUnderCanon1600
+
+def lateRespondentProofAdmissionCompliesByCanon1593p1 (c : LateRespondentReviewByCanon1593p1) : Prop :=
+  c.proofActuallyAdmittedThroughLateRespondentRoute = true → lateRespondentProofAvailableByCanon1593p1 c = true
 
 def lateRespondentDelayGuardCompliesByCanon1593p1 (c : LateRespondentReviewByCanon1593p1) : Prop :=
   lateResponseScopeByCanon1593p1 c = true → c.judgeActedToPreventIntentionalProlongedUnnecessaryDelay = true
@@ -2530,8 +2663,16 @@ def lateRespondentDelayGuardCompliesByCanon1593p1 (c : LateRespondentReviewByCan
 theorem canon1593p1_late_response_preserves_conclusions_and_qualified_proof
     (c : LateRespondentReviewByCanon1593p1) (scope : lateResponseScopeByCanon1593p1 c = true) :
     lateRespondentConclusionsAvailableByCanon1593p1 c = true ∧
-    lateRespondentProofAvailableByCanon1593p1 c = c.proofAdmissibilityUnderCanon1600Reviewed := by
+    lateRespondentProofAvailableByCanon1593p1 c = lateProofGateSatisfiedByCanon1600 c.proofReviewUnderCanon1600 := by
   simp [lateRespondentConclusionsAvailableByCanon1593p1, lateRespondentProofAvailableByCanon1593p1, scope]
 
+theorem canon1593p1_actual_late_proof_admission_requires_positive_canon1600_review
+    (c : LateRespondentReviewByCanon1593p1) (h : lateRespondentProofAdmissionCompliesByCanon1593p1 c)
+    (admitted : c.proofActuallyAdmittedThroughLateRespondentRoute = true) :
+    lateProofGateSatisfiedByCanon1600 c.proofReviewUnderCanon1600 = true := by
+  have available := h admitted
+  have gate : lateResponseScopeByCanon1593p1 c = true ∧ lateProofGateSatisfiedByCanon1600 c.proofReviewUnderCanon1600 = true := by
+    simpa [lateRespondentProofAvailableByCanon1593p1, Bool.and_eq_true] using available
+  exact gate.2
 
 end CanonLaw.BookVII.ProceduralRules

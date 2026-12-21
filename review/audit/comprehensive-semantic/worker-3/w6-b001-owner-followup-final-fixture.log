@@ -1,0 +1,7 @@
+review/audit/comprehensive-semantic/worker-3/SupplementalW6Batch001.lean:114:95: warning: This simp argument is unused:
+  immediate1567
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [actualTapeRecordingUseCompliesByCanon1567p2, completedTapeRecordingRouteByCanon1567p2, validTape1567]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

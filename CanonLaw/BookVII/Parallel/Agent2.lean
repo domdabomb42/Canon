@@ -1684,7 +1684,8 @@ theorem canon1571_both_testimony_linked_losses_reimbursed_as_equitably_assessed
 theorem canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors
     (c : WitnessCredibilityReviewByCanon1572) (h : credibilityReviewCompliesByCanon1572 c)
     (evaluating : c.judgeEvaluatesTestimony = true) :
-    (c.testimonialLettersNeeded = true → c.testimonialLettersRequested = true) ∧
+    (c.testimonialLettersNeeded = true → c.testimonialLettersRequested = true ∧
+      c.testimonialLettersRequestedBeforeConsideration = true) ∧
     c.conditionAndHonestyConsidered = true ∧ c.personalKnowledgeOpinionRumorHearsayConsidered = true ∧
     c.consistencyAndVariabilityConsidered = true ∧ c.coWitnessesAndOtherProofConsidered = true :=
   ⟨h.1 evaluating, h.2.1 evaluating, h.2.2.1 evaluating, h.2.2.2.1 evaluating, h.2.2.2.2 evaluating⟩
@@ -1723,7 +1724,10 @@ theorem canon1578p3_availability_does_not_require_actual_summons
   needed
 
 structure ExpertCompensationReviewByCanon1580 where
+  expertCapacityEstablished : Bool
   expertServicesRendered : Bool
+  reviewedExpensesDueUnderParticularLaw : Bool
+  reviewedFeesDueUnderParticularLaw : Bool
   judgeEquitablyDeterminedExpenses : Bool
   judgeEquitablyDeterminedFees : Bool
   particularLawRespected : Bool
@@ -1734,20 +1738,29 @@ structure ExpertCompensationReviewByCanon1580 where
   deriving DecidableEq, Repr
 
 def expertCompensationRequiredByCanon1580 (c : ExpertCompensationReviewByCanon1580) : Bool :=
-  c.expertServicesRendered
+  c.expertCapacityEstablished && (c.reviewedExpensesDueUnderParticularLaw || c.reviewedFeesDueUnderParticularLaw)
 
+/-- Review whether each class is actually payable under the applicable particular
+law. Expenses can already be due in expert capacity before services are
+rendered; the source does not establish a specific fee, expense or amount. -/
 def expertCompensationCompliesByCanon1580 (c : ExpertCompensationReviewByCanon1580) : Prop :=
-  c.expertServicesRendered = true →
-    c.judgeEquitablyDeterminedExpenses = true ∧ c.judgeEquitablyDeterminedFees = true ∧
-      c.particularLawRespected = true ∧ c.paidExpenses = c.assessedExpenses ∧ c.paidFees = c.assessedFees
+  expertCompensationRequiredByCanon1580 c = true →
+    c.particularLawRespected = true ∧
+    (c.reviewedExpensesDueUnderParticularLaw = true →
+      c.judgeEquitablyDeterminedExpenses = true ∧ c.paidExpenses = c.assessedExpenses) ∧
+    (c.reviewedFeesDueUnderParticularLaw = true →
+      c.judgeEquitablyDeterminedFees = true ∧ c.paidFees = c.assessedFees)
 
 theorem canon1580_equitable_determination_and_payment_are_both_required
     (c : ExpertCompensationReviewByCanon1580) (h : expertCompensationCompliesByCanon1580 c)
-    (rendered : c.expertServicesRendered = true) :
+    (expert : c.expertCapacityEstablished = true) (expensesDue : c.reviewedExpensesDueUnderParticularLaw = true)
+    (feesDue : c.reviewedFeesDueUnderParticularLaw = true) :
     c.judgeEquitablyDeterminedExpenses = true ∧ c.judgeEquitablyDeterminedFees = true ∧
-    c.particularLawRespected = true ∧ c.paidExpenses = c.assessedExpenses ∧ c.paidFees = c.assessedFees :=
-  h rendered
-
+    c.particularLawRespected = true ∧ c.paidExpenses = c.assessedExpenses ∧ c.paidFees = c.assessedFees := by
+  have required : expertCompensationRequiredByCanon1580 c = true := by
+    simp [expertCompensationRequiredByCanon1580, expert, expensesDue]
+  exact ⟨((h required).2.1 expensesDue).1, ((h required).2.2 feesDue).1, (h required).1,
+    ((h required).2.1 expensesDue).2, ((h required).2.2 feesDue).2⟩
 
 structure PrivateExpertParticipationReviewByCanon1581p2 where
   privateExpertApprovedByJudge : Bool
@@ -1829,18 +1842,27 @@ theorem canon1589p2_deferred_issue_requires_decree_directing_consideration_with_
     (deferred : c.judgeDeterminedIssueNeedNotBeResolvedBeforeDefinitiveSentence = true) :
     c.judgeActuallyDecreedConsiderationWithPrincipalCause = true := h deferred
 
+inductive IncidentalDelegatorByCanon1590p2 where
+  | tribunal | other
+  deriving DecidableEq, Repr
+
 structure IncidentalDecreeDelegationReviewByCanon1590p2 where
   questionMustBeResolvedByDecree : Bool
+  proposedDelegator : IncidentalDelegatorByCanon1590p2
   proposedRecipient : IncidentalDecisionMaker
   deriving DecidableEq, Repr
 
 def incidentalDecreeDelegationAvailableByCanon1590p2 (c : IncidentalDecreeDelegationReviewByCanon1590p2) : Prop :=
-  c.questionMustBeResolvedByDecree = true ∧
+  c.questionMustBeResolvedByDecree = true ∧ c.proposedDelegator = .tribunal ∧
     (c.proposedRecipient = .auditorByDelegation ∨ c.proposedRecipient = .presidentByDelegation)
 
 theorem canon1590p2_delegation_recipient_is_auditor_or_president
     (c : IncidentalDecreeDelegationReviewByCanon1590p2) (h : incidentalDecreeDelegationAvailableByCanon1590p2 c) :
-    c.proposedRecipient = .auditorByDelegation ∨ c.proposedRecipient = .presidentByDelegation := h.2
+    c.proposedRecipient = .auditorByDelegation ∨ c.proposedRecipient = .presidentByDelegation := h.2.2
+
+theorem canon1590p2_delegation_available_to_tribunal_for_decree_route
+    (c : IncidentalDecreeDelegationReviewByCanon1590p2) (h : incidentalDecreeDelegationAvailableByCanon1590p2 c) :
+    c.questionMustBeResolvedByDecree = true ∧ c.proposedDelegator = .tribunal := ⟨h.1, h.2.1⟩
 
 structure AbsenceDecreeCitationReviewByCanon1592p2 where
   citationLegitimatelyMade : Bool
@@ -1863,5 +1885,23 @@ theorem canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree
     c.judgeHasProofOfThatTimelyLegitimateReceipt = true ∧ c.proofEstablishedAt < c.proposedAbsenceDecreeAt :=
   ⟨h.2.2.1, h.2.2.2.2⟩
 
+
+/-- Source-linked conditional gate: separate p1 and p2 inputs must be reviewed
+for the same respondent and proposed absence decree. No overall decree validity
+is inferred from this local bridge. -/
+structure ScopedAbsenceDecreeReviewByCanon1592 where
+  absenceReview : RespondentAbsenceReviewByCanon1592p1
+  citationReview : AbsenceDecreeCitationReviewByCanon1592p2
+  reviewedSameRespondentAndProposedAbsenceDecree : Bool
+  deriving DecidableEq, Repr
+
+def absenceDeclarationSourceConditionsByCanon1592 (c : ScopedAbsenceDecreeReviewByCanon1592) : Prop :=
+  c.reviewedSameRespondentAndProposedAbsenceDecree = true ∧
+  absenceDeclarationRequiredByCanon1592p1 c.absenceReview ∧
+  absenceDecreeCitationPrerequisiteByCanon1592p2 c.citationReview
+
+theorem canon1592_linked_absence_declaration_retains_p2_citation_prerequisite
+    (c : ScopedAbsenceDecreeReviewByCanon1592) (h : absenceDeclarationSourceConditionsByCanon1592 c) :
+    absenceDecreeCitationPrerequisiteByCanon1592p2 c.citationReview := h.2.2
 
 end CanonLaw.BookVII.Parallel.Agent2

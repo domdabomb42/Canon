@@ -1,0 +1,1297 @@
+{
+  "owner_worker": 3,
+  "reviewer_worker": 2,
+  "source_batch_commit": "70777bf467eb5344302e0bd5a8e2a3918bad54e2",
+  "prior_owner_remediation_commit": "fad22fcbd3558bb0281404858fe6292a9c907e55",
+  "independent_review_path": "../Canon-semantic-worker-2-w5-b001-remediation/review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/w6-b001-owner-remediation-independent-review.json",
+  "independent_review_sha256": "9e8e9a258c640da161670186c9b3eae5a8331665e72c1bbd219e218ca5a69de5",
+  "status": "locally_verified_and_independent_rereview_no_concrete_technical_objection_reported; central_integration_pending",
+  "primary_credit": 0,
+  "source_mapping_owner": "Coordinator: no shared generator/source registry edits in this branch. Exact corrected i3 span proposed and i4 separately mapped; source integration remains central.",
+  "proposed_followup_mappings": [
+    {
+      "stable_id": "CIC:1567:p1@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "WitnessResponseRecordByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessResponseRecordByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "notaryResponseRecordRequiredByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.notaryResponseRecordRequiredByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "notaryResponseRecordCompliesByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.notaryResponseRecordCompliesByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p1_directly_relevant_response_requires_immediate_exact_notary_record",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p1_directly_relevant_response_requires_immediate_exact_notary_record",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessResponseRecordByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessResponseRecordByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "notaryResponseRecordRequiredByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.notaryResponseRecordRequiredByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "notaryResponseRecordCompliesByCanon1567p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.notaryResponseRecordCompliesByCanon1567p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "completedTapeRecordingRouteByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.completedTapeRecordingRouteByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p1_directly_relevant_response_requires_exact_notary_record_with_tape_exception",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p1_directly_relevant_response_requires_exact_notary_record_with_tape_exception",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 52258,
+        "end": 52419,
+        "clause_text_sha256": "955af654d01546798670e7bed87dc9a2f8986548d0508e7c79516046f22baa38",
+        "containing_canon_span": {
+          "start": 52241,
+          "end": 52569
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 23391,
+        "end": 23594,
+        "clause_text_sha256": "d1925f6806d0c78975be0feef5e7799870a1a345fae07dbef1ab8506e16ab553",
+        "containing_canon_span": {
+          "start": 23377,
+          "end": 23740
+        }
+      },
+      "reason": "Required written notary record either immediate or completed admitted tape route under p2; exact words on directly relevant matters in both.",
+      "role": "CATEGORY_3_followup",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1567:p2@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        "canon1567p2_recording_requires_written_transcription_and_signature_when_possible"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "TapeRecordingReviewByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.TapeRecordingReviewByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "completedTapeRecordingRouteByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.completedTapeRecordingRouteByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p2_admitted_recording_requires_later_transcription_and_possible_signature",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p2_admitted_recording_requires_later_transcription_and_possible_signature",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.tapeRecordingMayBeAdmittedOnConditionsByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p2_permission_is_conditional_on_later_writing_and_possible_signature",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p2_permission_is_conditional_on_later_writing_and_possible_signature",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "actualTapeRecordingUseCompliesByCanon1567p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.actualTapeRecordingUseCompliesByCanon1567p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1567p2_actual_recording_use_requires_completed_admitted_route",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1567p2_actual_recording_use_requires_completed_admitted_route",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 52425,
+        "end": 52568,
+        "clause_text_sha256": "0374dd4b326774a1c6f14792683b330d51bb5947e95491d74f0dc9b78f345399",
+        "containing_canon_span": {
+          "start": 52241,
+          "end": 52569
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 23599,
+        "end": 23739,
+        "clause_text_sha256": "b120199495b2e8163a5e06aa061e2a2f5069f3afd4eb0588be6c75c2f9946026",
+        "containing_canon_span": {
+          "start": 23377,
+          "end": 23740
+        }
+      },
+      "reason": "Associated cross-clause route: conditional recording permission on prospective supplied later transcription and signing-if-possible, independent of use; actual tape use requires admitted completed route even if p1 ordinary writing is fulfilled. Preserve original PASS grade.",
+      "role": "associated_scope_mapping",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1569:p2@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "DepositionSignaturesByCanon1569p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.DepositionSignaturesByCanon1569p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "depositionSignaturesComplyByCanon1569p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.depositionSignaturesComplyByCanon1569p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1569p2_completed_examination_requires_three_signatures",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1569p2_completed_examination_requires_three_signatures",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessSignatureStatusByCanon1473",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessSignatureStatusByCanon1473",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "DepositionSignaturesByCanon1569p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.DepositionSignaturesByCanon1569p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "witnessSignatureCompliesByCanon1473",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.witnessSignatureCompliesByCanon1473",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "depositionSignaturesComplyByCanon1569p2",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.depositionSignaturesComplyByCanon1569p2",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1569p2_completed_examination_requires_signatures_or_witness_exception",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1569p2_completed_examination_requires_signatures_or_witness_exception",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1569p2_inability_or_unwillingness_requires_1473_notation_and_attestation",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1569p2_inability_or_unwillingness_requires_1473_notation_and_attestation",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 53085,
+        "end": 53144,
+        "clause_text_sha256": "cf10341d477bd1b2d6481dea09f25003b190db4055c8b19df4b27b4a16f5d3ca",
+        "containing_canon_span": {
+          "start": 52826,
+          "end": 53145
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 24335,
+        "end": 24402,
+        "clause_text_sha256": "d4bc099618da82f2ec4b39ce69ef6b44e9e29a4c0589e23ff7262037e02f66bb",
+        "containing_canon_span": {
+          "start": 24041,
+          "end": 24403
+        }
+      },
+      "reason": "Ordinary three signatures, witness unable/unwilling c1473 substitute: notation in acts, verbatim reading, judge and notary attest reading and reason. Judge/notary still sign.",
+      "role": "CATEGORY_3_followup",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:main@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "credibilityReviewCompliesByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityReviewCompliesByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityLettersComplyByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityLettersComplyByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityReviewCompliesByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityReviewCompliesByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityLettersComplyByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityLettersComplyByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1572main_credibility_evaluation_requires_needed_letters_and_all_factors",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 53610,
+        "end": 53706,
+        "clause_text_sha256": "eaac5e6d3436bc77bd93645048360d2a5a2462a992ff1785c4788be4a1776068",
+        "containing_canon_span": {
+          "start": 53598,
+          "end": 54067
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 24920,
+        "end": 25042,
+        "clause_text_sha256": "26e2851a86644bce6f45fea0f1c258a654bb8e55f147d414b2670a49a875a8d9",
+        "containing_canon_span": {
+          "start": 24910,
+          "end": 25464
+        }
+      },
+      "reason": "Actual letter request before consideration when needed; four separately scoped factors remain.",
+      "role": "CATEGORY_3_followup",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1572:maini3@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityConsistencyCompliesByCanon1572i3",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityConsistencyCompliesByCanon1572i3",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i3_evaluation_requires_consistency_or_variability_review",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i3_evaluation_requires_consistency_or_variability_review",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityConsistencyCompliesByCanon1572i3",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityConsistencyCompliesByCanon1572i3",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i3_evaluation_requires_consistency_or_variability_review",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i3_evaluation_requires_consistency_or_variability_review",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 53892,
+        "end": 54066,
+        "clause_text_sha256": "4428b7a8431a48093d43bb39abf27b7646b38c155f87d2541b1644bb962d367d",
+        "containing_canon_span": {
+          "start": 53598,
+          "end": 54067
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 25258,
+        "end": 25355,
+        "clause_text_sha256": "61ea4faad4181711d75bd90a3483f7f64b2b6f6fe22064f4763fbb5e5f53e903",
+        "containing_canon_span": {
+          "start": 24910,
+          "end": 25464
+        }
+      },
+      "reason": "Expected central corrected stable scope [53892,53980) ends at vacillans; consistency/variability only, no corroboration. Central source correction pending verification.",
+      "role": "associated_source_boundary_mapping",
+      "primary_credit": 0,
+      "expected_central_corrected_source_witness": {
+        "start": 53892,
+        "end": 53980,
+        "clause_text_sha256": "1f8e293dc7bae3a68b35183a3a67788eb9c56d3e0adedd6835dd57a3239928eb",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "note": "Preserve initial frozen overlapping raw witness as evidence; coordinator owns correction."
+      }
+    },
+    {
+      "stable_id": "CIC:1572:maini4@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        "canon1572Item4_compliance_iff_no_evaluation_or_factor_considered",
+        "canon1572Item4_omitted_factors_fail_review",
+        "canon1572Item4_no_evaluation_has_no_omission"
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "WitnessCredibilityReviewByCanon1572",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.WitnessCredibilityReviewByCanon1572",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "credibilityCorroborationCompliesByCanon1572i4",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.credibilityCorroborationCompliesByCanon1572i4",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1572i4_evaluation_requires_cowitness_and_other_proof_review",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1572i4_evaluation_requires_cowitness_and_other_proof_review",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 53981,
+        "end": 54066,
+        "clause_text_sha256": "effb50eb8c53105fd33a0034b00835e73619d4a458ddc41128c813ae56ab199e",
+        "containing_canon_span": {
+          "start": 53598,
+          "end": 54067
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 25359,
+        "end": 25463,
+        "clause_text_sha256": "acefefdbcca34822258624cbcc817273f7a6312a6c2d19e72a9505cc10da86ea",
+        "containing_canon_span": {
+          "start": 24910,
+          "end": 25464
+        }
+      },
+      "reason": "Separately pinned item4 corroboration factor only; scope [53981,54066) includes source item marker. Independent of consistency gate, conditional on evaluation. Prior Agent1Supplement source-local mapping preserved as historical record.",
+      "role": "associated_source_boundary_mapping",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1580:main@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "ExpertCompensationReviewByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ExpertCompensationReviewByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertCompensationRequiredByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertCompensationRequiredByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertCompensationCompliesByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertCompensationCompliesByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1580_equitable_determination_and_payment_are_both_required",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1580_equitable_determination_and_payment_are_both_required",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "ExpertCompensationReviewByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ExpertCompensationReviewByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertCompensationRequiredByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertCompensationRequiredByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "expertCompensationCompliesByCanon1580",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.expertCompensationCompliesByCanon1580",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1580_equitable_determination_and_payment_are_both_required",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1580_equitable_determination_and_payment_are_both_required",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 56006,
+        "end": 56115,
+        "clause_text_sha256": "95c6917ead3347b2c2068e5e34a7847516d1714172aea7b1c8a8474ac91980af",
+        "containing_canon_span": {
+          "start": 55994,
+          "end": 56116
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 27708,
+        "end": 27838,
+        "clause_text_sha256": "5d11d7423c3f10d764c48feea5ecfc48a24784a9b9253ab59aa1fd849124431b",
+        "containing_canon_span": {
+          "start": 27698,
+          "end": 27839
+        }
+      },
+      "reason": "Reviewed payable expense and fee entitlement under particular law, actual expert capacity; expenses can be payable before services rendered. Equitable assessment and payment each required only for due class.",
+      "role": "CATEGORY_3_followup",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1589:p1@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "IncidentalDispositionByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalDispositionByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "IncidentalPreliminaryReviewByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalPreliminaryReviewByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPromptDecisionRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPromptDecisionRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalDispositionRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalDispositionRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPreliminaryDecisionCompliesByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPreliminaryDecisionCompliesByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "IncidentalDispositionByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalDispositionByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "IncidentalPreliminaryReviewByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.IncidentalPreliminaryReviewByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalHearingRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalHearingRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPromptDecisionRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPromptDecisionRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalDispositionFromReviewedFindingsByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalDispositionFromReviewedFindingsByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalDispositionRequiredByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalDispositionRequiredByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "incidentalPreliminaryDecisionCompliesByCanon1589p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.incidentalPreliminaryDecisionCompliesByCanon1589p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1589p1_received_petition_and_hearing_require_prompt_scoped_disposition",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1589p1_receipt_requires_hearing_and_disposition_requires_prior_hearing",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1589p1_receipt_requires_hearing_and_disposition_requires_prior_hearing",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 57635,
+        "end": 57945,
+        "clause_text_sha256": "6e3686ebd6df84117ec2eb9e2fb9b8cd53834ad50aa87f0202cb310d8dba2f74",
+        "containing_canon_span": {
+          "start": 57618,
+          "end": 58110
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 29666,
+        "end": 30108,
+        "clause_text_sha256": "3beda586580eda84a057bff77c77c774a8a294890d86ec7d1335d0db816dc405",
+        "containing_canon_span": {
+          "start": 29652,
+          "end": 30310
+        }
+      },
+      "reason": "Received petition requires hearing; completed disposition only after receipt and hearing in prior order; as promptly as possible ruling; expected disposition optional and only when source trigger established.",
+      "role": "CATEGORY_3_followup",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1590:p2@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "IncidentalDecreeDelegationReviewByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.IncidentalDecreeDelegationReviewByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "incidentalDecreeDelegationAvailableByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.incidentalDecreeDelegationAvailableByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1590p2_delegation_recipient_is_auditor_or_president",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1590p2_delegation_recipient_is_auditor_or_president",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "IncidentalDelegatorByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.IncidentalDelegatorByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "IncidentalDecreeDelegationReviewByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.IncidentalDecreeDelegationReviewByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "incidentalDecreeDelegationAvailableByCanon1590p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.incidentalDecreeDelegationAvailableByCanon1590p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1590p2_delegation_recipient_is_auditor_or_president",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1590p2_delegation_recipient_is_auditor_or_president",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1590p2_delegation_available_to_tribunal_for_decree_route",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1590p2_delegation_available_to_tribunal_for_decree_route",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 58282,
+        "end": 58370,
+        "clause_text_sha256": "ff7461f3afc46a6d9cfccaa24aa77b2f5ec5636ee9dcbab70e8661d88ff02399",
+        "containing_canon_span": {
+          "start": 58110,
+          "end": 58371
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 30516,
+        "end": 30640,
+        "clause_text_sha256": "c099a4627474a86ff1df4b9ae72f35435eba3c53f967f60f8f79d975ddc55299",
+        "containing_canon_span": {
+          "start": 30310,
+          "end": 30641
+        }
+      },
+      "reason": "Delegating actor tribunal as classified role; decree route and auditor or president only; permission independent of actual exercise.",
+      "role": "CATEGORY_3_followup",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1592:p1@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "RespondentAbsenceReviewByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.RespondentAbsenceReviewByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "absenceDeclarationRequiredByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.absenceDeclarationRequiredByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "absenceDeclarationCompliesByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.absenceDeclarationCompliesByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1592p1_qualified_absence_requires_declaration_and_continuation_order",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1592p1_qualified_absence_requires_declaration_and_continuation_order",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "RespondentAbsenceReviewByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.RespondentAbsenceReviewByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "absenceDeclarationRequiredByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.absenceDeclarationRequiredByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "absenceDeclarationCompliesByCanon1592p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.absenceDeclarationCompliesByCanon1592p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1592p1_qualified_absence_requires_declaration_and_continuation_order",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1592p1_qualified_absence_requires_declaration_and_continuation_order",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "ScopedAbsenceDecreeReviewByCanon1592",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ScopedAbsenceDecreeReviewByCanon1592",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "absenceDeclarationSourceConditionsByCanon1592",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.absenceDeclarationSourceConditionsByCanon1592",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1592_linked_absence_declaration_retains_p2_citation_prerequisite",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1592_linked_absence_declaration_retains_p2_citation_prerequisite",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 58656,
+        "end": 58929,
+        "clause_text_sha256": "63856047fa00d1b2911ac60f0dc380221d2c66120d5f5f3bc05b70749fd951e3",
+        "containing_canon_span": {
+          "start": 58639,
+          "end": 59112
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 30926,
+        "end": 31257,
+        "clause_text_sha256": "d3aaa99328c97f81c1f9b6d7b6b4fe9d2364b782a725c0ca35dacbd0cdd24ca9",
+        "containing_canon_span": {
+          "start": 30912,
+          "end": 31465
+        }
+      },
+      "reason": "Associated source bridge: p1 conditional reviewed grounds and procedural prerequisites plus p2 timely citation proof for reviewed same respondent/decree; no full validity conclusion.",
+      "role": "associated_scope_mapping",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1592:p2@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "AbsenceDecreeCitationReviewByCanon1592p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.AbsenceDecreeCitationReviewByCanon1592p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "absenceDecreeCitationPrerequisiteByCanon1592p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.absenceDecreeCitationPrerequisiteByCanon1592p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+      "proposed_declarations": [
+        {
+          "name": "AbsenceDecreeCitationReviewByCanon1592p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.AbsenceDecreeCitationReviewByCanon1592p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "absenceDecreeCitationPrerequisiteByCanon1592p2",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.absenceDecreeCitationPrerequisiteByCanon1592p2",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1592p2_proof_of_timely_legitimate_receipt_must_precede_decree",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "ScopedAbsenceDecreeReviewByCanon1592",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.ScopedAbsenceDecreeReviewByCanon1592",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "absenceDeclarationSourceConditionsByCanon1592",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.absenceDeclarationSourceConditionsByCanon1592",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        },
+        {
+          "name": "canon1592_linked_absence_declaration_retains_p2_citation_prerequisite",
+          "qualified_name": "CanonLaw.BookVII.Parallel.Agent2.canon1592_linked_absence_declaration_retains_p2_citation_prerequisite",
+          "module": "CanonLaw/BookVII/Parallel/Agent2.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 58935,
+        "end": 59111,
+        "clause_text_sha256": "fbc513e8b46f695bcad0916ce9bff86fee893d53439a0d261a0fc29dc3201b07",
+        "containing_canon_span": {
+          "start": 58639,
+          "end": 59112
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 31262,
+        "end": 31464,
+        "clause_text_sha256": "7b9fdf55b37df9136716eee741bd9d2241acb632dcfbdb1a793034f248c2ce3a",
+        "containing_canon_span": {
+          "start": 30912,
+          "end": 31465
+        }
+      },
+      "reason": "Associated cross-clause link preserves p2 proof prerequisite in the same reviewed absence proceeding; no overstatement of independent validity.",
+      "role": "associated_scope_mapping",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:1593:p1@archive-7eb4bdf06c28",
+      "prior_proposed_mapping": [
+        {
+          "name": "LateRespondentReviewByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.LateRespondentReviewByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateResponseScopeByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateResponseScopeByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentConclusionsAvailableByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentConclusionsAvailableByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentProofAvailableByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentProofAvailableByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentDelayGuardCompliesByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentDelayGuardCompliesByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1593p1_late_response_preserves_conclusions_and_qualified_proof",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1593p1_late_response_preserves_conclusions_and_qualified_proof",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "proposed_primary_module": "CanonLaw/BookVII/ProceduralRules.lean",
+      "proposed_declarations": [
+        {
+          "name": "LateProofReviewByCanon1600",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.LateProofReviewByCanon1600",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateProofGateSatisfiedByCanon1600",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateProofGateSatisfiedByCanon1600",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "LateRespondentReviewByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.LateRespondentReviewByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateResponseScopeByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateResponseScopeByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentConclusionsAvailableByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentConclusionsAvailableByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentProofAvailableByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentProofAvailableByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentProofAdmissionCompliesByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentProofAdmissionCompliesByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "lateRespondentDelayGuardCompliesByCanon1593p1",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.lateRespondentDelayGuardCompliesByCanon1593p1",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1593p1_late_response_preserves_conclusions_and_qualified_proof",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1593p1_late_response_preserves_conclusions_and_qualified_proof",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        },
+        {
+          "name": "canon1593p1_actual_late_proof_admission_requires_positive_canon1600_review",
+          "qualified_name": "CanonLaw.BookVII.ProceduralRules.canon1593p1_actual_late_proof_admission_requires_positive_canon1600_review",
+          "module": "CanonLaw/BookVII/ProceduralRules.lean"
+        }
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 59129,
+        "end": 59388,
+        "clause_text_sha256": "7b79571a4a8e9c2db0c16ee6f6a76016a732bd62a8ebe03778dbb3d400829f54",
+        "containing_canon_span": {
+          "start": 59112,
+          "end": 59654
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 31479,
+        "end": 31785,
+        "clause_text_sha256": "c9691f210a0394c3787889fac3b39b81d82d5eb59cf533f351706bc272b9e599",
+        "containing_canon_span": {
+          "start": 31465,
+          "end": 32128
+        }
+      },
+      "reason": "Same-case proof classification reviewed outside c1600 or affirmatively admissible under applicable requirements; reviewed-rejected and unreviewed blocked. Actual admission under late-response route requires positive gate, conclusions separate.",
+      "role": "CATEGORY_3_followup",
+      "primary_credit": 0
+    }
+  ],
+  "related_source_evidence": [
+    {
+      "stable_id": "CIC:1473:main@archive-7eb4bdf06c28",
+      "latin_text": "Quoties in actis iudicialibus partium aut testium subscriptio requiritur, si pars aut testis subscribere nequeat vel nolit, id in ipsis actis adnotetur, simulque iudex et notarius fidem faciant actum ipsum de verbo ad verbum parti aut testi perlectum fuisse, et partem aut testem vel non potuisse vel noluisse subscribere.",
+      "english_text": "Whenever judicial acts require the signature of the parties or witnesses and the party or witness is unable or unwilling to sign, this is to be noted in the acts; the judge and the notary are also to attest that the act was read to the party or the witness verbatim and that the party or the witness was either not able or unwilling to sign.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 25811,
+        "end": 26133,
+        "clause_text_sha256": "fb3a0cbd41227a79cb2d9f6c71ca28b5a4bc00528119a4a5fa74ae00c63720b0",
+        "containing_canon_span": {
+          "start": 25799,
+          "end": 26134
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1400-1500_en.html",
+        "source_sha256": "40912eb5ad36f3c19cca69c1439e51d1baac74afbebb6dee711e5f0936dfbf5c",
+        "source_lock_sha256": "40912eb5ad36f3c19cca69c1439e51d1baac74afbebb6dee711e5f0936dfbf5c",
+        "coordinate": "normalized_page_text",
+        "start": 30086,
+        "end": 30427,
+        "clause_text_sha256": "a22fbf1fcaa6a198de66cb0aa6e310e0d6a00115d78a89cf605b2048c32990e6",
+        "containing_canon_span": {
+          "start": 30076,
+          "end": 30428
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1567:p2@archive-7eb4bdf06c28",
+      "latin_text": "Admitti potest usus machinae magnetophonicae, dummodo dein responsiones scripto consignentur et subscribantur, si fieri potest, a deponentibus.",
+      "english_text": "The use of a tape recorder can be allowed, provided that the responses are afterwards transcribed and, if possible, signed by the deponents.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 52425,
+        "end": 52568,
+        "clause_text_sha256": "0374dd4b326774a1c6f14792683b330d51bb5947e95491d74f0dc9b78f345399",
+        "containing_canon_span": {
+          "start": 52241,
+          "end": 52569
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 23599,
+        "end": 23739,
+        "clause_text_sha256": "b120199495b2e8163a5e06aa061e2a2f5069f3afd4eb0588be6c75c2f9946026",
+        "containing_canon_span": {
+          "start": 23377,
+          "end": 23740
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1592:p2@archive-7eb4bdf06c28",
+      "latin_text": "Antequam decretum, de quo in § 1, feratur, debet, etiam per novam citationem si opus fuerit, constare citationem, legitime factam, ad partem conventam tempore utili pervenisse.",
+      "english_text": "Before issuing the decree mentioned in §1, the judge must be certain that a legitimately executed citation has reached the respondent within the useful time, even by issuing a new citation if necessary.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 58935,
+        "end": 59111,
+        "clause_text_sha256": "fbc513e8b46f695bcad0916ce9bff86fee893d53439a0d261a0fc29dc3201b07",
+        "containing_canon_span": {
+          "start": 58639,
+          "end": 59112
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 31262,
+        "end": 31464,
+        "clause_text_sha256": "7b9fdf55b37df9136716eee741bd9d2241acb632dcfbdb1a793034f248c2ce3a",
+        "containing_canon_span": {
+          "start": 30912,
+          "end": 31465
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1600:p1@archive-7eb4bdf06c28",
+      "latin_text": "Post conclusionem in causa iudex potest adhuc eosdem testes vel alios vocare aut alias probationes, quae antea non fuerint petitae, disponere tantummodo:",
+      "english_text": "After the conclusion of the case, the judge can still summon the same or other witnesses or arrange for other proofs which were not requested earlier, only:",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 62195,
+        "end": 62348,
+        "clause_text_sha256": "53685d66f7f992b82de396a3792361ef245d01a512787f28cda53e8448b58d4f",
+        "containing_canon_span": {
+          "start": 62178,
+          "end": 62942
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 35095,
+        "end": 35251,
+        "clause_text_sha256": "3f2d4224144863657691edd0d20c4956c9b32777682d576721bcf604962a5425",
+        "containing_canon_span": {
+          "start": 35081,
+          "end": 35883
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1600:p1i1@archive-7eb4bdf06c28",
+      "latin_text": "in causis, in quibus agitur de solo privato partium bono, si omnes partes consentiant;",
+      "english_text": "in cases which concern the private good of the parties alone, if all the parties consent;",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 62352,
+        "end": 62438,
+        "clause_text_sha256": "b7c253b69d2302f410f19dc38d7d331d7bbaf9172a72b0b772977cf72132c249",
+        "containing_canon_span": {
+          "start": 62178,
+          "end": 62942
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 35255,
+        "end": 35344,
+        "clause_text_sha256": "879661a3d919547455ef8093991112f33d9309a9bfdb28d11a07d1c206418ebb",
+        "containing_canon_span": {
+          "start": 35081,
+          "end": 35883
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1600:p1i2@archive-7eb4bdf06c28",
+      "latin_text": "in ceteris causis, auditis partibus et dummodo gravis exstet ratio itemque quodlibet fraudis vel subornationis periculum removeatur;",
+      "english_text": "in other cases, after the parties have been heard and provided that there is a grave reason and any danger of fraud or subornation is eliminated;",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 62442,
+        "end": 62574,
+        "clause_text_sha256": "7bc1d1812d66ce12d411028efe7c1b5486fac399b06a18625331c9423d46e95f",
+        "containing_canon_span": {
+          "start": 62178,
+          "end": 62942
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 35348,
+        "end": 35493,
+        "clause_text_sha256": "15bed411606da0ae987940f263ca3f0605040646da249f98264f2e1ce026a868",
+        "containing_canon_span": {
+          "start": 35081,
+          "end": 35883
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1600:p1i3@archive-7eb4bdf06c28",
+      "latin_text": "in omnibus causis, quoties verisimile est, nisi probatio nova admittatur, sententiam iniustam futuram esse propter rationes, de quibus in can. 1645, § 2, nn. 1-3.",
+      "english_text": "in all cases whenever it is likely that the sentence will be unjust because of the reasons mentioned in can. 1645, §2, nn. 1-3 unless the new proof is allowed.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 62578,
+        "end": 62740,
+        "clause_text_sha256": "e3789e43a3b9665c798d56e39745b16e7962d22fb45f3a1b74cdb6de73932d53",
+        "containing_canon_span": {
+          "start": 62178,
+          "end": 62942
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 35497,
+        "end": 35656,
+        "clause_text_sha256": "26806b549cc3c0d20a95cc5959891bb2683441096d05ec7b572839ae955b9df0",
+        "containing_canon_span": {
+          "start": 35081,
+          "end": 35883
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1600:p2@archive-7eb4bdf06c28",
+      "latin_text": "Potest autem iudex iubere vel admittere ut exhibeatur documentum, quod forte antea sine culpa eius cuius interest, exhiberi non potuit.",
+      "english_text": "The judge, moreover, can order or allow a document to be shown, which may have been unable to be shown earlier through no negligence of the interested person.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 62746,
+        "end": 62881,
+        "clause_text_sha256": "ea762ae22b97d3df466179513817b1d1f19156fc749d4cbc028d89ae7ab4345c",
+        "containing_canon_span": {
+          "start": 62178,
+          "end": 62942
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 35661,
+        "end": 35819,
+        "clause_text_sha256": "c1fad813ee22b253387912b2cb4d429b54d8f23e3699ae09e783a3783e093342",
+        "containing_canon_span": {
+          "start": 35081,
+          "end": 35883
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1600:p3@archive-7eb4bdf06c28",
+      "latin_text": "Novae probationes publicentur, servato can. 1598, § 1.",
+      "english_text": "New proofs are to be published according to can. 1598, §1.",
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+        "source_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "source_lock_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+        "coordinate": "normalized_page_text",
+        "start": 62887,
+        "end": 62941,
+        "clause_text_sha256": "dd09ad5d5c71864411edcabd67ac58cec31355eca65ab0bc5b3d417d99a965de",
+        "containing_canon_span": {
+          "start": 62178,
+          "end": 62942
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+        "source_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "source_lock_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+        "coordinate": "normalized_page_text",
+        "start": 35824,
+        "end": 35882,
+        "clause_text_sha256": "97860b5e8698cd7c8f18679c8ecdf6ac127a58cce61db125f9e03168b0622bf9",
+        "containing_canon_span": {
+          "start": 35081,
+          "end": 35883
+        }
+      }
+    }
+  ],
+  "verification": {
+    "targeted_build_exit_code": 0,
+    "fixture_exit_code": 0,
+    "fixture_examples": 268,
+    "proof_exit_code": 0,
+    "declarations_inspected": 183,
+    "independent_review_status": "Worker2 reported no remaining concrete technical objection after conditional p2 permission and actual-use-compliance route; coordinator disposition/integration pending."
+  }
+}

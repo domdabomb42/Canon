@@ -1,0 +1,64 @@
+{
+  "owner_worker": 3,
+  "primary_credit": 0,
+  "prior_owner_remediation_commit": "fad22fcbd3558bb0281404858fe6292a9c907e55",
+  "source_batch_commit": "70777bf467eb5344302e0bd5a8e2a3918bad54e2",
+  "scope": "Seven verified Category3 follow-up remedies, five associated cross-clause or source-boundary mappings, one open c1575 Category2 translation metadata issue for coordinator. Original primary grades and zero credit preserved.",
+  "prior_review": "Worker2 exact read-only rereview initially found p2 permission vs actual use distinction remaining; final p2 route and use compliance added, reviewer confirmed no remaining concrete technical objection. Central coordination remains pending.",
+  "first_gate": "Targeted build and 257 examples passed before final p2 permission-vs-actual-use distinction.",
+  "final_gate": "Targeted 113-job build, 268 examples with 0 failures and 1 lint warning, 183 declarations inspected (176 no axioms, 7 propext), no unapproved axioms or prohibited tokens; all exit 0.",
+  "followup_journal_rows": 13,
+  "primary_assessment_credit": 0,
+  "central_pending": "Integrate source-specific model and exact 12 mapping proposals; central c1572 i3/i4 source boundary correction and c1575 translation metadata/qualified review remain pending. No independent legal applicability or law-in-force claim.",
+  "file_hashes": {
+    "CanonLaw/BookVII/ProceduralRules.lean": {
+      "working_bytes_sha256": "e1bdc80ce9b851ca37c49ff65b230259b3234767c998c661d0ae74f8adbd4d81",
+      "lf_bytes_sha256": "ee9bc0fa0b4e1d61aaffeee789c0bcfce90929ed60fe23e5bad33ef20dcc9a34"
+    },
+    "CanonLaw/BookVII/Parallel/Agent2.lean": {
+      "working_bytes_sha256": "5b3046fdb5e88343724dcc4c669ebba4a367a13ab70eab41a7db6c50adf631a2",
+      "lf_bytes_sha256": "035f017450e312151b29966a551a208682f2a628d6702fc62682ccae13491c18"
+    },
+    "review/audit/comprehensive-semantic/worker-3/SupplementalW6Batch001.lean": {
+      "working_bytes_sha256": "720d0b342a88269934bf0fd1630ce5178e1efe0a71057d19e9b5a81602ba2316",
+      "lf_bytes_sha256": "d4ec113c8362deccc64c74a490116746b89af704d78f2b766f9d20874e9af489"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-mapping-delta.json": {
+      "working_bytes_sha256": "98e5e7aeefd8fcf6eea4bf29a555d1b8fbef31457b3c08afb3cc44bb59fa4bc3",
+      "lf_bytes_sha256": "835bb26fd30ee75b1d88f37fca7d7f50093b567af4164f72001ae864205cbd89"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-proof-inspection.lean": {
+      "working_bytes_sha256": "f39af90c01f084aed193eba48d3a0d82525970d62d3fce447136cb8f3633d83c",
+      "lf_bytes_sha256": "f8ee57da013c289d1e0067158f484748a33dfdb747446a0f557d97c87acf3a2c"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-proof-summary.json": {
+      "working_bytes_sha256": "ba78447cc42b9c44574877a8c26b6aed299de2b9ebe79545cb8908c613afd35d",
+      "lf_bytes_sha256": "f8eae738a7604d06a814ad739b8ebfd3f3a3dc3283276e6f3342249a795ffdcc"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-supplemental-remediation.jsonl": {
+      "working_bytes_sha256": "ae38f0fc0949f885df4c24062b9c2b68377a33ccfdd231049d08bbfff8a3dda5",
+      "lf_bytes_sha256": "ae38f0fc0949f885df4c24062b9c2b68377a33ccfdd231049d08bbfff8a3dda5"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-build.log": {
+      "working_bytes_sha256": "40df63cb9eedd4f215828453c64ccca55095af39a4eacbc52cb6cef2ae348bcd",
+      "lf_bytes_sha256": "40df63cb9eedd4f215828453c64ccca55095af39a4eacbc52cb6cef2ae348bcd"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-final-build.log": {
+      "working_bytes_sha256": "d03e14063991f26c1cdb8f48679f0ae703ea7c95e3a803b9040bbd8055d67cdb",
+      "lf_bytes_sha256": "d03e14063991f26c1cdb8f48679f0ae703ea7c95e3a803b9040bbd8055d67cdb"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-final-fixture.log": {
+      "working_bytes_sha256": "33bf153a87f0a641f486286a95df75cc6f1dde0fd1fcb1cf473858fd727575a4",
+      "lf_bytes_sha256": "33bf153a87f0a641f486286a95df75cc6f1dde0fd1fcb1cf473858fd727575a4"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-final-proof-inspection.log": {
+      "working_bytes_sha256": "28eefc16697da3d9d759aedd487b17b5217665a816b4d8ad14350676411f7934",
+      "lf_bytes_sha256": "28eefc16697da3d9d759aedd487b17b5217665a816b4d8ad14350676411f7934"
+    },
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-fixture.log": {
+      "working_bytes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lf_bytes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "timestamp_utc": "2026-12-21T05:16:48.128691+00:00"
+}
