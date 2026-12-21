@@ -1,0 +1,168 @@
+{
+  "stable_id": "CIC:199:maini7@reconciled",
+  "classification": "separate_exact_translation_and_noncontrolling_interpretive_witnesses",
+  "retrieval_date": "2026-12-20",
+  "controlling_latin": {
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+    "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+    "coordinate": "normalized_html_page_text",
+    "start": 63830,
+    "end": 63980,
+    "slice_sha256": "db764af44c638ea7b73e248d9686cfa99143811d787bb3cf30d07e9b686a14b0",
+    "conjunction": "et",
+    "source_role": "archived Latin"
+  },
+  "aas": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 61,
+    "page_text_sha256": "54030f2dab89aafadcec79fc9872e3add160f1f4b1792b6a4ad2c4518450a087",
+    "start": 1594,
+    "end": 1744,
+    "slice_sha256": "db764af44c638ea7b73e248d9686cfa99143811d787bb3cf30d07e9b686a14b0",
+    "conjunction": "et",
+    "status": "exact_span_hash_and_rendered_ocr_collation"
+  },
+  "vatican_english": {
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann197-199_en.html",
+    "source_sha256": "0e783517ee01048f37b6b88cf932e1cd2973d5eef38d0b09398aa1f958017e5a",
+    "coordinate": "normalized_html_page_text",
+    "start": 1166,
+    "end": 1357,
+    "slice_sha256": "47b007fa8d183370ed334ffe31e889fcdaadc16fda681e84c785085ea060f07d",
+    "conjunction": "or",
+    "status": "translation_literal_conjunction_differs_from_latin"
+  },
+  "cls_gbi_english": {
+    "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+    "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+    "coordinate": "normalized_pymupdf_sorted_page_text",
+    "page_index": 35,
+    "page_text_sha256": "3fec33d8f9bb5dbfa210b6ed32ede2a8392d1437f4aee22f563300f57b579893",
+    "start": 1299,
+    "end": 1482,
+    "slice_sha256": "7df5f13bc8ce6fcab7fb1b04c8c30e2f87b8d1561df63f66b82430c6918114f1",
+    "conjunction": "and",
+    "status": "alternate_professional_english_matches_literal_latin_conjunction"
+  },
+  "commission": {
+    "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/ARCHIVIO/CIC%20Archivio/debonistemporalibus/deIurePatrEccl-Sessio-8.pdf",
+    "cache_path": "data/raw/supplemental/commission-patrimonial-session8.pdf",
+    "source_sha256": "b7df82431f32b5845b29915256304edcdfb2d8369926f8ade7f226b2eb27ef66",
+    "source_byte_count": 4628010,
+    "publication": "Communicationes 37 (2005) p228, 1969 Coetus de bonis Ecclesiae temporalibus, session VIII",
+    "coordinate": "normalized_pymupdf_sorted_page_text",
+    "page_index": 7,
+    "page_text_sha256": "f6c7dd93fae1652b5bef223fd38749d4a8b5890f032d6e3db15a7c79f6b35fa8",
+    "slices": [
+      {
+        "start": 604,
+        "end": 716,
+        "slice_sha256": "6701b1ee3094c06068b772d7122e45f6d4a2db25ccaac1516fcbc9887c3da19b",
+        "role": "1917 c1509 n7 prior paired conjunction text"
+      },
+      {
+        "start": 1091,
+        "end": 1274,
+        "slice_sha256": "d4339ba6c0930f8042ec549195bee0d2af183c2b82f627ade23aa3ac8cbe74d9",
+        "role": "second consultor stresses that no subject can be removed from visitation right by prescription, then leaves private-person subjection definition to elsewhere"
+      }
+    ],
+    "status": "historical_drafting_evidence_visual_collation_not_authentic_interpretation"
+  },
+  "professional_commentary": {
+    "source_url": "https://www.codicedirittocanonico.org/libro-i/la-prescrizione/can-199/",
+    "cache_path": "data/raw/supplemental/marchetti-c199-commentary.html",
+    "source_sha256": "69769ef9f6c93cc82f899bbe3e9484b4bf63cb3392c251eafa1e4e7f843c56ce",
+    "source_byte_count": 230906,
+    "coordinate": "normalized_beautifulsoup_document_text",
+    "page_text_sha256": "6e7eb1e002b3596ac12f9636817645801ee6360e9696513907f8d80b5c9a17f5",
+    "start": 9416,
+    "end": 9596,
+    "slice_sha256": "a0ff721266ead795cd4f8df4d36ca5ceceaba74ee5ca168bdeafdcc98eb06d32",
+    "author": "G. Marchetti, Can. 199, last updated June 2020",
+    "role": "Professional noncontrolling corroboration of possible change of visitation authority versus extinction of visitation itself."
+  },
+  "cross_canon_evidence": {
+    "CIC:209:p1@archive-be259afe3e25": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "cache": "data/raw/866548292b71c90c.html",
+      "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "locked": true,
+      "span": {
+        "start": 2186,
+        "end": 2308
+      },
+      "exact_span": "Christifideles obligatione adstringuntur, sua quoque ipsorum agendi ratione, ad communionem semper servandam cum Ecclesia.",
+      "text": "Christifideles obligatione adstringuntur, sua quoque ipsorum agendi ratione, ad communionem semper servandam cum Ecclesia."
+    },
+    "CIC:212:p1@archive-be259afe3e25": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "cache": "data/raw/866548292b71c90c.html",
+      "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "locked": true,
+      "span": {
+        "start": 2847,
+        "end": 3068
+      },
+      "exact_span": "Quae sacri Pastores, utpote Christum repraesentantes, tamquam fidei magistri declarant aut tamquam Ecclesiae rectores statuunt, christifideles, propriae responsabilitatis conscii, christiana oboedientia prosequi tenentur.",
+      "text": "Quae sacri Pastores, utpote Christum repraesentantes, tamquam fidei magistri declarant aut tamquam Ecclesiae rectores statuunt, christifideles, propriae responsabilitatis conscii, christiana oboedientia prosequi tenentur."
+    },
+    "CIC:396:p1@archive-be259afe3e25": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "cache": "data/raw/866548292b71c90c.html",
+      "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "locked": true,
+      "span": {
+        "start": 85954,
+        "end": 86270
+      },
+      "exact_span": "Tenetur Episcopus obligatione dioecesis vel ex toto vel ex parte quotannis visitandae, ita ut singulis saltem quinquenniis universam dioecesim, ipse per se vel, si legitime fuerit impeditus, per Episcopum coadiutorem, aut per auxiliarem, aut per Vicarium generalem vel episcopalem, aut per alium presbyterum visitet.",
+      "text": "Tenetur Episcopus obligatione dioecesis vel ex toto vel ex parte quotannis visitandae, ita ut singulis saltem quinquenniis universam dioecesim, ipse per se vel, si legitime fuerit impeditus, per Episcopum coadiutorem, aut per auxiliarem, aut per Vicarium generalem vel episcopalem, aut per alium presbyterum visitet."
+    },
+    "CIC:436:p1i2@archive-be259afe3e25": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "cache": "data/raw/866548292b71c90c.html",
+      "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "locked": true,
+      "span": {
+        "start": 101439,
+        "end": 101543
+      },
+      "exact_span": "canonicam visitationem peragere, causa prius ab Apostolica Sede probata, si eam suffraganeus neglexerit;",
+      "text": "canonicam visitationem peragere, causa prius ab Apostolica Sede probata, si eam suffraganeus neglexerit;"
+    },
+    "CIC:436:p3@archive-be259afe3e25": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "cache": "data/raw/866548292b71c90c.html",
+      "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "locked": true,
+      "span": {
+        "start": 101777,
+        "end": 102015
+      },
+      "exact_span": "Nulla alia in dioecesibus suffraganeis competit Metropolitis potestas regiminis; potest vero in omnibus ecclesiis, Episcopo dioecesano praemonito, si ecclesia sit cathedralis, sacras exercere functiones, uti Episcopus in propria dioecesi.",
+      "text": "Nulla alia in dioecesibus suffraganeis competit Metropolitis potestas regiminis; potest vero in omnibus ecclesiis, Episcopo dioecesano praemonito, si ecclesia sit cathedralis, sacras exercere functiones, uti Episcopus in propria dioecesi."
+    },
+    "CIC:683:p1@archive-be259afe3e25": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "cache": "data/raw/866548292b71c90c.html",
+      "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "locked": true,
+      "span": {
+        "start": 204399,
+        "end": 204766
+      },
+      "exact_span": "Ecclesias et oratoria, quibus christifideles habitualiter accedunt, scholas aliaque opera religionis vel caritatis sive spiritualis sive temporalis religiosis commissa, Episcopus dioecesanus visitare potest, sive per se sive per alium, tempore visitationis pastoralis et etiam in casu necessitatis; non vero scholas, quae exclusive pateant propriis instituti alumnis.",
+      "text": "Ecclesias et oratoria, quibus christifideles habitualiter accedunt, scholas aliaque opera religionis vel caritatis sive spiritualis sive temporalis religiosis commissa, Episcopus dioecesanus visitare potest, sive per se sive per alium, tempore visitationis pastoralis et etiam in casu necessitatis; non vero scholas, quae exclusive pateant propriis instituti alumnis."
+    }
+  },
+  "interpretive_limit": "Latin/AAS and CLSGBI literal conjunction is stable. The separate source mismatch is recorded without selecting legal meaning. Joint conjunctive consequence versus corresponding independent consequence for each right/duty remains a narrow qualified interpretation; historical Commission discussion supports protecting visitation in itself, but does not promulgate binding interpretation. The c436 n2 and p3 cross-reference show lawful visitation competence can be separately conferred without general governance power. No particular subject or current-law applicability certified."
+}

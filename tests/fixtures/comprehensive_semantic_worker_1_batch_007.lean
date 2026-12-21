@@ -1571,7 +1571,7 @@ open CanonLaw.Stage4.OfficeLossRoutes in
   | resignation _ _ _ _ _ _ _ actual => exact missing actual
   | transfer _ _ _ _ _ _ _ actual => exact missing actual
   | removal _ _ _ _ _ _ _ actual => exact missing actual
-  | privation _ _ _ _ _ _ actual => exact missing actual
+  | privation _ _ _ _ _ _ _ actual => exact missing actual
 #print axioms worker1_c184p1_any_route_requires_actual_effect_of_same_tenure
 
 open CanonLaw.Stage4.OfficeLossRoutes CanonLaw.Stage4.OfficeResignationProcedure in
@@ -1591,7 +1591,7 @@ open CanonLaw.Stage4.OfficeLossRoutes in
     ¬ OfficeLostByCanon184p1 loss .privation := by
   intro lost
   cases lost with
-  | privation _ _ _ _ _ _ actual => exact none actual
+  | privation _ _ _ _ _ _ _ actual => exact none actual
 #print axioms worker1_c184p1_no_effective_privation_route_without_recognized_loss
 
 -- CIC:184:p2@reconciled
@@ -2314,7 +2314,7 @@ open CanonLaw.Stage4.OfficeRemoval CanonLaw.Stage4.SimpleOfficeNorms in
     (person : automatic.person = subject.person) (office : automatic.office = subject.office)
     (facts : automatic.facts = subject.facts) (time : automatic.assessmentTime = subject.assessmentAt)
     (removed : RemovedByCanon194 automatic)
-    (sameTenure : subject.lawRemovesTenureAt subject.officeTenure subject.person subject.office subject.assessmentAt) :
+    (sameTenure : automatic.tenure = subject.officeTenure) :
     RemovalByCanon192 subject :=
   canon194_removal_supplies_canon192_law_route subject automatic person office facts time removed sameTenure
 #print axioms worker1_c192_actual_law_route_exact_same_subject_without_decree
@@ -2324,7 +2324,10 @@ open CanonLaw.Stage4.OfficeRemoval in
     (subject : RemovalSubjectCase)
     (incompetent : ∀ d : DecreeRemovalCase, d.toRemovalSubjectCase = subject →
       ¬ d.competentForRemoval d.issuer d.officeTenure d.office d.event.occurredAt)
-    (noLaw : ¬ subject.lawRemovesTenureAt subject.officeTenure subject.person subject.office subject.assessmentAt) :
+    (noLaw : ∀ automatic : RemovalCase, automatic.person = subject.person →
+      automatic.office = subject.office → automatic.facts = subject.facts →
+      automatic.assessmentTime = subject.assessmentAt → automatic.tenure = subject.officeTenure →
+      ¬ RemovedByCanon194 automatic) :
     ¬ RemovalByCanon192 subject :=
   unsupported_decree_and_absent_canon194_ground_do_not_remove subject incompetent noLaw
 #print axioms worker1_c192_no_decree_authority_or_same_tenure_law_route

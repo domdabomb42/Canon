@@ -1,0 +1,105 @@
+{
+  "CIC:150:main@reconciled": [
+    "CanonLaw.Stage4.SimpleOfficeNorms.ConferralCase",
+    "CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon150",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon150_excludes_unordained",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon150_invalidation_requires_both_office_conditions",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon150_no_invalidation_for_priest"
+  ],
+  "CIC:151:main@reconciled": [
+    "CanonLaw.Stage4.SimpleOfficeNorms.SoulCareVacancy",
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon151Duty",
+    "CanonLaw.Stage4.SimpleOfficeNorms.ActualProvisionByCanon151",
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon151Deferred",
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon151DutySatisfied",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon151_unjustified_delay_violates_duty",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon151_grave_cause_satisfies_this_condition",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon151_no_delay_satisfies_this_condition",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon151_at_first_feasible_instant_not_delayed"
+  ],
+  "CIC:156:main@reconciled": [
+    "CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWriting",
+    "CanonLaw.Stage4.SimpleOfficeNorms.WritingModel",
+    "CanonLaw.Stage4.SimpleOfficeNorms.ProvisionWritingCase",
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon156Duty",
+    "CanonLaw.Stage4.SimpleOfficeNorms.recordsProvision",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon156Written",
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon156DutySatisfied",
+    "CanonLaw.Stage4.SimpleOfficeNorms.completed_provision_without_matching_writing_violates_canon156",
+    "CanonLaw.Stage4.SimpleOfficeNorms.matching_writing_satisfies_canon156"
+  ],
+  "CIC:157:main@reconciled": [
+    "CanonLaw.Stage4.SimpleOfficeNorms.BishopConferralCase",
+    "CanonLaw.Stage4.SimpleOfficeNorms.HasExplicitContraryLawByCanon157",
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon157DefaultCompetence",
+    "CanonLaw.Stage4.SimpleOfficeNorms.provisionWithCanon157Authority",
+    "CanonLaw.Stage4.SimpleOfficeNorms.own_church_bishop_can_freely_confer",
+    "CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_default",
+    "CanonLaw.Stage4.SimpleOfficeNorms.outside_particular_church_blocks_canon157_default",
+    "CanonLaw.Stage4.SimpleOfficeNorms.bishop_default_and_other_grounds_support_provision",
+    "CanonLaw.Stage4.SimpleOfficeNorms.contrary_law_blocks_canon157_provision_route"
+  ],
+  "CIC:160:p1@reconciled": [
+    "CanonLaw.Stage4.SimpleOfficeNorms.PresentationTiming",
+    "CanonLaw.Stage4.SimpleOfficeNorms.PresentationCase",
+    "CanonLaw.Stage4.SimpleOfficeNorms.HoldsPresentationRightForSlate",
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon160SlateAllowed",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_many_candidates_same_right",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_timing_independent"
+  ],
+  "CIC:160:p2@reconciled": [
+    "CanonLaw.Stage4.SimpleOfficeNorms.Presenter",
+    "CanonLaw.Stage4.SimpleOfficeNorms.CollectiveMemberPresentation",
+    "CanonLaw.Stage4.SimpleOfficeNorms.SelfPresentation",
+    "CanonLaw.Stage4.SimpleOfficeNorms.Canon160PresentationAllowed",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_self_presentation_forbidden",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_physical_holder_cannot_nominate_self",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon160_college_may_present_member"
+  ],
+  "CIC:184:p1@reconciled": [
+    "CanonLaw.Stage4.OfficeLossRoutes.PenalOfficeDeprivation",
+    "CanonLaw.Stage4.OfficeLossRoutes.OfficeLossGround",
+    "CanonLaw.Stage4.OfficeLossRoutes.OfficeLossEffectCase",
+    "CanonLaw.Stage4.OfficeLossRoutes.EffectiveOfficeLossGroundByCanon184p1",
+    "CanonLaw.Stage4.OfficeLossRoutes.OfficeLostByCanon184p1",
+    "CanonLaw.Stage4.OfficeLossRoutes.communicated_term_expiry_loses_identified_office",
+    "CanonLaw.Stage4.OfficeLossRoutes.effective_resignation_loses_same_office"
+  ],
+  "CIC:187:main@reconciled": [
+    "CanonLaw.Stage4.SimpleOfficeNorms.ResignationEligibilityCase",
+    "CanonLaw.Stage4.SimpleOfficeNorms.ResignationCase",
+    "CanonLaw.Stage4.SimpleOfficeNorms.PermittedByCanon187",
+    "CanonLaw.Stage4.SimpleOfficeNorms.capable_holder_with_just_cause_may_resign",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon187_permission_does_not_cancel_canon188"
+  ],
+  "CIC:188:main@reconciled": [
+    "CanonLaw.Stage4.SimpleOfficeNorms.GraveUnjustFearCausesResignation",
+    "CanonLaw.Stage4.SimpleOfficeNorms.DeceitCausesResignation",
+    "CanonLaw.Stage4.SimpleOfficeNorms.SubstantialErrorCausesResignation",
+    "CanonLaw.Stage4.SimpleOfficeNorms.SimoniacResignation",
+    "CanonLaw.Stage4.SimpleOfficeNorms.InvalidByCanon188",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon188_fear_requires_gravity_and_injustice",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon188_invalidity_routes",
+    "CanonLaw.Stage4.SimpleOfficeNorms.grave_fear_alone_does_not_trigger_canon188",
+    "CanonLaw.Stage4.SimpleOfficeNorms.canon187_permission_does_not_cancel_canon188"
+  ],
+  "CIC:192:main@reconciled": [
+    "CanonLaw.Stage4.OfficeRemoval.RemovalSubjectCase",
+    "CanonLaw.Stage4.OfficeRemoval.DecreeRemovalCase",
+    "CanonLaw.Stage4.OfficeRemoval.RemovalByCanon192",
+    "CanonLaw.Stage4.OfficeRemoval.ContractRightRetainedUnderCanon192",
+    "CanonLaw.Stage4.OfficeRemoval.ContractRightsPreservedByCanon192",
+    "CanonLaw.Stage4.OfficeRemoval.competent_legitimate_decree_removes_by_canon192",
+    "CanonLaw.Stage4.OfficeRemoval.canon194_removal_supplies_canon192_law_route",
+    "CanonLaw.Stage4.OfficeRemoval.unsupported_decree_and_absent_canon194_ground_do_not_remove",
+    "CanonLaw.Stage4.OfficeRemoval.decree_removal_does_not_erase_contract_right"
+  ],
+  "CIC:193:p1@reconciled": [
+    "CanonLaw.Stage4.OfficeRemoval.TenureRemovalCase",
+    "CanonLaw.Stage4.OfficeRemoval.OfficeTenure",
+    "CanonLaw.Stage4.OfficeRemoval.GraveCauseByCanon193p1",
+    "CanonLaw.Stage4.OfficeRemoval.PrescribedRemovalProcedureObservedByCanon193p1",
+    "CanonLaw.Stage4.OfficeRemoval.Canon193RemovalPrerequisite",
+    "CanonLaw.Stage4.OfficeRemoval.indefinite_tenure_requires_grave_cause_and_procedure"
+  ]
+}

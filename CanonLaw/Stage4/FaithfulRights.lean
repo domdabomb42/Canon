@@ -6,212 +6,394 @@ legal route; factual and interpretive predicates remain inputs. -/
 namespace CanonLaw.Stage4.FaithfulRights
 
 open CanonLaw.Stage4.PeopleOfGod
+open CanonLaw.Stage4.BaptismalPersonhood
+open CanonLaw.Ontology
+
+inductive NeedOrDesire where
+  | spiritualNeed | otherNeed | desire
+  deriving DecidableEq, Repr
+
+inductive OpinionAudience where
+  | sacredPastor | otherFaithful
+  deriving DecidableEq, Repr
 
 structure PastoralResponseCase where
-  faithful : Prop
-  pastorRepresentsChrist : Prop
-  pastorActsAsFaithTeacherOrChurchRuler : Prop
-  christianObedience : Prop
-  communicatesNeedsOrDesires : Prop
-  communicatesToChurchPastors : Prop
-  appropriateKnowledgeCompetencePrestige : Prop
-  opinionConcernsChurchGood : Prop
-  opinionManifestedToPastors : Prop
-  opinionMadeKnownToFaithful : Prop
-  opinionManifestationPermitted : Prop
-  opinionDisclosurePermitted : Prop
-  faithAndMoralsIntegrityPreserved : Prop
-  reverenceForPastors : Prop
-  commonGoodRespected : Prop
-  personsDignityRespected : Prop
-  circumstancesMakeExpressionADuty : Prop
+  baptismalPerson : BaptismalPersonCase
+  pastor : PhysicalPersonId
+  pastoralAct : EventId
+  pastoralActAt : Instant
+  sacredPastorRepresentsChristAt : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  declaresAsFaithTeacher : EventId -> PhysicalPersonId -> InstitutionId -> Prop
+  establishesAsChurchRuler : EventId -> PhysicalPersonId -> InstitutionId -> Prop
+  concernsFaithful : EventId -> PhysicalPersonId -> Instant -> Prop
+  christianObedienceWithOwnResponsibility : EventId -> PhysicalPersonId -> Instant -> Prop
+  needsRecipient : PhysicalPersonId
+  needOrDesire : NeedOrDesire
+  needsContent : String
+  churchPastorAt : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  ownNeedOrDesire : PhysicalPersonId -> NeedOrDesire -> String -> Instant -> Prop
+  communicatedNeedOrDesire : EventId -> PhysicalPersonId -> PhysicalPersonId -> NeedOrDesire -> String -> Prop
+  opinionContent : String
+  opinionRecipient : PhysicalPersonId
+  opinionAudience : OpinionAudience
+  recipientInAudience : PhysicalPersonId -> InstitutionId -> OpinionAudience -> Instant -> Prop
+  knowledgeCompetencePrestigeFor : PhysicalPersonId -> String -> Instant -> Prop
+  ownOpinionConcernsChurchGood : PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
+  faithAndMoralsIntegrityPreserved : PhysicalPersonId -> String -> OpinionAudience -> Instant -> Prop
+  reverenceForPastors : PhysicalPersonId -> String -> OpinionAudience -> Instant -> Prop
+  commonGoodRespected : PhysicalPersonId -> String -> OpinionAudience -> Instant -> Prop
+  personsDignityRespected : PhysicalPersonId -> String -> OpinionAudience -> Instant -> Prop
+  circumstancesMakeExpressionADuty : PhysicalPersonId -> String -> OpinionAudience -> Instant -> Prop
+  expressedOpinionTo : EventId -> PhysicalPersonId -> PhysicalPersonId -> String -> Prop
 
 def PastoralObedienceByCanon212p1 (c : PastoralResponseCase) : Prop :=
-  (c.faithful ∧ c.pastorRepresentsChrist ∧
-    c.pastorActsAsFaithTeacherOrChurchRuler) → c.christianObedience
+  ChristianFaithfulByCanon204 c.baptismalPerson ∧
+  c.baptismalPerson.facts.facts.eventOccurred c.pastoralAct c.pastoralActAt ∧
+  c.pastoralActAt.tick <= c.baptismalPerson.assessedAt.tick ∧
+  c.sacredPastorRepresentsChristAt c.pastor c.baptismalPerson.church c.pastoralActAt ∧
+  (c.declaresAsFaithTeacher c.pastoralAct c.pastor c.baptismalPerson.church ∨
+    c.establishesAsChurchRuler c.pastoralAct c.pastor c.baptismalPerson.church) ∧
+  c.concernsFaithful c.pastoralAct c.baptismalPerson.person c.baptismalPerson.assessedAt
+
+def PastoralObedienceFulfilledByCanon212p1 (c : PastoralResponseCase) : Prop :=
+  PastoralObedienceByCanon212p1 c ∧
+  c.christianObedienceWithOwnResponsibility c.pastoralAct c.baptismalPerson.person c.baptismalPerson.assessedAt
 
 def NeedsCommunicationByCanon212p2 (c : PastoralResponseCase) : Prop :=
-  c.faithful → (c.communicatesNeedsOrDesires ∧ c.communicatesToChurchPastors)
+  ChristianFaithfulByCanon204 c.baptismalPerson ∧
+  c.churchPastorAt c.needsRecipient c.baptismalPerson.church c.baptismalPerson.assessedAt ∧
+  c.ownNeedOrDesire c.baptismalPerson.person c.needOrDesire c.needsContent c.baptismalPerson.assessedAt
+
+def ActualNeedsCommunicationByCanon212p2 (c : PastoralResponseCase) : Prop :=
+  Exists fun event => Exists fun time =>
+    c.baptismalPerson.facts.facts.eventOccurred event time ∧
+    c.baptismalPerson.baptism.occurredAt.tick <= time.tick ∧
+    time.tick <= c.baptismalPerson.assessedAt.tick ∧
+    c.communicatedNeedOrDesire event c.baptismalPerson.person c.needsRecipient c.needOrDesire c.needsContent
 
 theorem faithful_may_communicate_needs_to_pastors
-    (c : PastoralResponseCase) (h : NeedsCommunicationByCanon212p2 c)
-    (faithful : c.faithful) : c.communicatesToChurchPastors := (h faithful).2
+    (c : PastoralResponseCase)
+    (pastor : c.churchPastorAt c.needsRecipient c.baptismalPerson.church c.baptismalPerson.assessedAt)
+    (own : c.ownNeedOrDesire c.baptismalPerson.person c.needOrDesire c.needsContent c.baptismalPerson.assessedAt) :
+    NeedsCommunicationByCanon212p2 c :=
+  ⟨coherent_baptism_constitutes_person c.baptismalPerson, pastor, own⟩
 
 def OpinionRightByCanon212p3 (c : PastoralResponseCase) : Prop :=
-  (c.faithful ∧ c.appropriateKnowledgeCompetencePrestige ∧
-    c.opinionConcernsChurchGood ∧ c.faithAndMoralsIntegrityPreserved ∧
-    c.reverenceForPastors ∧ c.commonGoodRespected ∧ c.personsDignityRespected) →
-    (c.opinionManifestationPermitted ∧ c.opinionDisclosurePermitted)
+  ChristianFaithfulByCanon204 c.baptismalPerson ∧
+  c.recipientInAudience c.opinionRecipient c.baptismalPerson.church c.opinionAudience c.baptismalPerson.assessedAt ∧
+  c.knowledgeCompetencePrestigeFor c.baptismalPerson.person c.opinionContent c.baptismalPerson.assessedAt ∧
+  c.ownOpinionConcernsChurchGood c.baptismalPerson.person c.baptismalPerson.church c.opinionContent c.baptismalPerson.assessedAt ∧
+  c.faithAndMoralsIntegrityPreserved c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt ∧
+  c.reverenceForPastors c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt ∧
+  c.commonGoodRespected c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt ∧
+  c.personsDignityRespected c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt
 
 def OpinionDutyByCanon212p3 (c : PastoralResponseCase) : Prop :=
-  (c.faithful ∧ c.appropriateKnowledgeCompetencePrestige ∧
-    c.opinionConcernsChurchGood ∧ c.faithAndMoralsIntegrityPreserved ∧
-    c.reverenceForPastors ∧ c.commonGoodRespected ∧ c.personsDignityRespected ∧
-    c.circumstancesMakeExpressionADuty) → c.opinionManifestedToPastors
+  OpinionRightByCanon212p3 c ∧
+  c.circumstancesMakeExpressionADuty c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt
+
+def ActualOpinionExpressionByCanon212p3 (c : PastoralResponseCase) : Prop :=
+  Exists fun event => Exists fun time =>
+    c.baptismalPerson.facts.facts.eventOccurred event time ∧
+    c.baptismalPerson.baptism.occurredAt.tick <= time.tick ∧
+    time.tick <= c.baptismalPerson.assessedAt.tick ∧
+    c.expressedOpinionTo event c.baptismalPerson.person c.opinionRecipient c.opinionContent
 
 theorem opinion_right_preserves_faith_morals_reverence_and_dignity
-    (c : PastoralResponseCase) (h : OpinionRightByCanon212p3 c)
-    (eligible : c.faithful ∧ c.appropriateKnowledgeCompetencePrestige ∧
-      c.opinionConcernsChurchGood ∧ c.faithAndMoralsIntegrityPreserved ∧
-      c.reverenceForPastors ∧ c.commonGoodRespected ∧ c.personsDignityRespected) :
-    c.opinionManifestationPermitted ∧ c.opinionDisclosurePermitted := h eligible
+    (c : PastoralResponseCase) (h : OpinionRightByCanon212p3 c) :
+    c.faithAndMoralsIntegrityPreserved c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt ∧
+    c.reverenceForPastors c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt ∧
+    c.commonGoodRespected c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt ∧
+    c.personsDignityRespected c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt :=
+  h.2.2.2.2
 
 theorem opinion_expression_is_a_duty_only_when_circumstances_require_it
-    (c : PastoralResponseCase) (h : OpinionDutyByCanon212p3 c)
-    (eligibleAndRequired : c.faithful ∧ c.appropriateKnowledgeCompetencePrestige ∧
-      c.opinionConcernsChurchGood ∧ c.faithAndMoralsIntegrityPreserved ∧
-      c.reverenceForPastors ∧ c.commonGoodRespected ∧ c.personsDignityRespected ∧
-      c.circumstancesMakeExpressionADuty) : c.opinionManifestedToPastors :=
-  h eligibleAndRequired
+    (c : PastoralResponseCase) (h : OpinionDutyByCanon212p3 c) :
+    c.circumstancesMakeExpressionADuty c.baptismalPerson.person c.opinionContent c.opinionAudience c.baptismalPerson.assessedAt :=
+  h.2
 
 theorem pastoral_obedience_is_limited_to_qualified_pastoral_acts
-    (c : PastoralResponseCase) (h : PastoralObedienceByCanon212p1 c)
-    (faithful : c.faithful) (represents : c.pastorRepresentsChrist)
-    (act : c.pastorActsAsFaithTeacherOrChurchRuler) : c.christianObedience :=
-  h ⟨faithful, represents, act⟩
+    (c : PastoralResponseCase) (h : PastoralObedienceByCanon212p1 c) :
+    Or (c.declaresAsFaithTeacher c.pastoralAct c.pastor c.baptismalPerson.church)
+      (c.establishesAsChurchRuler c.pastoralAct c.pastor c.baptismalPerson.church) :=
+  h.2.2.2.2.1
 
 theorem opinion_right_is_not_an_unqualified_permission
-    (c : PastoralResponseCase) (noCompetence : ¬ c.appropriateKnowledgeCompetencePrestige) :
-    ¬ (c.faithful ∧ c.appropriateKnowledgeCompetencePrestige ∧
-      c.opinionConcernsChurchGood ∧ c.faithAndMoralsIntegrityPreserved ∧
-      c.reverenceForPastors ∧ c.commonGoodRespected ∧ c.personsDignityRespected) := by
-  intro h
-  exact noCompetence h.2.1
+    (c : PastoralResponseCase)
+    (noCompetence : Not (c.knowledgeCompetencePrestigeFor c.baptismalPerson.person c.opinionContent c.baptismalPerson.assessedAt)) :
+    Not (OpinionRightByCanon212p3 c) :=
+  fun h => noCompetence h.2.2.1
+
+inductive SpiritualGoodKind where
+  | wordOfGod | sacrament | otherSpiritualGood
+  deriving DecidableEq, Repr
 
 structure SpiritualGoodsRight where
-  faithful : Prop
-  spiritualGoodsAvailable : Prop
-  sacredPastorProvidesAssistance : Prop
-  assistanceFromWordOfGodOrSacraments : Prop
+  baptismalPerson : BaptismalPersonCase
+  pastor : PhysicalPersonId
+  good : String
+  kind : SpiritualGoodKind
+  sacredPastorAt : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  spiritualGoodOfChurch : InstitutionId -> String -> SpiritualGoodKind -> Prop
+  providesAssistanceFromGood : EventId -> PhysicalPersonId -> PhysicalPersonId -> String -> Prop
 
 def SpiritualGoodsByCanon213 (c : SpiritualGoodsRight) : Prop :=
-  c.faithful → (c.spiritualGoodsAvailable ∧ c.sacredPastorProvidesAssistance ∧
-    c.assistanceFromWordOfGodOrSacraments)
+  ChristianFaithfulByCanon204 c.baptismalPerson ∧
+  c.sacredPastorAt c.pastor c.baptismalPerson.church c.baptismalPerson.assessedAt ∧
+  c.spiritualGoodOfChurch c.baptismalPerson.church c.good c.kind
+
+def ActualSpiritualAssistanceByCanon213 (c : SpiritualGoodsRight) : Prop :=
+  Exists fun event => Exists fun time =>
+    c.baptismalPerson.facts.facts.eventOccurred event time ∧
+    c.baptismalPerson.baptism.occurredAt.tick <= time.tick ∧
+    time.tick <= c.baptismalPerson.assessedAt.tick ∧
+    c.providesAssistanceFromGood event c.pastor c.baptismalPerson.person c.good
 
 theorem canon213_right_specifies_pastoral_assistance
-    (c : SpiritualGoodsRight) (h : SpiritualGoodsByCanon213 c)
-    (faithful : c.faithful) : c.sacredPastorProvidesAssistance := (h faithful).2.1
+    (c : SpiritualGoodsRight)
+    (pastor : c.sacredPastorAt c.pastor c.baptismalPerson.church c.baptismalPerson.assessedAt)
+    (good : c.spiritualGoodOfChurch c.baptismalPerson.church c.good c.kind) :
+    SpiritualGoodsByCanon213 c :=
+  ⟨coherent_baptism_constitutes_person c.baptismalPerson, pastor, good⟩
 
 structure WorshipAndSpiritualLife where
-  faithful : Prop
-  ownRite : Prop
-  riteApprovedByLegitimatePastors : Prop
-  worshipFollowsApprovedRite : Prop
-  followsOwnSpiritualForm : Prop
-  spiritualFormConsonantWithChurchDoctrine : Prop
+  baptismalPerson : BaptismalPersonCase
+  rite : String
+  spiritualForm : String
+  ownRiteAt : PhysicalPersonId -> String -> Instant -> Prop
+  riteApprovedByLegitimatePastors : InstitutionId -> String -> Instant -> Prop
+  formProperTo : PhysicalPersonId -> String -> Instant -> Prop
+  spiritualFormConsonantWithChurchDoctrine : InstitutionId -> String -> Instant -> Prop
+  worshipAccordingToRite : PhysicalPersonId -> String -> Instant -> Prop
+  followsSpiritualForm : PhysicalPersonId -> String -> Instant -> Prop
 
 def WorshipRightByCanon214 (c : WorshipAndSpiritualLife) : Prop :=
-  c.faithful → (c.ownRite ∧ c.riteApprovedByLegitimatePastors ∧
-    c.worshipFollowsApprovedRite ∧ c.followsOwnSpiritualForm ∧
-    c.spiritualFormConsonantWithChurchDoctrine)
+  ChristianFaithfulByCanon204 c.baptismalPerson ∧
+  c.ownRiteAt c.baptismalPerson.person c.rite c.baptismalPerson.assessedAt ∧
+  c.riteApprovedByLegitimatePastors c.baptismalPerson.church c.rite c.baptismalPerson.assessedAt
+
+def SpiritualLifeRightByCanon214 (c : WorshipAndSpiritualLife) : Prop :=
+  ChristianFaithfulByCanon204 c.baptismalPerson ∧
+  c.formProperTo c.baptismalPerson.person c.spiritualForm c.baptismalPerson.assessedAt ∧
+  c.spiritualFormConsonantWithChurchDoctrine c.baptismalPerson.church c.spiritualForm c.baptismalPerson.assessedAt
+
+def WorshipExerciseByCanon214 (c : WorshipAndSpiritualLife) : Prop :=
+  WorshipRightByCanon214 c ∧
+  c.worshipAccordingToRite c.baptismalPerson.person c.rite c.baptismalPerson.assessedAt
+
+def SpiritualLifeExerciseByCanon214 (c : WorshipAndSpiritualLife) : Prop :=
+  SpiritualLifeRightByCanon214 c ∧
+  c.followsSpiritualForm c.baptismalPerson.person c.spiritualForm c.baptismalPerson.assessedAt
 
 theorem spiritual_form_must_remain_consonant_with_doctrine
-    (c : WorshipAndSpiritualLife) (h : WorshipRightByCanon214 c)
-    (faithful : c.faithful) : c.spiritualFormConsonantWithChurchDoctrine :=
-  (h faithful).2.2.2.2
+    (c : WorshipAndSpiritualLife) (h : SpiritualLifeRightByCanon214 c) :
+    c.spiritualFormConsonantWithChurchDoctrine c.baptismalPerson.church c.spiritualForm c.baptismalPerson.assessedAt :=
+  h.2.2
 
 inductive AssociationPurpose where
   | charity | piety | promoteChristianVocation
   deriving DecidableEq, Repr
 
+inductive AssociationActivity where
+  | found | direct | meet
+  deriving DecidableEq, Repr
+
 structure AssociationFreedomCase where
-  faithful : Prop
+  baptismalPerson : BaptismalPersonCase
+  initiative : String
   purpose : AssociationPurpose
-  purposeIsAmongCanon215Goals : Prop
-  freelyFounds : Prop
-  freelyDirects : Prop
-  holdsCommonMeeting : Prop
+  initiativePursues : String -> AssociationPurpose -> Prop
+  actualActivity : EventId -> PhysicalPersonId -> String -> AssociationActivity -> AssociationPurpose -> Prop
 
 def AssociationFreedomByCanon215 (c : AssociationFreedomCase) : Prop :=
-  (c.faithful ∧ c.purposeIsAmongCanon215Goals) →
-    (c.freelyFounds ∧ c.freelyDirects ∧ c.holdsCommonMeeting)
+  ChristianFaithfulByCanon204 c.baptismalPerson ∧
+  c.initiativePursues c.initiative c.purpose
+
+def ActualAssociationActivityByCanon215 (c : AssociationFreedomCase) (activity : AssociationActivity) : Prop :=
+  Exists fun event => Exists fun time =>
+    c.baptismalPerson.facts.facts.eventOccurred event time ∧
+    c.baptismalPerson.baptism.occurredAt.tick <= time.tick ∧
+    time.tick <= c.baptismalPerson.assessedAt.tick ∧
+    c.actualActivity event c.baptismalPerson.person c.initiative activity c.purpose
 
 theorem faithful_association_right_is_purpose_limited
-    (c : AssociationFreedomCase) (h : AssociationFreedomByCanon215 c)
-    (faithful : c.faithful) (purpose : c.purposeIsAmongCanon215Goals) :
-    c.freelyFounds ∧ c.freelyDirects ∧ c.holdsCommonMeeting := h ⟨faithful, purpose⟩
+    (c : AssociationFreedomCase) (purpose : c.initiativePursues c.initiative c.purpose) :
+    AssociationFreedomByCanon215 c :=
+  ⟨coherent_baptism_constitutes_person c.baptismalPerson, purpose⟩
 
 structure CatholicDesignationCase where
-  faithfulUndertaking : Prop
-  apostolicAction : Prop
-  competentAuthorityConsent : Prop
-  claimsCatholicName : Prop
+  facts : CoherentFacts
+  undertaking : String
+  church : InstitutionId
+  claimAt : Instant
+  isUndertaking : String -> Prop
+  competentAuthorityAt : PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
+  consentsToCatholicName : EventId -> PhysicalPersonId -> String -> InstitutionId -> Prop
+  consentOperativeAt : EventId -> String -> Instant -> Prop
+  actualCatholicNameClaim : String -> Instant -> Prop
+  consentSurveyComplete : Prop
 
 def CatholicNameGateByCanon216 (c : CatholicDesignationCase) : Prop :=
-  c.claimsCatholicName → c.competentAuthorityConsent
+  c.isUndertaking c.undertaking ∧
+  Exists fun authority => Exists fun event => Exists fun time =>
+    c.facts.facts.eventOccurred event time ∧ time.tick <= c.claimAt.tick ∧
+    c.competentAuthorityAt authority c.church c.undertaking time ∧
+    c.consentsToCatholicName event authority c.undertaking c.church ∧
+    c.consentOperativeAt event c.undertaking c.claimAt
+
+def UnauthorizedCatholicClaimByCanon216 (c : CatholicDesignationCase) : Prop :=
+  c.isUndertaking c.undertaking ∧
+  c.actualCatholicNameClaim c.undertaking c.claimAt ∧ c.consentSurveyComplete ∧
+  Not (CatholicNameGateByCanon216 c)
+
+inductive ApostolicActivityKind where
+  | promote | sustain
+  deriving DecidableEq, Repr
 
 structure ApostolicActionScopeByCanon216 where
-  faithfulParticipatesInEcclesialMission : Prop
-  initiativeAccordingToStateAndCondition : Prop
-  rightToPromoteOrSustainApostolicAction : Prop
+  mission : MissionOfFaithful
+  undertaking : String
+  faithfulState : FaithfulState
+  hasStateAt : PhysicalPersonId -> FaithfulState -> Instant -> Prop
+  initiativeAccordingToStateAndCondition : PhysicalPersonId -> String -> FaithfulState -> StatusKind -> Instant -> Prop
+  apostolicActivity : EventId -> PhysicalPersonId -> String -> ApostolicActivityKind -> Prop
 
 def ScopedApostolicActionRightByCanon216 (a : ApostolicActionScopeByCanon216) : Prop :=
-  (a.faithfulParticipatesInEcclesialMission ∧ a.initiativeAccordingToStateAndCondition) →
-    a.rightToPromoteOrSustainApostolicAction
+  FaithfulMissionByCanon204 a.mission ∧
+  a.hasStateAt a.mission.baptismalPerson.person a.faithfulState a.mission.baptismalPerson.assessedAt ∧
+  a.initiativeAccordingToStateAndCondition a.mission.baptismalPerson.person a.undertaking a.faithfulState
+    a.mission.baptismalPerson.condition a.mission.baptismalPerson.assessedAt
+
+def ActualApostolicActivityByCanon216 (a : ApostolicActionScopeByCanon216) (kind : ApostolicActivityKind) : Prop :=
+  Exists fun event => Exists fun time =>
+    a.mission.baptismalPerson.facts.facts.eventOccurred event time ∧
+    a.mission.baptismalPerson.baptism.occurredAt.tick <= time.tick ∧
+    time.tick <= a.mission.baptismalPerson.assessedAt.tick ∧
+    a.apostolicActivity event a.mission.baptismalPerson.person a.undertaking kind
 
 theorem canon216_faithful_may_promote_or_sustain_scoped_apostolic_action
     (a : ApostolicActionScopeByCanon216)
-    (h : ScopedApostolicActionRightByCanon216 a)
-    (faithful : a.faithfulParticipatesInEcclesialMission)
-    (withinStateAndCondition : a.initiativeAccordingToStateAndCondition) :
-    a.rightToPromoteOrSustainApostolicAction := h ⟨faithful, withinStateAndCondition⟩
+    (state : a.hasStateAt a.mission.baptismalPerson.person a.faithfulState a.mission.baptismalPerson.assessedAt)
+    (scope : a.initiativeAccordingToStateAndCondition a.mission.baptismalPerson.person a.undertaking a.faithfulState
+      a.mission.baptismalPerson.condition a.mission.baptismalPerson.assessedAt) :
+    ScopedApostolicActionRightByCanon216 a :=
+  ⟨baptismal_faithful_have_source_mission_call a.mission, state, scope⟩
 
 theorem apostolic_initiative_does_not_authorize_catholic_name
-    (c : CatholicDesignationCase) (h : CatholicNameGateByCanon216 c)
-    (claimsName : c.claimsCatholicName) : c.competentAuthorityConsent := h claimsName
+    (c : CatholicDesignationCase) (h : CatholicNameGateByCanon216 c) :
+    Exists fun authority => Exists fun event => Exists fun time =>
+      c.facts.facts.eventOccurred event time ∧ time.tick <= c.claimAt.tick ∧
+      c.competentAuthorityAt authority c.church c.undertaking time ∧
+      c.consentsToCatholicName event authority c.undertaking c.church ∧
+      c.consentOperativeAt event c.undertaking c.claimAt :=
+  h.2
 
 theorem canon216_missing_consent_blocks_catholic_name_claim
-    (c : CatholicDesignationCase) (h : CatholicNameGateByCanon216 c)
-    (missing : Not c.competentAuthorityConsent) : Not c.claimsCatholicName := by
-  intro claimsName
-  exact missing (h claimsName)
+    (c : CatholicDesignationCase)
+    (undertaking : c.isUndertaking c.undertaking)
+    (claim : c.actualCatholicNameClaim c.undertaking c.claimAt)
+    (survey : c.consentSurveyComplete) (missing : Not (CatholicNameGateByCanon216 c)) :
+    UnauthorizedCatholicClaimByCanon216 c :=
+  ⟨undertaking, claim, survey, missing⟩
+
+inductive ChristianEducationAim where
+  | humanMaturity | knowSalvationMystery | liveSalvationMystery
+  deriving DecidableEq, Repr
 
 structure ChristianEducationRight where
-  faithful : Prop
-  formationAppropriateToCondition : Prop
-  instructionPromotesHumanMaturity : Prop
-  instructionKnowsAndLivesSalvationMystery : Prop
+  baptismalPerson : BaptismalPersonCase
+  education : String
+  christianInstructionFor : String -> PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  properlyInstructsToward : String -> PhysicalPersonId -> ChristianEducationAim -> Instant -> Prop
+  actuallyReceivesEducation : EventId -> PhysicalPersonId -> String -> Prop
 
 def ChristianEducationByCanon217 (c : ChristianEducationRight) : Prop :=
-  c.faithful → (c.formationAppropriateToCondition ∧
-    c.instructionPromotesHumanMaturity ∧ c.instructionKnowsAndLivesSalvationMystery)
+  ChristianFaithfulByCanon204 c.baptismalPerson
+
+def QualifyingChristianEducationByCanon217 (c : ChristianEducationRight) : Prop :=
+  c.christianInstructionFor c.education c.baptismalPerson.person c.baptismalPerson.church
+    c.baptismalPerson.assessedAt ∧
+  forall aim, c.properlyInstructsToward c.education c.baptismalPerson.person aim c.baptismalPerson.assessedAt
+
+def ActualChristianEducationByCanon217 (c : ChristianEducationRight) : Prop :=
+  QualifyingChristianEducationByCanon217 c ∧
+  Exists fun event => Exists fun time =>
+    c.baptismalPerson.facts.facts.eventOccurred event time ∧
+    c.baptismalPerson.baptism.occurredAt.tick <= time.tick ∧
+    time.tick <= c.baptismalPerson.assessedAt.tick ∧
+    c.actuallyReceivesEducation event c.baptismalPerson.person c.education
 
 theorem canon217_education_has_human_and_salvific_ends
-    (c : ChristianEducationRight) (h : ChristianEducationByCanon217 c)
-    (faithful : c.faithful) :
-    c.instructionPromotesHumanMaturity ∧ c.instructionKnowsAndLivesSalvationMystery :=
-  (h faithful).2
+    (c : ChristianEducationRight) (h : QualifyingChristianEducationByCanon217 c) :
+    c.properlyInstructsToward c.education c.baptismalPerson.person .humanMaturity c.baptismalPerson.assessedAt ∧
+    c.properlyInstructsToward c.education c.baptismalPerson.person .knowSalvationMystery c.baptismalPerson.assessedAt ∧
+    c.properlyInstructsToward c.education c.baptismalPerson.person .liveSalvationMystery c.baptismalPerson.assessedAt :=
+  ⟨h.2 .humanMaturity, h.2 .knowSalvationMystery, h.2 .liveSalvationMystery⟩
+
+inductive SacredInquiryActivity where
+  | inquiry | prudentExpression
+  deriving DecidableEq, Repr
 
 structure SacredInquiryCase where
-  person : Prop
-  engagedInSacredDisciplines : Prop
-  expertiseInMatter : Prop
-  inquiry : Prop
-  prudentExpression : Prop
-  dueSubmissionToMagisterium : Prop
+  facts : CoherentFacts
+  person : PhysicalPersonId
+  church : InstitutionId
+  matter : String
+  assessedAt : Instant
+  engagedInSacredDiscipline : PhysicalPersonId -> String -> Instant -> Prop
+  expertiseInMatter : PhysicalPersonId -> String -> Instant -> Prop
+  observesDueMagisteriumSubmission : PhysicalPersonId -> InstitutionId -> String -> SacredInquiryActivity -> Instant -> Prop
+  expressionPrudent : PhysicalPersonId -> String -> Instant -> Prop
+  actualActivity : EventId -> PhysicalPersonId -> String -> SacredInquiryActivity -> Prop
 
-def SacredInquiryFreedomByCanon218 (c : SacredInquiryCase) : Prop :=
-  (c.person ∧ c.engagedInSacredDisciplines ∧ c.expertiseInMatter) →
-    (c.inquiry ∧ c.prudentExpression ∧ c.dueSubmissionToMagisterium)
+def SacredInquiryFreedomByCanon218 (c : SacredInquiryCase) (activity : SacredInquiryActivity) : Prop :=
+  c.engagedInSacredDiscipline c.person c.matter c.assessedAt ∧
+  c.expertiseInMatter c.person c.matter c.assessedAt ∧
+  c.observesDueMagisteriumSubmission c.person c.church c.matter activity c.assessedAt ∧
+  (activity = .prudentExpression -> c.expressionPrudent c.person c.matter c.assessedAt)
+
+def ActualSacredInquiryActivityByCanon218 (c : SacredInquiryCase) (activity : SacredInquiryActivity) : Prop :=
+  Exists fun event => Exists fun time =>
+    c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+    c.actualActivity event c.person c.matter activity
 
 theorem inquiry_right_requires_expertise_and_retains_submission
-    (c : SacredInquiryCase) (h : SacredInquiryFreedomByCanon218 c)
-    (person : c.person) (sacred : c.engagedInSacredDisciplines)
-    (expertise : c.expertiseInMatter) : c.dueSubmissionToMagisterium :=
-  (h ⟨person, sacred, expertise⟩).2.2
+    (c : SacredInquiryCase) (activity : SacredInquiryActivity)
+    (h : SacredInquiryFreedomByCanon218 c activity) :
+    c.expertiseInMatter c.person c.matter c.assessedAt ∧
+    c.observesDueMagisteriumSubmission c.person c.church c.matter activity c.assessedAt :=
+  ⟨h.2.1, h.2.2.1⟩
 
 structure StateOfLifeFreedom where
-  faithful : Prop
-  choosesStateOfLife : Prop
-  freeOfCoercion : Prop
+  baptismalPerson : BaptismalPersonCase
+  selectionProcess : String
+  choosingStateOfLife : PhysicalPersonId -> String -> Instant -> Prop
+  coercionInSelection : EventId -> PhysicalPersonId -> String -> Prop
+  coercionSurveyComplete : Prop
 
 def FreedomByCanon219 (c : StateOfLifeFreedom) : Prop :=
-  c.faithful → (c.choosesStateOfLife → c.freeOfCoercion)
+  ChristianFaithfulByCanon204 c.baptismalPerson ∧
+  c.choosingStateOfLife c.baptismalPerson.person c.selectionProcess c.baptismalPerson.assessedAt
+
+def ActualCoercionByCanon219 (c : StateOfLifeFreedom) : Prop :=
+  Exists fun event => Exists fun time =>
+    c.baptismalPerson.facts.facts.eventOccurred event time ∧
+    c.baptismalPerson.baptism.occurredAt.tick <= time.tick ∧
+    time.tick <= c.baptismalPerson.assessedAt.tick ∧
+    c.coercionInSelection event c.baptismalPerson.person c.selectionProcess
+
+def FreedomViolatedByCanon219 (c : StateOfLifeFreedom) : Prop :=
+  FreedomByCanon219 c ∧ ActualCoercionByCanon219 c
+
+def FreedomObservedByCanon219 (c : StateOfLifeFreedom) : Prop :=
+  FreedomByCanon219 c ∧ c.coercionSurveyComplete ∧ Not (ActualCoercionByCanon219 c)
 
 theorem coercion_not_permitted_in_state_selection
-    (c : StateOfLifeFreedom) (h : FreedomByCanon219 c)
-    (faithful : c.faithful) (choice : c.choosesStateOfLife) : c.freeOfCoercion :=
-  h faithful choice
+    (c : StateOfLifeFreedom)
+    (choosing : c.choosingStateOfLife c.baptismalPerson.person c.selectionProcess c.baptismalPerson.assessedAt)
+    (coercion : ActualCoercionByCanon219 c) :
+    FreedomViolatedByCanon219 c :=
+  ⟨⟨coherent_baptism_constitutes_person c.baptismalPerson, choosing⟩, coercion⟩
 
 structure ReputationAndPrivacy where
   person : Prop

@@ -14,9 +14,6 @@ structure GoodFaithCase where
   prescription : PrescriptionSubjectCase
   effect : CivilEffect
   goodFaithAt : SubjectId → PrescriptionObject → Instant → Prop
-  validPrescription : SubjectId → PrescriptionObject → CivilEffect → Prop
-  canon1362Version : VersionId
-  withinCanon1362Proviso : VersionId → PrescriptionObject → CivilEffect → Prop
 
 def GoodFaithThroughoutByCanon198 (c : GoodFaithCase) : Prop :=
   ∀ t, c.prescription.interval.start.tick ≤ t.tick →
@@ -24,26 +21,38 @@ def GoodFaithThroughoutByCanon198 (c : GoodFaithCase) : Prop :=
     c.goodFaithAt c.prescription.claimant c.prescription.object t
 
 def CompliesWithCanon198 (c : GoodFaithCase) : Prop :=
-  ¬ c.withinCanon1362Proviso c.canon1362Version
-    c.prescription.object c.effect →
-  c.validPrescription c.prescription.claimant
-    c.prescription.object c.effect →
   GoodFaithThroughoutByCanon198 c
 
+/-- These positive source requirements are not a certification of all
+possible civil or canonical conditions in an individual matter. -/
+def OrdinaryPrescriptionPrerequisitesByCanon198 (c : GoodFaithCase) : Prop :=
+  CivilRequirementsForReceivedPrescriptionByCanon197 c.prescription c.effect ∧
+  CompliesWithCanon198 c
+
+/-- C.1362 reserves prescription of criminal action. It is not a general
+exception for an ordinary subjective right or civil obligation. Specific
+penal rules and their temporal application remain independent evidence. -/
+structure Canon1362CriminalActionPrescriptionCase where
+  criminalAction : ActId
+  delict : ActId
+  accused : PhysicalPersonId
+  requiredPeriod : Interval
+  ruleVersion : VersionId
+  applicableCanon1362 : VersionId → ActId → ActId → PhysicalPersonId → Interval → Prop
+  penalPrescriptionRequirementsMet : VersionId → ActId → ActId → PhysicalPersonId → Interval → Prop
+
+def ReservedCanon1362PrescriptionByCanon198 (c : Canon1362CriminalActionPrescriptionCase) : Prop :=
+  c.applicableCanon1362 c.ruleVersion c.criminalAction c.delict c.accused c.requiredPeriod ∧
+  c.penalPrescriptionRequirementsMet c.ruleVersion c.criminalAction c.delict c.accused c.requiredPeriod
+
 theorem one_bad_faith_instant_defeats_ordinary_validity
-    (c : GoodFaithCase)
-    (compliant : CompliesWithCanon198 c)
-    (notExcepted : ¬ c.withinCanon1362Proviso c.canon1362Version
-      c.prescription.object c.effect)
-    (t : Instant)
+    (c : GoodFaithCase) (t : Instant)
     (afterStart : c.prescription.interval.start.tick ≤ t.tick)
     (beforeEnd : t.tick ≤ c.prescription.interval.finish.tick)
-    (badFaith : ¬ c.goodFaithAt c.prescription.claimant
-      c.prescription.object t) :
-    ¬ c.validPrescription c.prescription.claimant
-      c.prescription.object c.effect := by
+    (badFaith : ¬ c.goodFaithAt c.prescription.claimant c.prescription.object t) :
+    ¬ OrdinaryPrescriptionPrerequisitesByCanon198 c := by
   intro valid
-  exact badFaith ((compliant notExcepted valid) t afterStart beforeEnd)
+  exact badFaith (valid.2 t afterStart beforeEnd)
 
 theorem good_faith_only_at_start_is_insufficient
     (c : GoodFaithCase) (later : Instant)
