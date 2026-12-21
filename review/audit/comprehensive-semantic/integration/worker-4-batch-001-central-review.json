@@ -1,0 +1,621 @@
+{
+  "worker": 4,
+  "batch": 1,
+  "submission_id": "six-worker-v2-20261220/worker-4/batch-001/47f5801d28d3bcafed5a874ebeb8fbb57e78cd53",
+  "worker_commit": "47f5801d28d3bcafed5a874ebeb8fbb57e78cd53",
+  "parent_commit": "28af3b8617a738f074bdfe18d0ae046124a889dc",
+  "start_inclusive": 0,
+  "end_exclusive": 50,
+  "coordinator_disposition": "rejected_pending_semantic_source_and_regression_remediation",
+  "review_timestamp_utc": "2026-12-21T04:43:42.961424+00:00",
+  "structural_checks": {
+    "assignment_prefix_exact": true,
+    "receipt_count": 50,
+    "all_individual_compile_flags_passed": true,
+    "pinned_archive_spans_verified": 100,
+    "frozen_artifact_hashes_match": true,
+    "proof_declarations_inspected": 486,
+    "missing_axiom_inspections": 0,
+    "unapproved_axiom_dependencies": 0,
+    "unresolved_declaration_mappings": 0,
+    "source_token_violations": 0
+  },
+  "original_receipt_grade_counts": {
+    "PASS": 11,
+    "UNRESOLVED": 39
+  },
+  "category_dispositions": {
+    "CATEGORY_1": {
+      "count": 0,
+      "status": "none"
+    },
+    "CATEGORY_2": {
+      "claimed_resolved": 6,
+      "accepted_resolutions": 0,
+      "status": "claims_rejected_or_pending_source_correction"
+    },
+    "CATEGORY_3": {
+      "claimed_blocked_external": 39,
+      "accepted_external_blockers": 0,
+      "status": "internal_module_repairs_required"
+    }
+  },
+  "unresolved_triage": {
+    "rows": 40,
+    "missing_assessment_effect_rows": 40,
+    "issue_ids": [
+      {
+        "stable_id": "CIC:409:p2@archive-be259afe3e25",
+        "issue_id": "W4-c409p2-retention-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:410:main@archive-be259afe3e25",
+        "issue_id": "W4-c410-residence-absence-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:411:main@archive-be259afe3e25",
+        "issue_id": "W4-c411-paragraph-sign-transcription",
+        "category": "CATEGORY_2",
+        "proposed_status": "resolved"
+      },
+      {
+        "stable_id": "CIC:411:main@archive-be259afe3e25",
+        "issue_id": "W4-c411-opaque-cross-canon-reference",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:413:p1@archive-be259afe3e25",
+        "issue_id": "W4-c413p1-governance-order-and-exception",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:413:p2@archive-be259afe3e25",
+        "issue_id": "W4-c413p2-paragraph-sign-text",
+        "category": "CATEGORY_2",
+        "proposed_status": "resolved"
+      },
+      {
+        "stable_id": "CIC:413:p3@archive-be259afe3e25",
+        "issue_id": "W4-c413p3-paragraph-sign-text",
+        "category": "CATEGORY_2",
+        "proposed_status": "resolved"
+      },
+      {
+        "stable_id": "CIC:413:p3@archive-be259afe3e25",
+        "issue_id": "W4-c413p3-trigger-and-notice-content",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:414:main@archive-be259afe3e25",
+        "issue_id": "W4-c414-subject-and-time-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:415:main@archive-be259afe3e25",
+        "issue_id": "W4-c415-referral-routes-and-immediacy",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:417:main@archive-be259afe3e25",
+        "issue_id": "W4-c417-second-notice-branch",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:418:p1@archive-be259afe3e25",
+        "issue_id": "W4-c418p1-claim-requirement",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:418:p2i1@archive-be259afe3e25",
+        "issue_id": "W4-c418p2i1-paragraph-sign-text",
+        "category": "CATEGORY_2",
+        "proposed_status": "resolved"
+      },
+      {
+        "stable_id": "CIC:418:p2i1@archive-be259afe3e25",
+        "issue_id": "W4-c418p2i1-temporal-exception-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:418:p2@archive-be259afe3e25",
+        "issue_id": "W4-c418p2-shared-temporal-territorial-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:419:main@archive-be259afe3e25",
+        "issue_id": "W4-c419-governance-priority-and-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:420:main@archive-be259afe3e25",
+        "issue_id": "W4-c420-pro-vicar-scope-authority",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:421:p1@archive-be259afe3e25",
+        "issue_id": "W4-c421p1-paragraph-sign-text",
+        "category": "CATEGORY_2",
+        "proposed_status": "resolved"
+      },
+      {
+        "stable_id": "CIC:421:p1@archive-be259afe3e25",
+        "issue_id": "W4-c421p1-elector-notice-proviso",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:421:p2@archive-be259afe3e25",
+        "issue_id": "W4-c421p2-election-trigger-and-fallback",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:422:main@archive-be259afe3e25",
+        "issue_id": "W4-c422-notice-actors-and-trigger",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:423:p1@archive-be259afe3e25",
+        "issue_id": "W4-c423p1-one-designation-and-invalidity",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:423:p2@archive-be259afe3e25",
+        "issue_id": "W4-c423p2-simultaneous-offices",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:424:main@archive-be259afe3e25",
+        "issue_id": "W4-c424-election-norm-dependency",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:425:p1@archive-be259afe3e25",
+        "issue_id": "W4-c425p1-same-see-prior-status",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:425:p3@archive-be259afe3e25",
+        "issue_id": "W4-c425p3-paragraph-sign-text",
+        "category": "CATEGORY_2",
+        "proposed_status": "resolved"
+      },
+      {
+        "stable_id": "CIC:425:p3@archive-be259afe3e25",
+        "issue_id": "W4-c425p3-trigger-authority-nullity",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:426:main@archive-be259afe3e25",
+        "issue_id": "W4-c426-vicar-power-period-and-governor",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:427:p1@archive-be259afe3e25",
+        "issue_id": "W4-c427p1-obligations-and-power-grant",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:427:p2@archive-be259afe3e25",
+        "issue_id": "W4-c427p2-preserved-c833-4-obligation",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:428:p1@archive-be259afe3e25",
+        "issue_id": "W4-c428p1-p2-scope-conflation",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:428:p2@archive-be259afe3e25",
+        "issue_id": "W4-c428p2-opaque-prejudice-and-document-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:429:main@archive-be259afe3e25",
+        "issue_id": "W4-c429-unlinked-c388-mass-obligation",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:430:p2@archive-be259afe3e25",
+        "issue_id": "W4-c430p2-resignation-and-replacement-branches",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:431:p1@archive-be259afe3e25",
+        "issue_id": "W4-c431p1-circumstances-qualifier",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:431:p2@archive-be259afe3e25",
+        "issue_id": "W4-c431p2-no-individual-church-coverage",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:431:p3@archive-be259afe3e25",
+        "issue_id": "W4-c431p3-missing-suppression-alteration-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:433:p1@archive-be259afe3e25",
+        "issue_id": "W4-c433p1-discretionary-competence-as-required-approval",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:433:p2@archive-be259afe3e25",
+        "issue_id": "W4-c433p2-permission-versus-actual-personality",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:434:main@archive-be259afe3e25",
+        "issue_id": "W4-c434-missing-common-pastoral-action-function",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:436:p1@archive-be259afe3e25",
+        "issue_id": "W4-c436p1-unused-suffragan-heading-scope",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:436:p1i1@archive-be259afe3e25",
+        "issue_id": "W4-c436p1i1-unconditional-abuse-report-field",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:436:p1i2@archive-be259afe3e25",
+        "issue_id": "W4-c436p1i2-prior-canonical-visitation-condition",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:436:p1i3@archive-be259afe3e25",
+        "issue_id": "W4-c436p1i3-opaque-c421-c425-designation-case",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      },
+      {
+        "stable_id": "CIC:436:p2@archive-be259afe3e25",
+        "issue_id": "W4-c436p2-reversed-endowment-implication",
+        "category": "CATEGORY_3",
+        "proposed_status": "blocked_external"
+      }
+    ]
+  },
+  "independent_pass_defects": [
+    {
+      "stable_id": "CIC:408:p2@archive-be259afe3e25",
+      "finding": "factual implication suppresses the actual violation",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:409:p1@archive-be259afe3e25",
+      "finding": "same coadjutor, vacancy and lawful possession are not tied",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:412:main@archive-be259afe3e25",
+      "finding": "opaque cause enumeration and in-person status do not model complete pastoral prevention",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:413:p2@archive-be259afe3e25",
+      "finding": "selection duty and fulfillment are conflated; list unavailability is not modeled",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:416:main@archive-be259afe3e25",
+      "finding": "vacancy enum is not tied to the same legal event",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:418:p2i2@archive-be259afe3e25",
+      "finding": "receipt is asserted without same-office/interval entitlement",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:425:p2@archive-be259afe3e25",
+      "finding": "candidate and doctrine/prudence facts are unlinked",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:430:p1@archive-be259afe3e25",
+      "finding": "same diocese, possession and administrator event are not modeled",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:432:p1@archive-be259afe3e25",
+      "finding": "detached authority/personality flags do not identify a lawfully constituted province",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:432:p2@archive-be259afe3e25",
+      "finding": "detached authority/personality flags do not identify a lawfully constituted province",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    },
+    {
+      "stable_id": "CIC:435:main@archive-be259afe3e25",
+      "finding": "role, see, approval and attachment are not tied to the same archbishop/office",
+      "category": "CATEGORY_3",
+      "status": "repair_required"
+    }
+  ],
+  "category_2_evidence_findings": [
+    {
+      "stable_id": "CIC:409:p2@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:411:main@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:413:p1@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:413:p2@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:413:p3@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:414:main@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:415:main@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:418:p2i1@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:419:main@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:421:p1@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:425:p3@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:427:p1@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:428:p1@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:428:p2@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:433:p1@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    },
+    {
+      "stable_id": "CIC:434:main@archive-be259afe3e25",
+      "finding": "claimed paragraph-sign transcription defect is not present in frozen UTF-8 source or exact pinned slice; independent source collation found material archive/AAS or erratum discrepancies requiring explicit provenance and correction"
+    }
+  ],
+  "confirmed_archive_to_aas_differences": [
+    {
+      "stable_id": "CIC:409:p2@archive-be259afe3e25",
+      "archive_span": [
+        92041,
+        92525
+      ],
+      "archive_sha256": "2bb7227fdd91f6626a634eef14cd3e4ea70737fa59b5ef46f6b0df9d5fd594a9",
+      "aas_page": 104,
+      "aas_span": [
+        1868,
+        2354
+      ],
+      "aas_sha256": "5c3670f7b2ef821de1ec4b5ddc2587b6e06c71afe9fdefd6d9a5e50e3adf3e9f"
+    },
+    {
+      "stable_id": "CIC:413:p1@archive-be259afe3e25",
+      "archive_span": [
+        93291,
+        93752
+      ],
+      "archive_sha256": "5f38823c276743bf2957a11e5b517ee7fc92ed5962f3cfa8db00432c9675bf71",
+      "aas_page": 105,
+      "aas_span": [
+        703,
+        1164
+      ],
+      "aas_sha256": "e270cb22b3134e9a8765fd6acc2e628146658bf0e56a0aacb0a662974b280a82"
+    },
+    {
+      "stable_id": "CIC:413:p2@archive-be259afe3e25",
+      "archive_span": [
+        93758,
+        93916
+      ],
+      "archive_sha256": "d8bf3600fa3621d7d63228004d45bbd13544379498f025538c6030e35d4fb246",
+      "aas_page": 105,
+      "aas_span": [
+        1170,
+        1327
+      ],
+      "aas_sha256": "3c68e153597616834f144c1d5cd908e93e462d9db73d709640886f26c36615e3"
+    },
+    {
+      "stable_id": "CIC:413:p3@archive-be259afe3e25",
+      "archive_span": [
+        93922,
+        94053
+      ],
+      "archive_sha256": "a2affb5f1ab9850c81a9ba809957cd46427c04d2ed8893cb32953f287c0f8559",
+      "aas_page": 105,
+      "aas_span": [
+        1333,
+        1462
+      ],
+      "aas_sha256": "3071bb5c1ffba84e6819d4471b9a78af364e5b83849d0dd77a43c1e169ad94c5"
+    },
+    {
+      "stable_id": "CIC:414:main@archive-be259afe3e25",
+      "archive_span": [
+        94065,
+        94319
+      ],
+      "archive_sha256": "1e47e0a9ea09a0aad05f707fb005a179531eacaa8348a674a806076729be296a",
+      "aas_page": 105,
+      "aas_span": [
+        1474,
+        1728
+      ],
+      "aas_sha256": "ffa0af6a37f73def40d77f1037fd646b312b8da1f3fb3acfa79f095231c805d0"
+    },
+    {
+      "stable_id": "CIC:415:main@archive-be259afe3e25",
+      "archive_span": [
+        94331,
+        94547
+      ],
+      "archive_sha256": "f783989291ca5deac9676188049089597cf24e0a3eebbfa3722a97d26e99907b",
+      "aas_page": 105,
+      "aas_span": [
+        1740,
+        1956
+      ],
+      "aas_sha256": "bb963d5978c7dbd6ac6e94e84ccd19b8eb1fe88deb4790d1af248b78b2b1e643"
+    },
+    {
+      "stable_id": "CIC:419:main@archive-be259afe3e25",
+      "archive_span": [
+        95616,
+        96016
+      ],
+      "archive_sha256": "641697b3b869d041f9c8d857bd8c53b56c92725b7cb022860d70833c02493f3f",
+      "aas_page": 106,
+      "aas_span": [
+        1081,
+        1480
+      ],
+      "aas_sha256": "3e7e253d19c31472472b45ec1c8777aa05a27672d58e163e27e0f5426620efd8"
+    },
+    {
+      "stable_id": "CIC:427:p1@archive-be259afe3e25",
+      "archive_span": [
+        98140,
+        98288
+      ],
+      "archive_sha256": "f6f9cc85971be6e6e72889fcd4fc8cbcfa3bc5a9992deb7af955288900d07ece",
+      "aas_page": 107,
+      "aas_span": [
+        1365,
+        1513
+      ],
+      "aas_sha256": "494e9708810b2ae049fb38dc7f067e2e4c221a9f840d364561f47f20c47a1c1d"
+    },
+    {
+      "stable_id": "CIC:428:p1@archive-be259afe3e25",
+      "archive_span": [
+        98458,
+        98488
+      ],
+      "archive_sha256": "5c269d9ad2e35c7a2d618f945a37e37200a25ab219a6b2f7aece197ec56fd3d2",
+      "aas_page": 107,
+      "aas_span": [
+        1683,
+        1712
+      ],
+      "aas_sha256": "83c80064cfe5cbb5cacf1127abc3f669c3247bbef2ab5d682ba1eb500532367f"
+    },
+    {
+      "stable_id": "CIC:428:p2@archive-be259afe3e25",
+      "archive_span": [
+        98494,
+        98830
+      ],
+      "archive_sha256": "b4918a3c59b7a0ab1ac2fe0d84bffc83e2b1f82471edb6581e413bbfd23a26c7",
+      "aas_page": 107,
+      "aas_span": [
+        1718,
+        2054
+      ],
+      "aas_sha256": "969f7acd4412d6ec5ff5049b5179ecc55ce799e9c18bb3d9fa7373b5691d814c"
+    },
+    {
+      "stable_id": "CIC:433:p1@archive-be259afe3e25",
+      "archive_span": [
+        100401,
+        100629
+      ],
+      "archive_sha256": "005c34642bd531eb67c9c72beedc7c88660f21d7f7991accde9571901d0917ea",
+      "aas_page": 108,
+      "aas_span": [
+        1349,
+        1578
+      ],
+      "aas_sha256": "b17ade214ff9030d501ec3a767cadf70f6bdc50dc635586ff66664614b218a56"
+    }
+  ],
+  "amendment_omission": {
+    "stable_id": "CIC:434:main@archive-be259afe3e25",
+    "finding": "batch omits the official 1988 authentic interpretation to cann. 434 and 452, published in AAS 81 (1989), p.388, answering ?Negative ad utrumque? to whether an auxiliary bishop may serve as president/pro-president of an episcopal conference or regional bishops meeting. Official Dicastery text also identifies AAS 81 (1989) p.388. No present-law applicability conclusion is made."
+  },
+  "required_remediation": [
+    "Repair all confirmed clause-model defects and add positive, negative, and boundary regressions for each affected provision.",
+    "Correct source/version mapping against AAS 75 (1983) and record all archive/AAS differences; collate the c.434 authentic interpretation and c.434 erratum.",
+    "Replace false source-defect dispositions and add required assessment_effect fields without deleting original triage history.",
+    "Re-run source extraction, Stage 4 coverage, affected Lean builds, and proof/declaration integrity audit.",
+    "Keep original grades and primary receipts unchanged; remediation receives zero primary credit."
+  ],
+  "limits": "This is a rejection of the frozen batch for integration; the receipts and frozen hashes remain historical evidence. No provision is centrally integrated or semantically certified by this review."
+}
