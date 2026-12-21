@@ -811,6 +811,7 @@ DECLARATIONS = {
     (197, "main"): ["NationId", "PrescriptionObject", "CivilEffect",
                      "PrescriptionSubjectCase", "CivilEffectMatchesObjectByCanon197", "ApplicableCivilPrescriptionRuleByCanon197", "CivilRequirementsForReceivedPrescriptionByCanon197", "ReceivesCivilPrescriptionByCanon197",
                      "unsurveyed_exceptions_do_not_establish_canon197_route",
+                     "VisitationObedienceScopeReviewedByCanon199", "unknown_n7_scope_blocks_civil_reception",
                      "identified_canonical_exception_blocks_civil_reception",
                      "obligation_cannot_be_acquired_as_a_right"],
     (199, "main"): ["IdentifiedPrescriptionObjectByCanon199", "ExcludedByCanon199",
@@ -828,7 +829,7 @@ DECLARATIONS = {
                         "mass_offering_excludes_prescription"],
     (199, "maini6"): ["SacredOrderExerciseOfficeByCanon199", "ExcludedByCanon199.sacredOrderOffice",
                         "sacred_order_office_excludes_prescription"],
-    (199, "maini7"): ["VisitationObedienceReading", "NoVisitationAuthorityAfterPrescriptionByCanon199", "NoObedienceAuthorityAfterPrescriptionByCanon199", "VisitationExclusionByCanon199", "ObedienceExclusionByCanon199", "ExcludedByCanon199.visitation",
+    (199, "maini7"): ["VisitationObedienceReading", "VisitationObedienceScopeReviewedByCanon199", "unknown_n7_scope_blocks_civil_reception", "NoVisitationAuthorityAfterPrescriptionByCanon199", "NoObedienceAuthorityAfterPrescriptionByCanon199", "VisitationExclusionByCanon199", "ObedienceExclusionByCanon199", "ExcludedByCanon199.visitation",
                         "ExcludedByCanon199.obedience",
                         "visitation_or_obedience_excludes_total_loss_of_authority"],
     (158, "p1"): ["DeadlineModel", "PresentationCase", "PresentationRightHolder", "ActualPresentationByCanon158p1",
@@ -1770,7 +1771,10 @@ DECLARATIONS = {
     ],
     (203, "p2"): [
         "countFinalDay", "CalendarModel", "CalendarPeriod", "FinalEndpoint",
-        "CalendarCorrespondence", "Canon203p2FinalDay",
+        "CalendarCorrespondence", "CalendarEndpointCase", "CalendarPeriodAuthorizedByCanon203p2",
+        "CalendarAnchorReading", "CalendarAnchorDateByCanon203p2", "CalendarMonthOrYear",
+        "SpecifiedCalendarDurationByCanon203p2", "WeeklyEndpointByCanon203p2", "Canon203p2FinalDay",
+        "week_endpoint_counts_exactly_seven_days_per_week", "mismatched_prescribed_duration_blocks_calendar_endpoint",
         "defaultFinalEndpoint", "finalEndpoint?", "missing_day_uses_month_end",
         "month_endpoint_missing_day", "year_endpoint_missing_day",
         "month_endpoint_day_in_range", "contrary_endpoint_controls",
@@ -2123,7 +2127,7 @@ INTERPRETIVE_BLOCKERS = {
 }
 
 PARAMETERIZED_INTERPRETIVE_CHOICES = {
-    (203, "p2"): "Exact same-number final-day anchor when triggering date is excluded: triggering date or first counted date. Both conditional, independently qualified review pending.",
+    (203, "p2"): "Exact same-number month/year final-day anchor when triggering date is excluded: triggering date or first counted date. Both conditional, independently qualified review pending. Weekly inclusive count and legally specified quantity are independently checked.",
     (199, "maini7"): "Whether the paired visitation and obedience consequences operate jointly or each corresponding consequence independently. Explicit conditional readings, no default legal selection.",
     (27, "main"): "Whether best interpreter gives custom preference or evidentiary weight.",
     (101, "p1"): "Priority of shared quasi-domicile and the mother's home when parental domiciles differ.",

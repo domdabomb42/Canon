@@ -599,8 +599,9 @@ open CanonLaw.Stage4.PrescriptionSubjects in
     (survey : c.exceptionSurveyComplete)
     (noOther : forall version, Not (c.canonicalException version c.object effect c.interval c.claimant))
     (notExcluded : Not (ExcludedByCanon199 c))
-    (shape : CivilEffectMatchesObjectByCanon197 c effect) :
-    ReceivesCivilPrescriptionByCanon197 c effect := ⟨⟨law, applicable⟩, survey, noOther, notExcluded, shape⟩
+    (shape : CivilEffectMatchesObjectByCanon197 c effect)
+    (reviewed : VisitationObedienceScopeReviewedByCanon199 c) :
+    ReceivesCivilPrescriptionByCanon197 c effect := ⟨⟨law, applicable⟩, survey, noOther, notExcluded, shape, reviewed⟩
 #print axioms worker1_c197_applicable_versioned_civil_rule_with_no_exception
 
 open CanonLaw.Stage4.PrescriptionSubjects in
@@ -610,9 +611,10 @@ open CanonLaw.Stage4.PrescriptionSubjects in
     (applicable : ApplicableCivilPrescriptionRuleByCanon197 c law .loseRight)
     (survey : c.exceptionSurveyComplete)
     (noOther : forall version, Not (c.canonicalException version c.object .loseRight c.interval c.claimant))
-    (notExcluded : Not (ExcludedByCanon199 c)) :
+    (notExcluded : Not (ExcludedByCanon199 c))
+    (reviewed : VisitationObedienceScopeReviewedByCanon199 c) :
     ReceivesCivilPrescriptionByCanon197 c .loseRight := by
-  refine ⟨⟨law, applicable⟩, survey, noOther, notExcluded, ?_⟩
+  refine ⟨⟨law, applicable⟩, survey, noOther, notExcluded, ?_, reviewed⟩
   simp [CivilEffectMatchesObjectByCanon197, object, claimed]
 #print axioms worker1_c197_visitation_right_not_categorically_blocked
 
@@ -929,6 +931,7 @@ open CanonLaw.Stage4.PrescriptionSubjects in
   intro h
   have shaped := h.2
   simp [object] at shaped
+  rw [object] at missing
   exact missing shaped
 #print axioms worker1_c199n5_unclassified_offering_not_automatically_obligation
 
@@ -1103,7 +1106,7 @@ open CanonLaw.Stage4.PrescriptionSubjects in
  theorem worker1_c199n7_other_effect_not_same_prescription_case
     (c : PrescriptionSubjectCase) effect (other : Not (c.claimedEffect = effect)) :
     Not (ReceivesCivilPrescriptionByCanon197 c effect) :=
-  fun h => other h.2.2.2.2.1
+  fun h => other h.2.2.2.2.1.1
 #print axioms worker1_c199n7_other_effect_not_same_prescription_case
 
 
@@ -1453,16 +1456,20 @@ open CanonLaw.Stage4.TimeComputation in
 
 open CanonLaw.Stage4.TimeComputation in
  theorem worker1_c203p2_triggering_anchor_conditional
-    (c : CalendarEndpointCase) (reading : c.reading = .triggeringDate) :
+    (c : CalendarEndpointCase) (reading : c.reading = .triggeringDate)
+    (monthOrYear : CalendarMonthOrYear c.period) :
     CalendarAnchorDateByCanon203p2 c = c.triggerDate := by
-  simp [CalendarAnchorDateByCanon203p2, reading]
+  cases period : c.period with
+  | weeks n => rw [period] at monthOrYear; exact False.elim monthOrYear
+  | months n => simp [CalendarAnchorDateByCanon203p2, reading, period]
+  | years n => simp [CalendarAnchorDateByCanon203p2, reading, period]
 #print axioms worker1_c203p2_triggering_anchor_conditional
 
 open CanonLaw.Stage4.TimeComputation in
  theorem worker1_c203p2_first_counted_anchor_conditional
     (c : CalendarEndpointCase) (reading : c.reading = .firstCountedDate) :
     CalendarAnchorDateByCanon203p2 c = c.firstCountedDate := by
-  simp [CalendarAnchorDateByCanon203p2, reading]
+  cases period : c.period <;> simp [CalendarAnchorDateByCanon203p2, reading, period]
 #print axioms worker1_c203p2_first_counted_anchor_conditional
 
 open CanonLaw.Stage4.TimeComputation in
@@ -1489,9 +1496,10 @@ open CanonLaw.Stage4.TimeComputation in
  theorem worker1_c203p2_valid_calendar_endpoint_under_applicable_rules
     (c : CalendarEndpointCase) (defaultRule : UsesDefaultComputation c.source)
     (authorized : CalendarPeriodAuthorizedByCanon203p2 c)
+    (monthOrYear : CalendarMonthOrYear c.period)
     (valid : c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date) :
     Canon203p2FinalDay c (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period) :=
-  .byCalendar defaultRule authorized valid
+  .byCalendar defaultRule authorized monthOrYear valid
 #print axioms worker1_c203p2_valid_calendar_endpoint_under_applicable_rules
 
 open CanonLaw.Stage4.TimeComputation in
@@ -1513,7 +1521,11 @@ open CanonLaw.Stage4.TimeComputation in
     Not (Canon203p2FinalDay c endpoint) := by
   intro h
   cases h with
-  | byCalendar _ authorization _ =>
+  | byCalendar _ authorization _ _ =>
+      rcases authorization.2.1 with continuous | uninterrupted
+      · cases useful.symm.trans continuous
+      · exact interrupted uninterrupted
+  | byWeek _ _ _ _ authorization _ _ =>
       rcases authorization.2.1 with continuous | uninterrupted
       · cases useful.symm.trans continuous
       · exact interrupted uninterrupted
@@ -1522,11 +1534,15 @@ open CanonLaw.Stage4.TimeComputation in
 open CanonLaw.Stage4.TimeComputation in
  theorem worker1_c203p2_invalid_calendar_endpoint_not_legal
     (c : CalendarEndpointCase) endpoint
+    (monthOrYear : CalendarMonthOrYear c.period)
     (invalid : Not (c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date)) :
     Not (Canon203p2FinalDay c endpoint) := by
   intro h
   cases h with
-  | byCalendar _ _ valid => exact invalid valid
+  | byCalendar _ _ _ valid => exact invalid valid
+  | byWeek n _ weeks _ _ _ _ =>
+      rw [weeks] at monthOrYear
+      exact False.elim monthOrYear
 #print axioms worker1_c203p2_invalid_calendar_endpoint_not_legal
 
 open CanonLaw.Stage4.TimeComputation in

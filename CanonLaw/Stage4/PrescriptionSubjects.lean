@@ -71,6 +71,7 @@ structure PrescriptionSubjectCase where
   ecclesiasticalOffice : OfficeId → Interval → Prop
   officeProvisionNormApplies : VersionId → OfficeId → Interval → Prop
   sacredOrderExerciseRequiredByLaw : VersionId → OfficeId → Interval → Prop
+  affectedFaithfulSurveyComplete : PrescriptionObject -> CivilEffect -> Interval -> Prop
   faithfulAffectedByPrescription : PrescriptionObject → CivilEffect → PhysicalPersonId → Interval → Prop
   ecclesiasticalAuthorityScopeReviewed : PrescriptionObject → CivilEffect → PhysicalPersonId → Interval → Prop
   visitationAuthorityAfterPrescription : PrescriptionObject → CivilEffect → PhysicalPersonId → SubjectId → Interval → Prop
@@ -143,6 +144,19 @@ def ObedienceExclusionByCanon199 (c : PrescriptionSubjectCase) (duty : Obligatio
     | .correspondingConsequence =>
         NoObedienceAuthorityAfterPrescriptionByCanon199 c (.obedienceDuty duty) person
 
+/-- A reception inquiry must actually review the authority consequences
+for each affected member and all identified n.7 subjects, including aliases.
+A missing population or authority review is unknown, not a clear exception. -/
+def VisitationObedienceScopeReviewedByCanon199 (c : PrescriptionSubjectCase) : Prop :=
+  (forall right, IdentifiedPrescriptionObjectByCanon199 c (.visitationRight right) ->
+    c.affectedFaithfulSurveyComplete (.visitationRight right) c.claimedEffect c.interval ∧
+    forall person, c.faithfulAffectedByPrescription (.visitationRight right) c.claimedEffect person c.interval ->
+      c.ecclesiasticalAuthorityScopeReviewed (.visitationRight right) c.claimedEffect person c.interval) ∧
+  (forall duty, IdentifiedPrescriptionObjectByCanon199 c (.obedienceDuty duty) ->
+    c.affectedFaithfulSurveyComplete (.obedienceDuty duty) c.claimedEffect c.interval ∧
+    forall person, c.faithfulAffectedByPrescription (.obedienceDuty duty) c.claimedEffect person c.interval ->
+      c.ecclesiasticalAuthorityScopeReviewed (.obedienceDuty duty) c.claimedEffect person c.interval)
+
 inductive ExcludedByCanon199 (c : PrescriptionSubjectCase) : Prop where
   | divineNatural (object : PrescriptionObject) : IdentifiedPrescriptionObjectByCanon199 c object → RightOrObligationByCanon199 c object → c.divineNatural object → ExcludedByCanon199 c
   | divinePositive (object : PrescriptionObject) : IdentifiedPrescriptionObjectByCanon199 c object → RightOrObligationByCanon199 c object → c.divinePositive object → ExcludedByCanon199 c
@@ -201,7 +215,8 @@ def ReceivesCivilPrescriptionByCanon197
   c.exceptionSurveyComplete ∧
   (∀ version : VersionId, ¬ c.canonicalException version c.object effect c.interval c.claimant) ∧
   ¬ ExcludedByCanon199 c ∧
-  CivilEffectMatchesObjectByCanon197 c effect
+  CivilEffectMatchesObjectByCanon197 c effect ∧
+  VisitationObedienceScopeReviewedByCanon199 c
 
 def CivilRequirementsForReceivedPrescriptionByCanon197 (c : PrescriptionSubjectCase)
     (effect : CivilEffect) : Prop :=
@@ -215,6 +230,12 @@ theorem unsurveyed_exceptions_do_not_establish_canon197_route
     ¬ ReceivesCivilPrescriptionByCanon197 c effect := by
   intro route
   exact unsurveyed route.2.1
+
+theorem unknown_n7_scope_blocks_civil_reception
+    (c : PrescriptionSubjectCase) (effect : CivilEffect)
+    (missing : Not (VisitationObedienceScopeReviewedByCanon199 c)) :
+    Not (ReceivesCivilPrescriptionByCanon197 c effect) :=
+  fun route => missing route.2.2.2.2.2
 
 theorem identified_canonical_exception_blocks_civil_reception
     (c : PrescriptionSubjectCase) (effect : CivilEffect)
@@ -236,7 +257,7 @@ theorem obligation_cannot_be_acquired_as_a_right
     (object : c.object = .obligation id) :
     ¬ ReceivesCivilPrescriptionByCanon197 c .acquireRight := by
   intro route
-  have shape := route.2.2.2.2
+  have shape := route.2.2.2.2.1
   simp [CivilEffectMatchesObjectByCanon197, object] at shape
 
 theorem divine_law_excludes_identified_subject
