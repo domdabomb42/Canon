@@ -37093,6 +37093,319 @@
     }
   },
   {
+    "worker": 4,
+    "stable_id": "CIC:450:p1@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source specifies membership by law for the named territorial bishop categories and other titular bishops serving under a special entrusted function in the territory; it also says ordinaries of another rite may be invited and, if invited, have only consultative vote unless conference statutes decide otherwise. The mapped declarations represent the territorial membership categories, the special-function condition, and an invited other-rite ordinary with no different statute. However, OtherRiteInviteeVoteByCanon450p1 does not state a consultative-only vote result, and no mapped declaration represents the permission to invite.",
+    "boundary_case": "The compiled theorem allows the mapped invited-other-rite relation to hold while an independent proposition `consultativeVoteOnly` is false. Thus the model does not bind the source?s consultative-only voting outcome. Invitation permission also has no output field; the existing relation presupposes an invitation.",
+    "regression": "`c450p1_invited_other_rite_relation_does_not_bind_consultative_vote` compiles in `review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean`; `#print axioms` reports no dependencies. Full fixture compile command `lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean` exited 0.",
+    "unresolved": "The mapped c.450 p1 invited-other-rite rule does not model the source?s consultative-only vote result and does not represent the permission to invite an ordinary of another rite.",
+    "specific_reason": "OtherRiteInviteeVoteByCanon450p1 is `ordinaryOfAnotherRite ? invitedByConference ? ? statutesGiveDifferentVote`; ConferenceMembershipFacts contains no consultative-only vote output. The theorem `invited_other_rite_ordinary_has_consultative_vote_unless_statutes_provide` merely returns that same conjunction, so it does not prove a vote-status result. A compiled boundary leaves a separate consultativeVoteOnly proposition false while the mapped rule holds. The source?s `invitari quoque possunt` permission is likewise not represented as an authorization relation.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [108876,109337) clause hash 06b263132e6a581b79e71d7e11ad160192ba9d4470e80e6877bda064db327d5f; exact wording: Ad Episcoporum conferentiam ipso iure pertinent omnes in territorio Episcopi dioecesani eisque iure aequiparati, itemque Episcopi coadiutores, Episcopi auxiliares atque ceteri Episcopi titulares peculiari munere, sibi ab Apostolica Sede vel ab Episcoporum conferentia demandato, in eodem territorio fungentes; invitari quoque possunt Ordinarii alterius ritus, ita tamen ut votum tantum consultivum habeant, nisi Episcoporum conferentiae statuta aliud decernant.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [10681,11161) clause hash 736962aaeb2b27debf64a9f9782a44ef10be034ab30ac8ce073b0a6f6cdfe682; language unverified: To a conference of bishops belong by the law itself all diocesan bishops in the territory, those equivalent to them in law, coadjutor bishops, auxiliary bishops, and other titular bishops who perform in the same territory a special function entrusted to them by the Apostolic See or conference of bishops. Ordinaries of another rite can also be invited though in such a way that they have only a consultative vote unless the statutes of the conference of bishops decree otherwise.",
+      "Mapped declarations in CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean:513-526 represent territorial membership and special function; OtherRiteInviteeVoteByCanon450p1 only gates ordinary-of-another-rite, invited, and no different statute. No consultative-vote field or invitation-permission relation is represented in ConferenceMembershipFacts.",
+      "Worker4.Batch001.c450p1_invited_other_rite_relation_does_not_bind_consultative_vote compiled with exit 0; #print axioms reports no dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared all actor categories, territorial/special-function membership conditions, invitation permission, vote status, and statute exception with the mapped predicates and fields.",
+      "Compiled a focused case where the invited-other-rite predicate holds but a separate consultative-only result is false; inspected the no-axiom output."
+    ],
+    "attempted_repairs": [
+      "No shared-module edits were made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is outside Worker 4 ownership. Represent that an other-rite ordinary may be invited and that an invited ordinary has consultative-only vote unless statutes provide otherwise; retain the existing membership and special-function conditions."
+    ],
+    "recommended_resolution": "Add an invitation-permission relation and an explicit consultative-only vote output for invited ordinaries of another rite, qualified by the statute exception. Preserve the territorial categories and the special entrusted-function condition for other titular bishops.",
+    "canon": 450,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "IpsoIureConferenceMemberByCanon450p1",
+      "territorial_diocesan_or_equivalent_status_yields_membership_by_law",
+      "special_function_is_required_for_other_titular_membership",
+      "invited_other_rite_ordinary_has_consultative_vote_unless_statutes_provide"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 108876,
+      "end": 109337,
+      "clause_text_sha256": "06b263132e6a581b79e71d7e11ad160192ba9d4470e80e6877bda064db327d5f",
+      "containing_canon_span": {
+        "start": 108860,
+        "end": 109452
+      },
+      "status": "pinned source page/span/clause hash checked; exact pinned wording checked",
+      "text": "Ad Episcoporum conferentiam ipso iure pertinent omnes in territorio Episcopi dioecesani eisque iure aequiparati, itemque Episcopi coadiutores, Episcopi auxiliares atque ceteri Episcopi titulares peculiari munere, sibi ab Apostolica Sede vel ab Episcoporum conferentia demandato, in eodem territorio fungentes; invitari quoque possunt Ordinarii alterius ritus, ita tamen ut votum tantum consultivum habeant, nisi Episcoporum conferentiae statuta aliud decernant."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 10681,
+      "end": 11161,
+      "clause_text_sha256": "736962aaeb2b27debf64a9f9782a44ef10be034ab30ac8ce073b0a6f6cdfe682",
+      "containing_canon_span": {
+        "start": 10668,
+        "end": 11275
+      },
+      "status": "pinned translation page/span/clause hash checked; language remains unverified",
+      "text": "To a conference of bishops belong by the law itself all diocesan bishops in the territory, those equivalent to them in law, coadjutor bishops, auxiliary bishops, and other titular bishops who perform in the same territory a special function entrusted to them by the Apostolic See or conference of bishops. Ordinaries of another rite can also be invited though in such a way that they have only a consultative vote unless the statutes of the conference of bishops decree otherwise."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:30:16.363387+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed consultative-vote independence boundary; no axiom dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "IpsoIureConferenceMemberByCanon450p1": [],
+      "territorial_diocesan_or_equivalent_status_yields_membership_by_law": [],
+      "special_function_is_required_for_other_titular_membership": [],
+      "OtherRiteInviteeVoteByCanon450p1": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:450:p2@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source states that the remaining titular bishops and the Roman Pontiff?s legate are not members of the conference by law. The mapped declaration is only `otherTitularBishop ? romanPontiffLegate`. It identifies those subject categories but has no negative membership result or explicit relation identifying ?other? titular bishops as the residual after c.450 p1?s special-function membership case.",
+    "boundary_case": "The compiled boundary allows NotIpsoIureMemberByCanon450p2 to hold alongside an independent `isMemberByLaw` proposition. The predicate therefore does not itself impose the source?s nonmembership result. Its `otherTitularBishop` input also has no relation to the titular/special-function conditions represented in c.450 p1.",
+    "regression": "`c450p2_nonmember_subjects_do_not_bind_nonmembership_result` compiles in `review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean`; `#print axioms` reports no dependencies. Full fixture compile command `lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean` exited 0.",
+    "unresolved": "The mapped c.450 p2 predicate names the source?s subject categories but does not encode that they are not members by law, and it does not bind the residual ?other titular? category to the c.450 p1 special-function membership distinction.",
+    "specific_reason": "NotIpsoIureMemberByCanon450p2 is just `f.otherTitularBishop ? f.romanPontiffLegate`. ConferenceMembershipFacts has no explicit membership-by-law status field or negative-membership relation. The focused theorem shows this subject predicate can hold with a separate membership proposition true. The model also has separate `titularBishop`, `specialFunctionEntrustedBySeeOrConference`, and `otherTitularBishop` inputs but no relation identifying the p2 ?other? category as excluding the p1 special-function members.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [109343,109451) clause hash 78c490baa13e2d57ad5b6c29a49b317ec43663beb6620e35362251e1dc25df45; exact wording: Ceteri Episcopi titulares necnon Legatus Romani Pontificis non sunt de iure membra Episcoporum conferentiae.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [11166,11274) clause hash c3bf3b26f698f95b7eb6a734fba67f6e20c78b4c5d66c15400eaca3843407074; language unverified: Other titular bishops and the legate of the Roman Pontiff are not by law members of a conference of bishops.",
+      "Mapped declaration `NotIpsoIureMemberByCanon450p2` at CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean:518-519 is `otherTitularBishop ? romanPontiffLegate`; no nonmembership output/status field exists in ConferenceMembershipFacts. The input is not related to c.450 p1?s titular-plus-special-function condition.",
+      "Worker4.Batch001.c450p2_nonmember_subjects_do_not_bind_nonmembership_result compiled with exit 0; #print axioms reports no dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the source?s negative membership rule with the mapped disjunction and searched the membership structure for an explicit membership output and relation to the p1 exception.",
+      "Compiled a boundary showing the subject-category disjunction can hold alongside a separate membership proposition; inspected the no-axiom output."
+    ],
+    "attempted_repairs": [
+      "No shared-module edits were made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker1-owned in the immutable assignment manifest. Submitted the exact field gap for owner handoff."
+    ],
+    "recommended_resolution": "Represent a negative ipso-iure membership conclusion for the Roman Pontiff?s legate and the residual titular bishops, with ?other titular? explicitly excluding c.450 p1 members who serve under a special function entrusted by the Apostolic See or conference. Preserve the source actor categories.",
+    "canon": 450,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "NotIpsoIureMemberByCanon450p2",
+      "other_titular_or_legate_is_not_member_by_law"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 109343,
+      "end": 109451,
+      "clause_text_sha256": "78c490baa13e2d57ad5b6c29a49b317ec43663beb6620e35362251e1dc25df45",
+      "containing_canon_span": {
+        "start": 108860,
+        "end": 109452
+      },
+      "status": "pinned source page/span/clause hash checked; exact pinned wording checked",
+      "text": "Ceteri Episcopi titulares necnon Legatus Romani Pontificis non sunt de iure membra Episcoporum conferentiae."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 11166,
+      "end": 11274,
+      "clause_text_sha256": "c3bf3b26f698f95b7eb6a734fba67f6e20c78b4c5d66c15400eaca3843407074",
+      "containing_canon_span": {
+        "start": 10668,
+        "end": 11275
+      },
+      "status": "pinned translation page/span/clause hash checked; language remains unverified",
+      "text": "Other titular bishops and the legate of the Roman Pontiff are not by law members of a conference of bishops."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:32:31.599944+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed nonmembership-output boundary; no axiom dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "NotIpsoIureMemberByCanon450p2": [],
+      "other_titular_or_legate_is_not_member_by_law": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:451:main@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source requires each conference to prepare its own statutes for Apostolic See recognition; the statutes organize plenary meetings and provide a permanent council and general secretariat. It also allows other offices and commissions judged by the conference to be more effective in achieving its purpose. StatuteArchitectureByCanon451 represents the first core requirements and makes additional-office provision conditional on a conference effectiveness judgment, but the additional-office judgment is not tied to the source?s stated conference-purpose goal.",
+    "boundary_case": "The compiled boundary allows StatuteArchitectureByCanon451 to hold while a separate `helpsAchieveConferencePurpose` proposition is false. The model?s `conferenceJudgesAdditionalOfficeEffective` output therefore does not ensure the source?s express relation to achieving the conference?s purpose.",
+    "regression": "`c451_additional_office_predicate_not_bound_to_conference_purpose` compiles in `review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean`; `#print axioms` reports no dependencies. Full fixture compile command `lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean` exited 0.",
+    "unresolved": "The additional office or commission condition is not bound to the source?s criterion that it more effectively help the conference achieve its purpose.",
+    "specific_reason": "StatuteArchitectureByCanon451 includes `additionalOfficeOrCommissionProvided -> conferenceJudgesAdditionalOfficeEffective`, but ConferenceStatuteFacts has no conference-purpose or purpose-achievement relation. The source?s `quae iudicio conferentiae fini consequendo efficacius consulant` includes the conference?s judgment and the purpose served. The focused boundary shows the mapped predicate can hold while a separate purpose-helping proposition is false. The own-statutes, See review, plenary-meeting, permanent council, and general-secretariat fields are represented.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [109463,109821) clause hash 30698427adbb9950f8c265fc84e9cfa7097233f8b0052239d47207a34c556eca; exact wording: Quaelibet Episcoporum conferentia sua conficiat statuta, ab Apostolica Sede recognoscenda, in quibus, praeter alia, ordinentur conferentiae conventus plenarii habendi, et provideantur consilium Episcoporum permanens et secretaria generalis conferentiae atque alia etiam officia et commissiones quae iudicio conferentiae fini consequendo efficacius consulant.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [11284,11714) clause hash 395512a2c7e3616b416bad9f0c31365e46ba6c0140e7b85b28b4c99b4733c3a8; language unverified: Each conference of bishops is to prepare its own statutes which must be reviewed by the Apostolic See and which are to organize, among other things, the plenary meetings of the conference which are to be held and to provide for a permanent council of bishops, a general secretariat of the conference, and also other offices and commissions which, in the judgment of the conference, more effectively help it to achieve its purpose.",
+      "Mapped declaration `StatuteArchitectureByCanon451` in CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean:606-610 contains own statutes, Apostolic See review, plenary-meeting organization, permanent council, general secretariat, and additional-office provision implying conference judgment of effectiveness; it has no explicit conference-purpose relation.",
+      "Worker4.Batch001.c451_additional_office_predicate_not_bound_to_conference_purpose compiled with exit 0; #print axioms reports no dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the source requirements for statute preparation, review, meeting organization, required organs, and purpose-oriented optional organs with the mapped fields.",
+      "Compiled a focused boundary showing the mapped structure can hold while the separate purpose-aid relation is false; inspected the no-axiom output."
+    ],
+    "attempted_repairs": [
+      "No shared-module edits were made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker1-owned. Submitted the exact purpose-relation gap for owner handoff."
+    ],
+    "recommended_resolution": "Preserve the existing own-statutes, Apostolic See review, plenary-meeting, permanent-council, and general-secretariat fields. Bind any additional office or commission and the conference?s judgment of effectiveness to the source?s purpose-achievement relation.",
+    "canon": 451,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "StatuteArchitectureByCanon451",
+      "canon451_reviewed_statutes_provide_the_required_conference_organs"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 109463,
+      "end": 109821,
+      "clause_text_sha256": "30698427adbb9950f8c265fc84e9cfa7097233f8b0052239d47207a34c556eca",
+      "containing_canon_span": {
+        "start": 109452,
+        "end": 109822
+      },
+      "status": "pinned source page/span/clause hash checked; exact pinned wording checked",
+      "text": "Quaelibet Episcoporum conferentia sua conficiat statuta, ab Apostolica Sede recognoscenda, in quibus, praeter alia, ordinentur conferentiae conventus plenarii habendi, et provideantur consilium Episcoporum permanens et secretaria generalis conferentiae atque alia etiam officia et commissiones quae iudicio conferentiae fini consequendo efficacius consulant."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 11284,
+      "end": 11714,
+      "clause_text_sha256": "395512a2c7e3616b416bad9f0c31365e46ba6c0140e7b85b28b4c99b4733c3a8",
+      "containing_canon_span": {
+        "start": 11275,
+        "end": 11715
+      },
+      "status": "pinned translation page/span/clause hash checked; language remains unverified",
+      "text": "Each conference of bishops is to prepare its own statutes which must be reviewed by the Apostolic See and which are to organize, among other things, the plenary meetings of the conference which are to be held and to provide for a permanent council of bishops, a general secretariat of the conference, and also other offices and commissions which, in the judgment of the conference, more effectively help it to achieve its purpose."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:36:00.783868+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed purpose-relation boundary; no axiom dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "StatuteArchitectureByCanon451": [],
+      "canon451_reviewed_statutes_provide_the_required_conference_organs": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:452:p2@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source assigns the conference president, and the pro-president when the president is legitimately impeded, to preside over both the conference general meetings and the permanent council. The mapped predicate has separate president-presides outputs for the two organs but only one generic pro-president-presides-during-impediment output; it does not bind that pro-president output to each of the two named organs.",
+    "boundary_case": "The compiled boundary allows ConferencePresidencyByCanon452p2 to hold alongside separate propositions that the pro-president presides over neither general meetings nor the permanent council. This demonstrates that the generic pro-president field does not bind the two source-named organs individually.",
+    "regression": "`c452p2_single_pro_president_output_not_bound_to_both_organs` compiles in `review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean`; `#print axioms` reports no dependencies. Full fixture compile command `lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean` exited 0.",
+    "unresolved": "The mapped pro-president presiding output under legitimate presidential impediment is not separately tied to both the conference?s general meetings and permanent council.",
+    "specific_reason": "ConferencePresidencyByCanon452p2 conjoins presidentPresidesGeneralMeetings and presidentPresidesPermanentCouncil with the implication from presidentLegitimatelyImpeded to a single proPresidentPresidesDuringImpediment proposition. ConferenceOfficersByCanon452 has no separate pro-president/general-meetings and pro-president/permanent-council fields. The boundary theorem shows the predicate can hold while both separate organ-specific propositions are false. The module is assigned to Worker1, so Worker4 cannot make the production correction.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [110039,110200) clause hash 24dfae942386ad61e12c44f67f5493c9e6a25efc08ecc570847ffaf081bde802; exact wording: Praeses conferentiae, atque eo legitime impedito pro-praeses, non tantum Episcoporum conferentiae conventibus generalibus, sed etiam consilio permanenti praeest.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [11983,12180) clause hash a9e6ee1ad68d4b7129d01765f54453931d524f247f97e942ffeb18399c899e03; language unverified: The president of a conference, and, when he is legitimately impeded, the pro-president, presides not only over the general meetings of the conference of bishops but also over the permanent council.",
+      "Mapped declaration `ConferencePresidencyByCanon452p2` at CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean:1447-1450 has two organ-specific president fields but one generic `proPresidentPresidesDuringImpediment` field.",
+      "Worker4.Batch001.c452p2_single_pro_president_output_not_bound_to_both_organs compiled with exit 0; #print axioms reports no dependencies.",
+      "Assignment manifest declares CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean owned by Worker1 for both primary and mapped module ownership."
+    ],
+    "attempted_resolutions": [
+      "Compared each subject and both organ objects under the president/pro-president source phrase against the mapped fields.",
+      "Compiled a boundary where the aggregate relation holds but both separate pro-president organ propositions are false; inspected the no-axiom output."
+    ],
+    "attempted_repairs": [
+      "No shared-module edits were made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker1-owned in the immutable assignment manifest. Submitted the missing distinct pro-president organ links as an owner handoff."
+    ],
+    "recommended_resolution": "Represent pro-president presiding over general meetings and over the permanent council as separate outputs, each conditioned on the president being legitimately impeded. Preserve the president?s respective organ duties and the source?s replacement role.",
+    "canon": 452,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ConferencePresidencyByCanon452p2",
+      "canon452p2_president_or_impediment_replacement_presides_over_both_organs"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 110039,
+      "end": 110200,
+      "clause_text_sha256": "24dfae942386ad61e12c44f67f5493c9e6a25efc08ecc570847ffaf081bde802",
+      "containing_canon_span": {
+        "start": 109822,
+        "end": 110201
+      },
+      "status": "pinned source page/span/clause hash checked; exact pinned wording checked",
+      "text": "Praeses conferentiae, atque eo legitime impedito pro-praeses, non tantum Episcoporum conferentiae conventibus generalibus, sed etiam consilio permanenti praeest."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 11983,
+      "end": 12180,
+      "clause_text_sha256": "a9e6ee1ad68d4b7129d01765f54453931d524f247f97e942ffeb18399c899e03",
+      "containing_canon_span": {
+        "start": 11715,
+        "end": 12181
+      },
+      "status": "pinned translation page/span/clause hash checked; language remains unverified",
+      "text": "The president of a conference, and, when he is legitimately impeded, the pro-president, presides not only over the general meetings of the conference of bishops but also over the permanent council."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:40:22.397296+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed organ-scope independence boundary; no axiom dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "ConferencePresidencyByCanon452p2": [],
+      "canon452p2_president_or_impediment_replacement_presides_over_both_organs": []
+    }
+  },
+  {
     "worker": 5,
     "stable_id": "CIC:639:p1@archive-be259afe3e25",
     "initial_severity": "PASS",
@@ -41253,6 +41566,236 @@
       "Compared exact Latin modality to the predicate and theorem; compiled consequence and exclusion boundaries. No module edit because Worker 2 owns Matrimony.lean."
     ],
     "recommended_resolution": "Worker 2 should represent non-necessity without turning it into a universal non-exclusion rule, then add both knowledge-with-exclusion and knowledge-without-exclusion boundaries. Keep person-specific consent judgments for qualified canonical review."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1101:p1@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned Latin clause states that internal consent is presumed to conform to the words or signs used in celebrating marriage. The model predicate instead states `wordsOrSignsUsedAtCelebration ? internalConsentConformsToWordsOrSigns`; its theorem rules out the predicate when words/signs are used and actual conformity is denied. This represents a hard conformity condition rather than an explicit rebuttable presumption/evidentiary status. No actual consent assessment is made.",
+    "boundary_case": "Fixture confirms that under the current rule input, use of words/signs entails actual conformity; if nonconformity is supplied, the rule is false. The source?s `praesumitur` modality is not represented separately from actual conformity, so the model does not show how counterevidence interacts with a presumption.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-079-check.lean: targeted compile passed; mapped theorem has no axiom dependencies; consequence and nonconformity boundary checked.",
+    "unresolved": "Category 3: source states a presumption of conformity (`praesumitur conformis`), while model predicate is a hard implication to actual conformity. Worker 2 owns Matrimony.lean; evidentiary implications require qualified canonical review.",
+    "canon": 1101,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.wordsOrSignsUsedAtCelebration",
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.internalConsentConformsToWordsOrSigns",
+      "CanonLaw.Stage4.Matrimony.InternalConsentPresumptionByCanon1101p1",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1101p1_words_without_conforming_internal_consent_fails_presumption"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 86541,
+        "end": 86641
+      },
+      "clause_text_sha256": "84058bc5c0e8558002abb51feee9ee1cdb8163e513022d6180bfbf5fa88ec555",
+      "text": "Internus animi consensus praesumitur conformis verbis vel signis in celebrando matrimonio adhibitis."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed_alignment_unverified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 38667,
+        "end": 38779
+      },
+      "clause_text_sha256": "cf3be8ea0b937232c636b48d407fb00a9344a90e9fad9fa16a9a9246ba69f0b8",
+      "text": "The internal consent of the mind is presumed to conform to the words and signs used in celebrating the marriage."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:27:28Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-079-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-079-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.wordsOrSignsUsedAtCelebration",
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.internalConsentConformsToWordsOrSigns",
+      "CanonLaw.Stage4.Matrimony.InternalConsentPresumptionByCanon1101p1",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1101p1_words_without_conforming_internal_consent_fails_presumption"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_pinned_inventory_text_hash_review",
+    "batch_proof_verification": "targeted compile and exact theorem axiom inspection passed; conformity consequence and nonconformity boundary checked; presumption semantics remain unresolved",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1101p1_words_without_conforming_internal_consent_fails_presumption": []
+    },
+    "specific_reason": "The source?s presumption (`praesumitur`) is modeled as a material implication to actual internal conformity. No separate presumptive status or rebuttal mechanism is explicit.",
+    "supporting_evidence": [
+      "Pinned Latin SHA-256 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 86541-86641, clause SHA-256 84058bc5c0e8558002abb51feee9ee1cdb8163e513022d6180bfbf5fa88ec555: Internus animi consensus praesumitur conformis verbis vel signis in celebrando matrimonio adhibitis.",
+      "Pinned English SHA-256 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 38667-38779, clause SHA-256 cf3be8ea0b937232c636b48d407fb00a9344a90e9fad9fa16a9a9246ba69f0b8: The internal consent of the mind is presumed to conform to the words and signs used in celebrating the marriage.; alignment/language status unverified.",
+      "`InternalConsentPresumptionByCanon1101p1` is exactly `wordsOrSignsUsedAtCelebration ? internalConsentConformsToWordsOrSigns`; mapped theorem excludes that rule under words plus actual nonconformity.",
+      "Fixture 079 compiled successfully; mapped theorem has no axiom dependencies. This checks the model only, not any real marriage or consent."
+    ],
+    "attempted_repairs": [
+      "Compared source modal wording with full predicate and theorem; compiled rule consequence and nonconformity boundary. No module edit because Worker 2 owns Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should model the presumption distinctly from actual conformity and test both initial presumptive and rebuttal boundaries. Keep evidentiary/legal interpretation for qualified canonical review."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1102:p3@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned Latin clause states that a past/present condition described in ?2 may not licitly be attached unless permission of the local ordinary is given in writing. The model maps attachment of such a condition to a requirement for written-ordinary permission, and the theorem checks that missing permission excludes the rule. However, the field `writtenOrdinaryPermissionForCondition` does not explicitly encode the source?s local-ordinary/territorial relation. This is an under-specified actor/scope field; no actual licitness conclusion is made.",
+    "boundary_case": "Fixture confirms that under the current model rule, an attached condition entails the written-permission field and that missing permission refutes the rule. The structure does not identify which local ordinary is competent or how locality is determined.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-083-check.lean: targeted compile passed; mapped theorem has no axiom dependencies; permission and missing-permission boundaries checked.",
+    "unresolved": "Category 3: the source specifies permission of the local ordinary (`Ordinarii loci`), while the model?s permission field does not encode locality/territorial competence. Worker 2 owns Matrimony.lean.",
+    "canon": 1102,
+    "clause": "p3",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.pastOrPresentConditionAttached",
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.writtenOrdinaryPermissionForCondition",
+      "CanonLaw.Stage4.Matrimony.ConditionLiceityByCanon1102p3",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1102p3_condition_without_written_permission_is_not_licit"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 87060,
+        "end": 87159
+      },
+      "clause_text_sha256": "c8bda02b17e713bb7c314ba592acb7f75be483dde6235afe0e6b26dacb31460b",
+      "text": "Condicio autem, de qua in § 2, licite apponi nequit, nisi cum licentia Ordinarii loci scripto data."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed_alignment_unverified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 39250,
+        "end": 39368
+      },
+      "clause_text_sha256": "243ef4631d4e4175008310fc36c18785b57ffb820163365a2f9f0b3e686b180a",
+      "text": "The condition mentioned in §2, however, cannot be placed licitly without the written permission of the local ordinary."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:30:46Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-083-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-083-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.pastOrPresentConditionAttached",
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.writtenOrdinaryPermissionForCondition",
+      "CanonLaw.Stage4.Matrimony.ConditionLiceityByCanon1102p3",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1102p3_condition_without_written_permission_is_not_licit"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_pinned_inventory_text_hash_review",
+    "batch_proof_verification": "targeted compile and exact theorem axiom inspection passed; permission requirement and missing-permission boundary checked; local-ordinary scope not explicit",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1102p3_condition_without_written_permission_is_not_licit": []
+    },
+    "specific_reason": "Source names the local ordinary (`Ordinarii loci`), but the model permission proposition does not identify a place or local competent actor.",
+    "supporting_evidence": [
+      "Pinned Latin SHA-256 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 87060-87159, clause SHA-256 c8bda02b17e713bb7c314ba592acb7f75be483dde6235afe0e6b26dacb31460b: Condicio autem, de qua in § 2, licite apponi nequit, nisi cum licentia Ordinarii loci scripto data.",
+      "Pinned English SHA-256 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 39250-39368, clause SHA-256 243ef4631d4e4175008310fc36c18785b57ffb820163365a2f9f0b3e686b180a: The condition mentioned in §2, however, cannot be placed licitly without the written permission of the local ordinary.; language status/alignment unverified.",
+      "`ConditionLiceityByCanon1102p3` is attached condition ? `writtenOrdinaryPermissionForCondition`; the field does not encode locality or identify the local ordinary.",
+      "Fixture 083 compiled successfully; mapped theorem has no axiom dependencies. It tests only the abstract permission field, not competent-authority status."
+    ],
+    "attempted_repairs": [
+      "Compared the exact actor qualifier to MarriagePreparation, the p3 predicate, and theorem; compiled permission and missing-permission boundaries. No module edit because Worker 2 owns Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should make the source?s local ordinary and place relation explicit if material to this model, with positive/negative competence tests. Keep interpretation and real permission cases for qualified review."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1103:main@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned Latin clause describes external force or grave fear, even if inflicted unintentionally, from which a person is compelled to choose marriage to escape, and states invalidity. The model captures external force/grave fear and compelled choice to escape, with an invalidity output. The generic force/fear proposition can represent an unintentional event, but the model has no explicit intentionality field or source-specific boundary showing that intentionality is immaterial. This remains an under-specified qualifier, not a finding that the rule excludes unintentional fear.",
+    "boundary_case": "Fixture confirms the current two-input rule yields invalidity and that denial of invalidity refutes the rule. The model does not expose an explicit intentionality input, so the fixture cannot separately construct an unintentional-infliction case.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-084-check.lean: targeted compile passed the consequence and denial boundary; mapped theorem has no axiom dependencies.",
+    "unresolved": "Category 3: the source expressly includes fear inflicted unintentionally (`etiam haud consulto incussum`); current model has no explicit intentionality dimension or test. Worker 2 owns CanonLaw/Stage4/Matrimony.lean, so no model edit was made.",
+    "canon": 1103,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.externalForceOrGraveFear",
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.compelledToChooseMarriageToEscape",
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.marriageInvalid",
+      "CanonLaw.Stage4.Matrimony.ForceOrFearByCanon1103",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1103_external_force_compelling_marriage_requires_invalidity"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 87172,
+        "end": 87328
+      },
+      "clause_text_sha256": "a025dde6e2973b91bff307ba2164ebe44b5043c5f7a1f4d48035ef94da8516e9",
+      "text": "Invalidum est matrimonium initum ob vim vel metum gravem ab extrinseco, etiam haud consulto incussum, a quo ut quis se liberet, eligere cogatur matrimonium."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed_alignment_unverified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 39379,
+        "end": 39574
+      },
+      "clause_text_sha256": "39a76fd19edf18793524605a64c9164212459993f18a28a5e3dcdcb857ea3746",
+      "text": "A marriage is invalid if entered into because of force or grave fear from without, even if unintentionally inflicted, so that a person is compelled to choose marriage in order to be free from it."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:33:27Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-084-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-084-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.externalForceOrGraveFear",
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.compelledToChooseMarriageToEscape",
+      "CanonLaw.Stage4.Matrimony.MarriagePreparation.marriageInvalid",
+      "CanonLaw.Stage4.Matrimony.ForceOrFearByCanon1103",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1103_external_force_compelling_marriage_requires_invalidity"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_pinned_inventory_text_hash_review",
+    "batch_proof_verification": "targeted compile and exact theorem axiom inspection passed; consequence boundary checked; no explicit intentionality boundary can be expressed",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1103_external_force_compelling_marriage_requires_invalidity": []
+    },
+    "specific_reason": "The Latin explicitly says the force/fear may be inflicted unintentionally. The broad input can represent such cases but has no explicit intention dimension or test demonstrating their inclusion.",
+    "supporting_evidence": [
+      "Pinned Latin SHA-256 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 87172-87328, clause SHA-256 a025dde6e2973b91bff307ba2164ebe44b5043c5f7a1f4d48035ef94da8516e9: Invalidum est matrimonium initum ob vim vel metum gravem ab extrinseco, etiam haud consulto incussum, a quo ut quis se liberet, eligere cogatur matrimonium.",
+      "Pinned English SHA-256 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 39379-39574, clause SHA-256 39a76fd19edf18793524605a64c9164212459993f18a28a5e3dcdcb857ea3746: A marriage is invalid if entered into because of force or grave fear from without, even if unintentionally inflicted, so that a person is compelled to choose marriage in order to be free from it.; alignment/language status unverified.",
+      "`ForceOrFearByCanon1103` is `(externalForceOrGraveFear ? compelledToChooseMarriageToEscape) ? marriageInvalid`; `externalForceOrGraveFear` is an unconstrained Prop and has no intentionality component.",
+      "Fixture 084 compiled with no theorem axioms and checks the abstract consequence only; it cannot distinguish intentional from unintentional infliction."
+    ],
+    "attempted_repairs": [
+      "Compared the unintentional-infliction phrase with the complete MarriagePreparation fields, predicate, and theorem; compiled consequence and denial boundaries. No shared edit because Worker 2 owns Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should document that the generic force/fear input includes both intentional and unintentional infliction or add explicit tests/inputs for that distinction. Keep canonical application to actual cases for qualified review."
   },
   {
     "worker": 6,
@@ -45973,5 +46516,286 @@
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
     "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 100",
     "source_link_checker_result": "passed: 100 provisions, 200 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1612:p1@archive-7eb4bdf06c28",
+    "meaning": "After invocation, the sentence identifies the judge/tribunal, petitioner, respondent, and procurator with names and domiciles, and the promoter/defender when they participated.",
+    "comparison": "The mapped p1 field is a single `tribunalAndParticipantsIdentified` Boolean; it does not expose distinct actor identities, names/domiciles, or whether promoter/defender participation triggered inclusion. In addition, the p1 theorem assumes `sentenceFormalPartsComplete`, requiring p2?p4 fields such as facts recited, reasons placement, date/place, and signatures.",
+    "counterexample": "A generic participant-identification Boolean can be true without proving that each required person?s name and domicile are recorded or that participating officials are conditionally included. A p1-compliant identification state with other p2?p4 fields false still cannot satisfy the theorem premise.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because SentenceProcedure.lean is Worker 3-owned. Requested individual identity/name/domicile and conditional-official fields, plus a p1-specific theorem not gated by p2?p4 fields.",
+    "regression": "CIC1612p1Check.lean compiles a p1-only state with tribunalAndParticipantsIdentified=true and other formal fields false, demonstrating the full predicate fails.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1612p1Check.lean (exit 0); mapped theorem reports no axiom dependencies.",
+    "unresolved_reason": "c.1612 ?1 requires invocation and ordered identification of the judge/tribunal, petitioner, respondent, and procurator with names and domiciles, plus promoter of justice/defender of the bond when participating. The map compresses all identities into one Boolean and does not separately expose names, domiciles, or the conditional official-participation requirement. Its theorem also assumes full `sentenceFormalPartsComplete`, which requires p2?p4 conditions in addition to p1.",
+    "specific_reason": "c.1612 ?1 requires invocation and ordered identification of the judge/tribunal, petitioner, respondent, and procurator with names and domiciles, plus promoter of justice/defender of the bond when participating. The map compresses all identities into one Boolean and does not separately expose names, domiciles, or the conditional official-participation requirement. Its theorem also assumes full `sentenceFormalPartsComplete`, which requires p2?p4 conditions in addition to p1.",
+    "supporting_evidence": [
+      "Latin pinned p1 span/hash: data/raw/8074cb56d53601e7.html 67602-67854 26130b19fc4a4cef1a3e0d851f7ecf5f2926a5bd40a794bddb880252a9862708.",
+      "English pinned p1 span/hash: data/raw/31eef94cd49c2c7c.html 41544-41836 0e3809bdd4a856017e6ed3c09b6573d771b12a4fab0c66fe5b6b5b640e8294e8.",
+      "SentenceProcedure.lean stores only `tribunalAndParticipantsIdentified : Bool`; `sentenceFormalPartsComplete` conjoins that field with p2/p3/p4 formal-part fields."
+    ],
+    "attempted_repairs": [
+      "Compared the actors, domiciles, and conditional official participation requirements with the aggregate p1 field and theorem premise.",
+      "Compiled a p1-only value and confirmed full formal-part completeness is false.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should represent each required actor with name/domicile data and conditionally require participating promoter/defender, and provide a p1-specific theorem gated only on its own formal content.",
+    "canon": 1612,
+    "clause": "p1",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/SentenceProcedure.lean",
+    "mapped_declarations": [
+      "canon1612p1_sentence_identifies_tribunal_and_participants"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "26130b19fc4a4cef1a3e0d851f7ecf5f2926a5bd40a794bddb880252a9862708",
+      "span": [
+        67602,
+        67854
+      ],
+      "exact_span": "Sententia, post divini Nominis invocationem, exprimat oportet ex ordine qui sit iudex aut tribunal; qui sit actor, pars conventa, procurator, nominibus et domiciliis rite designatis, promotor iustitiae, defensor vinculi, si partem in iudicio habuerint.",
+      "text": "Sententia, post divini Nominis invocationem, exprimat oportet ex ordine qui sit iudex aut tribunal; qui sit actor, pars conventa, procurator, nominibus et domiciliis rite designatis, promotor iustitiae, defensor vinculi, si partem in iudicio habuerint."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "0e3809bdd4a856017e6ed3c09b6573d771b12a4fab0c66fe5b6b5b640e8294e8",
+      "span": [
+        41544,
+        41836
+      ],
+      "exact_span": "After the invocation of the Divine Name, the sentence must express in order the judge or the tribunal, the petitioner, the respondent, and the procurator, with their names and domiciles correctly designated, and the promoter of justice and defender of the bond if they took part in the trial.",
+      "text": "After the invocation of the Divine Name, the sentence must express in order the judge or the tribunal, the petitioner, the respondent, and the procurator, with their names and domiciles correctly designated, and the promoter of justice and defender of the bond if they took part in the trial."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:29:11.632303+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1612p1Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1612p1Check.lean",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 101",
+    "source_link_checker_result": "passed: 101 provisions, 202 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1612:p2@archive-7eb4bdf06c28",
+    "meaning": "The sentence must recite the facts, parties? conclusions, and the doubts in the case.",
+    "comparison": "The `factsConclusionsAndDoubtsRecited` aggregate field covers the three listed content categories, but its theorem is proved only under `sentenceFormalPartsComplete`, which also requires the distinct p1, p3, and p4 fields.",
+    "counterexample": "A sentence with facts/conclusions/doubts recited but participant identification, reasons ordering, date/place, or signatures incomplete satisfies p2 while the full formal-parts predicate is false.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because SentenceProcedure.lean is Worker 3-owned. Requested a p2-specific predicate/proof requiring only facts, conclusions, and doubts recitation, separate from p1/p3/p4 fields.",
+    "regression": "CIC1612p2Check.lean compiles a p2-only formal state with facts/conclusions/doubts true and all other formal parts false; full completeness is false.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1612p2Check.lean (exit 0); mapped theorem has no axioms.",
+    "unresolved_reason": "c.1612 ?2 requires recitation of the facts, the conclusions of the parties, and the doubts in the case. `canon1612p2_sentence_recites_facts_conclusions_and_doubts` assumes `sentenceFormalPartsComplete`, which also requires p1 participant identification and p3/p4 formal parts; p2 cannot be verified independently.",
+    "specific_reason": "c.1612 ?2 requires recitation of the facts, the conclusions of the parties, and the doubts in the case. `canon1612p2_sentence_recites_facts_conclusions_and_doubts` assumes `sentenceFormalPartsComplete`, which also requires p1 participant identification and p3/p4 formal parts; p2 cannot be verified independently.",
+    "supporting_evidence": [
+      "Latin pinned p2 span/hash: data/raw/8074cb56d53601e7.html 67860-67951 69ed6034562ce6c7c0d2d1452ea11eb077339da7b554da94d2633e12a5d23f74.",
+      "English pinned p2 span/hash: data/raw/31eef94cd49c2c7c.html 41841-41955 ed7961cb0afa550d0044a5459c5aa3f33b0485aece2d510acbcee45c0c710bb8.",
+      "SentenceProcedure.lean p2 theorem assumes `sentenceFormalPartsComplete`, which conjoins p1 participant identification and p3/p4 formal-part fields."
+    ],
+    "attempted_repairs": [
+      "Compared the p2 recitation requirements with the theorem premise.",
+      "Compiled a p2-only formal value and showed it satisfies the p2 field while full completeness fails.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should provide a p2-specific theorem/predicate requiring only facts, conclusions, and doubts recitation while retaining the aggregate full-form predicate separately.",
+    "canon": 1612,
+    "clause": "p2",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/SentenceProcedure.lean",
+    "mapped_declarations": [
+      "canon1612p2_sentence_recites_facts_conclusions_and_doubts"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "69ed6034562ce6c7c0d2d1452ea11eb077339da7b554da94d2633e12a5d23f74",
+      "span": [
+        67860,
+        67951
+      ],
+      "exact_span": "Referre postea debet breviter facti speciem cum partium conclusionibus et formula dubiorum.",
+      "text": "Referre postea debet breviter facti speciem cum partium conclusionibus et formula dubiorum."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "ed7961cb0afa550d0044a5459c5aa3f33b0485aece2d510acbcee45c0c710bb8",
+      "span": [
+        41841,
+        41955
+      ],
+      "exact_span": "Next, it must briefly relate the facts together with the conclusions of the parties and the formula of the doubts.",
+      "text": "Next, it must briefly relate the facts together with the conclusions of the parties and the formula of the doubts."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:31:30.864513+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1612p2Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1612p2Check.lean",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 102",
+    "source_link_checker_result": "passed: 102 provisions, 204 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1612:p3@archive-7eb4bdf06c28",
+    "meaning": "The reasons must precede the dispositive part of the sentence.",
+    "comparison": "The p3 theorem projects `reasonsBeforeDispositivePart` only under the aggregate formal-parts predicate, which also conjoins p1/p2/p4 fields. This makes the p3 ordering requirement depend on unrelated formal elements.",
+    "counterexample": "A sentence with reasons correctly placed before the dispositive part but incomplete p1/p2/p4 fields satisfies p3 while `sentenceFormalPartsComplete` is false, so the theorem cannot establish the clause-specific result.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because SentenceProcedure.lean is Worker 3-owned. Requested a p3-specific theorem/predicate requiring only reasons-before-dispositive ordering, separate from p1/p2/p4 fields.",
+    "regression": "CIC1612p3Check.lean compiles a p3-only formal state with reasonsBeforeDispositive=true while the other formal fields are false; full completeness is false.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1612p3Check.lean (exit 0); mapped theorem has no axioms.",
+    "unresolved_reason": "c.1612 ?3 requires the reasons to be placed before the dispositive part. `canon1612p3_reasons_precede_dispositive_part` derives the p3 field only from `sentenceFormalPartsComplete`, which also requires p1 participant identification, p2 recitation, and p4 date/place/signatures. The p3 order requirement cannot be verified independently.",
+    "specific_reason": "c.1612 ?3 requires the reasons to be placed before the dispositive part. `canon1612p3_reasons_precede_dispositive_part` derives the p3 field only from `sentenceFormalPartsComplete`, which also requires p1 participant identification, p2 recitation, and p4 date/place/signatures. The p3 order requirement cannot be verified independently.",
+    "supporting_evidence": [
+      "Latin pinned p3 span/hash: data/raw/8074cb56d53601e7.html 67957-68043 f539974b3b0a078af5d7acf9685343213e14592f0958eb5e47b48a946634e2d6.",
+      "English pinned p3 span/hash: data/raw/31eef94cd49c2c7c.html 41960-42061 7ce7b8a873fbaea825239b2b0a3def0b3be73889338865782849f65379f2c829.",
+      "SentenceProcedure.lean p3 theorem assumes `sentenceFormalPartsComplete`, which includes p1/p2 fields and p4 date/place/signature fields."
+    ],
+    "attempted_repairs": [
+      "Compared the p3 sequence requirement with its theorem premise.",
+      "Compiled a p3-only value and confirmed full completeness fails when the other formal items are absent.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should provide a p3-specific theorem/predicate requiring only that reasons precede the dispositive part, while retaining the full aggregate formal-parts predicate separately.",
+    "canon": 1612,
+    "clause": "p3",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/SentenceProcedure.lean",
+    "mapped_declarations": [
+      "canon1612p3_reasons_precede_dispositive_part"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "f539974b3b0a078af5d7acf9685343213e14592f0958eb5e47b48a946634e2d6",
+      "span": [
+        67957,
+        68043
+      ],
+      "exact_span": "Hisce subsequatur pars dispositiva sententiae, praemissis rationibus quibus innititur.",
+      "text": "Hisce subsequatur pars dispositiva sententiae, praemissis rationibus quibus innititur."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "7ce7b8a873fbaea825239b2b0a3def0b3be73889338865782849f65379f2c829",
+      "span": [
+        41960,
+        42061
+      ],
+      "exact_span": "The dispositive part of the sentence follows the above, preceded by the reasons on which it is based.",
+      "text": "The dispositive part of the sentence follows the above, preceded by the reasons on which it is based."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:34:34.524505+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1612p3Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1612p3Check.lean",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 103",
+    "source_link_checker_result": "passed: 103 provisions, 206 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1612:p4@archive-7eb4bdf06c28",
+    "meaning": "The sentence must indicate the date and place where it was rendered and bear the signature of the judge, or all judges if the tribunal is collegiate, and the notary.",
+    "comparison": "The date/place and signatures are represented by two aggregate Boolean fields. The signature Boolean does not expose the conditional all-judges requirement for a collegiate tribunal. The mapped theorem also derives both fields only from `sentenceFormalPartsComplete`, which conjoins p1?p3 formal requirements.",
+    "counterexample": "A collegiate tribunal sentence with only one of several judges signed can still be represented by setting `judgesAndNotarySigned` true; there is no judge count or all-judges signature data. A sentence satisfying p4 while p1, p2, or p3 is incomplete does not satisfy the theorem premise.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because `CanonLaw/BookVII/SentenceProcedure.lean` is owned by Worker 3. Requested explicit tribunal composition/signature coverage and a p4-specific completeness theorem/predicate separate from p1?p3.",
+    "regression": "`CIC1612p4Check.lean` proves date/place and signature Booleans can be true while p1?p3 fields are false, so aggregate completeness is false. Source comparison identifies the unrepresented conditional all-judges signature requirement for collegiate tribunals.",
+    "verification": "PASS: `lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1612p4Check.lean` (exit 0); mapped theorem has no axioms.",
+    "unresolved_reason": "c.1612 ?4 requires the sentence to indicate its date and place and to bear the signature of the judge or, for a collegiate tribunal, all judges, and the notary. The model compresses the signatories into `judgesAndNotarySigned : Bool`, which cannot represent whether all judges signed when the tribunal is collegiate. In addition, `canon1612p4_sentence_has_date_place_and_signatures` assumes aggregate `sentenceFormalPartsComplete`, requiring p1?p3 conditions as well as p4. The p4 requirement cannot be verified independently.",
+    "specific_reason": "c.1612 ?4 requires the sentence to indicate its date and place and to bear the signature of the judge or, for a collegiate tribunal, all judges, and the notary. The model compresses the signatories into `judgesAndNotarySigned : Bool`, which cannot represent whether all judges signed when the tribunal is collegiate. In addition, `canon1612p4_sentence_has_date_place_and_signatures` assumes aggregate `sentenceFormalPartsComplete`, requiring p1?p3 conditions as well as p4. The p4 requirement cannot be verified independently.",
+    "supporting_evidence": [
+      "Latin pinned p4 span/hash: data/raw/8074cb56d53601e7.html 68049-68205 47eaafd70808e68e18d1e7be2bf6a1fc95e716ef861523b39fb7120077df56f8.",
+      "English pinned p4 span/hash: data/raw/31eef94cd49c2c7c.html 42066-42255 1a359a046c85861a6407382d09fc896878b430011a0b00d7fc84083bb3fbe851.",
+      "`SentenceFormalParts` stores only aggregate date/place and judge/notary Boolean fields; theorem premise is full p1?p4 conjunction.",
+      "Assignment manifest maps `CanonLaw/BookVII/SentenceProcedure.lean` to Worker 3; no shared source edit was made."
+    ],
+    "attempted_repairs": [
+      "Compared the exact Latin and English pinned p4 spans with the model and theorem premise.",
+      "Compiled a p4-only formal state showing the p4 fields true while full aggregate completeness is false.",
+      "Checked module ownership in assignments-v2.json; requested Worker 3 owner repair and did not edit shared module."
+    ],
+    "recommended_resolution": "Worker 3 should model the judge-or-all-judges conditional and notary signature requirement explicitly, and provide a p4-specific theorem requiring only p4 elements while preserving the aggregate full-form predicate.",
+    "canon": 1612,
+    "clause": "p4",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/SentenceProcedure.lean",
+    "mapped_declarations": [
+      "canon1612p4_sentence_has_date_place_and_signatures"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "47eaafd70808e68e18d1e7be2bf6a1fc95e716ef861523b39fb7120077df56f8",
+      "span": [
+        68049,
+        68205
+      ],
+      "exact_span": "Claudatur cum indicatione diei et loci in quibus prolata est et cum subscriptione iudicis vel, si de tribunali collegiali agatur, omnium iudicum et notarii.",
+      "text": "Claudatur cum indicatione diei et loci in quibus prolata est et cum subscriptione iudicis vel, si de tribunali collegiali agatur, omnium iudicum et notarii."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "1a359a046c85861a6407382d09fc896878b430011a0b00d7fc84083bb3fbe851",
+      "span": [
+        42066,
+        42255
+      ],
+      "exact_span": "It is to conclude with the indication of the date and the place where it was rendered, with the signature of the judge or, if it is a collegiate tribunal, of all the judges, and the notary.",
+      "text": "It is to conclude with the indication of the date and the place where it was rendered, with the signature of the judge or, if it is a collegiate tribunal, of all the judges, and the notary."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T04:39:35.108847+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1612p4Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1612p4Check.lean",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 104",
+    "source_link_checker_result": "passed: 104 provisions, 208 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   }
 ]

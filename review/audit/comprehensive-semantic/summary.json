@@ -1,32 +1,32 @@
 {
-  "updated_at_utc": "2026-12-21T04:18:52.234176+00:00",
+  "updated_at_utc": "2026-12-21T04:40:42.596520+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1436,
-  "individually_compile_verified_receipts": 1436,
+  "primary_receipts_recorded": 1457,
+  "individually_compile_verified_receipts": 1457,
   "pending_receipts": 0,
-  "remaining": 2334,
+  "remaining": 2313,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 400,
-      "individually_compile_verified": 400,
-      "remaining": 392,
-      "next_id": "CIC:220:main@archive-be259afe3e25",
+      "recorded": 401,
+      "individually_compile_verified": 401,
+      "remaining": 391,
+      "next_id": "CIC:221:p1@archive-be259afe3e25",
       "initial_severities": {
         "MINOR": 11,
         "PASS": 20,
-        "MAJOR": 314,
+        "MAJOR": 315,
         "UNRESOLVED": 24,
         "CRITICAL": 31
       },
       "final_severities": {
-        "PASS": 137,
+        "PASS": 138,
         "UNRESOLVED": 216,
         "MINOR": 47
       },
-      "corrections_reported": 356,
+      "corrections_reported": 357,
       "unresolved": 216,
       "verified_batches": [
         {
@@ -100,28 +100,28 @@
           "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 26.6,
-      "estimated_remaining_hours": 14.74
+      "provisional_rate_per_hour": 26.03,
+      "estimated_remaining_hours": 15.02
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 415,
-      "individually_compile_verified": 415,
-      "remaining": 381,
-      "next_id": "CIC:844:p1@archive-853b93dd0ad7",
+      "recorded": 417,
+      "individually_compile_verified": 417,
+      "remaining": 379,
+      "next_id": "CIC:844:p3@archive-853b93dd0ad7",
       "initial_severities": {
         "MAJOR": 321,
         "MINOR": 12,
         "PASS": 10,
         "UNRESOLVED": 1,
-        "CRITICAL": 71
+        "CRITICAL": 73
       },
       "final_severities": {
-        "PASS": 346,
+        "PASS": 348,
         "UNRESOLVED": 69
       },
-      "corrections_reported": 404,
+      "corrections_reported": 406,
       "unresolved": 69,
       "verified_batches": [
         {
@@ -223,8 +223,8 @@
           "provisional_book4_alternate_tests_passed": 3
         }
       ],
-      "provisional_rate_per_hour": 27.59,
-      "estimated_remaining_hours": 13.81
+      "provisional_rate_per_hour": 27.07,
+      "estimated_remaining_hours": 14.0
     },
     {
       "worker": 3,
@@ -256,107 +256,107 @@
         6,
         7
       ],
-      "provisional_rate_per_hour": 23.47,
-      "estimated_remaining_hours": 17.43
+      "provisional_rate_per_hour": 22.92,
+      "estimated_remaining_hours": 17.85
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 90,
-      "individually_compile_verified": 90,
-      "remaining": 383,
-      "next_id": "CIC:449:p2@archive-be259afe3e25",
+      "recorded": 96,
+      "individually_compile_verified": 96,
+      "remaining": 377,
+      "next_id": "CIC:453:main@archive-be259afe3e25",
       "initial_severities": {
-        "PASS": 18,
-        "MAJOR": 50,
+        "PASS": 20,
+        "MAJOR": 54,
         "MINOR": 1,
         "UNRESOLVED": 21
       },
       "final_severities": {
-        "PASS": 19,
-        "UNRESOLVED": 71
+        "PASS": 21,
+        "UNRESOLVED": 75
       },
       "corrections_reported": 1,
-      "unresolved": 71,
+      "unresolved": 75,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.98,
-      "estimated_remaining_hours": 64.0
+      "provisional_rate_per_hour": 6.23,
+      "estimated_remaining_hours": 60.49
     },
     {
       "worker": 5,
       "assigned": 473,
-      "recorded": 78,
-      "individually_compile_verified": 78,
-      "remaining": 395,
-      "next_id": "CIC:1101:p1@archive-853b93dd0ad7",
+      "recorded": 86,
+      "individually_compile_verified": 86,
+      "remaining": 387,
+      "next_id": "CIC:1105:p1@archive-853b93dd0ad7",
       "initial_severities": {
-        "PASS": 32,
-        "MAJOR": 43,
+        "PASS": 37,
+        "MAJOR": 46,
         "UNRESOLVED": 3
       },
       "final_severities": {
-        "UNRESOLVED": 55,
-        "PASS": 23
+        "UNRESOLVED": 58,
+        "PASS": 28
       },
       "corrections_reported": 0,
-      "unresolved": 55,
+      "unresolved": 58,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.19,
-      "estimated_remaining_hours": 76.16
+      "provisional_rate_per_hour": 5.58,
+      "estimated_remaining_hours": 69.32
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 100,
-      "individually_compile_verified": 100,
-      "remaining": 374,
-      "next_id": "CIC:1612:p1@archive-7eb4bdf06c28",
+      "recorded": 104,
+      "individually_compile_verified": 104,
+      "remaining": 370,
+      "next_id": "CIC:1613:main@archive-7eb4bdf06c28",
       "initial_severities": {
-        "MAJOR": 60,
+        "MAJOR": 64,
         "PASS": 35,
         "CRITICAL": 5
       },
       "final_severities": {
-        "UNRESOLVED": 65,
+        "UNRESOLVED": 69,
         "PASS": 35
       },
       "corrections_reported": 0,
-      "unresolved": 65,
+      "unresolved": 69,
       "verified_batches": [],
-      "provisional_rate_per_hour": 6.65,
-      "estimated_remaining_hours": 56.25
+      "provisional_rate_per_hour": 6.75,
+      "estimated_remaining_hours": 54.8
     }
   ],
   "initial_severities": {
     "MINOR": 41,
-    "PASS": 144,
-    "MAJOR": 1069,
+    "PASS": 151,
+    "MAJOR": 1081,
     "UNRESOLVED": 58,
-    "CRITICAL": 124
+    "CRITICAL": 126
   },
   "final_severities": {
-    "PASS": 860,
-    "UNRESOLVED": 525,
+    "PASS": 870,
+    "UNRESOLVED": 536,
     "MINOR": 51
   },
-  "corrections_reported_by_workers": 1076,
-  "distinct_reported_repair_ids": 955,
+  "corrections_reported_by_workers": 1079,
+  "distinct_reported_repair_ids": 958,
   "reported_repair_kind_receipts": {
     "pending_classification": 77,
-    "combined": 585,
-    "substantive_model": 392,
+    "combined": 587,
+    "substantive_model": 393,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 475,
-    "substantive_model": 363,
+    "combined": 477,
+    "substantive_model": 364,
     "source_provenance": 28,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 841,
+  "distinct_reported_substantive_model_repair_ids": 844,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -700,10 +700,10 @@
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 525,
-  "residual_nonpass_receipts": 576,
+  "unresolved_receipts": 536,
+  "residual_nonpass_receipts": 587,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 525,
+    "UNRESOLVED": 536,
     "MINOR": 51
   },
   "integrated_batches": [
@@ -3529,7 +3529,7 @@
     "CATEGORY_2_review_pending_issues": 31,
     "CATEGORY_1_review_pending_issues": 28,
     "CATEGORY_2_blocked_source_issues": 5,
-    "CATEGORY_3_blocked_external_issues": 186
+    "CATEGORY_3_blocked_external_issues": 197
   },
   "unresolved_policy_failures": [
     {
@@ -6205,6 +6205,38 @@
       "reason": "The mapping turns the source?s permission to erect an alternative-territory conference into a forced erection and fails to represent which of the two expressly listed territorial scopes is chosen, while making special norms a generic output rather than one for each such conference."
     },
     {
+      "worker": 4,
+      "stable_id": "CIC:450:p1@archive-be259afe3e25",
+      "issue_id": "W4-c450p1-invitation-and-vote-outcomes-unmodeled",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped c.450 p1 invited-other-rite rule does not model the source?s consultative-only vote result and does not represent the permission to invite an ordinary of another rite."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:450:p2@archive-be259afe3e25",
+      "issue_id": "W4-c450p2-subject-categories-not-bound-to-nonmembership",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped c.450 p2 predicate names the source?s subject categories but does not encode that they are not members by law, and it does not bind the residual ?other titular? category to the c.450 p1 special-function membership distinction."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:451:main@archive-be259afe3e25",
+      "issue_id": "W4-c451-additional-offices-not-bound-to-conference-purpose",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The additional office or commission condition is not bound to the source?s criterion that it more effectively help the conference achieve its purpose."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:452:p2@archive-be259afe3e25",
+      "issue_id": "W4-c452p2-pro-president-organs-not-separated",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped pro-president presiding output under legitimate presidential impediment is not separately tied to both the conference?s general meetings and permanent council."
+    },
+    {
       "worker": 5,
       "stable_id": "CIC:639:p1@archive-be259afe3e25",
       "issue_id": "w5-c639p1-aggregate-scope",
@@ -6667,6 +6699,30 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "The source?s non-necessity statement was modeled as an unconditional non-exclusion rule. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1101:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1101p1-presumption-vs-factual-conformity",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Source states conformity is presumed, while the model maps a hard implication to actual conformity. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1102:p3@archive-853b93dd0ad7",
+      "issue_id": "w5-c1102p3-local-ordinary-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Source requires written permission from the local ordinary; model permission field does not encode locality/territorial competence. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1103:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1103-unintentional-infliction-qualifier",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Source expressly includes unintentionally inflicted force/fear, while the model has no explicit intentionality dimension or boundary. Worker 2 owns Matrimony.lean."
     },
     {
       "worker": 6,
@@ -7187,6 +7243,38 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "c.1611 ?4 requires the sentence to determine litigation costs. `canon1611i4_sentence_determines_litigation_costs` derives the cost field only from `sentenceSubstanceComplete`, which also requires p1 doubts, p2 obligations/fulfilment, and p3 legal/factual reasons. The i4 costs requirement is not checkable independently."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1612:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1612-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1612 ?1 requires invocation and ordered identification of the judge/tribunal, petitioner, respondent, and procurator with names and domiciles, plus promoter of justice/defender of the bond when participating. The map compresses all identities into one Boolean and does not separately expose names, domiciles, or the conditional official-participation requirement. Its theorem also assumes full `sentenceFormalPartsComplete`, which requires p2?p4 conditions in addition to p1."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1612:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1612-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1612 ?2 requires recitation of the facts, the conclusions of the parties, and the doubts in the case. `canon1612p2_sentence_recites_facts_conclusions_and_doubts` assumes `sentenceFormalPartsComplete`, which also requires p1 participant identification and p3/p4 formal parts; p2 cannot be verified independently."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1612:p3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1612-P3-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1612 ?3 requires the reasons to be placed before the dispositive part. `canon1612p3_reasons_precede_dispositive_part` derives the p3 field only from `sentenceFormalPartsComplete`, which also requires p1 participant identification, p2 recitation, and p4 date/place/signatures. The p3 order requirement cannot be verified independently."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1612:p4@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1612-P4-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1612 ?4 requires the sentence to indicate its date and place and to bear the signature of the judge or, for a collegiate tribunal, all judges, and the notary. The model compresses the signatories into `judgesAndNotarySigned : Bool`, which cannot represent whether all judges signed when the tribunal is collegiate. In addition, `canon1612p4_sentence_has_date_place_and_signatures` assumes aggregate `sentenceFormalPartsComplete`, requiring p1?p3 conditions as well as p4. The p4 requirement cannot be verified independently."
     }
   ],
   "unresolved_policy_errors": [],
