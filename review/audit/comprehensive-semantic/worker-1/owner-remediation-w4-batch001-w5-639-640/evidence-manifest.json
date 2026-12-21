@@ -1,0 +1,51 @@
+{
+  "purpose": "zero-primary-credit owner remediation following independent review",
+  "primary_credit": 0,
+  "worker": 1,
+  "checkpoint_completed": 401,
+  "next_primary_id": "CIC:221:p1@archive-be259afe3e25",
+  "parent_commit": "3830099c230e869d21b1eb7cd52f2aebe411dc7d",
+  "checkpoint_sha256": "6bf9578cc45c2602aee8719dc95539a9d51011a44748840ae23dc91aa4825554",
+  "frozen_worker4_batch": "47f5801d28d3bcafed5a874ebeb8fbb57e78cd53",
+  "frozen_source_artifacts": {
+    "batch-001-regressions.lean": "7d3d7e2aa6d20b264d9023c36e7f35605030b51dc33093452407784320f499c0",
+    "batch-receipts.jsonl": "d10180ea51770ffa5d52e455d4f856c504b3482ba711821d1d5e896b932474f0",
+    "code.patch": "a7a0ea7e6a60f3d513054ede4b9fba92d1c810b248aff0a6f8c1e6444f776ed6",
+    "frozen-manifest.json": "fa91fd260e32b04b4116d2e87279f9ec7da48a924b0fa9dc6540bc32afce9e03",
+    "proof-review.json": "23b8fa5bcad1a24efb4bab5656e4d4cffc94fbbcba07203c5e1201bd1b3f8926",
+    "review.json": "37a3f0ed92989f180949e1235e285c460631db3617ba93bcf76199cef532fd43",
+    "unresolved-triage.jsonl": "19ec0df4a8eb841f33b75879184800c422bff524a9cbbed2f64e9b8c78d26871"
+  },
+  "artifact_sha256": {
+    "CanonLaw/Stage4/EpiscopalGovernance.lean": "6938c8d77d93daf3da8d7feb0438ba63b3d8a010bed1c4ad262c14531f271403",
+    "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean": "32d78dccc080a2f1f15a41ec1fabe6eae4a335eaa012692b65b3291266e78d39",
+    "CanonLaw/Stage4/ConsecratedLife.lean": "ec8664c206ec6a6d2fc8a687751029309f35ae68b5daa9952d0c6e52d32f8855",
+    "tools/stage4_book2_coverage.py": "9ce89f2a63496394b5a915069c11a677ea7011e57c22612c0edb594fc42ad50c",
+    "tests/fixtures/stage4_remediation_batch.lean": "273930f227363d2e48a12ef360c7cf725890a42e5192f679870ccf0adcd4cd54",
+    "tests/fixtures/comprehensive_semantic_worker1_w4_owner_remediation.lean": "c1b79434e37e956750c26c142341ab6ca375ac223bb496c20cf1c98303d57d02",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/existing-regression.log": "426d661b9523534a1b42412c376673de5eee5249799370d010a6e1e109a14c8b",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/proof-and-source-link-check.json": "7c8585485c04b649a0a77fd9c04580aa26865d5799b673bae78a5dc072ecb60a",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/proof-and-source-link-check.lean": "8b514b787f02d895961c0b7994749c13e4ebf91a84228960fe53f846e94d7042",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/proof-and-source-link-check.log": "40359095452cdc3fe16a06f230b16a11e3e4638c5aebfd8870359527f827e60e",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/regression-verification.json": "92290f61968547dbc754c6c5806fcbec43ada79012b41d8303c3405ae2be0040",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/regression.log": "2c1e0c78e066f0c7e55154376b18c4663881564dd2cfc90e828e15f59d2feda3",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/report.md": "5a7f7f6defc2ea3a58d846d94e353e8dfcaf992d6fe1cb5e0fa7306657f07cf8",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/supplemental-mappings.json": "d0ae78768f7cc95711dedd3a3306f8c45ce5053d7b38ff37434204abaf650d35"
+  },
+  "staged_git_blob_sha256": {
+    "CanonLaw/Stage4/EpiscopalGovernance.lean": "72d1e7e1b6081e37e3d7421b333e0afffe9bafcf9f6ff5cf4c0c15a9c7e649c4",
+    "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean": "e5b5e684d36ebc86b239a74bec0782175b5a8b277aae18decc3e98d475fa1de4",
+    "CanonLaw/Stage4/ConsecratedLife.lean": "8bd0596c98ada264a11dcfce0a663d14f7615dd7314371f45738cab65994cbb0",
+    "tools/stage4_book2_coverage.py": "09fd072e1df657bc3081110dbc313f37087b07b9882f133850dd9cba519cf545",
+    "tests/fixtures/stage4_remediation_batch.lean": "48a9c202afbd3f0f67f0bbd6a227c675b55abd96b518618b6200418e5a32234f",
+    "tests/fixtures/comprehensive_semantic_worker1_w4_owner_remediation.lean": "5eaee934d1b494a625a254269e1603b1de6d07e5e8b33c4aeed575cfbb5855a8",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/existing-regression.log": "1ccc5f1addeace6877837fa70b661f16a4ae7b5a20ad180d0f465def78e65c84",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/proof-and-source-link-check.json": "fa7899e0d9c42082d63cfe76d410638f8861e5587bba814861a73fac42e55c45",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/proof-and-source-link-check.lean": "8361f1cfe34d67160e9fb44cb51840d238c4c8bc331988e706c8556260a34086",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/proof-and-source-link-check.log": "c9090d62e1341ff5e5ad2a58efef0d87bc4f090f71be955caa6245fc872b6e0a",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/regression-verification.json": "4dea2aba560ab6141d6d52aa9f22ae5746d5d705e03a029de45314761a882bd7",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/regression.log": "93f36e8873450fac9ef3f98e73228ed1ae2d66367b0bef4a87dce2bfa56db9ce",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/report.md": "daf03a761f54e197657bff722820ed7751408c4e477f9726c80a9e61047e87d2",
+    "review/audit/comprehensive-semantic/worker-1/owner-remediation-w4-batch001-w5-639-640/supplemental-mappings.json": "2fdcff0d321aae4e004ebcd058f61c25a201d1f31558eb88e1bd3c914e8e4792"
+  }
+}

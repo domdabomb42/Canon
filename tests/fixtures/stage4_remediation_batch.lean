@@ -54,11 +54,9 @@ example (a : AuxiliaryBishopGovernance) (h : HarmoniousServiceByCanon407p3 a)
     a.calledToShareDiocesanBishopsSolicitude /\ a.harmoniousCooperation :=
   ⟨h.1, h.2 service⟩
 
-example (c : CoadjutorSuccession) (h : AutomaticSuccessionByCanon409p1 c)
-    (appointed : c.coadjutorAppointed) (vacant : c.seeVacant)
-    (possessed : c.coadjutorTakesPossession) (legitimate : c.coadjutorPossessionIsLegitimate) :
-    c.becomesDiocesanBishop /\ c.successionOccursImmediatelyUponVacancy :=
-  coadjutor_succession_requires_vacancy_and_possession c h appointed vacant possessed legitimate
+example (c : CoadjutorSuccessionCase) (h : AutomaticSuccessionByCanon409p1 c) :
+    SucceedsAsDiocesanBishopAtCanon409p1 c c.vacancy.vacancyAt :=
+  coadjutor_succession_requires_vacancy_and_possession c h
 
 example (c : SeminaryAdmissionCase) (h : PriorDismissalTestimonyByCanon241p3 c)
     (dismissed : c.previouslyDismissedFromSeminaryOrInstitute) :

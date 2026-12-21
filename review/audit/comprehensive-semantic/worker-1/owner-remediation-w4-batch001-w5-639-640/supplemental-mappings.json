@@ -1,0 +1,509 @@
+{
+  "CIC:408:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.EpiscopalFunctionReassignmentCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualHabitualReassignmentByCanon408p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.HabitualReassignmentViolationByCanon408p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.NoHabitualReassignmentByCanon408p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon408p2_competent_coadjutor_or_auxiliary_functions_not_habitually_reassigned"
+    ]
+  },
+  "CIC:409:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.CoadjutorSuccessionCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.SucceedsAsDiocesanBishopAtCanon409p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.AutomaticSuccessionByCanon409p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.coadjutor_succession_requires_vacancy_and_possession"
+    ]
+  },
+  "CIC:409:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.RetainedAuxiliaryPowerByCanon409p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.SubordinateExerciseDutyByCanon409p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryContinuityByCanon409p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon409p2_auxiliary_keeps_only_former_vicar_power_under_administrator"
+    ]
+  },
+  "CIC:410:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.PermittedAbsenceByCanon410",
+      "CanonLaw.Stage4.EpiscopalGovernance.AbsenceViolationByCanon410",
+      "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResidenceByCanon410",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon410_coadjutor_and_auxiliaries_reside_in_diocese_with_limited_vacation"
+    ]
+  },
+  "CIC:411:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryRetirementSupportByCanon411",
+      "CanonLaw.Stage4.EpiscopalGovernance.AuxiliaryResignationByCanon411",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon411_coadjutor_and_auxiliary_resignation_uses_canons_401_and_402p2"
+    ]
+  },
+  "CIC:412:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.ImpededSeeCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.EpiscopalImpedimentCause",
+      "CanonLaw.Stage4.EpiscopalGovernance.SeeImpedimentByCanon412",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon412_impeded_see_requires_canonical_cause_and_inability_even_to_write"
+    ]
+  },
+  "CIC:413:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.ListPreparationDutyByCanon413p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.OrderedListByCanon413p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.NoContraryProvisionByCanon413",
+      "CanonLaw.Stage4.EpiscopalGovernance.NoAvailableCoadjutorByCanon413",
+      "CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceByCanon413p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon413p1_interim_governance_list_is_ordered_communicated_renewed_and_secret"
+    ]
+  },
+  "CIC:413:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualConsultorSelectionByCanon413p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernanceFallbackByCanon413p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon413p2_without_coadjutor_or_list_consultors_choose_priest"
+    ]
+  },
+  "CIC:413:p3@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualAssumedGovernanceByCanon413",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualNoticeByCanon413p3",
+      "CanonLaw.Stage4.EpiscopalGovernance.ImpededGovernorNoticeByCanon413p3",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon413p3_interim_governor_promptly_notifies_holy_see"
+    ]
+  },
+  "CIC:414:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorCompetenceCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorPowerByCanon414",
+      "CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorDutyByCanon414",
+      "CanonLaw.Stage4.EpiscopalGovernance.InterimAdministratorLawByCanon414",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon414_interim_pastoral_governor_has_administrator_power_and_duties"
+    ]
+  },
+  "CIC:415:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.MetropolitanReferralByCanon415",
+      "CanonLaw.Stage4.EpiscopalGovernance.SuffraganReferralByCanon415",
+      "CanonLaw.Stage4.EpiscopalGovernance.PenalImpedimentByCanon415",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon415_penal_bar_to_bishop_function_is_referred_to_holy_see"
+    ]
+  },
+  "CIC:416:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.VacancyCause",
+      "CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAdministration",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualVacancyCauseByCanon416",
+      "CanonLaw.Stage4.EpiscopalGovernance.SuccessorHasPossessionByCanon416",
+      "CanonLaw.Stage4.EpiscopalGovernance.VacantSeeAt",
+      "CanonLaw.Stage4.EpiscopalGovernance.SeeVacancyByCanon416",
+      "CanonLaw.Stage4.EpiscopalGovernance.see_vacancy_is_limited_to_listed_legal_causes"
+    ]
+  },
+  "CIC:417:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.VicarActContinuityCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.VicarContinuityByCanon417",
+      "CanonLaw.Stage4.EpiscopalGovernance.vicar_acts_remain_effective_before_certain_notice"
+    ]
+  },
+  "CIC:418:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.EpiscopalTransferCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualNewSeePossessionByCanon418p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferDutyFulfilledByCanon418p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.OldSeeVacantAtNewPossessionByCanon418p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferPossessionByCanon418p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon418p1_transferred_bishop_takes_new_see_within_two_months_and_old_see_vacates"
+    ]
+  },
+  "CIC:418:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimScopeByCanon418p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.FormerVicarPowerCeasesByCanon418p2i1",
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimStatusByCanon418p2i1",
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferRemunerationByCanon418p2i2",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_transferred_bishop_receives_entire_office_remuneration"
+    ]
+  },
+  "CIC:418:p2i1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimScopeByCanon418p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.FormerVicarPowerCeasesByCanon418p2i1",
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimStatusByCanon418p2i1",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends"
+    ]
+  },
+  "CIC:418:p2i2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferInterimScopeByCanon418p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.TransferRemunerationByCanon418p2i2",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon418p2i2_transferred_bishop_receives_entire_office_remuneration"
+    ]
+  },
+  "CIC:419:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.VacancyGovernanceCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.PriorToAdministratorByCanon419",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualGovernanceAssumedByCanon419",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualSummonsByCanon419",
+      "CanonLaw.Stage4.EpiscopalGovernance.InterimGovernanceByCanon419",
+      "CanonLaw.Stage4.EpiscopalGovernance.InterimGovernanceSummonsByCanon419",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon419_interim_governor_convokes_consultors_without_delay"
+    ]
+  },
+  "CIC:420:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyKind",
+      "CanonLaw.Stage4.EpiscopalGovernance.MissionVacancyCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.ProVicarVacancyByCanon420",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon420_vicar_or_prefect_designates_limited_pro_vicar_for_vacancy"
+    ]
+  },
+  "CIC:421:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualVacancyNoticeByCanon421",
+      "CanonLaw.Stage4.EpiscopalGovernance.ElectoralCollegeByCanon421",
+      "CanonLaw.Stage4.EpiscopalGovernance.ElectionWithinEightDaysByCanon421p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionByCanon421",
+      "CanonLaw.Stage4.EpiscopalGovernance.diocesan_administrator_election_has_eight_day_deadline"
+    ]
+  },
+  "CIC:421:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.MissedAdministratorElectionByCanon421p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.MetropolitanDesignationByCanon421p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.SeniorSuffraganDesignationByCanon421p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorFallbackByCanon421p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon421p2_missed_election_deadline_devolves_designation"
+    ]
+  },
+  "CIC:422:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.VacancyNoticeCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.DeathNoticeDutyByCanon422",
+      "CanonLaw.Stage4.EpiscopalGovernance.ElectionNoticeDutyByCanon422",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualDeathNoticeByCanon422",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualElectionNoticeByCanon422",
+      "CanonLaw.Stage4.EpiscopalGovernance.NoticeByCanon422",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon422_death_and_election_are_reported_to_apostolic_see"
+    ]
+  },
+  "CIC:423:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.InvalidMultipleElectionByCanon423p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorUniquenessByCanon423p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon423p1_single_administrator_is_required_for_valid_election"
+    ]
+  },
+  "CIC:423:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.FinanceConcurrentOfficeProhibitedByCanon423p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualTemporaryFinanceReplacementByCanon423p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorFinanceSeparationByCanon423p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon423p2_finance_officer_cannot_concurrently_be_administrator"
+    ]
+  },
+  "CIC:424:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionNormsByCanon424",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon424_administrator_election_uses_canons_165_through_178"
+    ]
+  },
+  "CIC:425:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorEligibilityByCanon425",
+      "CanonLaw.Stage4.EpiscopalGovernance.administrator_valid_eligibility_requires_priest_age_and_no_prior_see_status"
+    ]
+  },
+  "CIC:425:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorSuitabilityByCanon425p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon425p2_administrator_is_priest_outstanding_in_doctrine_and_prudence"
+    ]
+  },
+  "CIC:425:p3@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.InvalidAdministratorActCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.InvalidCandidateConditionsByCanon425p3",
+      "CanonLaw.Stage4.EpiscopalGovernance.MetropolitanRemedialDesignationByCanon425p3",
+      "CanonLaw.Stage4.EpiscopalGovernance.SuffraganRemedialDesignationByCanon425p3",
+      "CanonLaw.Stage4.EpiscopalGovernance.NullAdministratorActByCanon425p3",
+      "CanonLaw.Stage4.EpiscopalGovernance.InvalidAdministratorRemedyByCanon425p3",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon425p3_invalid_candidate_conditions_cause_designation_and_null_acts"
+    ]
+  },
+  "CIC:426:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.CaretakerSpecificPowerByCanon426",
+      "CanonLaw.Stage4.EpiscopalGovernance.CaretakerPowerByCanon426",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon426_pre_administrator_governor_has_vicar_general_power"
+    ]
+  },
+  "CIC:427:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorStatusCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActingAdministratorAt",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerByCanon427p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorDutyByCanon427p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerLimitsByCanon427p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon427p1_administrator_power_excludes_natural_and_legal_exceptions"
+    ]
+  },
+  "CIC:427:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorProfessionDutyByCanon427p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorPowerByCanon427p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.accepted_administrator_election_confers_lawful_power"
+    ]
+  },
+  "CIC:428:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.InnovationProhibitedByCanon428p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualCaretakerViolationByCanon428",
+      "CanonLaw.Stage4.EpiscopalGovernance.innovation_in_vacant_see_is_prohibited"
+    ]
+  },
+  "CIC:428:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.CaretakerRestraintCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.PrejudicialActProhibitedByCanon428p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.DocumentInterferenceProhibitedByCanon428p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualCaretakerViolationByCanon428",
+      "CanonLaw.Stage4.EpiscopalGovernance.prejudicial_governor_act_in_vacant_see_is_prohibited",
+      "CanonLaw.Stage4.EpiscopalGovernance.document_interference_through_another_is_prohibited"
+    ]
+  },
+  "CIC:429:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.ApplicableMassObligationByCanon429",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceDutyByCanon429",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorMassDutyByCanon429",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorResidenceByCanon429",
+      "CanonLaw.Stage4.EpiscopalGovernance.ActualAdministratorMassByCanon429",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorResidenceAndMassByCanon429",
+      "CanonLaw.Stage4.EpiscopalGovernance.canon429_administrator_resides_and_applies_mass_for_people"
+    ]
+  },
+  "CIC:430:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationByCanon430p1",
+      "CanonLaw.Stage4.EpiscopalGovernance.administrator_ceases_when_successor_takes_possession"
+    ]
+  },
+  "CIC:430:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.EpiscopalGovernance",
+    "declarations": [
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementElectionCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.ReplacementElectionByCanon430p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.TimelyReplacementElectionByCanon430p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorCessationCase",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorResignationByCanon430p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorDeathByCanon430p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorReplacementDutyByCanon430p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.AdministratorRemovalByCanon430p2",
+      "CanonLaw.Stage4.EpiscopalGovernance.administrator_removal_is_reserved_to_holy_see"
+    ]
+  },
+  "CIC:431:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceScope",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceFormationByCanon431p1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceFormationByCanon431p1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action"
+    ]
+  },
+  "CIC:431:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceAssignmentByCanon431p2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAssignmentByCanon431p2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon431p2_particular_churches_in_province_territory_are_assigned_to_it"
+    ]
+  },
+  "CIC:431:p3@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeKind",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualProvinceChangeByCanon431p3",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceChangeByCanon431p3",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.province_changes_are_reserved_to_supreme_authority_after_hearing"
+    ]
+  },
+  "CIC:432:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceCouncilAuthorityByCanon432p1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceMetropolitanAuthorityByCanon432p1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceAuthorityByCanon432p1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon432p1_province_authority_belongs_to_council_and_metropolitan_under_law"
+    ]
+  },
+  "CIC:432:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvinceScope",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.CanonicalProvinceAt",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ProvincePersonalityByCanon432p2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.province_personality_is_acquired_ipso_iure"
+    ]
+  },
+  "CIC:433:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualRegionalUnionByCanon433p1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalUnionByCanon433p1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon433p1_see_can_unite_neighboring_provinces_into_proposed_region"
+    ]
+  },
+  "CIC:433:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualRegionalPersonalityErectionByCanon433p2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPersonalityByCanon433p2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon433p2_region_may_be_erected_as_juridic_person"
+    ]
+  },
+  "CIC:434:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalPastoralFunctionsFulfilledByCanon434",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.SpecialRegionalConferencePowerByCanon434",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ConferencePowerUnavailableByCanon434",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.AuxiliaryConventionLeadershipExcludedByAuthentic434And452",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.RegionalMeetingLimitsByCanon434",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon434_regional_meeting_has_no_conference_power_without_grant"
+    ]
+  },
+  "CIC:435:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanOfficeByCanon435",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon435_metropolitan_office_is_attached_to_pontiff_approved_or_determined_see"
+    ]
+  },
+  "CIC:436:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanCompetenceCase",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSuffraganScope",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanEnumeratedCompetenceByCanon436p1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p1_lists_limited_metropolitan_competences_in_suffragan_dioceses"
+    ]
+  },
+  "CIC:436:p1i1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualVigilanceByCanon436p1i1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.AbuseReportingDutyByCanon436p1i1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualAbuseReportByCanon436p1i1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.SuffraganVigilanceByCanon436p1i1",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.metropolitan_reports_abuses_and_safeguards_discipline"
+    ]
+  },
+  "CIC:436:p1i2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.ActualMetropolitanVisitationByCanon436p1i2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanVisitationByCanon436p1i2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.metropolitan_visits_only_after_approved_cause_and_neglect"
+    ]
+  },
+  "CIC:436:p1i3@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.AdministratorDesignationByCanon436p1i3",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanAdministratorDesignationByCanon436p1i3",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p1i3_metropolitan_designates_administrator_in_statutory_fallback_cases"
+    ]
+  },
+  "CIC:436:p2@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.RegionalAndDiocesanCouncils",
+    "declarations": [
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialFacultyByCanon436p2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.MetropolitanSpecialPowersByCanon436p2",
+      "CanonLaw.Stage4.RegionalAndDiocesanCouncils.canon436p2_special_metropolitan_power_is_set_by_particular_law"
+    ]
+  },
+  "CIC:639:p1@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.ConsecratedLife",
+    "declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.JuridicDebtCaseByCanon639p1",
+      "CanonLaw.Stage4.ConsecratedLife.JuridicDebtLiabilityByCanon639p1",
+      "CanonLaw.Stage4.ConsecratedLife.juridic_person_answers_for_own_contracted_debt_by_canon639p1"
+    ]
+  },
+  "CIC:639:p4@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.ConsecratedLife",
+    "declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.EnrichmentActionCaseByCanon639p4",
+      "CanonLaw.Stage4.ConsecratedLife.EnrichmentActionAvailableByCanon639p4",
+      "CanonLaw.Stage4.ConsecratedLife.ActualEnrichmentActionByCanon639p4",
+      "CanonLaw.Stage4.ConsecratedLife.action_available_against_contract_beneficiary_by_canon639p4"
+    ]
+  },
+  "CIC:640:main@archive-be259afe3e25": {
+    "module": "CanonLaw.Stage4.ConsecratedLife",
+    "declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.InstituteCharityCaseByCanon640",
+      "CanonLaw.Stage4.ConsecratedLife.ActualCollectiveWitnessEffortByCanon640",
+      "CanonLaw.Stage4.ConsecratedLife.AppropriateOwnGoodsContributionByCanon640",
+      "CanonLaw.Stage4.ConsecratedLife.ActualContributionToChurchByCanon640",
+      "CanonLaw.Stage4.ConsecratedLife.ActualContributionToPoorByCanon640",
+      "CanonLaw.Stage4.ConsecratedLife.InstituteAlmsgivingByCanon640",
+      "CanonLaw.Stage4.ConsecratedLife.canon640_institute_contributes_to_church_and_poor_according_to_means"
+    ]
+  }
+}

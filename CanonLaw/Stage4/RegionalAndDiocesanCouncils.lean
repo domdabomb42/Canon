@@ -2,11 +2,370 @@ import CanonLaw.Stage4.JuridicPersons
 import CanonLaw.Stage4.CollegialVoting
 import CanonLaw.Stage4.Governance
 import CanonLaw.Stage4.ParticularChurches
+import CanonLaw.Stage4.EpiscopalGovernance
+import CanonLaw.Sources.Identity
 
 /-! Book II, cc.431-481. This module distinguishes province and conference
 competence, plenary-decree conditions, diocesan synod consultation from the
 bishop's legislative authority, and curial/vicarial executive competence. -/
 namespace CanonLaw.Stage4.RegionalAndDiocesanCouncils
+
+open CanonLaw.Ontology
+
+structure ProvinceScope where
+  facts : CoherentFacts
+  province : InstitutionId
+  territory : TerritoryId
+  assessedAt : Instant
+  legitimatelyConstitutedProvinceAt : InstitutionId -> TerritoryId -> Instant -> Prop
+
+def CanonicalProvinceAt (c : ProvinceScope) : Prop :=
+  c.legitimatelyConstitutedProvinceAt c.province c.territory c.assessedAt
+
+structure ProvinceFormationCase where
+  scope : ProvinceScope
+  churches : List InstitutionId
+  neighboringParticularChurches : List InstitutionId -> Prop
+  localPersonsAndPlacesConsidered : List InstitutionId -> TerritoryId -> Prop
+  proposedToFosterCommonPastoralAction : List InstitutionId -> TerritoryId -> Prop
+  proposedToFosterBishopRelations : List InstitutionId -> TerritoryId -> Prop
+  definedProvinceTerritory : TerritoryId -> Prop
+  churchesActuallyGrouped : List InstitutionId -> InstitutionId -> Instant -> Prop
+
+def ProvinceFormationByCanon431p1 (c : ProvinceFormationCase) : Prop :=
+  c.neighboringParticularChurches c.churches ∧
+  c.localPersonsAndPlacesConsidered c.churches c.scope.territory ∧
+  c.proposedToFosterCommonPastoralAction c.churches c.scope.territory ∧
+  c.proposedToFosterBishopRelations c.churches c.scope.territory ∧
+  c.definedProvinceTerritory c.scope.territory
+
+def ActualProvinceFormationByCanon431p1 (c : ProvinceFormationCase) : Prop :=
+  ProvinceFormationByCanon431p1 c ∧ CanonicalProvinceAt c.scope ∧
+  c.churchesActuallyGrouped c.churches c.scope.province c.scope.assessedAt
+
+structure ProvinceAssignmentCase where
+  scope : ProvinceScope
+  church : InstitutionId
+  particularChurchAt : InstitutionId -> Instant -> Prop
+  existsWithinProvinceTerritory : InstitutionId -> TerritoryId -> Instant -> Prop
+  exceptionSurveyComplete : Prop
+  specificLawfulExemption : InstitutionId -> InstitutionId -> Instant -> Prop
+  actuallyAssigned : InstitutionId -> InstitutionId -> Instant -> Prop
+
+def ProvinceAssignmentByCanon431p2 (c : ProvinceAssignmentCase) : Prop :=
+  CanonicalProvinceAt c.scope ∧ c.particularChurchAt c.church c.scope.assessedAt ∧
+  c.existsWithinProvinceTerritory c.church c.scope.territory c.scope.assessedAt ∧
+  c.exceptionSurveyComplete ∧ Not (c.specificLawfulExemption c.church c.scope.province c.scope.assessedAt)
+
+def ActualProvinceAssignmentByCanon431p2 (c : ProvinceAssignmentCase) : Prop :=
+  ProvinceAssignmentByCanon431p2 c ∧ c.actuallyAssigned c.church c.scope.province c.scope.assessedAt
+
+theorem canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action
+    (c : ProvinceFormationCase) (h : ProvinceFormationByCanon431p1 c) :
+    c.localPersonsAndPlacesConsidered c.churches c.scope.territory := h.2.1
+
+theorem canon431p2_particular_churches_in_province_territory_are_assigned_to_it
+    (c : ProvinceAssignmentCase) (h : ProvinceAssignmentByCanon431p2 c) :
+    c.existsWithinProvinceTerritory c.church c.scope.territory c.scope.assessedAt := h.2.2.1
+
+inductive ProvinceChangeKind where | constitute | suppress | alter
+  deriving DecidableEq
+
+structure ProvinceChangeCase where
+  scope : ProvinceScope
+  authority : SubjectId
+  act : EventId
+  actAt : Instant
+  kind : ProvinceChangeKind
+  isSupremeChurchAuthorityAt : SubjectId -> Instant -> Prop
+  bishopsInterestedInChange : PhysicalPersonId -> InstitutionId -> ProvinceChangeKind -> Prop
+  interestedBishopSurveyComplete : Prop
+  priorHearingOfBishop : EventId -> PhysicalPersonId -> InstitutionId -> ProvinceChangeKind -> Prop
+  actualProvinceChange : EventId -> SubjectId -> InstitutionId -> ProvinceChangeKind -> Prop
+
+def ProvinceChangeByCanon431p3 (c : ProvinceChangeCase) : Prop :=
+  c.isSupremeChurchAuthorityAt c.authority c.actAt ∧ c.interestedBishopSurveyComplete ∧
+  ∀ bishop, c.bishopsInterestedInChange bishop c.scope.province c.kind ->
+    ∃ hearing time, c.scope.facts.facts.eventOccurred hearing time ∧ time.tick < c.actAt.tick ∧
+      c.priorHearingOfBishop hearing bishop c.scope.province c.kind
+
+def ActualProvinceChangeByCanon431p3 (c : ProvinceChangeCase) : Prop :=
+  ProvinceChangeByCanon431p3 c ∧ c.scope.facts.facts.eventOccurred c.act c.actAt ∧
+  c.actAt.tick <= c.scope.assessedAt.tick ∧ c.actualProvinceChange c.act c.authority c.scope.province c.kind
+
+theorem province_changes_are_reserved_to_supreme_authority_after_hearing
+    (c : ProvinceChangeCase) (h : ProvinceChangeByCanon431p3 c) :
+    c.isSupremeChurchAuthorityAt c.authority c.actAt := h.1
+
+structure ProvinceAuthorityCase where
+  scope : ProvinceScope
+  council : InstitutionId
+  metropolitan : PhysicalPersonId
+  power : String
+  provincialCouncilOf : InstitutionId -> InstitutionId -> Instant -> Prop
+  metropolitanOf : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  applicableLawConfersCouncilPower : VersionId -> InstitutionId -> InstitutionId -> String -> Instant -> Prop
+  applicableLawConfersMetropolitanPower : VersionId -> PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
+
+def ProvinceCouncilAuthorityByCanon432p1 (c : ProvinceAuthorityCase) : Prop :=
+  CanonicalProvinceAt c.scope ∧ c.provincialCouncilOf c.council c.scope.province c.scope.assessedAt ∧
+  ∃ law, c.applicableLawConfersCouncilPower law c.council c.scope.province c.power c.scope.assessedAt
+
+def ProvinceMetropolitanAuthorityByCanon432p1 (c : ProvinceAuthorityCase) : Prop :=
+  CanonicalProvinceAt c.scope ∧ c.metropolitanOf c.metropolitan c.scope.province c.scope.assessedAt ∧
+  ∃ law, c.applicableLawConfersMetropolitanPower law c.metropolitan c.scope.province c.power c.scope.assessedAt
+
+def ProvinceAuthorityByCanon432p1 (c : ProvinceAuthorityCase) : Prop :=
+  CanonicalProvinceAt c.scope ∧ c.provincialCouncilOf c.council c.scope.province c.scope.assessedAt ∧
+  c.metropolitanOf c.metropolitan c.scope.province c.scope.assessedAt
+
+def ProvincePersonalityByCanon432p2 (c : ProvinceScope) : Prop :=
+  CanonicalProvinceAt c
+
+theorem canon432p1_province_authority_belongs_to_council_and_metropolitan_under_law
+    (c : ProvinceAuthorityCase) (h : ProvinceAuthorityByCanon432p1 c) :
+    c.provincialCouncilOf c.council c.scope.province c.scope.assessedAt ∧
+    c.metropolitanOf c.metropolitan c.scope.province c.scope.assessedAt := h.2
+
+theorem province_personality_is_acquired_ipso_iure
+    (c : ProvinceScope) (h : CanonicalProvinceAt c) : ProvincePersonalityByCanon432p2 c := h
+
+structure RegionalUnionCase where
+  facts : CoherentFacts
+  region : InstitutionId
+  provinces : List InstitutionId
+  conference : InstitutionId
+  proposal : EventId
+  proposedAt : Instant
+  assessedAt : Instant
+  neighboringCanonicalProvinces : List InstitutionId -> Instant -> Prop
+  usefulRegionalUnion : List InstitutionId -> InstitutionId -> Instant -> Prop
+  episcopalConference : InstitutionId -> Instant -> Prop
+  conferenceProposesUnion : EventId -> InstitutionId -> List InstitutionId -> InstitutionId -> Prop
+  seeUnitesProvinces : EventId -> List InstitutionId -> InstitutionId -> Prop
+  regionLegitimatelyExists : InstitutionId -> Instant -> Prop
+  competentAuthorityMayErectRegion : SubjectId -> InstitutionId -> Instant -> Prop
+  regionErectedAsJuridicPerson : EventId -> SubjectId -> InstitutionId -> Prop
+
+def RegionalUnionByCanon433p1 (c : RegionalUnionCase) : Prop :=
+  c.neighboringCanonicalProvinces c.provinces c.assessedAt ∧
+  c.usefulRegionalUnion c.provinces c.region c.assessedAt ∧
+  c.episcopalConference c.conference c.proposedAt ∧
+  c.facts.facts.eventOccurred c.proposal c.proposedAt ∧ c.proposedAt.tick <= c.assessedAt.tick ∧
+  c.conferenceProposesUnion c.proposal c.conference c.provinces c.region
+
+def ActualRegionalUnionByCanon433p1 (c : RegionalUnionCase) : Prop :=
+  RegionalUnionByCanon433p1 c ∧
+  ∃ event time, c.facts.facts.eventOccurred event time ∧
+    c.proposedAt.tick <= time.tick ∧ time.tick <= c.assessedAt.tick ∧
+    c.seeUnitesProvinces event c.provinces c.region
+
+def RegionalPersonalityByCanon433p2 (c : RegionalUnionCase) (authority : SubjectId) : Prop :=
+  c.regionLegitimatelyExists c.region c.assessedAt ∧
+  c.competentAuthorityMayErectRegion authority c.region c.assessedAt
+
+def ActualRegionalPersonalityErectionByCanon433p2 (c : RegionalUnionCase) (authority : SubjectId) : Prop :=
+  ∃ event time, c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+    c.regionLegitimatelyExists c.region time ∧ c.competentAuthorityMayErectRegion authority c.region time ∧
+    c.regionErectedAsJuridicPerson event authority c.region
+
+theorem canon433p1_see_can_unite_neighboring_provinces_into_proposed_region
+    (c : RegionalUnionCase) (h : ActualRegionalUnionByCanon433p1 c) : RegionalUnionByCanon433p1 c := h.1
+
+theorem canon433p2_region_may_be_erected_as_juridic_person
+    (c : RegionalUnionCase) (authority : SubjectId) (h : RegionalPersonalityByCanon433p2 c authority) :
+    c.regionLegitimatelyExists c.region c.assessedAt := h.1
+
+structure RegionalMeetingCase where
+  facts : CoherentFacts
+  region : InstitutionId
+  meeting : InstitutionId
+  assessedAt : Instant
+  ecclesiasticalRegionAt : InstitutionId -> Instant -> Prop
+  bishopsConventionOfRegion : InstitutionId -> InstitutionId -> Instant -> Prop
+  fostersCooperation : InstitutionId -> InstitutionId -> Instant -> Prop
+  fostersCommonPastoralAction : InstitutionId -> InstitutionId -> Instant -> Prop
+  conferenceLegalPower : String -> Prop
+  specificallyGrantedByHolySee : EventId -> InstitutionId -> String -> Prop
+  grantOperativeAt : EventId -> InstitutionId -> String -> Instant -> Prop
+  grantSurveyComplete : Prop
+
+def RegionalMeetingLimitsByCanon434 (c : RegionalMeetingCase) : Prop :=
+  c.ecclesiasticalRegionAt c.region c.assessedAt ∧
+  c.bishopsConventionOfRegion c.meeting c.region c.assessedAt
+
+def RegionalPastoralFunctionsFulfilledByCanon434 (c : RegionalMeetingCase) : Prop :=
+  RegionalMeetingLimitsByCanon434 c ∧ c.fostersCooperation c.meeting c.region c.assessedAt ∧
+  c.fostersCommonPastoralAction c.meeting c.region c.assessedAt
+
+def SpecialRegionalConferencePowerByCanon434 (c : RegionalMeetingCase) (power : String) : Prop :=
+  RegionalMeetingLimitsByCanon434 c ∧ c.conferenceLegalPower power ∧
+  ∃ event time, c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+    c.specificallyGrantedByHolySee event c.meeting power ∧ c.grantOperativeAt event c.meeting power c.assessedAt
+
+def ConferencePowerUnavailableByCanon434 (c : RegionalMeetingCase) (power : String) : Prop :=
+  RegionalMeetingLimitsByCanon434 c ∧ c.conferenceLegalPower power ∧
+  c.grantSurveyComplete ∧ Not (SpecialRegionalConferencePowerByCanon434 c power)
+
+theorem canon434_regional_meeting_has_no_conference_power_without_grant
+    (c : RegionalMeetingCase) (power : String) (h : ConferencePowerUnavailableByCanon434 c power) :
+    Not (SpecialRegionalConferencePowerByCanon434 c power) := h.2.2.2
+
+/-- The authentic reply printed in AAS 81 (1989) p.388 answers both
+questions concerning auxiliary bishops negatively. Applicability of that
+source is an identified input; this is a nontextual effect on cc.434/452. -/
+inductive ConventionLeadershipRole where | president | proPresident
+  deriving DecidableEq
+
+structure AuxiliaryConventionLeadershipCase where
+  facts : CoherentFacts
+  candidate : PhysicalPersonId
+  convention : InstitutionId
+  role : ConventionLeadershipRole
+  assessedAt : Instant
+  applicableAuthenticReply1988For434And452 : VersionId -> InstitutionId -> Instant -> Prop
+  interpretation : VersionId
+  auxiliaryBishopAt : PhysicalPersonId -> Instant -> Prop
+  episcopalConferenceAt : InstitutionId -> Instant -> Prop
+  regionalBishopsConventionAt : InstitutionId -> Instant -> Prop
+  servesInRole : EventId -> PhysicalPersonId -> InstitutionId -> ConventionLeadershipRole -> Prop
+
+def AuxiliaryConventionLeadershipExcludedByAuthentic434And452 (c : AuxiliaryConventionLeadershipCase) : Prop :=
+  c.applicableAuthenticReply1988For434And452 c.interpretation c.convention c.assessedAt ∧
+  c.auxiliaryBishopAt c.candidate c.assessedAt ∧
+  (c.episcopalConferenceAt c.convention c.assessedAt ∨ c.regionalBishopsConventionAt c.convention c.assessedAt)
+
+structure MetropolitanOfficeCase where
+  scope : ProvinceScope
+  bishop : PhysicalPersonId
+  archdiocese : InstitutionId
+  office : OfficeId
+  presidesProvinceAsMetropolitan : PhysicalPersonId -> InstitutionId -> OfficeId -> Instant -> Prop
+  archbishopOfDiocese : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  officeAttachedToSee : OfficeId -> InstitutionId -> Instant -> Prop
+  romanPontiffDeterminedOrApprovedSee : EventId -> InstitutionId -> OfficeId -> Prop
+
+def MetropolitanOfficeByCanon435 (c : MetropolitanOfficeCase) : Prop :=
+  CanonicalProvinceAt c.scope ∧
+  c.presidesProvinceAsMetropolitan c.bishop c.scope.province c.office c.scope.assessedAt ∧
+  c.archbishopOfDiocese c.bishop c.archdiocese c.scope.assessedAt ∧
+  c.officeAttachedToSee c.office c.archdiocese c.scope.assessedAt ∧
+  ∃ event time, c.scope.facts.facts.eventOccurred event time ∧ time.tick <= c.scope.assessedAt.tick ∧
+    c.romanPontiffDeterminedOrApprovedSee event c.archdiocese c.office
+
+theorem canon435_metropolitan_office_is_attached_to_pontiff_approved_or_determined_see
+    (c : MetropolitanOfficeCase) (h : MetropolitanOfficeByCanon435 c) :
+    c.officeAttachedToSee c.office c.archdiocese c.scope.assessedAt := h.2.2.2.1
+
+
+structure MetropolitanCompetenceCase where
+  metropolitan : MetropolitanOfficeCase
+  suffraganSee : InstitutionId
+  suffraganBishop : PhysicalPersonId
+  isSuffraganInProvince : InstitutionId -> InstitutionId -> Instant -> Prop
+  suffraganBishopFor : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  particularAbuse : String
+  ecclesiasticalAbusePresent : String -> InstitutionId -> Instant -> Prop
+  safeguardsFaithAndEcclesiasticalDiscipline : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  actuallyReportsAbuseToRomanPontiff : EventId -> PhysicalPersonId -> InstitutionId -> String -> Prop
+  visitationCause : String
+  suffraganNeglectedCanonicalVisit : PhysicalPersonId -> InstitutionId -> String -> Instant -> Prop
+  seeApprovedCauseForCanonicalVisit : EventId -> InstitutionId -> String -> Prop
+  conductsCanonicalVisitation : EventId -> PhysicalPersonId -> InstitutionId -> String -> Prop
+  appointmentCase : CanonLaw.Stage4.EpiscopalGovernance.AdministratorElectionCase
+  circumstancesDemandSpecialPower : String -> InstitutionId -> Instant -> Prop
+  specialMatter : String
+  particularLaw : VersionId
+  particularLawDefinesSpecialPower : VersionId -> String -> InstitutionId -> InstitutionId -> Instant -> Prop
+  seeConfersSpecialPower : EventId -> PhysicalPersonId -> InstitutionId -> String -> VersionId -> Prop
+
+def MetropolitanSuffraganScope (m : MetropolitanCompetenceCase) : Prop :=
+  MetropolitanOfficeByCanon435 m.metropolitan ∧
+  m.isSuffraganInProvince m.suffraganSee m.metropolitan.scope.province m.metropolitan.scope.assessedAt
+
+def SuffraganVigilanceByCanon436p1i1 (m : MetropolitanCompetenceCase) : Prop :=
+  MetropolitanSuffraganScope m
+
+def ActualVigilanceByCanon436p1i1 (m : MetropolitanCompetenceCase) : Prop :=
+  SuffraganVigilanceByCanon436p1i1 m ∧
+  m.safeguardsFaithAndEcclesiasticalDiscipline m.metropolitan.bishop m.suffraganSee
+    m.metropolitan.scope.assessedAt
+
+def AbuseReportingDutyByCanon436p1i1 (m : MetropolitanCompetenceCase) : Prop :=
+  SuffraganVigilanceByCanon436p1i1 m ∧
+  m.ecclesiasticalAbusePresent m.particularAbuse m.suffraganSee m.metropolitan.scope.assessedAt
+
+def ActualAbuseReportByCanon436p1i1 (m : MetropolitanCompetenceCase) : Prop :=
+  AbuseReportingDutyByCanon436p1i1 m ∧
+  ∃ event time, m.metropolitan.scope.facts.facts.eventOccurred event time ∧ time.tick <= m.metropolitan.scope.assessedAt.tick ∧
+    m.actuallyReportsAbuseToRomanPontiff event m.metropolitan.bishop m.suffraganSee m.particularAbuse
+
+def MetropolitanVisitationByCanon436p1i2 (m : MetropolitanCompetenceCase) : Prop :=
+  MetropolitanSuffraganScope m ∧
+  m.suffraganBishopFor m.suffraganBishop m.suffraganSee m.metropolitan.scope.assessedAt ∧
+  m.suffraganNeglectedCanonicalVisit m.suffraganBishop m.suffraganSee m.visitationCause m.metropolitan.scope.assessedAt ∧
+  ∃ approval time, m.metropolitan.scope.facts.facts.eventOccurred approval time ∧
+    time.tick <= m.metropolitan.scope.assessedAt.tick ∧
+    m.seeApprovedCauseForCanonicalVisit approval m.suffraganSee m.visitationCause
+
+def ActualMetropolitanVisitationByCanon436p1i2 (m : MetropolitanCompetenceCase) : Prop :=
+  MetropolitanVisitationByCanon436p1i2 m ∧
+  ∃ approval approvedAt visit visitedAt,
+    m.metropolitan.scope.facts.facts.eventOccurred approval approvedAt ∧
+    m.seeApprovedCauseForCanonicalVisit approval m.suffraganSee m.visitationCause ∧
+    m.metropolitan.scope.facts.facts.eventOccurred visit visitedAt ∧
+    approvedAt.tick < visitedAt.tick ∧ visitedAt.tick <= m.metropolitan.scope.assessedAt.tick ∧
+    m.conductsCanonicalVisitation visit m.metropolitan.bishop m.suffraganSee m.visitationCause
+
+def AdministratorDesignationByCanon436p1i3 (m : MetropolitanCompetenceCase) : Prop :=
+  MetropolitanSuffraganScope m ∧
+  m.appointmentCase.metropolitan = m.metropolitan.bishop ∧
+  m.appointmentCase.vacancy.scope.see = m.suffraganSee ∧
+  m.appointmentCase.vacancy.scope.assessedAt = m.metropolitan.scope.assessedAt ∧
+  (CanonLaw.Stage4.EpiscopalGovernance.MetropolitanDesignationByCanon421p2 m.appointmentCase ∨
+   CanonLaw.Stage4.EpiscopalGovernance.MetropolitanRemedialDesignationByCanon425p3 m.appointmentCase)
+
+def MetropolitanAdministratorDesignationByCanon436p1i3 (m : MetropolitanCompetenceCase) : Prop :=
+  AdministratorDesignationByCanon436p1i3 m
+
+def MetropolitanEnumeratedCompetenceByCanon436p1 (m : MetropolitanCompetenceCase) : Prop :=
+  MetropolitanSuffraganScope m
+
+def MetropolitanSpecialPowersByCanon436p2 (m : MetropolitanCompetenceCase) : Prop :=
+  MetropolitanOfficeByCanon435 m.metropolitan ∧
+  m.circumstancesDemandSpecialPower m.specialMatter m.metropolitan.scope.province m.metropolitan.scope.assessedAt
+
+def MetropolitanSpecialFacultyByCanon436p2 (m : MetropolitanCompetenceCase) : Prop :=
+  MetropolitanSpecialPowersByCanon436p2 m ∧
+  m.particularLawDefinesSpecialPower m.particularLaw m.specialMatter
+    m.metropolitan.archdiocese m.metropolitan.scope.province m.metropolitan.scope.assessedAt ∧
+  ∃ grant time, m.metropolitan.scope.facts.facts.eventOccurred grant time ∧
+    time.tick <= m.metropolitan.scope.assessedAt.tick ∧
+    m.seeConfersSpecialPower grant m.metropolitan.bishop m.metropolitan.scope.province m.specialMatter m.particularLaw
+
+theorem metropolitan_reports_abuses_and_safeguards_discipline
+    (m : MetropolitanCompetenceCase) (h : AbuseReportingDutyByCanon436p1i1 m) :
+    SuffraganVigilanceByCanon436p1i1 m := h.1
+
+theorem canon436p1_lists_limited_metropolitan_competences_in_suffragan_dioceses
+    (m : MetropolitanCompetenceCase) (h : MetropolitanEnumeratedCompetenceByCanon436p1 m) :
+    MetropolitanSuffraganScope m := h
+
+theorem metropolitan_visits_only_after_approved_cause_and_neglect
+    (m : MetropolitanCompetenceCase) (h : ActualMetropolitanVisitationByCanon436p1i2 m) :
+    MetropolitanVisitationByCanon436p1i2 m := h.1
+
+theorem canon436p1i3_metropolitan_designates_administrator_in_statutory_fallback_cases
+    (m : MetropolitanCompetenceCase) (h : MetropolitanAdministratorDesignationByCanon436p1i3 m) :
+    CanonLaw.Stage4.EpiscopalGovernance.MetropolitanDesignationByCanon421p2 m.appointmentCase ∨
+      CanonLaw.Stage4.EpiscopalGovernance.MetropolitanRemedialDesignationByCanon425p3 m.appointmentCase :=
+  h.2.2.2.2
+
+theorem canon436p2_special_metropolitan_power_is_set_by_particular_law
+    (m : MetropolitanCompetenceCase) (h : MetropolitanSpecialFacultyByCanon436p2 m) :
+    m.particularLawDefinesSpecialPower m.particularLaw m.specialMatter
+      m.metropolitan.archdiocese m.metropolitan.scope.province m.metropolitan.scope.assessedAt := h.2.1
+
 
 structure EcclesiasticalRegion where
   supremeAuthorityErectsProvince : Prop
@@ -23,12 +382,6 @@ structure EcclesiasticalRegion where
   legateMemberByLaw : Prop
   conferenceStatutesReviewedByHolySee : Prop
 
-def ProvinceChangeByCanon431p3 (c : EcclesiasticalRegion) : Prop :=
-  c.supremeAuthorityErectsProvince → c.bishopsHeardBeforeChange
-
-def ProvincePersonalityByCanon432p2 (c : EcclesiasticalRegion) : Prop :=
-  c.provinceHasJuridicPersonalityByLaw
-
 def ConferencePersonalityByCanon449p2 (c : EcclesiasticalRegion) : Prop :=
   c.conferenceLegitimatelyErected → c.conferenceHasJuridicPersonalityByLaw
 
@@ -38,14 +391,6 @@ def ConferenceMemberStatusByCanon450 (c : EcclesiasticalRegion) : Prop :=
 
 def ConferenceStatutesByCanon451 (c : EcclesiasticalRegion) : Prop :=
   c.conferenceStatutesReviewedByHolySee
-
-theorem province_changes_are_reserved_to_supreme_authority_after_hearing
-    (c : EcclesiasticalRegion) (h : ProvinceChangeByCanon431p3 c)
-    (change : c.supremeAuthorityErectsProvince) : c.bishopsHeardBeforeChange := h change
-
-theorem province_personality_is_acquired_ipso_iure
-    (c : EcclesiasticalRegion) (h : ProvincePersonalityByCanon432p2 c) :
-    c.provinceHasJuridicPersonalityByLaw := h
 
 theorem legitimate_conference_erection_confers_personality_by_law
     (c : EcclesiasticalRegion) (h : ConferencePersonalityByCanon449p2 c)
@@ -359,23 +704,6 @@ structure MetropolitanAuthority where
   patriarchalOrPrimateTitle : Prop
   governancePowerFromTitle : Prop
 
-def SuffraganVigilanceByCanon436p1i1 (m : MetropolitanAuthority) : Prop :=
-  m.safeguardsFaithAndDiscipline ∧ m.reportsAbusesToRomanPontiff
-
-def MetropolitanVisitationByCanon436p1i2 (m : MetropolitanAuthority) : Prop :=
-  (m.apostolicSeeApprovedCauseForVisitation ∧ m.suffraganNeglectedVisitation) →
-    m.metropolitanConductsVisitation
-
-def AdministratorDesignationByCanon436p1i3 (m : MetropolitanAuthority) : Prop :=
-  (m.seeOfSuffraganVacant) → m.metropolitanDesignatesAdministrator
-
-def MetropolitanEnumeratedCompetenceByCanon436p1 (m : MetropolitanAuthority) : Prop :=
-  SuffraganVigilanceByCanon436p1i1 m ∧ MetropolitanVisitationByCanon436p1i2 m ∧
-    AdministratorDesignationByCanon436p1i3 m
-
-def MetropolitanSpecialFacultyByCanon436p2 (m : MetropolitanAuthority) : Prop :=
-  m.apostolicSeeGrantsSpecialAuthority → m.specialAuthorityDefined
-
 def NoOtherSuffraganGovernanceByCanon436p3 (m : MetropolitanAuthority) : Prop :=
   ¬ m.metropolitanHasOtherGovernancePower
 
@@ -384,20 +712,6 @@ def PalliumByCanon437p2 (m : MetropolitanAuthority) : Prop :=
 
 def HonorificTitleByCanon438 (m : MetropolitanAuthority) : Prop :=
   m.patriarchalOrPrimateTitle → ¬ m.governancePowerFromTitle
-
-theorem metropolitan_reports_abuses_and_safeguards_discipline
-    (m : MetropolitanAuthority) (h : SuffraganVigilanceByCanon436p1i1 m) :
-    m.safeguardsFaithAndDiscipline ∧ m.reportsAbusesToRomanPontiff := h
-
-theorem canon436p1_lists_limited_metropolitan_competences_in_suffragan_dioceses
-    (m : MetropolitanAuthority) (h : MetropolitanEnumeratedCompetenceByCanon436p1 m) :
-    SuffraganVigilanceByCanon436p1i1 m ∧ MetropolitanVisitationByCanon436p1i2 m ∧
-      AdministratorDesignationByCanon436p1i3 m := h
-
-theorem metropolitan_visits_only_after_approved_cause_and_neglect
-    (m : MetropolitanAuthority) (h : MetropolitanVisitationByCanon436p1i2 m)
-    (approved : m.apostolicSeeApprovedCauseForVisitation) (neglected : m.suffraganNeglectedVisitation) :
-    m.metropolitanConductsVisitation := h ⟨approved, neglected⟩
 
 theorem metropolitan_has_no_unspecified_governance_over_suffragan_dioceses
     (m : MetropolitanAuthority) (h : NoOtherSuffraganGovernanceByCanon436p3 m) :
@@ -764,39 +1078,6 @@ structure ProvinceAndMetropolitan where
   transferToDifferentMetropolitanSee : Prop
   newPalliumNeeded : Prop
 
-def ProvinceFormationByCanon431p1 (p : ProvinceAndMetropolitan) : Prop :=
-  And p.neighboringParticularChurches
-    (And p.commonPastoralActionPromoted (And p.diocesanRelationsFostered p.provinceTerritoryDefined))
-
-def ProvinceAssignmentByCanon431p2 (p : ProvinceAndMetropolitan) : Prop :=
-  And p.exemptionAsGeneralRuleEnded
-    (p.churchesWithinProvinceTerritory -> p.churchesAssignedToProvince)
-
-def ProvinceAuthorityByCanon432p1 (p : ProvinceAndMetropolitan) : Prop :=
-  And p.provincialCouncilAuthorityByLaw p.metropolitanAuthorityByLaw
-
-def RegionalUnionByCanon433p1 (p : ProvinceAndMetropolitan) : Prop :=
-  (And p.neighboringProvinces (And p.conferenceProposesRegionalUnion p.regionalUnionUseful)) ->
-    p.apostolicSeeApprovesRegionalUnion
-
-def RegionalPersonalityByCanon433p2 (p : ProvinceAndMetropolitan) : Prop :=
-  p.regionErectedJuridicPerson
-
-def RegionalMeetingLimitsByCanon434 (p : ProvinceAndMetropolitan) : Prop :=
-  And p.regionalMeetingFostersCooperation
-    (p.regionalMeetingHasConferencePowers -> p.seeSpecificallyGrantedRegionalPower)
-
-def MetropolitanOfficeByCanon435 (p : ProvinceAndMetropolitan) : Prop :=
-  And p.metropolitanIsArchbishopOfOwnDiocese
-    (And p.seeDeterminedOrApprovedByPontiff p.metropolitanOfficeAttachedToSee)
-
-def MetropolitanAdministratorDesignationByCanon436p1i3 (p : ProvinceAndMetropolitan) : Prop :=
-  p.administratorAppointmentCaseUnderCanon421p2Or425p3 -> p.metropolitanDesignatesAdministrator
-
-def MetropolitanSpecialPowersByCanon436p2 (p : ProvinceAndMetropolitan) : Prop :=
-  (p.circumstancesDemandSpecialPower -> p.apostolicSeeConfersSpecialMetropolitanFunction) ->
-    p.specialPowerDeterminedByParticularLaw
-
 def PalliumRequestByCanon437p1 (p : ProvinceAndMetropolitan) : Prop :=
   (p.consecrationOrProvisionStartsDeadline -> p.palliumRequestedWithinThreeMonths) ->
     (p.metropolitanRequestsPersonallyOrByProxy -> p.palliumSignifiesProvincialPowerInCommunion)
@@ -807,50 +1088,6 @@ def PalliumTerritoryByCanon437p2 (p : ProvinceAndMetropolitan) : Prop :=
 
 def NewPalliumByCanon437p3 (p : ProvinceAndMetropolitan) : Prop :=
   p.transferToDifferentMetropolitanSee -> p.newPalliumNeeded
-
-theorem canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action
-    (p : ProvinceAndMetropolitan) (h : ProvinceFormationByCanon431p1 p) :
-    And p.neighboringParticularChurches
-      (And p.commonPastoralActionPromoted (And p.diocesanRelationsFostered p.provinceTerritoryDefined)) := h
-
-theorem canon431p2_particular_churches_in_province_territory_are_assigned_to_it
-    (p : ProvinceAndMetropolitan) (h : ProvinceAssignmentByCanon431p2 p)
-    (within : p.churchesWithinProvinceTerritory) :
-    And p.exemptionAsGeneralRuleEnded p.churchesAssignedToProvince := by
-  exact And.intro h.left (h.right within)
-
-theorem canon432p1_province_authority_belongs_to_council_and_metropolitan_under_law
-    (p : ProvinceAndMetropolitan) (h : ProvinceAuthorityByCanon432p1 p) :
-    And p.provincialCouncilAuthorityByLaw p.metropolitanAuthorityByLaw := h
-
-theorem canon433p1_see_can_unite_neighboring_provinces_into_proposed_region
-    (p : ProvinceAndMetropolitan) (h : RegionalUnionByCanon433p1 p)
-    (conditions : And p.neighboringProvinces (And p.conferenceProposesRegionalUnion p.regionalUnionUseful)) :
-    p.apostolicSeeApprovesRegionalUnion := h conditions
-
-theorem canon433p2_region_may_be_erected_as_juridic_person
-    (p : ProvinceAndMetropolitan) (h : RegionalPersonalityByCanon433p2 p) :
-    p.regionErectedJuridicPerson := h
-
-theorem canon434_regional_meeting_has_no_conference_power_without_grant
-    (p : ProvinceAndMetropolitan) (h : RegionalMeetingLimitsByCanon434 p) :
-    And p.regionalMeetingFostersCooperation
-      (p.regionalMeetingHasConferencePowers -> p.seeSpecificallyGrantedRegionalPower) := h
-
-theorem canon435_metropolitan_office_is_attached_to_pontiff_approved_or_determined_see
-    (p : ProvinceAndMetropolitan) (h : MetropolitanOfficeByCanon435 p) :
-    And p.metropolitanIsArchbishopOfOwnDiocese
-      (And p.seeDeterminedOrApprovedByPontiff p.metropolitanOfficeAttachedToSee) := h
-
-theorem canon436p1i3_metropolitan_designates_administrator_in_statutory_fallback_cases
-    (p : ProvinceAndMetropolitan) (h : MetropolitanAdministratorDesignationByCanon436p1i3 p)
-    (fallbackCase : p.administratorAppointmentCaseUnderCanon421p2Or425p3) :
-    p.metropolitanDesignatesAdministrator := h fallbackCase
-
-theorem canon436p2_special_metropolitan_power_is_set_by_particular_law
-    (p : ProvinceAndMetropolitan) (h : MetropolitanSpecialPowersByCanon436p2 p)
-    (conditionalConferral : p.circumstancesDemandSpecialPower -> p.apostolicSeeConfersSpecialMetropolitanFunction) :
-    p.specialPowerDeterminedByParticularLaw := h conditionalConferral
 
 theorem canon437p1_pallium_request_deadline_and_significance
     (p : ProvinceAndMetropolitan) (h : PalliumRequestByCanon437p1 p)

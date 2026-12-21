@@ -610,16 +610,99 @@ def AlienationByCanon638p3 (g : ReligiousGovernanceNorms) : Prop :=
 def DiocesanConsentByCanon638p4 (g : ReligiousGovernanceNorms) : Prop :=
   g.diocesanInstituteOrCanon615HouseNeedsWrittenOrdinaryConsent
 
-def InstituteDebtByCanon639 (g : ReligiousGovernanceNorms) : Prop :=
-  (g.juridicPersonContractsAuthorizedDebt → g.juridicPersonAnswersForAuthorizedDebt) ∧
-    (g.memberContractsOwnGoodsWithPermission → g.memberPersonallyAnswersOwnDebt) ∧
-    (g.memberActsInstituteBusinessBySuperiorMandate → g.instituteAnswersForMandatedBusiness) ∧
-    (g.memberContractsWithoutAnySuperiorLicense → g.memberPersonallyAnswersUnauthorizedDebt) ∧
-    (g.instituteGoodsEnrichedByTransaction → g.instituteActionForEnrichmentAvailable) ∧
-    (g.superiorPermitsDebt → g.customaryRevenueCoversInterestAndPrincipal)
+/-- The juridic person that actually contracts the identified obligation
+answers for it, whether or not a superior's permission was granted. -/
+structure JuridicDebtCaseByCanon639p1 where
+  facts : CanonLaw.Ontology.CoherentFacts
+  debtor : CanonLaw.Ontology.JuridicPersonId
+  obligation : String
+  contract : CanonLaw.Ontology.EventId
+  contractedAt : CanonLaw.Ontology.Instant
+  assessedAt : CanonLaw.Ontology.Instant
+  juridicPersonAt : CanonLaw.Ontology.JuridicPersonId -> CanonLaw.Ontology.Instant -> Prop
+  contractsOwnDebtOrObligation : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.JuridicPersonId -> String -> Prop
+  superiorLicenseForContract : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.JuridicPersonId -> Prop
 
-def InstituteAlmsgivingByCanon640 (g : ReligiousGovernanceNorms) : Prop :=
-  g.instituteGivesCollectiveWitnessOfCharityAndPoverty ∧ g.instituteContributesToChurchAndPoorAccordingToMeans
+def JuridicDebtLiabilityByCanon639p1 (c : JuridicDebtCaseByCanon639p1) : Prop :=
+  c.juridicPersonAt c.debtor c.contractedAt ∧
+  c.facts.facts.eventOccurred c.contract c.contractedAt ∧
+  c.contractedAt.tick <= c.assessedAt.tick ∧
+  c.contractsOwnDebtOrObligation c.contract c.debtor c.obligation
+
+/-- The right to institute an action against the actual beneficiary of
+the contract is distinct from either the contracting party's liability or
+the result of litigation. Claimant standing is a scoped procedural input. -/
+structure EnrichmentActionCaseByCanon639p4 where
+  facts : CanonLaw.Ontology.CoherentFacts
+  claimant : CanonLaw.Ontology.SubjectId
+  beneficiary : CanonLaw.Ontology.SubjectId
+  contract : CanonLaw.Ontology.EventId
+  contractedAt : CanonLaw.Ontology.Instant
+  assessedAt : CanonLaw.Ontology.Instant
+  benefit : String
+  enteredContract : CanonLaw.Ontology.EventId -> Prop
+  benefitFromContract : CanonLaw.Ontology.EventId -> String -> CanonLaw.Ontology.SubjectId -> Prop
+  claimantHasStandingForAction : CanonLaw.Ontology.SubjectId -> CanonLaw.Ontology.EventId -> CanonLaw.Ontology.SubjectId -> CanonLaw.Ontology.Instant -> Prop
+  actionInstitutedAgainst : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.SubjectId -> CanonLaw.Ontology.SubjectId -> CanonLaw.Ontology.EventId -> Prop
+
+def EnrichmentActionAvailableByCanon639p4 (c : EnrichmentActionCaseByCanon639p4) : Prop :=
+  c.facts.facts.eventOccurred c.contract c.contractedAt ∧
+  c.contractedAt.tick <= c.assessedAt.tick ∧
+  c.enteredContract c.contract ∧ c.benefitFromContract c.contract c.benefit c.beneficiary ∧
+  c.claimantHasStandingForAction c.claimant c.contract c.beneficiary c.assessedAt
+
+def ActualEnrichmentActionByCanon639p4 (c : EnrichmentActionCaseByCanon639p4) : Prop :=
+  Exists fun event => Exists fun time =>
+    c.facts.facts.eventOccurred event time ∧ c.contractedAt.tick <= time.tick ∧
+    time.tick <= c.assessedAt.tick ∧
+    c.actionInstitutedAgainst event c.claimant c.beneficiary c.contract
+
+/-- The separate clauses on member contracts and permission to assume
+debt retain their existing shared projection until their own review. -/
+def InstituteDebtByCanon639 (g : ReligiousGovernanceNorms) : Prop :=
+  (g.memberContractsOwnGoodsWithPermission -> g.memberPersonallyAnswersOwnDebt) ∧
+    (g.memberActsInstituteBusinessBySuperiorMandate -> g.instituteAnswersForMandatedBusiness) ∧
+    (g.memberContractsWithoutAnySuperiorLicense -> g.memberPersonallyAnswersUnauthorizedDebt) ∧
+    (g.superiorPermitsDebt -> g.customaryRevenueCoversInterestAndPrincipal)
+
+structure InstituteCharityCaseByCanon640 where
+  facts : CanonLaw.Ontology.CoherentFacts
+  institute : CanonLaw.Ontology.JuridicPersonId
+  locality : CanonLaw.Ontology.TerritoryId
+  assessedAt : CanonLaw.Ontology.Instant
+  religiousInstituteAt : CanonLaw.Ontology.JuridicPersonId -> CanonLaw.Ontology.Instant -> Prop
+  localConditionsConsidered : CanonLaw.Ontology.JuridicPersonId -> CanonLaw.Ontology.TerritoryId -> CanonLaw.Ontology.Instant -> Prop
+  strivesForCollectiveCharityAndPoverty : CanonLaw.Ontology.JuridicPersonId -> CanonLaw.Ontology.TerritoryId -> CanonLaw.Ontology.Instant -> Prop
+  goods : String
+  amount : Nat
+  ownsGoodsAt : CanonLaw.Ontology.JuridicPersonId -> String -> CanonLaw.Ontology.Instant -> Prop
+  contributionAccordingToMeans : CanonLaw.Ontology.JuridicPersonId -> String -> Nat -> CanonLaw.Ontology.Instant -> Prop
+  actualContributionForChurchNeeds : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.JuridicPersonId -> String -> Nat -> Prop
+  actualContributionForPoorSupport : CanonLaw.Ontology.EventId -> CanonLaw.Ontology.JuridicPersonId -> String -> Nat -> Prop
+
+def InstituteAlmsgivingByCanon640 (c : InstituteCharityCaseByCanon640) : Prop :=
+  c.religiousInstituteAt c.institute c.assessedAt
+
+def ActualCollectiveWitnessEffortByCanon640 (c : InstituteCharityCaseByCanon640) : Prop :=
+  InstituteAlmsgivingByCanon640 c ∧
+  c.localConditionsConsidered c.institute c.locality c.assessedAt ∧
+  c.strivesForCollectiveCharityAndPoverty c.institute c.locality c.assessedAt
+
+def AppropriateOwnGoodsContributionByCanon640 (c : InstituteCharityCaseByCanon640) : Prop :=
+  InstituteAlmsgivingByCanon640 c ∧ c.ownsGoodsAt c.institute c.goods c.assessedAt ∧
+  0 < c.amount ∧ c.contributionAccordingToMeans c.institute c.goods c.amount c.assessedAt
+
+def ActualContributionToChurchByCanon640 (c : InstituteCharityCaseByCanon640) : Prop :=
+  AppropriateOwnGoodsContributionByCanon640 c ∧
+  Exists fun event => Exists fun time =>
+    c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+    c.actualContributionForChurchNeeds event c.institute c.goods c.amount
+
+def ActualContributionToPoorByCanon640 (c : InstituteCharityCaseByCanon640) : Prop :=
+  AppropriateOwnGoodsContributionByCanon640 c ∧
+  Exists fun event => Exists fun time =>
+    c.facts.facts.eventOccurred event time ∧ time.tick <= c.assessedAt.tick ∧
+    c.actualContributionForPoorSupport event c.institute c.goods c.amount
 
 theorem canon618_superior_power_is_received_as_service_and_respects_person
     (g : ReligiousGovernanceNorms) (h : SuperiorServiceByCanon618 g) :
@@ -752,16 +835,24 @@ theorem canon638p4_written_ordinary_consent_required_for_reserved_houses
 
 theorem canon639_debt_liability_follows_juridic_personal_and_transactional_capacity
     (g : ReligiousGovernanceNorms) (h : InstituteDebtByCanon639 g) :
-    (g.juridicPersonContractsAuthorizedDebt → g.juridicPersonAnswersForAuthorizedDebt) ∧
-      (g.memberContractsOwnGoodsWithPermission → g.memberPersonallyAnswersOwnDebt) ∧
-      (g.memberActsInstituteBusinessBySuperiorMandate → g.instituteAnswersForMandatedBusiness) ∧
-      (g.memberContractsWithoutAnySuperiorLicense → g.memberPersonallyAnswersUnauthorizedDebt) ∧
-      (g.instituteGoodsEnrichedByTransaction → g.instituteActionForEnrichmentAvailable) ∧
-      (g.superiorPermitsDebt → g.customaryRevenueCoversInterestAndPrincipal) := h
+    (g.memberContractsOwnGoodsWithPermission -> g.memberPersonallyAnswersOwnDebt) ∧
+      (g.memberActsInstituteBusinessBySuperiorMandate -> g.instituteAnswersForMandatedBusiness) ∧
+      (g.memberContractsWithoutAnySuperiorLicense -> g.memberPersonallyAnswersUnauthorizedDebt) ∧
+      (g.superiorPermitsDebt -> g.customaryRevenueCoversInterestAndPrincipal) := h
+
+theorem juridic_person_answers_for_own_contracted_debt_by_canon639p1
+    (c : JuridicDebtCaseByCanon639p1) (h : JuridicDebtLiabilityByCanon639p1 c) :
+    c.contractsOwnDebtOrObligation c.contract c.debtor c.obligation := h.2.2.2
+
+theorem action_available_against_contract_beneficiary_by_canon639p4
+    (c : EnrichmentActionCaseByCanon639p4) (h : EnrichmentActionAvailableByCanon639p4 c) :
+    c.benefitFromContract c.contract c.benefit c.beneficiary := h.2.2.2.1
 
 theorem canon640_institute_contributes_to_church_and_poor_according_to_means
-    (g : ReligiousGovernanceNorms) (h : InstituteAlmsgivingByCanon640 g) :
-    g.instituteGivesCollectiveWitnessOfCharityAndPoverty ∧ g.instituteContributesToChurchAndPoorAccordingToMeans := h
+    (c : InstituteCharityCaseByCanon640) (h : AppropriateOwnGoodsContributionByCanon640 c) :
+    c.ownsGoodsAt c.institute c.goods c.assessedAt ∧
+    c.contributionAccordingToMeans c.institute c.goods c.amount c.assessedAt :=
+  ⟨h.2.1, h.2.2.2⟩
 
 def SuperiorProvisionByCanon625 (g : InstituteGovernanceProcedure) : Prop :=
   g.superiorAppointedAccordingToConstitutions
