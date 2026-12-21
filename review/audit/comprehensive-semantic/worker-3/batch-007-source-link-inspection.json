@@ -1,0 +1,528 @@
+{
+  "worker": 3,
+  "batch": 7,
+  "checked": 50,
+  "rows": [
+    {
+      "stable_id": "CIC:1358:p2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "3c88222a2b20544e2dfa562f9221f4158b55eb2d3992d78b3c60a6df3a087eed",
+      "retained_latin_hash": "3c88222a2b20544e2dfa562f9221f4158b55eb2d3992d78b3c60a6df3a087eed",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 8,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1358:p2@CIC:1358:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "3c88222a2b20544e2dfa562f9221f4158b55eb2d3992d78b3c60a6df3a087eed",
+      "retained_latin_hash": "3c88222a2b20544e2dfa562f9221f4158b55eb2d3992d78b3c60a6df3a087eed",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "534f382bb20208f25962302de64d195b11b3273b12fca0fcdd0f25bf6a837b0a",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 7,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1359:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "be6dc9443a975cfbaff094092382ee96cc8a9747cc573fcd2b217120e2182a93",
+      "retained_latin_hash": "be6dc9443a975cfbaff094092382ee96cc8a9747cc573fcd2b217120e2182a93",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 10,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1359:main@CIC:1359:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "4789c15b86bbc7ccdd329ea99bd170733b743147d5b070c00681bed39a2e5d27",
+      "retained_latin_hash": "4789c15b86bbc7ccdd329ea99bd170733b743147d5b070c00681bed39a2e5d27",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "1a3689b66f1ffdba665c3e124270bc2609c926ab3f2620c35e7e73303fb9abc0",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 10,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1360:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "25005126de247303cc1304a8b4ef2fcefee5bd910de875c1def61bbaca63affe",
+      "retained_latin_hash": "25005126de247303cc1304a8b4ef2fcefee5bd910de875c1def61bbaca63affe",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 7,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1360:main@CIC:1360:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "aafebb9cd3c96de45cd139242de7cc7a71999f3074985b5a3b68213abe67a731",
+      "retained_latin_hash": "aafebb9cd3c96de45cd139242de7cc7a71999f3074985b5a3b68213abe67a731",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "7a572f95f94f7fd61cbb1458fb312d8a142ac64e8f5b9aea9ef17303ec01f5ec",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 11,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1361:p1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "e0d61391188c75c154153d4d4a6157daea1734e778e362064d38ee5d96884ba7",
+      "retained_latin_hash": "e0d61391188c75c154153d4d4a6157daea1734e778e362064d38ee5d96884ba7",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 8,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1361:p1@CIC:1361:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "e0d61391188c75c154153d4d4a6157daea1734e778e362064d38ee5d96884ba7",
+      "retained_latin_hash": "e0d61391188c75c154153d4d4a6157daea1734e778e362064d38ee5d96884ba7",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "7333ba571895a027917815c7ceb0a6a2157e260f584e696edd2d7fda633c6bb3",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1361:p2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "1ef1dbaebe043fa38b680a14be9c53eab321116117cacbeaa52da20dbc130a64",
+      "retained_latin_hash": "1ef1dbaebe043fa38b680a14be9c53eab321116117cacbeaa52da20dbc130a64",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 11,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1361:p2@CIC:1361:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "1ef1dbaebe043fa38b680a14be9c53eab321116117cacbeaa52da20dbc130a64",
+      "retained_latin_hash": "1ef1dbaebe043fa38b680a14be9c53eab321116117cacbeaa52da20dbc130a64",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "b6ea79d3f9d7b5ccc7b2d58b7a35217c2733cc77c8e6a20792fa06949b377607",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 11,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1361:p3@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "fb86e58551c70e8776dd5e9551739ad95f5bba14c7b01a53cc51f6e149927a7f",
+      "retained_latin_hash": "fb86e58551c70e8776dd5e9551739ad95f5bba14c7b01a53cc51f6e149927a7f",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 15,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1361:p3@CIC:1361:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "cd53fca296c0591bf9596cfbc403e7bf0a30a6b694ec49c2049bab5db88d71c3",
+      "retained_latin_hash": "cd53fca296c0591bf9596cfbc403e7bf0a30a6b694ec49c2049bab5db88d71c3",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "b3b8d326ba12b05197d843d647ac57149b08c1bda96189fcc78225595a35fad4",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 15,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "5dddd70862fe2f43f12cb7e9fa1b32f0d752d1bfdb0c8915c77de921b0a17b5a",
+      "retained_latin_hash": "5dddd70862fe2f43f12cb7e9fa1b32f0d752d1bfdb0c8915c77de921b0a17b5a",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "4acefe439e7e1b8598e5429d68c1eedada64278be3e785c2fc313f627347cee9",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 16,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "80377064a15cd6170e210ae65d00a63f9af27320bbbc5e12d232b814d3390de0",
+      "retained_latin_hash": "80377064a15cd6170e210ae65d00a63f9af27320bbbc5e12d232b814d3390de0",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p1@CIC:1362:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "be38fddaaa00480656ea63d739ccb6723894936f350e5b8961acbe5997c0bd9c",
+      "retained_latin_hash": "be38fddaaa00480656ea63d739ccb6723894936f350e5b8961acbe5997c0bd9c",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "60da655eccd64b28dd750d76ec6d5f4b7228023d5c88efdc60c8d2310cdfaa9f",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p1i1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "62a64e0e073c45350acee6ee604b0bde1a32028ceff52337f19cb5212096049e",
+      "retained_latin_hash": "62a64e0e073c45350acee6ee604b0bde1a32028ceff52337f19cb5212096049e",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 8,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p1i1@CIC:1362:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "4b42d2d2831efb024f0238744c05a4bfeab200e07bafd705ad885a275cfde856",
+      "retained_latin_hash": "71f7fb6951e08c1545bbe8bdd3aa6fa699f321e8634f19569b3d16b59c2b0ea2",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "6a21442461a4975886c26025250f8c5ea96f74428c2070df28d87d6a1f7407c2",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p1i2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "bcb9364c312386acd366bf1f92e0bc8fe32f8a105f597b79f391470d79005b9c",
+      "retained_latin_hash": "bcb9364c312386acd366bf1f92e0bc8fe32f8a105f597b79f391470d79005b9c",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p1i2@CIC:1362:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "b1706f772942692c67b6ddf5e2f03e57ff30ea36bb57c9286cff02c3660052b2",
+      "retained_latin_hash": "b1706f772942692c67b6ddf5e2f03e57ff30ea36bb57c9286cff02c3660052b2",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "21ba1b68dbcc557261300ee93d45cab99fc84a4ab79f3de4d61d145fad59a5f4",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 14,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p1i3@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "5bd8a542288805f4a4f0a1e0743ddada432fcb27f87a1eefef233af2ba005cca",
+      "retained_latin_hash": "5bd8a542288805f4a4f0a1e0743ddada432fcb27f87a1eefef233af2ba005cca",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p1i3@CIC:1362:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "5bd8a542288805f4a4f0a1e0743ddada432fcb27f87a1eefef233af2ba005cca",
+      "retained_latin_hash": "5bd8a542288805f4a4f0a1e0743ddada432fcb27f87a1eefef233af2ba005cca",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "bdd5a8438adf28aedc68139773b95f24165b3d7e604be764664405eba5b010d5",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "bc620a0cd013c2771884078affd492980c9c3bb629cb66cffe1b4f364d81657f",
+      "retained_latin_hash": "bc620a0cd013c2771884078affd492980c9c3bb629cb66cffe1b4f364d81657f",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p2@CIC:1362:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "3b46334af314cb617122d4c03fb81ba00fd7e62df5ca852ef84314380e05152c",
+      "retained_latin_hash": "3b46334af314cb617122d4c03fb81ba00fd7e62df5ca852ef84314380e05152c",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "e3fa6fd45f3cacc1895458dccece9331a45ccb55c8eae90aacef50174263a69d",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 17,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1362:p3@CIC:1362:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "72e0ba2ca9a582e5d5752c95bd2f20816179dc01a9868dbeeddefb213bbd4f2b",
+      "retained_latin_hash": "069b02b0bb5951ea14892ecfeb62b7f1c4023d38734a2e1268c7a5a6f69a0a3e",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "889abd6e3693a3c2baf6a5b9323e955df20933380e09fd2b8a601620ba1d6bc8",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 15,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+      "retained_latin_hash": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1363:p1@CIC:1363:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+      "retained_latin_hash": "8c64b3d9db0676dfa2d6fac1ce1b93dfccdedef08c469d1e708d7dd87a7c3f34",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "035b58807505dcc7564ad612b3e01ca45c34ac7d45ce1f955c38dec6c5d736be",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 13,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1363:p2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "a75774c1c1061ae50febc811060def47e93375bd0d31e1c4b6c4cfd1717ff892",
+      "retained_latin_hash": "a75774c1c1061ae50febc811060def47e93375bd0d31e1c4b6c4cfd1717ff892",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 11,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1363:p2@CIC:1363:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "a75774c1c1061ae50febc811060def47e93375bd0d31e1c4b6c4cfd1717ff892",
+      "retained_latin_hash": "a75774c1c1061ae50febc811060def47e93375bd0d31e1c4b6c4cfd1717ff892",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "5af55a7c99642d22ad1010909c857b9c35da56418da5babc10b3f232018c1ac3",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 13,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1364:p1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "9f30be607de96111a203db9c2ecadf63a220f77d1f9655e13be29b7d34f8b629",
+      "retained_latin_hash": "9f30be607de96111a203db9c2ecadf63a220f77d1f9655e13be29b7d34f8b629",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1364:p1@CIC:1364:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "7963c2cb922a737c21afb89b669bd64f4ea959b23b4bb7aafc8c0243eeb99e57",
+      "retained_latin_hash": "7963c2cb922a737c21afb89b669bd64f4ea959b23b4bb7aafc8c0243eeb99e57",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "17882fe67eefff54e1a962bb5c3e6919e61546c35514ec5895e63d098deadb16",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 13,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1364:p2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "ce91cc4d941c8d6ba3f415b6cd967f4d548fc0ffaceb004f97b1e4e3e1678023",
+      "retained_latin_hash": "ce91cc4d941c8d6ba3f415b6cd967f4d548fc0ffaceb004f97b1e4e3e1678023",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 7,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1364:p2@CIC:1364:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "357832fe14971fe41b34029af0c455656ea09440edf47d4929bf4f1043b9513c",
+      "retained_latin_hash": "357832fe14971fe41b34029af0c455656ea09440edf47d4929bf4f1043b9513c",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "c9e0ef0c0a0d6f7debca6ff5ba2d60b0b33e91bd081edd43dc201be3d017fb81",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 7,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1365:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa",
+      "retained_latin_hash": "e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 4,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1365:main@CIC:1365:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "8a8b8a541316498321b8ebabde82a30eea1ee47ded6dc2d6f27dca5b7319d92c",
+      "retained_latin_hash": "8a8b8a541316498321b8ebabde82a30eea1ee47ded6dc2d6f27dca5b7319d92c",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "e0dddbfa8c085ff2c632bc5cecf99dc632f5f24b38443889684ba420c436d7a7",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1366:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "4ca2ea1f809b13f954930fd20c89a32679c1823564b9911d8508d1997385b352",
+      "retained_latin_hash": "4ca2ea1f809b13f954930fd20c89a32679c1823564b9911d8508d1997385b352",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 8,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1366:main@CIC:1366:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "5720b709870fcfb8c174b1d95e001df02454bfce94d86fcf6533ec80a2858ddc",
+      "retained_latin_hash": "5720b709870fcfb8c174b1d95e001df02454bfce94d86fcf6533ec80a2858ddc",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "b6dad0c93c14f40680d4827bd6f2f93c89e55d6fd35cd0730bfca9a4a0603426",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 7,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1367:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+      "retained_latin_hash": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 9,
+      "authentic_interpretation_witness": {
+        "source_id": "aas_91_1999_c1367_authentic_interpretation",
+        "source_role": "promulgated_authentic_interpretation_of_original_c1367_CIC_and_c1442_CCEO",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-91-1999-ocr.pdf",
+        "source_sha256": "b56c2b25d68d0bc8f19ee76d5f29455d4bc5a694d20e301b42fb842e633315b4",
+        "pdf_page_zero_based": 917,
+        "printed_page": 918,
+        "coordinate": "pymupdf_page_text",
+        "page_text_sha256": "477f9754dd156330c5658bbb3bdb1d1a8373cd6860495b452bd853f8340782d8",
+        "start": 1144,
+        "end": 1782,
+        "fragment_sha256": "671a7c03b34c2c8291d2671f3e5de5e0f1ea6a25cc7dd104188dc1208b70c158",
+        "decision_date": "1999-06-04",
+        "papal_confirmation_and_order_to_promulgate_date": "1999-07-03",
+        "canonical_scope": "abicere includes an act voluntarily and gravely despising the Sacred Species; the removal and retention routes independently require sacrilegious purpose",
+        "qualification": "Separate later authoritative witness. Its legal and temporal applicability to a particular case is explicitly supplied. The original AAS text and stable identity remain distinct.",
+        "law_in_force_certified": false,
+        "independent_review_pending": true,
+        "lean_model": "OriginalAbicereScopeByCanon1367",
+        "source_snapshot_verified": true
+      },
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1367:main@CIC:1367:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "4ca2ea1f809b13f954930fd20c89a32679c1823564b9911d8508d1997385b352",
+      "retained_latin_hash": "4ca2ea1f809b13f954930fd20c89a32679c1823564b9911d8508d1997385b352",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "4d00c1a39b663bcefdc7ec21bca79ee08acd608c2c93dd2809e9d070169c345a",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1368:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "af85f98b8237188ce694c4913e9106ceb74457de4756d2854b7b4cf450d37940",
+      "retained_latin_hash": "af85f98b8237188ce694c4913e9106ceb74457de4756d2854b7b4cf450d37940",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 5,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1368:main@CIC:1368:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "b6b318b77cec50b9da7ca00eb7c857f696e54643b0605c6818c0ed0ef84062b5",
+      "retained_latin_hash": "4d1ce4387c05a37ffc09cf89280a5779ad31e1804511a89312e0ba7ce6b8f6a7",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "8278de601ab8733f9b83a0f38e71b4148c8dc6ee793abe8382839a2f8b0d5c45",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1369:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "4d1ce4387c05a37ffc09cf89280a5779ad31e1804511a89312e0ba7ce6b8f6a7",
+      "retained_latin_hash": "4d1ce4387c05a37ffc09cf89280a5779ad31e1804511a89312e0ba7ce6b8f6a7",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 10,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1369:main@CIC:1369:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+      "retained_latin_hash": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "79f4fde41bd0ea902708d00bc03aacb3029bdde509123804e1e4fe32d8f0bf50",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1370:p1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "82dd687bf5b686976c7e564aa37f71cab837858d0926be51e443528d999ff61e",
+      "retained_latin_hash": "82dd687bf5b686976c7e564aa37f71cab837858d0926be51e443528d999ff61e",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 14,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1370:p1@CIC:1370:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "82dd687bf5b686976c7e564aa37f71cab837858d0926be51e443528d999ff61e",
+      "retained_latin_hash": "82dd687bf5b686976c7e564aa37f71cab837858d0926be51e443528d999ff61e",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "1dd6d4e3867ce847e495cf0de4ba192481c9325457d4094ef38579953da3653f",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1370:p2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "e3a79efd30079048851feee035da4d978577c0cbbfd989785e36a7c3632e49fa",
+      "retained_latin_hash": "e3a79efd30079048851feee035da4d978577c0cbbfd989785e36a7c3632e49fa",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 11,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1370:p2@CIC:1370:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "e3a79efd30079048851feee035da4d978577c0cbbfd989785e36a7c3632e49fa",
+      "retained_latin_hash": "e3a79efd30079048851feee035da4d978577c0cbbfd989785e36a7c3632e49fa",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "3d5abb171418304605d9ed7ef2d4703063a221cbb2bac8d297143bedf9852e53",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 10,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1370:p3@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "5910bc1f6d4ca08e6ecdd4544578ece3c3960d00155f5678815f29558efb0a00",
+      "retained_latin_hash": "5910bc1f6d4ca08e6ecdd4544578ece3c3960d00155f5678815f29558efb0a00",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1370:p3@CIC:1370:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "2f721954f8df7334d77ea53aa4860f33c3f4948b628265a0d7c9bec587cbd86f",
+      "retained_latin_hash": "2f721954f8df7334d77ea53aa4860f33c3f4948b628265a0d7c9bec587cbd86f",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "aef50ef26288e90dc5f4c799c1dc7048048a407fa51535b5ded9d02e5139d000",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1371:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "8e7ad63fa9d87f5032c7d158009a4551181d995b637474be661c40d37559bf98",
+      "retained_latin_hash": "8e7ad63fa9d87f5032c7d158009a4551181d995b637474be661c40d37559bf98",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 6,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    },
+    {
+      "stable_id": "CIC:1371:maini1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "b4fc21991d94302ce220929142a6d94c2ef936ee761c462157607b870448786c",
+      "retained_latin_hash": "b4fc21991d94302ce220929142a6d94c2ef936ee761c462157607b870448786c",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 11,
+      "qualification": "Exact retained source identity and source-relative declaration mapping, independent semantic review separate."
+    }
+  ]
+}

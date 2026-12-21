@@ -2,15 +2,18 @@ import hashlib
 import json
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from pathlib import Path
 
 import pymupdf
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stage4_book6_coverage import (registered_clauses, registered_translation,
-    REVISED_SPACING_RECOVERY, REVISED_ENGLISH_SPACING_RECOVERY)  # noqa: E402
+    REVISED_SPACING_RECOVERY, REVISED_ENGLISH_SPACING_RECOVERY,
+    ORIGINAL_AUTHENTIC_INTERPRETATION_WITNESSES, verified_original_authentic_interpretation_witness)  # noqa: E402
 from book6_1983_witnesses import (SOURCE, SOURCE_SHA256, PAGE_RANGE, digest,
     normalize_fragment, AGENT_VISUALLY_COLLATED, EDITORIALLY_NORMALIZED_TEXT)  # noqa: E402
 
@@ -106,7 +109,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original),
                          len(AGENT_VISUALLY_COLLATED))
         self.assertEqual(self.coverage["mathematical_coverage"]["historical_agent_visually_collated_witnesses"], len(AGENT_VISUALLY_COLLATED))
-        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 12)
+        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 14)
         self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), len(EDITORIALLY_NORMALIZED_TEXT))
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
@@ -285,6 +288,9 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             (1355, "p1i2", 8, "versatur ,", "versatur,"),
             (1356, "p2", 8, "circums tantias", "circumstantias"),
             (1357, "p1", 8, "in terno", "interno"),
+            (1362, "p1i1", 9, "reservatis ,", "reservatis,"),
+            (1362, "p3", 9, "cessati onis", "cessationis"),
+            (1368, "main", 10, "conte mptumve", "contemptumve"),
         ):
             row = self.by_id[f"CIC:{canon}:{clause}@CIC:{canon}:whole:pascite_gregem_dei_2021"]
             with self.subTest(stable_id=row["stable_id"]):
@@ -309,6 +315,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             (1347, "p2", 9, "an d", "and"),
             (1350, "p2", 10, "dis missed", "dismissed"),
             (1357, "p2", 11, "to t he extent", "to the extent"),
+            (1367, "main", 13, "non -Catholic", "non-Catholic"),
         ):
             row = self.by_id[f"CIC:{canon}:{clause}@CIC:{canon}:whole:pascite_gregem_dei_2021"]
             witness = row["translation_witness"]
@@ -373,7 +380,11 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                                      (1355, "p1i2", REVISED_SPACING_RECOVERY),
                                      (1356, "p2", REVISED_SPACING_RECOVERY),
                                      (1357, "p1", REVISED_SPACING_RECOVERY),
-                                     (1357, "p2", REVISED_ENGLISH_SPACING_RECOVERY)):
+                                     (1357, "p2", REVISED_ENGLISH_SPACING_RECOVERY),
+                                     (1367, "main", REVISED_ENGLISH_SPACING_RECOVERY),
+                                     (1362, "p1i1", REVISED_SPACING_RECOVERY),
+                                     (1362, "p3", REVISED_SPACING_RECOVERY),
+                                     (1368, "main", REVISED_SPACING_RECOVERY)):
             version_id = f"CIC:{canon}:whole:pascite_gregem_dei_2021"
             version = next(v for v in self.versions if v["id"] == version_id)
             key = (version_id, clause)
@@ -694,6 +705,62 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             revised_1357_p1["substantive_theorem_declarations"])
         self.assertIn("canon1357p1_suspension_has_no_confessional_exception_route",
                       revised_1357_p1["substantive_theorem_declarations"])
+
+    def test_original_c1367_authentic_interpretation_preserves_distinct_source(self):
+        original = self.by_id["CIC:1367:main@1983-aas-85cd71a9fcf1"]
+        revised = self.by_id["CIC:1367:main@CIC:1367:whole:pascite_gregem_dei_2021"]
+        witness = original["authentic_interpretation_witness"]
+        self.assertEqual(witness, verified_original_authentic_interpretation_witness((1367, "main")))
+        self.assertTrue(witness["source_snapshot_verified"])
+        self.assertEqual(witness["pdf_page_zero_based"], 917)
+        self.assertEqual(witness["printed_page"], 918)
+        self.assertFalse(witness["law_in_force_certified"])
+        self.assertNotEqual(witness["source_sha256"], original["source_witness"]["source_sha256"])
+        self.assertIn("OriginalAbicereScopeByCanon1367", original["lean_declarations"])
+        self.assertNotIn("authentic_interpretation_witness", revised)
+        self.assertNotIn("OriginalAbicereScopeByCanon1367", revised["lean_declarations"])
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "wrong.pdf"
+            self.assertFalse(verified_original_authentic_interpretation_witness((1367, "main"), source)["source_snapshot_verified"])
+            source.write_bytes(b"unrelated source")
+            with self.assertRaisesRegex(ValueError, "file hash differs"):
+                verified_original_authentic_interpretation_witness((1367, "main"), source)
+        changed = {**ORIGINAL_AUTHENTIC_INTERPRETATION_WITNESSES[(1367, "main")], "start": 1145}
+        with patch.dict(ORIGINAL_AUTHENTIC_INTERPRETATION_WITNESSES, {(1367, "main"): changed}):
+            with self.assertRaisesRegex(ValueError, "page or span differs"):
+                verified_original_authentic_interpretation_witness((1367, "main"))
+
+    def test_original_c1371_n1_source_and_intermediate_witness_proposal_are_distinct(self):
+        # This source proposal does not create a primary inventory identity.
+        proposal = json.loads((ROOT / "review/audit/comprehensive-semantic/worker-3/1998-c1371n1-source-inventory-proposal.json").read_text(encoding="utf-8"))
+        original = self.by_id["CIC:1371:maini1@1983-aas-85cd71a9fcf1"]
+        witness = proposal["source_witness"]
+        self.assertNotEqual(original["source_witness"]["clause_text_sha256"], witness["clause_text_sha256"])
+        self.assertNotIn(proposal["proposed_intermediate_version_identity"], self.by_id)
+        self.assertFalse(proposal["law_in_force_certified"])
+        pdf_path = ROOT / "data/raw/instruments/aas_90_1998.pdf"
+        self.assertEqual(digest(pdf_path.read_bytes()), witness["source_sha256"])
+        with pymupdf.open(pdf_path) as pdf:
+            page = pdf[witness["pdf_page_zero_based"]].get_text()
+        self.assertEqual(digest(page), witness["page_text_sha256"])
+        fragment = page[witness["start"]:witness["end"]]
+        self.assertEqual(digest(fragment), witness["raw_fragment_sha256"])
+        self.assertEqual(normalize_fragment(fragment), witness["latin_text"])
+        self.assertEqual(digest(witness["latin_text"]), witness["clause_text_sha256"])
+        for label, filename in (
+            ("official_parallel_latin_witness", "ad_tuendam_fidem_1998_la.html"),
+            ("official_english_witness", "ad_tuendam_fidem_1998.html"),
+        ):
+            source = proposal[label]
+            raw = (ROOT / "data/raw/instruments" / filename).read_bytes()
+            self.assertEqual(digest(raw), source["source_sha256"])
+            normalized = " ".join(BeautifulSoup(raw, "html.parser").get_text(" ", strip=True).split())
+            self.assertEqual(digest(normalized), source["page_text_sha256"])
+            self.assertEqual(normalized[source["start"]:source["end"]], source["text"])
+            self.assertEqual(digest(source["text"]), source["clause_text_sha256"])
+        self.assertIn("can. 750 § 2", witness["latin_text"])
+        self.assertNotIn("can. 750", original["latin_text"])
+        self.assertIn("OriginalDoctrineOffenseByCanon1371i1", original["lean_declarations"])
 
     def test_original_offense_routes_keep_sacramental_penalties_and_source_separate(self):
         original = [r for r in self.rows if 1367 <= r["canon"] <= 1385

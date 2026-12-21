@@ -1,15 +1,16 @@
 {
   "worker": 3,
-  "completed": 300,
+  "completed": 350,
   "assigned": 762,
-  "next_id": "CIC:1358:p2@1983-aas-85cd71a9fcf1",
+  "next_id": "CIC:1371:maini2@1983-aas-85cd71a9fcf1",
   "verified_batches": [
     1,
     2,
     3,
     4,
     5,
-    6
+    6,
+    7
   ],
   "assignment_generation": "six-worker-v2-20261220"
 }

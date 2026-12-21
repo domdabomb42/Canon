@@ -1,0 +1,171 @@
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:28:2: error: `sentenceOrDecreeIsFinal` is not a field of structure `Stage4.PenalLaw.PenaltyExecutionLimitationByCanon1363`
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:29:2: error: `penaltyImposedOrDeclaredExtraJudicially` is not a field of structure `Stage4.PenalLaw.PenaltyExecutionLimitationByCanon1363`
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:30:2: error: `executionDecreeNotified` is not a field of structure `Stage4.PenalLaw.PenaltyExecutionLimitationByCanon1363`
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:31:2: error: `canon1362LimitationTermElapsedFromFinalDecision` is not a field of structure `Stage4.PenalLaw.PenaltyExecutionLimitationByCanon1363`
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:27:70: error: Fields missing: `base`, `timeReview`, `judicialReview`, `extrajudicialReview`
+
+Hint: Add missing fields:
+
+  ̲ ̲ ̲b̲a̲s̲e̲ ̲:̲=̲ ̲_̲
+  ̲ ̲ ̲t̲i̲m̲e̲R̲e̲v̲i̲e̲w̲ ̲:̲=̲ ̲_̲
+  ̲ ̲ ̲j̲u̲d̲i̲c̲i̲a̲l̲R̲e̲v̲i̲e̲w̲ ̲:̲=̲ ̲_̲
+  ̲ ̲ ̲e̲x̲t̲r̲a̲j̲u̲d̲i̲c̲i̲a̲l̲R̲e̲v̲i̲e̲w̲ ̲:̲=̲ ̲_̲
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:46:97: error: unsolved goals
+case false.false.false.false
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case false.false.false.true
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case false.false.true.false
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case false.false.true.true
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case false.true.false.false
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case false.true.false.true
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case false.true.true.false
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case false.true.true.true
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case true.false.false.false
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case true.false.false.true
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case true.false.true.false
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case true.false.true.true
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case true.true.false.false
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case true.true.false.true
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case true.true.true.false
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+
+case true.true.true.true
+c : DecreeExecutionCase
+⊢ (c.sentenceOrDecreeIsFinal = true ∨ c.penaltyImposedOrDeclaredExtraJudicially = true) ∧
+      c.executionDecreeNotified = false ∧ c.applicablePeriodExpiredSinceResJudicata = true ↔
+    Stage4.PenalLaw.JudicialExecutionActionExtinguishedByCanon1363p1
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry } ∨
+      Stage4.PenalLaw.ExtrajudicialExecutionActionExtinguishedByCanon1363p2
+        { base := sorry, timeReview := sorry, judicialReview := sorry, extrajudicialReview := sorry }
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:51:44: warning: declaration uses `sorry`
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:81:45: warning: declaration uses `sorry`
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:61:8: warning: declaration uses `sorry`
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:68:5: warning: Variable name `notNotified` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _notNotified
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage7/ExecutionPrescriptionIntegration.lean:69:5: warning: Variable name `periodExpired` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _periodExpired
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

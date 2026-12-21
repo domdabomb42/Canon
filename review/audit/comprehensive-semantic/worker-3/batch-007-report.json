@@ -1,0 +1,161 @@
+{
+  "worker": 3,
+  "batch": 7,
+  "assignment_generation": "six-worker-v2-20261220",
+  "count": 50,
+  "first_id": "CIC:1358:p2@1983-aas-85cd71a9fcf1",
+  "last_id": "CIC:1371:maini1@1983-aas-85cd71a9fcf1",
+  "initial_severity": {
+    "MAJOR": 39,
+    "CRITICAL": 11
+  },
+  "final_severity": {
+    "PASS": 49,
+    "UNRESOLVED": 1
+  },
+  "corrected_witnesses": 50,
+  "corrected_witness_primary_repair_kinds": {
+    "combined": 29,
+    "substantive_model": 21
+  },
+  "repair_group_count": 38,
+  "new_repair_group_count": 38,
+  "repair_kinds": {
+    "c1358p2-actual-same-censure-remitter-and-distinct-measure-routes": "combined",
+    "c1359-actual-multiple-held-penalties-and-scoped-remission-petition": "combined",
+    "c1360-actual-remission-act-positive-causal-nullity-ground": "combined",
+    "c1361p1-independent-absent-or-conditional-proposed-remission": "combined",
+    "c1361p2-identified-forum-writing-and-causal-grave-exception": "combined",
+    "c1361p3-exact-matter-disclosure-extent-and-conditional-confidentiality": "combined",
+    "c1361p4-actual-harm-repair-and-exact-compulsion-catalogue": "combined",
+    "c1362p1-actual-criminal-action-three-year-expiry-and-positive-exception-review": "combined",
+    "c1362p1i1-actual-same-delict-reservation-and-general-exclusion": "combined",
+    "c1362p1i1-2021-latin-comma-extraction-space": "source_provenance",
+    "c1362p1i2-actual-source-specific-listed-offense-and-time-expiry": "combined",
+    "c1362p1i3-actual-particular-law-other-term-and-no-common-law-punishment": "combined",
+    "c1362p2-actual-offense-pattern-and-precise-start-day": "combined",
+    "c1362p2-revised-applicable-contrary-start-rule": "substantive_model",
+    "c1362p3-actual-bookvii-trigger-and-exact-suspension-accumulation": "combined",
+    "c1362p3-2021-latin-extraction-space": "source_provenance",
+    "c1363p1-actual-final-judgment-and-exact-timely-execution-notice": "combined",
+    "c1363p2-adapted-execution-prescription": "substantive_model",
+    "c1364p1-faith-offense-and-penalty-scope": "substantive_model",
+    "c1364p2-qualified-additional-penalty": "substantive_model",
+    "c1365-1983-forbidden-sacred-communication-duty": "substantive_model",
+    "c1365-2021-distinct-doctrine-offense-and-penalty-duties": "substantive_model",
+    "c1366-1983-child-handover-scope-and-alternative-sanction": "substantive_model",
+    "c1366-2021-pontifical-recourse-scope": "substantive_model",
+    "c1367-1983-abicere-authentic-interpretation-and-penalty-scope": "combined",
+    "c1367-1999-authentic-interpretation-source-registration": "source_provenance",
+    "c1367-2021-child-handover-scope-and-alternative-sanction": "combined",
+    "c1367-2021-english-exact-alternate-spacing": "source_provenance",
+    "c1368-1983-same-statement-perjury": "substantive_model",
+    "c1368-2021-exact-media-and-offense-form-scope": "combined",
+    "c1368-2021-Latin-exact-alternate-spacing": "source_provenance",
+    "c1369-1983-exact-media-and-offense-form-scope": "substantive_model",
+    "c1369-2021-same-sacred-object-profanation": "substantive_model",
+    "c1370p1-pontiff-violence-and-gravity-additional-penalty": "substantive_model",
+    "c1370p2-episcopal-character-and-automatic-penalty-scope": "substantive_model",
+    "c1370p3-same-violence-victim-and-contempt-motive": "substantive_model",
+    "c1371-1983-heading-actual-just-penalty-duty": "substantive_model",
+    "c1371i1-1983-source-specific-doctrine-warning-scope": "substantive_model"
+  },
+  "repair_group_kinds": {
+    "combined": 17,
+    "source_provenance": 5,
+    "substantive_model": 16
+  },
+  "supplemental_remediations": {
+    "worker": 3,
+    "batch": 7,
+    "earlier_primary_receipts_preserved": [
+      {
+        "stable_id": "CIC:1358:p1@1983-aas-85cd71a9fcf1",
+        "scope": "Batch006 fixture constructor removed unused historical p2 accompaniment Booleans; p1 same actual contumacy and qualified non-denial rule unchanged.",
+        "verification": "Batch006 recompiled and passed."
+      },
+      {
+        "stable_id": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+        "scope": "Batch006 fixture constructor removed unused revised p2 accompaniment Boolean; statutory prior repair and conditional early-remission guide branches remain separate. Primary earlier grade retained and proof unchanged.",
+        "verification": "Batch006 recompiled and passed."
+      }
+    ],
+    "source_inventory_proposals": [
+      {
+        "path": "1998-c1371n1-source-inventory-proposal.json",
+        "status": "pending_central_reconciliation",
+        "classification": "CATEGORY_2 source/history inventory completeness issue outside frozen original n1 identity",
+        "qualification": "Original 1983 receipt retained; separately proposed 1998 intermediate amended version unclaimed and not counted as assessed. Source discovery and verified raw authoritative Latin/English evidence provided for central review. No final historical version completeness claim."
+      }
+    ],
+    "downstream_stage7_proposal": {
+      "path": "Stage7ExecutionProposal007.lean",
+      "source_bound_ids": [
+        "CIC:1363:p1@CIC:1363:whole:pascite_gregem_dei_2021",
+        "CIC:1363:p2@CIC:1363:whole:pascite_gregem_dei_2021",
+        "CIC:1651:main@archive-7eb4bdf06c28"
+      ],
+      "status": "pending_coordinator_production_integration",
+      "verification": "Independent proposal fixture compiled; proposed positive issuance, same-decision/action mismatch, unreviewed case and both expiry route tests passed. Direct production module compile fails on retired c1363 boolean fields. Shared production module is unowned, coordinator explicitly preserved user changes, so not edited here. End-to-end downstream build remains pending."
+    }
+  },
+  "supplemental_interpretive_evidence_file": "supplemental_interpretive_evidence_007.jsonl",
+  "triage_provisions": 69,
+  "triage_issues": {
+    "CATEGORY_3:resolved": 35,
+    "CATEGORY_2:resolved": 22,
+    "CATEGORY_1:open": 18
+  },
+  "triage_coordinator_status": "Independent acceptance pending unless exact proposal accepted in coordinator journal; original grades immutable.",
+  "builds": {
+    "affected_module": "lake build CanonLaw.Stage4.PenalLaw (107 jobs), passed; each item fixture verified sequentially.",
+    "stage7_production_dependency": "Direct Lean check failed as expected on retired c1363 Boolean fields; unowned Stage7 user changes preserved, separate typed proposal compiled. End-to-end build remains pending coordinator integration.",
+    "stage7_dependency_log": "batch-007-stage7-production-dependency.log"
+  },
+  "regression": {
+    "individual": "50/50 passed",
+    "cumulative_fixtures": {
+      "Batch001": "passed",
+      "Batch002": "passed",
+      "Batch003": "passed",
+      "Batch004": "passed",
+      "Batch005": "passed",
+      "Batch006": "passed",
+      "Batch007": "passed",
+      "Supplemental004": "passed",
+      "Supplemental005": "passed",
+      "Stage7ExecutionProposal007": "passed"
+    }
+  },
+  "source_link_inspection": "batch-007-source-link-inspection.json: 50 exact ordered identities mapped, original and retained Latin and available English hashes verified, source PDF hashes, prior extraction retained, source-specific mapped declaration names.",
+  "inventory_regeneration": "Regenerated original AAS source and Book VI coverage, 201 original/261 revised source-relative structural witnesses; 190 original agent visual collation and 6 editorial readings supported by separate LEV edition with physical AAS original printing unverified; 14 revised Latin exact alternate extraction, 8 English alternate extraction. Separate 1999 c1367 authentic interpretation verified from AAS PDF. Structural complete is not semantic correctness; separate 1998 intermediate version proposal pending central reconciliation.",
+  "pytest": {
+    "count": 41,
+    "result": "passed",
+    "modules": [
+      "tests/test_stage4_book6_inventory.py",
+      "tests/test_stage4_book7_inventory.py",
+      "tests/test_stage4_source_omission_cases.py"
+    ]
+  },
+  "proof_inspection": {
+    "worker": 3,
+    "batch": 7,
+    "count": 50,
+    "modules": [
+      "CanonLaw/Stage4/PenalLaw.lean"
+    ],
+    "source_token_violations": [],
+    "unresolved_mappings": [],
+    "generated_declarations_checked_directly": [],
+    "declarations_inspected": 2404,
+    "missing_axiom_inspections": [],
+    "unapproved_axiom_dependencies": {},
+    "lean_exit_code": 0,
+    "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+  },
+  "first_to_last_completion_seconds": 9878.753303,
+  "provisions_per_hour_observed_wall_clock": 17.85650421561094,
+  "rate_limit": "Elapsed wall clock includes explicit pauses and serialized compile waits; no active-time estimate.",
+  "limitations": "One remaining primary UNRESOLVED at revised c1361 §4 for narrow statutory prior repair vs Guide §80 possible early external-forum remission, pending qualified interpretation acceptance. Category2 source-history completion remains pending for proposed 1998 c1371 n1 intermediate source version outside the frozen 1983 ID. Shared Stage7 production caller must be adapted centrally before overall build and integration. No current-law certification or independent correctness-rate claim."
+}

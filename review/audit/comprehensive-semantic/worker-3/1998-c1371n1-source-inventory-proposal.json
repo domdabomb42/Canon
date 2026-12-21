@@ -1,0 +1,50 @@
+{
+  "status": "PROPOSED_SOURCE_INVENTORY_RECONCILIATION_PENDING_CENTRAL_REVIEW",
+  "existing_assigned_identity": "CIC:1371:maini1@1983-aas-85cd71a9fcf1",
+  "proposed_intermediate_version_identity": "CIC:1371:maini1@CIC:1371:maini1:ad_tuendam_fidem_1998",
+  "instrument_id": "ad_tuendam_fidem_1998",
+  "section": "4(A) replacement text of c1371 n.1",
+  "date_signed": "1998-05-18",
+  "dated_aas_issue": "1998-07-01",
+  "effective_date": null,
+  "existing_ledger": "Affected CIC canons 750 and 1371 recorded; only c750 amended version registered. Source proposal addresses omitted intermediate amended identity. The 1998 text republishes heading and n2 with unchanged substantive terms; exact concordance to those portions should accompany source registry reconciliation.",
+  "source_witness": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-90-1998-ocr.pdf",
+    "source_sha256": "c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415",
+    "pdf_page_zero_based": 459,
+    "printed_page": 460,
+    "coordinate": "pymupdf_page_text",
+    "page_text_sha256": "a9fa365de6ba6c73c8908a008be5f79a00689385ede1d94deeace629885814b9",
+    "start": 370,
+    "end": 627,
+    "raw_fragment_sha256": "e838737897731eb5395bfaf90a7c7c783f7ed29503c2c55d1c345604029d0147",
+    "clause_text_sha256": "7e2058a6b14d4a2899dc95b14b5ce17de1b7df94d3540bb103d7368bfa6bc269",
+    "raw_fragment": "qui, praeter casum de quo in can. 1364 § 1, doctrinam a Romano \nPontifice vel a Concilio Oecumenico damnatam docet vel doctrinam, de qua \nin can. 750 § 2 vel in can. 752, pertinaciter respuit, et ab Apostolica Sede \nvel ab Ordinario admonitus non retractat;",
+    "agent_visual_collation_complete": true,
+    "latin_text": "qui, praeter casum de quo in can. 1364 § 1, doctrinam a Romano Pontifice vel a Concilio Oecumenico damnatam docet vel doctrinam, de qua in can. 750 § 2 vel in can. 752, pertinaciter respuit, et ab Apostolica Sede vel ab Ordinario admonitus non retractat;"
+  },
+  "official_parallel_latin_witness": {
+    "source_url": "https://www.vatican.va/content/john-paul-ii/la/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+    "source_sha256": "ce72ecd891023cabef1c1c0868affb0c419dd72d4e740998de69e8dd6b31f4a0",
+    "coordinate": "normalized_bs4_page_text",
+    "page_text_sha256": "df647fd88a28a145dc95d573cbbf773abea3bf728e2385e218712dd52ad5bd2c",
+    "start": 5097,
+    "end": 5351,
+    "clause_text_sha256": "7e2058a6b14d4a2899dc95b14b5ce17de1b7df94d3540bb103d7368bfa6bc269",
+    "text": "qui, praeter casum de quo in can. 1364 § 1, doctrinam a Romano Pontifice vel a Concilio Oecumenico damnatam docet vel doctrinam, de qua in can. 750 § 2 vel in can. 752, pertinaciter respuit, et ab Apostolica Sede vel ab Ordinario admonitus non retractat;"
+  },
+  "official_english_witness": {
+    "source_url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+    "source_sha256": "33f75eb4f52fe484e257fae836bad483b031ac54965b5db8b01b420b2c2cee29",
+    "coordinate": "normalized_bs4_page_text",
+    "page_text_sha256": "c86a592a4a2adc2e4ceac15dab2236db4bea9e3ace59cd00a1c645de971ce643",
+    "start": 5594,
+    "end": 5892,
+    "clause_text_sha256": "bd9fafb42bd4faa8ccb731601e406baa46bbe6403c2100771365b867394ba6a6",
+    "text": "a person who, apart from the case mentioned in canon 1364 § 1, teaches a doctrine condemned by the Roman Pontiff, or by an Ecumenical Council, or obstinately rejects the teachings mentioned in canon 750 § 2 or in canon 752 and, when warned by the Apostolic See or by the Ordinary, does not retract;"
+  },
+  "semantic_change": "1983 n.1 refers to obstinate rejection of c752 only (in addition to condemned teaching). 1998 adds obstinate rejection of c750 §2 as independent alternative, with same c1364 §1 exclusion and unretracted official admonition, and retains source heading just penalty. Revised 2021 c1365 expressly adds censure and office deprivation plus possible §§2–4 supplemental penalties, so cannot substitute as the intermediate witness.",
+  "law_in_force_certified": false,
+  "independent_review_pending": true,
+  "primary_receipt_status": "No newly proposed ID claimed or assessed, frozen 1983 ID remains distinct."
+}

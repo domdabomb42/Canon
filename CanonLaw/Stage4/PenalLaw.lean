@@ -2710,57 +2710,96 @@ inductive FaithOffenseKindByCanon1364 where
   | schism
   deriving DecidableEq, Repr
 
-structure FaithOffenseAssessmentByCanon1364 where
+inductive FaithOffenseSourceTrackByCanon1364 where
+  | original1983 | revised2021
+  deriving DecidableEq, Repr
+
+structure FaithOffenseCaseByCanon1364 where
+  offender : PhysicalPersonId
+  delict : EventId
   kind : FaithOffenseKindByCanon1364
-  offenseFactuallyEstablished : Bool
-  graveImputabilityEstablished : Bool
-  c194p1n2ReviewedAndSatisfied : Bool
-  prolongedContumacy : Bool
-  scandalGravelyRequiresAdditionalPenalty : Bool
+  actualExternalOffenseUnderCanon751 : PhysicalPersonId → EventId → FaithOffenseKindByCanon1364 → Prop
+  gravelyImputableOffense : PhysicalPersonId → EventId → Prop
+  reviewedGeneralAutomaticPenaltyConditions : FaithOffenseSourceTrackByCanon1364 → PhysicalPersonId → EventId → Prop
+  reviewedCanon194p1n2OfficeRemoval : PhysicalPersonId → EventId → OfficeId → Prop
+
+def EstablishedFaithOffenseByCanon1364p1 (c : FaithOffenseCaseByCanon1364) : Prop :=
+  c.actualExternalOffenseUnderCanon751 c.offender c.delict c.kind ∧ c.gravelyImputableOffense c.offender c.delict
+
+def AutomaticExcommunicationScopeByCanon1364p1 (c : FaithOffenseCaseByCanon1364)
+    (track : FaithOffenseSourceTrackByCanon1364) : Prop :=
+  EstablishedFaithOffenseByCanon1364p1 c ∧ c.reviewedGeneralAutomaticPenaltyConditions track c.offender c.delict
+
+/-- The separate c.194 office-removal effect, when qualified for this
+offender and actual offense, is preserved. An office is not required
+for incurrence of the c.1364 excommunication. -/
+def ConcurrentOfficeRemovalPreservedByCanon1364p1 (c : FaithOffenseCaseByCanon1364)
+    (office : OfficeId) : Prop :=
+  c.reviewedCanon194p1n2OfficeRemoval c.offender c.delict office
+
+inductive AdditionalFaithPenaltyKindByCanon1364p2 where
+  | otherPenalty | dismissalFromClericalState
+  deriving DecidableEq, Repr
+
+structure AdditionalFaithPenaltyReviewByCanon1364p2 where
+  proposedPenalty : EventId
+  kind : AdditionalFaithPenaltyKindByCanon1364p2
+  prolongedContumacyRequiresAddition : PhysicalPersonId → EventId → EventId → Prop
+  gravityOfScandalRequiresAddition : PhysicalPersonId → EventId → EventId → Prop
+  offenderIsCleric : PhysicalPersonId → Prop
+  reviewedActualCandidateAvailable : FaithOffenseSourceTrackByCanon1364 → PhysicalPersonId → EventId → EventId →
+    AdditionalFaithPenaltyKindByCanon1364p2 → Prop
+
+def AdditionalFaithPenaltyScopeByCanon1364p2 (c : FaithOffenseCaseByCanon1364)
+    (review : AdditionalFaithPenaltyReviewByCanon1364p2) (track : FaithOffenseSourceTrackByCanon1364) : Prop :=
+  EstablishedFaithOffenseByCanon1364p1 c ∧
+  (review.prolongedContumacyRequiresAddition c.offender c.delict review.proposedPenalty ∨
+    review.gravityOfScandalRequiresAddition c.offender c.delict review.proposedPenalty) ∧
+  (review.kind = .otherPenalty ∨ review.offenderIsCleric c.offender) ∧
+  review.reviewedActualCandidateAvailable track c.offender c.delict review.proposedPenalty review.kind
+
+structure FaithOffenseAssessmentByCanon1364 where
+  base : FaithOffenseCaseByCanon1364
+  additionalReview : AdditionalFaithPenaltyReviewByCanon1364p2
 
 def ExcommunicationIncurredByCanon1364p1 (c : FaithOffenseAssessmentByCanon1364) : Prop :=
-  c.offenseFactuallyEstablished = true /\ c.graveImputabilityEstablished = true /\
-    c.c194p1n2ReviewedAndSatisfied = true
+  AutomaticExcommunicationScopeByCanon1364p1 c.base .revised2021
 
 def AdditionalPenaltyPermittedByCanon1364p2 (c : FaithOffenseAssessmentByCanon1364) : Prop :=
-  (c.prolongedContumacy = true \/ c.scandalGravelyRequiresAdditionalPenalty = true)
+  AdditionalFaithPenaltyScopeByCanon1364p2 c.base c.additionalReview .revised2021
 
-theorem canon1364p1_named_faith_offense_with_imputability_and_cross_canon_condition_incurs_censure
+theorem canon1364p1_named_faith_offense_with_imputability_and_automatic_conditions_incurs_censure
     (c : FaithOffenseAssessmentByCanon1364)
-    (offense : c.offenseFactuallyEstablished = true)
-    (imputable : c.graveImputabilityEstablished = true)
-    (reviewed : c.c194p1n2ReviewedAndSatisfied = true) :
-    ExcommunicationIncurredByCanon1364p1 c := ⟨offense, imputable, reviewed⟩
+    (offense : EstablishedFaithOffenseByCanon1364p1 c.base)
+    (reviewed : c.base.reviewedGeneralAutomaticPenaltyConditions .revised2021 c.base.offender c.base.delict) :
+    ExcommunicationIncurredByCanon1364p1 c := ⟨offense, reviewed⟩
 
 theorem canon1364p1_unestablished_offense_does_not_trigger_automatic_excommunication
     (c : FaithOffenseAssessmentByCanon1364)
-    (notEstablished : c.offenseFactuallyEstablished = false) :
-    Not (ExcommunicationIncurredByCanon1364p1 c) := by
-  intro incurred
-  exact Bool.noConfusion (notEstablished.symm.trans incurred.1)
+    (notEstablished : ¬ c.base.actualExternalOffenseUnderCanon751 c.base.offender c.base.delict c.base.kind) :
+    ¬ ExcommunicationIncurredByCanon1364p1 c :=
+  fun incurred => notEstablished incurred.1.1
 
 theorem canon1364p2_no_prolonged_contumacy_or_grave_scandal_no_additional_penalty_route
     (c : FaithOffenseAssessmentByCanon1364)
-    (noContumacy : c.prolongedContumacy = false)
-    (noGraveScandal : c.scandalGravelyRequiresAdditionalPenalty = false) :
-    Not (AdditionalPenaltyPermittedByCanon1364p2 c) := by
-  intro additional
-  rcases additional with contumacy | scandal
-  · exact Bool.noConfusion (noContumacy.symm.trans contumacy)
-  · exact Bool.noConfusion (noGraveScandal.symm.trans scandal)
+    (noContumacy : ¬ c.additionalReview.prolongedContumacyRequiresAddition c.base.offender c.base.delict c.additionalReview.proposedPenalty)
+    (noGraveScandal : ¬ c.additionalReview.gravityOfScandalRequiresAddition c.base.offender c.base.delict c.additionalReview.proposedPenalty) :
+    ¬ AdditionalPenaltyPermittedByCanon1364p2 c :=
+  fun additional => additional.2.1.elim noContumacy noGraveScandal
+
+theorem canon1364p2_2021_qualified_defiant_or_scandalous_faith_offense_permits_addition
+    (c : FaithOffenseAssessmentByCanon1364)
+    (offense : EstablishedFaithOffenseByCanon1364p1 c.base)
+    (requires : c.additionalReview.prolongedContumacyRequiresAddition c.base.offender c.base.delict c.additionalReview.proposedPenalty ∨
+      c.additionalReview.gravityOfScandalRequiresAddition c.base.offender c.base.delict c.additionalReview.proposedPenalty)
+    (target : c.additionalReview.kind = .otherPenalty ∨ c.additionalReview.offenderIsCleric c.base.offender)
+    (candidate : c.additionalReview.reviewedActualCandidateAvailable .revised2021 c.base.offender c.base.delict
+      c.additionalReview.proposedPenalty c.additionalReview.kind) :
+    AdditionalPenaltyPermittedByCanon1364p2 c := ⟨offense, requires, target, candidate⟩
 
 /-! C.1370 has distinct consequences according to the protected person and
 the actor's clerical status. The c.194 interaction for the Roman Pontiff
 case remains an explicit reviewed input. -/
-inductive ProtectedPersonByCanon1370 where
-  | romanPontiff
-  | bishop
-  | cleric
-  | religious
-  | otherFaithful
-  | other
-  deriving DecidableEq, Repr
-
 inductive Canon1370Effect where
   | reservedLataeExcommunication
   | lataeInterdict
@@ -2769,282 +2808,980 @@ inductive Canon1370Effect where
   | justPenalty
   deriving DecidableEq, Repr
 
+inductive ViolenceSourceTrackByCanon1370 where
+  | original1983 | revised2021
+  deriving DecidableEq, Repr
+
+inductive AdditionalViolencePenaltyKindByCanon1370p1 where
+  | otherPenalty | dismissalFromClericalState
+  deriving DecidableEq, Repr
+
+structure ScopedViolenceCaseByCanon1370 where
+  offender : PhysicalPersonId
+  victim : PhysicalPersonId
+  delict : EventId
+  actualPhysicalForceAgainstVictim : PhysicalPersonId → EventId → PhysicalPersonId → Prop
+  actualVictimIsRomanPontiff : PhysicalPersonId → Prop
+  actualVictimPossessesEpiscopalCharacter : PhysicalPersonId → Prop
+  actualOffenderIsCleric : PhysicalPersonId → Prop
+  reviewedGeneralPenaltyConditions : ViolenceSourceTrackByCanon1370 → PhysicalPersonId → EventId → PhysicalPersonId → Prop
+  reviewedAutomaticPenaltyConditions : ViolenceSourceTrackByCanon1370 → Canon1370Effect → PhysicalPersonId → EventId → PhysicalPersonId → Prop
+
+structure AdditionalPontiffViolencePenaltyByCanon1370p1 where
+  proposedPenalty : EventId
+  kind : AdditionalViolencePenaltyKindByCanon1370p1
+  reviewedSuitableAccordingToDelictGravity : ViolenceSourceTrackByCanon1370 → PhysicalPersonId → EventId → PhysicalPersonId →
+    EventId → AdditionalViolencePenaltyKindByCanon1370p1 → Prop
+
+def PontiffViolenceOffenseByCanon1370p1 (c : ScopedViolenceCaseByCanon1370)
+    (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  c.actualVictimIsRomanPontiff c.victim ∧ c.actualPhysicalForceAgainstVictim c.offender c.delict c.victim ∧
+  c.reviewedGeneralPenaltyConditions track c.offender c.delict c.victim
+
+def PontiffViolenceReservedExcommunicationByCanon1370p1 (c : ScopedViolenceCaseByCanon1370)
+    (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  PontiffViolenceOffenseByCanon1370p1 c track ∧
+  c.reviewedAutomaticPenaltyConditions track .reservedLataeExcommunication c.offender c.delict c.victim
+
+def PontiffViolenceAdditionalPenaltyPermittedByCanon1370p1 (c : ScopedViolenceCaseByCanon1370)
+    (review : AdditionalPontiffViolencePenaltyByCanon1370p1) (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  PontiffViolenceOffenseByCanon1370p1 c track ∧ c.actualOffenderIsCleric c.offender ∧
+  review.reviewedSuitableAccordingToDelictGravity track c.offender c.delict c.victim review.proposedPenalty review.kind
+
+def EpiscopalCharacterViolenceOffenseByCanon1370p2 (c : ScopedViolenceCaseByCanon1370)
+    (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  c.actualVictimPossessesEpiscopalCharacter c.victim ∧ c.actualPhysicalForceAgainstVictim c.offender c.delict c.victim ∧
+  c.reviewedGeneralPenaltyConditions track c.offender c.delict c.victim
+
+def EpiscopalCharacterViolenceInterdictByCanon1370p2 (c : ScopedViolenceCaseByCanon1370)
+    (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  EpiscopalCharacterViolenceOffenseByCanon1370p2 c track ∧
+  c.reviewedAutomaticPenaltyConditions track .lataeInterdict c.offender c.delict c.victim
+
+def EpiscopalCharacterViolenceSuspensionByCanon1370p2 (c : ScopedViolenceCaseByCanon1370)
+    (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  EpiscopalCharacterViolenceOffenseByCanon1370p2 c track ∧ c.actualOffenderIsCleric c.offender ∧
+  c.reviewedAutomaticPenaltyConditions track .lataeSuspension c.offender c.delict c.victim
+
+inductive EcclesialContemptTargetByCanon1370p3 where
+  | faith | church | ecclesiasticalPower | ecclesiasticalMinistry
+  deriving DecidableEq, Repr
+
+structure ContemptViolenceReviewByCanon1370p3 where
+  actualVictimIsCleric : PhysicalPersonId → Prop
+  actualVictimIsReligious : PhysicalPersonId → Prop
+  actualVictimIsOtherChristianFaithful : PhysicalPersonId → Prop
+  actualViolenceOutOfContempt : PhysicalPersonId → EventId → PhysicalPersonId → EcclesialContemptTargetByCanon1370p3 → Prop
+  actualJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
+
+def ContemptViolenceTargetAvailableByCanon1370p3
+    (c : ScopedViolenceCaseByCanon1370) (review : ContemptViolenceReviewByCanon1370p3)
+    (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  review.actualVictimIsCleric c.victim ∨ review.actualVictimIsReligious c.victim ∨
+  (track = .revised2021 ∧ review.actualVictimIsOtherChristianFaithful c.victim)
+
+def ContemptViolenceJustPenaltyByCanon1370p3 (c : ScopedViolenceCaseByCanon1370)
+    (review : ContemptViolenceReviewByCanon1370p3) (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  ContemptViolenceTargetAvailableByCanon1370p3 c review track ∧
+  c.actualPhysicalForceAgainstVictim c.offender c.delict c.victim ∧
+  (∃ target, review.actualViolenceOutOfContempt c.offender c.delict c.victim target) ∧
+  c.reviewedGeneralPenaltyConditions track c.offender c.delict c.victim
+
+def ContemptViolencePenaltyDutyFulfilledByCanon1370p3 (c : ScopedViolenceCaseByCanon1370)
+    (review : ContemptViolenceReviewByCanon1370p3) (track : ViolenceSourceTrackByCanon1370) : Prop :=
+  ContemptViolenceJustPenaltyByCanon1370p3 c review track ∧
+  ∃ penalty, review.actualJustPenaltyImposedForOffense c.offender c.delict penalty
+
 structure PhysicalViolenceAssessmentByCanon1370 where
-  victim : ProtectedPersonByCanon1370
-  physicalForceUsed : Bool
-  ecclesialContemptMotive : Bool
-  actorIsCleric : Bool
-  c194p1n2ReviewedAndSatisfied : Bool
+  base : ScopedViolenceCaseByCanon1370
+  additional : AdditionalPontiffViolencePenaltyByCanon1370p1
+  contemptReview : ContemptViolenceReviewByCanon1370p3
 
-def Canon1370Effects (c : PhysicalViolenceAssessmentByCanon1370) : List Canon1370Effect :=
-  match c.victim with
-  | .romanPontiff =>
-      if c.physicalForceUsed && c.c194p1n2ReviewedAndSatisfied then
-        [Canon1370Effect.reservedLataeExcommunication] ++
-          if c.actorIsCleric then [Canon1370Effect.furtherPenaltyMayBeAdded] else []
-      else []
-  | .bishop =>
-      if c.physicalForceUsed then
-        [Canon1370Effect.lataeInterdict] ++
-          if c.actorIsCleric then [Canon1370Effect.lataeSuspension] else []
-      else []
-  | .cleric | .religious | .otherFaithful =>
-      if c.physicalForceUsed && c.ecclesialContemptMotive then [Canon1370Effect.justPenalty]
-      else []
-  | .other => []
+def Canon1370Effects (c : PhysicalViolenceAssessmentByCanon1370) : Canon1370Effect → Prop
+  | .reservedLataeExcommunication => PontiffViolenceReservedExcommunicationByCanon1370p1 c.base .revised2021
+  | .furtherPenaltyMayBeAdded => PontiffViolenceAdditionalPenaltyPermittedByCanon1370p1 c.base c.additional .revised2021
+  | .lataeInterdict => EpiscopalCharacterViolenceInterdictByCanon1370p2 c.base .revised2021
+  | .lataeSuspension => EpiscopalCharacterViolenceSuspensionByCanon1370p2 c.base .revised2021
+  | .justPenalty => ContemptViolenceJustPenaltyByCanon1370p3 c.base c.contemptReview .revised2021
 
-theorem canon1370p1_force_against_pontiff_with_cross_canon_review_yields_reserved_excommunication
+theorem canon1370p1_force_against_actual_pontiff_with_automatic_conditions_yields_reserved_excommunication
     (c : PhysicalViolenceAssessmentByCanon1370)
-    (victim : c.victim = .romanPontiff)
-    (force : c.physicalForceUsed = true)
-    (reviewed : c.c194p1n2ReviewedAndSatisfied = true) :
-    List.Mem Canon1370Effect.reservedLataeExcommunication (Canon1370Effects c) := by
-  simp only [Canon1370Effects, victim, force, reviewed]
-  exact List.Mem.head _
+    (offense : PontiffViolenceOffenseByCanon1370p1 c.base .revised2021)
+    (automatic : c.base.reviewedAutomaticPenaltyConditions .revised2021 .reservedLataeExcommunication
+      c.base.offender c.base.delict c.base.victim) :
+    Canon1370Effects c .reservedLataeExcommunication := ⟨offense, automatic⟩
+
+theorem canon1370p1_2021_cleric_additional_penalty_depends_on_delict_gravity
+    (c : PhysicalViolenceAssessmentByCanon1370)
+    (offense : PontiffViolenceOffenseByCanon1370p1 c.base .revised2021)
+    (cleric : c.base.actualOffenderIsCleric c.base.offender)
+    (suitable : c.additional.reviewedSuitableAccordingToDelictGravity .revised2021 c.base.offender c.base.delict c.base.victim
+      c.additional.proposedPenalty c.additional.kind) :
+    Canon1370Effects c .furtherPenaltyMayBeAdded := ⟨offense, cleric, suitable⟩
+
+theorem canon1370p2_2021_episcopal_character_violence_with_automatic_conditions_triggers_interdict
+    (c : PhysicalViolenceAssessmentByCanon1370)
+    (offense : EpiscopalCharacterViolenceOffenseByCanon1370p2 c.base .revised2021)
+    (automatic : c.base.reviewedAutomaticPenaltyConditions .revised2021 .lataeInterdict c.base.offender c.base.delict c.base.victim) :
+    Canon1370Effects c .lataeInterdict := ⟨offense, automatic⟩
 
 theorem canon1370p2_force_against_bishop_gives_interdict_and_clerical_suspension
     (c : PhysicalViolenceAssessmentByCanon1370)
-    (victim : c.victim = .bishop)
-    (force : c.physicalForceUsed = true)
-    (cleric : c.actorIsCleric = true) :
-    List.Mem Canon1370Effect.lataeInterdict (Canon1370Effects c) /\
-      List.Mem Canon1370Effect.lataeSuspension (Canon1370Effects c) := by
-  simp only [Canon1370Effects, victim, force, cleric]
-  exact ⟨List.Mem.head _, List.Mem.tail _ (List.Mem.head _)⟩
+    (offense : EpiscopalCharacterViolenceOffenseByCanon1370p2 c.base .revised2021)
+    (cleric : c.base.actualOffenderIsCleric c.base.offender)
+    (interdict : c.base.reviewedAutomaticPenaltyConditions .revised2021 .lataeInterdict c.base.offender c.base.delict c.base.victim)
+    (suspension : c.base.reviewedAutomaticPenaltyConditions .revised2021 .lataeSuspension c.base.offender c.base.delict c.base.victim) :
+    Canon1370Effects c .lataeInterdict ∧ Canon1370Effects c .lataeSuspension :=
+  ⟨⟨offense, interdict⟩,⟨offense, cleric, suspension⟩⟩
 
 theorem canon1370p3_force_without_ecclesial_contempt_motive_yields_no_rule_effect
     (c : PhysicalViolenceAssessmentByCanon1370)
-    (victim : c.victim = .otherFaithful)
-    (force : c.physicalForceUsed = true)
-    (noContempt : c.ecclesialContemptMotive = false) :
-    Canon1370Effects c = [] := by
-  simp [Canon1370Effects, victim, force, noContempt]
+    (noContempt : ¬ ∃ target, c.contemptReview.actualViolenceOutOfContempt c.base.offender c.base.delict c.base.victim target) :
+    ¬ Canon1370Effects c .justPenalty :=
+  fun effect => noContempt effect.2.2.1
+
+theorem canon1370p3_2021_protected_victim_violence_from_ecclesial_contempt_requires_just_penalty
+    (c : PhysicalViolenceAssessmentByCanon1370)
+    (victim : ContemptViolenceTargetAvailableByCanon1370p3 c.base c.contemptReview .revised2021)
+    (violence : c.base.actualPhysicalForceAgainstVictim c.base.offender c.base.delict c.base.victim)
+    (contempt : ∃ target, c.contemptReview.actualViolenceOutOfContempt c.base.offender c.base.delict c.base.victim target)
+    (reviewed : c.base.reviewedGeneralPenaltyConditions .revised2021 c.base.offender c.base.delict c.base.victim) :
+    Canon1370Effects c .justPenalty := ⟨victim, violence, contempt, reviewed⟩
 
 /-! C.1362 keeps the general, listed, and c.1398 §1 limitation periods
 distinct. The time unit is years as specified by the source; day-level
 calendar computation and reserved special norms remain external inputs. -/
+structure PrescriptionTermByCanon1362 where
+  unit : CanonLaw.Stage4.TimeComputation.Unit
+  amount : Nat
+  deriving DecidableEq, Repr
+
+def generalThreeYearTermByCanon1362 : PrescriptionTermByCanon1362 := ⟨.year, 3⟩
+
+structure CriminalActionPrescriptionCaseByCanon1362 where
+  offender : PhysicalPersonId
+  delict : EventId
+  criminalAction : EventId
+  actualCriminalActionForDelict : PhysicalPersonId → EventId → EventId → Prop
+
+structure PrescriptionCompletionReviewByCanon1362 where
+  start : Instant
+  completion : Instant
+  evaluatedAt : Instant
+  reviewedTermCompletion : PhysicalPersonId → EventId → EventId → PrescriptionTermByCanon1362 →
+    Instant → Instant → Prop
+
+/-- The completion instant is the qualified calendar/legal endpoint for
+this action, start and term; an arbitrary fixed-day approximation is not
+substituted. At that completion instant the term is elapsed. -/
+def PrescriptionTermElapsedByCanon1362 (c : CriminalActionPrescriptionCaseByCanon1362)
+    (review : PrescriptionCompletionReviewByCanon1362) (term : PrescriptionTermByCanon1362) : Prop :=
+  review.start.tick ≤ review.completion.tick ∧
+  review.reviewedTermCompletion c.offender c.delict c.criminalAction term review.start review.completion ∧
+  review.completion.tick ≤ review.evaluatedAt.tick
+
+structure ParticularPrescriptionTermReviewByCanon1362p1i3 where
+  reviewedNotPunishedByCommonLaw : PhysicalPersonId → EventId → Prop
+  applicableParticularLawForDelict : VersionId → PhysicalPersonId → EventId → Prop
+  termEstablishedByParticularLaw : VersionId → EventId → PrescriptionTermByCanon1362 → Prop
+  reviewedTermDiffersFromGeneralThreeYears : VersionId → PrescriptionTermByCanon1362 → Prop
+
+def QualifyingParticularPrescriptionTermByCanon1362p1i3 (c : CriminalActionPrescriptionCaseByCanon1362)
+    (review : ParticularPrescriptionTermReviewByCanon1362p1i3) (term : PrescriptionTermByCanon1362) : Prop :=
+  review.reviewedNotPunishedByCommonLaw c.offender c.delict ∧
+  ∃ law, review.applicableParticularLawForDelict law c.offender c.delict ∧
+    review.termEstablishedByParticularLaw law c.delict term ∧ review.reviewedTermDiffersFromGeneralThreeYears law term
+
+inductive PrescriptionExceptionReviewStatusByCanon1362 where
+  | applies | doesNotApply | unreviewed
+  deriving DecidableEq, Repr
+
+inductive RevisedPrescriptionExceptionByCanon1362p1 where
+  | reservedToCongregationForDoctrineOfFaith | listedOffense | particularLawOtherTerm
+  deriving DecidableEq, Repr
+
+inductive RevisedListedOffenseByCanon1362p1i2 where
+  | canon1376 | canon1377 | canon1378 | canon1393p1 | canon1394 | canon1395 | canon1397
+  | canon1398p2 | canon1398p1
+  deriving DecidableEq, Repr
+
+def RevisedListedTermByCanon1362p1i2 : RevisedListedOffenseByCanon1362p1i2 → PrescriptionTermByCanon1362
+  | .canon1398p1 => ⟨.year, 20⟩
+  | .canon1376 | .canon1377 | .canon1378 | .canon1393p1 | .canon1394 | .canon1395
+  | .canon1397 | .canon1398p2 => ⟨.year, 7⟩
+
+inductive OffensePatternReviewByCanon1362p2 where
+  | completedNoncontinuing | permanent | habitual | unreviewed
+  deriving DecidableEq, Repr
+
+structure PrescriptionStartDayReviewByCanon1362p2 where
+  startDay : CalendarDate
+  pattern : PhysicalPersonId → EventId → OffensePatternReviewByCanon1362p2
+  actualCommissionDay : PhysicalPersonId → EventId → CalendarDate → Prop
+  actualCessationDay : PhysicalPersonId → EventId → CalendarDate → Prop
+  reviewedStartInstantCorrespondsToDay : PhysicalPersonId → EventId →
+    CalendarDate → Instant → Prop
+
+/-- The reviewed start day follows the actual offense pattern, recording
+actual cessation rather than the start of continuing or habitual conduct.
+No cessation date is inferred for an ongoing offense. -/
+def StatutoryPrescriptionStartDayByCanon1362p2 (c : CriminalActionPrescriptionCaseByCanon1362)
+    (review : PrescriptionStartDayReviewByCanon1362p2) : Prop :=
+  (review.pattern c.offender c.delict = .completedNoncontinuing ∧
+    review.actualCommissionDay c.offender c.delict review.startDay) ∨
+  ((review.pattern c.offender c.delict = .permanent ∨ review.pattern c.offender c.delict = .habitual) ∧
+    review.actualCessationDay c.offender c.delict review.startDay)
+
+structure RevisedContraryStartRuleReviewByCanon1362p2 where
+  reviewedNoOtherStartRule : PhysicalPersonId → EventId → EventId → Prop
+  applicableLawForAction : VersionId → PhysicalPersonId → EventId → EventId → Prop
+  lawEstablishesDifferentStartRule : VersionId → PhysicalPersonId → EventId → EventId → Prop
+  actualStartDayUnderRule : VersionId → PhysicalPersonId → EventId → EventId → CalendarDate → Prop
+
+def ApplicableOtherStartRuleByCanon1362p2 (c : CriminalActionPrescriptionCaseByCanon1362)
+    (review : RevisedContraryStartRuleReviewByCanon1362p2) (law : VersionId) : Prop :=
+  review.applicableLawForAction law c.offender c.delict c.criminalAction ∧
+  review.lawEstablishesDifferentStartRule law c.offender c.delict c.criminalAction
+
+def RevisedAlternativeStartDayEstablishedByCanon1362p2 (c : CriminalActionPrescriptionCaseByCanon1362)
+    (review : RevisedContraryStartRuleReviewByCanon1362p2) (day : CalendarDate) : Prop :=
+  (∃ law, ApplicableOtherStartRuleByCanon1362p2 c review law) ∧
+  (∀ law, ApplicableOtherStartRuleByCanon1362p2 c review law →
+     review.actualStartDayUnderRule law c.offender c.delict c.criminalAction day) ∧
+  (∀ law otherDay, ApplicableOtherStartRuleByCanon1362p2 c review law →
+    review.actualStartDayUnderRule law c.offender c.delict c.criminalAction otherDay → otherDay = day)
+
+inductive SuspensionProcessReviewByCanon1362p3 where
+  | continuingThroughEvaluation
+  | ceasedAt (cessation : Instant)
+  | unreviewed
+  deriving DecidableEq, Repr
+
+/-- Facts of the actual Book VII proceeding are separately reviewed;
+the trigger identity, accused, action and libellus must correspond. -/
+structure BookVIIActionPrescriptionGateByCanon1362p3 where
+  base : CriminalActionPrescriptionCaseByCanon1362
+  process : EventId
+  trigger : EventId
+  triggerTime : Instant
+  prescriptionStart : Instant
+  evaluatedAt : Instant
+  citedAccordingToCanon1723 : PhysicalPersonId → EventId → EventId → EventId → Instant → Prop
+  libellus : EventId
+  libellusPresentationTime : Instant
+  libellusActuallyPresentedUnderCanon1721p1 : PhysicalPersonId → EventId → EventId → EventId → Instant → Prop
+  informedOfSameLibellusUnderCanon1507p3 : PhysicalPersonId → EventId → EventId → EventId → EventId → Instant → Prop
+  extrajudicialPenaltyProcedureActuallyProceeds : PhysicalPersonId → EventId → EventId → EventId → Instant → Prop
+  observingCanon1720p1ForSameProceeding : PhysicalPersonId → EventId → EventId → EventId → Instant → Prop
+  actionStillSubsistsAtTrigger : PhysicalPersonId → EventId → EventId → Instant → Prop
+  reviewedThreeYearSuspensionCompletion : EventId → EventId → Instant → Instant → Prop
+  threeYearSuspensionCompletion : Instant
+  reviewedProcessStatus : EventId → Instant → SuspensionProcessReviewByCanon1362p3
+
+def BookVIITriggerForPrescriptionSuspensionByCanon1362p3 (c : BookVIIActionPrescriptionGateByCanon1362p3) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  c.actionStillSubsistsAtTrigger c.base.offender c.base.delict c.base.criminalAction c.triggerTime ∧
+  (c.citedAccordingToCanon1723 c.base.offender c.base.criminalAction c.process c.trigger c.triggerTime ∨
+   (c.libellusActuallyPresentedUnderCanon1721p1 c.base.offender c.base.criminalAction c.process
+      c.libellus c.libellusPresentationTime ∧
+    c.libellusPresentationTime.tick ≤ c.triggerTime.tick ∧
+    c.informedOfSameLibellusUnderCanon1507p3 c.base.offender c.base.criminalAction c.process
+      c.libellus c.trigger c.triggerTime) ∨
+   (c.extrajudicialPenaltyProcedureActuallyProceeds c.base.offender c.base.criminalAction c.process c.trigger c.triggerTime ∧
+    c.observingCanon1720p1ForSameProceeding c.base.offender c.base.criminalAction c.process c.trigger c.triggerTime))
+
+/-- Exact effective end of the reviewed suspension episode, limited by
+its three-year completion or earlier cessation of the same process.
+Unknown process status is not evidence of ongoing proceedings. -/
+def SuspensionEndEstablishedByCanon1362p3 (c : BookVIIActionPrescriptionGateByCanon1362p3)
+    (finish : Instant) : Prop :=
+  BookVIITriggerForPrescriptionSuspensionByCanon1362p3 c ∧
+  c.prescriptionStart.tick ≤ c.triggerTime.tick ∧
+  c.triggerTime.tick ≤ c.evaluatedAt.tick ∧
+  c.triggerTime.tick < c.threeYearSuspensionCompletion.tick ∧
+  c.reviewedThreeYearSuspensionCompletion c.base.criminalAction c.process c.triggerTime
+    c.threeYearSuspensionCompletion ∧
+  match c.reviewedProcessStatus c.process c.evaluatedAt with
+  | .continuingThroughEvaluation => finish = c.threeYearSuspensionCompletion
+  | .ceasedAt cessation =>
+    c.triggerTime.tick ≤ cessation.tick ∧ cessation.tick ≤ c.evaluatedAt.tick ∧
+    finish.tick = min cessation.tick c.threeYearSuspensionCompletion.tick
+  | .unreviewed => False
+
+def PrescriptionSuspendedByCanon1362p3 (c : BookVIIActionPrescriptionGateByCanon1362p3) : Prop :=
+  ∃ finish, SuspensionEndEstablishedByCanon1362p3 c finish ∧ c.evaluatedAt.tick < finish.tick
+
+def PrescriptionClockResumesByCanon1362p3 (c : BookVIIActionPrescriptionGateByCanon1362p3) : Prop :=
+  ∃ finish, SuspensionEndEstablishedByCanon1362p3 c finish ∧ finish.tick ≤ c.evaluatedAt.tick
+
+def AccumulatedPrescriptionTimeByCanon1362p3 (c : BookVIIActionPrescriptionGateByCanon1362p3)
+    (finish : Instant) (counted : Nat) : Prop :=
+  SuspensionEndEstablishedByCanon1362p3 c finish ∧
+  counted = (c.triggerTime.tick - c.prescriptionStart.tick) + (c.evaluatedAt.tick - finish.tick)
+
+theorem canon1362p3_no_book_vii_trigger_no_suspension
+    (c : BookVIIActionPrescriptionGateByCanon1362p3)
+    (noTrigger : ¬ BookVIITriggerForPrescriptionSuspensionByCanon1362p3 c) :
+    ¬ PrescriptionSuspendedByCanon1362p3 c := by
+  intro suspended
+  rcases suspended with ⟨_, finish, _⟩
+  exact noTrigger finish.1
+
+theorem canon1362p3_suspension_expires_after_three_years
+    (c : BookVIIActionPrescriptionGateByCanon1362p3)
+    (endEstablished : SuspensionEndEstablishedByCanon1362p3 c c.threeYearSuspensionCompletion)
+    (elapsed : c.threeYearSuspensionCompletion.tick ≤ c.evaluatedAt.tick) :
+    PrescriptionClockResumesByCanon1362p3 c := ⟨c.threeYearSuspensionCompletion,endEstablished,elapsed⟩
+
+theorem canon1362p3_process_cessation_resumes_prescription_clock
+    (c : BookVIIActionPrescriptionGateByCanon1362p3) (cessation : Instant)
+    (status : c.reviewedProcessStatus c.process c.evaluatedAt = .ceasedAt cessation)
+    (endEstablished : SuspensionEndEstablishedByCanon1362p3 c cessation) :
+    PrescriptionClockResumesByCanon1362p3 c := by
+  have bounds := endEstablished.2.2.2.2.2
+  rw [status] at bounds
+  exact ⟨cessation,endEstablished,bounds.2.1⟩
+
+theorem canon1362p3_prescription_resumption_preserves_previous_elapsed_time
+    (c : BookVIIActionPrescriptionGateByCanon1362p3) (finish : Instant)
+    (endEstablished : SuspensionEndEstablishedByCanon1362p3 c finish)
+    (resumed : finish.tick ≤ c.evaluatedAt.tick) :
+    AccumulatedPrescriptionTimeByCanon1362p3 c finish
+      ((c.triggerTime.tick - c.prescriptionStart.tick) + (c.evaluatedAt.tick - finish.tick)) :=
+  ⟨endEstablished,rfl⟩
+
+/-- Review of operative suspension effects on the same period of the
+identified action. If more than one candidate trigger exists, the
+review of the complete legal clock effect is supplied; a caller cannot
+silently ignore a known qualifying episode by choosing the no-suspension
+route. The clock result below is conditional on that complete review. -/
+structure RevisedPrescriptionClockReviewByCanon1362p3 where
+  knownEpisode : BookVIIActionPrescriptionGateByCanon1362p3 → Prop
+  reviewedNoApplicableSuspension : PhysicalPersonId → EventId → EventId → Instant → Instant → Prop
+  reviewedOperativeAndCompleteEpisode : BookVIIActionPrescriptionGateByCanon1362p3 → Prop
+  reviewedTermCompletionAgainstCountedTime : PhysicalPersonId → EventId → EventId →
+    PrescriptionTermByCanon1362 → Instant → Instant → Nat → Instant → Prop
+
+def KnownSameActionSuspensionByCanon1362p3 (base : CriminalActionPrescriptionCaseByCanon1362)
+    (timeReview : PrescriptionCompletionReviewByCanon1362) (clockReview : RevisedPrescriptionClockReviewByCanon1362p3)
+    (episode : BookVIIActionPrescriptionGateByCanon1362p3) : Prop :=
+  clockReview.knownEpisode episode ∧
+  episode.base.offender = base.offender ∧ episode.base.delict = base.delict ∧
+  episode.base.criminalAction = base.criminalAction ∧
+  episode.prescriptionStart = timeReview.start ∧ episode.evaluatedAt = timeReview.evaluatedAt ∧
+  episode.triggerTime.tick ≤ timeReview.evaluatedAt.tick ∧
+  BookVIITriggerForPrescriptionSuspensionByCanon1362p3 episode
+
+def RevisedCountedRunningTimeByCanon1362p3 (base : CriminalActionPrescriptionCaseByCanon1362)
+    (timeReview : PrescriptionCompletionReviewByCanon1362) (clockReview : RevisedPrescriptionClockReviewByCanon1362p3)
+    (counted : Nat) : Prop :=
+  (clockReview.reviewedNoApplicableSuspension base.offender base.delict base.criminalAction timeReview.start timeReview.evaluatedAt ∧
+   (¬ ∃ episode, KnownSameActionSuspensionByCanon1362p3 base timeReview clockReview episode) ∧
+   timeReview.start.tick ≤ timeReview.evaluatedAt.tick ∧ counted = timeReview.evaluatedAt.tick - timeReview.start.tick) ∨
+  (∃ episode finish, KnownSameActionSuspensionByCanon1362p3 base timeReview clockReview episode ∧
+   clockReview.reviewedOperativeAndCompleteEpisode episode ∧
+   AccumulatedPrescriptionTimeByCanon1362p3 episode finish counted ∧ finish.tick ≤ episode.evaluatedAt.tick)
+
+def RevisedPrescriptionCompletionConsistentWithClockByCanon1362p3 (base : CriminalActionPrescriptionCaseByCanon1362)
+    (timeReview : PrescriptionCompletionReviewByCanon1362) (clockReview : RevisedPrescriptionClockReviewByCanon1362p3)
+    (term : PrescriptionTermByCanon1362) : Prop :=
+  ∃ counted, RevisedCountedRunningTimeByCanon1362p3 base timeReview clockReview counted ∧
+    clockReview.reviewedTermCompletionAgainstCountedTime base.offender base.delict base.criminalAction
+      term timeReview.start timeReview.evaluatedAt counted timeReview.completion
+
+structure RevisedGeneralPrescriptionCaseByCanon1362p1 where
+  base : CriminalActionPrescriptionCaseByCanon1362
+  timeReview : PrescriptionCompletionReviewByCanon1362
+  startReview : PrescriptionStartDayReviewByCanon1362p2
+  contraryStartReview : RevisedContraryStartRuleReviewByCanon1362p2
+  clockReview : RevisedPrescriptionClockReviewByCanon1362p3
+  exceptionReview : EventId → EventId → RevisedPrescriptionExceptionByCanon1362p1 →
+    PrescriptionExceptionReviewStatusByCanon1362
+  revisedListedOffenseEstablished : PhysicalPersonId → EventId → RevisedListedOffenseByCanon1362p1i2 → Prop
+  particularTermReview : ParticularPrescriptionTermReviewByCanon1362p1i3
+
+def RevisedGeneralPrescriptionRouteByCanon1362p1 (c : RevisedGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .listedOffense = .doesNotApply ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .particularLawOtherTerm = .doesNotApply ∧
+  (¬ (∃ offense, c.revisedListedOffenseEstablished c.base.offender c.base.delict offense)) ∧
+  ¬ (∃ term, QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview term)
+
+def RevisedDefaultStartRuleAvailableByCanon1362p2 (c : RevisedGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.contraryStartReview.reviewedNoOtherStartRule c.base.offender c.base.delict c.base.criminalAction ∧
+  ¬ (∃ law, ApplicableOtherStartRuleByCanon1362p2 c.base c.contraryStartReview law)
+
+def RevisedPrescriptionStartEstablishedByCanon1362p2 (c : RevisedGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  ((RevisedDefaultStartRuleAvailableByCanon1362p2 c ∧ StatutoryPrescriptionStartDayByCanon1362p2 c.base c.startReview) ∨
+    RevisedAlternativeStartDayEstablishedByCanon1362p2 c.base c.contraryStartReview c.startReview.startDay) ∧
+  c.startReview.reviewedStartInstantCorrespondsToDay c.base.offender c.base.delict c.startReview.startDay c.timeReview.start
+
+def RevisedPrescriptionTermElapsedByCanon1362 (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (term : PrescriptionTermByCanon1362) : Prop :=
+  RevisedPrescriptionStartEstablishedByCanon1362p2 c ∧
+  PrescriptionTermElapsedByCanon1362 c.base c.timeReview term ∧
+  RevisedPrescriptionCompletionConsistentWithClockByCanon1362p3 c.base c.timeReview c.clockReview term
+
+def RevisedGeneralCriminalActionExtinguishedByCanon1362p1 (c : RevisedGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  RevisedGeneralPrescriptionRouteByCanon1362p1 c ∧
+  RevisedPrescriptionTermElapsedByCanon1362 c generalThreeYearTermByCanon1362
+
 inductive OffensePrescriptionClassByCanon1362 where
   | ordinaryCommonLawOffense
   | doctrineOfFaithReservedToDicastery
   | enumeratedSevenYearOffense
   | canon1398p1Offense
-  | particularLawOffense (yearsSetByParticularLaw : Nat)
+  | particularLawOffense (term : PrescriptionTermByCanon1362)
   deriving DecidableEq, Repr
 
-def PrescriptionPeriodYearsByCanon1362p1 : OffensePrescriptionClassByCanon1362 → Option Nat
-  | .ordinaryCommonLawOffense => some 3
+def PrescriptionPeriodByCanon1362p1 : OffensePrescriptionClassByCanon1362 → Option PrescriptionTermByCanon1362
+  | .ordinaryCommonLawOffense => some ⟨.year,3⟩
   | .doctrineOfFaithReservedToDicastery => none
-  | .enumeratedSevenYearOffense => some 7
-  | .canon1398p1Offense => some 20
-  | .particularLawOffense years => some years
+  | .enumeratedSevenYearOffense => some ⟨.year,7⟩
+  | .canon1398p1Offense => some ⟨.year,20⟩
+  | .particularLawOffense term => some term
 
-theorem canon1362p1_general_action_period_is_three_years :
-    PrescriptionPeriodYearsByCanon1362p1 .ordinaryCommonLawOffense = some 3 := rfl
+theorem canon1362p1_general_action_period_is_three_years
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (route : RevisedGeneralPrescriptionRouteByCanon1362p1 c)
+    (elapsed : RevisedPrescriptionTermElapsedByCanon1362 c generalThreeYearTermByCanon1362) :
+    RevisedGeneralCriminalActionExtinguishedByCanon1362p1 c := ⟨route, elapsed⟩
 
-theorem canon1362p1_enumerated_action_period_is_seven_years :
-    PrescriptionPeriodYearsByCanon1362p1 .enumeratedSevenYearOffense = some 7 := rfl
+theorem canon1362p1_any_applicable_revised_exception_excludes_general_route
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1) (exception : RevisedPrescriptionExceptionByCanon1362p1)
+    (applies : c.exceptionReview c.base.criminalAction c.base.delict exception = .applies) :
+    ¬ RevisedGeneralPrescriptionRouteByCanon1362p1 c := by
+  intro route
+  cases exception with
+  | reservedToCongregationForDoctrineOfFaith =>
+    have wrong := applies.symm.trans route.2.1
+    contradiction
+  | listedOffense =>
+    have wrong := applies.symm.trans route.2.2.1
+    contradiction
+  | particularLawOtherTerm =>
+    have wrong := applies.symm.trans route.2.2.2.1
+    contradiction
 
-theorem canon1362p1_canon1398p1_action_period_is_twenty_years :
-    PrescriptionPeriodYearsByCanon1362p1 .canon1398p1Offense = some 20 := rfl
+def RevisedListedActionByCanon1362p1i2 (c : RevisedGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  (∃ offense, c.revisedListedOffenseEstablished c.base.offender c.base.delict offense)
 
-theorem canon1362p1_reserved_faith_offense_uses_special_norms_not_general_period :
-    PrescriptionPeriodYearsByCanon1362p1 .doctrineOfFaithReservedToDicastery = none := rfl
+/-- Do not silently select a shorter term if different reviewed
+classifications for the same identified delict would select different
+periods. A qualified source classification is required. The reserved
+special-norm exception remains expressly preserved by the statute. -/
+def RevisedListedTermRouteByCanon1362p1i2 (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (term : PrescriptionTermByCanon1362) : Prop :=
+  RevisedListedActionByCanon1362p1i2 c ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply ∧
+  (∀ offense, c.revisedListedOffenseEstablished c.base.offender c.base.delict offense →
+    RevisedListedTermByCanon1362p1i2 offense = term)
+
+def RevisedListedCriminalActionExtinguishedByCanon1362p1i2 (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (term : PrescriptionTermByCanon1362) : Prop :=
+  RevisedListedTermRouteByCanon1362p1i2 c term ∧ RevisedPrescriptionTermElapsedByCanon1362 c term
+
+theorem canon1362p1_enumerated_action_period_is_seven_years
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (route : RevisedListedTermRouteByCanon1362p1i2 c ⟨.year,7⟩)
+    (elapsed : RevisedPrescriptionTermElapsedByCanon1362 c ⟨.year,7⟩) :
+    RevisedListedCriminalActionExtinguishedByCanon1362p1i2 c ⟨.year,7⟩ := ⟨route, elapsed⟩
+
+theorem canon1362p1_canon1398p1_action_period_is_twenty_years
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (route : RevisedListedTermRouteByCanon1362p1i2 c ⟨.year,20⟩)
+    (elapsed : RevisedPrescriptionTermElapsedByCanon1362 c ⟨.year,20⟩) :
+    RevisedListedCriminalActionExtinguishedByCanon1362p1i2 c ⟨.year,20⟩ := ⟨route, elapsed⟩
+
+theorem canon1362p1i2_actual_listed_offense_excludes_general_even_if_label_inconsistent
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (listed : RevisedListedActionByCanon1362p1i2 c) :
+    ¬ RevisedGeneralPrescriptionRouteByCanon1362p1 c :=
+  fun general => general.2.2.2.2.1 listed.2
+
+def RevisedReservedActionByCanon1362p1i1 (c : RevisedGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .applies
+
+/-- The revised clause directs the reserved action to special norms. It
+does not itself supply a numerical prescription period. -/
+inductive RevisedSpecialNormsRequiredByCanon1362p1i1
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1) : Prop where
+  | reserved : RevisedReservedActionByCanon1362p1i1 c → RevisedSpecialNormsRequiredByCanon1362p1i1 c
+
+theorem canon1362p1_reserved_faith_offense_uses_special_norms_not_general_period
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (reserved : RevisedReservedActionByCanon1362p1i1 c) :
+    RevisedSpecialNormsRequiredByCanon1362p1i1 c ∧ ¬ RevisedGeneralPrescriptionRouteByCanon1362p1 c :=
+  ⟨.reserved reserved, canon1362p1_any_applicable_revised_exception_excludes_general_route c
+    .reservedToCongregationForDoctrineOfFaith reserved.2⟩
+
+def RevisedParticularTermRouteByCanon1362p1i3 (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (term : PrescriptionTermByCanon1362) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview term ∧
+  (∀ other, QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview other → other = term)
+
+def RevisedParticularTermCriminalActionExtinguishedByCanon1362p1i3
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1) (term : PrescriptionTermByCanon1362) : Prop :=
+  RevisedParticularTermRouteByCanon1362p1i3 c term ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply ∧
+  RevisedPrescriptionTermElapsedByCanon1362 c term
 
 theorem canon1362p1_particular_law_period_is_preserved_as_an_explicit_parameter
-    (yearsSetByParticularLaw : Nat) :
-    PrescriptionPeriodYearsByCanon1362p1 (.particularLawOffense yearsSetByParticularLaw) =
-      some yearsSetByParticularLaw := rfl
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1) (term : PrescriptionTermByCanon1362)
+    (actual : c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction)
+    (termEstablished : QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview term)
+    (agrees : ∀ other, QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview other → other = term) :
+    RevisedParticularTermRouteByCanon1362p1i3 c term := ⟨actual, termEstablished, agrees⟩
 
-inductive OffenseDurationByCanon1362p2 where
-  | completedOn (day : Nat)
-  | permanentOrHabitualEndedOn (day : Nat)
-  deriving DecidableEq, Repr
+theorem canon1362p1i3_actual_particular_term_excludes_general_even_if_label_inconsistent
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1) (term : PrescriptionTermByCanon1362)
+    (otherTerm : QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview term) :
+    ¬ RevisedGeneralPrescriptionRouteByCanon1362p1 c :=
+  fun general => general.2.2.2.2.2 ⟨term, otherTerm⟩
 
-def PrescriptionBeginsOnByCanon1362p2 : OffenseDurationByCanon1362p2 → Nat
-  | .completedOn day => day
-  | .permanentOrHabitualEndedOn day => day
+theorem canon1362p1i3_nonreserved_action_extinguished_after_particular_term
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1) (term : PrescriptionTermByCanon1362)
+    (route : RevisedParticularTermRouteByCanon1362p1i3 c term)
+    (notReserved : c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply)
+    (elapsed : RevisedPrescriptionTermElapsedByCanon1362 c term) :
+    RevisedParticularTermCriminalActionExtinguishedByCanon1362p1i3 c term := ⟨route, notReserved, elapsed⟩
 
 theorem canon1362p2_permanent_or_habitual_offense_starts_at_cessation
-    (cessationDay : Nat) :
-    PrescriptionBeginsOnByCanon1362p2 (.permanentOrHabitualEndedOn cessationDay) = cessationDay := rfl
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (action : c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction)
+    (defaultRoute : RevisedDefaultStartRuleAvailableByCanon1362p2 c)
+    (pattern : c.startReview.pattern c.base.offender c.base.delict = .permanent ∨
+      c.startReview.pattern c.base.offender c.base.delict = .habitual)
+    (cessation : c.startReview.actualCessationDay c.base.offender c.base.delict c.startReview.startDay)
+    (correspondence : c.startReview.reviewedStartInstantCorrespondsToDay c.base.offender c.base.delict
+      c.startReview.startDay c.timeReview.start) :
+    RevisedPrescriptionStartEstablishedByCanon1362p2 c :=
+  ⟨action, Or.inl ⟨defaultRoute, Or.inr ⟨pattern, cessation⟩⟩, correspondence⟩
 
 theorem canon1362p2_completed_offense_starts_on_commission_day
-    (commissionDay : Nat) :
-    PrescriptionBeginsOnByCanon1362p2 (.completedOn commissionDay) = commissionDay := rfl
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (action : c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction)
+    (defaultRoute : RevisedDefaultStartRuleAvailableByCanon1362p2 c)
+    (pattern : c.startReview.pattern c.base.offender c.base.delict = .completedNoncontinuing)
+    (commission : c.startReview.actualCommissionDay c.base.offender c.base.delict c.startReview.startDay)
+    (correspondence : c.startReview.reviewedStartInstantCorrespondsToDay c.base.offender c.base.delict
+      c.startReview.startDay c.timeReview.start) :
+    RevisedPrescriptionStartEstablishedByCanon1362p2 c :=
+  ⟨action, Or.inl ⟨defaultRoute, Or.inl ⟨pattern, commission⟩⟩, correspondence⟩
 
-/-! C.1362 §3 makes interruption of the running limitation period depend on
-specified Book VII notice or extrajudicial-proceeding events. These inputs
-must be established under Book VII; this module does not certify them. -/
-structure BookVIIActionPrescriptionGateByCanon1362p3 where
-  citedAccordingToCanon1723 : Bool
-  informedOfLibellusUnderCanon1507p3 : Bool
-  libellusPresentedUnderCanon1721p1 : Bool
-  proceedingFollowsCanon1720p1 : Bool
-  penalProcessHasCeased : Bool
-  suspensionElapsedYears : Nat
+theorem canon1362p2_applicable_different_start_rule_displaces_default
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1) (law : VersionId)
+    (applicable : ApplicableOtherStartRuleByCanon1362p2 c.base c.contraryStartReview law) :
+    ¬ RevisedDefaultStartRuleAvailableByCanon1362p2 c :=
+  fun defaultRoute => defaultRoute.2 ⟨law, applicable⟩
 
-def BookVIITriggerForPrescriptionSuspensionByCanon1362p3
-    (c : BookVIIActionPrescriptionGateByCanon1362p3) : Prop :=
-  (c.citedAccordingToCanon1723 = true \/
-    (c.informedOfLibellusUnderCanon1507p3 = true /\ c.libellusPresentedUnderCanon1721p1 = true)) \/
-    c.proceedingFollowsCanon1720p1 = true
-
-def PrescriptionSuspendedByCanon1362p3 (c : BookVIIActionPrescriptionGateByCanon1362p3) : Prop :=
-  BookVIITriggerForPrescriptionSuspensionByCanon1362p3 c /\
-    c.penalProcessHasCeased = false /\ c.suspensionElapsedYears < 3
-
-def PrescriptionClockResumesByCanon1362p3 (c : BookVIIActionPrescriptionGateByCanon1362p3) : Prop :=
-  c.penalProcessHasCeased = true \/ c.suspensionElapsedYears >= 3
-
-theorem canon1362p3_no_book_vii_trigger_no_suspension
-    (c : BookVIIActionPrescriptionGateByCanon1362p3)
-    (noCitation : c.citedAccordingToCanon1723 = false)
-    (noNotice : c.informedOfLibellusUnderCanon1507p3 = false)
-    (noDecreeRoute : c.proceedingFollowsCanon1720p1 = false) :
-    Not (PrescriptionSuspendedByCanon1362p3 c) := by
-  intro suspended
-  rcases suspended.1 with initial | decree
-  · rcases initial with citation | notice
-    · exact Bool.noConfusion (noCitation.symm.trans citation)
-    · exact Bool.noConfusion (noNotice.symm.trans notice.1)
-  · exact Bool.noConfusion (noDecreeRoute.symm.trans decree)
-
-theorem canon1362p3_suspension_expires_after_three_years
-    (c : BookVIIActionPrescriptionGateByCanon1362p3)
-    (threeYears : c.suspensionElapsedYears >= 3) :
-    PrescriptionClockResumesByCanon1362p3 c := Or.inr threeYears
-
-theorem canon1362p3_process_cessation_resumes_prescription_clock
-    (c : BookVIIActionPrescriptionGateByCanon1362p3)
-    (ceased : c.penalProcessHasCeased = true) :
-    PrescriptionClockResumesByCanon1362p3 c := Or.inl ceased
+theorem canon1362p2_actual_reviewed_alternative_start_day_controls
+    (c : RevisedGeneralPrescriptionCaseByCanon1362p1)
+    (action : c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction)
+    (alternative : RevisedAlternativeStartDayEstablishedByCanon1362p2 c.base c.contraryStartReview c.startReview.startDay)
+    (correspondence : c.startReview.reviewedStartInstantCorrespondsToDay c.base.offender c.base.delict
+      c.startReview.startDay c.timeReview.start) :
+    RevisedPrescriptionStartEstablishedByCanon1362p2 c := ⟨action, Or.inr alternative, correspondence⟩
 
 /-! C.1363 makes enforcement limitation depend on notice of the execution
 decree within the period computed by c.1362. The period calculation is an
 explicit input, including for an extra-judicially imposed penalty. -/
+inductive ExecutionPrescriptionSourceTrackByCanon1363 where
+  | original1983 | revised2021
+  deriving DecidableEq, Repr
+
+structure ExecutionPrescriptionCaseByCanon1363 where
+  offender : PhysicalPersonId
+  delict : EventId
+  penalty : EventId
+  criminalAction : EventId
+  executionAction : EventId
+  decision : ActId
+  actualExecutionActionForDecisionAndPenalty : PhysicalPersonId → EventId → EventId → EventId → EventId → ActId → Prop
+
+structure ExecutionPrescriptionTimeReviewByCanon1363 where
+  period : PrescriptionTermByCanon1362
+  finalityDay : CalendarDate
+  start : Instant
+  completion : Instant
+  evaluatedAt : Instant
+  reviewedApplicablePeriodUnderCanon1362 : ExecutionPrescriptionSourceTrackByCanon1363 →
+    PhysicalPersonId → EventId → EventId → EventId → PrescriptionTermByCanon1362 → Prop
+  reviewedStartInstantCorrespondsToFinalityDay : ActId → CalendarDate → Instant → Prop
+  reviewedExecutionPeriodCompletion : EventId → ActId → PrescriptionTermByCanon1362 → Instant → Instant → Prop
+
+structure JudicialExecutionReviewByCanon1363p1 where
+  actualCondemnatorySentenceForPenalty : ActId → PhysicalPersonId → EventId → Prop
+  actualDaySentenceBecameResIudicata : ActId → CalendarDate → Prop
+  actualJudgeExecutoryDecreeUnderCanon1651 : SubjectId → ActId → ActId → PhysicalPersonId → EventId → Prop
+  legallyQualifyingNotificationToOffender : PhysicalPersonId → ActId → Instant → Prop
+  completeNotificationReviewThroughDeadline : PhysicalPersonId → ActId → Instant → Prop
+
+def JudicialExecutionScopeByCanon1363p1 (c : ExecutionPrescriptionCaseByCanon1363)
+    (timeReview : ExecutionPrescriptionTimeReviewByCanon1363) (judicial : JudicialExecutionReviewByCanon1363p1) : Prop :=
+  c.actualExecutionActionForDecisionAndPenalty c.offender c.delict c.penalty c.criminalAction c.executionAction c.decision ∧
+  judicial.actualCondemnatorySentenceForPenalty c.decision c.offender c.penalty ∧
+  judicial.actualDaySentenceBecameResIudicata c.decision timeReview.finalityDay
+
+def ExecutionPeriodElapsedByCanon1363 (c : ExecutionPrescriptionCaseByCanon1363)
+    (timeReview : ExecutionPrescriptionTimeReviewByCanon1363) (track : ExecutionPrescriptionSourceTrackByCanon1363) : Prop :=
+  timeReview.reviewedApplicablePeriodUnderCanon1362 track c.offender c.delict c.penalty c.criminalAction
+    timeReview.period ∧
+  timeReview.reviewedStartInstantCorrespondsToFinalityDay c.decision timeReview.finalityDay timeReview.start ∧
+  timeReview.reviewedExecutionPeriodCompletion c.executionAction c.decision timeReview.period timeReview.start
+    timeReview.completion ∧
+  timeReview.start.tick ≤ timeReview.completion.tick ∧ timeReview.completion.tick ≤ timeReview.evaluatedAt.tick
+
+/-- Notification by the deadline must concern an actual qualifying
+executory decree for the same condemnatory sentence and penalty.
+Whether a prior notification is legally qualifying is itself supplied. -/
+def TimelyJudicialExecutionNotificationByCanon1363p1 (c : ExecutionPrescriptionCaseByCanon1363)
+    (timeReview : ExecutionPrescriptionTimeReviewByCanon1363) (judicial : JudicialExecutionReviewByCanon1363p1) : Prop :=
+  ∃ judge decree atTime, judicial.actualJudgeExecutoryDecreeUnderCanon1651 judge c.decision decree
+    c.offender c.penalty ∧ judicial.legallyQualifyingNotificationToOffender c.offender decree atTime ∧
+    atTime.tick ≤ timeReview.completion.tick
+
+def NoTimelyJudicialExecutionNotificationByCanon1363p1 (c : ExecutionPrescriptionCaseByCanon1363)
+    (timeReview : ExecutionPrescriptionTimeReviewByCanon1363) (judicial : JudicialExecutionReviewByCanon1363p1) : Prop :=
+  judicial.completeNotificationReviewThroughDeadline c.offender c.decision timeReview.completion ∧
+  ¬ TimelyJudicialExecutionNotificationByCanon1363p1 c timeReview judicial
+
+-- The extrajudicial route adapts the judicial finality and notification
+-- conditions. The exact analogous legal start and notice are supplied.
+structure ExtrajudicialExecutionReviewByCanon1363p2 where
+  actualDecreeImposingPenalty : ActId → PhysicalPersonId → EventId → Prop
+  reviewedAnalogousFinalityDay : ActId → CalendarDate → Prop
+  legallyQualifyingAdaptedExecutionInstrument : ActId → ActId → PhysicalPersonId → EventId → Prop
+  legallyQualifyingAdaptedNotificationToOffender : PhysicalPersonId → ActId → Instant → Prop
+  completeAdaptedNoticeReviewThroughDeadline : PhysicalPersonId → ActId → Instant → Prop
+
+def ExtrajudicialExecutionScopeByCanon1363p2 (c : ExecutionPrescriptionCaseByCanon1363)
+    (timeReview : ExecutionPrescriptionTimeReviewByCanon1363)
+    (review : ExtrajudicialExecutionReviewByCanon1363p2) : Prop :=
+  c.actualExecutionActionForDecisionAndPenalty c.offender c.delict c.penalty c.criminalAction c.executionAction c.decision ∧
+  review.actualDecreeImposingPenalty c.decision c.offender c.penalty ∧
+  review.reviewedAnalogousFinalityDay c.decision timeReview.finalityDay
+
+def TimelyExtrajudicialExecutionNotificationByCanon1363p2 (c : ExecutionPrescriptionCaseByCanon1363)
+    (timeReview : ExecutionPrescriptionTimeReviewByCanon1363)
+    (review : ExtrajudicialExecutionReviewByCanon1363p2) : Prop :=
+  ∃ instrument atTime, review.legallyQualifyingAdaptedExecutionInstrument c.decision instrument c.offender c.penalty ∧
+    review.legallyQualifyingAdaptedNotificationToOffender c.offender instrument atTime ∧
+    atTime.tick ≤ timeReview.completion.tick
+
+def NoTimelyExtrajudicialExecutionNotificationByCanon1363p2 (c : ExecutionPrescriptionCaseByCanon1363)
+    (timeReview : ExecutionPrescriptionTimeReviewByCanon1363)
+    (review : ExtrajudicialExecutionReviewByCanon1363p2) : Prop :=
+  review.completeAdaptedNoticeReviewThroughDeadline c.offender c.decision timeReview.completion ∧
+  ¬ TimelyExtrajudicialExecutionNotificationByCanon1363p2 c timeReview review
+
 structure PenaltyExecutionLimitationByCanon1363 where
-  sentenceOrDecreeIsFinal : Bool
-  penaltyImposedOrDeclaredExtraJudicially : Bool
-  executionDecreeNotified : Bool
-  canon1362LimitationTermElapsedFromFinalDecision : Bool
+  base : ExecutionPrescriptionCaseByCanon1363
+  timeReview : ExecutionPrescriptionTimeReviewByCanon1363
+  judicialReview : JudicialExecutionReviewByCanon1363p1
+  extrajudicialReview : ExtrajudicialExecutionReviewByCanon1363p2
+
+def JudicialExecutionActionExtinguishedByCanon1363p1 (c : PenaltyExecutionLimitationByCanon1363) : Prop :=
+  JudicialExecutionScopeByCanon1363p1 c.base c.timeReview c.judicialReview ∧
+  NoTimelyJudicialExecutionNotificationByCanon1363p1 c.base c.timeReview c.judicialReview ∧
+  ExecutionPeriodElapsedByCanon1363 c.base c.timeReview .revised2021
+
+def ExtrajudicialExecutionActionExtinguishedByCanon1363p2 (c : PenaltyExecutionLimitationByCanon1363) : Prop :=
+  ExtrajudicialExecutionScopeByCanon1363p2 c.base c.timeReview c.extrajudicialReview ∧
+  NoTimelyExtrajudicialExecutionNotificationByCanon1363p2 c.base c.timeReview c.extrajudicialReview ∧
+  ExecutionPeriodElapsedByCanon1363 c.base c.timeReview .revised2021
 
 def ExecutionActionExtinguishedByCanon1363 (c : PenaltyExecutionLimitationByCanon1363) : Prop :=
-  (c.sentenceOrDecreeIsFinal = true \/ c.penaltyImposedOrDeclaredExtraJudicially = true) /\
-    c.executionDecreeNotified = false /\ c.canon1362LimitationTermElapsedFromFinalDecision = true
+  JudicialExecutionActionExtinguishedByCanon1363p1 c ∨ ExtrajudicialExecutionActionExtinguishedByCanon1363p2 c
 
 theorem canon1363_unnotified_execution_decree_after_limitation_extinguishes_enforcement
     (c : PenaltyExecutionLimitationByCanon1363)
-    (decisionFinal : c.sentenceOrDecreeIsFinal = true)
-    (notified : c.executionDecreeNotified = false)
-    (elapsed : c.canon1362LimitationTermElapsedFromFinalDecision = true) :
-    ExecutionActionExtinguishedByCanon1363 c := ⟨Or.inl decisionFinal, notified, elapsed⟩
+    (decisionFinal : JudicialExecutionScopeByCanon1363p1 c.base c.timeReview c.judicialReview)
+    (notified : NoTimelyJudicialExecutionNotificationByCanon1363p1 c.base c.timeReview c.judicialReview)
+    (elapsed : ExecutionPeriodElapsedByCanon1363 c.base c.timeReview .revised2021) :
+    ExecutionActionExtinguishedByCanon1363 c := Or.inl ⟨decisionFinal, notified, elapsed⟩
 
 theorem canon1363_timely_execution_notice_blocks_extinction_by_this_rule
     (c : PenaltyExecutionLimitationByCanon1363)
-    (notified : c.executionDecreeNotified = true) :
-    Not (ExecutionActionExtinguishedByCanon1363 c) := by
-  intro extinguished
-  exact Bool.noConfusion (notified.symm.trans extinguished.2.1)
+    (notified : TimelyJudicialExecutionNotificationByCanon1363p1 c.base c.timeReview c.judicialReview) :
+    ¬ JudicialExecutionActionExtinguishedByCanon1363p1 c :=
+  fun extinguished => extinguished.2.1.2 notified
 
 theorem canon1363_extra_judicial_penalty_uses_same_execution_limitation
     (c : PenaltyExecutionLimitationByCanon1363)
-    (extraJudicial : c.penaltyImposedOrDeclaredExtraJudicially = true)
-    (notified : c.executionDecreeNotified = false)
-    (elapsed : c.canon1362LimitationTermElapsedFromFinalDecision = true) :
-    ExecutionActionExtinguishedByCanon1363 c := ⟨Or.inr extraJudicial, notified, elapsed⟩
+    (extraJudicial : ExtrajudicialExecutionScopeByCanon1363p2 c.base c.timeReview c.extrajudicialReview)
+    (notified : NoTimelyExtrajudicialExecutionNotificationByCanon1363p2 c.base c.timeReview c.extrajudicialReview)
+    (elapsed : ExecutionPeriodElapsedByCanon1363 c.base c.timeReview .revised2021) :
+    ExecutionActionExtinguishedByCanon1363 c := Or.inr ⟨extraJudicial, notified, elapsed⟩
+
+theorem canon1363p2_timely_adapted_notice_blocks_extrajudicial_extinction
+    (c : PenaltyExecutionLimitationByCanon1363)
+    (notice : TimelyExtrajudicialExecutionNotificationByCanon1363p2 c.base c.timeReview c.extrajudicialReview) :
+    ¬ ExtrajudicialExecutionActionExtinguishedByCanon1363p2 c :=
+  fun extinguished => extinguished.2.1.2 notice
 
 /-! C.1361 distinguishes who is affected by remission, its formal mode,
 confidentiality, and the required reparation of damage. The Ordinary's
 prudential evaluation of repair remains an explicit input. -/
+structure ProposedPenaltyRemissionByCanon1361 where
+  recipient : PhysicalPersonId
+  penalty : EventId
+  proposedRemission : ActId
+  remitter : SubjectId
+  proposedGrantOfPenaltyRemission : PhysicalPersonId → EventId → ActId → Prop
+  qualifiedRemitterFor : SubjectId → PhysicalPersonId → EventId → ActId → Prop
+
+def QualifiedProposedRemissionByCanon1361 (c : ProposedPenaltyRemissionByCanon1361) : Prop :=
+  c.proposedGrantOfPenaltyRemission c.recipient c.penalty c.proposedRemission ∧
+  c.qualifiedRemitterFor c.remitter c.recipient c.penalty c.proposedRemission
+
+structure RecipientModeReviewByCanon1361p1 where
+  recipientAbsentAtProposedGrant : PhysicalPersonId → ActId → Prop
+  qualifiedConditionForGrant : ActId → EventId → Prop
+
+inductive RemissionRecipientModeByCanon1361p1 where
+  | absentPerson
+  | conditionalGrant (condition : EventId)
+  deriving DecidableEq, Repr
+
+/-- Each mode is an independent local permission for a qualified proposed
+grant. This neither requires one of those exceptional modes for ordinary
+present unconditional remission nor determines actual grant or effectiveness. -/
+def RecipientModePermittedByCanon1361p1 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : RecipientModeReviewByCanon1361p1) (mode : RemissionRecipientModeByCanon1361p1) : Prop :=
+  QualifiedProposedRemissionByCanon1361 c ∧
+  match mode with
+  | .absentPerson => review.recipientAbsentAtProposedGrant c.recipient c.proposedRemission
+  | .conditionalGrant condition => review.qualifiedConditionForGrant c.proposedRemission condition
+
+inductive RemissionForumReviewByCanon1361p2 where
+  | externalForum | internalForum | unreviewed
+  deriving DecidableEq, Repr
+
+inductive RemissionWritingReviewByCanon1361p2 where
+  | inWriting | otherForm | unreviewed
+  deriving DecidableEq, Repr
+
+structure ExternalRemissionFormReviewByCanon1361p2 where
+  chosenForm : ActId
+  forumReview : ActId → RemissionForumReviewByCanon1361p2
+  writingReview : ActId → ActId → RemissionWritingReviewByCanon1361p2
+  graveCauseSuggestsDifferentForm : ActId → ActId → Prop
+
+def WritingRequiredByCanon1361p2 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : ExternalRemissionFormReviewByCanon1361p2) : Prop :=
+  QualifiedProposedRemissionByCanon1361 c ∧ review.forumReview c.proposedRemission = .externalForum ∧
+  ¬ review.graveCauseSuggestsDifferentForm c.proposedRemission review.chosenForm
+
+/-- Source-relative form review. Internal forum is outside this external
+requirement; an unreviewed forum or external form cannot be treated as
+compliant. Compliance with this clause is not validity. -/
+def RemissionFormConditionSatisfiedByCanon1361p2 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : ExternalRemissionFormReviewByCanon1361p2) : Prop :=
+  QualifiedProposedRemissionByCanon1361 c ∧
+  (review.forumReview c.proposedRemission = .internalForum ∨
+   (review.forumReview c.proposedRemission = .externalForum ∧
+    (review.writingReview c.proposedRemission review.chosenForm = .inWriting ∨
+      (review.writingReview c.proposedRemission review.chosenForm = .otherForm ∧
+       review.graveCauseSuggestsDifferentForm c.proposedRemission review.chosenForm))))
+
+inductive ConfidentialMatterByCanon1361p3 where
+  | petition | remission
+  deriving DecidableEq, Repr
+
+structure RemissionDisclosureReviewByCanon1361p3 where
+  matterKind : ConfidentialMatterByCanon1361p3
+  matter : ActId
+  disclosure : EventId
+  disclosedExtent : EventId
+  audience : SubjectId
+  actualPetitionForRemission : PhysicalPersonId → ActId → ActId → Prop
+  actualRemissionAct : PhysicalPersonId → ActId → Prop
+  actualDisclosureOfMatterToAudience : EventId → ActId → EventId → SubjectId → Prop
+  usefulForOffenderReputation : PhysicalPersonId → ActId → EventId → SubjectId → Prop
+  necessaryForScandalRepair : PhysicalPersonId → ActId → EventId → SubjectId → Prop
+
+def CoveredConfidentialMatterByCanon1361p3 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : RemissionDisclosureReviewByCanon1361p3) : Prop :=
+  match review.matterKind with
+  | .petition => review.actualPetitionForRemission c.recipient review.matter c.proposedRemission
+  | .remission => review.matter = c.proposedRemission ∧ review.actualRemissionAct c.recipient review.matter
+
+def DisclosureExceptionAvailableByCanon1361p3 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : RemissionDisclosureReviewByCanon1361p3) : Prop :=
+  review.usefulForOffenderReputation c.recipient review.matter review.disclosedExtent review.audience ∨
+  review.necessaryForScandalRepair c.recipient review.matter review.disclosedExtent review.audience
+
+def ActualReviewedDisclosureByCanon1361p3 (review : RemissionDisclosureReviewByCanon1361p3) : Prop :=
+  review.actualDisclosureOfMatterToAudience review.disclosure review.matter review.disclosedExtent review.audience
+
+def ConfidentialityRequiredByCanon1361p3 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : RemissionDisclosureReviewByCanon1361p3) : Prop :=
+  CoveredConfidentialMatterByCanon1361p3 c review ∧ ¬ DisclosureExceptionAvailableByCanon1361p3 c review
+
+def DisclosureWithinExceptionByCanon1361p3 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : RemissionDisclosureReviewByCanon1361p3) : Prop :=
+  CoveredConfidentialMatterByCanon1361p3 c review ∧ DisclosureExceptionAvailableByCanon1361p3 c review
+
+def ConfidentialityConditionSatisfiedByCanon1361p3 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : RemissionDisclosureReviewByCanon1361p3) : Prop :=
+  CoveredConfidentialMatterByCanon1361p3 c review ∧
+  (¬ ActualReviewedDisclosureByCanon1361p3 review ∨ DisclosureExceptionAvailableByCanon1361p3 c review)
+
+structure RemissionReparationReviewByCanon1361p4 (RemissionId : Type) where
+  ordinary : SubjectId
+  reviewedNoHarmCaused : PhysicalPersonId → EventId → Prop
+  ordinaryQualifiedToJudgeRepair : SubjectId → PhysicalPersonId → EventId → RemissionId → Prop
+  harmRepairedInPrudentJudgment : SubjectId → PhysicalPersonId → EventId → RemissionId → Prop
+
+def ReparationConditionForIdentifiedRemissionByCanon1361p4 {RemissionId : Type}
+    (offender : PhysicalPersonId) (delict : EventId) (remission : RemissionId)
+    (review : RemissionReparationReviewByCanon1361p4 RemissionId) : Prop :=
+  review.reviewedNoHarmCaused offender delict ∨
+  (review.ordinaryQualifiedToJudgeRepair review.ordinary offender delict remission ∧
+    review.harmRepairedInPrudentJudgment review.ordinary offender delict remission)
+
+structure PenaltyRemissionReparationCaseByCanon1361p4 where
+  delict : EventId
+  penaltyForDelict : PhysicalPersonId → EventId → EventId → Prop
+  review : RemissionReparationReviewByCanon1361p4 ActId
+
 structure RemissionFormByCanon1361 where
-  remissionGranted : Bool
-  recipientPresent : Bool
-  remissionConditional : Bool
-  externalForum : Bool
-  graveCauseForNonwrittenForm : Bool
-  remissionGivenInWriting : Bool
-  disclosureMade : Bool
-  disclosureUsefulToProtectReputation : Bool
-  disclosureNecessaryToRepairScandal : Bool
-  damageInflicted : Bool
-  damageRepairedAsJudgedByOrdinary : Bool
-  censureRemitted : Bool
+  base : ProposedPenaltyRemissionByCanon1361
+  formReview : ExternalRemissionFormReviewByCanon1361p2
+  disclosureReview : RemissionDisclosureReviewByCanon1361p3
+  reparation : PenaltyRemissionReparationCaseByCanon1361p4
 
-def RemissionValidlyGivenByCanon1361p1 (c : RemissionFormByCanon1361) : Prop :=
-  c.remissionGranted = true /\ (c.recipientPresent = true \/ c.remissionConditional = true)
+def RevisedRecipientModePermittedByCanon1361p1 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : RecipientModeReviewByCanon1361p1) (mode : RemissionRecipientModeByCanon1361p1) : Prop :=
+  RecipientModePermittedByCanon1361p1 c review mode
 
-theorem canon1361p1_remission_to_absent_recipient_requires_conditional_grant
-    (c : RemissionFormByCanon1361)
-    (absent : c.recipientPresent = false)
-    (notConditional : c.remissionConditional = false) :
-    Not (RemissionValidlyGivenByCanon1361p1 c) := by
-  intro valid
-  rcases valid.2 with present | conditional
-  · exact Bool.noConfusion (absent.symm.trans present)
-  · exact Bool.noConfusion (notConditional.symm.trans conditional)
+theorem canon1361p1_absent_recipient_is_independent_of_conditional_grant
+    (c : ProposedPenaltyRemissionByCanon1361) (review : RecipientModeReviewByCanon1361p1)
+    (qualified : QualifiedProposedRemissionByCanon1361 c)
+    (absent : review.recipientAbsentAtProposedGrant c.recipient c.proposedRemission) :
+    RevisedRecipientModePermittedByCanon1361p1 c review .absentPerson :=
+  ⟨qualified, absent⟩
+
+theorem canon1361p1_conditional_grant_is_independent_of_recipient_absence
+    (c : ProposedPenaltyRemissionByCanon1361) (review : RecipientModeReviewByCanon1361p1) (condition : EventId)
+    (qualified : QualifiedProposedRemissionByCanon1361 c)
+    (lawful : review.qualifiedConditionForGrant c.proposedRemission condition) :
+    RevisedRecipientModePermittedByCanon1361p1 c review (.conditionalGrant condition) :=
+  ⟨qualified, lawful⟩
 
 def ExternalForumFormCompliesByCanon1361p2 (c : RemissionFormByCanon1361) : Prop :=
-  c.externalForum = false \/ c.remissionGivenInWriting = true \/
-    c.graveCauseForNonwrittenForm = true
+  RemissionFormConditionSatisfiedByCanon1361p2 c.base c.formReview
 
 def DisclosureAllowedByCanon1361p3 (c : RemissionFormByCanon1361) : Prop :=
-  c.disclosureMade = false \/ c.disclosureUsefulToProtectReputation = true \/
-    c.disclosureNecessaryToRepairScandal = true
+  DisclosureWithinExceptionByCanon1361p3 c.base c.disclosureReview
+
+def ConfidentialityCompliedWithByCanon1361p3 (c : RemissionFormByCanon1361) : Prop :=
+  ConfidentialityConditionSatisfiedByCanon1361p3 c.base c.disclosureReview
 
 def ReparationConditionForRemissionByCanon1361p4 (c : RemissionFormByCanon1361) : Prop :=
-  c.damageInflicted = false \/ c.damageRepairedAsJudgedByOrdinary = true
+  c.reparation.penaltyForDelict c.base.recipient c.reparation.delict c.base.penalty ∧
+  ReparationConditionForIdentifiedRemissionByCanon1361p4 c.base.recipient c.reparation.delict
+    c.base.proposedRemission c.reparation.review
 
 def RemissionMayBeGivenByCanon1361 (c : RemissionFormByCanon1361) : Prop :=
-  RemissionValidlyGivenByCanon1361p1 c /\ ExternalForumFormCompliesByCanon1361p2 c /\
-    DisclosureAllowedByCanon1361p3 c /\ ReparationConditionForRemissionByCanon1361p4 c
+  QualifiedProposedRemissionByCanon1361 c.base ∧ ExternalForumFormCompliesByCanon1361p2 c ∧
+  ReparationConditionForRemissionByCanon1361p4 c
 
-def ReparationMayBeCompelledAfterCensureRemissionByCanon1361p4
-    (c : RemissionFormByCanon1361) : Prop :=
-  c.censureRemitted = true /\ c.damageInflicted = true /\
-    c.damageRepairedAsJudgedByOrdinary = false
+/-- Separate possibility described by the Dicastery Guide §80, printed
+p.98, for the external forum. This conditional interpretation does not
+replace the preceding direct textual prior-reparation requirement. -/
+structure GuideEarlyReparationReviewByCanon1361p4 where
+  repairNotCompleted : PhysicalPersonId → EventId → Prop
+  ordinaryAssessesGoodDispositions : SubjectId → PhysicalPersonId → ActId → Prop
+  ordinaryReasonablyTrustsRepairCommitment : SubjectId → PhysicalPersonId → ActId → Prop
+  ordinaryAssessesNoScandalOrOtherHarmFromRemission : SubjectId → PhysicalPersonId → ActId → Prop
+
+def PossibleEarlyRemissionUnderGuideByCanon1361p4 (c : RemissionFormByCanon1361)
+    (guide : GuideEarlyReparationReviewByCanon1361p4) : Prop :=
+  QualifiedProposedRemissionByCanon1361 c.base ∧
+  c.reparation.penaltyForDelict c.base.recipient c.reparation.delict c.base.penalty ∧
+  c.formReview.forumReview c.base.proposedRemission = .externalForum ∧
+  c.reparation.review.ordinaryQualifiedToJudgeRepair c.reparation.review.ordinary
+    c.base.recipient c.reparation.delict c.base.proposedRemission ∧
+  guide.repairNotCompleted c.base.recipient c.reparation.delict ∧
+  guide.ordinaryAssessesGoodDispositions c.reparation.review.ordinary c.base.recipient c.base.proposedRemission ∧
+  guide.ordinaryReasonablyTrustsRepairCommitment c.reparation.review.ordinary c.base.recipient c.base.proposedRemission ∧
+  guide.ordinaryAssessesNoScandalOrOtherHarmFromRemission c.reparation.review.ordinary c.base.recipient
+    c.base.proposedRemission
 
 theorem canon1361p2_external_forum_remission_requires_writing_without_grave_cause
     (c : RemissionFormByCanon1361)
-    (external : c.externalForum = true)
-    (notWritten : c.remissionGivenInWriting = false)
-    (noGraveCause : c.graveCauseForNonwrittenForm = false) :
-    Not (ExternalForumFormCompliesByCanon1361p2 c) := by
-  intro compliant
-  rcases compliant with notExternal | written | cause
-  · exact Bool.noConfusion (external.symm.trans notExternal)
-  · exact Bool.noConfusion (notWritten.symm.trans written)
-  · exact Bool.noConfusion (noGraveCause.symm.trans cause)
+    (required : WritingRequiredByCanon1361p2 c.base c.formReview)
+    (notWritten : c.formReview.writingReview c.base.proposedRemission c.formReview.chosenForm ≠ .inWriting) :
+    ¬ ExternalForumFormCompliesByCanon1361p2 c := by
+  intro complied
+  rcases complied.2 with internal | external
+  · have wrong := required.2.1.symm.trans internal
+    contradiction
+  · rcases external.2 with writing | exception
+    · exact notWritten writing
+    · exact required.2.2 exception.2
+
+theorem canon1361p2_external_writing_establishes_form_condition
+    (c : RemissionFormByCanon1361)
+    (qualified : QualifiedProposedRemissionByCanon1361 c.base)
+    (external : c.formReview.forumReview c.base.proposedRemission = .externalForum)
+    (writing : c.formReview.writingReview c.base.proposedRemission c.formReview.chosenForm = .inWriting) :
+    ExternalForumFormCompliesByCanon1361p2 c := ⟨qualified, Or.inr ⟨external, Or.inl writing⟩⟩
+
+theorem canon1361p2_grave_cause_recommending_other_form_is_exception
+    (c : RemissionFormByCanon1361)
+    (qualified : QualifiedProposedRemissionByCanon1361 c.base)
+    (external : c.formReview.forumReview c.base.proposedRemission = .externalForum)
+    (otherForm : c.formReview.writingReview c.base.proposedRemission c.formReview.chosenForm = .otherForm)
+    (cause : c.formReview.graveCauseSuggestsDifferentForm c.base.proposedRemission c.formReview.chosenForm) :
+    ExternalForumFormCompliesByCanon1361p2 c := ⟨qualified, Or.inr ⟨external, Or.inr ⟨otherForm, cause⟩⟩⟩
 
 theorem canon1361p4_unrepaired_damage_blocks_remission
     (c : RemissionFormByCanon1361)
-    (damage : c.damageInflicted = true)
-    (unrepaired : c.damageRepairedAsJudgedByOrdinary = false) :
-    Not (RemissionMayBeGivenByCanon1361 c) := by
+    (noReviewedAbsence : ¬ c.reparation.review.reviewedNoHarmCaused c.base.recipient c.reparation.delict)
+    (noPrudentRepairJudgment : ¬ c.reparation.review.harmRepairedInPrudentJudgment c.reparation.review.ordinary
+      c.base.recipient c.reparation.delict c.base.proposedRemission) :
+    ¬ RemissionMayBeGivenByCanon1361 c := by
   intro remission
-  rcases remission with ⟨_, _, _, repair⟩
-  rcases repair with noDamage | repaired
-  · exact Bool.noConfusion (damage.symm.trans noDamage)
-  · exact Bool.noConfusion (unrepaired.symm.trans repaired)
+  rcases remission.2.2.2 with noDamage | repaired
+  · exact noReviewedAbsence noDamage
+  · exact noPrudentRepairJudgment repaired.2
 
-theorem canon1361p4_reparation_can_be_compelled_even_after_censure_is_remitted
+theorem canon1361p4_reparation_condition_when_no_harm_or_prudently_judged_repaired
     (c : RemissionFormByCanon1361)
-    (remitted : c.censureRemitted = true)
-    (damage : c.damageInflicted = true)
-    (unrepaired : c.damageRepairedAsJudgedByOrdinary = false) :
-    ReparationMayBeCompelledAfterCensureRemissionByCanon1361p4 c :=
-  ⟨remitted, damage, unrepaired⟩
+    (sameDelict : c.reparation.penaltyForDelict c.base.recipient c.reparation.delict c.base.penalty)
+    (repair : ReparationConditionForIdentifiedRemissionByCanon1361p4 c.base.recipient c.reparation.delict
+      c.base.proposedRemission c.reparation.review) :
+    ReparationConditionForRemissionByCanon1361p4 c := ⟨sameDelict, repair⟩
 
 theorem canon1361p3_disclosure_without_reputation_or_scandal_reason_is_forbidden
     (c : RemissionFormByCanon1361)
-    (disclosed : c.disclosureMade = true)
-    (notUseful : c.disclosureUsefulToProtectReputation = false)
-    (notNecessary : c.disclosureNecessaryToRepairScandal = false) :
-    Not (DisclosureAllowedByCanon1361p3 c) := by
-  intro allowed
-  rcases allowed with noDisclosure | useful | necessary
-  · exact Bool.noConfusion (disclosed.symm.trans noDisclosure)
-  · exact Bool.noConfusion (notUseful.symm.trans useful)
-  · exact Bool.noConfusion (notNecessary.symm.trans necessary)
+    (notUseful : ¬ c.disclosureReview.usefulForOffenderReputation c.base.recipient c.disclosureReview.matter
+      c.disclosureReview.disclosedExtent c.disclosureReview.audience)
+    (notNecessary : ¬ c.disclosureReview.necessaryForScandalRepair c.base.recipient c.disclosureReview.matter
+      c.disclosureReview.disclosedExtent c.disclosureReview.audience) :
+    ¬ DisclosureAllowedByCanon1361p3 c :=
+  fun allowed => allowed.2.elim notUseful notNecessary
+
+theorem canon1361p3_covered_matter_disclosure_allowed_with_qualified_exception
+    (c : RemissionFormByCanon1361)
+    (covered : CoveredConfidentialMatterByCanon1361p3 c.base c.disclosureReview)
+    (exception : DisclosureExceptionAvailableByCanon1361p3 c.base c.disclosureReview) :
+    DisclosureAllowedByCanon1361p3 c := ⟨covered, exception⟩
+
+theorem canon1361p3_covered_actual_disclosure_without_exception_fails_confidentiality
+    (c : RemissionFormByCanon1361)
+    (required : ConfidentialityRequiredByCanon1361p3 c.base c.disclosureReview)
+    (disclosed : ActualReviewedDisclosureByCanon1361p3 c.disclosureReview) :
+    ¬ ConfidentialityCompliedWithByCanon1361p3 c :=
+  fun complied => complied.2.elim (fun noDisclosure => noDisclosure disclosed) required.2
 
 /-! C.1322 separates habitual incapacity from the factual question whether
 the person appeared sane at the moment of a particular violation. -/
@@ -4311,25 +5048,58 @@ inductive Canon1365DoctrineCategory where
   | doctrineOfCanon752
   deriving DecidableEq, Repr
 
+inductive DoctrineAdmonishingAuthorityByCanon1365 where
+  | apostolicSee | ordinary
+  deriving DecidableEq, Repr
+
 structure TeachingOffenseAssessmentByCanon1365 where
-  doctrine : Canon1365DoctrineCategory
-  teachesCondemnedDoctrineOrPertinaciouslyRejectsSpecifiedDoctrine : Bool
-  admonishedByApostolicSeeOrOrdinary : Bool
-  retractedAfterAdmonition : Bool
+  offender : PhysicalPersonId
+  delict : EventId
+  doctrine : EventId
+  category : Canon1365DoctrineCategory
+  outsideNamedFaithOffenseByCanon1364p1 : PhysicalPersonId → EventId → Prop
+  actuallyCondemnedByRomanPontiffOrEcumenicalCouncil : EventId → Prop
+  actuallyTeachesDoctrine : PhysicalPersonId → EventId → EventId → Prop
+  actualDoctrineWithinCanon750p2 : EventId → Prop
+  actualDoctrineWithinCanon752 : EventId → Prop
+  actuallyRejectsPertinaciously : PhysicalPersonId → EventId → EventId → Prop
+  actualAdmonitionByQualifiedAuthority : DoctrineAdmonishingAuthorityByCanon1365 → SubjectId → ActId →
+    PhysicalPersonId → EventId → EventId → Prop
+  actualRetractionAfterAdmonition : PhysicalPersonId → EventId → EventId → ActId → Prop
+  completeReviewOfResponseToAdmonition : PhysicalPersonId → EventId → EventId → ActId → Prop
+  reviewedGeneralPenaltyConditions : PhysicalPersonId → EventId → Prop
+
+def DoctrineConductByCanon1365 (c : TeachingOffenseAssessmentByCanon1365) : Prop :=
+  match c.category with
+  | .condemnedByRomanPontiffOrEcumenicalCouncil =>
+      c.actuallyCondemnedByRomanPontiffOrEcumenicalCouncil c.doctrine ∧ c.actuallyTeachesDoctrine c.offender c.delict c.doctrine
+  | .doctrineOfCanon750p2 =>
+      c.actualDoctrineWithinCanon750p2 c.doctrine ∧ c.actuallyRejectsPertinaciously c.offender c.delict c.doctrine
+  | .doctrineOfCanon752 =>
+      c.actualDoctrineWithinCanon752 c.doctrine ∧ c.actuallyRejectsPertinaciously c.offender c.delict c.doctrine
+
+def UnretractedAfterAdmonitionByCanon1365 (c : TeachingOffenseAssessmentByCanon1365) : Prop :=
+  ∃ authority actor admonition,
+    c.actualAdmonitionByQualifiedAuthority authority actor admonition c.offender c.delict c.doctrine ∧
+    c.completeReviewOfResponseToAdmonition c.offender c.delict c.doctrine admonition ∧
+    ¬ c.actualRetractionAfterAdmonition c.offender c.delict c.doctrine admonition
 
 def CensureRequiredByCanon1365 (c : TeachingOffenseAssessmentByCanon1365) : Prop :=
-  c.teachesCondemnedDoctrineOrPertinaciouslyRejectsSpecifiedDoctrine = true /\
-    c.admonishedByApostolicSeeOrOrdinary = true /\ c.retractedAfterAdmonition = false
+  c.outsideNamedFaithOffenseByCanon1364p1 c.offender c.delict ∧ DoctrineConductByCanon1365 c ∧
+  UnretractedAfterAdmonitionByCanon1365 c ∧ c.reviewedGeneralPenaltyConditions c.offender c.delict
 
 def OfficeDeprivationRequiredByCanon1365 (c : TeachingOffenseAssessmentByCanon1365) : Prop :=
   CensureRequiredByCanon1365 c
 
 theorem canon1365_retraction_after_admonition_blocks_this_censure_route
     (c : TeachingOffenseAssessmentByCanon1365)
-    (retracted : c.retractedAfterAdmonition = true) :
-    Not (CensureRequiredByCanon1365 c) := by
-  intro censure
-  exact Bool.noConfusion (retracted.symm.trans censure.2.2)
+    (retracted : ∀ authority actor admonition,
+      c.actualAdmonitionByQualifiedAuthority authority actor admonition c.offender c.delict c.doctrine →
+      c.actualRetractionAfterAdmonition c.offender c.delict c.doctrine admonition) :
+    ¬ CensureRequiredByCanon1365 c := by
+  intro h
+  rcases h.2.2.1 with ⟨authority,actor,admonition,warning,_,noRetraction⟩
+  exact noRetraction (retracted authority actor admonition warning)
 
 /-! C.1395 preserves each textually distinct clerical sexual-offense trigger;
 the underlying moral and factual classification is not inferred here. -/
@@ -4479,128 +5249,197 @@ theorem canon1398p1_unprotected_person_does_not_satisfy_c1398_route
 
 /-! Cc.1366-1369 encode the source's concrete conduct triggers separately
 from the competent authority's evidentiary and canonical classification. -/
+inductive AppealDestinationByCanon1366 where
+  | ecumenicalCouncil | collegeOfBishops
+  deriving DecidableEq, Repr
+
 structure AppealAgainstPontificalActByCanon1366 where
-  appealsActOfRomanPontiffToEcumenicalCouncilOrBishopsCollege : Bool
+  offender : PhysicalPersonId
+  appeal : EventId
+  challengedAct : ActId
+  destination : AppealDestinationByCanon1366
+  actualActOfRomanPontiff : ActId → Prop
+  actualRecourseAgainstActToDestination : PhysicalPersonId → EventId → ActId → AppealDestinationByCanon1366 → Prop
+  reviewedGeneralPenaltyConditions : PhysicalPersonId → EventId → Prop
+  actualCensureImposed : PhysicalPersonId → EventId → EventId → Prop
 
 def CensureTriggerByCanon1366 (c : AppealAgainstPontificalActByCanon1366) : Prop :=
-  c.appealsActOfRomanPontiffToEcumenicalCouncilOrBishopsCollege = true
+  c.actualActOfRomanPontiff c.challengedAct ∧
+  c.actualRecourseAgainstActToDestination c.offender c.appeal c.challengedAct c.destination ∧
+  c.reviewedGeneralPenaltyConditions c.offender c.appeal
 
 theorem canon1366_appeal_to_council_or_college_triggers_censure
     (c : AppealAgainstPontificalActByCanon1366)
-    (appeal : c.appealsActOfRomanPontiffToEcumenicalCouncilOrBishopsCollege = true) :
-    CensureTriggerByCanon1366 c := appeal
+    (act : c.actualActOfRomanPontiff c.challengedAct)
+    (appeal : c.actualRecourseAgainstActToDestination c.offender c.appeal c.challengedAct c.destination)
+    (reviewed : c.reviewedGeneralPenaltyConditions c.offender c.appeal) :
+    CensureTriggerByCanon1366 c := ⟨act, appeal, reviewed⟩
 
-structure ChildReligiousUpbringingByCanon1367 where
-  actorIsParentOrGuardian : Bool
-  handsChildOver : Bool
-  baptismOrEducationInNonCatholicReligion : Bool
-
-def PenalTriggerByCanon1367 (c : ChildReligiousUpbringingByCanon1367) : Prop :=
-  c.actorIsParentOrGuardian = true /\ c.handsChildOver = true /\
-    c.baptismOrEducationInNonCatholicReligion = true
-
-inductive Canon1367PenaltyOption where
-  | censure
-  | otherJustPenalty
+inductive ChildHandoverPurpose where
+  | baptism | education
   deriving DecidableEq, Repr
 
-inductive Canon1367PenaltyDirective (c : ChildReligiousUpbringingByCanon1367) : Prop where
-  | established : PenalTriggerByCanon1367 c → Canon1367PenaltyDirective c
+inductive ChildHandoverPenaltySourceTrack where
+  | original1366 | revised1367
+  deriving DecidableEq, Repr
+
+structure ChildHandoverOffenseCase where
+  offender : PhysicalPersonId
+  child : PhysicalPersonId
+  handover : EventId
+  purpose : ChildHandoverPurpose
+  actualParent : PhysicalPersonId → PhysicalPersonId → Prop
+  actuallyTakesParentPlace : PhysicalPersonId → PhysicalPersonId → Prop
+  actualHandoverForNonCatholicReligiousPurpose : PhysicalPersonId → PhysicalPersonId → EventId → ChildHandoverPurpose → Prop
+  reviewedGeneralPenaltyConditions : ChildHandoverPenaltySourceTrack → PhysicalPersonId → EventId → Prop
+  actualCensureImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
+  actualOtherJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
+
+def ChildHandoverPenaltyDuty (c : ChildHandoverOffenseCase) (track : ChildHandoverPenaltySourceTrack) : Prop :=
+  (c.actualParent c.offender c.child ∨ c.actuallyTakesParentPlace c.offender c.child) ∧
+  c.actualHandoverForNonCatholicReligiousPurpose c.offender c.child c.handover c.purpose ∧
+  c.reviewedGeneralPenaltyConditions track c.offender c.handover
+
+def ChildHandoverPenaltyDutyFulfilled (c : ChildHandoverOffenseCase) (track : ChildHandoverPenaltySourceTrack) : Prop :=
+  ChildHandoverPenaltyDuty c track ∧ ∃ penalty,
+    c.actualCensureImposedForOffense c.offender c.handover penalty ∨ c.actualOtherJustPenaltyImposedForOffense c.offender c.handover penalty
+
+abbrev ChildReligiousUpbringingByCanon1367 := ChildHandoverOffenseCase
+
+def PenalTriggerByCanon1367 (c : ChildReligiousUpbringingByCanon1367) : Prop :=
+  ChildHandoverPenaltyDuty c .revised1367
+
+def Canon1367PenaltyDirective (c : ChildReligiousUpbringingByCanon1367) : Prop :=
+  PenalTriggerByCanon1367 c
+
+def Canon1367PenaltyDirectiveFulfilled (c : ChildReligiousUpbringingByCanon1367) : Prop :=
+  ChildHandoverPenaltyDutyFulfilled c .revised1367
 
 theorem canon1367_parent_or_guardian_transfer_for_noncatholic_upbringing_creates_penalty_directive
     (c : ChildReligiousUpbringingByCanon1367)
-    (responsible : c.actorIsParentOrGuardian = true)
-    (handedOver : c.handsChildOver = true)
-    (nonCatholic : c.baptismOrEducationInNonCatholicReligion = true) :
-    Canon1367PenaltyDirective c :=
-  .established ⟨responsible, handedOver, nonCatholic⟩
+    (responsible : c.actualParent c.offender c.child ∨ c.actuallyTakesParentPlace c.offender c.child)
+    (handedOver : c.actualHandoverForNonCatholicReligiousPurpose c.offender c.child c.handover c.purpose)
+    (reviewed : c.reviewedGeneralPenaltyConditions .revised1367 c.offender c.handover) :
+    Canon1367PenaltyDirective c := ⟨responsible, handedOver, reviewed⟩
 
 theorem canon1367_no_parental_or_guardian_role_no_trigger
-    (c : ChildReligiousUpbringingByCanon1367) (notResponsible : c.actorIsParentOrGuardian = false) :
-    Not (PenalTriggerByCanon1367 c) := by
-  intro trigger
-  exact Bool.noConfusion (notResponsible.symm.trans trigger.1)
+    (c : ChildReligiousUpbringingByCanon1367)
+    (notParent : ¬ c.actualParent c.offender c.child)
+    (notInParentPlace : ¬ c.actuallyTakesParentPlace c.offender c.child) :
+    ¬ PenalTriggerByCanon1367 c :=
+  fun trigger => trigger.1.elim notParent notInParentPlace
 
 theorem canon1367_nonresponsible_actor_has_no_penalty_directive
     (c : ChildReligiousUpbringingByCanon1367)
-    (notResponsible : c.actorIsParentOrGuardian = false) :
-    ¬ Canon1367PenaltyDirective c := by
-  intro directive
-  cases directive with
-  | established trigger =>
-      exact canon1367_no_parental_or_guardian_role_no_trigger c notResponsible trigger
+    (notParent : ¬ c.actualParent c.offender c.child)
+    (notInParentPlace : ¬ c.actuallyTakesParentPlace c.offender c.child) :
+    ¬ Canon1367PenaltyDirective c :=
+  canon1367_no_parental_or_guardian_role_no_trigger c notParent notInParentPlace
 
-structure PublicReligiousOffenseByCanon1368 where
-  publicSpectacleOrSpeechOrPublicationOrSocialCommunication : Bool
-  blasphemy : Bool
-  gravelyViolatesGoodMorals : Bool
-  expressesInsultAgainstReligionOrChurch : Bool
-  incitesHatredOrContemptAgainstReligionOrChurch : Bool
+inductive PublicReligiousOffenseMedium where
+  | publicSpectacle | publicAssembly | publiclyPublishedWriting | otherSocialCommunication
+  deriving DecidableEq, Repr
+
+inductive ReligionOrChurchOffenseTarget where
+  | religion | church
+  deriving DecidableEq, Repr
+
+inductive PublicReligiousOffenseForm where
+  | blasphemy
+  | graveInjuryToGoodMorals
+  | insult (target : ReligionOrChurchOffenseTarget)
+  | incitementToHatred (target : ReligionOrChurchOffenseTarget)
+  | incitementToContempt (target : ReligionOrChurchOffenseTarget)
+  deriving DecidableEq, Repr
+
+inductive PublicReligiousOffenseSourceTrack where
+  | original1369 | revised1368
+  deriving DecidableEq, Repr
+
+structure PublicReligiousOffenseCase where
+  offender : PhysicalPersonId
+  expression : ActId
+  delict : EventId
+  medium : PublicReligiousOffenseMedium
+  form : PublicReligiousOffenseForm
+  actualExpressionInListedMedium : PhysicalPersonId → ActId → PublicReligiousOffenseMedium → Prop
+  actualListedOffenseThroughExpression : PhysicalPersonId → EventId → ActId → PublicReligiousOffenseForm → Prop
+  reviewedGeneralPenaltyConditions : PublicReligiousOffenseSourceTrack → PhysicalPersonId → EventId → Prop
+  actualJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
+
+def PublicReligiousOffensePenaltyDuty (c : PublicReligiousOffenseCase) (track : PublicReligiousOffenseSourceTrack) : Prop :=
+  c.actualExpressionInListedMedium c.offender c.expression c.medium ∧
+  c.actualListedOffenseThroughExpression c.offender c.delict c.expression c.form ∧
+  c.reviewedGeneralPenaltyConditions track c.offender c.delict
+
+def PublicReligiousOffensePenaltyDutyFulfilled (c : PublicReligiousOffenseCase) (track : PublicReligiousOffenseSourceTrack) : Prop :=
+  PublicReligiousOffensePenaltyDuty c track ∧ ∃ penalty, c.actualJustPenaltyImposedForOffense c.offender c.delict penalty
+
+abbrev PublicReligiousOffenseByCanon1368 := PublicReligiousOffenseCase
 
 def PenalTriggerByCanon1368 (c : PublicReligiousOffenseByCanon1368) : Prop :=
-  c.publicSpectacleOrSpeechOrPublicationOrSocialCommunication = true /\
-    (c.blasphemy = true \/ c.gravelyViolatesGoodMorals = true \/
-      c.expressesInsultAgainstReligionOrChurch = true \/
-      c.incitesHatredOrContemptAgainstReligionOrChurch = true)
+  PublicReligiousOffensePenaltyDuty c .revised1368
 
-inductive Canon1368JustPenaltyDirective (c : PublicReligiousOffenseByCanon1368) : Prop where
-  | established : PenalTriggerByCanon1368 c → Canon1368JustPenaltyDirective c
+def Canon1368JustPenaltyDirective (c : PublicReligiousOffenseByCanon1368) : Prop :=
+  PenalTriggerByCanon1368 c
 
 theorem canon1368_public_expression_with_listed_offense_creates_just_penalty_directive
     (c : PublicReligiousOffenseByCanon1368)
-    (publicContext : c.publicSpectacleOrSpeechOrPublicationOrSocialCommunication = true)
-    (listed : c.blasphemy = true ∨ c.gravelyViolatesGoodMorals = true ∨
-      c.expressesInsultAgainstReligionOrChurch = true ∨
-      c.incitesHatredOrContemptAgainstReligionOrChurch = true) :
-    Canon1368JustPenaltyDirective c := .established ⟨publicContext, listed⟩
+    (publicContext : c.actualExpressionInListedMedium c.offender c.expression c.medium)
+    (listed : c.actualListedOffenseThroughExpression c.offender c.delict c.expression c.form)
+    (reviewed : c.reviewedGeneralPenaltyConditions .revised1368 c.offender c.delict) :
+    Canon1368JustPenaltyDirective c := ⟨publicContext, listed, reviewed⟩
 
-theorem canon1368_private_nonpublic_expression_does_not_meet_publicity_trigger
+theorem canon1368_no_actual_listed_medium_no_public_offense_penalty_directive
     (c : PublicReligiousOffenseByCanon1368)
-    (notPublic : c.publicSpectacleOrSpeechOrPublicationOrSocialCommunication = false) :
-    Not (PenalTriggerByCanon1368 c) := by
-  intro trigger
-  exact Bool.noConfusion (notPublic.symm.trans trigger.1)
+    (noMedium : ¬ c.actualExpressionInListedMedium c.offender c.expression c.medium) :
+    ¬ Canon1368JustPenaltyDirective c :=
+  fun directive => noMedium directive.1
 
-theorem canon1368_private_expression_has_no_public_offense_penalty_directive
-    (c : PublicReligiousOffenseByCanon1368)
-    (notPublic : c.publicSpectacleOrSpeechOrPublicationOrSocialCommunication = false) :
-    ¬ Canon1368JustPenaltyDirective c := by
-  intro directive
-  cases directive with
-  | established trigger =>
-      exact canon1368_private_nonpublic_expression_does_not_meet_publicity_trigger c notPublic trigger
+structure SacredObjectIdByCanon1369 where
+  key : String
+  deriving DecidableEq, Repr
+
+inductive SacredObjectKindByCanon1369 where
+  | movable | immovable
+  deriving DecidableEq, Repr
 
 structure ProfanationByCanon1369 where
-  objectIsSacred : Bool
-  objectIsMovableOrImmovable : Bool
-  profaned : Bool
+  offender : PhysicalPersonId
+  delict : EventId
+  object : SacredObjectIdByCanon1369
+  kind : SacredObjectKindByCanon1369
+  actualSacredObjectOfKind : SacredObjectIdByCanon1369 → SacredObjectKindByCanon1369 → Prop
+  actualProfanationOfObject : PhysicalPersonId → EventId → SacredObjectIdByCanon1369 → Prop
+  reviewedGeneralPenaltyConditions : PhysicalPersonId → EventId → Prop
+  actualJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
 
 def PenalTriggerByCanon1369 (c : ProfanationByCanon1369) : Prop :=
-  c.objectIsSacred = true /\ c.objectIsMovableOrImmovable = true /\ c.profaned = true
+  c.actualSacredObjectOfKind c.object c.kind ∧ c.actualProfanationOfObject c.offender c.delict c.object ∧
+  c.reviewedGeneralPenaltyConditions c.offender c.delict
 
-inductive Canon1369JustPenaltyDirective (c : ProfanationByCanon1369) : Prop where
-  | established : PenalTriggerByCanon1369 c → Canon1369JustPenaltyDirective c
+def Canon1369JustPenaltyDirective (c : ProfanationByCanon1369) : Prop :=
+  PenalTriggerByCanon1369 c
+
+def Canon1369JustPenaltyDirectiveFulfilled (c : ProfanationByCanon1369) : Prop :=
+  Canon1369JustPenaltyDirective c ∧ ∃ penalty, c.actualJustPenaltyImposedForOffense c.offender c.delict penalty
 
 theorem canon1369_profanation_of_sacred_movable_or_immovable_object_creates_just_penalty_directive
     (c : ProfanationByCanon1369)
-    (sacred : c.objectIsSacred = true)
-    (objectKind : c.objectIsMovableOrImmovable = true)
-    (profaned : c.profaned = true) :
-    Canon1369JustPenaltyDirective c := .established ⟨sacred, objectKind, profaned⟩
+    (sacred : c.actualSacredObjectOfKind c.object c.kind)
+    (profaned : c.actualProfanationOfObject c.offender c.delict c.object)
+    (reviewed : c.reviewedGeneralPenaltyConditions c.offender c.delict) :
+    Canon1369JustPenaltyDirective c := ⟨sacred, profaned, reviewed⟩
 
 theorem canon1369_nonprofane_conduct_does_not_meet_trigger
-    (c : ProfanationByCanon1369) (notProfaned : c.profaned = false) :
-    Not (PenalTriggerByCanon1369 c) := by
-  intro trigger
-  exact Bool.noConfusion (notProfaned.symm.trans trigger.2.2)
+    (c : ProfanationByCanon1369) (notProfaned : ¬ c.actualProfanationOfObject c.offender c.delict c.object) :
+    ¬ PenalTriggerByCanon1369 c :=
+  fun trigger => notProfaned trigger.2.1
 
 theorem canon1369_nonprofane_conduct_has_no_profanation_penalty_directive
-    (c : ProfanationByCanon1369) (notProfaned : c.profaned = false) :
-    ¬ Canon1369JustPenaltyDirective c := by
-  intro directive
-  cases directive with
-  | established trigger =>
-      exact canon1369_nonprofane_conduct_does_not_meet_trigger c notProfaned trigger
+    (c : ProfanationByCanon1369) (notProfaned : ¬ c.actualProfanationOfObject c.offender c.delict c.object) :
+    ¬ Canon1369JustPenaltyDirective c :=
+  canon1369_nonprofane_conduct_does_not_meet_trigger c notProfaned
 
 /-! C.1371 separates disobedience after warning, violation of penal duties,
 perjury, pontifical secrecy, failure to execute penal decisions, and failure
@@ -6460,6 +7299,39 @@ def SameCensureContumacyDepartedByCanon1358p1 (c : CensureRemissionScopeByCanon1
 def QualifiedCensureRemitterByCanon1358 (c : CensureRemissionScopeByCanon1358) : Prop :=
   c.qualifiedRemitter c.prospectiveRemitter c.offender c.censure c.proposedRemission
 
+inductive AccompanyingMeasureByCanon1358p2 where
+  | pastoral (measure : PastoralMeasureByCanon1348)
+  | penance
+  deriving DecidableEq, Repr
+
+/-- This provision concerns the identified person remitting the censure.
+The pastoral alternatives refer to c.1348's measures and their own
+appropriateness conditions without requiring a prior acquittal or waiver of
+penalty. Penance is a separately stated alternative. -/
+structure CensureRemissionAccompanimentByCanon1358p2 where
+  base : CensureRemissionScopeByCanon1358
+  measure : AccompanyingMeasureByCanon1358p2
+  proposedMeasure : ActId
+  actualCensureRemission : SubjectId → PhysicalPersonId → EventId → EventId → Prop
+  appropriatePastoralMeasureForWelfareAndPublicGood : PhysicalPersonId → EventId →
+    ActId → PastoralMeasureByCanon1348 → Prop
+  circumstancesWarrantPenalRemedy : PhysicalPersonId → EventId → ActId → Prop
+  qualifiedPenance : PhysicalPersonId → EventId → ActId → Prop
+
+def ActualCensureRemitterByCanon1358p2 (c : CensureRemissionAccompanimentByCanon1358p2) : Prop :=
+  QualifiedCensureRemitterByCanon1358 c.base ∧
+  c.actualCensureRemission c.base.prospectiveRemitter c.base.offender c.base.censure c.base.proposedRemission
+
+def AccompanyingMeasureConditionByCanon1358p2 (c : CensureRemissionAccompanimentByCanon1358p2) : Prop :=
+  match c.measure with
+  | .pastoral measure =>
+    c.appropriatePastoralMeasureForWelfareAndPublicGood c.base.offender c.base.proposedRemission c.proposedMeasure measure ∧
+    (measure ≠ .penalRemedy ∨ c.circumstancesWarrantPenalRemedy c.base.offender c.base.proposedRemission c.proposedMeasure)
+  | .penance => c.qualifiedPenance c.base.offender c.base.proposedRemission c.proposedMeasure
+
+def AccompanyingMeasurePermittedByCanon1358p2 (c : CensureRemissionAccompanimentByCanon1358p2) : Prop :=
+  ActualCensureRemitterByCanon1358p2 c ∧ AccompanyingMeasureConditionByCanon1358p2 c
+
 structure CensureRemissionReparationByCanon1358 where
   ordinary : SubjectId
   reviewedNoHarmCaused : PhysicalPersonId → EventId → Prop
@@ -6468,15 +7340,14 @@ structure CensureRemissionReparationByCanon1358 where
 
 def ReparationConditionForCensureRemissionByCanon1361p4 (c : CensureRemissionScopeByCanon1358)
     (review : CensureRemissionReparationByCanon1358) : Prop :=
-  review.reviewedNoHarmCaused c.offender c.delict ∨
-  (review.ordinaryQualifiedToJudgeRepair review.ordinary c.offender c.delict c.proposedRemission ∧
-    review.harmRepairedInPrudentJudgment review.ordinary c.offender c.delict c.proposedRemission)
+  ReparationConditionForIdentifiedRemissionByCanon1361p4 c.offender c.delict c.proposedRemission
+    ⟨review.ordinary, review.reviewedNoHarmCaused, review.ordinaryQualifiedToJudgeRepair,
+      review.harmRepairedInPrudentJudgment⟩
 
 structure CensureRemissionCaseByCanon1358 where
   base : CensureRemissionScopeByCanon1358
   reparation : CensureRemissionReparationByCanon1358
   actualRemissionDenied : SubjectId → PhysicalPersonId → EventId → EventId → Prop
-  pastoralRemedyOrPenanceMayBeUseful : Bool
 
 def CensureRemissionMayBeGrantedByCanon1358p1 (c : CensureRemissionCaseByCanon1358) : Prop :=
   SameCensureContumacyDepartedByCanon1358p1 c.base ∧
@@ -6526,8 +7397,8 @@ theorem canon1358p1_denial_after_contumacy_and_reparation_fails
     ¬ NonDenialDutyCompliedWithByCanon1358p1 c :=
   fun rule => rule duty denied
 
-def PastoralRemedyMayAccompanyRemissionByCanon1358p2 (c : CensureRemissionCaseByCanon1358) : Prop :=
-  c.pastoralRemedyOrPenanceMayBeUseful = true
+def PastoralRemedyMayAccompanyRemissionByCanon1358p2 (c : CensureRemissionAccompanimentByCanon1358p2) : Prop :=
+  AccompanyingMeasurePermittedByCanon1358p2 c
 
 theorem canon1358p1_censure_not_remitted_while_contumacy_remains
     (c : CensureRemissionCaseByCanon1358)
@@ -6547,9 +7418,10 @@ theorem canon1358p1_reparation_condition_still_applies_after_contumacy_ends
   · exact noPrudentRepairJudgment repaired.2
 
 theorem canon1358p2_useful_pastoral_remedy_or_penance_may_accompany_remission
-    (c : CensureRemissionCaseByCanon1358)
-    (useful : c.pastoralRemedyOrPenanceMayBeUseful = true) :
-    PastoralRemedyMayAccompanyRemissionByCanon1358p2 c := useful
+    (c : CensureRemissionAccompanimentByCanon1358p2)
+    (remits : ActualCensureRemitterByCanon1358p2 c)
+    (measure : AccompanyingMeasureConditionByCanon1358p2 c) :
+    PastoralRemedyMayAccompanyRemissionByCanon1358p2 c := ⟨remits, measure⟩
 
 theorem canon1355p1i2_local_ordinary_requires_place_and_consultation
     (c : RemissionCaseByCanon1355) (scope : RevisedLawPenaltyScopeByCanon1355p1 c.base)
@@ -6740,61 +7612,153 @@ theorem canon1356p2_extraordinary_impossibility_satisfies_consultation_gate
 
 /-! C.1359 distinguishes remission of enumerated penalties from general
 remission and excludes penalties maliciously withheld from the petition. -/
-structure MultiplePenaltyRemissionByCanon1359 where
-  penaltiesHeld : List Nat
-  penaltiesExpresslyNamed : List Nat
-  generalRemissionGranted : Bool
-  penaltiesMaliciouslyOmittedFromPetition : List Nat
+inductive RemissionScopeReviewByCanon1359 where
+  | particular | general | unreviewed
+  deriving DecidableEq, Repr
 
-def PenaltyRemittedByCanon1359 (c : MultiplePenaltyRemissionByCanon1359) (penalty : Nat) : Prop :=
-  List.Mem penalty c.penaltiesHeld /\
-    (if c.generalRemissionGranted then
-      Not (List.Mem penalty c.penaltiesMaliciouslyOmittedFromPetition)
-    else List.Mem penalty c.penaltiesExpresslyNamed)
+inductive PenaltyConcealmentReviewByCanon1359 where
+  | concealedInBadFaith | notConcealedInBadFaith | unreviewed
+  deriving DecidableEq, Repr
+
+structure MultiplePenaltyRemissionByCanon1359 where
+  offender : PhysicalPersonId
+  remitter : SubjectId
+  remission : EventId
+  petition : Option EventId
+  penaltyHeldBeforeRemission : PhysicalPersonId → EventId → EventId → Prop
+  actualRemissionGrant : SubjectId → PhysicalPersonId → EventId → Prop
+  otherLegalRequirementsForGrantSatisfied : SubjectId → PhysicalPersonId → EventId → Prop
+  remissionScopeReview : EventId → RemissionScopeReviewByCanon1359
+  penaltyExpresslyNamedInRemission : EventId → EventId → Prop
+  reviewedPetitionRelationship : PhysicalPersonId → Option EventId → EventId → Prop
+  concealmentReview : PhysicalPersonId → Option EventId → EventId → PenaltyConcealmentReviewByCanon1359
+
+def SeveralPenaltiesHeldByCanon1359 (c : MultiplePenaltyRemissionByCanon1359) : Prop :=
+  ∃ first second, first ≠ second ∧
+    c.penaltyHeldBeforeRemission c.offender first c.remission ∧
+    c.penaltyHeldBeforeRemission c.offender second c.remission
+
+def PenaltyWithinRemissionScopeByCanon1359 (c : MultiplePenaltyRemissionByCanon1359) (penalty : EventId) : Prop :=
+  SeveralPenaltiesHeldByCanon1359 c ∧ c.penaltyHeldBeforeRemission c.offender penalty c.remission ∧
+  ((c.remissionScopeReview c.remission = .particular ∧ c.penaltyExpresslyNamedInRemission c.remission penalty) ∨
+   (c.remissionScopeReview c.remission = .general ∧
+    c.reviewedPetitionRelationship c.offender c.petition c.remission ∧
+    c.concealmentReview c.offender c.petition penalty = .notConcealedInBadFaith))
+
+/-- Source-relative result of the same actual grant, with other legal
+requirements kept as independent qualified premises. -/
+def PenaltyRemittedByCanon1359 (c : MultiplePenaltyRemissionByCanon1359) (penalty : EventId) : Prop :=
+  c.actualRemissionGrant c.remitter c.offender c.remission ∧
+  c.otherLegalRequirementsForGrantSatisfied c.remitter c.offender c.remission ∧
+  PenaltyWithinRemissionScopeByCanon1359 c penalty
 
 theorem canon1359_explicit_remission_does_not_remit_unlisted_penalty
-    (c : MultiplePenaltyRemissionByCanon1359) (penalty : Nat)
-    (notGeneral : c.generalRemissionGranted = false)
-    (notNamed : Not (List.Mem penalty c.penaltiesExpresslyNamed)) :
-    Not (PenaltyRemittedByCanon1359 c penalty) := by
+    (c : MultiplePenaltyRemissionByCanon1359) (penalty : EventId)
+    (particular : c.remissionScopeReview c.remission = .particular)
+    (notNamed : ¬ c.penaltyExpresslyNamedInRemission c.remission penalty) :
+    ¬ PenaltyRemittedByCanon1359 c penalty := by
   intro remitted
-  simp [PenaltyRemittedByCanon1359, notGeneral, notNamed] at remitted
+  rcases remitted.2.2.2.2 with express | general
+  · exact notNamed express.2
+  · have wrong := particular.symm.trans general.1
+    contradiction
 
 theorem canon1359_general_remission_excludes_maliciously_omitted_penalties
-    (c : MultiplePenaltyRemissionByCanon1359) (penalty : Nat)
-    (general : c.generalRemissionGranted = true)
-    (maliciousOmission : List.Mem penalty c.penaltiesMaliciouslyOmittedFromPetition) :
-    Not (PenaltyRemittedByCanon1359 c penalty) := by
+    (c : MultiplePenaltyRemissionByCanon1359) (penalty : EventId)
+    (general : c.remissionScopeReview c.remission = .general)
+    (maliciousOmission : c.concealmentReview c.offender c.petition penalty = .concealedInBadFaith) :
+    ¬ PenaltyRemittedByCanon1359 c penalty := by
   intro remitted
-  simp [PenaltyRemittedByCanon1359, general, maliciousOmission] at remitted
+  rcases remitted.2.2.2.2 with express | included
+  · have wrong := general.symm.trans express.1
+    contradiction
+  · have wrong := maliciousOmission.symm.trans included.2.2
+    contradiction
+
+theorem canon1359_general_remission_includes_held_penalty_not_bad_faith_concealed
+    (c : MultiplePenaltyRemissionByCanon1359) (penalty : EventId)
+    (grant : c.actualRemissionGrant c.remitter c.offender c.remission)
+    (requirements : c.otherLegalRequirementsForGrantSatisfied c.remitter c.offender c.remission)
+    (several : SeveralPenaltiesHeldByCanon1359 c)
+    (held : c.penaltyHeldBeforeRemission c.offender penalty c.remission)
+    (general : c.remissionScopeReview c.remission = .general)
+    (petition : c.reviewedPetitionRelationship c.offender c.petition c.remission)
+    (notConcealed : c.concealmentReview c.offender c.petition penalty = .notConcealedInBadFaith) :
+    PenaltyRemittedByCanon1359 c penalty :=
+  ⟨grant, requirements, several, held, Or.inr ⟨general, petition, notConcealed⟩⟩
+
+theorem canon1359_particular_remission_includes_same_held_expressly_named_penalty
+    (c : MultiplePenaltyRemissionByCanon1359) (penalty : EventId)
+    (grant : c.actualRemissionGrant c.remitter c.offender c.remission)
+    (requirements : c.otherLegalRequirementsForGrantSatisfied c.remitter c.offender c.remission)
+    (several : SeveralPenaltiesHeldByCanon1359 c)
+    (held : c.penaltyHeldBeforeRemission c.offender penalty c.remission)
+    (particular : c.remissionScopeReview c.remission = .particular)
+    (named : c.penaltyExpresslyNamedInRemission c.remission penalty) :
+    PenaltyRemittedByCanon1359 c penalty :=
+  ⟨grant, requirements, several, held, Or.inl ⟨particular, named⟩⟩
 
 /-! C.1360: remission extorted by force, grave fear, or fraud is invalid by
 the law itself. -/
-structure RemissionCoercionByCanon1360 where
-  forceUsed : Bool
-  graveFearUsed : Bool
-  fraudUsed : Bool
+structure PurportedPenaltyRemissionByCanon1360 where
+  remitter : SubjectId
+  offender : PhysicalPersonId
+  penalty : EventId
+  remissionAct : ActId
+  actualActPurportingToRemitPenalty : SubjectId → PhysicalPersonId → EventId → ActId → Prop
 
-def RemissionValidByCanon1360 (c : RemissionCoercionByCanon1360) : Prop :=
-  c.forceUsed = false /\ c.graveFearUsed = false /\ c.fraudUsed = false
+def ActualPurportedRemissionByCanon1360 (c : PurportedPenaltyRemissionByCanon1360) : Prop :=
+  c.actualActPurportingToRemitPenalty c.remitter c.offender c.penalty c.remissionAct
+
+structure GraveFearExtortionReviewByCanon1360 where
+  graveFearExperiencedBy : SubjectId → EventId → Prop
+  remissionActExtortedThrough : SubjectId → EventId → ActId → Prop
+
+def RemissionExtortedByGraveFearByCanon1360 (c : PurportedPenaltyRemissionByCanon1360)
+    (review : GraveFearExtortionReviewByCanon1360) : Prop :=
+  ∃ pressure, review.graveFearExperiencedBy c.remitter pressure ∧
+    review.remissionActExtortedThrough c.remitter pressure c.remissionAct
+
+structure RemissionCoercionByCanon1360 where
+  base : PurportedPenaltyRemissionByCanon1360
+  fearReview : GraveFearExtortionReviewByCanon1360
+  forceExertedAgainst : SubjectId → EventId → Prop
+  fraudPracticedAgainst : SubjectId → EventId → Prop
+  remissionActExtortedThrough : SubjectId → EventId → ActId → Prop
+
+def RemissionExtortedByForceByCanon1360 (c : RemissionCoercionByCanon1360) : Prop :=
+  ∃ pressure, c.forceExertedAgainst c.base.remitter pressure ∧
+    c.remissionActExtortedThrough c.base.remitter pressure c.base.remissionAct
+
+def RemissionExtortedByFraudByCanon1360 (c : RemissionCoercionByCanon1360) : Prop :=
+  ∃ pressure, c.fraudPracticedAgainst c.base.remitter pressure ∧
+    c.remissionActExtortedThrough c.base.remitter pressure c.base.remissionAct
+
+/-- The three independent statutorily listed grounds establish nullity
+ipso iure of the actual purported remission. No converse validity claim. -/
+def RemissionInvalidByCanon1360 (c : RemissionCoercionByCanon1360) : Prop :=
+  ActualPurportedRemissionByCanon1360 c.base ∧
+  (RemissionExtortedByForceByCanon1360 c ∨
+   RemissionExtortedByGraveFearByCanon1360 c.base c.fearReview ∨
+   RemissionExtortedByFraudByCanon1360 c)
 
 theorem canon1360_force_extorted_remission_is_invalid
-    (c : RemissionCoercionByCanon1360) (force : c.forceUsed = true) :
-    Not (RemissionValidByCanon1360 c) := by
-  intro valid
-  exact Bool.noConfusion (force.symm.trans valid.1)
+    (c : RemissionCoercionByCanon1360)
+    (remission : ActualPurportedRemissionByCanon1360 c.base)
+    (force : RemissionExtortedByForceByCanon1360 c) :
+    RemissionInvalidByCanon1360 c := ⟨remission, Or.inl force⟩
 
 theorem canon1360_grave_fear_extorted_remission_is_invalid
-    (c : RemissionCoercionByCanon1360) (fear : c.graveFearUsed = true) :
-    Not (RemissionValidByCanon1360 c) := by
-  intro valid
-  exact Bool.noConfusion (fear.symm.trans valid.2.1)
+    (c : RemissionCoercionByCanon1360)
+    (remission : ActualPurportedRemissionByCanon1360 c.base)
+    (fear : RemissionExtortedByGraveFearByCanon1360 c.base c.fearReview) :
+    RemissionInvalidByCanon1360 c := ⟨remission, Or.inr (Or.inl fear)⟩
 
 theorem canon1360_fraud_extorted_remission_is_invalid
-    (c : RemissionCoercionByCanon1360) (fraud : c.fraudUsed = true) :
-    Not (RemissionValidByCanon1360 c) := by
-  intro valid
-  exact Bool.noConfusion (fraud.symm.trans valid.2.2)
+    (c : RemissionCoercionByCanon1360)
+    (remission : ActualPurportedRemissionByCanon1360 c.base)
+    (fraud : RemissionExtortedByFraudByCanon1360 c) :
+    RemissionInvalidByCanon1360 c := ⟨remission, Or.inr (Or.inr fraud)⟩
 
 /-! C.1357's sacramental-internal-forum route preserves the independent
 faculties under cc.508 and 976. Those canons are not prerequisites of the
@@ -10809,6 +11773,52 @@ def Canon1336ParagraphOfPenaltyKind (kind : ExpiatoryPenaltyKindByCanon1336) : C
   | .depriveEcclesiasticalRemuneration => .deprivation
   | .dismissFromClericalState => .clericalDismissal
 
+structure ReparationCompulsionCaseByCanon1361p4 where
+  remission : RemissionFormByCanon1361
+  compellingOrdinary : SubjectId
+  proposedPenalty : EventId
+  descriptor : ExpiatoryPenaltyDescriptorByCanon1336
+  actualReparationOrRestitutionStillDue : PhysicalPersonId → EventId → Prop
+  qualifiedOrdinaryToCompel : SubjectId → PhysicalPersonId → EventId → EventId → Prop
+  candidateApplicableAndSuitableToUrgeRepair : SubjectId → PhysicalPersonId → EventId → EventId →
+    ExpiatoryPenaltyDescriptorByCanon1336 → Prop
+  actualCensureRemittedUnderCanon1358p1 : PhysicalPersonId → EventId → ActId → Prop
+
+def ReparationCompulsionCandidateByCanon1361p4 (c : ReparationCompulsionCaseByCanon1361p4) : Prop :=
+  Canon1336ParagraphOfPenaltyKind c.descriptor.kind = .prescription ∨
+  Canon1336ParagraphOfPenaltyKind c.descriptor.kind = .prohibition ∨
+  Canon1336ParagraphOfPenaltyKind c.descriptor.kind = .deprivation
+
+/-- A permitted candidate to urge remaining reparation or restitution;
+the local permission does not assert actual imposition. -/
+def ReparationMayBeCompelledByCanon1361p4 (c : ReparationCompulsionCaseByCanon1361p4) : Prop :=
+  c.remission.reparation.penaltyForDelict c.remission.base.recipient c.remission.reparation.delict
+    c.remission.base.penalty ∧
+  c.actualReparationOrRestitutionStillDue c.remission.base.recipient c.remission.reparation.delict ∧
+  c.qualifiedOrdinaryToCompel c.compellingOrdinary c.remission.base.recipient c.remission.reparation.delict
+    c.proposedPenalty ∧
+  ReparationCompulsionCandidateByCanon1361p4 c ∧
+  c.candidateApplicableAndSuitableToUrgeRepair c.compellingOrdinary c.remission.base.recipient
+    c.remission.reparation.delict c.proposedPenalty c.descriptor
+
+def ReparationMayBeCompelledAfterCensureRemissionByCanon1361p4 (c : ReparationCompulsionCaseByCanon1361p4) : Prop :=
+  c.actualCensureRemittedUnderCanon1358p1 c.remission.base.recipient c.remission.base.penalty
+    c.remission.base.proposedRemission ∧ ReparationMayBeCompelledByCanon1361p4 c
+
+theorem canon1361p4_reparation_can_be_compelled_even_after_censure_is_remitted
+    (c : ReparationCompulsionCaseByCanon1361p4)
+    (remitted : c.actualCensureRemittedUnderCanon1358p1 c.remission.base.recipient c.remission.base.penalty
+      c.remission.base.proposedRemission)
+    (compulsion : ReparationMayBeCompelledByCanon1361p4 c) :
+    ReparationMayBeCompelledAfterCensureRemissionByCanon1361p4 c := ⟨remitted, compulsion⟩
+
+theorem canon1361p4_dismissal_not_in_referenced_paragraphs
+    (c : ReparationCompulsionCaseByCanon1361p4) (dismissal : c.descriptor.kind = .dismissFromClericalState) :
+    ¬ ReparationMayBeCompelledByCanon1361p4 c := by
+  intro allowed
+  have candidate := allowed.2.2.2.1
+  simp [ReparationCompulsionCandidateByCanon1361p4, dismissal, Canon1336ParagraphOfPenaltyKind] at candidate
+
 /-- Invalidation as a consequence of this particular listed prohibition
 is excluded. The act may independently fail another validity requirement. -/
 def NullityExcludedFromReferencedProhibitionByCanon1338p5
@@ -12694,9 +13704,6 @@ def RevisedSameRecourseObligationByCanon1357p3 (c : RevisedCanon976DangerCessati
 
 structure OriginalCensureRemissionByCanon1358 where
   base : CensureRemissionScopeByCanon1358
-  remissionDenied : Bool
-  competentCensureRemitter : Bool
-  pastoralRemedyOrPenanceAdded : Bool
 
 def OriginalCensureRemissionEligibleByCanon1358p1
     (c : OriginalCensureRemissionByCanon1358) : Prop :=
@@ -12719,352 +13726,590 @@ theorem canon1358p1_1983_mismatched_contumacy_cannot_establish_remission_conditi
     ¬ OriginalCensureRemissionEligibleByCanon1358p1 c :=
   fun eligible => different eligible.2.2.1
 
-inductive OriginalRemedyAdditionPermittedByCanon1358p2
-    (c : OriginalCensureRemissionByCanon1358) : Prop where
-  | competentRemitter : c.competentCensureRemitter = true →
-      OriginalRemedyAdditionPermittedByCanon1358p2 c
+def OriginalRemedyAdditionPermittedByCanon1358p2
+    (c : CensureRemissionAccompanimentByCanon1358p2) : Prop :=
+  AccompanyingMeasurePermittedByCanon1358p2 c
 
 theorem canon1358p2_1983_remitter_may_add_remedy_or_penance
-    (c : OriginalCensureRemissionByCanon1358)
-    (competent : c.competentCensureRemitter = true) :
-    OriginalRemedyAdditionPermittedByCanon1358p2 c :=
-  .competentRemitter competent
+    (c : CensureRemissionAccompanimentByCanon1358p2)
+    (remits : ActualCensureRemitterByCanon1358p2 c)
+    (measure : AccompanyingMeasureConditionByCanon1358p2 c) :
+    OriginalRemedyAdditionPermittedByCanon1358p2 c := ⟨remits, measure⟩
+
+theorem canon1358p2_1983_competence_without_actual_remission_does_not_establish_route
+    (c : CensureRemissionAccompanimentByCanon1358p2)
+    (noRemission : ¬ c.actualCensureRemission c.base.prospectiveRemitter c.base.offender c.base.censure c.base.proposedRemission) :
+    ¬ OriginalRemedyAdditionPermittedByCanon1358p2 c :=
+  fun allowed => noRemission allowed.1.2
 
 theorem canon1359_1983_general_remission_excludes_bad_faith_omission
-    (c : MultiplePenaltyRemissionByCanon1359) (penalty : Nat)
-    (general : c.generalRemissionGranted = true)
-    (omitted : penalty ∈ c.penaltiesMaliciouslyOmittedFromPetition) :
-    ¬ PenaltyRemittedByCanon1359 c penalty := by
-  intro remitted
-  simp [PenaltyRemittedByCanon1359, general] at remitted
-  exact remitted.2 omitted
+    (c : MultiplePenaltyRemissionByCanon1359) (penalty : EventId)
+    (general : c.remissionScopeReview c.remission = .general)
+    (omitted : c.concealmentReview c.offender c.petition penalty = .concealedInBadFaith) :
+    ¬ PenaltyRemittedByCanon1359 c penalty :=
+  canon1359_general_remission_excludes_maliciously_omitted_penalties c penalty general omitted
 
 structure OriginalGraveFearRemissionByCanon1360 where
-  extortedByGraveFear : Bool
+  base : PurportedPenaltyRemissionByCanon1360
+  fearReview : GraveFearExtortionReviewByCanon1360
 
-def OriginalRemissionValidByCanon1360
-    (c : OriginalGraveFearRemissionByCanon1360) : Prop :=
-  c.extortedByGraveFear = false
+/-- This is the original clause's positive nullity ground. Failure to
+establish this ground does not establish validity. -/
+def OriginalRemissionInvalidByCanon1360 (c : OriginalGraveFearRemissionByCanon1360) : Prop :=
+  ActualPurportedRemissionByCanon1360 c.base ∧ RemissionExtortedByGraveFearByCanon1360 c.base c.fearReview
 
 theorem canon1360_1983_grave_fear_extortion_invalidates_remission
     (c : OriginalGraveFearRemissionByCanon1360)
-    (fear : c.extortedByGraveFear = true) :
-    ¬ OriginalRemissionValidByCanon1360 c := by
-  intro valid
-  exact Bool.noConfusion (fear.symm.trans valid)
+    (remission : ActualPurportedRemissionByCanon1360 c.base)
+    (fear : RemissionExtortedByGraveFearByCanon1360 c.base c.fearReview) :
+    OriginalRemissionInvalidByCanon1360 c := ⟨remission, fear⟩
 
 structure OriginalRemissionFormByCanon1361 where
-  recipientAbsent : Bool
-  conditionalGrant : Bool
-  externalForum : Bool
-  writingUsed : Bool
-  graveCauseForOtherForm : Bool
-  disclosed : Bool
-  usefulForReputation : Bool
-  neededForScandalRepair : Bool
+  base : ProposedPenaltyRemissionByCanon1361
+  formReview : ExternalRemissionFormReviewByCanon1361p2
+  disclosureReview : RemissionDisclosureReviewByCanon1361p3
 
-inductive OriginalRemissionRecipientModeByCanon1361p1 where
-  | absentPerson | conditionalGrant
-  deriving DecidableEq
-
-inductive OriginalRecipientModePermittedByCanon1361p1 :
-    OriginalRemissionRecipientModeByCanon1361p1 → Prop where
-  | absentPerson : OriginalRecipientModePermittedByCanon1361p1 .absentPerson
-  | conditionalGrant : OriginalRecipientModePermittedByCanon1361p1 .conditionalGrant
+def OriginalRecipientModePermittedByCanon1361p1 (c : ProposedPenaltyRemissionByCanon1361)
+    (review : RecipientModeReviewByCanon1361p1) (mode : RemissionRecipientModeByCanon1361p1) : Prop :=
+  RecipientModePermittedByCanon1361p1 c review mode
 
 def OriginalExternalFormCompliesByCanon1361p2
     (c : OriginalRemissionFormByCanon1361) : Prop :=
-  c.externalForum = false ∨ c.writingUsed = true ∨ c.graveCauseForOtherForm = true
+  RemissionFormConditionSatisfiedByCanon1361p2 c.base c.formReview
 
-def OriginalDisclosurePermittedByCanon1361p3
-    (c : OriginalRemissionFormByCanon1361) : Prop :=
-  c.disclosed = false ∨ c.usefulForReputation = true ∨
-    c.neededForScandalRepair = true
+def OriginalDisclosurePermittedByCanon1361p3 (c : OriginalRemissionFormByCanon1361) : Prop :=
+  DisclosureWithinExceptionByCanon1361p3 c.base c.disclosureReview
+
+def OriginalConfidentialityCompliedWithByCanon1361p3 (c : OriginalRemissionFormByCanon1361) : Prop :=
+  ConfidentialityConditionSatisfiedByCanon1361p3 c.base c.disclosureReview
 
 theorem canon1361p1_1983_absence_and_condition_are_independent_permissions
-    : OriginalRecipientModePermittedByCanon1361p1 .absentPerson ∧
-      OriginalRecipientModePermittedByCanon1361p1 .conditionalGrant :=
-  ⟨.absentPerson, .conditionalGrant⟩
+    (c : ProposedPenaltyRemissionByCanon1361) (review : RecipientModeReviewByCanon1361p1)
+    (qualified : QualifiedProposedRemissionByCanon1361 c) :
+    (review.recipientAbsentAtProposedGrant c.recipient c.proposedRemission →
+      OriginalRecipientModePermittedByCanon1361p1 c review .absentPerson) ∧
+    (∀ condition, review.qualifiedConditionForGrant c.proposedRemission condition →
+      OriginalRecipientModePermittedByCanon1361p1 c review (.conditionalGrant condition)) :=
+  ⟨fun absent => ⟨qualified, absent⟩, fun _ lawful => ⟨qualified, lawful⟩⟩
 
 theorem canon1361p2_1983_external_forum_needs_writing_or_grave_cause
     (c : OriginalRemissionFormByCanon1361)
-    (external : c.externalForum = true)
-    (noWriting : c.writingUsed = false)
-    (noCause : c.graveCauseForOtherForm = false) :
+    (required : WritingRequiredByCanon1361p2 c.base c.formReview)
+    (noWriting : c.formReview.writingReview c.base.proposedRemission c.formReview.chosenForm ≠ .inWriting) :
     ¬ OriginalExternalFormCompliesByCanon1361p2 c := by
   intro complied
-  rcases complied with internal | writing | cause
-  · exact Bool.noConfusion (external.symm.trans internal)
-  · exact Bool.noConfusion (noWriting.symm.trans writing)
-  · exact Bool.noConfusion (noCause.symm.trans cause)
+  rcases complied.2 with internal | external
+  · have wrong := required.2.1.symm.trans internal
+    contradiction
+  · rcases external.2 with writing | exception
+    · exact noWriting writing
+    · exact required.2.2 exception.2
+
+theorem canon1361p2_1983_external_writing_establishes_form_condition
+    (c : OriginalRemissionFormByCanon1361)
+    (qualified : QualifiedProposedRemissionByCanon1361 c.base)
+    (external : c.formReview.forumReview c.base.proposedRemission = .externalForum)
+    (writing : c.formReview.writingReview c.base.proposedRemission c.formReview.chosenForm = .inWriting) :
+    OriginalExternalFormCompliesByCanon1361p2 c := ⟨qualified, Or.inr ⟨external, Or.inl writing⟩⟩
+
+theorem canon1361p2_1983_grave_cause_recommending_other_form_is_exception
+    (c : OriginalRemissionFormByCanon1361)
+    (qualified : QualifiedProposedRemissionByCanon1361 c.base)
+    (external : c.formReview.forumReview c.base.proposedRemission = .externalForum)
+    (otherForm : c.formReview.writingReview c.base.proposedRemission c.formReview.chosenForm = .otherForm)
+    (cause : c.formReview.graveCauseSuggestsDifferentForm c.base.proposedRemission c.formReview.chosenForm) :
+    OriginalExternalFormCompliesByCanon1361p2 c := ⟨qualified, Or.inr ⟨external, Or.inr ⟨otherForm, cause⟩⟩⟩
 
 theorem canon1361p3_1983_disclosure_needs_reputation_or_scandal_reason
     (c : OriginalRemissionFormByCanon1361)
-    (disclosed : c.disclosed = true)
-    (noReputation : c.usefulForReputation = false)
-    (noScandal : c.neededForScandalRepair = false) :
-    ¬ OriginalDisclosurePermittedByCanon1361p3 c := by
-  intro permitted
-  rcases permitted with confidential | reputation | scandal
-  · exact Bool.noConfusion (disclosed.symm.trans confidential)
-  · exact Bool.noConfusion (noReputation.symm.trans reputation)
-  · exact Bool.noConfusion (noScandal.symm.trans scandal)
+    (noReputation : ¬ c.disclosureReview.usefulForOffenderReputation c.base.recipient
+      c.disclosureReview.matter c.disclosureReview.disclosedExtent c.disclosureReview.audience)
+    (noScandal : ¬ c.disclosureReview.necessaryForScandalRepair c.base.recipient
+      c.disclosureReview.matter c.disclosureReview.disclosedExtent c.disclosureReview.audience) :
+    ¬ OriginalDisclosurePermittedByCanon1361p3 c :=
+  fun permitted => permitted.2.elim noReputation noScandal
 
-inductive OriginalPrescriptionClassByCanon1362 where
-  | generalThreeYear | reservedToCongregationForDoctrineOfFaith
-  | listedFiveYear | particularLaw (years : Nat)
+theorem canon1361p3_1983_covered_actual_disclosure_without_exception_fails_confidentiality
+    (c : OriginalRemissionFormByCanon1361)
+    (required : ConfidentialityRequiredByCanon1361p3 c.base c.disclosureReview)
+    (disclosed : ActualReviewedDisclosureByCanon1361p3 c.disclosureReview) :
+    ¬ OriginalConfidentialityCompliedWithByCanon1361p3 c :=
+  fun complied => complied.2.elim (fun noDisclosure => noDisclosure disclosed) required.2
+
+theorem canon1361p3_1983_covered_matter_disclosure_allowed_with_qualified_exception
+    (c : OriginalRemissionFormByCanon1361)
+    (covered : CoveredConfidentialMatterByCanon1361p3 c.base c.disclosureReview)
+    (exception : DisclosureExceptionAvailableByCanon1361p3 c.base c.disclosureReview) :
+    OriginalDisclosurePermittedByCanon1361p3 c := ⟨covered, exception⟩
+
+inductive OriginalPrescriptionExceptionByCanon1362p1 where
+  | reservedToCongregationForDoctrineOfFaith | listedOffense | particularLawOtherTerm
   deriving DecidableEq, Repr
-
-def OriginalPrescriptionYearsByCanon1362p1 :
-    OriginalPrescriptionClassByCanon1362 → Option Nat
-  | .generalThreeYear => some 3
-  | .reservedToCongregationForDoctrineOfFaith => none
-  | .listedFiveYear => some 5
-  | .particularLaw years => some years
 
 inductive OriginalFiveYearOffenseByCanon1362p1i2 where
   | canon1394 | canon1395 | canon1397 | canon1398
   deriving DecidableEq, Repr
 
-def OriginalClassOfFiveYearOffenseByCanon1362p1i2
-    (_offense : OriginalFiveYearOffenseByCanon1362p1i2) :
-    OriginalPrescriptionClassByCanon1362 := .listedFiveYear
+structure OriginalGeneralPrescriptionCaseByCanon1362p1 where
+  base : CriminalActionPrescriptionCaseByCanon1362
+  timeReview : PrescriptionCompletionReviewByCanon1362
+  startReview : PrescriptionStartDayReviewByCanon1362p2
+  exceptionReview : EventId → EventId → OriginalPrescriptionExceptionByCanon1362p1 →
+    PrescriptionExceptionReviewStatusByCanon1362
+  originalListedOffenseEstablished : PhysicalPersonId → EventId → OriginalFiveYearOffenseByCanon1362p1i2 → Prop
+  particularTermReview : ParticularPrescriptionTermReviewByCanon1362p1i3
 
-theorem canon1362p1_1983_general_action_has_three_year_term :
-    OriginalPrescriptionYearsByCanon1362p1 .generalThreeYear = some 3 := rfl
+def OriginalGeneralPrescriptionRouteByCanon1362p1 (c : OriginalGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .listedOffense = .doesNotApply ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .particularLawOtherTerm = .doesNotApply ∧
+  (¬ (∃ offense, c.originalListedOffenseEstablished c.base.offender c.base.delict offense)) ∧
+  ¬ (∃ term, QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview term)
 
-theorem canon1362p1i1_1983_reserved_offense_not_assigned_general_term :
-    OriginalPrescriptionYearsByCanon1362p1
-      .reservedToCongregationForDoctrineOfFaith = none := rfl
+def OriginalPrescriptionStartEstablishedByCanon1362p2 (c : OriginalGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  StatutoryPrescriptionStartDayByCanon1362p2 c.base c.startReview ∧
+  c.startReview.reviewedStartInstantCorrespondsToDay c.base.offender c.base.delict c.startReview.startDay c.timeReview.start
 
-theorem canon1362p1i2_1983_four_listed_canons_have_five_year_term :
-    ∀ offense : OriginalFiveYearOffenseByCanon1362p1i2,
-      OriginalPrescriptionYearsByCanon1362p1
-        (OriginalClassOfFiveYearOffenseByCanon1362p1i2 offense) = some 5 := by
-  intro offense
-  cases offense <;> rfl
+def OriginalPrescriptionTermElapsedByCanon1362 (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (term : PrescriptionTermByCanon1362) : Prop :=
+  OriginalPrescriptionStartEstablishedByCanon1362p2 c ∧
+  PrescriptionTermElapsedByCanon1362 c.base c.timeReview term
+
+def OriginalGeneralCriminalActionExtinguishedByCanon1362p1 (c : OriginalGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  OriginalGeneralPrescriptionRouteByCanon1362p1 c ∧
+  OriginalPrescriptionTermElapsedByCanon1362 c generalThreeYearTermByCanon1362
+
+inductive OriginalPrescriptionClassByCanon1362 where
+  | generalThreeYear | reservedToCongregationForDoctrineOfFaith
+  | listedFiveYear | particularLaw (term : PrescriptionTermByCanon1362)
+  deriving DecidableEq, Repr
+
+def OriginalPrescriptionTermByCanon1362p1 :
+    OriginalPrescriptionClassByCanon1362 → Option PrescriptionTermByCanon1362
+  | .generalThreeYear => some ⟨.year,3⟩
+  | .reservedToCongregationForDoctrineOfFaith => none
+  | .listedFiveYear => some ⟨.year,5⟩
+  | .particularLaw term => some term
+
+theorem canon1362p1_1983_general_action_has_three_year_term
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (route : OriginalGeneralPrescriptionRouteByCanon1362p1 c)
+    (elapsed : OriginalPrescriptionTermElapsedByCanon1362 c generalThreeYearTermByCanon1362) :
+    OriginalGeneralCriminalActionExtinguishedByCanon1362p1 c := ⟨route, elapsed⟩
+
+theorem canon1362p1_1983_any_applicable_exception_excludes_general_route
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1) (exception : OriginalPrescriptionExceptionByCanon1362p1)
+    (applies : c.exceptionReview c.base.criminalAction c.base.delict exception = .applies) :
+    ¬ OriginalGeneralPrescriptionRouteByCanon1362p1 c := by
+  intro route
+  cases exception with
+  | reservedToCongregationForDoctrineOfFaith =>
+    have wrong := applies.symm.trans route.2.1
+    contradiction
+  | listedOffense =>
+    have wrong := applies.symm.trans route.2.2.1
+    contradiction
+  | particularLawOtherTerm =>
+    have wrong := applies.symm.trans route.2.2.2.1
+    contradiction
+
+def OriginalReservedActionByCanon1362p1i1 (c : OriginalGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .applies
+
+theorem canon1362p1i1_1983_reserved_offense_not_assigned_general_term
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (reserved : OriginalReservedActionByCanon1362p1i1 c) :
+    ¬ OriginalGeneralPrescriptionRouteByCanon1362p1 c :=
+  canon1362p1_1983_any_applicable_exception_excludes_general_route c
+    .reservedToCongregationForDoctrineOfFaith reserved.2
+
+def OriginalListedFiveYearRouteByCanon1362p1i2 (c : OriginalGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  (∃ offense, c.originalListedOffenseEstablished c.base.offender c.base.delict offense)
+
+def OriginalListedFiveYearCriminalActionExtinguishedByCanon1362p1i2 (c : OriginalGeneralPrescriptionCaseByCanon1362p1) : Prop :=
+  OriginalListedFiveYearRouteByCanon1362p1i2 c ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply ∧
+  OriginalPrescriptionTermElapsedByCanon1362 c ⟨.year, 5⟩
+
+theorem canon1362p1i2_1983_four_listed_canons_have_five_year_term
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (actual : c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction)
+    (offense : OriginalFiveYearOffenseByCanon1362p1i2)
+    (classified : c.originalListedOffenseEstablished c.base.offender c.base.delict offense) :
+    OriginalListedFiveYearRouteByCanon1362p1i2 c :=
+  ⟨actual, ⟨offense, classified⟩⟩
+
+theorem canon1362p1i2_1983_actual_listed_offense_excludes_general_even_if_label_inconsistent
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (listed : OriginalListedFiveYearRouteByCanon1362p1i2 c) :
+    ¬ OriginalGeneralPrescriptionRouteByCanon1362p1 c :=
+  fun general => general.2.2.2.2.1 listed.2
+
+theorem canon1362p1i2_1983_nonreserved_listed_action_extinguished_after_five_year_term
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (listed : OriginalListedFiveYearRouteByCanon1362p1i2 c)
+    (notReserved : c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply)
+    (elapsed : OriginalPrescriptionTermElapsedByCanon1362 c ⟨.year, 5⟩) :
+    OriginalListedFiveYearCriminalActionExtinguishedByCanon1362p1i2 c := ⟨listed, notReserved, elapsed⟩
+
+def OriginalParticularTermRouteByCanon1362p1i3 (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (term : PrescriptionTermByCanon1362) : Prop :=
+  c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction ∧
+  QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview term ∧
+  (∀ other, QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview other → other = term)
+
+def OriginalParticularTermCriminalActionExtinguishedByCanon1362p1i3
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1) (term : PrescriptionTermByCanon1362) : Prop :=
+  OriginalParticularTermRouteByCanon1362p1i3 c term ∧
+  c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply ∧
+  OriginalPrescriptionTermElapsedByCanon1362 c term
 
 theorem canon1362p1i3_1983_particular_law_supplies_its_own_term
-    (years : Nat) :
-    OriginalPrescriptionYearsByCanon1362p1 (.particularLaw years) = some years := rfl
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1) (term : PrescriptionTermByCanon1362)
+    (actual : c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction)
+    (termEstablished : QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview term)
+    (agrees : ∀ other, QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview other → other = term) :
+    OriginalParticularTermRouteByCanon1362p1i3 c term := ⟨actual, termEstablished, agrees⟩
+
+theorem canon1362p1i3_1983_actual_particular_term_excludes_general_even_if_label_inconsistent
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1) (term : PrescriptionTermByCanon1362)
+    (otherTerm : QualifyingParticularPrescriptionTermByCanon1362p1i3 c.base c.particularTermReview term) :
+    ¬ OriginalGeneralPrescriptionRouteByCanon1362p1 c :=
+  fun general => general.2.2.2.2.2 ⟨term, otherTerm⟩
+
+theorem canon1362p1i3_1983_nonreserved_action_extinguished_after_particular_term
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1) (term : PrescriptionTermByCanon1362)
+    (route : OriginalParticularTermRouteByCanon1362p1i3 c term)
+    (notReserved : c.exceptionReview c.base.criminalAction c.base.delict .reservedToCongregationForDoctrineOfFaith = .doesNotApply)
+    (elapsed : OriginalPrescriptionTermElapsedByCanon1362 c term) :
+    OriginalParticularTermCriminalActionExtinguishedByCanon1362p1i3 c term := ⟨route, notReserved, elapsed⟩
 
 theorem canon1362p2_1983_permanent_or_habitual_clock_begins_at_cessation
-    (cessationDay : Nat) :
-    PrescriptionBeginsOnByCanon1362p2 (.permanentOrHabitualEndedOn cessationDay) =
-      cessationDay := rfl
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (action : c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction)
+    (pattern : c.startReview.pattern c.base.offender c.base.delict = .permanent ∨
+      c.startReview.pattern c.base.offender c.base.delict = .habitual)
+    (cessation : c.startReview.actualCessationDay c.base.offender c.base.delict c.startReview.startDay)
+    (correspondence : c.startReview.reviewedStartInstantCorrespondsToDay c.base.offender c.base.delict
+      c.startReview.startDay c.timeReview.start) :
+    OriginalPrescriptionStartEstablishedByCanon1362p2 c :=
+  ⟨action, Or.inr ⟨pattern, cessation⟩, correspondence⟩
+
+theorem canon1362p2_1983_noncontinuing_offense_clock_begins_at_commission_day
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (action : c.base.actualCriminalActionForDelict c.base.offender c.base.delict c.base.criminalAction)
+    (pattern : c.startReview.pattern c.base.offender c.base.delict = .completedNoncontinuing)
+    (commission : c.startReview.actualCommissionDay c.base.offender c.base.delict c.startReview.startDay)
+    (correspondence : c.startReview.reviewedStartInstantCorrespondsToDay c.base.offender c.base.delict
+      c.startReview.startDay c.timeReview.start) :
+    OriginalPrescriptionStartEstablishedByCanon1362p2 c :=
+  ⟨action, Or.inl ⟨pattern, commission⟩, correspondence⟩
+
+theorem canon1362p2_1983_continuing_offense_without_cessation_has_no_established_start
+    (c : OriginalGeneralPrescriptionCaseByCanon1362p1)
+    (pattern : c.startReview.pattern c.base.offender c.base.delict = .permanent ∨
+      c.startReview.pattern c.base.offender c.base.delict = .habitual)
+    (noCessation : ¬ c.startReview.actualCessationDay c.base.offender c.base.delict c.startReview.startDay) :
+    ¬ OriginalPrescriptionStartEstablishedByCanon1362p2 c := by
+  intro starts
+  rcases starts.2.1 with completed | continuing
+  · rcases pattern with permanent | habitual
+    · have wrong := permanent.symm.trans completed.1
+      contradiction
+    · have wrong := habitual.symm.trans completed.1
+      contradiction
+  · exact noCessation continuing.2
 
 structure OriginalExecutionLimitByCanon1363 where
-  finalCondemnatorySentence : Bool
-  executionDecreeNotifiedWithinOriginalCanon1362Term : Bool
-  originalCanon1362TermElapsed : Bool
-  penaltyImposedByExtraJudicialDecree : Bool
+  base : ExecutionPrescriptionCaseByCanon1363
+  timeReview : ExecutionPrescriptionTimeReviewByCanon1363
+  judicialReview : JudicialExecutionReviewByCanon1363p1
+  extrajudicialReview : ExtrajudicialExecutionReviewByCanon1363p2
 
 inductive OriginalExecutionActionExtinguishedByCanon1363
     (c : OriginalExecutionLimitByCanon1363) : Prop where
-  | afterFinalSentence : c.finalCondemnatorySentence = true →
-      c.executionDecreeNotifiedWithinOriginalCanon1362Term = false →
-      c.originalCanon1362TermElapsed = true →
+  | afterFinalSentence : JudicialExecutionScopeByCanon1363p1 c.base c.timeReview c.judicialReview →
+      NoTimelyJudicialExecutionNotificationByCanon1363p1 c.base c.timeReview c.judicialReview →
+      ExecutionPeriodElapsedByCanon1363 c.base c.timeReview .original1983 →
       OriginalExecutionActionExtinguishedByCanon1363 c
-  | afterExtraJudicialDecree : c.penaltyImposedByExtraJudicialDecree = true →
-      c.executionDecreeNotifiedWithinOriginalCanon1362Term = false →
-      c.originalCanon1362TermElapsed = true →
+  | afterExtraJudicialDecree : ExtrajudicialExecutionScopeByCanon1363p2 c.base c.timeReview c.extrajudicialReview →
+      NoTimelyExtrajudicialExecutionNotificationByCanon1363p2 c.base c.timeReview c.extrajudicialReview →
+      ExecutionPeriodElapsedByCanon1363 c.base c.timeReview .original1983 →
       OriginalExecutionActionExtinguishedByCanon1363 c
 
 theorem canon1363p1_1983_unnotified_execution_after_original_term_extinguishes_action
     (c : OriginalExecutionLimitByCanon1363)
-    (final : c.finalCondemnatorySentence = true)
-    (notNotified : c.executionDecreeNotifiedWithinOriginalCanon1362Term = false)
-    (elapsed : c.originalCanon1362TermElapsed = true) :
+    (final : JudicialExecutionScopeByCanon1363p1 c.base c.timeReview c.judicialReview)
+    (notNotified : NoTimelyJudicialExecutionNotificationByCanon1363p1 c.base c.timeReview c.judicialReview)
+    (elapsed : ExecutionPeriodElapsedByCanon1363 c.base c.timeReview .original1983) :
     OriginalExecutionActionExtinguishedByCanon1363 c :=
   .afterFinalSentence final notNotified elapsed
 
+theorem canon1363p1_1983_timely_same_sentence_execution_notice_excludes_judicial_expiry
+    (c : OriginalExecutionLimitByCanon1363)
+    (notified : TimelyJudicialExecutionNotificationByCanon1363p1 c.base c.timeReview c.judicialReview) :
+    ¬ NoTimelyJudicialExecutionNotificationByCanon1363p1 c.base c.timeReview c.judicialReview :=
+  fun noNotice => noNotice.2 notified
+
 theorem canon1363p2_1983_extra_judicial_decree_uses_same_execution_term
     (c : OriginalExecutionLimitByCanon1363)
-    (decree : c.penaltyImposedByExtraJudicialDecree = true)
-    (notNotified : c.executionDecreeNotifiedWithinOriginalCanon1362Term = false)
-    (elapsed : c.originalCanon1362TermElapsed = true) :
+    (decree : ExtrajudicialExecutionScopeByCanon1363p2 c.base c.timeReview c.extrajudicialReview)
+    (notNotified : NoTimelyExtrajudicialExecutionNotificationByCanon1363p2 c.base c.timeReview c.extrajudicialReview)
+    (elapsed : ExecutionPeriodElapsedByCanon1363 c.base c.timeReview .original1983) :
     OriginalExecutionActionExtinguishedByCanon1363 c :=
   .afterExtraJudicialDecree decree notNotified elapsed
 
-inductive OriginalSupplementalPenaltyKindByCanon1364p1 where
-  | originalResidence | originalDeprivation | originalExerciseProhibition
-  deriving DecidableEq
+structure RevisedSupplementalFaithPenaltyByCanon1364p1 where
+  offense : FaithOffenseCaseByCanon1364
+  proposedPenalty : EventId
+  descriptor : ExpiatoryPenaltyDescriptorByCanon1336
+  reviewedSupplementalPenaltyForOffender : PhysicalPersonId → EventId → EventId → ExpiatoryPenaltyDescriptorByCanon1336 → Prop
+
+def RevisedSupplementalPenaltyPermittedByCanon1364p1 (c : RevisedSupplementalFaithPenaltyByCanon1364p1) : Prop :=
+  EstablishedFaithOffenseByCanon1364p1 c.offense ∧
+  Canon1336ParagraphOfPenaltyKind c.descriptor.kind ≠ .clericalDismissal ∧
+  c.reviewedSupplementalPenaltyForOffender c.offense.offender c.offense.delict c.proposedPenalty c.descriptor
+
+theorem canon1364p1_2021_supplemental_penalty_within_referenced_paragraphs_is_available
+    (c : RevisedSupplementalFaithPenaltyByCanon1364p1)
+    (offense : EstablishedFaithOffenseByCanon1364p1 c.offense)
+    (included : Canon1336ParagraphOfPenaltyKind c.descriptor.kind ≠ .clericalDismissal)
+    (reviewed : c.reviewedSupplementalPenaltyForOffender c.offense.offender c.offense.delict c.proposedPenalty c.descriptor) :
+    RevisedSupplementalPenaltyPermittedByCanon1364p1 c := ⟨offense, included, reviewed⟩
 
 structure OriginalFaithOffenseByCanon1364 where
-  assessment : FaithOffenseAssessmentByCanon1364
-  actorCleric : Bool
-  originalSupplementalPenalty : Option OriginalSupplementalPenaltyKindByCanon1364p1
-  dismissalConsideredForProlongedContumacyOrGraveScandal : Bool
+  base : FaithOffenseCaseByCanon1364
+  additionalReview : AdditionalFaithPenaltyReviewByCanon1364p2
+  offenderIsCleric : PhysicalPersonId → Prop
+  supplementalPenalty : EventId
+  supplementalKind : OriginalListedExpiatoryKindByCanon1336
+  reviewedSupplementalPenaltyForOffender : PhysicalPersonId → EventId → EventId → OriginalListedExpiatoryKindByCanon1336 → Prop
 
-inductive OriginalAutomaticExcommunicationByCanon1364p1
-    (c : OriginalFaithOffenseByCanon1364) : Prop where
-  | established : c.assessment.offenseFactuallyEstablished = true →
-      c.assessment.graveImputabilityEstablished = true →
-      c.assessment.c194p1n2ReviewedAndSatisfied = true →
-      OriginalAutomaticExcommunicationByCanon1364p1 c
+def OriginalAutomaticExcommunicationByCanon1364p1 (c : OriginalFaithOffenseByCanon1364) : Prop :=
+  AutomaticExcommunicationScopeByCanon1364p1 c.base .original1983
 
-def OriginalSupplementalPenaltyPermittedByCanon1364p1
-    (c : OriginalFaithOffenseByCanon1364) : Prop :=
-  c.actorCleric = true ∧ c.originalSupplementalPenalty.isSome = true
+def OriginalSupplementalPenaltyPermittedByCanon1364p1 (c : OriginalFaithOffenseByCanon1364) : Prop :=
+  EstablishedFaithOffenseByCanon1364p1 c.base ∧
+  c.offenderIsCleric c.base.offender ∧
+  (c.supplementalKind = .residenceProhibitionOrPrescription ∨
+    c.supplementalKind = .deprivationOfOfficePowerRightOrHonor ∨
+    c.supplementalKind = .prohibitionOfExercise) ∧
+  c.reviewedSupplementalPenaltyForOffender c.base.offender c.base.delict c.supplementalPenalty c.supplementalKind
 
 def OriginalAdditionalPenaltyPermittedByCanon1364p2
     (c : OriginalFaithOffenseByCanon1364) : Prop :=
-  AdditionalPenaltyPermittedByCanon1364p2 c.assessment
+  AdditionalFaithPenaltyScopeByCanon1364p2 c.base c.additionalReview .original1983
 
-theorem canon1364p1_1983_faith_offense_requires_establishment_and_c194_review
+theorem canon1364p1_1983_established_faith_offense_and_automatic_conditions_incurs_excommunication
     (c : OriginalFaithOffenseByCanon1364)
-    (offense : c.assessment.offenseFactuallyEstablished = true)
-    (imputable : c.assessment.graveImputabilityEstablished = true)
-    (reviewed : c.assessment.c194p1n2ReviewedAndSatisfied = true) :
-    OriginalAutomaticExcommunicationByCanon1364p1 c :=
-  .established offense imputable reviewed
+    (offense : EstablishedFaithOffenseByCanon1364p1 c.base)
+    (reviewed : c.base.reviewedGeneralAutomaticPenaltyConditions .original1983 c.base.offender c.base.delict) :
+    OriginalAutomaticExcommunicationByCanon1364p1 c := ⟨offense, reviewed⟩
 
 theorem canon1364p1_1983_original_three_supplemental_penalty_families_are_clerical
     (c : OriginalFaithOffenseByCanon1364)
     (permitted : OriginalSupplementalPenaltyPermittedByCanon1364p1 c) :
-    c.actorCleric = true ∧ c.originalSupplementalPenalty.isSome = true := permitted
+    c.offenderIsCleric c.base.offender ∧
+      (c.supplementalKind = .residenceProhibitionOrPrescription ∨
+        c.supplementalKind = .deprivationOfOfficePowerRightOrHonor ∨
+        c.supplementalKind = .prohibitionOfExercise) := ⟨permitted.2.1, permitted.2.2.1⟩
 
 theorem canon1364p2_1983_no_contumacy_or_grave_scandal_blocks_addition
     (c : OriginalFaithOffenseByCanon1364)
-    (noContumacy : c.assessment.prolongedContumacy = false)
-    (noScandal : c.assessment.scandalGravelyRequiresAdditionalPenalty = false) :
-    ¬ OriginalAdditionalPenaltyPermittedByCanon1364p2 c := by
-  intro additional
-  rcases additional with contumacy | scandal
-  · exact Bool.noConfusion (noContumacy.symm.trans contumacy)
-  · exact Bool.noConfusion (noScandal.symm.trans scandal)
+    (noContumacy : ¬ c.additionalReview.prolongedContumacyRequiresAddition c.base.offender c.base.delict c.additionalReview.proposedPenalty)
+    (noScandal : ¬ c.additionalReview.gravityOfScandalRequiresAddition c.base.offender c.base.delict c.additionalReview.proposedPenalty) :
+    ¬ OriginalAdditionalPenaltyPermittedByCanon1364p2 c :=
+  fun additional => additional.2.1.elim noContumacy noScandal
+
+theorem canon1364p2_1983_qualified_defiant_or_scandalous_faith_offense_permits_addition
+    (c : OriginalFaithOffenseByCanon1364)
+    (offense : EstablishedFaithOffenseByCanon1364p1 c.base)
+    (requires : c.additionalReview.prolongedContumacyRequiresAddition c.base.offender c.base.delict c.additionalReview.proposedPenalty ∨
+      c.additionalReview.gravityOfScandalRequiresAddition c.base.offender c.base.delict c.additionalReview.proposedPenalty)
+    (target : c.additionalReview.kind = .otherPenalty ∨ c.additionalReview.offenderIsCleric c.base.offender)
+    (candidate : c.additionalReview.reviewedActualCandidateAvailable .original1983 c.base.offender c.base.delict
+      c.additionalReview.proposedPenalty c.additionalReview.kind) :
+    OriginalAdditionalPenaltyPermittedByCanon1364p2 c := ⟨offense, requires, target, candidate⟩
 
 structure OriginalForbiddenSacredCommunicationByCanon1365 where
-  forbiddenCommunicationEstablished : Bool
-  justPenaltySelected : Bool
+  offender : PhysicalPersonId
+  delict : EventId
+  actualForbiddenSacredCommunication : PhysicalPersonId → EventId → Prop
+  reviewedOriginalGeneralPenaltyConditions : PhysicalPersonId → EventId → Prop
+  actualJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
 
-inductive OriginalJustPenaltyDutyByCanon1365
-    (c : OriginalForbiddenSacredCommunicationByCanon1365) : Prop where
-  | afterForbiddenAct : c.forbiddenCommunicationEstablished = true →
-      OriginalJustPenaltyDutyByCanon1365 c
+def OriginalJustPenaltyDutyByCanon1365 (c : OriginalForbiddenSacredCommunicationByCanon1365) : Prop :=
+  c.actualForbiddenSacredCommunication c.offender c.delict ∧
+  c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict
+
+def OriginalJustPenaltyDutyFulfilledByCanon1365 (c : OriginalForbiddenSacredCommunicationByCanon1365) : Prop :=
+  OriginalJustPenaltyDutyByCanon1365 c ∧ ∃ penalty, c.actualJustPenaltyImposedForOffense c.offender c.delict penalty
 
 theorem canon1365_1983_forbidden_sacred_communication_creates_just_penalty_duty
     (c : OriginalForbiddenSacredCommunicationByCanon1365)
-    (offense : c.forbiddenCommunicationEstablished = true) :
-    OriginalJustPenaltyDutyByCanon1365 c := .afterForbiddenAct offense
+    (offense : c.actualForbiddenSacredCommunication c.offender c.delict)
+    (reviewed : c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict) :
+    OriginalJustPenaltyDutyByCanon1365 c := ⟨offense, reviewed⟩
 
-structure OriginalChildUpbringingOffenseByCanon1366 where
-  actorParentOrGuardian : Bool
-  childHandedOver : Bool
-  nonCatholicBaptismOrEducation : Bool
+abbrev OriginalChildUpbringingOffenseByCanon1366 := ChildHandoverOffenseCase
 
-inductive OriginalCensureOrJustPenaltyDutyByCanon1366
-    (c : OriginalChildUpbringingOffenseByCanon1366) : Prop where
-  | established : c.actorParentOrGuardian = true →
-      c.childHandedOver = true → c.nonCatholicBaptismOrEducation = true →
-      OriginalCensureOrJustPenaltyDutyByCanon1366 c
+def OriginalCensureOrJustPenaltyDutyByCanon1366 (c : OriginalChildUpbringingOffenseByCanon1366) : Prop :=
+  ChildHandoverPenaltyDuty c .original1366
 
 theorem canon1366_1983_parental_handover_creates_censure_or_just_penalty_duty
     (c : OriginalChildUpbringingOffenseByCanon1366)
-    (parent : c.actorParentOrGuardian = true)
-    (handover : c.childHandedOver = true)
-    (religion : c.nonCatholicBaptismOrEducation = true) :
-    OriginalCensureOrJustPenaltyDutyByCanon1366 c :=
-  .established parent handover religion
+    (parent : c.actualParent c.offender c.child ∨ c.actuallyTakesParentPlace c.offender c.child)
+    (handover : c.actualHandoverForNonCatholicReligiousPurpose c.offender c.child c.handover c.purpose)
+    (reviewed : c.reviewedGeneralPenaltyConditions .original1366 c.offender c.handover) :
+    OriginalCensureOrJustPenaltyDutyByCanon1366 c := ⟨parent, handover, reviewed⟩
 
-inductive RevisedDoctrinePenaltyDutyByCanon1365
-    (c : TeachingOffenseAssessmentByCanon1365) : Prop where
-  | established : CensureRequiredByCanon1365 c →
-      RevisedDoctrinePenaltyDutyByCanon1365 c
+def RevisedDoctrinePenaltyDutyByCanon1365 (c : TeachingOffenseAssessmentByCanon1365) : Prop :=
+  CensureRequiredByCanon1365 c ∧ OfficeDeprivationRequiredByCanon1365 c
 
 theorem canon1365_2021_unretracted_admonished_doctrine_creates_penalty_duty
     (c : TeachingOffenseAssessmentByCanon1365)
     (offense : CensureRequiredByCanon1365 c) :
-    RevisedDoctrinePenaltyDutyByCanon1365 c := .established offense
+    RevisedDoctrinePenaltyDutyByCanon1365 c := ⟨offense, offense⟩
 
-inductive RevisedAppealCensureDutyByCanon1366
-    (c : AppealAgainstPontificalActByCanon1366) : Prop where
-  | established : CensureTriggerByCanon1366 c → RevisedAppealCensureDutyByCanon1366 c
+structure RevisedSupplementalDoctrinePenaltyByCanon1365 where
+  offense : TeachingOffenseAssessmentByCanon1365
+  proposedPenalty : EventId
+  descriptor : ExpiatoryPenaltyDescriptorByCanon1336
+  reviewedSupplementalPenaltyForOffender : PhysicalPersonId → EventId → EventId → ExpiatoryPenaltyDescriptorByCanon1336 → Prop
+
+def RevisedSupplementalPenaltyPermittedByCanon1365 (c : RevisedSupplementalDoctrinePenaltyByCanon1365) : Prop :=
+  RevisedDoctrinePenaltyDutyByCanon1365 c.offense ∧
+  Canon1336ParagraphOfPenaltyKind c.descriptor.kind ≠ .clericalDismissal ∧
+  c.reviewedSupplementalPenaltyForOffender c.offense.offender c.offense.delict c.proposedPenalty c.descriptor
+
+def RevisedAppealCensureDutyByCanon1366 (c : AppealAgainstPontificalActByCanon1366) : Prop :=
+  CensureTriggerByCanon1366 c
+
+def RevisedAppealCensureDutyFulfilledByCanon1366 (c : AppealAgainstPontificalActByCanon1366) : Prop :=
+  RevisedAppealCensureDutyByCanon1366 c ∧ ∃ penalty, c.actualCensureImposed c.offender c.appeal penalty
 
 theorem canon1366_2021_appeal_against_pontifical_act_creates_censure_duty
     (c : AppealAgainstPontificalActByCanon1366)
     (appeal : CensureTriggerByCanon1366 c) :
-    RevisedAppealCensureDutyByCanon1366 c := .established appeal
+    RevisedAppealCensureDutyByCanon1366 c := appeal
 
 /-! Original 1983 offense clauses use their original numbering. Conduct
 classification and imputability are reviewed inputs. The outcomes below
 state conditional penal routes; they do not establish that conduct occurred. -/
-inductive OriginalConsecratedSpeciesActByCanon1367 where
-  | discards | removesForSacrilege | retainsForSacrilege
-  deriving DecidableEq
+structure ConsecratedSpeciesIdByCanon1367 where
+  key : String
+  deriving Repr, DecidableEq
+
+inductive SupplementalSpeciesPenaltyKindByCanon1367 where
+  | otherPenalty | clericalDismissal
+  deriving Repr, DecidableEq
 
 structure OriginalConsecratedSpeciesCaseByCanon1367 where
-  act : OriginalConsecratedSpeciesActByCanon1367
-  conductEstablished : Bool
-  actorCleric : Bool
+  offender : PhysicalPersonId
+  conduct : EventId
+  species : ConsecratedSpeciesIdByCanon1367
+  actualConsecratedSpecies : ConsecratedSpeciesIdByCanon1367 → Prop
+  actualAbicereUnderSourceReview : PhysicalPersonId → EventId → ConsecratedSpeciesIdByCanon1367 → Prop
+  authenticInterpretation1999Applicable : PhysicalPersonId → EventId → Prop
+  actualVoluntaryAndGraveContemptForSpecies : PhysicalPersonId → EventId → ConsecratedSpeciesIdByCanon1367 → Prop
+  actualRemoval : PhysicalPersonId → EventId → ConsecratedSpeciesIdByCanon1367 → Prop
+  actualRetention : PhysicalPersonId → EventId → ConsecratedSpeciesIdByCanon1367 → Prop
+  actualSacrilegiousPurpose : PhysicalPersonId → EventId → ConsecratedSpeciesIdByCanon1367 → Prop
+  reviewedOriginalGeneralPenaltyConditions : PhysicalPersonId → EventId → Prop
+  reviewedOriginalAutomaticPenaltyConditions : PhysicalPersonId → EventId → Prop
+  offenderIsCleric : PhysicalPersonId → Prop
+  proposedAdditionalPenalty : EventId
+  additionalPenaltyKind : SupplementalSpeciesPenaltyKindByCanon1367
+  reviewedAdditionalPenaltyForOffender : PhysicalPersonId → EventId → EventId → SupplementalSpeciesPenaltyKindByCanon1367 → Prop
 
-inductive OriginalReservedExcommunicationByCanon1367
-    (c : OriginalConsecratedSpeciesCaseByCanon1367) : Prop where
-  | established : c.conductEstablished = true →
-      OriginalReservedExcommunicationByCanon1367 c
+/-- AAS 91 (1999) p.918: the authentic interpretation includes any action
+voluntarily and gravely despising the Sacred Species in abicere. Its
+applicability for the identified historical case is separately supplied. -/
+def OriginalAbicereScopeByCanon1367 (c : OriginalConsecratedSpeciesCaseByCanon1367) : Prop :=
+  c.actualAbicereUnderSourceReview c.offender c.conduct c.species ∨
+  (c.authenticInterpretation1999Applicable c.offender c.conduct ∧
+    c.actualVoluntaryAndGraveContemptForSpecies c.offender c.conduct c.species)
+
+def OriginalConsecratedSpeciesOffenseByCanon1367 (c : OriginalConsecratedSpeciesCaseByCanon1367) : Prop :=
+  c.actualConsecratedSpecies c.species ∧
+  (OriginalAbicereScopeByCanon1367 c ∨
+    ((c.actualRemoval c.offender c.conduct c.species ∨ c.actualRetention c.offender c.conduct c.species) ∧
+      c.actualSacrilegiousPurpose c.offender c.conduct c.species)) ∧
+  c.reviewedOriginalGeneralPenaltyConditions c.offender c.conduct
+
+def OriginalReservedExcommunicationByCanon1367 (c : OriginalConsecratedSpeciesCaseByCanon1367) : Prop :=
+  OriginalConsecratedSpeciesOffenseByCanon1367 c ∧ c.reviewedOriginalAutomaticPenaltyConditions c.offender c.conduct
 
 theorem canon1367_1983_three_species_acts_trigger_reserved_automatic_excommunication
     (c : OriginalConsecratedSpeciesCaseByCanon1367)
-    (established : c.conductEstablished = true) :
-    OriginalReservedExcommunicationByCanon1367 c := .established established
+    (established : OriginalConsecratedSpeciesOffenseByCanon1367 c)
+    (automatic : c.reviewedOriginalAutomaticPenaltyConditions c.offender c.conduct) :
+    OriginalReservedExcommunicationByCanon1367 c := ⟨established, automatic⟩
 
-inductive OriginalClericAdditionalPenaltyPermittedByCanon1367
-    (c : OriginalConsecratedSpeciesCaseByCanon1367) : Prop where
-  | cleric : OriginalReservedExcommunicationByCanon1367 c →
-      c.actorCleric = true → OriginalClericAdditionalPenaltyPermittedByCanon1367 c
+def OriginalClericAdditionalPenaltyPermittedByCanon1367 (c : OriginalConsecratedSpeciesCaseByCanon1367) : Prop :=
+  OriginalConsecratedSpeciesOffenseByCanon1367 c ∧ c.offenderIsCleric c.offender ∧
+  c.reviewedAdditionalPenaltyForOffender c.offender c.conduct c.proposedAdditionalPenalty c.additionalPenaltyKind
 
 theorem canon1367_1983_cleric_may_receive_additional_penalty_including_dismissal
     (c : OriginalConsecratedSpeciesCaseByCanon1367)
-    (offense : OriginalReservedExcommunicationByCanon1367 c)
-    (cleric : c.actorCleric = true) :
-    OriginalClericAdditionalPenaltyPermittedByCanon1367 c := .cleric offense cleric
+    (offense : OriginalConsecratedSpeciesOffenseByCanon1367 c)
+    (cleric : c.offenderIsCleric c.offender)
+    (candidate : c.reviewedAdditionalPenaltyForOffender c.offender c.conduct c.proposedAdditionalPenalty c.additionalPenaltyKind) :
+    OriginalClericAdditionalPenaltyPermittedByCanon1367 c := ⟨offense, cleric, candidate⟩
+
+inductive OriginalPerjuryStatementKindByCanon1368 where
+  | assertion | promise
+  deriving DecidableEq, Repr
 
 structure OriginalPerjuryCaseByCanon1368 where
-  assertedOrPromisedBeforeEcclesiasticalAuthority : Bool
-  perjuryEstablished : Bool
+  offender : PhysicalPersonId
+  statement : ActId
+  delict : EventId
+  authority : SubjectId
+  kind : OriginalPerjuryStatementKindByCanon1368
+  actualEcclesiasticalAuthority : SubjectId → Prop
+  actualStatementBeforeAuthority : PhysicalPersonId → ActId → SubjectId → OriginalPerjuryStatementKindByCanon1368 → Prop
+  actualPerjuryThroughStatement : PhysicalPersonId → EventId → ActId → Prop
+  reviewedOriginalGeneralPenaltyConditions : PhysicalPersonId → EventId → Prop
+  actualJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
 
-inductive OriginalJustPenaltyDutyByCanon1368
-    (c : OriginalPerjuryCaseByCanon1368) : Prop where
-  | established : c.assertedOrPromisedBeforeEcclesiasticalAuthority = true →
-      c.perjuryEstablished = true → OriginalJustPenaltyDutyByCanon1368 c
+def OriginalJustPenaltyDutyByCanon1368 (c : OriginalPerjuryCaseByCanon1368) : Prop :=
+  c.actualEcclesiasticalAuthority c.authority ∧
+  c.actualStatementBeforeAuthority c.offender c.statement c.authority c.kind ∧
+  c.actualPerjuryThroughStatement c.offender c.delict c.statement ∧
+  c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict
+
+def OriginalJustPenaltyDutyFulfilledByCanon1368 (c : OriginalPerjuryCaseByCanon1368) : Prop :=
+  OriginalJustPenaltyDutyByCanon1368 c ∧ ∃ penalty, c.actualJustPenaltyImposedForOffense c.offender c.delict penalty
 
 theorem canon1368_1983_perjury_before_ecclesiastical_authority_requires_just_penalty
     (c : OriginalPerjuryCaseByCanon1368)
-    (forum : c.assertedOrPromisedBeforeEcclesiasticalAuthority = true)
-    (perjury : c.perjuryEstablished = true) :
-    OriginalJustPenaltyDutyByCanon1368 c := .established forum perjury
+    (authority : c.actualEcclesiasticalAuthority c.authority)
+    (forum : c.actualStatementBeforeAuthority c.offender c.statement c.authority c.kind)
+    (perjury : c.actualPerjuryThroughStatement c.offender c.delict c.statement)
+    (reviewed : c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict) :
+    OriginalJustPenaltyDutyByCanon1368 c := ⟨authority, forum, perjury, reviewed⟩
 
-inductive OriginalPublicOffenseFormByCanon1369 where
-  | blasphemy | graveInjuryToMorals | insultToReligionOrChurch | incitesHatredOrContempt
-  deriving DecidableEq
+abbrev OriginalPublicOffenseByCanon1369 := PublicReligiousOffenseCase
 
-inductive OriginalPublicMediumByCanon1369 where
-  | spectacle | sermon | publishedWriting | socialCommunication
-  deriving DecidableEq
-
-structure OriginalPublicOffenseByCanon1369 where
-  form : OriginalPublicOffenseFormByCanon1369
-  medium : OriginalPublicMediumByCanon1369
-  actEstablished : Bool
-
-inductive OriginalJustPenaltyDutyByCanon1369
-    (c : OriginalPublicOffenseByCanon1369) : Prop where
-  | established : c.actEstablished = true → OriginalJustPenaltyDutyByCanon1369 c
+def OriginalJustPenaltyDutyByCanon1369 (c : OriginalPublicOffenseByCanon1369) : Prop :=
+  PublicReligiousOffensePenaltyDuty c .original1369
 
 theorem canon1369_1983_four_public_offense_forms_require_just_penalty
     (c : OriginalPublicOffenseByCanon1369)
-    (established : c.actEstablished = true) :
-    OriginalJustPenaltyDutyByCanon1369 c := .established established
-
-inductive OriginalProtectedPersonByCanon1370 where
-  | romanPontiff | bishop | cleric | religious
-  deriving DecidableEq
+    (medium : c.actualExpressionInListedMedium c.offender c.expression c.medium)
+    (established : c.actualListedOffenseThroughExpression c.offender c.delict c.expression c.form)
+    (reviewed : c.reviewedGeneralPenaltyConditions .original1369 c.offender c.delict) :
+    OriginalJustPenaltyDutyByCanon1369 c := ⟨medium, established, reviewed⟩
 
 structure OriginalViolenceCaseByCanon1370 where
-  victim : OriginalProtectedPersonByCanon1370
-  physicalViolenceEstablished : Bool
-  actorCleric : Bool
-  contemptOfFaithChurchPowerOrMinistry : Bool
+  base : ScopedViolenceCaseByCanon1370
+  additional : AdditionalPontiffViolencePenaltyByCanon1370p1
+  contemptReview : ContemptViolenceReviewByCanon1370p3
 
 inductive OriginalPenaltyKindByCanon1370 where
   | pontiffExcommunication | bishopInterdict | bishopClericSuspension | otherJustPenalty
@@ -13072,119 +14317,121 @@ inductive OriginalPenaltyKindByCanon1370 where
 
 inductive OriginalPenaltyByCanon1370
     (c : OriginalViolenceCaseByCanon1370) : OriginalPenaltyKindByCanon1370 → Prop where
-  | pontiffReservedExcommunication : c.victim = .romanPontiff →
-      c.physicalViolenceEstablished = true →
+  | pontiffReservedExcommunication : PontiffViolenceReservedExcommunicationByCanon1370p1 c.base .original1983 →
       OriginalPenaltyByCanon1370 c .pontiffExcommunication
-  | bishopAutomaticInterdict : c.victim = .bishop →
-      c.physicalViolenceEstablished = true →
+  | bishopAutomaticInterdict : EpiscopalCharacterViolenceInterdictByCanon1370p2 c.base .original1983 →
       OriginalPenaltyByCanon1370 c .bishopInterdict
-  | bishopClericAutomaticSuspension : c.victim = .bishop →
-      c.physicalViolenceEstablished = true → c.actorCleric = true →
+  | bishopClericAutomaticSuspension : EpiscopalCharacterViolenceSuspensionByCanon1370p2 c.base .original1983 →
       OriginalPenaltyByCanon1370 c .bishopClericSuspension
-  | otherJustPenalty : (c.victim = .cleric ∨ c.victim = .religious) →
-      c.physicalViolenceEstablished = true →
-      c.contemptOfFaithChurchPowerOrMinistry = true →
+  | otherJustPenalty : ContemptViolenceJustPenaltyByCanon1370p3 c.base c.contemptReview .original1983 →
       OriginalPenaltyByCanon1370 c .otherJustPenalty
 
 theorem canon1370p1_1983_pontiff_violence_triggers_reserved_excommunication
     (c : OriginalViolenceCaseByCanon1370)
-    (victim : c.victim = .romanPontiff)
-    (violence : c.physicalViolenceEstablished = true) :
+    (offense : PontiffViolenceOffenseByCanon1370p1 c.base .original1983)
+    (automatic : c.base.reviewedAutomaticPenaltyConditions .original1983 .reservedLataeExcommunication
+      c.base.offender c.base.delict c.base.victim) :
     OriginalPenaltyByCanon1370 c .pontiffExcommunication :=
-  .pontiffReservedExcommunication victim violence
+  .pontiffReservedExcommunication ⟨offense, automatic⟩
 
-inductive OriginalAdditionalPenaltyPermittedByCanon1370p1
-    (c : OriginalViolenceCaseByCanon1370) : Prop where
-  | cleric : OriginalPenaltyByCanon1370 c .pontiffExcommunication →
-      c.actorCleric = true → OriginalAdditionalPenaltyPermittedByCanon1370p1 c
+def OriginalAdditionalPenaltyPermittedByCanon1370p1 (c : OriginalViolenceCaseByCanon1370) : Prop :=
+  PontiffViolenceAdditionalPenaltyPermittedByCanon1370p1 c.base c.additional .original1983
 
 theorem canon1370p1_1983_cleric_additional_penalty_depends_on_pontiff_offense
     (c : OriginalViolenceCaseByCanon1370)
-    (offense : OriginalPenaltyByCanon1370 c .pontiffExcommunication)
-    (cleric : c.actorCleric = true) :
-    OriginalAdditionalPenaltyPermittedByCanon1370p1 c := .cleric offense cleric
+    (offense : PontiffViolenceOffenseByCanon1370p1 c.base .original1983)
+    (cleric : c.base.actualOffenderIsCleric c.base.offender)
+    (suitable : c.additional.reviewedSuitableAccordingToDelictGravity .original1983 c.base.offender c.base.delict c.base.victim
+      c.additional.proposedPenalty c.additional.kind) :
+    OriginalAdditionalPenaltyPermittedByCanon1370p1 c := ⟨offense, cleric, suitable⟩
 
-theorem canon1370p2_1983_bishop_violence_always_triggers_interdict
+theorem canon1370p2_1983_episcopal_character_violence_with_automatic_conditions_triggers_interdict
     (c : OriginalViolenceCaseByCanon1370)
-    (victim : c.victim = .bishop)
-    (violence : c.physicalViolenceEstablished = true) :
+    (offense : EpiscopalCharacterViolenceOffenseByCanon1370p2 c.base .original1983)
+    (automatic : c.base.reviewedAutomaticPenaltyConditions .original1983 .lataeInterdict c.base.offender c.base.delict c.base.victim) :
     OriginalPenaltyByCanon1370 c .bishopInterdict :=
-  .bishopAutomaticInterdict victim violence
+  .bishopAutomaticInterdict ⟨offense, automatic⟩
 
 theorem canon1370p2_1983_bishop_violence_triggers_interdict_and_cleric_suspension
     (c : OriginalViolenceCaseByCanon1370)
-    (victim : c.victim = .bishop)
-    (violence : c.physicalViolenceEstablished = true)
-    (cleric : c.actorCleric = true) :
+    (offense : EpiscopalCharacterViolenceOffenseByCanon1370p2 c.base .original1983)
+    (cleric : c.base.actualOffenderIsCleric c.base.offender)
+    (interdict : c.base.reviewedAutomaticPenaltyConditions .original1983 .lataeInterdict c.base.offender c.base.delict c.base.victim)
+    (suspension : c.base.reviewedAutomaticPenaltyConditions .original1983 .lataeSuspension c.base.offender c.base.delict c.base.victim) :
     OriginalPenaltyByCanon1370 c .bishopInterdict ∧
       OriginalPenaltyByCanon1370 c .bishopClericSuspension :=
-  ⟨.bishopAutomaticInterdict victim violence,
-    .bishopClericAutomaticSuspension victim violence cleric⟩
+  ⟨.bishopAutomaticInterdict ⟨offense, interdict⟩, .bishopClericAutomaticSuspension ⟨offense, cleric, suspension⟩⟩
 
 theorem canon1370p3_1983_cleric_or_religious_violence_needs_contempt_ground
     (c : OriginalViolenceCaseByCanon1370)
-    (victim : c.victim = .cleric ∨ c.victim = .religious)
-    (violence : c.physicalViolenceEstablished = true)
-    (contempt : c.contemptOfFaithChurchPowerOrMinistry = true) :
+    (victim : c.contemptReview.actualVictimIsCleric c.base.victim ∨ c.contemptReview.actualVictimIsReligious c.base.victim)
+    (violence : c.base.actualPhysicalForceAgainstVictim c.base.offender c.base.delict c.base.victim)
+    (contempt : ∃ target, c.contemptReview.actualViolenceOutOfContempt c.base.offender c.base.delict c.base.victim target)
+    (reviewed : c.base.reviewedGeneralPenaltyConditions .original1983 c.base.offender c.base.delict c.base.victim) :
     OriginalPenaltyByCanon1370 c .otherJustPenalty :=
-  .otherJustPenalty victim violence contempt
+  .otherJustPenalty ⟨victim.elim Or.inl (fun religious => Or.inr (Or.inl religious)), violence, contempt, reviewed⟩
 
 inductive OriginalDisobedienceOffenseByCanon1371 where
   | unretractedCondemnedDoctrine | persistentDisobedienceAfterWarning
   deriving DecidableEq
 
 structure OriginalDisobedienceCaseByCanon1371 where
+  offender : PhysicalPersonId
+  delict : EventId
+  reviewedOriginalGeneralPenaltyConditions : PhysicalPersonId → EventId → Prop
+  actualJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
   kind : OriginalDisobedienceOffenseByCanon1371
-  doctrineOutsideCanon1364p1 : Bool
-  doctrineCondemnedOrCanon752Rejected : Bool
-  admonishedBySeeOrOrdinary : Bool
-  failedToRetract : Bool
+  doctrineReview : TeachingOffenseAssessmentByCanon1365
   legitimateCommandOrProhibition : Bool
   persistedAfterWarning : Bool
+
+def OriginalDoctrineOffenseByCanon1371i1 (c : OriginalDisobedienceCaseByCanon1371) : Prop :=
+  c.doctrineReview.offender = c.offender ∧ c.doctrineReview.delict = c.delict ∧
+  c.doctrineReview.category ≠ .doctrineOfCanon750p2 ∧
+  c.doctrineReview.outsideNamedFaithOffenseByCanon1364p1 c.offender c.delict ∧
+  DoctrineConductByCanon1365 c.doctrineReview ∧ UnretractedAfterAdmonitionByCanon1365 c.doctrineReview
 
 inductive OriginalJustPenaltyDutyByCanon1371
     (c : OriginalDisobedienceCaseByCanon1371) : Prop where
   | doctrine : c.kind = .unretractedCondemnedDoctrine →
-      c.doctrineOutsideCanon1364p1 = true →
-      c.doctrineCondemnedOrCanon752Rejected = true →
-      c.admonishedBySeeOrOrdinary = true → c.failedToRetract = true →
+      OriginalDoctrineOffenseByCanon1371i1 c →
+      c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict →
       OriginalJustPenaltyDutyByCanon1371 c
   | disobedience : c.kind = .persistentDisobedienceAfterWarning →
       c.legitimateCommandOrProhibition = true →
-      c.persistedAfterWarning = true → OriginalJustPenaltyDutyByCanon1371 c
+      c.persistedAfterWarning = true → c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict →
+      OriginalJustPenaltyDutyByCanon1371 c
+
+def OriginalJustPenaltyDutyFulfilledByCanon1371 (c : OriginalDisobedienceCaseByCanon1371) : Prop :=
+  OriginalJustPenaltyDutyByCanon1371 c ∧ ∃ penalty, c.actualJustPenaltyImposedForOffense c.offender c.delict penalty
 
 theorem canon1371main_1983_each_named_case_has_just_penalty_route
     (c : OriginalDisobedienceCaseByCanon1371)
-    (route : (c.kind = .unretractedCondemnedDoctrine ∧
-      c.doctrineOutsideCanon1364p1 = true ∧
-      c.doctrineCondemnedOrCanon752Rejected = true ∧
-      c.admonishedBySeeOrOrdinary = true ∧ c.failedToRetract = true) ∨
+    (route : (c.kind = .unretractedCondemnedDoctrine ∧ OriginalDoctrineOffenseByCanon1371i1 c) ∨
       (c.kind = .persistentDisobedienceAfterWarning ∧
-        c.legitimateCommandOrProhibition = true ∧
-        c.persistedAfterWarning = true)) :
+        c.legitimateCommandOrProhibition = true ∧ c.persistedAfterWarning = true))
+    (reviewed : c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict) :
     OriginalJustPenaltyDutyByCanon1371 c := by
-  rcases route with ⟨kind, outside, doctrine, warned, notRetracted⟩ |
-    ⟨kind, legitimate, persisted⟩
-  · exact .doctrine kind outside doctrine warned notRetracted
-  · exact .disobedience kind legitimate persisted
+  rcases route with ⟨kind, doctrine⟩ | ⟨kind, legitimate, persisted⟩
+  · exact .doctrine kind doctrine reviewed
+  · exact .disobedience kind legitimate persisted reviewed
 
 theorem canon1371i1_1983_unretracted_admonished_doctrine_requires_just_penalty
     (c : OriginalDisobedienceCaseByCanon1371)
     (kind : c.kind = .unretractedCondemnedDoctrine)
-    (outside : c.doctrineOutsideCanon1364p1 = true)
-    (doctrine : c.doctrineCondemnedOrCanon752Rejected = true)
-    (warned : c.admonishedBySeeOrOrdinary = true)
-    (notRetracted : c.failedToRetract = true) :
+    (doctrine : OriginalDoctrineOffenseByCanon1371i1 c)
+    (reviewed : c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict) :
     OriginalJustPenaltyDutyByCanon1371 c :=
-  .doctrine kind outside doctrine warned notRetracted
+  .doctrine kind doctrine reviewed
 
 theorem canon1371i2_1983_persistent_disobedience_requires_just_penalty
     (c : OriginalDisobedienceCaseByCanon1371)
     (kind : c.kind = .persistentDisobedienceAfterWarning)
     (legitimate : c.legitimateCommandOrProhibition = true)
-    (persisted : c.persistedAfterWarning = true) :
+    (persisted : c.persistedAfterWarning = true)
+    (reviewed : c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict) :
     OriginalJustPenaltyDutyByCanon1371 c :=
-  .disobedience kind legitimate persisted
+  .disobedience kind legitimate persisted reviewed
 
 structure OriginalPontificalAppealByCanon1372 where
   appealAgainstRomanPontiffActToCouncilOrCollege : Bool

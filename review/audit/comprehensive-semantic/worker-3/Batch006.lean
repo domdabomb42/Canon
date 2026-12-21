@@ -1731,7 +1731,7 @@ def c1358ScopeForBatch006 : CensureRemissionScopeByCanon1358 :=
     c1358ContumacyForBatch006⟩
 
 def c1358OriginalForBatch006 : OriginalCensureRemissionByCanon1358 :=
-  ⟨c1358ScopeForBatch006,false,false,false⟩
+  ⟨c1358ScopeForBatch006⟩
 
 example : OriginalNonDenialDutyByCanon1358p1 c1358OriginalForBatch006 :=
   canon1358p1_1983_departure_creates_non_denial_duty _
@@ -1762,7 +1762,7 @@ def c1358ReparationForBatch006 : CensureRemissionReparationByCanon1358 :=
     fun a o d r => a = .physical ⟨"ordinary"⟩ ∧ o.key = "offender" ∧ d.key = "delict" ∧ r.key = "remission"⟩
 
 def c1358RevisedForBatch006 : CensureRemissionCaseByCanon1358 :=
-  ⟨c1358ScopeForBatch006,c1358ReparationForBatch006,fun _ _ _ _ => True,false⟩
+  ⟨c1358ScopeForBatch006,c1358ReparationForBatch006,fun _ _ _ _ => True⟩
 
 example : CensureRemissionNotDeniedByCanon1358p1 c1358RevisedForBatch006 :=
   canon1358p1_remission_cannot_be_denied_after_contumacy_and_reparation _

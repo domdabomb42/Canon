@@ -1,0 +1,34 @@
+{
+  "worker": 3,
+  "batch": 7,
+  "earlier_primary_receipts_preserved": [
+    {
+      "stable_id": "CIC:1358:p1@1983-aas-85cd71a9fcf1",
+      "scope": "Batch006 fixture constructor removed unused historical p2 accompaniment Booleans; p1 same actual contumacy and qualified non-denial rule unchanged.",
+      "verification": "Batch006 recompiled and passed."
+    },
+    {
+      "stable_id": "CIC:1358:p1@CIC:1358:whole:pascite_gregem_dei_2021",
+      "scope": "Batch006 fixture constructor removed unused revised p2 accompaniment Boolean; statutory prior repair and conditional early-remission guide branches remain separate. Primary earlier grade retained and proof unchanged.",
+      "verification": "Batch006 recompiled and passed."
+    }
+  ],
+  "source_inventory_proposals": [
+    {
+      "path": "1998-c1371n1-source-inventory-proposal.json",
+      "status": "pending_central_reconciliation",
+      "classification": "CATEGORY_2 source/history inventory completeness issue outside frozen original n1 identity",
+      "qualification": "Original 1983 receipt retained; separately proposed 1998 intermediate amended version unclaimed and not counted as assessed. Source discovery and verified raw authoritative Latin/English evidence provided for central review. No final historical version completeness claim."
+    }
+  ],
+  "downstream_stage7_proposal": {
+    "path": "Stage7ExecutionProposal007.lean",
+    "source_bound_ids": [
+      "CIC:1363:p1@CIC:1363:whole:pascite_gregem_dei_2021",
+      "CIC:1363:p2@CIC:1363:whole:pascite_gregem_dei_2021",
+      "CIC:1651:main@archive-7eb4bdf06c28"
+    ],
+    "status": "pending_coordinator_production_integration",
+    "verification": "Independent proposal fixture compiled; proposed positive issuance, same-decision/action mismatch, unreviewed case and both expiry route tests passed. Direct production module compile fails on retired c1363 boolean fields. Shared production module is unowned, coordinator explicitly preserved user changes, so not edited here. End-to-end downstream build remains pending."
+  }
+}
