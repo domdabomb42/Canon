@@ -64,6 +64,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("worker", type=int, choices=[row["worker"] for row in assigned_workers(HERE)])
     parser.add_argument("commit")
+    parser.add_argument(
+        "--triage-commit",
+        help="use a descendant zero-credit supplemental commit for the batch triage sidecar",
+    )
     args = parser.parse_args()
     assignment_file = json.loads((HERE / "assignments.json").read_text(encoding="utf-8"))
     worker = assigned_worker(HERE, args.worker)
@@ -111,8 +115,26 @@ def main():
         status = row.get("verification_status", row.get("compile_status"))
         if str(status).lower() not in {"passed", "pass", "verified", "success", "compiled"}:
             raise ValueError(f"Missing individual compile result for {row['stable_id']}")
+    triage_commit = git("rev-parse", args.triage_commit or args.commit).decode().strip()
+    if args.triage_commit:
+        subprocess.run(["git", "merge-base", "--is-ancestor", commit, triage_commit], cwd=ROOT, check=True)
+        subprocess.run(["git", "merge-base", "--is-ancestor", triage_commit, worker["branch"]], cwd=ROOT, check=True)
+        chain = git("rev-list", "--first-parent", "--reverse", f"{commit}..{triage_commit}").decode().splitlines()
+        supplemental = {}
+        if supplemental_path.exists():
+            for line in supplemental_path.read_text(encoding="utf-8-sig").splitlines():
+                if line.strip():
+                    row = json.loads(line)
+                    if row.get("worker") == args.worker and row.get("primary_credit") == 0:
+                        supplemental[git("rev-parse", row["worker_commit"]).decode().strip()] = row
+        triage_chain_parent = commit
+        for supplemental_commit in chain:
+            row = supplemental.get(supplemental_commit)
+            if row is None or git("rev-parse", supplemental_commit + "^").decode().strip() != triage_chain_parent:
+                raise ValueError("Triage commit chain contains an unregistered or non-zero-credit commit")
+            triage_chain_parent = supplemental_commit
     try:
-        sidecar = git("show", f"{commit}:{folder}/unresolved_triage.jsonl").decode("utf-8-sig")
+        sidecar = git("show", f"{triage_commit}:{folder}/unresolved_triage.jsonl").decode("utf-8-sig")
     except subprocess.CalledProcessError as exc:
         if any(row["final_severity"] != "PASS" for row in records[start:end]):
             raise ValueError("Residual batch receipts require a committed triage sidecar") from exc

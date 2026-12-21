@@ -1,0 +1,152 @@
+{
+  "scope": "Worker1 Batch008 independent central integration, source, generated coverage, regression and proof gates",
+  "recorded_utc": "2026-12-21T04:07:49.209138+00:00",
+  "source_registry_sha256": "1ce8b4c7775502d46f9f7e76d5f5bbbe446e81dcb19063f79eb0e602e51bf682",
+  "steps": [
+    {
+      "name": "ingest",
+      "command": [
+        "python",
+        "tools/ingest.py",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\ingest.log",
+      "log_sha256": "7b0fb8b6d9223dd6fb0c6eccdc187e25cb49ddb19c4ef545c70d28bdf28da57c"
+    },
+    {
+      "name": "ledger",
+      "command": [
+        "python",
+        "tools/build_ledger.py",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\ledger.log",
+      "log_sha256": "77eacde30dbc6699af32793d77fb4ad5882ba81db1f274a21b88be9dfe3ccb8d"
+    },
+    {
+      "name": "edition_registry",
+      "command": [
+        "python",
+        "tools/edition_registry.py",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\edition_registry.log",
+      "log_sha256": "a180ff63d556f44bfe811b6f1fdbeb46bf809278c17f949b362004241407f393"
+    },
+    {
+      "name": "generate_versions",
+      "command": [
+        "python",
+        "tools/generate_versions.py"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\generate_versions.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "reconciled_inventory",
+      "command": [
+        "python",
+        "tools/build_reconciled_inventory.py"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\reconciled_inventory.log",
+      "log_sha256": "dd3a4729a78adf30ce418907804aced785f42e9a6fcd63927c37844810a45054"
+    },
+    {
+      "name": "book1_coverage",
+      "command": [
+        "python",
+        "tools/stage4_coverage.py"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\book1_coverage.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "book2_coverage",
+      "command": [
+        "python",
+        "tools/stage4_book2_coverage.py"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\book2_coverage.log",
+      "log_sha256": "196c661443b67fef2321f03857a5abaf8ec90e83804faf690a8a948cf326b5e3"
+    },
+    {
+      "name": "source_regressions",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_source_parser.py",
+        "tests/test_comprehensive_semantic_worker1_source_corrections.py",
+        "tests/test_comprehensive_semantic_worker1_batch008_sources.py",
+        "tests/test_stage4_book2_inventory.py"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\source_regressions.log",
+      "log_sha256": "f0e94dd61e446b205a8e541ef4ea8bedcb812c5f39f33d137f7a1d18704bde47"
+    },
+    {
+      "name": "targeted_lake",
+      "command": [
+        "lake",
+        "build",
+        "--fail-fast",
+        "CanonLaw.Stage4.PrescriptionSubjects",
+        "CanonLaw.Stage4.TimeComputation",
+        "CanonLaw.Stage4.PeopleOfGod",
+        "CanonLaw.Versions.Generated"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\targeted_lake.log",
+      "log_sha256": "4545777c9ada457e7081b443af22bc854589e240f0c2a9a9233b66a62289f2a4"
+    },
+    {
+      "name": "batch_fixture",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_008.lean"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\batch_fixture.log",
+      "log_sha256": "00aa90915df1bfba124534defb27d502fef69026dfafe2a5ee311c0821e03bcb"
+    },
+    {
+      "name": "supplemental_fixture",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_008_supplemental.lean"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\supplemental_fixture.log",
+      "log_sha256": "6b82f27db682ad4fd953ebcfca940ccd525c3064b8f2d9ae51a80917f13aa79f"
+    },
+    {
+      "name": "batch_proof_audit",
+      "command": [
+        "python",
+        "review/audit/comprehensive-semantic/audit_batch_proofs.py",
+        "1",
+        "8"
+      ],
+      "exit_code": 0,
+      "log_path": "review\\audit\\comprehensive-semantic\\integration\\worker-1-batch-008-central\\batch_proof_audit.log",
+      "log_sha256": "70b50fe845e02ac352d14e77be35b7630966a234ef93462d43e1ce2f417d8e36"
+    }
+  ],
+  "normalized_log_encoding": "UTF-8, LF"
+}

@@ -94,9 +94,17 @@ def apply_recorded_source_correction(identifier:str, latin:dict)->None:
     for rule in json.loads(path.read_text(encoding='utf-8'))['corrections']:
         if rule['canon']!=identifier or rule.get('language') != 'latin':continue
         original=latin['text']
-        if original.count(rule['observed'])!=1: raise ValueError(f'Source correction {identifier} does not match exactly once')
-        latin.setdefault('raw_selected_text', original)
-        latin['text']=original.replace(rule['observed'],rule['editorial_reading'],1)
+        observed_count=original.count(rule['observed'])
+        if observed_count==1:
+            latin.setdefault('raw_selected_text', original)
+            latin['text']=original.replace(rule['observed'],rule['editorial_reading'],1)
+        elif observed_count==0 and original.count(rule['editorial_reading'])==1:
+            # Distinct provision IDs can point to the same canon-level source
+            # span. Preserve both correction IDs without applying the same
+            # already-verified editorial reading twice.
+            pass
+        else:
+            raise ValueError(f'Source correction {identifier} does not match exactly once or an already-applied reading')
         latin.setdefault('editorial_corrections',[]).append(rule['id'])
 
 def corrective_clause_metadata(identifier: str, clause_id: str, raw_clauses: dict, correction: dict) -> dict:

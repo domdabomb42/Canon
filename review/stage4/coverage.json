@@ -13823,7 +13823,18 @@
           "end": 56391,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 56260,
+          "end": 56390,
+          "clause_text_sha256": "c74e4b4b1cd998f92c31f032ae951ada2b1bbbb3d45f748f43a9c1889460becd",
+          "containing_canon_span": {
+            "start": 56249,
+            "end": 56391
+          }
+        },
         "editorial_reading": "acquirit",
         "archive_text_retained": true
       },
@@ -13917,7 +13928,18 @@
           "end": 57142,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 56407,
+          "end": 56678,
+          "clause_text_sha256": "8c13eebfad88fe5398235008a1e186271e9d1f5a3b3e80b7f750a42b6a204e53",
+          "containing_canon_span": {
+            "start": 56391,
+            "end": 57142
+          }
+        },
         "editorial_reading": "utile a die",
         "archive_text_retained": true
       },
@@ -15097,7 +15119,18 @@
           "end": 61058,
           "coordinate": "normalized_page_text"
         },
-        "archive_source_witness": null,
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 60704,
+          "end": 60823,
+          "clause_text_sha256": "934f7f5d734221b786cccbe6b41f13f7542ec9a314dd6b294531ef03c197670d",
+          "containing_canon_span": {
+            "start": 60688,
+            "end": 61058
+          }
+        },
         "editorial_reading": "committitur",
         "archive_text_retained": true
       },
@@ -15371,6 +15404,11 @@
       "lean_module": "CanonLaw.Stage4.OfficeRemoval",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeRemoval.TenureRemovalCase",
+        "CanonLaw.Stage4.OfficeRemoval.Canon624p3AppliesToRemovalByCanon193p2",
+        "CanonLaw.Stage4.OfficeRemoval.Canon624p3AllowsRemovalByCanon193p2",
+        "CanonLaw.Stage4.OfficeRemoval.GraveCauseByCanon193p1",
+        "CanonLaw.Stage4.OfficeRemoval.PrescribedRemovalProcedureObservedByCanon193p1",
         "CanonLaw.Stage4.OfficeRemoval.Canon193RemovalPrerequisite.fixedEarly",
         "CanonLaw.Stage4.OfficeRemoval.Canon193RemovalPrerequisite.fixedCanon624Exception",
         "CanonLaw.Stage4.OfficeRemoval.fixed_term_early_removal_uses_grave_procedure_route",
@@ -15408,6 +15446,10 @@
       "lean_module": "CanonLaw.Stage4.OfficeRemoval",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeRemoval.TenureRemovalCase",
+        "CanonLaw.Stage4.OfficeRemoval.LawfulDiscretionaryGrantByCanon193p3",
+        "CanonLaw.Stage4.OfficeRemoval.SameAuthorityJudgmentByCanon193p3",
+        "CanonLaw.Stage4.OfficeRemoval.JustCauseByCanon193p3",
         "CanonLaw.Stage4.OfficeRemoval.Canon193RemovalPrerequisite.discretionary",
         "CanonLaw.Stage4.OfficeRemoval.discretionary_removal_requires_same_grantor_just_cause_and_law"
       ],
@@ -15445,6 +15487,13 @@
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeCommunication",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.OfficeActionNoticeCase",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenEffectPrerequisiteAt",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.WrittenEffectPrerequisite",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.RemovalEffectPrerequisite",
+        "CanonLaw.Stage4.OfficeNoticeAndEmeritus.transfer_notice_does_not_meet_removal_prerequisite",
+        "CanonLaw.Stage4.OfficeRemoval.RemovalDecreeIntimationCase",
+        "CanonLaw.Stage4.OfficeRemoval.WrittenDecreeIntimationByCanon193p4",
+        "CanonLaw.Stage4.OfficeRemoval.DecreeRemovalPrerequisitesByCanon193p4",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.Canon193p4RemovalPrerequisite",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.written_removal_notice_meets_canon193p4",
         "CanonLaw.Stage4.OfficeNoticeAndEmeritus.oral_removal_notice_cannot_meet_canon193p4",
@@ -15484,6 +15533,8 @@
       "lean_declarations": [
         "CanonLaw.Stage4.SimpleOfficeNorms.RemovalCase",
         "CanonLaw.Stage4.SimpleOfficeNorms.RemovalRoute",
+        "CanonLaw.Stage4.SimpleOfficeNorms.HeldTenureAtRemovalGroundByCanon194",
+        "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGroundAt",
         "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround",
         "CanonLaw.Stage4.SimpleOfficeNorms.RemovedByCanon194",
         "CanonLaw.Stage4.SimpleOfficeNorms.clerical_state_loss_removes_by_law",
@@ -15522,6 +15573,9 @@
       "lean_module": "CanonLaw.Stage4.SimpleOfficeNorms",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.SimpleOfficeNorms.ClericalStateLossRoute",
+        "CanonLaw.Stage4.SimpleOfficeNorms.ActualClericalStateLossByCanon194p1i1",
+        "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGroundAt",
         "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround",
         "CanonLaw.Stage4.SimpleOfficeNorms.clerical_state_loss_removes_by_law",
         "CanonLaw.Stage4.SimpleOfficeNorms.clerical_loss_needs_no_canon194_declaration"
@@ -15558,6 +15612,8 @@
       "lean_module": "CanonLaw.Stage4.SimpleOfficeNorms",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.SimpleOfficeNorms.ActualPublicDefectionByCanon194p1i2",
+        "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGroundAt",
         "CanonLaw.Stage4.SimpleOfficeNorms.RemovalGround",
         "CanonLaw.Stage4.SimpleOfficeNorms.public_defection_removes_by_law"
       ],
@@ -15631,6 +15687,10 @@
       "lean_declarations": [
         "CanonLaw.Stage4.SimpleOfficeNorms.RemovalDeclaration",
         "CanonLaw.Stage4.SimpleOfficeNorms.DeclarationModel",
+        "CanonLaw.Stage4.SimpleOfficeNorms.DeclaredGroundEventByCanon194p2",
+        "CanonLaw.Stage4.SimpleOfficeNorms.ActualDeclarationOfSameRemovalByCanon194p2",
+        "CanonLaw.Stage4.SimpleOfficeNorms.ActualPublicDefectionEventByCanon194",
+        "CanonLaw.Stage4.SimpleOfficeNorms.ActualMarriageAttemptEventByCanon194",
         "CanonLaw.Stage4.SimpleOfficeNorms.HasCompetentDeclaration",
         "CanonLaw.Stage4.SimpleOfficeNorms.EnforceableUnderCanon194",
         "CanonLaw.Stage4.SimpleOfficeNorms.public_defection_enforcement_needs_declaration",
@@ -15671,6 +15731,9 @@
       "supporting_lean_modules": [],
       "lean_declarations": [
         "CanonLaw.Stage4.OfficeRemoval.RemovedHolderSupportCase",
+        "CanonLaw.Stage4.OfficeRemoval.ActualDecreeRemovalByCanon195",
+        "CanonLaw.Stage4.OfficeRemoval.SupportingOfficeByCanon195",
+        "CanonLaw.Stage4.OfficeRemoval.OtherSupportProvisionByCanon195",
         "CanonLaw.Stage4.OfficeRemoval.DutyToArrangeSupportByCanon195",
         "CanonLaw.Stage4.OfficeRemoval.SuitableSupportPlanByCanon195",
         "CanonLaw.Stage4.OfficeRemoval.removal_from_supporting_office_creates_support_duty",
@@ -15709,6 +15772,8 @@
       "lean_module": "CanonLaw.Stage4.OfficeLossRoutes",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.OfficeLossRoutes.PenalDeprivationMode",
+        "CanonLaw.Stage4.OfficeLossRoutes.PenalDeprivationCase",
         "CanonLaw.Stage4.OfficeLossRoutes.PenalOfficeDeprivation",
         "CanonLaw.Stage4.OfficeLossRoutes.DeprivationPermittedByCanon196p1",
         "CanonLaw.Stage4.OfficeLossRoutes.no_applicable_penal_norm_blocks_canon196_deprivation_route"
@@ -15745,10 +15810,12 @@
       "lean_module": "CanonLaw.Stage4.OfficeLossRoutes",
       "supporting_lean_modules": [],
       "lean_declarations": [
-        "CanonLaw.Stage4.OfficeLossRoutes.PenalOfficeDeprivation.penalEffectStart",
+        "CanonLaw.Stage4.OfficeLossRoutes.PenalOfficeDeprivation",
+        "CanonLaw.Stage4.OfficeLossRoutes.HasSuspensiveChallengeByCanon196p2",
+        "CanonLaw.Stage4.OfficeLossRoutes.ActualPenalDeprivationEffectAt",
         "CanonLaw.Stage4.OfficeLossRoutes.EffectByCanon196p2",
         "CanonLaw.Stage4.OfficeLossRoutes.penal_deprivation_without_effective_start_has_no_effect",
-        "CanonLaw.Stage4.OfficeLossRoutes.penal_deprivation_effect_persists_after_identified_start"
+        "CanonLaw.Stage4.OfficeLossRoutes.penal_deprivation_effect_recorded_by_later_time"
       ],
       "source_provenance": {
         "inventory": "data/processed/reconciled-candidate-inventory.json",
@@ -15786,8 +15853,13 @@
         "CanonLaw.Stage4.PrescriptionSubjects.PrescriptionObject",
         "CanonLaw.Stage4.PrescriptionSubjects.CivilEffect",
         "CanonLaw.Stage4.PrescriptionSubjects.PrescriptionSubjectCase",
+        "CanonLaw.Stage4.PrescriptionSubjects.CivilEffectMatchesObjectByCanon197",
+        "CanonLaw.Stage4.PrescriptionSubjects.ApplicableCivilPrescriptionRuleByCanon197",
+        "CanonLaw.Stage4.PrescriptionSubjects.CivilRequirementsForReceivedPrescriptionByCanon197",
         "CanonLaw.Stage4.PrescriptionSubjects.ReceivesCivilPrescriptionByCanon197",
         "CanonLaw.Stage4.PrescriptionSubjects.unsurveyed_exceptions_do_not_establish_canon197_route",
+        "CanonLaw.Stage4.PrescriptionSubjects.VisitationObedienceScopeReviewedByCanon199",
+        "CanonLaw.Stage4.PrescriptionSubjects.unknown_n7_scope_blocks_civil_reception",
         "CanonLaw.Stage4.PrescriptionSubjects.identified_canonical_exception_blocks_civil_reception",
         "CanonLaw.Stage4.PrescriptionSubjects.obligation_cannot_be_acquired_as_a_right"
       ],
@@ -15825,6 +15897,9 @@
       "lean_declarations": [
         "CanonLaw.Stage4.PrescriptionGoodFaith.GoodFaithCase",
         "CanonLaw.Stage4.PrescriptionGoodFaith.GoodFaithThroughoutByCanon198",
+        "CanonLaw.Stage4.PrescriptionGoodFaith.OrdinaryPrescriptionPrerequisitesByCanon198",
+        "CanonLaw.Stage4.PrescriptionGoodFaith.Canon1362CriminalActionPrescriptionCase",
+        "CanonLaw.Stage4.PrescriptionGoodFaith.ReservedCanon1362PrescriptionByCanon198",
         "CanonLaw.Stage4.PrescriptionGoodFaith.CompliesWithCanon198",
         "CanonLaw.Stage4.PrescriptionGoodFaith.one_bad_faith_instant_defeats_ordinary_validity",
         "CanonLaw.Stage4.PrescriptionGoodFaith.good_faith_only_at_start_is_insufficient"
@@ -15861,6 +15936,7 @@
       "lean_module": "CanonLaw.Stage4.PrescriptionSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PrescriptionSubjects.IdentifiedPrescriptionObjectByCanon199",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199",
         "CanonLaw.Stage4.PrescriptionSubjects.c199_exclusion_blocks_civil_prescription"
       ],
@@ -15896,6 +15972,8 @@
       "lean_module": "CanonLaw.Stage4.PrescriptionSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PrescriptionSubjects.RightOrObligationByCanon199",
+        "CanonLaw.Stage4.PrescriptionSubjects.IdentifiedPrescriptionObjectByCanon199",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.divineNatural",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.divinePositive",
         "CanonLaw.Stage4.PrescriptionSubjects.divine_law_excludes_identified_subject"
@@ -15932,6 +16010,8 @@
       "lean_module": "CanonLaw.Stage4.PrescriptionSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PrescriptionSubjects.IdentifiedRightByCanon199",
+        "CanonLaw.Stage4.PrescriptionSubjects.ObtainableOnlyByApostolicPrivilegeByCanon199",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.apostolicPrivilege",
         "CanonLaw.Stage4.PrescriptionSubjects.apostolic_privilege_exclusion_requires_identified_right"
       ],
@@ -15967,6 +16047,8 @@
       "lean_module": "CanonLaw.Stage4.PrescriptionSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PrescriptionSubjects.DirectSpiritualLifeRightOrObligationByCanon199",
+        "CanonLaw.Stage4.PrescriptionSubjects.RightOrObligationByCanon199",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.spiritualLife",
         "CanonLaw.Stage4.PrescriptionSubjects.spiritual_life_excludes_identified_subject"
       ],
@@ -16002,6 +16084,8 @@
       "lean_module": "CanonLaw.Stage4.PrescriptionSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PrescriptionSubjects.BoundaryId",
+        "CanonLaw.Stage4.PrescriptionSubjects.CertainEcclesiasticalBoundaryByCanon199",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.territorialBoundary",
         "CanonLaw.Stage4.PrescriptionSubjects.certain_boundary_excludes_prescription"
       ],
@@ -16037,7 +16121,10 @@
       "lean_module": "CanonLaw.Stage4.PrescriptionSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PrescriptionSubjects.MassOfferingId",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.massOffering",
+        "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.massObligation",
+        "CanonLaw.Stage4.PrescriptionSubjects.mass_obligation_excludes_prescription",
         "CanonLaw.Stage4.PrescriptionSubjects.mass_offering_excludes_prescription"
       ],
       "source_provenance": {
@@ -16072,6 +16159,7 @@
       "lean_module": "CanonLaw.Stage4.PrescriptionSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PrescriptionSubjects.SacredOrderExerciseOfficeByCanon199",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.sacredOrderOffice",
         "CanonLaw.Stage4.PrescriptionSubjects.sacred_order_office_excludes_prescription"
       ],
@@ -16107,6 +16195,13 @@
       "lean_module": "CanonLaw.Stage4.PrescriptionSubjects",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.PrescriptionSubjects.VisitationObedienceReading",
+        "CanonLaw.Stage4.PrescriptionSubjects.VisitationObedienceScopeReviewedByCanon199",
+        "CanonLaw.Stage4.PrescriptionSubjects.unknown_n7_scope_blocks_civil_reception",
+        "CanonLaw.Stage4.PrescriptionSubjects.NoVisitationAuthorityAfterPrescriptionByCanon199",
+        "CanonLaw.Stage4.PrescriptionSubjects.NoObedienceAuthorityAfterPrescriptionByCanon199",
+        "CanonLaw.Stage4.PrescriptionSubjects.VisitationExclusionByCanon199",
+        "CanonLaw.Stage4.PrescriptionSubjects.ObedienceExclusionByCanon199",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.visitation",
         "CanonLaw.Stage4.PrescriptionSubjects.ExcludedByCanon199.obedience",
         "CanonLaw.Stage4.PrescriptionSubjects.visitation_or_obedience_excludes_total_loss_of_authority"
@@ -16128,8 +16223,37 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "translation_semantic_discrepancy": {
+        "status": "vatican_english_disjunction_vs_latin_conjunction",
+        "source_based_reading": "Latin et and the exact AAS OCR witness retain the conjunction of the two stated consequences.",
+        "english_reading": "The archived Vatican English uses or. The separate professional CLSGBI witness uses and.",
+        "qualification": "Literal translation discrepancy separately attributed. The legal pairing remains conditional on joint or corresponding consequence readings, pending canonical review.",
+        "controlling_witness": "Latin"
+      },
+      "alternate_english_witness": {
+        "stable_id": "CIC:199:maini7@reconciled",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 35,
+            "start": 1299,
+            "end": 1482,
+            "page_text_sha256": "3fec33d8f9bb5dbfa210b6ed32ede2a8392d1437f4aee22f563300f57b579893",
+            "slice_sha256": "7df5f13bc8ce6fcab7fb1b04c8c30e2f87b8d1561df63f66b82430c6918114f1"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+      },
       "interpretive_blocker": null,
-      "parameterized_interpretive_choice": null,
+      "parameterized_interpretive_choice": "Whether the paired visitation and obedience consequences operate jointly or each corresponding consequence independently. Explicit conditional readings, no default legal selection.",
       "unresolved_witness_boundary": null
     },
     {
@@ -16143,7 +16267,15 @@
       "lean_module": "CanonLaw.Stage4.TimeComputation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.TimeComputation.LegalPeriodId",
+        "CanonLaw.Stage4.TimeComputation.ComputationSubject",
+        "CanonLaw.Stage4.TimeComputation.ComputationAspect",
         "CanonLaw.Stage4.TimeComputation.ComputationSourceCase",
+        "CanonLaw.Stage4.TimeComputation.ExpressContraryProvisionByCanon200",
+        "CanonLaw.Stage4.TimeComputation.DefaultComputationAuthorizedFor",
+        "CanonLaw.Stage4.TimeComputation.Context",
+        "CanonLaw.Stage4.TimeComputation.Context.contraryRule",
+        "CanonLaw.Stage4.TimeComputation.ComputationSelection.contraryRule",
         "CanonLaw.Stage4.TimeComputation.ComputationRuleByCanon200",
         "CanonLaw.Stage4.TimeComputation.HasExpressContraryByCanon200",
         "CanonLaw.Stage4.TimeComputation.UsesDefaultComputation",
@@ -16191,7 +16323,9 @@
         "CanonLaw.Stage4.TimeComputation.Context",
         "CanonLaw.Stage4.TimeComputation.Mode",
         "CanonLaw.Stage4.TimeComputation.withinPeriod",
+        "CanonLaw.Stage4.TimeComputation.runsAt",
         "CanonLaw.Stage4.TimeComputation.countsAt",
+        "CanonLaw.Stage4.TimeComputation.DefaultComputationAuthorizedFor",
         "CanonLaw.Stage4.TimeComputation.continuous_counts_every_interior_instant",
         "CanonLaw.Stage4.TimeComputation.outside_period_never_counted"
       ],
@@ -16229,7 +16363,10 @@
       "lean_declarations": [
         "CanonLaw.Stage4.TimeComputation.RightAction",
         "CanonLaw.Stage4.TimeComputation.ExerciseFacts",
+        "CanonLaw.Stage4.TimeComputation.UsefulTimeRunsAt",
         "CanonLaw.Stage4.TimeComputation.runsAt",
+        "CanonLaw.Stage4.TimeComputation.countsAt",
+        "CanonLaw.Stage4.TimeComputation.DefaultComputationAuthorizedFor",
         "CanonLaw.Stage4.TimeComputation.useful_requires_awareness",
         "CanonLaw.Stage4.TimeComputation.useful_blocked_by_inability",
         "CanonLaw.Stage4.TimeComputation.useful_unaware_instant_not_counted",
@@ -16254,6 +16391,55 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "source_correction_id": "WEB-201-P2",
+      "latin_text": "Tempus utile intellegitur quod ita ius suum exercenti aut persequenti competit, ut ignoranti aut agere non valenti non currat.",
+      "source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 62,
+        "page_text_sha256": "132c582e5a28ba4db9835a3e4bcef1313f553ebe3a983e8bfe49e1a8520722e4",
+        "start": 218,
+        "end": 344,
+        "clause_text_sha256": "9d654dcfcabe4ae5a1039b6d3ff00796f0a431050f868158bfbd15dc20fe8079",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-201-P2",
+        "archive_latin_text": "Tempus utile intellegitur quod ita ius suum exercenti aut per sequenti competit, ut ignoranti aut agere non valenti noncurrat.",
+        "archive_observed": "per sequenti competit, ut ignoranti aut agere non valenti noncurrat",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 64114,
+          "end": 64328,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 64201,
+          "end": 64327,
+          "clause_text_sha256": "940e5aea8508544f05e29c2f94f009b6dfd5dcf4b30dc91d0bf0f3ba0c3157a9",
+          "containing_canon_span": {
+            "start": 64114,
+            "end": 64328
+          }
+        },
+        "editorial_reading": "persequenti competit, ut ignoranti aut agere non valenti non currat",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 32, PDF p62",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Tempus utile intellegitur quod ita ius suum exercenti aut persequenti competit, ut ignoranti aut agere non valenti non currat.",
+        "corroboration": [],
+        "review_limit": "Rendered locked AAS OCR page 62 confirms line-break per-/sequenti normalized to persequenti and non currat. Archive erroneous word divisions preserved in raw provenance. No physical-print, individual applicability or legal interpretation certification."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -16269,7 +16455,12 @@
       "lean_module": "CanonLaw.Stage4.TimeComputation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.TimeComputation.DurationReckoningCase",
+        "CanonLaw.Stage4.TimeComputation.CalendarSpecifiedByCanon202",
+        "CanonLaw.Stage4.TimeComputation.NoncalendarReckoningByCanon202",
+        "CanonLaw.Stage4.TimeComputation.FixedUnitDaysByCanon202",
         "CanonLaw.Stage4.TimeComputation.DayStartCase",
+        "CanonLaw.Stage4.TimeComputation.LegalDayStartByCanon202",
         "CanonLaw.Stage4.TimeComputation.LegalDay",
         "CanonLaw.Stage4.TimeComputation.canon202LegalDay",
         "CanonLaw.Stage4.TimeComputation.canon202WeekHours",
@@ -16313,6 +16504,10 @@
       "lean_module": "CanonLaw.Stage4.TimeComputation",
       "supporting_lean_modules": [],
       "lean_declarations": [
+        "CanonLaw.Stage4.TimeComputation.DurationReckoningCase",
+        "CanonLaw.Stage4.TimeComputation.CalendarReckoningRequiredByCanon202p2",
+        "CanonLaw.Stage4.TimeComputation.CalendarReckoningByCanon202",
+        "CanonLaw.Stage4.TimeComputation.continuous_calendar_reckoning_defeats_fixed_hours",
         "CanonLaw.Stage4.TimeComputation.fixedHours",
         "CanonLaw.Stage4.TimeComputation.continuous_month_needs_calendar",
         "CanonLaw.Stage4.TimeComputation.continuous_year_needs_calendar",
@@ -16375,6 +16570,55 @@
         "alignment_status": "unreviewed_same_id",
         "english_language_status": "language_unverified"
       },
+      "source_correction_id": "WEB-203-P1",
+      "latin_text": "Dies a quo non computatur in termino, nisi huius initium coincidat cum initio diei aut aliud expresse in iure caveatur.",
+      "source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 62,
+        "page_text_sha256": "132c582e5a28ba4db9835a3e4bcef1313f553ebe3a983e8bfe49e1a8520722e4",
+        "start": 741,
+        "end": 860,
+        "clause_text_sha256": "15dc83890ad265cca1e5ecebd1db8e9091c20040e7318b382a2aa5da38ebc3f1",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_transcription_status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "source_anomaly": {
+        "correction_id": "WEB-203-P1",
+        "archive_latin_text": "Dies a quo non computatur in termino, nisi huius initium coincidat cum inito diei aut aliud expresse in iure caveatur.",
+        "archive_observed": "inito diei",
+        "archive_source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+        "archive_source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+        "archive_latin_source_span": {
+          "start": 64706,
+          "end": 65108,
+          "coordinate": "normalized_page_text"
+        },
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "coordinate": "normalized_page_text",
+          "start": 64722,
+          "end": 64840,
+          "clause_text_sha256": "9d58f1c76be83f07f6aeff0929a257b879671226e5940f4c2fbd5ce2df51425a",
+          "containing_canon_span": {
+            "start": 64706,
+            "end": 65108
+          }
+        },
+        "editorial_reading": "initio diei",
+        "archive_text_retained": true
+      },
+      "controlling_original_latin": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "location": "printed page 32, PDF p62",
+        "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "local_pdf": "data/editions/book6_1983_aas.pdf",
+        "edition": "Vatican-hosted AAS OCR retypeset PDF",
+        "latin_text": "Dies a quo non computatur in termino, nisi huius initium coincidat cum initio diei aut aliud expresse in iure caveatur.",
+        "corroboration": [],
+        "review_limit": "Rendered locked AAS OCR page 62 confirms initio diei; raw archive inito preserved; English beginning of the day corroborates. Physical print and legal applicability remain pending."
+      },
       "interpretive_blocker": null,
       "parameterized_interpretive_choice": null,
       "unresolved_witness_boundary": null
@@ -16395,7 +16639,16 @@
         "CanonLaw.Stage4.TimeComputation.CalendarPeriod",
         "CanonLaw.Stage4.TimeComputation.FinalEndpoint",
         "CanonLaw.Stage4.TimeComputation.CalendarCorrespondence",
+        "CanonLaw.Stage4.TimeComputation.CalendarEndpointCase",
+        "CanonLaw.Stage4.TimeComputation.CalendarPeriodAuthorizedByCanon203p2",
+        "CanonLaw.Stage4.TimeComputation.CalendarAnchorReading",
+        "CanonLaw.Stage4.TimeComputation.CalendarAnchorDateByCanon203p2",
+        "CanonLaw.Stage4.TimeComputation.CalendarMonthOrYear",
+        "CanonLaw.Stage4.TimeComputation.SpecifiedCalendarDurationByCanon203p2",
+        "CanonLaw.Stage4.TimeComputation.WeeklyEndpointByCanon203p2",
         "CanonLaw.Stage4.TimeComputation.Canon203p2FinalDay",
+        "CanonLaw.Stage4.TimeComputation.week_endpoint_counts_exactly_seven_days_per_week",
+        "CanonLaw.Stage4.TimeComputation.mismatched_prescribed_duration_blocks_calendar_endpoint",
         "CanonLaw.Stage4.TimeComputation.defaultFinalEndpoint",
         "CanonLaw.Stage4.TimeComputation.finalEndpoint?",
         "CanonLaw.Stage4.TimeComputation.missing_day_uses_month_end",
@@ -16428,7 +16681,7 @@
         "english_language_status": "language_unverified"
       },
       "interpretive_blocker": null,
-      "parameterized_interpretive_choice": null,
+      "parameterized_interpretive_choice": "Exact same-number month/year final-day anchor when triggering date is excluded: triggering date or first counted date. Both conditional, independently qualified review pending. Weekly inclusive count and legally specified quantity are independently checked.",
       "unresolved_witness_boundary": null
     },
     {

@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1175,
-    "distinct_mapped_theorems": 1144
+    "stage4_module_theorem_declarations": 1178,
+    "distinct_mapped_theorems": 1148
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -73,13 +73,34 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "ChristFunction",
+        "MissionOfFaithful",
+        "ChristianFaithfulByCanon204",
+        "FaithfulParticipationByCanon204",
+        "CalledToChurchMissionByCanon204",
+        "ActualMissionExerciseByCanon204",
+        "baptismal_faithful_have_source_mission_call",
         "FaithfulMissionByCanon204",
         "canon204_mission_requires_baptismal_personhood_and_condition"
       ],
       "proved_theorem_declarations": [
+        "baptismal_faithful_have_source_mission_call",
         "canon204_mission_requires_baptismal_personhood_and_condition"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-204-P1",
+      "controlling_latin_text": "Christifideles sunt qui, utpote per baptismum Christo incorporati, in populum Dei sunt constituti, atque hac ratione muneris Christi sacerdotalis, prophetici et regalis suo modo participes facti, secundum propriam cuiusque condicionem, ad missionem exercendam vocantur, quam Deus Ecclesiae in mundo adimplendam concredidit.",
+      "controlling_source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 63,
+        "page_text_sha256": "4e9633761afe761d60b737c5576117b70a122e2df1eb418db8bf7bbd9cd1dff8",
+        "start": 24,
+        "end": 347,
+        "clause_text_sha256": "0a71e98a9a66a132d0efca5dd6c649725d18a651099b0d9c55cd7f67d2354e47",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:204:p2@archive-be259afe3e25",
@@ -122,6 +143,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "VisibleChurchGovernance",
         "GovernanceDescriptionByCanon204",
         "canon204_governance_description_requires_both_authority_components"
       ],
@@ -171,6 +193,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "FullCommunionCase",
         "FullyInCommunionByCanon205",
         "canon205_full_communion_requires_all_three_visible_bonds",
         "baptism_without_visible_bonds_does_not_establish_full_communion"
@@ -222,10 +245,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "CatechumenCase",
+        "CatechumenDesireByCanon206p1",
+        "CatechumenLifeBondByCanon206p1",
+        "ChurchCherishesCatechumenByCanon206p1",
+        "catechumenal_union_does_not_require_asserted_baptism",
         "CatechumenUnionByCanon206p1",
         "catechumenal_relation_can_precede_baptism"
       ],
       "proved_theorem_declarations": [
+        "catechumenal_union_does_not_require_asserted_baptism",
         "catechumenal_relation_can_precede_baptism"
       ],
       "blocker": null
@@ -272,12 +301,29 @@
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
         "CatechumenCareByCanon206p2",
+        "CatechumenPrerogativeByCanon206p2",
+        "ActualGospelInvitationByCanon206p2",
+        "ActualRitesIntroductionByCanon206p2",
+        "CatechumenCareFulfilledByCanon206p2",
         "catechumen_care_includes_gospel_invitation_and_rites"
       ],
       "proved_theorem_declarations": [
         "catechumen_care_includes_gospel_invitation_and_rites"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-206-P2",
+      "controlling_latin_text": "Catechumenorum specialem curam habet Ecclesia quae, dum eos ad vitam ducendam evangelicam invitat eosque ad sacros ritus celebrandos introducit, eisdem varias iam largitur praerogativas, quae christianorum sunt propriae.",
+      "controlling_source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 63,
+        "page_text_sha256": "4e9633761afe761d60b737c5576117b70a122e2df1eb418db8bf7bbd9cd1dff8",
+        "start": 1021,
+        "end": 1241,
+        "clause_text_sha256": "c1c37fc9a4c66bbc5f26f27e42bf3a4d90ffc517532dafe057e30f962e0d1df2",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:207:p1@archive-be259afe3e25",
@@ -320,12 +366,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "EcclesialRoleCase",
+        "clerical_and_lay_classifications_exclusive",
         "ClericalClassificationByCanon207p1",
         "LayClassificationByCanon207p1",
         "sacred_minister_is_cleric_in_canonical_classification",
         "nonminister_is_lay_in_canonical_classification"
       ],
       "proved_theorem_declarations": [
+        "clerical_and_lay_classifications_exclusive",
         "sacred_minister_is_cleric_in_canonical_classification",
         "nonminister_is_lay_in_canonical_classification"
       ],
@@ -372,6 +421,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "SacredBondKind",
+        "ConsecratedStateCase",
+        "FaithfulRoleByCanon207",
+        "ConsecratedStateOutsideHierarchyByCanon207p2",
+        "ConsecratedStateBelongsToLifeAndHolinessByCanon207p2",
+        "ConsecratedStateServesMissionByCanon207p2",
         "ConsecratedFaithfulByCanon207p2",
         "consecrated_state_is_not_itself_hierarchical_membership"
       ],
@@ -421,6 +476,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "FaithfulEqualityCase",
+        "ActualCooperationByCanon208",
         "EqualityByCanon208",
         "equality_of_dignity_can_coexist_with_distinct_functions"
       ],
@@ -470,6 +527,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "UniversalAndParticularDuties",
+        "CommunionDutyFulfilledByCanon209p1",
         "CommunionDutyByCanon209p1",
         "faithful_must_maintain_communion"
       ],
@@ -519,11 +578,17 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "ParticularChurchDutyByCanon209p2",
+        "UniversalDutyFulfilledByCanon209p2",
+        "ParticularDutyFulfilledByCanon209p2",
+        "particular_church_duties_depend_on_juridic_belonging",
+        "CommunionAndDutiesByCanon209",
         "UniversalChurchDutyByCanon209p2",
         "faithful_owes_diligent_duties_to_universal_church",
         "particular_duty_is_conditioned_on_lawful_belonging"
       ],
       "proved_theorem_declarations": [
+        "particular_church_duties_depend_on_juridic_belonging",
         "faithful_owes_diligent_duties_to_universal_church",
         "particular_duty_is_conditioned_on_lawful_belonging"
       ],
@@ -570,6 +635,9 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "GrowthAim",
+        "GrowthAndHolinessDuty",
+        "GrowthDutyFulfilledByCanon210",
         "GrowthDutyByCanon210",
         "canon210_duties_are_condition_sensitive"
       ],
@@ -619,13 +687,48 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/PeopleOfGod.lean",
       "lean_declarations": [
+        "EvangelizationRightAndDuty",
+        "EvangelizationDutyByCanon211",
+        "EvangelizationRightByCanon211",
+        "ActualEvangelizationWorkByCanon211",
         "EvangelizationByCanon211",
         "canon211_work_is_both_right_and_duty"
       ],
       "proved_theorem_declarations": [
         "canon211_work_is_both_right_and_duty"
       ],
-      "blocker": null
+      "blocker": null,
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-211-MAIN",
+        "canon": 211,
+        "provision": "main",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 64,
+          "page_text_sha256": "afe7f65b9a6ccb32008bde3d520dbaadf8436900e46c800207052b032116580b",
+          "start": 768,
+          "end": 929,
+          "clause_text_sha256": "557a7b9ec35575b3ebec8c59ba3a431a3b90985395a6aa0e5fd6854539669d57",
+          "text": "Omnes christifideles officium habent et ius adlaborandi ut divinum salutis nuntium ad universos homines omnium temporum ac totius orbis magis magisque perveniat."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 666,
+          "end": 677,
+          "clause_text_sha256": "7ef7c0383dfd936b5168932184d1da3e1520128aead83dc7f63886d2f5ea3564",
+          "text": "allaborandi"
+        },
+        "original_reading": "adlaborandi",
+        "corrected_reading": "allaborandi",
+        "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Visual original and appendix row c211 confirmed. Vatican HTML already corrected. Raw appendix columns and association verified visually. Physical print, effect date applicability and interpretation pending."
+      }
     },
     {
       "stable_id": "CIC:212:p1@archive-be259afe3e25",
@@ -668,6 +771,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "PastoralResponseCase",
+        "PastoralObedienceFulfilledByCanon212p1",
         "PastoralObedienceByCanon212p1",
         "pastoral_obedience_is_limited_to_qualified_pastoral_acts"
       ],
@@ -717,6 +822,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "NeedOrDesire",
+        "ActualNeedsCommunicationByCanon212p2",
         "NeedsCommunicationByCanon212p2",
         "faithful_may_communicate_needs_to_pastors"
       ],
@@ -766,6 +873,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "OpinionAudience",
+        "ActualOpinionExpressionByCanon212p3",
         "OpinionRightByCanon212p3",
         "OpinionDutyByCanon212p3",
         "opinion_right_preserves_faith_morals_reverence_and_dignity",
@@ -777,7 +886,20 @@
         "opinion_expression_is_a_duty_only_when_circumstances_require_it",
         "opinion_right_is_not_an_unqualified_permission"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-212-P3",
+      "controlling_latin_text": "Pro scientia, competentia et praestantia quibus pollent, ipsis ius est, immo et aliquando officium, ut sententiam suam de his quae ad bonum Ecclesiae pertinent sacris Pastoribus manifestent eamque, salva fidei morumque integritate ac reverentia erga Pastores, attentisque communi utilitate et personarum dignitate, ceteris christifidelibus notam faciant.",
+      "controlling_source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 64,
+        "page_text_sha256": "afe7f65b9a6ccb32008bde3d520dbaadf8436900e46c800207052b032116580b",
+        "start": 1303,
+        "end": 1657,
+        "clause_text_sha256": "00bcdc350ae917018053aaf6bf4b5c3c6479c2e72b85f52f07333c5cbda34ae8",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:213:main@archive-be259afe3e25",
@@ -820,6 +942,9 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "SpiritualGoodKind",
+        "SpiritualGoodsRight",
+        "ActualSpiritualAssistanceByCanon213",
         "SpiritualGoodsByCanon213",
         "canon213_right_specifies_pastoral_assistance"
       ],
@@ -869,6 +994,10 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "WorshipAndSpiritualLife",
+        "SpiritualLifeRightByCanon214",
+        "WorshipExerciseByCanon214",
+        "SpiritualLifeExerciseByCanon214",
         "WorshipRightByCanon214",
         "spiritual_form_must_remain_consonant_with_doctrine"
       ],
@@ -918,6 +1047,10 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "AssociationPurpose",
+        "AssociationActivity",
+        "AssociationFreedomCase",
+        "ActualAssociationActivityByCanon215",
         "AssociationFreedomByCanon215",
         "faithful_association_right_is_purpose_limited"
       ],
@@ -967,6 +1100,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "CatholicDesignationCase",
+        "UnauthorizedCatholicClaimByCanon216",
+        "ApostolicActivityKind",
+        "ApostolicActionScopeByCanon216",
+        "ActualApostolicActivityByCanon216",
         "CatholicNameGateByCanon216",
         "ScopedApostolicActionRightByCanon216",
         "canon216_faithful_may_promote_or_sustain_scoped_apostolic_action",
@@ -1021,6 +1159,10 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "ChristianEducationAim",
+        "ChristianEducationRight",
+        "QualifyingChristianEducationByCanon217",
+        "ActualChristianEducationByCanon217",
         "ChristianEducationByCanon217",
         "canon217_education_has_human_and_salvific_ends"
       ],
@@ -1070,13 +1212,29 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "SacredInquiryActivity",
+        "SacredInquiryCase",
+        "ActualSacredInquiryActivityByCanon218",
         "SacredInquiryFreedomByCanon218",
         "inquiry_right_requires_expertise_and_retains_submission"
       ],
       "proved_theorem_declarations": [
         "inquiry_right_requires_expertise_and_retains_submission"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-218-MAIN",
+      "controlling_latin_text": "Qui disciplinis sacris incumbunt iusta libertate fruuntur inquirendi necnon mentem suam prudenter in iis aperiendi, in quibus peritia gaudent, servato debito erga Ecclesiae magisterium obsequio.",
+      "controlling_source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 65,
+        "page_text_sha256": "672d0f3376d0f2cf9af9eec090254e54d7089da772576a8b3d062c29c32a538e",
+        "start": 856,
+        "end": 1050,
+        "clause_text_sha256": "efaf6bd8650f915edcb584198494e5c395c0a47cf38f56305f46a68a77f16721",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:219:main@archive-be259afe3e25",
@@ -1119,6 +1277,10 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "StateOfLifeFreedom",
+        "ActualCoercionByCanon219",
+        "FreedomViolatedByCanon219",
+        "FreedomObservedByCanon219",
         "FreedomByCanon219",
         "coercion_not_permitted_in_state_selection"
       ],
@@ -49083,13 +49245,6 @@
         "archive_diocesan_or_monastery_indult_needs_confirmation"
       ],
       "blocker": null,
-      "translation_semantic_discrepancy": {
-        "status": "version_mismatch",
-        "latin_confirmation_scope": "diocesan-right institutes or monasteries in canon 615",
-        "english_confirmation_scope": "autonomous monastery mentioned in canon 615",
-        "controlling_witness": "Latin archive",
-        "note": "Pinned English reflects the 2022 amendment; omits the archive diocesan-right institutes confirmation scope."
-      },
       "source_correction_id": "WEB-688-P2",
       "controlling_latin_text": "Qui perdurante professione temporaria, gravi de causa, petit ut institutum derelinquat, indultum discedendi consequi potest in instituto iuris pontificii a supremo Moderatore de consensu sui consilii; in institutis autem iuris dioecesani et in monasteriis, de quibus in can. 615, indultum, ut valeat, confirmari debet ab Episcopo domus assignationis.",
       "controlling_source_witness": {
@@ -49122,6 +49277,13 @@
             "text": "       688,  i 2        »    monasteriis, de quibus in can. 615,"
           }
         ]
+      },
+      "translation_semantic_discrepancy": {
+        "status": "version_mismatch",
+        "latin_confirmation_scope": "diocesan-right institutes or monasteries in canon 615",
+        "english_confirmation_scope": "autonomous monastery mentioned in canon 615",
+        "controlling_witness": "Latin archive",
+        "note": "Pinned English reflects the 2022 amendment; omits the archive diocesan-right institutes confirmation scope."
       },
       "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span. The English rendering corroborates departure terminology only; its authority and confirmation scope follows the later registered witness."
     },

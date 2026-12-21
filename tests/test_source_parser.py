@@ -16,6 +16,22 @@ from source_witness_slices import verify_pdf_slices
 
 
 class SourceParserTests(unittest.TestCase):
+    def test_duplicate_canon_span_corrections_are_idempotent_and_preserve_both_ids(self):
+        registered = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+        rows = [row for row in registered if row["id"] in {"WEB-833-MAINI1", "WEB-833-I1"}]
+        self.assertEqual(len(rows), 2)
+        source = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))
+        web = next(row for row in source if row["url"] == rows[0]["web_source"])
+        parsed = parse_canons((ROOT / web["cache"]).read_bytes(), web["url"])
+        witness = dict(parsed["833"])
+        raw = witness["text"]
+        apply_recorded_source_correction("833", witness)
+        self.assertEqual(witness["raw_selected_text"], raw)
+        expected_ids = {row["id"] for row in registered if row["canon"] == "833" and row.get("language") == "latin"}
+        self.assertEqual(expected_ids, set(witness["editorial_corrections"]))
+        self.assertEqual(witness["text"].count(rows[0]["editorial_reading"]), 1)
+        self.assertNotIn(rows[0]["observed"], witness["text"])
+
     def test_canon20_two_page_print_witness_omits_running_header_without_losing_text(self):
         corrections = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
         rule = next(row for row in corrections if row["id"] == "WEB-20-MAIN")

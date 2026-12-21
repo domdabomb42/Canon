@@ -5,7 +5,7 @@ namespace CanonLaw.VersionData
 open CanonLaw.Versions
 
 /-- Hashes and selection metadata only; no source text or legal-force assertion. -/
-def registrySha256 : String := "7e169e7d46d0ac840089e44e412a16cf9a51a8f3bad99c7f6ffb8517445f3d27"
+def registrySha256 : String := "656a38b0233af0e93120e1219e075a270956a12c5db9c070eca5f124cdbcf9a5"
 
 def history : List Version := [
   { key := "CIC:237:p2:competentias_2022", provision := "CIC:237:p2:all", effectiveDay := some 738201, supersedes := [] },

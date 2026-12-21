@@ -1,0 +1,139 @@
+{
+  "worker": 1,
+  "batch": 8,
+  "worker_batch_commit": "fb18e0bb5658e7ec0f046e0a8c8f74620d5aa84f",
+  "zero_credit_remediation_commit": "24b130d268cd316dc50eab1cf4205086e1425cc3",
+  "primary_ordinals": {
+    "start_inclusive": 350,
+    "end_exclusive": 400,
+    "count": 50
+  },
+  "primary_receipts": {
+    "first": "CIC:193:p2@reconciled",
+    "last": "CIC:219:main@archive-be259afe3e25",
+    "individually_compile_verified": 50,
+    "corrected": 49,
+    "final_severity": {
+      "PASS": 42,
+      "MINOR": 6,
+      "UNRESOLVED": 2
+    }
+  },
+  "category_dispositions": {
+    "category_1_accepted_uncertainties": 2,
+    "category_2_resolved": 8,
+    "category_2_blocked_source": 0,
+    "category_3_resolved": 10,
+    "category_3_blocked_external": 0
+  },
+  "category_1_scope": [
+    "CIC:199:maini7@reconciled: paired visitation/obedience consequence reading",
+    "CIC:203:p2@reconciled: narrow month/year same-number anchor after excluded partial initial day"
+  ],
+  "source_registry_additions": [
+    "WEB-201-P2",
+    "WEB-203-P1",
+    "WEB-204-P1",
+    "WEB-206-P2",
+    "WEB-212-P3",
+    "WEB-218-MAIN",
+    "AAS-1983-ERRATUM-211-MAIN"
+  ],
+  "source_registry_sha256": "1ce8b4c7775502d46f9f7e76d5f5bbbe446e81dcb19063f79eb0e602e51bf682",
+  "generated_coverage": {
+    "book1_file": "review/stage4/coverage.json",
+    "book1_sha256": "876f705134765930c3eff84b4a1fd154063d335fe7ea1d13a69ce124ac63ef81",
+    "book2_file": "review/stage4/book2-coverage.json",
+    "book2_sha256": "fc95dfba0afcc0bc4dee001390a7463bd541864aa9b0122d29a850deaf0e3033",
+    "book2_complete_clause_witnesses": 1127,
+    "book2_coverage_rate": 1.0
+  },
+  "central_verification": {
+    "all_steps_exit_zero": true,
+    "steps": [
+      {
+        "name": "ingest",
+        "exit_code": 0,
+        "log_sha256": "7b0fb8b6d9223dd6fb0c6eccdc187e25cb49ddb19c4ef545c70d28bdf28da57c"
+      },
+      {
+        "name": "ledger",
+        "exit_code": 0,
+        "log_sha256": "77eacde30dbc6699af32793d77fb4ad5882ba81db1f274a21b88be9dfe3ccb8d"
+      },
+      {
+        "name": "edition_registry",
+        "exit_code": 0,
+        "log_sha256": "a180ff63d556f44bfe811b6f1fdbeb46bf809278c17f949b362004241407f393"
+      },
+      {
+        "name": "generate_versions",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "reconciled_inventory",
+        "exit_code": 0,
+        "log_sha256": "dd3a4729a78adf30ce418907804aced785f42e9a6fcd63927c37844810a45054"
+      },
+      {
+        "name": "book1_coverage",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "book2_coverage",
+        "exit_code": 0,
+        "log_sha256": "196c661443b67fef2321f03857a5abaf8ec90e83804faf690a8a948cf326b5e3"
+      },
+      {
+        "name": "source_regressions",
+        "exit_code": 0,
+        "log_sha256": "f0e94dd61e446b205a8e541ef4ea8bedcb812c5f39f33d137f7a1d18704bde47"
+      },
+      {
+        "name": "targeted_lake",
+        "exit_code": 0,
+        "log_sha256": "4545777c9ada457e7081b443af22bc854589e240f0c2a9a9233b66a62289f2a4"
+      },
+      {
+        "name": "batch_fixture",
+        "exit_code": 0,
+        "log_sha256": "00aa90915df1bfba124534defb27d502fef69026dfafe2a5ee311c0821e03bcb"
+      },
+      {
+        "name": "supplemental_fixture",
+        "exit_code": 0,
+        "log_sha256": "6b82f27db682ad4fd953ebcfca940ccd525c3064b8f2d9ae51a80917f13aa79f"
+      },
+      {
+        "name": "batch_proof_audit",
+        "exit_code": 0,
+        "log_sha256": "70b50fe845e02ac352d14e77be35b7630966a234ef93462d43e1ce2f417d8e36"
+      }
+    ]
+  },
+  "proof_integrity": {
+    "batch_8_existing_regression_proofs": 233,
+    "supplemental_regression_proofs": 11,
+    "direct_mapped_names": 424,
+    "scoped_declarations_inspected": 527,
+    "missing_axiom_inspections": 0,
+    "unapproved_axiom_dependencies": 0,
+    "source_token_violations": 0,
+    "unresolved_mappings": 0
+  },
+  "source_pipeline_regression_suite": {
+    "passed": 35,
+    "skipped": 5,
+    "failed": 0
+  },
+  "independent_category_1_review": "W2 independently reviewed both final conditional dispositions; central coordinator decisions are hash-bound in policy-reviews.jsonl.",
+  "limits": [
+    "Targeted changed Stage4 modules and generated versions passed; no full workspace build or downstream Stages 5/7/8 completion is claimed.",
+    "No current-law-in-force, translation certification, factual canonical determination, or universal interpretation is inferred from compilation."
+  ],
+  "status": "integrated_and_verified",
+  "recorded_utc": "2026-12-21T04:16:30.117665+00:00",
+  "review_batch_out_sha256": "b118acb2fc4d1e3c71750f90073721ee800395350ae7a57303ce1e77ef9e851b"
+}
