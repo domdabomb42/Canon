@@ -59,6 +59,30 @@ class EditionTests(unittest.TestCase):
             self.assertEqual(after['selected_version'], identifier)
             self.assertFalse(after['law_in_force_certified'])
 
+    def test_1998_c1371_republished_version_and_unknown_effective_date(self):
+        previous = next(v for v in self.local if v["id"] == "CIC:1371:whole:ad_tuendam_fidem_1998")
+        revision = next(v for v in self.local if v["id"] == "CIC:1371:whole:pascite_gregem_dei_2021")
+        self.assertIsNone(previous["effective_date"])
+        self.assertFalse(previous["earlier_history_complete"])
+        self.assertEqual(revision["supersedes"], [previous["id"]])
+        self.assertEqual(revision["target_key"], previous["target_key"])
+        self.assertEqual([w["language"] for w in previous["witnesses"]], ["la", "en"])
+        by_lang = {w["language"]: w for w in previous["witnesses"]}
+        self.assertEqual(by_lang["la"]["text_sha256"], "0a5c5ea0c5f81d3bdf46a6222b5ed00fdf064b5b5a836501e289cdfff647f67a")
+        self.assertEqual(by_lang["en"]["text_sha256"], "9327997ef2c64b47a85ec5268ccf1a6c24335a53c7a7a37d57e4096d920b3b90")
+        self.assertEqual([part["id"] for part in split_registered_witness(by_lang["la"]["text"], 1371, "la")],
+                         ["main", "maini1", "maini2"])
+        for day in (date(1998, 9, 30), date(1998, 10, 1), date(2021, 12, 8)):
+            query = resolve(self.records, previous["target"], day)
+            self.assertEqual(query["status"], "undetermined_effective_date")
+            self.assertIsNone(query["selected_version"])
+            self.assertFalse(query["law_in_force_certified"])
+        tampered = copy.deepcopy(self.registry)
+        alteration = next(v for v in tampered["versions"] if v["id"] == previous["id"])
+        alteration["witnesses"][0]["slices"][1]["start"] += 1
+        with self.assertRaisesRegex(ValueError, "Evidence span differs"):
+            reconstruct(tampered)
+
     def test_complete_book_vi_pdf_witness_boundaries(self):
         book = [v for v in self.local if v['instrument_id'] == 'pascite_gregem_dei_2021']
         self.assertEqual([v['target']['canon'] for v in book], list(range(1311, 1400)))

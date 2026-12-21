@@ -1310,6 +1310,17 @@ _ORIGINAL_BATCH007_MODELS[(1371, "maini1")] = (
     [*_scope_original_doctrine1371, "OriginalDisobedienceCaseByCanon1371", "OriginalDisobedienceOffenseByCanon1371",
      "OriginalJustPenaltyDutyByCanon1371", "OriginalJustPenaltyDutyFulfilledByCanon1371"],
     ["canon1371i1_1983_unretracted_admonished_doctrine_requires_just_penalty"])
+_scope_warned_disobedience1371 = ["WarnedDisobedienceCaseByCanon1371", "DisobedienceDirectiveAuthorityByCanon1371",
+    "DisobedienceDirectiveKindByCanon1371", "DisobedienceSourceTrackByCanon1371", "SameWarnedDisobedienceByCanon1371",
+    "HistoricalOtherWarnedDisobedienceByCanon1371i2", "OriginalWarnedDisobedienceByCanon1371i2"]
+_ORIGINAL_BATCH007_MODELS[(1371, "main")] = (
+    ["OriginalDisobedienceCaseByCanon1371", "OriginalDisobedienceOffenseByCanon1371", "OriginalDoctrineOffenseByCanon1371i1",
+     *_scope_warned_disobedience1371, "OriginalJustPenaltyDutyByCanon1371", "OriginalJustPenaltyDutyFulfilledByCanon1371"],
+    ["canon1371main_1983_each_named_case_has_just_penalty_route"])
+_ORIGINAL_BATCH007_MODELS[(1371, "maini2")] = (
+    [*_scope_warned_disobedience1371, "OriginalDisobedienceCaseByCanon1371", "OriginalDisobedienceOffenseByCanon1371",
+     "OriginalJustPenaltyDutyByCanon1371", "OriginalJustPenaltyDutyFulfilledByCanon1371"],
+    ["canon1371i2_1983_persistent_disobedience_requires_just_penalty"])
 for _key, (_models, _theorems) in _ORIGINAL_BATCH007_MODELS.items():
     _HISTORICAL_DIRECT_BATCHES[_key] = (_HISTORICAL_DIRECT_BATCHES[_key][0], _models, _theorems)
 for _key, (_hash, _models, _theorems) in _HISTORICAL_DIRECT_BATCHES.items():
@@ -2843,6 +2854,7 @@ SUBSTANTIVE_DECLARATIONS: set[str] = {
     'canon1399_missing_either_special_gravity_or_scandal_necessity_blocks_this_route',
     'canon1399_special_gravity_and_scandal_necessity_are_cumulative',
 }
+SUBSTANTIVE_DECLARATIONS.add("canon1371i1_1998_unretracted_admonished_doctrine_requires_just_penalty")
 SUBSTANTIVE_DECLARATIONS.update(
     name for declarations in _REVISED_BATCH007_MODELS.values()
     for name in declarations if name.startswith("canon") and name[5:6].isdigit())
@@ -3479,12 +3491,106 @@ def _matching_spans(text: str, parent: dict, page: str, source: dict) -> list[di
             for pos in positions]
 
 
+INTERMEDIATE_1998_C1371_VERSION_ID = "CIC:1371:whole:ad_tuendam_fidem_1998"
+INTERMEDIATE_1998_C1371_N1_LATIN_SHA256 = "7e2058a6b14d4a2899dc95b14b5ce17de1b7df94d3540bb103d7368bfa6bc269"
+INTERMEDIATE_1998_C1371_N1_ENGLISH_SHA256 = "bd9fafb42bd4faa8ccb731601e406baa46bbe6403c2100771365b867394ba6a6"
+INTERMEDIATE_1998_C1371_AAS_SHA256 = "c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415"
+INTERMEDIATE_1998_C1371_PAGE_SHA256 = "a9fa365de6ba6c73c8908a008be5f79a00689385ede1d94deeace629885814b9"
+
+def build_intermediate_1998_c1371(version: dict, registry: dict, originals: dict[str, dict],
+                                    kinds: dict, assumed_consequences: set) -> tuple[dict, dict]:
+    """Only the changed n.1 is a candidate new primary identity. The
+    complete registered full-canon text is retained with separately aligned
+    unchanged heading and n.2. No current-law selection or audit claim."""
+    instrument = registry["instruments"][version["instrument_id"]]
+    if version["id"] != INTERMEDIATE_1998_C1371_VERSION_ID or instrument["effective_date"] is not None:
+        raise ValueError("Unexpected intermediate c1371 version or uncertified effective date")
+    clauses = {c["clause"]: c for c in registered_clauses(version, registry)}
+    if set(clauses) != {"main", "maini1", "maini2"}:
+        raise ValueError("1998 c1371 witness does not reconstruct exactly three clauses")
+    translations = {key: registered_translation(version, registry, clause) for key, clause in clauses.items()}
+    if not all(translations.values()):
+        raise ValueError("1998 c1371 lacks registered English alignment")
+    n1 = clauses["maini1"]
+    translation = translations["maini1"]
+    if (n1["source_witness"]["clause_text_sha256"] != INTERMEDIATE_1998_C1371_N1_LATIN_SHA256 or
+            translation["text_sha256"] != INTERMEDIATE_1998_C1371_N1_ENGLISH_SHA256):
+        raise ValueError("1998 c1371 n1 textual source hash changed")
+    source = instrument["date_review"]
+    pdf = ROOT / source["cache_path"]
+    if source["source_sha256"] != INTERMEDIATE_1998_C1371_AAS_SHA256 or digest(pdf.read_bytes()) != INTERMEDIATE_1998_C1371_AAS_SHA256:
+        raise ValueError("1998 c1371 AAS source hash changed")
+    with pymupdf.open(pdf) as document:
+        page = document[459].get_text()
+    start, end = 370, 627
+    fragment = page[start:end]
+    if (digest(page) != INTERMEDIATE_1998_C1371_PAGE_SHA256 or
+            digest(fragment) != "e838737897731eb5395bfaf90a7c7c783f7ed29503c2c55d1c345604029d0147" or
+            normalize_fragment(fragment) != n1["latin_text"]):
+        raise ValueError("1998 c1371 n1 AAS page or clause differs")
+    aas = {"source_url": source["url"], "source_sha256": INTERMEDIATE_1998_C1371_AAS_SHA256,
+           "pdf_page_zero_based": 459, "printed_page": 460, "coordinate": "pymupdf_page_text",
+           "page_text_sha256": INTERMEDIATE_1998_C1371_PAGE_SHA256,
+           "start": start, "end": end, "fragment_sha256": digest(fragment),
+           "clause_text_sha256": digest(n1["latin_text"]), "agent_visual_collation_complete": True,
+           "independent_review_pending": True}
+    unchanged = []
+    for key in ("main", "maini2"):
+        original, candidate = originals[key], clauses[key]
+        if original["latin_text"].replace(" :", ":") != candidate["latin_text"]:
+            raise ValueError("1998 c1371 unamended heading or n2 no longer matches 1983 wording")
+        unchanged.append({"original_stable_id": original["stable_id"],
+            "original_latin_text": original["latin_text"], "original_source_witness": original["source_witness"],
+            "intermediate_latin_text": candidate["latin_text"], "intermediate_source_witness": candidate["source_witness"],
+            "intermediate_translation_witness": translations[key],
+            "comparison": "Unchanged substantive Latin wording; heading punctuation spacing normalized only for comparison.",
+            "new_primary_candidate": False, "legislative_applicability": "not_certified"})
+    mapped = ["AdTuendamFidemDisobedienceCaseByCanon1371", "OriginalDisobedienceOffenseByCanon1371",
+              "TeachingOffenseAssessmentByCanon1365", "DoctrineConductByCanon1365", "UnretractedAfterAdmonitionByCanon1365",
+              "AmendedDoctrineOffenseByCanon1371i1", "AmendedJustPenaltyDutyByCanon1371",
+              "AmendedJustPenaltyDutyFulfilledByCanon1371", "canon1371i1_1998_unretracted_admonished_doctrine_requires_just_penalty"]
+    theorem_names = [name for name in mapped if kinds.get(name) in {"theorem", "lemma"}]
+    linked = all(name in kinds for name in mapped)
+    substantive = [name for name in theorem_names if name in SUBSTANTIVE_DECLARATIONS and name not in assumed_consequences]
+    if not linked or substantive != ["canon1371i1_1998_unretracted_admonished_doctrine_requires_just_penalty"]:
+        raise ValueError("Intermediate 1998 c1371 n1 source mapping is incomplete")
+    candidate = {"stable_id": f"CIC:1371:maini1@{version['id']}", "canon": 1371, "clause": "maini1",
+         "version_track": "registered_1998_intermediate_witness", "candidate_primary_pending_manifest_review": True,
+         "primary_assessment_status": "not_assessed_pending_coordinator_assignment",
+         "latin_text": n1["latin_text"], "english_text": translation["text"],
+         "source_witness": n1["source_witness"], "translation_witness": translation,
+         "promulgated_aas_witness": aas, "alignment_status": "registered_bilingual_agent_collated_independent_review_pending",
+         "source_transcription_status": "registered_slice_and_clause_hash_verified_AAS_visually_collated",
+         "source_version": {"id": version["id"], "instrument_id": version["instrument_id"], "operation": version["operation"],
+                            "promulgation_date": instrument["promulgation_date"], "effective_date": None,
+                            "earlier_history_complete": False, "law_in_force_certified": False},
+         "legislative_applicability": "not_certified", "mathematical_formalization": "complete",
+         "source_linked_clause_model": True, "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+         "lean_declarations": mapped, "proved_theorem_declarations": theorem_names,
+         "substantive_theorem_declarations": substantive, "assumed_rule_theorem_declarations": [],
+         "assumed_consequence_theorem_declarations": [], "blocker": None,
+         "interpretive_review_note": "Distinct amended n1 adds c750 §2; just penalty duty preserved, not revised 2021 c1365 mandatory censure and office deprivation. Qualified legal and temporal applicability remains supplied.",
+         "case_facts_required": True, "external_legal_certification": "pending_individual_amendment_and_effective_date_review",
+         "source_anomaly": None, "agent_visual_collation": {"pdf_page_zero_based": 459, "printed_page": 460,
+             "normalized_clause_sha256": INTERMEDIATE_1998_C1371_N1_LATIN_SHA256, "date": "2026-12-20",
+             "limit": "Agent collation of AAS p460 with registered Latin instrument; independent review pending."}}
+    concordance = {"version_id": version["id"], "changed_clause_candidate_id": candidate["stable_id"],
+                   "unchanged_heading_and_item2": unchanged, "candidate_primary_count": 1,
+                   "previous_frozen_primary_scope_count": 462, "primary_scope_change_certified": False,
+                   "qualification": "Whole-canon republished text retained. Only the amended n1 is proposed for the additional primary assessment; unchanged heading and n2 are source-concordance witnesses. No candidate primary receipt counted."}
+    return candidate, concordance
+
+
 def build() -> dict:
     corpus = read("data/processed/corpus.json")
     sources = {s["url"]: s for s in read("data/processed/sources.json")}
     registry = read("data/editions/registry.json")
-    versions = [v for v in read("data/processed/provision_versions.json")
+    book_versions = [v for v in read("data/processed/provision_versions.json")
                 if 1311 <= int(v["target"]["canon"]) <= 1399]
+    versions = [v for v in book_versions if v["instrument_id"] == "pascite_gregem_dei_2021"]
+    intermediate = [v for v in book_versions if v["instrument_id"] != "pascite_gregem_dei_2021"]
+    if [v["id"] for v in intermediate] != [INTERMEDIATE_1998_C1371_VERSION_ID]:
+        raise ValueError("Unexpected intermediate Book VI registered versions")
     all_canons = {int(c["id"]): c for c in corpus["canons"]}
     kinds = _decl_kinds()
     assumed_rule_theorems = _assumed_rule_theorems()
@@ -3710,14 +3816,20 @@ def build() -> dict:
             "selected_substantive_theorems": selected,
         }
     rows.extend(replacement_rows)
+    intermediate_candidate, intermediate_concordance = build_intermediate_1998_c1371(intermediate[0], registry, archived_by_canon[1371], kinds, assumed_consequence_theorems)
+    rows.append(intermediate_candidate)
 
     external = build_c695_dependency(versions, registry, all_canons, sources, page_cache)
     complete_count = sum(r["mathematical_formalization"] == "complete" for r in rows)
     return {
-        "scope": "Book VI canons 1311-1399; original 1983 AAS and registered 2021 replacement witnesses kept distinct",
+        "scope": "Book VI canons 1311-1399; original 1983 AAS and registered 2021 replacement witnesses distinct; 1998 c1371 n1 intermediate candidate pending primary assignment",
         "structural_reconciliation": {
             "archive_canon_count": historical["canon_count"],
-            "archive_clause_witness_count": len(rows) - len(replacement_rows),
+            "archive_clause_witness_count": historical["clause_count"],
+            "registered_1998_intermediate_changed_clause_count": 1,
+            "registered_1998_unchanged_concordance_count": 2,
+            "frozen_primary_witness_count": historical["clause_count"] + len(replacement_rows),
+            "candidate_primary_assignment_pending_count": 1,
             "registered_2021_replacement_canon_count": len(versions),
             "registered_2021_replacement_clause_count": len(replacement_rows),
             "versioned_witness_count": len(rows),
@@ -3725,8 +3837,13 @@ def build() -> dict:
             "inventory_snapshot_verified": False,
             "historical_OCR_visual_collation_complete": False,
         },
+        "intermediate_1998_concordance": intermediate_concordance,
         "legislative_versions": {
             "1983_code": {"status": "original_AAS_OCR_witness;_transcription_review_pending", "applicability_certified": False},
+            "1998_ad_tuendam_fidem": {
+                "instrument_id": "ad_tuendam_fidem_1998", "effective_date": None,
+                "witnesses_kept_separate": True, "applicability_certified": False, "candidate_primary_pending_manifest_review": True,
+            },
             "2021_pascite_gregem_dei": {
                 "instrument_id": "pascite_gregem_dei_2021", "promulgation_date": "2021-06-01",
                 "effective_date": "2021-12-08", "witnesses_kept_separate": True,
@@ -3848,7 +3965,7 @@ Updated: 2026-12-19
 - Canons 1311-1399: 89 canons.
 - Original 1983 AAS OCR clause witnesses: {s['archive_clause_witness_count']}; {c['historical_agent_visually_collated_witnesses']} agent visually collated against the pinned PDF, {c['historical_editorially_normalized_unverified_original_witnesses']} editorially normalized with original print unverified, and {c['historical_editorially_normalized_source_reviews_pending']} independent source reviews still pending.
 - Registered 2021 replacement clauses: {s['registered_2021_replacement_clause_count']}; {c['revised_agent_visually_collated_witnesses']} have agent-verified alternate PDF extraction, independent review pending.
-- Versioned source witnesses: {s['versioned_witness_count']}; the 1983 text and 2021 revision remain separate.
+- Versioned source witnesses: {s['versioned_witness_count']}, including one 1998 c1371 n1 intermediate candidate pending primary assignment. The frozen primary scope remains {s['frozen_primary_witness_count']}; the full 1998 registered witness preserves concordance of unchanged heading and n2. The 1983 and 2021 witnesses remain separate.
 - The registered 2021 replacement has an effective-date witness for 8 December 2021; individual law-in-force applicability is not certified. The local registry also records the 2022 amendment to Book II c.695 §1 as an external cross-reference dependency for cc.1395, 1397, and 1398.
 - A live consolidated Vatican Code page had previously been mislabeled as the 1983 archive, producing 261 false historical identities. They were removed and replaced with clause identities extracted from the original 1983 Acta Apostolicae Sedis PDF. The OCR source and each derived clause retain hashes and page coordinates; independent review of the transcription remains open.
 - No later Book VI-specific amendment appears in the local version inventory; that inventory is not a complete certification of current law.

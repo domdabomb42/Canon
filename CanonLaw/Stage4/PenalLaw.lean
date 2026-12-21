@@ -5444,6 +5444,47 @@ theorem canon1369_nonprofane_conduct_has_no_profanation_penalty_directive
 /-! C.1371 separates disobedience after warning, violation of penal duties,
 perjury, pontifical secrecy, failure to execute penal decisions, and failure
 to report when canon law imposes that duty. -/
+inductive DisobedienceDirectiveAuthorityByCanon1371 where
+  | apostolicSee | ordinary | superior
+  deriving DecidableEq, Repr
+
+inductive DisobedienceDirectiveKindByCanon1371 where
+  | command | prohibition
+  deriving DecidableEq, Repr
+
+inductive DisobedienceSourceTrackByCanon1371 where
+  | original1983 | amended1998 | revised2021
+  deriving DecidableEq, Repr
+
+structure WarnedDisobedienceCaseByCanon1371 where
+  offender : PhysicalPersonId
+  delict : EventId
+  directive : ActId
+  issuer : SubjectId
+  authorityKind : DisobedienceDirectiveAuthorityByCanon1371
+  directiveKind : DisobedienceDirectiveKindByCanon1371
+  warning : ActId
+  warningAt : Instant
+  persistedAt : Instant
+  actualLawfulDirectiveByAuthority : SubjectId → DisobedienceDirectiveAuthorityByCanon1371 → ActId →
+    PhysicalPersonId → DisobedienceDirectiveKindByCanon1371 → Prop
+  actualDisobedienceToDirective : PhysicalPersonId → EventId → ActId → Prop
+  actualWarningOfDisobedience : PhysicalPersonId → EventId → ActId → ActId → Instant → Prop
+  actualPersistenceAfterWarning : PhysicalPersonId → EventId → ActId → ActId → Instant → Prop
+  reviewedOtherDisobedienceByCanon1371i2 : DisobedienceSourceTrackByCanon1371 → PhysicalPersonId → EventId → ActId → Prop
+
+def SameWarnedDisobedienceByCanon1371 (c : WarnedDisobedienceCaseByCanon1371) : Prop :=
+  c.actualLawfulDirectiveByAuthority c.issuer c.authorityKind c.directive c.offender c.directiveKind ∧
+  c.actualDisobedienceToDirective c.offender c.delict c.directive ∧
+  c.actualWarningOfDisobedience c.offender c.delict c.directive c.warning c.warningAt ∧
+  c.actualPersistenceAfterWarning c.offender c.delict c.directive c.warning c.persistedAt ∧
+  c.warningAt.tick < c.persistedAt.tick
+
+def HistoricalOtherWarnedDisobedienceByCanon1371i2 (c : WarnedDisobedienceCaseByCanon1371)
+    (track : DisobedienceSourceTrackByCanon1371) : Prop :=
+  SameWarnedDisobedienceByCanon1371 c ∧
+  c.reviewedOtherDisobedienceByCanon1371i2 track c.offender c.delict c.directive
+
 structure EcclesialObligationOffensesByCanon1371 where
   legitimateEcclesialPreceptIgnored : Bool
   persistedAfterWarning : Bool
@@ -14382,14 +14423,17 @@ structure OriginalDisobedienceCaseByCanon1371 where
   actualJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
   kind : OriginalDisobedienceOffenseByCanon1371
   doctrineReview : TeachingOffenseAssessmentByCanon1365
-  legitimateCommandOrProhibition : Bool
-  persistedAfterWarning : Bool
+  disobedienceReview : WarnedDisobedienceCaseByCanon1371
 
 def OriginalDoctrineOffenseByCanon1371i1 (c : OriginalDisobedienceCaseByCanon1371) : Prop :=
   c.doctrineReview.offender = c.offender ∧ c.doctrineReview.delict = c.delict ∧
   c.doctrineReview.category ≠ .doctrineOfCanon750p2 ∧
   c.doctrineReview.outsideNamedFaithOffenseByCanon1364p1 c.offender c.delict ∧
   DoctrineConductByCanon1365 c.doctrineReview ∧ UnretractedAfterAdmonitionByCanon1365 c.doctrineReview
+
+def OriginalWarnedDisobedienceByCanon1371i2 (c : OriginalDisobedienceCaseByCanon1371) : Prop :=
+  c.disobedienceReview.offender = c.offender ∧ c.disobedienceReview.delict = c.delict ∧
+  HistoricalOtherWarnedDisobedienceByCanon1371i2 c.disobedienceReview .original1983
 
 inductive OriginalJustPenaltyDutyByCanon1371
     (c : OriginalDisobedienceCaseByCanon1371) : Prop where
@@ -14398,8 +14442,7 @@ inductive OriginalJustPenaltyDutyByCanon1371
       c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict →
       OriginalJustPenaltyDutyByCanon1371 c
   | disobedience : c.kind = .persistentDisobedienceAfterWarning →
-      c.legitimateCommandOrProhibition = true →
-      c.persistedAfterWarning = true → c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict →
+      OriginalWarnedDisobedienceByCanon1371i2 c → c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict →
       OriginalJustPenaltyDutyByCanon1371 c
 
 def OriginalJustPenaltyDutyFulfilledByCanon1371 (c : OriginalDisobedienceCaseByCanon1371) : Prop :=
@@ -14408,13 +14451,12 @@ def OriginalJustPenaltyDutyFulfilledByCanon1371 (c : OriginalDisobedienceCaseByC
 theorem canon1371main_1983_each_named_case_has_just_penalty_route
     (c : OriginalDisobedienceCaseByCanon1371)
     (route : (c.kind = .unretractedCondemnedDoctrine ∧ OriginalDoctrineOffenseByCanon1371i1 c) ∨
-      (c.kind = .persistentDisobedienceAfterWarning ∧
-        c.legitimateCommandOrProhibition = true ∧ c.persistedAfterWarning = true))
+      (c.kind = .persistentDisobedienceAfterWarning ∧ OriginalWarnedDisobedienceByCanon1371i2 c))
     (reviewed : c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict) :
     OriginalJustPenaltyDutyByCanon1371 c := by
-  rcases route with ⟨kind, doctrine⟩ | ⟨kind, legitimate, persisted⟩
+  rcases route with ⟨kind, doctrine⟩ | ⟨kind, disobedience⟩
   · exact .doctrine kind doctrine reviewed
-  · exact .disobedience kind legitimate persisted reviewed
+  · exact .disobedience kind disobedience reviewed
 
 theorem canon1371i1_1983_unretracted_admonished_doctrine_requires_just_penalty
     (c : OriginalDisobedienceCaseByCanon1371)
@@ -14427,11 +14469,58 @@ theorem canon1371i1_1983_unretracted_admonished_doctrine_requires_just_penalty
 theorem canon1371i2_1983_persistent_disobedience_requires_just_penalty
     (c : OriginalDisobedienceCaseByCanon1371)
     (kind : c.kind = .persistentDisobedienceAfterWarning)
-    (legitimate : c.legitimateCommandOrProhibition = true)
-    (persisted : c.persistedAfterWarning = true)
+    (disobedience : OriginalWarnedDisobedienceByCanon1371i2 c)
     (reviewed : c.reviewedOriginalGeneralPenaltyConditions c.offender c.delict) :
     OriginalJustPenaltyDutyByCanon1371 c :=
-  .disobedience kind legitimate persisted reviewed
+  .disobedience kind disobedience reviewed
+
+/-! Ad Tuendam Fidem (1998), 4(A), reprints c.1371 with the additional
+c.750 §2 doctrine branch. The heading and n.2 source terms are unchanged.
+This distinct historical rule supplies its own applicability and penalty
+review, and has neither the 1983 restriction to c.752 nor the 2021
+c.1365 mandatory censure plus office deprivation. -/
+structure AdTuendamFidemDisobedienceCaseByCanon1371 where
+  offender : PhysicalPersonId
+  delict : EventId
+  reviewed1998GeneralPenaltyConditions : PhysicalPersonId → EventId → Prop
+  actualJustPenaltyImposedForOffense : PhysicalPersonId → EventId → EventId → Prop
+  kind : OriginalDisobedienceOffenseByCanon1371
+  doctrineReview : TeachingOffenseAssessmentByCanon1365
+  disobedienceReview : WarnedDisobedienceCaseByCanon1371
+
+def AmendedDoctrineOffenseByCanon1371i1 (c : AdTuendamFidemDisobedienceCaseByCanon1371) : Prop :=
+  c.doctrineReview.offender = c.offender ∧ c.doctrineReview.delict = c.delict ∧
+  c.doctrineReview.outsideNamedFaithOffenseByCanon1364p1 c.offender c.delict ∧
+  DoctrineConductByCanon1365 c.doctrineReview ∧ UnretractedAfterAdmonitionByCanon1365 c.doctrineReview
+
+def AmendedWarnedDisobedienceByCanon1371i2 (c : AdTuendamFidemDisobedienceCaseByCanon1371) : Prop :=
+  c.disobedienceReview.offender = c.offender ∧ c.disobedienceReview.delict = c.delict ∧
+  HistoricalOtherWarnedDisobedienceByCanon1371i2 c.disobedienceReview .amended1998
+
+inductive AmendedJustPenaltyDutyByCanon1371 (c : AdTuendamFidemDisobedienceCaseByCanon1371) : Prop where
+  | doctrine : c.kind = .unretractedCondemnedDoctrine →
+      AmendedDoctrineOffenseByCanon1371i1 c →
+      c.reviewed1998GeneralPenaltyConditions c.offender c.delict → AmendedJustPenaltyDutyByCanon1371 c
+  | disobedience : c.kind = .persistentDisobedienceAfterWarning →
+      AmendedWarnedDisobedienceByCanon1371i2 c →
+      c.reviewed1998GeneralPenaltyConditions c.offender c.delict → AmendedJustPenaltyDutyByCanon1371 c
+
+def AmendedJustPenaltyDutyFulfilledByCanon1371 (c : AdTuendamFidemDisobedienceCaseByCanon1371) : Prop :=
+  AmendedJustPenaltyDutyByCanon1371 c ∧ ∃ penalty, c.actualJustPenaltyImposedForOffense c.offender c.delict penalty
+
+theorem canon1371i1_1998_unretracted_admonished_doctrine_requires_just_penalty
+    (c : AdTuendamFidemDisobedienceCaseByCanon1371)
+    (kind : c.kind = .unretractedCondemnedDoctrine)
+    (offense : AmendedDoctrineOffenseByCanon1371i1 c)
+    (reviewed : c.reviewed1998GeneralPenaltyConditions c.offender c.delict) :
+    AmendedJustPenaltyDutyByCanon1371 c := .doctrine kind offense reviewed
+
+theorem canon1371i2_1998_persistent_disobedience_requires_just_penalty
+    (c : AdTuendamFidemDisobedienceCaseByCanon1371)
+    (kind : c.kind = .persistentDisobedienceAfterWarning)
+    (offense : AmendedWarnedDisobedienceByCanon1371i2 c)
+    (reviewed : c.reviewed1998GeneralPenaltyConditions c.offender c.delict) :
+    AmendedJustPenaltyDutyByCanon1371 c := .disobedience kind offense reviewed
 
 structure OriginalPontificalAppealByCanon1372 where
   appealAgainstRomanPontiffActToCouncilOrCollege : Bool

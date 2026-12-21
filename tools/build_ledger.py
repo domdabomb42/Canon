@@ -15,7 +15,7 @@ MANIFEST=ROOT/'data/amendments/instrument_lock.json'
 REVIEWED=[
  ('ad_tuendam_fidem_1998','1998-05-18',None,[750,1371],
   'https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html',
-  'Section 4 adds canon 750 §2 and alters canon 1371 n.1; later Book VI revision must be assessed.'),
+  'Section 4(A) registers canon 750 §2 and republication of canon 1371, adding canon 750 §2 rejection to n.1; heading and n.2 have unchanged substantive wording. The 1998 effective date remains unresolved; the registered 2021 Book VI replacement is a separate version.'),
  ('omnium_in_mentem_2009','2009-10-26',None,[1008,1009,1086,1117,1124],
   'https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html',
   'Articles 1–5 change the five listed CIC canons.'),

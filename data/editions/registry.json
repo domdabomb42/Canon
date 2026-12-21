@@ -5950,7 +5950,9 @@
       "instrument_id": "pascite_gregem_dei_2021",
       "article": "Book VI",
       "operation": "replace",
-      "supersedes": [],
+      "supersedes": [
+        "CIC:1371:whole:ad_tuendam_fidem_1998"
+      ],
       "replacement_evidence": {
         "source_id": "pascite_2021_constitution_la",
         "slice": {
@@ -7772,6 +7774,81 @@
             }
           ],
           "text_sha256": "819ea8f9f7c7049ac08ba1d41a85ca7095aed0d96813fe7b82b68bd9268bd89f"
+        }
+      ]
+    },
+    {
+      "id": "CIC:1371:whole:ad_tuendam_fidem_1998",
+      "target": {
+        "code": "CIC",
+        "canon": 1371,
+        "paragraph": null,
+        "item": null
+      },
+      "instrument_id": "ad_tuendam_fidem_1998",
+      "article": "4A",
+      "operation": "replace",
+      "supersedes": [],
+      "replacement_evidence": {
+        "source_id": "ad_tuendam_fidem_1998_la",
+        "slice": {
+          "paragraph_index": 16,
+          "start": 0,
+          "end": 134,
+          "sha256": "378923337b6350142ad63223ea60a307ec591a2de7ecca58130ed2b6ad7fb215"
+        }
+      },
+      "earlier_history_complete": false,
+      "witnesses": [
+        {
+          "source_id": "ad_tuendam_fidem_1998_la",
+          "language": "la",
+          "slices": [
+            {
+              "paragraph_index": 17,
+              "start": 12,
+              "end": 33,
+              "sha256": "3627fbe9201298fb7a57eef8711130b7af843d6871d6931223368e080b1fcbba"
+            },
+            {
+              "paragraph_index": 18,
+              "start": 0,
+              "end": 257,
+              "sha256": "c2dadcb53adf5e0afe246c8ab7404371a43fa514d3f7e21a19abe04ebd7166c0"
+            },
+            {
+              "paragraph_index": 19,
+              "start": 0,
+              "end": 153,
+              "sha256": "fab6bb15b0e5609619bd1507387a205877a3d0d41ea498fa48f0b400a34ee5b2"
+            }
+          ],
+          "text_sha256": "0a5c5ea0c5f81d3bdf46a6222b5ed00fdf064b5b5a836501e289cdfff647f67a"
+        },
+        {
+          "source_id": "ad_tuendam_fidem_1998",
+          "language": "en",
+          "slices": [
+            {
+              "paragraph_index": 15,
+              "start": 13,
+              "end": 66,
+              "sha256": "78d0caf4a0e390dc0c69200e437a6d062212c1a0cbe2cc4992aa0364ed04a942"
+            },
+            {
+              "paragraph_index": 16,
+              "start": 0,
+              "end": 301,
+              "sha256": "7ddb77de3a24dfe7e0324340178f1ab06d1216c2bc845c2b3ad3aa0bd1cdac40"
+            },
+            {
+              "paragraph_index": 17,
+              "start": 0,
+              "end": 180,
+              "sha256": "0d8aeadccf691f417ba1f1bcaef4260937f4a5ee1e8a867a4e301a9977f4c07a"
+            }
+          ],
+          "text_sha256": "9327997ef2c64b47a85ec5268ccf1a6c24335a53c7a7a37d57e4096d920b3b90"
         }
       ]
     },

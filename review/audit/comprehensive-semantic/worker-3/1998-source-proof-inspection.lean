@@ -1,0 +1,12 @@
+import CanonLaw.Stage4.PenalLaw
+import CanonLaw.Versions.Generated
+
+#print axioms CanonLaw.Stage4.PenalLaw.AmendedDoctrineOffenseByCanon1371i1
+#print axioms CanonLaw.Stage4.PenalLaw.AmendedJustPenaltyDutyByCanon1371
+#print axioms CanonLaw.Stage4.PenalLaw.AmendedJustPenaltyDutyFulfilledByCanon1371
+#print axioms CanonLaw.Stage4.PenalLaw.canon1371i1_1998_unretracted_admonished_doctrine_requires_just_penalty
+#print axioms CanonLaw.Stage4.PenalLaw.AmendedWarnedDisobedienceByCanon1371i2
+#print axioms CanonLaw.Stage4.PenalLaw.canon1371i2_1998_persistent_disobedience_requires_just_penalty
+#print axioms CanonLaw.Stage4.PenalLaw.OriginalWarnedDisobedienceByCanon1371i2
+#print axioms CanonLaw.Stage4.PenalLaw.canon1371i2_1983_persistent_disobedience_requires_just_penalty
+#print axioms CanonLaw.VersionData.history

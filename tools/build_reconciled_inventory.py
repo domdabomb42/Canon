@@ -113,6 +113,13 @@ for c in corpus['canons']:
     n = int(c['id'])
     candidates = [v for v in versions if v['target']['canon'] == n
                   and v['target']['paragraph'] is None and v['id'] in selected]
+    comparison_only = False
+    if n == 1371 and not candidates:
+        # Historical c.1371 has an unresolved 1998 effective date. Compare
+        # the archived page with the specifically registered 2021 witness
+        # without turning source comparison into current-law selection.
+        candidates = [v for v in versions if v['id'] == 'CIC:1371:whole:pascite_gregem_dei_2021']
+        comparison_only = True
     if len(candidates) != 1:
         continue
     version = candidates[0]
@@ -132,6 +139,8 @@ for c in corpus['canons']:
                 }
         clause['registered_version_comparison'] = {
             'version_id': version['id'], 'languages': comparison,
+            **({'comparison_only': True, 'selection_status': 'undetermined_effective_date'}
+               if comparison_only else {}),
             'legal_or_semantic_certification': False}
 
 output = {

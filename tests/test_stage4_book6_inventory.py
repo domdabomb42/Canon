@@ -35,6 +35,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             version
             for version in json.loads((ROOT / "data/processed/provision_versions.json").read_text(encoding="utf-8"))
             if 1311 <= int(version["target"]["canon"]) <= 1399
+            and version["instrument_id"] == "pascite_gregem_dei_2021"
         ]
 
     def test_revised_and_archive_clause_counts_and_versions_are_distinct(self):
@@ -43,10 +44,14 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(structure["archive_clause_witness_count"], 201)
         self.assertEqual(structure["registered_2021_replacement_canon_count"], 89)
         self.assertEqual(structure["registered_2021_replacement_clause_count"], 261)
-        self.assertEqual(structure["versioned_witness_count"], 462)
+        self.assertEqual(structure["versioned_witness_count"], 463)
+        self.assertEqual(structure["frozen_primary_witness_count"], 462)
+        self.assertEqual(structure["registered_1998_intermediate_changed_clause_count"], 1)
+        self.assertEqual(structure["registered_1998_unchanged_concordance_count"], 2)
+        self.assertEqual(structure["candidate_primary_assignment_pending_count"], 1)
         self.assertFalse(structure["inventory_snapshot_verified"])
         self.assertFalse(structure["historical_OCR_visual_collation_complete"])
-        self.assertEqual(len(self.by_id), 462)
+        self.assertEqual(len(self.by_id), 463)
 
     def test_original_1983_clauses_rebuild_from_pinned_aas_ocr(self):
         self.assertEqual(digest(SOURCE.read_bytes()), SOURCE_SHA256)
@@ -737,6 +742,23 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         witness = proposal["source_witness"]
         self.assertNotEqual(original["source_witness"]["clause_text_sha256"], witness["clause_text_sha256"])
         self.assertNotIn(proposal["proposed_intermediate_version_identity"], self.by_id)
+        candidate = self.by_id["CIC:1371:maini1@CIC:1371:whole:ad_tuendam_fidem_1998"]
+        self.assertEqual(candidate["version_track"], "registered_1998_intermediate_witness")
+        self.assertTrue(candidate["candidate_primary_pending_manifest_review"])
+        self.assertEqual(candidate["primary_assessment_status"], "not_assessed_pending_coordinator_assignment")
+        self.assertIsNone(candidate["source_version"]["effective_date"])
+        self.assertFalse(candidate["source_version"]["law_in_force_certified"])
+        self.assertEqual(candidate["latin_text"], witness["latin_text"])
+        self.assertEqual(candidate["english_text"], proposal["official_english_witness"]["text"])
+        self.assertIn("AmendedDoctrineOffenseByCanon1371i1", candidate["lean_declarations"])
+        concordance = self.coverage["intermediate_1998_concordance"]
+        self.assertEqual(concordance["changed_clause_candidate_id"], candidate["stable_id"])
+        self.assertFalse(concordance["primary_scope_change_certified"])
+        self.assertEqual(len(concordance["unchanged_heading_and_item2"]), 2)
+        for entry in concordance["unchanged_heading_and_item2"]:
+            self.assertFalse(entry["new_primary_candidate"])
+            self.assertEqual(entry["original_latin_text"].replace(" :", ":"), entry["intermediate_latin_text"])
+            self.assertEqual(digest(entry["intermediate_latin_text"]), entry["intermediate_source_witness"]["clause_text_sha256"])
         self.assertFalse(proposal["law_in_force_certified"])
         pdf_path = ROOT / "data/raw/instruments/aas_90_1998.pdf"
         self.assertEqual(digest(pdf_path.read_bytes()), witness["source_sha256"])
@@ -877,7 +899,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                       revised_rows[(1392, "main")]["lean_declarations"])
 
     def test_revised_book_six_has_no_unfinished_mathematical_rows(self):
-        self.assertEqual(len(self.rows), 462)
+        self.assertEqual(len(self.rows), 463)
         for row in self.rows:
             self.assertEqual(row["mathematical_formalization"], "complete", row["stable_id"])
             self.assertTrue(row["substantive_theorem_declarations"], row["stable_id"])

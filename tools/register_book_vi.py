@@ -127,7 +127,10 @@ def build() -> dict:
         old.append({'id': f'CIC:{number}:whole:pascite_gregem_dei_2021',
                     'target': {'code': 'CIC', 'canon': number, 'paragraph': None, 'item': None},
                     'instrument_id': 'pascite_gregem_dei_2021', 'article': 'Book VI',
-                    'operation': 'replace', 'supersedes': [],
+                    'operation': 'replace', 'supersedes': [
+                        v['id'] for v in old
+                        if number == 1371 and v['id'] == 'CIC:1371:whole:ad_tuendam_fidem_1998'
+                    ],
                     'replacement_evidence': evidence(19, replacement_text),
                     'earlier_history_complete': False, 'witnesses': witnesses})
     registry['versions'] = old

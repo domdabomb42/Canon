@@ -2020,20 +2020,23 @@ def original1371HeadingForBatch007 (kind : OriginalDisobedienceOffenseByCanon137
   ⟨⟨"offender"⟩,⟨"doctrine offense"⟩,
     fun o d => reviewed = true ∧ o.key = "offender" ∧ d.key = "doctrine offense",
     fun o d p => imposed = true ∧ o.key = "offender" ∧ d.key = "doctrine offense" ∧ p.key = "just penalty",
-    kind,revised1365ForBatch007 .condemnedByRomanPontiffOrEcumenicalCouncil doctrine false doctrine false,command,command⟩
+    kind,revised1365ForBatch007 .condemnedByRomanPontiffOrEcumenicalCouncil doctrine false doctrine false,
+    ⟨⟨"offender"⟩,⟨"doctrine offense"⟩,⟨"directive"⟩,.physical ⟨"ordinary"⟩,.ordinary,.command,⟨"warning"⟩,⟨10⟩,⟨11⟩,
+     fun _ _ _ _ _ => command = true,fun _ _ _ => command = true,fun _ _ _ _ _ => command = true,
+     fun _ _ _ _ _ => command = true,fun track _ _ _ => track = .original1983 ∧ command = true⟩⟩
 
 example : OriginalJustPenaltyDutyByCanon1371 (original1371HeadingForBatch007 .unretractedCondemnedDoctrine true false true false) :=
   canon1371main_1983_each_named_case_has_just_penalty_route _ (Or.inl ⟨rfl,rfl,rfl,by decide,⟨rfl,rfl,rfl⟩,⟨rfl,rfl,rfl,rfl,rfl⟩,c1365NoRetractionForBatch007 _ _ _⟩) ⟨rfl,rfl,rfl⟩
 
 example : OriginalJustPenaltyDutyFulfilledByCanon1371 (original1371HeadingForBatch007 .persistentDisobedienceAfterWarning false true true true) :=
-  ⟨canon1371main_1983_each_named_case_has_just_penalty_route _ (Or.inr ⟨rfl,rfl,rfl⟩) ⟨rfl,rfl,rfl⟩,
+  ⟨canon1371main_1983_each_named_case_has_just_penalty_route _ (Or.inr ⟨rfl,rfl,rfl,⟨rfl,rfl,rfl,rfl,by decide⟩,⟨rfl,rfl⟩⟩) ⟨rfl,rfl,rfl⟩,
     ⟨⟨"just penalty"⟩,rfl,rfl,rfl,rfl⟩⟩
 
 example : ¬ OriginalJustPenaltyDutyByCanon1371 (original1371HeadingForBatch007 .unretractedCondemnedDoctrine true false false true) := by
   intro h
   cases h with
   | doctrine _ _ reviewed => exact Bool.noConfusion reviewed.1
-  | disobedience _ _ _ reviewed => exact Bool.noConfusion reviewed.1
+  | disobedience _ _ reviewed => exact Bool.noConfusion reviewed.1
 
 example : ¬ OriginalJustPenaltyDutyFulfilledByCanon1371 (original1371HeadingForBatch007 .persistentDisobedienceAfterWarning false true true false) := by
   intro h
@@ -2062,7 +2065,7 @@ example : ¬ OriginalJustPenaltyDutyByCanon1371
   intro h
   cases h with
   | doctrine _ scope _ => exact scope.2.2.1 rfl
-  | disobedience kind _ _ _ => contradiction
+  | disobedience kind _ _ => contradiction
 
 example : ¬ OriginalDoctrineOffenseByCanon1371i1 (original1371DoctrineForBatch007 .doctrineOfCanon752 false false true false) :=
   fun h => Bool.noConfusion h.2.2.2.2.1.2.1
