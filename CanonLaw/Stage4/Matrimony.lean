@@ -490,67 +490,208 @@ def LiturgicalMarriagePreparationByCanon1063maini3 (m : MarriagePreparation) : P
 def SpousalPastoralSupportByCanon1063maini4 (m : MarriagePreparation) : Prop :=
   m.postmaritalSupportForSpouses
 
-def OrganizedMarriageAssistanceByCanon1064 (m : MarriagePreparation) : Prop :=
-  m.localOrdinaryOrganizesMarriageAssistance /\ m.expertsConsultedWhenUseful
+/-- The care required of the local ordinary concerns the pastoral assistance
+described in c.1063, whether or not it has yet been provided. -/
+structure MarriageAssistanceOrganizationCase where
+  assistance : MarriagePreparation
+  actorIsLocalOrdinary : Prop
+  actorResponsibleForTheSameCanon1063Assistance : MarriagePreparation → Prop
+  owesCareForDueOrganization : MarriagePreparation → Prop
+  consultationSeemsOpportune : MarriagePreparation → Prop
+  owesHearingExperiencedAndExpertMen : MarriagePreparation → Prop
+  owesHearingExperiencedAndExpertWomen : MarriagePreparation → Prop
 
-def ConfirmationBeforeMarriageByCanon1065p1 (m : MarriagePreparation) : Prop :=
-  m.catholicPartyHasNotReceivedConfirmation ->
-    (m.confirmationReceivedBeforeMarriage \/ Not m.confirmationPossibleWithoutGraveInconvenience)
+def OrganizedMarriageAssistanceByCanon1064 (m : MarriageAssistanceOrganizationCase) : Prop :=
+  m.actorIsLocalOrdinary ∧ m.actorResponsibleForTheSameCanon1063Assistance m.assistance →
+    m.owesCareForDueOrganization m.assistance ∧
+    (m.consultationSeemsOpportune m.assistance →
+      m.owesHearingExperiencedAndExpertMen m.assistance ∧
+      m.owesHearingExperiencedAndExpertWomen m.assistance)
 
-def MarriagePreparationSacramentsByCanon1065p2 (m : MarriagePreparation) : Prop :=
-  m.penitentialAndEucharisticPreparationRecommended
+structure ConfirmationBeforeMarriageCase where
+  catholicPartyHasNotReceivedConfirmation : Prop
+  confirmationPossibleWithoutGraveInconvenience : Prop
+  owesReceiptOfConfirmationBeforeAdmissionToMarriage : Prop
+  confirmationActuallyReceivedBeforeAdmissionToMarriage : Prop
 
-def PreMarriageInvestigationByCanon1066 (m : MarriagePreparation) : Prop :=
-  m.investigationFindsNoKnownObstacle
+def ConfirmationBeforeMarriageByCanon1065p1 (m : ConfirmationBeforeMarriageCase) : Prop :=
+  m.catholicPartyHasNotReceivedConfirmation ∧ m.confirmationPossibleWithoutGraveInconvenience →
+    m.owesReceiptOfConfirmationBeforeAdmissionToMarriage
 
-def InvestigationProcedureByCanon1067 (m : MarriagePreparation) : Prop :=
-  m.investigationUsesConferenceProcedure
+structure MarriageSacramentsRecommendationCase where
+  earnestRecommendationToApproachPenance : Prop
+  earnestRecommendationToApproachMostHolyEucharist : Prop
+  recommendationDirectedToFruitfulReceptionOfMarriageSacrament : Prop
+  actualReceptionOfPenanceAndEucharist : Prop
 
-def DeathDangerMarriageProofByCanon1068 (m : MarriagePreparation) : Prop :=
-  (m.deathDanger /\ m.otherProofUnavailable /\ Not m.contraryIndicationExists) ->
-    m.partiesAffirmBaptismAndNoImpediment
+def MarriagePreparationSacramentsByCanon1065p2 (m : MarriageSacramentsRecommendationCase) : Prop :=
+  m.earnestRecommendationToApproachPenance ∧ m.earnestRecommendationToApproachMostHolyEucharist ∧
+    m.recommendationDirectedToFruitfulReceptionOfMarriageSacrament
 
-def ImpedimentReportingByCanon1069 (m : MarriagePreparation) : Prop :=
-  m.faithfulKnowsImpediment -> m.faithfulReportsImpedimentBeforeMarriage
+structure PreMarriageInvestigationCase where
+  noObstacleToValidCelebrationEstablishedBeforeCelebration : Prop
+  noObstacleToLicitCelebrationEstablishedBeforeCelebration : Prop
+  noObstacleCurrentlyKnown : Prop
+  mayProceedUnderCanon1066 : Prop
 
-def InvestigationNoticeByCanon1070 (m : MarriagePreparation) : Prop :=
-  m.investigatorIsNotAssistingPastor -> m.authenticInvestigationNoticeSentToPastor
+/-- Prior evidentiary establishment is necessary for proceeding under this
+rule; lack of known obstacles alone does not establish the requirement. -/
+def PreMarriageInvestigationByCanon1066 (m : PreMarriageInvestigationCase) : Prop :=
+  m.mayProceedUnderCanon1066 →
+    m.noObstacleToValidCelebrationEstablishedBeforeCelebration ∧
+      m.noObstacleToLicitCelebrationEstablishedBeforeCelebration
 
-def MarriageAssistanceLicenseByCanon1071 (m : MarriagePreparation) : Prop :=
-  (m.partiesAreVagrants \/ m.civilLawBarsOrDoesNotRecognizeMarriage \/
-   m.naturalObligationsToPriorPartnerOrChildren \/ m.partyNotoriouslyAbandonedCatholicFaith \/
-   m.partyBoundByCensure \/ (m.minorChildOfFamily /\ m.parentsUnawareOrReasonablyOpposed) \/
-   m.marriageByProxy) -> (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)
+structure MarriageInvestigationProcedureCase where
+  conferenceOwesNormsOnExaminationOfFutureSpouses : Prop
+  conferenceOwesNormsOnBannsOrOtherSuitableInvestigationMeans : Prop
+  normsIssuedByCompetentEpiscopalConferenceApplyToThisInvestigation : Prop
+  applicableInvestigationNormsDiligentlyObserved : Prop
+  pastorMayProceedToAssistUnderCanon1067 : Prop
 
-def VagrantMarriageByCanon1071p1i1 (m : MarriagePreparation) : Prop :=
-  m.partiesAreVagrants -> (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)
+def InvestigationProcedureByCanon1067 (m : MarriageInvestigationProcedureCase) : Prop :=
+  m.conferenceOwesNormsOnExaminationOfFutureSpouses ∧
+    m.conferenceOwesNormsOnBannsOrOtherSuitableInvestigationMeans ∧
+    (m.normsIssuedByCompetentEpiscopalConferenceApplyToThisInvestigation ∧
+      m.applicableInvestigationNormsDiligentlyObserved → m.pastorMayProceedToAssistUnderCanon1067)
 
-def CivillyBarredMarriageByCanon1071p1i2 (m : MarriagePreparation) : Prop :=
-  m.civilLawBarsOrDoesNotRecognizeMarriage -> (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)
+structure DeathDangerMarriageProofCase where
+  deathDanger : Prop
+  otherProofsCannotBeObtained : Prop
+  contraryIndicationsExist : Prop
+  contractingPartiesAffirmTheyAreBaptized : Prop
+  contractingPartiesAffirmTheyAreFreeOfImpediment : Prop
+  circumstancesWarrantSwornAffirmation : Prop
+  affirmationSworn : Prop
+  affirmationSufficesAsEvidenceUnderCanon1068 : Prop
 
-def PriorNaturalObligationsByCanon1071p1i3 (m : MarriagePreparation) : Prop :=
-  m.naturalObligationsToPriorPartnerOrChildren -> (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)
+def QualifiedMarriageAffirmationByCanon1068 (m : DeathDangerMarriageProofCase) : Prop :=
+  m.deathDanger ∧ m.otherProofsCannotBeObtained ∧ Not m.contraryIndicationsExist ∧
+    m.contractingPartiesAffirmTheyAreBaptized ∧ m.contractingPartiesAffirmTheyAreFreeOfImpediment ∧
+    (m.circumstancesWarrantSwornAffirmation → m.affirmationSworn)
 
-def PublicApostateMarriageByCanon1071p1i4 (m : MarriagePreparation) : Prop :=
-  m.partyNotoriouslyAbandonedCatholicFaith -> (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)
+/-- The qualifying affirmation suffices as evidence; the conditions do
+not require the parties to make the affirmation. -/
+def DeathDangerMarriageProofByCanon1068 (m : DeathDangerMarriageProofCase) : Prop :=
+  QualifiedMarriageAffirmationByCanon1068 m → m.affirmationSufficesAsEvidenceUnderCanon1068
 
-def CensuredPartyMarriageByCanon1071p1i5 (m : MarriagePreparation) : Prop :=
-  m.partyBoundByCensure -> (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)
+inductive ImpedimentDisclosureRecipient where
+  | pastor
+  | localOrdinary
+  | other
+  deriving DecidableEq, Repr
 
-def MinorMarriageByCanon1071p1i6 (m : MarriagePreparation) : Prop :=
-  (m.minorChildOfFamily /\ m.parentsUnawareOrReasonablyOpposed) ->
-    (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)
+def EligibleDisclosureRecipientByCanon1069 : ImpedimentDisclosureRecipient → Prop
+  | .pastor | .localOrdinary => True
+  | .other => False
 
-def ProxyMarriageByCanon1071p1i7 (m : MarriagePreparation) : Prop :=
-  m.marriageByProxy -> (m.proxyRequirementsOfCanon1105Met /\
-    (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance))
+structure MarriageImpedimentReportingCase where
+  actorIsFaithful : Prop
+  actorKnowsImpedimentToThisMarriage : Prop
+  owesDisclosureBeforeCelebration : Prop
+  disclosureToRecipientSatisfiesRecipientCondition : ImpedimentDisclosureRecipient → Prop
+  revelationActuallyPerformed : Prop
 
-def MarriageOfApostateLicenseByCanon1071p2 (m : MarriagePreparation) : Prop :=
-  m.partyNotoriouslyAbandonedCatholicFaith ->
-    (m.ordinaryPermitsMarriageOfPublicApostate /\ m.normsOfCanon1125Observed)
+/-- The obligation is to disclose before celebration to either recipient,
+not to both separately, and the rule does not guarantee factual disclosure. -/
+def ImpedimentReportingByCanon1069 (m : MarriageImpedimentReportingCase) : Prop :=
+  m.actorIsFaithful ∧ m.actorKnowsImpedimentToThisMarriage →
+    m.owesDisclosureBeforeCelebration ∧
+    (∀ recipient, m.disclosureToRecipientSatisfiesRecipientCondition recipient ↔
+      EligibleDisclosureRecipientByCanon1069 recipient)
 
-def PrematureMarriagePastoralCounselByCanon1072 (m : MarriagePreparation) : Prop :=
-  m.partyUnderUsualLocalMarriageAge -> m.pastorDiscouragesPrematureMarriage
+structure MarriageInvestigationNoticeCase where
+  investigationsCompletedByOtherThanAssistingPastor : Prop
+  owesNoticeToSameAssistingPastor : Prop
+  owesNoticeConveyingInvestigationResults : Prop
+  owesNoticeThroughAuthenticDocument : Prop
+  owesNoticeAsSoonAsPossible : Prop
+  noticeActuallySent : Prop
+
+def InvestigationNoticeByCanon1070 (m : MarriageInvestigationNoticeCase) : Prop :=
+  m.investigationsCompletedByOtherThanAssistingPastor →
+    m.owesNoticeToSameAssistingPastor ∧ m.owesNoticeConveyingInvestigationResults ∧
+      m.owesNoticeThroughAuthenticDocument ∧ m.owesNoticeAsSoonAsPossible
+
+structure RestrictedMarriageAssistanceCase where
+  assistanceLicitUnderCanon1071 : Prop
+  localOrdinaryGrantedLicenseForThisAssistance : Prop
+  necessityForThisAssistance : Prop
+  partiesAreVagrants : Prop
+  civilLawBarsOrDoesNotRecognizeMarriage : Prop
+  naturalObligationsToPriorPartnerOrChildren : Prop
+  partyNotoriouslyAbandonedCatholicFaith : Prop
+  partyBoundByCensure : Prop
+  minorChildOfFamily : Prop
+  parentsUnawareOrReasonablyOpposed : Prop
+  marriageByProxyDescribedByCanon1105 : Prop
+  applicableCanon1125NormsObservedWithNecessaryAdaptations : Prop
+
+def RestrictedMarriageCaseByCanon1071 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.partiesAreVagrants ∨ m.civilLawBarsOrDoesNotRecognizeMarriage ∨
+    m.naturalObligationsToPriorPartnerOrChildren ∨ m.partyNotoriouslyAbandonedCatholicFaith ∨
+    m.partyBoundByCensure ∨ (m.minorChildOfFamily ∧ m.parentsUnawareOrReasonablyOpposed) ∨
+    m.marriageByProxyDescribedByCanon1105
+
+def AssistanceLicenseConditionByCanon1071 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.localOrdinaryGrantedLicenseForThisAssistance ∨ m.necessityForThisAssistance
+
+/-- A restriction on assistance, not an obligation to obtain permission
+when no assistance under this route is contemplated. -/
+def MarriageAssistanceLicenseByCanon1071 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  RestrictedMarriageCaseByCanon1071 m ∧ m.assistanceLicitUnderCanon1071 →
+    AssistanceLicenseConditionByCanon1071 m
+
+def VagrantMarriageByCanon1071p1i1 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.partiesAreVagrants ∧ m.assistanceLicitUnderCanon1071 → AssistanceLicenseConditionByCanon1071 m
+
+def CivillyBarredMarriageByCanon1071p1i2 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.civilLawBarsOrDoesNotRecognizeMarriage ∧ m.assistanceLicitUnderCanon1071 →
+    AssistanceLicenseConditionByCanon1071 m
+
+def PriorNaturalObligationsByCanon1071p1i3 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.naturalObligationsToPriorPartnerOrChildren ∧ m.assistanceLicitUnderCanon1071 →
+    AssistanceLicenseConditionByCanon1071 m
+
+def PublicApostateMarriageByCanon1071p1i4 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.partyNotoriouslyAbandonedCatholicFaith ∧ m.assistanceLicitUnderCanon1071 →
+    AssistanceLicenseConditionByCanon1071 m
+
+def CensuredPartyMarriageByCanon1071p1i5 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.partyBoundByCensure ∧ m.assistanceLicitUnderCanon1071 → AssistanceLicenseConditionByCanon1071 m
+
+def MinorMarriageByCanon1071p1i6 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  (m.minorChildOfFamily ∧ m.parentsUnawareOrReasonablyOpposed) ∧ m.assistanceLicitUnderCanon1071 →
+    AssistanceLicenseConditionByCanon1071 m
+
+def ProxyMarriageByCanon1071p1i7 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.marriageByProxyDescribedByCanon1105 ∧ m.assistanceLicitUnderCanon1071 →
+    AssistanceLicenseConditionByCanon1071 m
+
+def MarriageOfApostateLicenseByCanon1071p2 (m : RestrictedMarriageAssistanceCase) : Prop :=
+  m.partyNotoriouslyAbandonedCatholicFaith ∧ m.localOrdinaryGrantedLicenseForThisAssistance →
+    m.applicableCanon1125NormsObservedWithNecessaryAdaptations
+
+structure PrematureMarriagePastoralCounselCase where
+  actorIsPastorOfSouls : Prop
+  youthBelowUsualMarriageAgeUnderAcceptedRegionalCustom : Prop
+  owesCareToDissuadeYouthFromCelebratingMarriage : Prop
+  youthActuallyDissuaded : Prop
+
+def PrematureMarriagePastoralCounselByCanon1072 (m : PrematureMarriagePastoralCounselCase) : Prop :=
+  m.actorIsPastorOfSouls ∧ m.youthBelowUsualMarriageAgeUnderAcceptedRegionalCustom →
+    m.owesCareToDissuadeYouthFromCelebratingMarriage
+
+structure DirimentMarriageImpedimentCase where
+  thisPartyHasDirimentImpediment : Prop
+  thisPartyIncapableOfContractingMarriageValidly : Prop
+
+def DirimentEffectByCanon1073 (m : DirimentMarriageImpedimentCase) : Prop :=
+  m.thisPartyHasDirimentImpediment → m.thisPartyIncapableOfContractingMarriageValidly
+
+theorem canon1073_diriment_impediment_renders_party_incapable_of_valid_contracting
+    (m : DirimentMarriageImpedimentCase) (rule : DirimentEffectByCanon1073 m)
+    (impediment : m.thisPartyHasDirimentImpediment) :
+    m.thisPartyIncapableOfContractingMarriageValidly := rule impediment
 
 def AffinityRequiresValidatedKinshipByCanon109 (m : MarriagePreparation) : Prop :=
   m.canonicalKinshipValidated /\ m.affinityDerivedOnlyFromValidMarriage
@@ -558,53 +699,117 @@ def AffinityRequiresValidatedKinshipByCanon109 (m : MarriagePreparation) : Prop 
 def PublicImpedimentByCanon1074 (m : MarriagePreparation) : Prop :=
   m.impedimentCanBeProvedInExternalForum
 
-def SupremeImpedimentAuthorityByCanon1075 (m : MarriagePreparation) : Prop :=
-  m.supremeAuthorityAuthenticallyDeclaresDivineMarriageProhibition /\
-    m.supremeAuthorityEstablishesAdditionalBaptizedImpediments
+def OccultImpedimentByCanon1074 (m : MarriagePreparation) : Prop :=
+  Not m.impedimentCanBeProvedInExternalForum
 
-def DivineProhibitionDeclarationByCanon1075p1 (m : MarriagePreparation) : Prop :=
-  m.supremeAuthorityAuthenticallyDeclaresDivineMarriageProhibition
+theorem canon1074_impediment_not_provable_externally_is_occult
+    (m : MarriagePreparation) (notProvable : Not m.impedimentCanBeProvedInExternalForum) :
+    OccultImpedimentByCanon1074 m := notProvable
 
-def NewBaptizedImpedimentByCanon1075p2 (m : MarriagePreparation) : Prop :=
-  m.supremeAuthorityEstablishesAdditionalBaptizedImpediments
+structure MarriageImpedimentAuthorityCase where
+  authority : Type
+  isSupremeEcclesiasticalAuthority : authority → Prop
+  canAuthenticallyDeclareWhenDivineLawProhibitsMarriage : authority → Prop
+  canAuthenticallyDeclareWhenDivineLawDirimentsMarriage : authority → Prop
+  canEstablishAdditionalImpedimentsForBaptized : authority → Prop
+  canAddDirimentClauseToMarriageProhibition : authority → Prop
+
+def DivineProhibitionDeclarationByCanon1075p1 (m : MarriageImpedimentAuthorityCase) : Prop :=
+  ∀ actor,
+    (m.canAuthenticallyDeclareWhenDivineLawProhibitsMarriage actor ↔ m.isSupremeEcclesiasticalAuthority actor) ∧
+      (m.canAuthenticallyDeclareWhenDivineLawDirimentsMarriage actor ↔ m.isSupremeEcclesiasticalAuthority actor)
+
+def NewBaptizedImpedimentByCanon1075p2 (m : MarriageImpedimentAuthorityCase) : Prop :=
+  ∀ actor, m.canEstablishAdditionalImpedimentsForBaptized actor ↔ m.isSupremeEcclesiasticalAuthority actor
+
+def SupremeImpedimentAuthorityByCanon1075 (m : MarriageImpedimentAuthorityCase) : Prop :=
+  DivineProhibitionDeclarationByCanon1075p1 m ∧ NewBaptizedImpedimentByCanon1075p2 m
 
 def CustomCannotCreateImpedimentByCanon1076 (m : MarriagePreparation) : Prop :=
-  (m.customIntroducesNewImpediment \/ m.customContradictsExistingImpediment) -> m.customImpedimentRejected
+  (m.customIntroducesNewImpediment ∨ m.customContradictsExistingImpediment) → m.customImpedimentRejected
 
-def TemporaryMarriageProhibitionByCanon1077p1 (m : MarriagePreparation) : Prop :=
-  m.ordinaryHasTerritorialOrPersonalSubject /\ m.graveCauseForTemporaryMarriageProhibition /\
-    m.prohibitionLimitedToCauseDuration
+structure TemporaryMarriageProhibitionCase where
+  actorIsLocalOrdinary : Prop
+  partyIsOwnSubjectWhereverResiding : Prop
+  partyActuallyPresentInOwnTerritory : Prop
+  particularMarriageCase : Prop
+  graveCause : Prop
+  graveCausePersists : Prop
+  prohibitionLimitedInTimeToDurationOfCause : Prop
+  ordinaryMayProhibitThisMarriageUnderCanon1077p1 : Prop
+  prohibitionActuallyIssued : Prop
 
-def DirimentClauseAuthorityByCanon1077p2 (m : MarriagePreparation) : Prop :=
-  m.supremeAuthorityAddsDirimentClauseToProhibition
+def TemporaryMarriageProhibitionByCanon1077p1 (m : TemporaryMarriageProhibitionCase) : Prop :=
+  m.ordinaryMayProhibitThisMarriageUnderCanon1077p1 ↔
+    m.actorIsLocalOrdinary ∧ (m.partyIsOwnSubjectWhereverResiding ∨ m.partyActuallyPresentInOwnTerritory) ∧
+      m.particularMarriageCase ∧ m.graveCause ∧ m.graveCausePersists ∧
+      m.prohibitionLimitedInTimeToDurationOfCause
 
-def OrdinaryDispensationScopeByCanon1078p1 (m : MarriagePreparation) : Prop :=
-  m.localOrdinaryDispensesEcclesiasticalImpediment -> Not m.impedimentReservedToApostolicSee
+def DirimentClauseAuthorityByCanon1077p2 (m : MarriageImpedimentAuthorityCase) : Prop :=
+  ∀ actor, m.canAddDirimentClauseToMarriageProhibition actor ↔ m.isSupremeEcclesiasticalAuthority actor
 
-def ReservedMarriageImpedimentsByCanon1078p2 (m : MarriagePreparation) : Prop :=
-  m.impedimentFromSacredOrderOrPontificalPerpetualVow \/ m.impedimentOfCrimeCanon1090
+structure MarriageImpedimentDispensationCase where
+  actorIsLocalOrdinary : Prop
+  partyIsOwnSubjectWhereverResiding : Prop
+  partyActuallyPresentInOwnTerritory : Prop
+  impedimentOfEcclesiasticalLaw : Prop
+  impedimentArisesFromSacredOrders : Prop
+  impedimentArisesFromPublicPerpetualVowOfChastity : Prop
+  vowMadeInReligiousInstituteOfPontificalRight : Prop
+  crimeFactsForThisMarriage : MarriagePreparation
+  impedimentIsCrimeImpedimentForThoseSameFacts : Prop
+  consanguinityDirectLine : Prop
+  consanguinityCollateralSecondDegree : Prop
+  ordinaryHasDispensingFacultyUnderCanon1078p1 : Prop
+  actorMayLawfullyGrantDispensationFromThisImpediment : Prop
+  dispensationActuallyGranted : Prop
 
-def ReservedImpedimentByCanon1078p2i1 (m : MarriagePreparation) : Prop :=
-  m.impedimentFromSacredOrderOrPontificalPerpetualVow
+def ReservedImpedimentByCanon1078p2i1 (m : MarriageImpedimentDispensationCase) : Prop :=
+  m.impedimentArisesFromSacredOrders ∨
+    (m.impedimentArisesFromPublicPerpetualVowOfChastity ∧ m.vowMadeInReligiousInstituteOfPontificalRight)
 
-def ReservedImpedimentByCanon1078p2i2 (m : MarriagePreparation) : Prop :=
-  m.impedimentOfCrimeCanon1090
+/-- The source cross-reference concerns the same alleged crime impediment
+under c.1090; the actual legal classification and facts require review. -/
+def ReservedImpedimentByCanon1078p2i2 (m : MarriageImpedimentDispensationCase) : Prop :=
+  m.impedimentIsCrimeImpedimentForThoseSameFacts ∧
+    (m.crimeFactsForThisMarriage.causedSpouseDeathToMarrySpecificPerson ∨
+      m.crimeFactsForThisMarriage.mutuallyCooperatedInSpouseDeath)
 
-def NonDispensableConsanguinityByCanon1078p3 (m : MarriagePreparation) : Prop :=
-  (m.consanguinityDirectLine \/ m.consanguinityCollateralSecondDegree) ->
-    Not m.dispensationFromConsanguinityGranted
+def ReservedMarriageImpedimentsByCanon1078p2 (m : MarriageImpedimentDispensationCase) : Prop :=
+  ReservedImpedimentByCanon1078p2i1 m ∨ ReservedImpedimentByCanon1078p2i2 m
+
+def ConsanguinityExcludedFromDispensationByCanon1078p3 (m : MarriageImpedimentDispensationCase) : Prop :=
+  m.consanguinityDirectLine ∨ m.consanguinityCollateralSecondDegree
+
+def OrdinaryDispensationScopeByCanon1078p1 (m : MarriageImpedimentDispensationCase) : Prop :=
+  (m.ordinaryHasDispensingFacultyUnderCanon1078p1 ↔
+    m.actorIsLocalOrdinary ∧ (m.partyIsOwnSubjectWhereverResiding ∨ m.partyActuallyPresentInOwnTerritory) ∧
+      m.impedimentOfEcclesiasticalLaw ∧ Not (ReservedMarriageImpedimentsByCanon1078p2 m) ∧
+      Not (ConsanguinityExcludedFromDispensationByCanon1078p3 m)) ∧
+  (m.ordinaryHasDispensingFacultyUnderCanon1078p1 → m.actorMayLawfullyGrantDispensationFromThisImpediment)
+
+theorem canon1078p2_reserved_impediment_is_one_of_the_listed_classes
+    (m : MarriageImpedimentDispensationCase) (reserved : ReservedMarriageImpedimentsByCanon1078p2 m) :
+    ReservedImpedimentByCanon1078p2i1 m ∨ ReservedImpedimentByCanon1078p2i2 m := reserved
+
+def NonDispensableConsanguinityByCanon1078p3 (m : MarriageImpedimentDispensationCase) : Prop :=
+  ConsanguinityExcludedFromDispensationByCanon1078p3 m →
+    Not m.actorMayLawfullyGrantDispensationFromThisImpediment
 
 /- These c.1079 routes encode faculties, not a duty to grant a dispensation.
    They keep danger, personal/territorial scope, impediment class, actor,
    forum, and communication conditions explicit. -/
 structure EmergencyMarriageDispensationCase where
   urgentDangerOfDeath : Prop
+  dangerOfDeath : Prop
+  urgentDangerImpliesDanger : urgentDangerOfDeath → dangerOfDeath
   partyIsLocalOrdinarySubject : Prop
   partyActuallyPresentInOrdinaryTerritory : Prop
   localOrdinaryHasCanon1079p1FormFaculty : Prop
   localOrdinaryHasCanon1079p1ImpedimentFaculty : Prop
   impedimentIsEcclesiasticalPublicOrOccult : Prop
   impedimentArisesFromPresbyterate : Prop
+  impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity : Prop
   localOrdinaryCannotBeReached : Prop
   ministerIsParishPastor : Prop
   ministerIsProperlyDelegatedSacredMinister : Prop
@@ -612,7 +817,7 @@ structure EmergencyMarriageDispensationCase where
   ministerHasCanon1079p2FormFaculty : Prop
   ministerHasCanon1079p2ImpedimentFaculty : Prop
   confessor : Prop
-  occultImpediment : Prop
+  impedimentCanBeProvedInExternalForum : Prop
   confessorHasCanon1079p3InternalFacultyWithinConfession : Prop
   confessorHasCanon1079p3InternalFacultyOutsideConfession : Prop
   communicationOnlyByTelegraphOrTelephone : Prop
@@ -625,6 +830,7 @@ def EmergencyDispensationByCanon1079p1 (m : EmergencyMarriageDispensationCase) :
     (m.urgentDangerOfDeath ∧
       (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
       m.impedimentIsEcclesiasticalPublicOrOccult ∧
+      ¬ m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity ∧
       ¬ m.impedimentArisesFromPresbyterate))
 
 def EmergencyDispensationByCanon1079p2 (m : EmergencyMarriageDispensationCase) : Prop :=
@@ -639,13 +845,21 @@ def EmergencyDispensationByCanon1079p2 (m : EmergencyMarriageDispensationCase) :
       (m.ministerIsParishPastor ∨ m.ministerIsProperlyDelegatedSacredMinister ∨
         m.ministerIsPriestOrDeaconAssistingUnderCanon1116p2) ∧
       m.impedimentIsEcclesiasticalPublicOrOccult ∧
+      ¬ m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity ∧
       ¬ m.impedimentArisesFromPresbyterate))
+
+def EmergencyMarriageDispensationCase.occultImpediment (m : EmergencyMarriageDispensationCase) : Prop :=
+  Not m.impedimentCanBeProvedInExternalForum
 
 def ConfessorEmergencyDispensationByCanon1079p3 (m : EmergencyMarriageDispensationCase) : Prop :=
   (m.confessorHasCanon1079p3InternalFacultyWithinConfession ↔
-    (m.urgentDangerOfDeath ∧ m.confessor ∧ m.occultImpediment)) ∧
+    (m.dangerOfDeath ∧ m.confessor ∧ m.occultImpediment ∧
+      m.impedimentIsEcclesiasticalPublicOrOccult ∧
+      ¬ m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity)) ∧
   (m.confessorHasCanon1079p3InternalFacultyOutsideConfession ↔
-    (m.urgentDangerOfDeath ∧ m.confessor ∧ m.occultImpediment))
+    (m.dangerOfDeath ∧ m.confessor ∧ m.occultImpediment ∧
+      m.impedimentIsEcclesiasticalPublicOrOccult ∧
+      ¬ m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity))
 
 def OrdinaryReachabilityByCanon1079p4 (m : EmergencyMarriageDispensationCase) : Prop :=
   (m.urgentDangerOfDeath ∧
@@ -662,6 +876,7 @@ theorem canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments
       (m.urgentDangerOfDeath ∧
         (m.partyIsLocalOrdinarySubject ∨ m.partyActuallyPresentInOrdinaryTerritory) ∧
         m.impedimentIsEcclesiasticalPublicOrOccult ∧
+        ¬ m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity ∧
         ¬ m.impedimentArisesFromPresbyterate)) := h
 
 theorem canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty
@@ -677,14 +892,19 @@ theorem canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_facu
         (m.ministerIsParishPastor ∨ m.ministerIsProperlyDelegatedSacredMinister ∨
           m.ministerIsPriestOrDeaconAssistingUnderCanon1116p2) ∧
         m.impedimentIsEcclesiasticalPublicOrOccult ∧
+        ¬ m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity ∧
         ¬ m.impedimentArisesFromPresbyterate)) := h
 
 theorem canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment
     (m : EmergencyMarriageDispensationCase) (h : ConfessorEmergencyDispensationByCanon1079p3 m) :
     (m.confessorHasCanon1079p3InternalFacultyWithinConfession ↔
-      (m.urgentDangerOfDeath ∧ m.confessor ∧ m.occultImpediment)) ∧
+      (m.dangerOfDeath ∧ m.confessor ∧ m.occultImpediment ∧
+      m.impedimentIsEcclesiasticalPublicOrOccult ∧
+      ¬ m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity)) ∧
     (m.confessorHasCanon1079p3InternalFacultyOutsideConfession ↔
-      (m.urgentDangerOfDeath ∧ m.confessor ∧ m.occultImpediment)) := h
+      (m.dangerOfDeath ∧ m.confessor ∧ m.occultImpediment ∧
+      m.impedimentIsEcclesiasticalPublicOrOccult ∧
+      ¬ m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity)) := h
 
 theorem canon1079p4_telegraph_rule_derives_unreachability_in_case_scope
     (m : EmergencyMarriageDispensationCase) (h : OrdinaryReachabilityByCanon1079p4 m)
@@ -693,21 +913,120 @@ theorem canon1079p4_telegraph_rule_derives_unreachability_in_case_scope
     (communication : m.communicationOnlyByTelegraphOrTelephone) :
     m.localOrdinaryCannotBeReached := h ⟨danger, scope, communication⟩
 
-def ImmediateMarriageDispensationByCanon1080 (m : MarriagePreparation) : Prop :=
-  (m.marriageFullyPreparedForCelebration /\ m.delayRisksProbableGraveEvil /\
-    m.competentAuthorityCannotBeReachedInTime) -> m.emergencyDispensationGranted
+structure ImmediateMarriageDispensationCase where
+  impediment : MarriageImpedimentDispensationCase
+  impedimentDiscoveredWhenAllPreparedForWedding : Prop
+  delayRisksProbableGraveEvil : Prop
+  cannotObtainDispensationFromCompetentAuthorityInTime : Prop
+  isOccultCase : Prop
+  actorIsParishPastor : Prop
+  actorIsProperlyDelegatedSacredMinister : Prop
+  actorIsPriestOrDeaconAssistingUnderCanon1116p2 : Prop
+  actorIsConfessor : Prop
+  prescribedCanon1079p2ConditionsForThisActorInCanon1080CaseObserved : Prop
+  prescribedCanon1079p3ConditionsForThisConfessorInCanon1080CaseObserved : Prop
+  noTimeForRecourseToApostolicSeeOrLocalOrdinary : Prop
+  immediateMarriageDispensationFacultyUnderCanon1080p1 : Prop
+  convalidationDispensationFacultyUnderCanon1080p2 : Prop
+  dispensationActuallyGranted : Prop
 
-def DispensationRecordByCanon1081 (m : MarriagePreparation) : Prop :=
-  m.dispensationReportedToLocalOrdinary /\ m.dispensationEnteredInMarriageRegister
+/-- Each alternative is a qualified legal actor in the same case.
+The special conditions referenced from c.1079 require independent review
+in the circumstances of c.1080; no general extension of their faculties
+is inferred. -/
+def CompetentActorByCanon1080 (m : ImmediateMarriageDispensationCase) : Prop :=
+  (m.impediment.actorIsLocalOrdinary ∧
+    (m.impediment.partyIsOwnSubjectWhereverResiding ∨ m.impediment.partyActuallyPresentInOwnTerritory)) ∨
+  (m.isOccultCase ∧
+    (((m.actorIsParishPastor ∨ m.actorIsProperlyDelegatedSacredMinister ∨
+       m.actorIsPriestOrDeaconAssistingUnderCanon1116p2) ∧
+      m.prescribedCanon1079p2ConditionsForThisActorInCanon1080CaseObserved) ∨
+     (m.actorIsConfessor ∧ m.prescribedCanon1079p3ConditionsForThisConfessorInCanon1080CaseObserved)))
 
-def InternalForumDispensationRecordByCanon1082 (m : MarriagePreparation) : Prop :=
-  m.internalForumOccultDispensation -> m.internalDispensationEnteredInSecretCurialRegister
+/-- C.1080 expressly excludes the item n.1 of c.1078 p2; the ordinary
+ecclesiastical-law scope and absolute non-dispensability in p3 are preserved. -/
+def DispensableImpedimentByCanon1080 (m : ImmediateMarriageDispensationCase) : Prop :=
+  m.impediment.impedimentOfEcclesiasticalLaw ∧
+    Not (ReservedImpedimentByCanon1078p2i1 m.impediment) ∧
+    Not (ConsanguinityExcludedFromDispensationByCanon1078p3 m.impediment)
 
-def MarriageAgeByCanon1083p1 (m : MarriagePreparation) : Prop :=
-  m.malePartyAge >= 16 /\ m.femalePartyAge >= 14
+def ImmediateMarriageDispensationByCanon1080p1 (m : ImmediateMarriageDispensationCase) : Prop :=
+  m.immediateMarriageDispensationFacultyUnderCanon1080p1 ↔
+    m.impedimentDiscoveredWhenAllPreparedForWedding ∧ m.delayRisksProbableGraveEvil ∧
+      m.cannotObtainDispensationFromCompetentAuthorityInTime ∧
+      CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m
 
-def HigherMarriageAgeByCanon1083p2 (m : MarriagePreparation) : Prop :=
-  m.conferenceSetsHigherLicitnessMarriageAge -> m.partiesMeetHigherConferenceAge
+def MarriageConvalidationDispensationByCanon1080p2 (m : ImmediateMarriageDispensationCase) : Prop :=
+  m.convalidationDispensationFacultyUnderCanon1080p2 ↔
+    m.delayRisksProbableGraveEvil ∧ m.noTimeForRecourseToApostolicSeeOrLocalOrdinary ∧
+      CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m
+
+theorem canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty
+    (m : ImmediateMarriageDispensationCase) (rule : MarriageConvalidationDispensationByCanon1080p2 m)
+    (qualified : m.delayRisksProbableGraveEvil ∧ m.noTimeForRecourseToApostolicSeeOrLocalOrdinary ∧
+      CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m) :
+    m.convalidationDispensationFacultyUnderCanon1080p2 := rule.mpr qualified
+
+def ImmediateMarriageDispensationByCanon1080 (m : ImmediateMarriageDispensationCase) : Prop :=
+  ImmediateMarriageDispensationByCanon1080p1 m ∧ MarriageConvalidationDispensationByCanon1080p2 m
+
+structure ExternalMarriageDispensationRecordCase where
+  actorIsPastorOrPriestOrDeaconDescribedInCanon1079p2 : Prop
+  externalForumDispensationActuallyGrantedByActor : Prop
+  owesImmediateNotificationToLocalOrdinaryOfDispensation : Prop
+  dispensationMustBeEnteredInMarriageRegister : Prop
+  reportActuallySent : Prop
+  recordActuallyMade : Prop
+
+def DispensationRecordByCanon1081 (m : ExternalMarriageDispensationRecordCase) : Prop :=
+  m.actorIsPastorOrPriestOrDeaconDescribedInCanon1079p2 ∧
+    m.externalForumDispensationActuallyGrantedByActor →
+      m.owesImmediateNotificationToLocalOrdinaryOfDispensation ∧
+      m.dispensationMustBeEnteredInMarriageRegister
+
+structure InternalMarriageDispensationRecordCase where
+  dispensationActuallyGrantedFromOccultImpediment : Prop
+  forumIsNonsacramentalInternalForum : Prop
+  penitentiaryRescriptProvidesOtherwise : Prop
+  dispensationMustBeRecordedInBookKeptInSecretCuriaArchive : Prop
+  formerlyOccultImpedimentLaterBecomesPublic : Prop
+  furtherExternalForumDispensationNeededForThatSameImpediment : Prop
+
+def InternalForumDispensationRecordByCanon1082 (m : InternalMarriageDispensationRecordCase) : Prop :=
+  m.dispensationActuallyGrantedFromOccultImpediment ∧ m.forumIsNonsacramentalInternalForum ∧
+    Not m.penitentiaryRescriptProvidesOtherwise →
+      m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive ∧
+      (m.formerlyOccultImpedimentLaterBecomesPublic →
+        Not m.furtherExternalForumDispensationNeededForThatSameImpediment)
+
+structure MarriageAgeRuleCase where
+  malePartyCompletedAge : Nat
+  femalePartyCompletedAge : Nat
+  lawfulApplicableDispensationFromAgeImpediment : Prop
+  ageRuleAllowsValidContracting : Prop
+
+def MarriageAgeThresholdMetByCanon1083p1 (m : MarriageAgeRuleCase) : Prop :=
+  m.malePartyCompletedAge >= 16 ∧ m.femalePartyCompletedAge >= 14
+
+/-- The threshold is necessary for valid contracting as far as this
+impediment is concerned, subject to an independently established applicable
+dispensation. No sufficient condition for marriage validity is asserted. -/
+def MarriageAgeByCanon1083p1 (m : MarriageAgeRuleCase) : Prop :=
+  m.ageRuleAllowsValidContracting →
+    MarriageAgeThresholdMetByCanon1083p1 m ∨ m.lawfulApplicableDispensationFromAgeImpediment
+
+structure ConferenceMarriageAgeRuleCase where
+  authorityIsCompetentEpiscopalConference : Prop
+  conferenceMayEstablishHigherAgeForLicitCelebration : Prop
+  applicableHigherAgeEstablishedByConference : Prop
+  partiesMeetApplicableHigherAge : Prop
+  lawfulExceptionToHigherAgeRuleApplies : Prop
+  ageRuleAllowsLicitCelebration : Prop
+
+def HigherMarriageAgeByCanon1083p2 (m : ConferenceMarriageAgeRuleCase) : Prop :=
+  (m.conferenceMayEstablishHigherAgeForLicitCelebration ↔ m.authorityIsCompetentEpiscopalConference) ∧
+  (m.applicableHigherAgeEstablishedByConference ∧ m.ageRuleAllowsLicitCelebration →
+    m.partiesMeetApplicableHigherAge ∨ m.lawfulExceptionToHigherAgeRuleApplies)
 
 def DirectConsanguinityByCanon1091p1 (k : MarriageKinshipAssessment) : Prop :=
   ∃ degree : Nat,
@@ -736,28 +1055,65 @@ def PublicHonestyByCanon1093 (k : MarriageKinshipAssessment) : Prop :=
 def AdoptionKinshipByCanon1094 (k : MarriageKinshipAssessment) : Prop :=
   k.legalAdoptionDirectOrSecondCollateralRelation
 
-def ImmediateMarriageDispensationByCanon1080p1 (m : MarriagePreparation) : Prop :=
-  (m.marriageFullyPreparedForCelebration /\ m.delayRisksProbableGraveEvil /\
-    m.competentAuthorityCannotBeReachedInTime) ->
-    (Not m.impedimentFromSacredOrderOrPontificalPerpetualVow /\
-      m.emergencyDispensationGranted)
+structure MarriageImpotenceCase where
+  affectedPersonIsEitherParty : Prop
+  impotenceToHaveIntercourse : Prop
+  impotenceAntecedentToMarriage : Prop
+  impotencePerpetual : Prop
+  impotenceAbsolute : Prop
+  impotenceRelative : Prop
+  marriageInvalidDueToThisImpotence : Prop
+  impotenceImpedimentDoubtOfLaw : Prop
+  impotenceImpedimentDoubtOfFact : Prop
+  suchDoubtStillPersists : Prop
+  marriageMayBeImpededOnGroundOfThisDoubtAlone : Prop
+  marriageMayBeDeclaredNullOnGroundOfThisDoubtAlone : Prop
+  marriageNullityDeclaredForOtherProvenGround : Prop
 
-def MarriageConvalidationDispensationByCanon1080p2 (m : MarriagePreparation) : Prop :=
-  (m.delayRisksProbableGraveEvil /\ m.apostolicOrOrdinaryRecourseUnavailable) ->
-    m.emergencyConvalidationDispensationGranted
+def QualifiedDirimentImpotenceByCanon1084p1 (m : MarriageImpotenceCase) : Prop :=
+  m.affectedPersonIsEitherParty ∧ m.impotenceToHaveIntercourse ∧ m.impotenceAntecedentToMarriage ∧
+    m.impotencePerpetual ∧ (m.impotenceAbsolute ∨ m.impotenceRelative)
 
-def ImpotenceByCanon1084p1 (m : MarriagePreparation) : Prop :=
-  (m.antecedentPerpetualImpotence /\ m.impotenceAbsoluteOrRelative) ->
-    m.marriageInvalid
+def ImpotenceByCanon1084p1 (m : MarriageImpotenceCase) : Prop :=
+  QualifiedDirimentImpotenceByCanon1084p1 m → m.marriageInvalidDueToThisImpotence
 
-def DoubtfulImpotenceByCanon1084p2 (m : MarriagePreparation) : Prop :=
-  m.impotenceDoubtful -> (Not m.marriageImpeded /\ Not m.marriageNullityDeclared)
+def DoubtfulImpotenceByCanon1084p2 (m : MarriageImpotenceCase) : Prop :=
+  (m.impotenceImpedimentDoubtOfLaw ∨ m.impotenceImpedimentDoubtOfFact) ∧ m.suchDoubtStillPersists →
+    Not m.marriageMayBeImpededOnGroundOfThisDoubtAlone ∧
+      Not m.marriageMayBeDeclaredNullOnGroundOfThisDoubtAlone
 
-def SterilityByCanon1084p3 (m : MarriagePreparation) : Prop :=
-  m.sterility -> (Not m.marriageProhibited /\ Not m.marriageInvalid)
+structure MarriageSterilityCase where
+  sterility : Prop
+  sterilityInItselfProhibitsMarriage : Prop
+  sterilityInItselfInvalidatesMarriage : Prop
+  marriageFactsForIndependentLegalGrounds : MarriagePreparation
+
+/-- Sterility itself has neither effect. Other independent grounds,
+including c.1098 deception, are preserved as distinct matters. -/
+def SterilityByCanon1084p3 (m : MarriageSterilityCase) : Prop :=
+  m.sterility → Not m.sterilityInItselfProhibitsMarriage ∧ Not m.sterilityInItselfInvalidatesMarriage
+
+theorem canon1084p1_qualified_antecedent_perpetual_impotence_diriments_marriage
+    (m : MarriageImpotenceCase) (rule : ImpotenceByCanon1084p1 m)
+    (qualified : QualifiedDirimentImpotenceByCanon1084p1 m) :
+    m.marriageInvalidDueToThisImpotence := rule qualified
+
+theorem canon1084p2_persisting_legal_or_factual_impotence_doubt_blocks_action_on_that_ground
+    (m : MarriageImpotenceCase) (rule : DoubtfulImpotenceByCanon1084p2 m)
+    (doubt : (m.impotenceImpedimentDoubtOfLaw ∨ m.impotenceImpedimentDoubtOfFact) ∧ m.suchDoubtStillPersists) :
+    Not m.marriageMayBeImpededOnGroundOfThisDoubtAlone ∧
+      Not m.marriageMayBeDeclaredNullOnGroundOfThisDoubtAlone := rule doubt
+
+theorem canon1084p3_sterility_itself_neither_prohibits_nor_invalidates
+    (m : MarriageSterilityCase) (rule : SterilityByCanon1084p3 m) (sterile : m.sterility) :
+    Not m.sterilityInItselfProhibitsMarriage ∧ Not m.sterilityInItselfInvalidatesMarriage := rule sterile
 
 def PriorBondByCanon1085p1 (m : MarriagePreparation) : Prop :=
   m.priorMarriageBond -> m.marriageInvalid
+
+theorem canon1085p1_prior_bond_precludes_valid_marriage_attempt
+    (m : MarriagePreparation) (rule : PriorBondByCanon1085p1 m) (bond : m.priorMarriageBond) :
+    m.marriageInvalid := rule bond
 
 def UnestablishedPriorBondByCanon1085p2 (m : MarriagePreparation) : Prop :=
   Not m.priorMarriageNullityOrDissolutionCertain -> Not m.marriageValid
@@ -813,6 +1169,14 @@ def ErrorAboutQualityByCanon1097p2 (m : MarriagePreparation) : Prop :=
 def DolusByCanon1098 (m : MarriagePreparation) : Prop :=
   (m.deceivedByDolusToObtainConsent /\
     m.otherPartyQualityGravelyPerturbsConjugalLife) -> m.marriageInvalid
+
+theorem canon1084p3_preserves_independent_canon1098_invalidity_ground
+    (m : MarriageSterilityCase) (rule : SterilityByCanon1084p3 m) (sterile : m.sterility)
+    (dolus : DolusByCanon1098 m.marriageFactsForIndependentLegalGrounds)
+    (deception : m.marriageFactsForIndependentLegalGrounds.deceivedByDolusToObtainConsent ∧
+      m.marriageFactsForIndependentLegalGrounds.otherPartyQualityGravelyPerturbsConjugalLife) :
+    Not m.sterilityInItselfInvalidatesMarriage ∧ m.marriageFactsForIndependentLegalGrounds.marriageInvalid :=
+  ⟨(rule sterile).2, dolus deception⟩
 
 def EssentialPropertyErrorByCanon1099 (m : MarriagePreparation) : Prop :=
   (m.errorAboutUnityIndissolubilityOrSacramentalDignity /\
@@ -1203,65 +1567,84 @@ theorem canon1074_public_impediment_is_provable_externally
     m.impedimentCanBeProvedInExternalForum := h
 
 theorem canon1075_supreme_authority_has_distinct_divine_and_ecclesiastical_roles
-    (m : MarriagePreparation) (h : SupremeImpedimentAuthorityByCanon1075 m) :
-    m.supremeAuthorityAuthenticallyDeclaresDivineMarriageProhibition /\
-      m.supremeAuthorityEstablishesAdditionalBaptizedImpediments := h
+    (m : MarriageImpedimentAuthorityCase) (h : SupremeImpedimentAuthorityByCanon1075 m) :
+    DivineProhibitionDeclarationByCanon1075p1 m ∧ NewBaptizedImpedimentByCanon1075p2 m := h
 
-theorem canon1075p1_divine_marriage_prohibitions_are_authentically_declared_by_supreme_authority
-    (m : MarriagePreparation) (h : DivineProhibitionDeclarationByCanon1075p1 m) :
-    m.supremeAuthorityAuthenticallyDeclaresDivineMarriageProhibition := h
+theorem canon1075p1_supreme_authority_alone_can_declare_divine_prohibition_or_diriment
+    (m : MarriageImpedimentAuthorityCase) (h : DivineProhibitionDeclarationByCanon1075p1 m)
+    (actor : m.authority) :
+    (m.canAuthenticallyDeclareWhenDivineLawProhibitsMarriage actor ↔ m.isSupremeEcclesiasticalAuthority actor) ∧
+      (m.canAuthenticallyDeclareWhenDivineLawDirimentsMarriage actor ↔ m.isSupremeEcclesiasticalAuthority actor) :=
+  h actor
 
-theorem canon1075p2_only_supreme_authority_establishes_other_baptized_impediments
-    (m : MarriagePreparation) (h : NewBaptizedImpedimentByCanon1075p2 m) :
-    m.supremeAuthorityEstablishesAdditionalBaptizedImpediments := h
+theorem canon1075p2_only_supreme_authority_can_establish_other_baptized_impediments
+    (m : MarriageImpedimentAuthorityCase) (h : NewBaptizedImpedimentByCanon1075p2 m)
+    (actor : m.authority) :
+    m.canEstablishAdditionalImpedimentsForBaptized actor ↔ m.isSupremeEcclesiasticalAuthority actor := h actor
 
 theorem canon1076_custom_cannot_introduce_or_contradict_impediment
     (m : MarriagePreparation) (h : CustomCannotCreateImpedimentByCanon1076 m)
-    (custom : m.customIntroducesNewImpediment \/ m.customContradictsExistingImpediment) :
+    (custom : m.customIntroducesNewImpediment ∨ m.customContradictsExistingImpediment) :
     m.customImpedimentRejected := h custom
 
 theorem canon1077p1_ordinary_prohibition_is_temporary_and_grave_cause_limited
-    (m : MarriagePreparation) (h : TemporaryMarriageProhibitionByCanon1077p1 m) :
-    m.ordinaryHasTerritorialOrPersonalSubject /\ m.graveCauseForTemporaryMarriageProhibition /\
-      m.prohibitionLimitedToCauseDuration := h
+    (m : TemporaryMarriageProhibitionCase) (h : TemporaryMarriageProhibitionByCanon1077p1 m)
+    (faculty : m.ordinaryMayProhibitThisMarriageUnderCanon1077p1) :
+    m.actorIsLocalOrdinary ∧ (m.partyIsOwnSubjectWhereverResiding ∨ m.partyActuallyPresentInOwnTerritory) ∧
+      m.particularMarriageCase ∧ m.graveCause ∧ m.graveCausePersists ∧
+      m.prohibitionLimitedInTimeToDurationOfCause := h.mp faculty
 
-theorem canon1077p2_only_supreme_authority_adds_diriment_clause
-    (m : MarriagePreparation) (h : DirimentClauseAuthorityByCanon1077p2 m) :
-    m.supremeAuthorityAddsDirimentClauseToProhibition := h
+theorem canon1077p2_only_supreme_authority_can_add_diriment_clause
+    (m : MarriageImpedimentAuthorityCase) (h : DirimentClauseAuthorityByCanon1077p2 m)
+    (actor : m.authority) :
+    m.canAddDirimentClauseToMarriageProhibition actor ↔ m.isSupremeEcclesiasticalAuthority actor := h actor
 
 theorem canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments
-    (m : MarriagePreparation) (h : OrdinaryDispensationScopeByCanon1078p1 m)
-    (dispenses : m.localOrdinaryDispensesEcclesiasticalImpediment) :
-    Not m.impedimentReservedToApostolicSee := h dispenses
+    (m : MarriageImpedimentDispensationCase) (h : OrdinaryDispensationScopeByCanon1078p1 m)
+    (faculty : m.ordinaryHasDispensingFacultyUnderCanon1078p1) :
+    Not (ReservedMarriageImpedimentsByCanon1078p2 m) := ((h.1.mp faculty).2.2.2).1
 
 theorem canon1078p2i1_orders_and_pontifical_vows_are_reserved
-    (m : MarriagePreparation) (h : ReservedImpedimentByCanon1078p2i1 m) :
-    m.impedimentFromSacredOrderOrPontificalPerpetualVow := h
+    (m : MarriageImpedimentDispensationCase) (h : ReservedImpedimentByCanon1078p2i1 m) :
+    ReservedMarriageImpedimentsByCanon1078p2 m := Or.inl h
 
 theorem canon1078p2i2_crime_impediment_is_reserved
-    (m : MarriagePreparation) (h : ReservedImpedimentByCanon1078p2i2 m) :
-    m.impedimentOfCrimeCanon1090 := h
+    (m : MarriageImpedimentDispensationCase) (h : ReservedImpedimentByCanon1078p2i2 m) :
+    ReservedMarriageImpedimentsByCanon1078p2 m := Or.inr h
 
-theorem canon1078p3_direct_and_second_degree_consanguinity_are_not_dispensed
-    (m : MarriagePreparation) (h : NonDispensableConsanguinityByCanon1078p3 m)
-    (kinship : m.consanguinityDirectLine \/ m.consanguinityCollateralSecondDegree) :
-    Not m.dispensationFromConsanguinityGranted := h kinship
+theorem canon1078p3_direct_and_second_degree_consanguinity_cannot_be_dispensed
+    (m : MarriageImpedimentDispensationCase) (h : NonDispensableConsanguinityByCanon1078p3 m)
+    (kinship : ConsanguinityExcludedFromDispensationByCanon1078p3 m) :
+    Not m.actorMayLawfullyGrantDispensationFromThisImpediment := h kinship
 
-theorem canon1081_external_dispensation_is_reported_and_registered
-    (m : MarriagePreparation) (h : DispensationRecordByCanon1081 m) :
-    m.dispensationReportedToLocalOrdinary /\ m.dispensationEnteredInMarriageRegister := h
+theorem canon1081_owes_immediate_external_dispensation_report_and_registration
+    (m : ExternalMarriageDispensationRecordCase) (h : DispensationRecordByCanon1081 m)
+    (actor : m.actorIsPastorOrPriestOrDeaconDescribedInCanon1079p2)
+    (grant : m.externalForumDispensationActuallyGrantedByActor) :
+    m.owesImmediateNotificationToLocalOrdinaryOfDispensation ∧
+      m.dispensationMustBeEnteredInMarriageRegister := h ⟨actor, grant⟩
 
-theorem canon1082_internal_forum_occult_dispensation_uses_secret_register
-    (m : MarriagePreparation) (h : InternalForumDispensationRecordByCanon1082 m)
-    (internal : m.internalForumOccultDispensation) : m.internalDispensationEnteredInSecretCurialRegister := h internal
+theorem canon1082_nonsacramental_internal_dispensation_requires_secret_register
+    (m : InternalMarriageDispensationRecordCase) (h : InternalForumDispensationRecordByCanon1082 m)
+    (dispensation : m.dispensationActuallyGrantedFromOccultImpediment)
+    (forum : m.forumIsNonsacramentalInternalForum)
+    (noRescript : Not m.penitentiaryRescriptProvidesOtherwise) :
+    m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive ∧
+      (m.formerlyOccultImpedimentLaterBecomesPublic →
+        Not m.furtherExternalForumDispensationNeededForThatSameImpediment) :=
+  h ⟨dispensation, forum, noRescript⟩
 
 theorem canon1083p1_minimum_age_thresholds_are_separate_by_sex
-    (m : MarriagePreparation) (h : MarriageAgeByCanon1083p1 m) :
-    m.malePartyAge >= 16 /\ m.femalePartyAge >= 14 := h
+    (m : MarriageAgeRuleCase) (h : MarriageAgeByCanon1083p1 m)
+    (allowed : m.ageRuleAllowsValidContracting)
+    (noDispensation : Not m.lawfulApplicableDispensationFromAgeImpediment) :
+    MarriageAgeThresholdMetByCanon1083p1 m := (h allowed).elim id (fun dispensation => False.elim (noDispensation dispensation))
 
 theorem canon1083p2_conference_higher_age_is_a_liceity_rule
-    (m : MarriagePreparation) (h : HigherMarriageAgeByCanon1083p2 m)
-    (higher : m.conferenceSetsHigherLicitnessMarriageAge) : m.partiesMeetHigherConferenceAge := h higher
+    (m : ConferenceMarriageAgeRuleCase) (h : HigherMarriageAgeByCanon1083p2 m) :
+    (m.conferenceMayEstablishHigherAgeForLicitCelebration ↔ m.authorityIsCompetentEpiscopalConference) ∧
+      (m.applicableHigherAgeEstablishedByConference ∧ m.ageRuleAllowsLicitCelebration →
+        m.partiesMeetApplicableHigherAge ∨ m.lawfulExceptionToHigherAgeRuleApplies) := h
 
 theorem canon1091p1_direct_blood_kinship_uses_validated_genealogy
     (k : MarriageKinshipAssessment) (h : DirectConsanguinityByCanon1091p1 k) :
@@ -1519,113 +1902,105 @@ theorem canon1063maini4_pastoral_care_supports_spousal_fidelity_and_family_life
     (m : MarriagePreparation) (h : SpousalPastoralSupportByCanon1063maini4 m) :
     m.postmaritalSupportForSpouses := h
 
-theorem canon1064_ordinary_organizes_assistance_and_consults_expertise_when_useful
-    (m : MarriagePreparation) (h : OrganizedMarriageAssistanceByCanon1064 m) :
-    m.localOrdinaryOrganizesMarriageAssistance /\ m.expertsConsultedWhenUseful := h
+theorem canon1064_ordinary_owes_due_organization_and_opportune_expert_hearing
+    (m : MarriageAssistanceOrganizationCase) (h : OrganizedMarriageAssistanceByCanon1064 m)
+    (scope : m.actorIsLocalOrdinary ∧ m.actorResponsibleForTheSameCanon1063Assistance m.assistance) :
+    m.owesCareForDueOrganization m.assistance ∧
+      (m.consultationSeemsOpportune m.assistance → m.owesHearingExperiencedAndExpertMen m.assistance ∧
+        m.owesHearingExperiencedAndExpertWomen m.assistance) := h scope
 
-theorem canon1065p1_confirmation_precedes_marriage_when_possible_without_grave_inconvenience
-    (m : MarriagePreparation) (h : ConfirmationBeforeMarriageByCanon1065p1 m)
-    (unconfirmed : m.catholicPartyHasNotReceivedConfirmation) :
-    m.confirmationReceivedBeforeMarriage \/ Not m.confirmationPossibleWithoutGraveInconvenience := h unconfirmed
+theorem canon1065p1_owes_confirmation_before_admission_if_possible
+    (m : ConfirmationBeforeMarriageCase) (h : ConfirmationBeforeMarriageByCanon1065p1 m)
+    (unconfirmed : m.catholicPartyHasNotReceivedConfirmation)
+    (possible : m.confirmationPossibleWithoutGraveInconvenience) :
+    m.owesReceiptOfConfirmationBeforeAdmissionToMarriage := h ⟨unconfirmed, possible⟩
 
 theorem canon1065p2_penitential_and_eucharistic_preparation_is_commended
-    (m : MarriagePreparation) (h : MarriagePreparationSacramentsByCanon1065p2 m) :
-    m.penitentialAndEucharisticPreparationRecommended := h
+    (m : MarriageSacramentsRecommendationCase) (h : MarriagePreparationSacramentsByCanon1065p2 m) :
+    m.earnestRecommendationToApproachPenance ∧ m.earnestRecommendationToApproachMostHolyEucharist ∧
+      m.recommendationDirectedToFruitfulReceptionOfMarriageSacrament := h
 
-theorem canon1066_investigation_establishes_no_known_obstacle_before_celebration
-    (m : MarriagePreparation) (h : PreMarriageInvestigationByCanon1066 m) :
-    m.investigationFindsNoKnownObstacle := h
+theorem canon1066_proceeding_requires_established_validity_and_liceity_clearance
+    (m : PreMarriageInvestigationCase) (h : PreMarriageInvestigationByCanon1066 m)
+    (proceed : m.mayProceedUnderCanon1066) :
+    m.noObstacleToValidCelebrationEstablishedBeforeCelebration ∧
+      m.noObstacleToLicitCelebrationEstablishedBeforeCelebration := h proceed
 
 theorem canon1067_conference_sets_marriage_investigation_procedure
-    (m : MarriagePreparation) (h : InvestigationProcedureByCanon1067 m) :
-    m.investigationUsesConferenceProcedure := h
+    (m : MarriageInvestigationProcedureCase) (h : InvestigationProcedureByCanon1067 m)
+    (applicable : m.normsIssuedByCompetentEpiscopalConferenceApplyToThisInvestigation)
+    (observed : m.applicableInvestigationNormsDiligentlyObserved) :
+    m.pastorMayProceedToAssistUnderCanon1067 := h.2.2 ⟨applicable, observed⟩
 
 theorem canon1068_death_danger_uses_party_affirmation_when_other_proof_absent
-    (m : MarriagePreparation) (h : DeathDangerMarriageProofByCanon1068 m)
-    (conditions : m.deathDanger /\ m.otherProofUnavailable /\ Not m.contraryIndicationExists) :
-    m.partiesAffirmBaptismAndNoImpediment := h conditions
+    (m : DeathDangerMarriageProofCase) (h : DeathDangerMarriageProofByCanon1068 m)
+    (qualified : QualifiedMarriageAffirmationByCanon1068 m) :
+    m.affirmationSufficesAsEvidenceUnderCanon1068 := h qualified
 
-theorem canon1069_known_impediment_is_reported_before_marriage
-    (m : MarriagePreparation) (h : ImpedimentReportingByCanon1069 m)
-    (known : m.faithfulKnowsImpediment) : m.faithfulReportsImpedimentBeforeMarriage := h known
+theorem canon1069_faithful_owes_known_impediment_disclosure
+    (m : MarriageImpedimentReportingCase) (h : ImpedimentReportingByCanon1069 m)
+    (faithful : m.actorIsFaithful) (known : m.actorKnowsImpedimentToThisMarriage) :
+    m.owesDisclosureBeforeCelebration ∧
+      (∀ recipient, m.disclosureToRecipientSatisfiesRecipientCondition recipient ↔
+        EligibleDisclosureRecipientByCanon1069 recipient) := h ⟨faithful, known⟩
 
-theorem canon1070_investigation_is_authentically_reported_to_assisting_pastor
-    (m : MarriagePreparation) (h : InvestigationNoticeByCanon1070 m)
-    (otherInvestigator : m.investigatorIsNotAssistingPastor) :
-    m.authenticInvestigationNoticeSentToPastor := h otherInvestigator
+theorem canon1070_investigator_owes_prompt_authentic_result_notice
+    (m : MarriageInvestigationNoticeCase) (h : InvestigationNoticeByCanon1070 m)
+    (otherInvestigator : m.investigationsCompletedByOtherThanAssistingPastor) :
+    m.owesNoticeToSameAssistingPastor ∧ m.owesNoticeConveyingInvestigationResults ∧
+      m.owesNoticeThroughAuthenticDocument ∧ m.owesNoticeAsSoonAsPossible := h otherInvestigator
 
 theorem canon1071_restricted_marriage_cases_require_ordinary_license_or_necessity
-    (m : MarriagePreparation) (h : MarriageAssistanceLicenseByCanon1071 m)
-    (restricted : m.partiesAreVagrants \/ m.civilLawBarsOrDoesNotRecognizeMarriage \/
-      m.naturalObligationsToPriorPartnerOrChildren \/ m.partyNotoriouslyAbandonedCatholicFaith \/
-      m.partyBoundByCensure \/ (m.minorChildOfFamily /\ m.parentsUnawareOrReasonablyOpposed) \/
-      m.marriageByProxy) : m.ordinaryLicenseForAssistance \/ m.necessityForAssistance := h restricted
+    (m : RestrictedMarriageAssistanceCase) (h : MarriageAssistanceLicenseByCanon1071 m)
+    (restricted : RestrictedMarriageCaseByCanon1071 m) (licit : m.assistanceLicitUnderCanon1071) :
+    AssistanceLicenseConditionByCanon1071 m := h ⟨restricted, licit⟩
 
 theorem canon1071p1i1_vagrant_marriage_requires_license_or_necessity
-    (m : MarriagePreparation) (h : VagrantMarriageByCanon1071p1i1 m)
-    (vagrant : m.partiesAreVagrants) : m.ordinaryLicenseForAssistance \/ m.necessityForAssistance := h vagrant
+    (m : RestrictedMarriageAssistanceCase) (h : VagrantMarriageByCanon1071p1i1 m)
+    (restricted : m.partiesAreVagrants) (licit : m.assistanceLicitUnderCanon1071) :
+    AssistanceLicenseConditionByCanon1071 m := h ⟨restricted, licit⟩
 
 theorem canon1071p1i2_civilly_unrecognized_marriage_requires_license_or_necessity
-    (m : MarriagePreparation) (h : CivillyBarredMarriageByCanon1071p1i2 m)
-    (barred : m.civilLawBarsOrDoesNotRecognizeMarriage) : m.ordinaryLicenseForAssistance \/ m.necessityForAssistance := h barred
+    (m : RestrictedMarriageAssistanceCase) (h : CivillyBarredMarriageByCanon1071p1i2 m)
+    (restricted : m.civilLawBarsOrDoesNotRecognizeMarriage) (licit : m.assistanceLicitUnderCanon1071) :
+    AssistanceLicenseConditionByCanon1071 m := h ⟨restricted, licit⟩
 
 theorem canon1071p1i3_prior_natural_obligations_require_license_or_necessity
-    (m : MarriagePreparation) (h : PriorNaturalObligationsByCanon1071p1i3 m)
-    (prior : m.naturalObligationsToPriorPartnerOrChildren) : m.ordinaryLicenseForAssistance \/ m.necessityForAssistance := h prior
+    (m : RestrictedMarriageAssistanceCase) (h : PriorNaturalObligationsByCanon1071p1i3 m)
+    (restricted : m.naturalObligationsToPriorPartnerOrChildren) (licit : m.assistanceLicitUnderCanon1071) :
+    AssistanceLicenseConditionByCanon1071 m := h ⟨restricted, licit⟩
 
 theorem canon1071p1i4_public_apostate_marriage_requires_license_or_necessity
-    (m : MarriagePreparation) (h : PublicApostateMarriageByCanon1071p1i4 m)
-    (apostate : m.partyNotoriouslyAbandonedCatholicFaith) : m.ordinaryLicenseForAssistance \/ m.necessityForAssistance := h apostate
+    (m : RestrictedMarriageAssistanceCase) (h : PublicApostateMarriageByCanon1071p1i4 m)
+    (restricted : m.partyNotoriouslyAbandonedCatholicFaith) (licit : m.assistanceLicitUnderCanon1071) :
+    AssistanceLicenseConditionByCanon1071 m := h ⟨restricted, licit⟩
 
 theorem canon1071p1i5_censured_party_marriage_requires_license_or_necessity
-    (m : MarriagePreparation) (h : CensuredPartyMarriageByCanon1071p1i5 m)
-    (censured : m.partyBoundByCensure) : m.ordinaryLicenseForAssistance \/ m.necessityForAssistance := h censured
+    (m : RestrictedMarriageAssistanceCase) (h : CensuredPartyMarriageByCanon1071p1i5 m)
+    (restricted : m.partyBoundByCensure) (licit : m.assistanceLicitUnderCanon1071) :
+    AssistanceLicenseConditionByCanon1071 m := h ⟨restricted, licit⟩
 
 theorem canon1071p1i6_minor_marriage_requires_license_or_necessity
-    (m : MarriagePreparation) (h : MinorMarriageByCanon1071p1i6 m)
-    (condition : m.minorChildOfFamily /\ m.parentsUnawareOrReasonablyOpposed) :
-    m.ordinaryLicenseForAssistance \/ m.necessityForAssistance := h condition
+    (m : RestrictedMarriageAssistanceCase) (h : MinorMarriageByCanon1071p1i6 m)
+    (restricted : m.minorChildOfFamily ∧ m.parentsUnawareOrReasonablyOpposed) (licit : m.assistanceLicitUnderCanon1071) :
+    AssistanceLicenseConditionByCanon1071 m := h ⟨restricted, licit⟩
 
-theorem canon1071p1i7_proxy_marriage_observes_proxy_form_and_assistance_license
-    (m : MarriagePreparation) (h : ProxyMarriageByCanon1071p1i7 m)
-    (proxy : m.marriageByProxy) :
-    m.proxyRequirementsOfCanon1105Met /\ (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance) := h proxy
+theorem canon1071p1i7_proxy_marriage_assistance_needs_license_or_necessity
+    (m : RestrictedMarriageAssistanceCase) (h : ProxyMarriageByCanon1071p1i7 m)
+    (restricted : m.marriageByProxyDescribedByCanon1105) (licit : m.assistanceLicitUnderCanon1071) :
+    AssistanceLicenseConditionByCanon1071 m := h ⟨restricted, licit⟩
 
-theorem canon1071p2_public_apostate_marriage_requires_ordinary_license_and_c1125_norms
-    (m : MarriagePreparation) (h : MarriageOfApostateLicenseByCanon1071p2 m)
-    (apostate : m.partyNotoriouslyAbandonedCatholicFaith) :
-    m.ordinaryPermitsMarriageOfPublicApostate /\ m.normsOfCanon1125Observed := h apostate
+theorem canon1071p2_apostate_marriage_license_requires_adapted_canon1125_norms
+    (m : RestrictedMarriageAssistanceCase) (h : MarriageOfApostateLicenseByCanon1071p2 m)
+    (apostate : m.partyNotoriouslyAbandonedCatholicFaith)
+    (license : m.localOrdinaryGrantedLicenseForThisAssistance) :
+    m.applicableCanon1125NormsObservedWithNecessaryAdaptations := h ⟨apostate, license⟩
 
-theorem canon1072_pastors_discourage_marriage_before_customary_local_age
-    (m : MarriagePreparation) (h : PrematureMarriagePastoralCounselByCanon1072 m)
-    (young : m.partyUnderUsualLocalMarriageAge) : m.pastorDiscouragesPrematureMarriage := h young
-
-structure ParticularMarriageProhibition where
-  ordinaryImposesProhibition : Prop
-  partyIsOrdinarySubject : Prop
-  partyActuallyResidesInOrdinaryTerritory : Prop
-
-def ProhibitionScopeByCanon1073 (p : ParticularMarriageProhibition) : Prop :=
-  p.ordinaryImposesProhibition ->
-    (p.partyIsOrdinarySubject \/ p.partyActuallyResidesInOrdinaryTerritory)
-
-theorem canon1073_prohibition_scope_is_subject_or_actual_resident
-    (p : ParticularMarriageProhibition) (h : ProhibitionScopeByCanon1073 p)
-    (imposed : p.ordinaryImposesProhibition) :
-    p.partyIsOrdinarySubject \/ p.partyActuallyResidesInOrdinaryTerritory := h imposed
-
-theorem canon1073_no_prohibition_over_unrelated_nonresident
-    (p : ParticularMarriageProhibition) (h : ProhibitionScopeByCanon1073 p)
-    (unrelated : Not p.partyIsOrdinarySubject)
-    (nonresident : Not p.partyActuallyResidesInOrdinaryTerritory) :
-    Not p.ordinaryImposesProhibition := by
-  intro imposed
-  exact (h imposed).elim unrelated nonresident
-
-example (p : ParticularMarriageProhibition) (h : ProhibitionScopeByCanon1073 p)
-    (unrelated : Not p.partyIsOrdinarySubject)
-    (nonresident : Not p.partyActuallyResidesInOrdinaryTerritory) :
-    Not p.ordinaryImposesProhibition := canon1073_no_prohibition_over_unrelated_nonresident p h unrelated nonresident
+theorem canon1072_pastors_owe_care_to_dissuade_underage_youth
+    (m : PrematureMarriagePastoralCounselCase) (h : PrematureMarriagePastoralCounselByCanon1072 m)
+    (pastor : m.actorIsPastorOfSouls)
+    (young : m.youthBelowUsualMarriageAgeUnderAcceptedRegionalCustom) :
+    m.owesCareToDissuadeYouthFromCelebratingMarriage := h ⟨pastor, young⟩
 
 /-! Separation is modeled apart from validity, nullity, and dissolution. -/
 structure SeparationDiscipline where

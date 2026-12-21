@@ -1,0 +1,69 @@
+{
+  "primary_credit": 0,
+  "registration_status": "proposal only",
+  "stable_id": "CIC:1080:p2@archive-853b93dd0ad7",
+  "pinned_archive_witness": {
+    "status": "pinned_page_clause_reviewed",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "coordinate": "normalized_page_text",
+    "span": {
+      "start": 81285,
+      "end": 81501
+    },
+    "clause_text_sha256": "547cb7c4d987678f6cddc7ecabe2e88e45332c91729baa172ef7d8d8b9cddcfa",
+    "text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicum vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+  },
+  "proposed_correction": {
+    "id": "WEB-1080-P2",
+    "canon": "1080",
+    "provision": "p2",
+    "language": "latin",
+    "observed": "Sedem Apostolicum vel",
+    "editorial_reading": "Sedem Apostolicam vel",
+    "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "controlling_witness_location": "printed p.190 (PDF zero-based 220), official 22 September 1983 erratum printed p.324 (PDF zero-based 354)",
+    "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "status": "proposed_vatican_aas_ocr_original_and_official_erratum_composite_agent_collated_raw_html_preserved",
+    "review_limit": "Rendered original clause has Apostolicam, vel; official printed erratum removes comma and preserves Apostolicam; frozen archive Apostolicum vel differs. Preserve exact archived text and stable identity. Source-relative wording correction; no change of legal scope and no effective-date certification. Coordinator independent registration pending.",
+    "controlling_witness_latin_text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet.",
+    "controlling_witness_coordinates": {
+      "coordinate": "official_erratum_composite",
+      "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "clause_text_sha256": "814b318626e01a98c88aa1413aab9fdc39dac8846c6a9e3856bf74c64ef03248",
+      "replacement_from": "Apostolicam, vel",
+      "replacement_to": "Apostolicam vel",
+      "slices": [
+        {
+          "role": "original_clause",
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 220,
+          "page_text_sha256": "e40d47c3e3a3ba1387b09bf4ddb7588c4493c54e8e3ce5054e0291c923ee14a8",
+          "start": 1723,
+          "end": 1940,
+          "clause_text_sha256": "f8bc4517f1958e7113d2ef384574570b59e083ac12a4dc60c2c6b64a5079d94f",
+          "text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam, vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+        },
+        {
+          "role": "published_erratum",
+          "coordinate": "raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 354,
+          "page_text_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+          "start": 479,
+          "end": 527,
+          "clause_text_sha256": "9e92c9dcf8810d71a95b9624f3863ddeb0499c1c865eb5cf9c746f23eebffa25",
+          "text": "1080,   2             ))    Apostolicam   vel  »"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "exact_composite_verifies": true,
+    "wrong_erratum_coordinates_rejected": true,
+    "wrong_replacement_rejected": true,
+    "wrong_composition_rejected": true
+  }
+}

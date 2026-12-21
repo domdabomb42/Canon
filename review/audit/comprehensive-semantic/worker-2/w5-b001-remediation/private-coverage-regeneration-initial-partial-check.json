@@ -1,0 +1,404 @@
+{
+  "scope": "Private Book IV generator build() using current central read-only processed corpus/registries and baseline modules, private Matrimony and BookIVSubstantive modules, c1080 proposal injected only in memory. No derived files written to central. Structural evidence, not semantic certification.",
+  "central_head": "2cd116d71d7febc1c00102eab62af59fdc37ee1e",
+  "coverage": {
+    "complete_clause_witnesses": 740,
+    "partial_clause_witnesses": 1,
+    "source_linked_clause_models": 729,
+    "substantive_mapped_theorems": 754,
+    "coverage_rate": 0.9986504723346828,
+    "stage4_theorem_declarations": 1277,
+    "distinct_mapped_theorems": 1243
+  },
+  "assigned_matrimony_rows": 44,
+  "complete_rows": 43,
+  "matching_mapping_rows": 44,
+  "matching_frozen_sources": 44,
+  "c1080p2_raw_latin": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicum vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet.",
+  "c1080p2_controlling_latin": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet.",
+  "c1080p2_controlling_metadata": {
+    "coordinate": "official_erratum_composite",
+    "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "clause_text_sha256": "814b318626e01a98c88aa1413aab9fdc39dac8846c6a9e3856bf74c64ef03248",
+    "replacement_from": "Apostolicam, vel",
+    "replacement_to": "Apostolicam vel",
+    "slices": [
+      {
+        "role": "original_clause",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 220,
+        "page_text_sha256": "e40d47c3e3a3ba1387b09bf4ddb7588c4493c54e8e3ce5054e0291c923ee14a8",
+        "start": 1723,
+        "end": 1940,
+        "clause_text_sha256": "f8bc4517f1958e7113d2ef384574570b59e083ac12a4dc60c2c6b64a5079d94f",
+        "text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam, vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+      },
+      {
+        "role": "published_erratum",
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 354,
+        "page_text_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+        "start": 479,
+        "end": 527,
+        "clause_text_sha256": "9e92c9dcf8810d71a95b9624f3863ddeb0499c1c865eb5cf9c746f23eebffa25",
+        "text": "1080,   2             ))    Apostolicam   vel  »"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "stable_id": "CIC:1064:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "05556f7667376813e917f1c5cdbfeebaa16a663a8ed1ec2a5851e033819a1e69",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1065:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "a0498ecc95529dd251d0769b548f56d3add1a71b7067a754d85e2d33872e2117",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1065:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "ed1e0abb54f4c4c5fe2c8355b63627eb51354088c8c198eef77cd4e026116ef0",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1066:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "385144b6113c38513e2d7734c821ccd8d2fac765bd807d26317c7035252d0863",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1067:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "8628f65ecea1945b623cdc26fad7e30cac28ac970aa4594e2e6daf7855d22d64",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1068:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "6be6e2358d2f9fa373fcb62fe84eb2b59849ccceae72a1c845ed49bbeb0245bc",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1069:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "01d86762c7e373c525ea3e7d1ccdd64a29071a0c6f913e0b4094c9d87438ef2b",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1070:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "5366556a1441586b96de0c130848cd2e73f7eb34fc1af3c4fab7058c203dfb46",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "f2d228fdc5f2a221f7f8847fafe347e82f40a40542642de033055cd73fbce509",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p1i1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "01c9c56602a1661ca1ce7cb3c44362c3b7ca5bc33b1205cb2f9d71f9bbe2d52f",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p1i2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "b9734cb92db151242abe97f06c2fbd5c06566a91f8409d50047f4201aaf135ae",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p1i3@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "c3cfdf943388716af3098843469f79711a1859e2691acd50465f38a9252a404b",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p1i4@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "927a2f8dbea56a6eaea379d139318ca6b1ca68ef4c388b823ee0b1c04910e102",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p1i5@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "7f8e2877f2938eebbfd2fdf512c737089bb7c37464b1467ae7be036422446a6d",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p1i6@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "53b354371d7d9ac6be6502b32e1a7680d2537e787769152e98715aeb71a57e96",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "e3605b72531f5d028454e51d27f0f53f34f73d0a4a5dc281172f508a93e2d11b",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1071:p1i7@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "559709ae0268f3ae38749bf305181f9db99a121cc50fb9684d47106f77427607",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1072:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "7a67527b8ed742e7f22260987fc3e2cbc6b401478d4a567d067ba44c1e5265b0",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1073:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "8be9a9227c068d75f8481af21cfc310862c35963607082e0d39a73abf52999a8",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "partial",
+      "blocker": "Mapped theorem only restates its supplied rule hypothesis; substantive derivation remains incomplete."
+    },
+    {
+      "stable_id": "CIC:1074:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "ff07b23ad8d41661edd56b268643348bf0f09935f7e611c5333e68b68988504e",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1075:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "45c7fafcf0bac151b123db7bc957a0077e93efc377f9ea03be1aae58d9fd6e19",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1075:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "f7390e7c51524f1a783b42f0df91ca8b03a1b5dc5f1510e2f3dc15ae8b804278",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1076:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "e5ffc347a6e814506e3c43814049c22e299fe1b5714271d36130395b2da02b8e",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1077:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "54f42d0f3be97227026c44cfa2ce77fa96693e42a02ff4ee44f8cb127e9f5754",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1077:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "d9271be85cd7b8777d42fe465880368faf70d54340b01b25975b1b309eac6125",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1078:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "2cf419de774eb74c3a137c564059bd397a80f4a474b4f42550dcbdc44dcd85f8",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1078:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "aae841b88af7be032fc086d2f16113207684a576968c4cb62c12673aa824ad15",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1078:p2i1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "68e3255db359f8252b3d0ce387d0acc2132a2cdc660251d3c762c9dd66ca8380",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1078:p2i2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "8a56bcf6df6569b99076004b767d96b67c9b510e3b581e185cb1868faa6b9c67",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1078:p3@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "3f7feaca747ffcd2c98253305c35c4c85e4dfe1a61e70d21ff0201be39776f14",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1079:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "c67d6648d8187d44e36289046a2170c9417e21a8b6517baafe6fad5f9a804ef4",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1079:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "d3fc30204805eb91703190216abf3e80c8aef0989472cec60c09c116fd79a64a",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1079:p3@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "d39d168c9c4f8383b928346854002f7fa1b2dcd00ba7cdee7f5b355c7ef12e59",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1079:p4@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "81a1a9b3f4bfb9fd41cfd19de139ca894e6c6897ace4bc25ead1bc9ffa724036",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1080:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "3cddb6a7340bd1a3cc08387a9725f3923d8365ab5de489837fe7b1056dc6ff3f",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1080:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "547cb7c4d987678f6cddc7ecabe2e88e45332c91729baa172ef7d8d8b9cddcfa",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1081:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "bf5817e54b4db4a890135964acabcae9cf0e01cf243112862e2b8de3b9719465",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1082:main@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "4e612fe40f30219285799ea75e4280a55e83d5e83861fc3311480201b00393ce",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1083:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "eb7b4b124cf266ea0be19512b1a5eea45545827a426593cded61b73aaa3eee29",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1083:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "aa053eccca65d6c6a36873a761eff20e44c8f7558f1834d7f4e7c74d2906e27f",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1084:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "f97c724971db78e6faed922f8ef13c9558b5c04dd3244ef656da1b7ee8eb6676",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1084:p2@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "522a2e5add29d11ed8c5d43e99df0ad4bde0b91437a2bc074cb12a11f5f95312",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1084:p3@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "7144b8db3017dcaef02c8ceec343050c8154ae14c0ceaefb96ee0c4b20387ce2",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    },
+    {
+      "stable_id": "CIC:1085:p1@archive-853b93dd0ad7",
+      "mapping_names_match": true,
+      "exact_source_hash": "c950e909a33baf8c6a8af99763a684f4f31eeab97d71d56cd655f8dde3835978",
+      "frozen_latin_source_hash_match": true,
+      "mathematical_formalization": "complete",
+      "blocker": null
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "worker": 2,
+  "reviewed_worker": 5,
+  "batch": 1,
+  "primary_credit": 0,
+  "reviewed_commit": "c8ed2c0e1e18bcecf7d00f80d6c6a606705d6ee6",
+  "source_proposals": [
+    {
+      "stable_id": "CIC:639:p4@archive-be259afe3e25",
+      "raw_archive": {
+        "status": "pinned_page_clause_reviewed",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 186874,
+          "end": 186989
+        },
+        "clause_text_sha256": "3d446b4cb1fac4e46bfa9e1a3c77a32b1a53849096127d1015f0cb768a4d3fc5",
+        "text": "Firmum tamen esto, contra eum, in cuius rem aliquid ex inito contractu versum est, semper posse actionem instituti."
+      },
+      "source_disposition": "proposed electronic witness lexical correction WEB-639-P4, controlling AAS preserves incidental printed contra.eum",
+      "aas_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 147,
+        "printed_page": 117,
+        "coordinate": "normalize_fragment(pymupdf.get_text())",
+        "start": 1302,
+        "end": 1416,
+        "page_sha256": "25bdc5524849b70ae2044a52dca7f5074ea317db24e0e9828a8915b583bbc0c5",
+        "slice_sha256": "d6d90b42fa2b658d5e24df7315db9186650442b612bc1ea64056d17a3f750a34",
+        "text": "Firmum tamen esto, contra.eum, in cuius rem aliquid ex inito contractu versum est, semper posse actionem institui."
+      },
+      "scope": "Rendered p117 confirms institui, passive infinitive, action may be brought against beneficiary. Archive instituti produced misleading institute-claimant reading; EN confirms generic action. No new stable identity. W1-owned ConsecratedLife repair."
+    },
+    {
+      "stable_id": "CIC:1064:main@archive-853b93dd0ad7",
+      "raw_archive": {
+        "status": "pinned_page_clause_reviewed",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 76096,
+          "end": 76253
+        },
+        "clause_text_sha256": "05556f7667376813e917f1c5cdbfeebaa16a663a8ed1ec2a5851e033819a1e69",
+        "text": "Ordinarii loci est curare ut debite ordinetur eadem assistentia, auditis etiam, si opportunum vide atur, viris et mulieribus experientia et peritia probatis."
+      },
+      "source_disposition": "proposed WEB-1064-MAIN whitespace/transcription defect",
+      "aas_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 218,
+        "printed_page": 188,
+        "coordinate": "normalize_fragment(pymupdf.get_text())",
+        "start": 390,
+        "end": 546,
+        "page_sha256": "262f634e4061519766a9a093657c97c5826e054401e857c39fede840287fd890",
+        "slice_sha256": "36fa737422e7a31295eab28b6d3385c0903ed55e2903d46206590ba00b414d6b",
+        "text": "Ordinarii loci est curare ut debite ordinetur eadem assistentia, auditis etiam, si opportunum videatur, viris et mulieribus experientia et peritia probatis."
+      },
+      "scope": "AAS videatur, electronic witness vide atur; no semantic legal change."
+    },
+    {
+      "stable_id": "CIC:1071:p1i6@archive-853b93dd0ad7",
+      "raw_archive": {
+        "status": "pinned_page_clause_reviewed_span_alignment_defect",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 77940,
+          "end": 78081
+        },
+        "clause_text_sha256": "53b354371d7d9ac6be6502b32e1a7680d2537e787769152e98715aeb71a57e96",
+        "text": "matrimonio filii familias minoris, insciis aut rationabiliter invitis parentibus; 7 matrimonio per procuratorem ineundo, de quo in can. 1105."
+      },
+      "source_disposition": "proposed narrow Latin span within immutable identity; item 7 remains independently assigned",
+      "narrow_pinned_latin": {
+        "start": 77940,
+        "end": 78021,
+        "slice_sha256": "ee1668fca3c50d587ebe4323fa0b1bb0290ca8d77527fbd32be9a350beb3cadf",
+        "text": "matrimonio filii familias minoris, insciis aut rationabiliter invitis parentibus;"
+      },
+      "aas_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 219,
+        "printed_page": 189,
+        "coordinate": "normalize_fragment(pymupdf.get_text())",
+        "start": 107,
+        "end": 188,
+        "page_sha256": "a5a01015d14eb26fdfe583662d293cbdad7e291a9355c3610e174f672faa6a53",
+        "slice_sha256": "ee1668fca3c50d587ebe4323fa0b1bb0290ca8d77527fbd32be9a350beb3cadf",
+        "text": "matrimonio filii familias minoris, insciis aut rationabiliter invitis parentibus;"
+      },
+      "english_archive": {
+        "status": "pinned_page_clause_reviewed_item6_only_latin_span_misaligned",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 29215,
+          "end": 29294
+        },
+        "clause_text_sha256": "f5482d04110b18c576c75047c97c34cf3d751b93dc198a38b668f03f6ef4154e",
+        "text": "a marriage of a minor child when the parents are unaware or reasonably opposed;"
+      },
+      "scope": "Original source item i6 ends after parentibus semicolon; raw archive frozen span erroneously includes full i7. Correct coverage row and preserve immutable identity. Item 7 separately collated."
+    },
+    {
+      "stable_id": "CIC:1071:p1i7@archive-853b93dd0ad7",
+      "raw_archive": {
+        "status": "pinned_page_clause_reviewed_recovered_split",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 78024,
+          "end": 78081
+        },
+        "clause_text_sha256": "559709ae0268f3ae38749bf305181f9db99a121cc50fb9684d47106f77427607",
+        "text": "matrimonio per procuratorem ineundo, de quo in can. 1105.",
+        "source_split_recovery": {
+          "method": "exact_clause_substring_recovered_from_pinned_parent_latin_text",
+          "recovered_text_sha256": "559709ae0268f3ae38749bf305181f9db99a121cc50fb9684d47106f77427607",
+          "worker5_clause_alignment_review": "The recovered Latin phrase corresponds to the pinned English proxy-marriage item and canon 1105 reference; inventory metadata remains unchanged."
+        }
+      },
+      "source_disposition": "recovered item 7 exact source context; update legal alignment review with own primary owner",
+      "aas_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 219,
+        "printed_page": 189,
+        "coordinate": "normalize_fragment(pymupdf.get_text())",
+        "start": 192,
+        "end": 249,
+        "page_sha256": "a5a01015d14eb26fdfe583662d293cbdad7e291a9355c3610e174f672faa6a53",
+        "slice_sha256": "559709ae0268f3ae38749bf305181f9db99a121cc50fb9684d47106f77427607",
+        "text": "matrimonio per procuratorem ineundo, de quo in can. 1105."
+      },
+      "scope": "AAS and pinned recovered Latin clause match exact item 7. Do not count another primary provision or duplicate i6."
+    },
+    {
+      "stable_id": "CIC:1080:p2@archive-853b93dd0ad7",
+      "raw_archive": {
+        "status": "pinned_page_clause_reviewed",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 81285,
+          "end": 81501
+        },
+        "clause_text_sha256": "547cb7c4d987678f6cddc7ecabe2e88e45332c91729baa172ef7d8d8b9cddcfa",
+        "text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicum vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+      },
+      "source_disposition": "proposed composite original plus official erratum WEB-1080-P2",
+      "aas_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 220,
+        "printed_page": 190,
+        "coordinate": "normalize_fragment(pymupdf.get_text())",
+        "start": 1723,
+        "end": 1940,
+        "page_sha256": "e40d47c3e3a3ba1387b09bf4ddb7588c4493c54e8e3ce5054e0291c923ee14a8",
+        "slice_sha256": "f8bc4517f1958e7113d2ef384574570b59e083ac12a4dc60c2c6b64a5079d94f",
+        "text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam, vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+      },
+      "scope": "Official 22 September 1983 erratum printed p324 directed Apostolicam vel (no comma), frozen archive still Apostolicum vel. Preserve raw archive and exact source slices separately. Gender correction no change to legal scope.",
+      "official_erratum_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 354,
+        "printed_page": 324,
+        "coordinate": "raw sorted pymupdf.get_text(sort=True)",
+        "start": 479,
+        "end": 527,
+        "page_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+        "slice_sha256": "9e92c9dcf8810d71a95b9624f3863ddeb0499c1c865eb5cf9c746f23eebffa25",
+        "text": "1080,   2             ))    Apostolicam   vel  »"
+      },
+      "composed_original_with_erratum": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet.",
+      "composed_sha256": "814b318626e01a98c88aa1413aab9fdc39dac8846c6a9e3856bf74c64ef03248"
+    },
+    {
+      "stable_id": "CIC:1084:p2@archive-853b93dd0ad7",
+      "raw_archive": {
+        "status": "pinned_page_clause_reviewed",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 82496,
+          "end": 82641
+        },
+        "clause_text_sha256": "522a2e5add29d11ed8c5d43e99df0ad4bde0b91437a2bc074cb12a11f5f95312",
+        "text": "Si impedimentum impotentiae dubium sit, sive dubio iuris sive dubio facti, matrimonium non est impediendum nec, stante dubio, nullum declarandum."
+      },
+      "source_disposition": "official erratum AAS-1983-ERRATUM-1084-P2 historical evidence only",
+      "aas_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 221,
+        "printed_page": 191,
+        "coordinate": "normalize_fragment(pymupdf.get_text())",
+        "start": 435,
+        "end": 580,
+        "page_sha256": "7bdce11503c0c9ccd47e55e822b7d55b31a4b7af4bcbbb5ba2df5dc13ef284d9",
+        "slice_sha256": "00bbb7a48cbff5687e17f545b1f9e4e4a0561c04bdca01ab6f0d722b8ad6a5ec",
+        "text": "Si impedimentum impotentiae dubium sit, sive dubio iuris sive dubio facti, matrimonium non est impediendum, nec stante dubio, nullum declarandum."
+      },
+      "scope": "Official erratum impediendum nec, stante dubio, matches pinned archive, no direct replacement or asserted text repair.",
+      "official_erratum_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 354,
+        "printed_page": 324,
+        "coordinate": "raw sorted pymupdf.get_text(sort=True)",
+        "start": 533,
+        "end": 585,
+        "page_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+        "slice_sha256": "e2c5db75f4f29cb2e5dd465eeb6009f650f67f2d07d352a87767457e809f363d",
+        "text": "1084,   2        »    impediendum nec, stante dubio,"
+      },
+      "composed_original_with_erratum": "Si impedimentum impotentiae dubium sit, sive dubio iuris sive dubio facti, matrimonium non est impediendum nec, stante dubio, nullum declarandum.",
+      "composed_sha256": "522a2e5add29d11ed8c5d43e99df0ad4bde0b91437a2bc074cb12a11f5f95312"
+    },
+    {
+      "stable_id": "CIC:1083:p1@archive-853b93dd0ad7",
+      "raw_archive": {
+        "status": "pinned_page_clause_reviewed",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 82079,
+          "end": 82209
+        },
+        "clause_text_sha256": "eb7b4b124cf266ea0be19512b1a5eea45545827a426593cded61b73aaa3eee29",
+        "text": "Vir ante decimum sextum aetatis annum completum, mulier ante decimum quartum item completum, matrimonium valide inire non possunt."
+      },
+      "source_disposition": "printed validum vs electronic valide provenance variant; semantic equivalent, authority/version review required",
+      "aas_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_index": 221,
+        "printed_page": 191,
+        "coordinate": "normalize_fragment(pymupdf.get_text())",
+        "start": 17,
+        "end": 148,
+        "page_sha256": "7bdce11503c0c9ccd47e55e822b7d55b31a4b7af4bcbbb5ba2df5dc13ef284d9",
+        "slice_sha256": "ba15a41b2c6c633c5af9ba759639db8e03e4810f2fbec71cd9391d36c5ea9354",
+        "text": "Vir ante decimum sextum aetatis annum completum, mulier ante decimum quartum item completum, matrimonium validum inire non possunt."
+      },
+      "scope": "Printed validum modifies matrimonium; archive valide modifies inire. Both restrict ability to validly enter marriage. No known official erratum for this item. Preserve both."
+    },
+    {
+      "stable_id": "CIC:1068:main@archive-853b93dd0ad7",
+      "raw_archive_english": {
+        "status": "pinned_page_raw_text_reviewed_transcription_defect",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "span": {
+          "start": 28103,
+          "end": 28357
+        },
+        "clause_text_sha256": "354300f17c5bbd6b3512f8a2e708bae090c3b7a4fb1391be4ab2aad92e3b09d2",
+        "text": "In danger of death and if other proofs cannot be obtained, the aYrmation of the contracting parties, even sworn if the case warrants it, that they are baptized and are prevented by no impediment is sufficient unless there are indications to the contrary."
+      },
+      "source_disposition": "alternate professional English witness available; preserve raw Vatican aYrmation and exact prior amendment history",
+      "alternate_english_witness": {
+        "url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "pdf_page_index": 214,
+        "printed_page": 215,
+        "coordinate": "whitespace collapsed pymupdf.get_text(sort=True)",
+        "start": 2254,
+        "end": 2467,
+        "page_sha256": "ee42f946bf515b8f9f48ed7a76cc6b3b309c0cb6bd0abe44d5c9cb3ca70631a5",
+        "slice_sha256": "c535d68917ea3d0ded2320471e6d3c510bb170e56b961f1f044a6308cba3349f",
+        "text": "In danger of death, if other proofs are not available, it suffices, unless there are contrary indications, to have the assertion of the parties, sworn if need be, that they are baptised and free of any impediment."
+      },
+      "scope": "Alternate professional witness says assertion of the parties. This corroborates Latin sufficiency meaning but does not establish intended wording of corrupted electronic Vatican translation."
+    }
+  ]
+}

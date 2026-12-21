@@ -2579,126 +2579,111 @@ theorem canon1063maini4_missing_spousal_support_blocks_pastoral_care
     Not (SpousalPastoralSupportByCanon1063maini4 m) := missing
 
 theorem canon1064_missing_ordinary_assistance_blocks_marriage_care
-    (m : MarriagePreparation)
-    (missing : Not m.localOrdinaryOrganizesMarriageAssistance) :
-    Not (OrganizedMarriageAssistanceByCanon1064 m) := by
-  intro h
-  exact missing h.1
+    (m : MarriageAssistanceOrganizationCase)
+    (scope : m.actorIsLocalOrdinary ∧ m.actorResponsibleForTheSameCanon1063Assistance m.assistance)
+    (missing : Not (m.owesCareForDueOrganization m.assistance)) :
+    Not (OrganizedMarriageAssistanceByCanon1064 m) :=
+  fun h => missing (h scope).1
 
-theorem canon1065p1_possible_confirmation_without_confirmation_fails
-    (m : MarriagePreparation)
+theorem canon1065p1_missing_prior_confirmation_duty_fails
+    (m : ConfirmationBeforeMarriageCase)
     (unconfirmed : m.catholicPartyHasNotReceivedConfirmation)
     (possible : m.confirmationPossibleWithoutGraveInconvenience)
-    (missing : Not m.confirmationReceivedBeforeMarriage) :
-    Not (ConfirmationBeforeMarriageByCanon1065p1 m) := by
-  intro h
-  rcases h unconfirmed with received | inconvenience
-  · exact missing received
-  · exact inconvenience possible
+    (missing : Not m.owesReceiptOfConfirmationBeforeAdmissionToMarriage) :
+    Not (ConfirmationBeforeMarriageByCanon1065p1 m) :=
+  fun h => missing (h ⟨unconfirmed, possible⟩)
 
 theorem canon1065p2_missing_penitential_eucharistic_preparation_blocks_rule
-    (m : MarriagePreparation)
-    (missing : Not m.penitentialAndEucharisticPreparationRecommended) :
-    Not (MarriagePreparationSacramentsByCanon1065p2 m) := missing
+    (m : MarriageSacramentsRecommendationCase)
+    (missing : Not m.earnestRecommendationToApproachPenance) :
+    Not (MarriagePreparationSacramentsByCanon1065p2 m) :=
+  fun h => missing h.1
 
-theorem canon1066_known_obstacle_blocks_pre_marriage_investigation
-    (m : MarriagePreparation)
-    (obstacle : Not m.investigationFindsNoKnownObstacle) :
-    Not (PreMarriageInvestigationByCanon1066 m) := obstacle
+theorem canon1066_missing_established_liceity_blocks_proceeding
+    (m : PreMarriageInvestigationCase)
+    (proceed : m.mayProceedUnderCanon1066)
+    (missing : Not m.noObstacleToLicitCelebrationEstablishedBeforeCelebration) :
+    Not (PreMarriageInvestigationByCanon1066 m) :=
+  fun h => missing (h proceed).2
 
 theorem canon1067_missing_conference_procedure_blocks_investigation
-    (m : MarriagePreparation)
-    (missing : Not m.investigationUsesConferenceProcedure) :
-    Not (InvestigationProcedureByCanon1067 m) := missing
+    (m : MarriageInvestigationProcedureCase)
+    (missing : Not m.conferenceOwesNormsOnExaminationOfFutureSpouses) :
+    Not (InvestigationProcedureByCanon1067 m) :=
+  fun h => missing h.1
 
-theorem canon1068_death_danger_without_party_affirmation_fails
-    (m : MarriagePreparation)
-    (danger : m.deathDanger)
-    (unavailable : m.otherProofUnavailable)
-    (noContrary : Not m.contraryIndicationExists)
-    (missing : Not m.partiesAffirmBaptismAndNoImpediment) :
-    Not (DeathDangerMarriageProofByCanon1068 m) := by
-  intro h
-  exact missing (h ⟨danger, unavailable, noContrary⟩)
+theorem canon1068_qualified_affirmation_without_sufficiency_fails
+    (m : DeathDangerMarriageProofCase)
+    (qualified : QualifiedMarriageAffirmationByCanon1068 m)
+    (missing : Not m.affirmationSufficesAsEvidenceUnderCanon1068) :
+    Not (DeathDangerMarriageProofByCanon1068 m) :=
+  fun h => missing (h qualified)
 
 theorem canon1069_known_impediment_without_report_fails
-    (m : MarriagePreparation)
-    (known : m.faithfulKnowsImpediment)
-    (missing : Not m.faithfulReportsImpedimentBeforeMarriage) :
-    Not (ImpedimentReportingByCanon1069 m) := by
-  intro h
-  exact missing (h known)
+    (m : MarriageImpedimentReportingCase)
+    (faithful : m.actorIsFaithful) (known : m.actorKnowsImpedimentToThisMarriage)
+    (missing : Not m.owesDisclosureBeforeCelebration) :
+    Not (ImpedimentReportingByCanon1069 m) :=
+  fun h => missing (h ⟨faithful, known⟩).1
 
 theorem canon1070_non_assisting_investigator_without_notice_fails
-    (m : MarriagePreparation)
-    (notAssistant : m.investigatorIsNotAssistingPastor)
-    (missing : Not m.authenticInvestigationNoticeSentToPastor) :
-    Not (InvestigationNoticeByCanon1070 m) := by
-  intro h
-  exact missing (h notAssistant)
+    (m : MarriageInvestigationNoticeCase)
+    (notAssistant : m.investigationsCompletedByOtherThanAssistingPastor)
+    (missing : Not m.owesNoticeConveyingInvestigationResults) :
+    Not (InvestigationNoticeByCanon1070 m) :=
+  fun h => missing (h notAssistant).2.1
 
 theorem canon1071p1_vagrant_marriage_without_license_or_necessity_fails
-    (m : MarriagePreparation)
-    (vagrant : m.partiesAreVagrants)
-    (notLicense : Not m.ordinaryLicenseForAssistance)
-    (notNecessity : Not m.necessityForAssistance) :
-    Not (VagrantMarriageByCanon1071p1i1 m) := by
-  intro h
-  rcases h vagrant with license | necessity
-  · exact notLicense license
-  · exact notNecessity necessity
+    (m : RestrictedMarriageAssistanceCase) (restricted : m.partiesAreVagrants)
+    (licit : m.assistanceLicitUnderCanon1071)
+    (notLicense : Not m.localOrdinaryGrantedLicenseForThisAssistance)
+    (notNecessity : Not m.necessityForThisAssistance) :
+    Not (VagrantMarriageByCanon1071p1i1 m) :=
+  fun h => (h ⟨restricted, licit⟩).elim notLicense notNecessity
 
 theorem canon1071p1_any_restricted_case_without_license_fails
-    (m : MarriagePreparation)
-    (restricted : m.partiesAreVagrants \/ m.civilLawBarsOrDoesNotRecognizeMarriage \/
-      m.naturalObligationsToPriorPartnerOrChildren \/ m.partyNotoriouslyAbandonedCatholicFaith \/
-      m.partyBoundByCensure \/ (m.minorChildOfFamily /\ m.parentsUnawareOrReasonablyOpposed) \/
-      m.marriageByProxy)
-    (notLicense : Not m.ordinaryLicenseForAssistance)
-    (notNecessity : Not m.necessityForAssistance) :
-    Not (MarriageAssistanceLicenseByCanon1071 m) := by
-  intro h
-  rcases h restricted with license | necessity
-  · exact notLicense license
-  · exact notNecessity necessity
+    (m : RestrictedMarriageAssistanceCase) (restricted : RestrictedMarriageCaseByCanon1071 m)
+    (licit : m.assistanceLicitUnderCanon1071)
+    (notLicense : Not m.localOrdinaryGrantedLicenseForThisAssistance)
+    (notNecessity : Not m.necessityForThisAssistance) :
+    Not (MarriageAssistanceLicenseByCanon1071 m) :=
+  fun h => (h ⟨restricted, licit⟩).elim notLicense notNecessity
 
 theorem canon1071p1_civilly_barred_marriage_without_route_fails
-    (m : MarriagePreparation)
-    (barred : m.civilLawBarsOrDoesNotRecognizeMarriage)
-    (notLicense : Not m.ordinaryLicenseForAssistance)
-    (notNecessity : Not m.necessityForAssistance) :
-    Not (CivillyBarredMarriageByCanon1071p1i2 m) := by
-  intro h
-  rcases h barred with license | necessity
-  · exact notLicense license
-  · exact notNecessity necessity
+    (m : RestrictedMarriageAssistanceCase) (restricted : m.civilLawBarsOrDoesNotRecognizeMarriage)
+    (licit : m.assistanceLicitUnderCanon1071)
+    (notLicense : Not m.localOrdinaryGrantedLicenseForThisAssistance)
+    (notNecessity : Not m.necessityForThisAssistance) :
+    Not (CivillyBarredMarriageByCanon1071p1i2 m) :=
+  fun h => (h ⟨restricted, licit⟩).elim notLicense notNecessity
 
 theorem canon1071p1_censured_party_without_route_fails
-    (m : MarriagePreparation)
-    (censured : m.partyBoundByCensure)
-    (notLicense : Not m.ordinaryLicenseForAssistance)
-    (notNecessity : Not m.necessityForAssistance) :
-    Not (CensuredPartyMarriageByCanon1071p1i5 m) := by
-  intro h
-  rcases h censured with license | necessity
-  · exact notLicense license
-  · exact notNecessity necessity
+    (m : RestrictedMarriageAssistanceCase) (restricted : m.partyBoundByCensure)
+    (licit : m.assistanceLicitUnderCanon1071)
+    (notLicense : Not m.localOrdinaryGrantedLicenseForThisAssistance)
+    (notNecessity : Not m.necessityForThisAssistance) :
+    Not (CensuredPartyMarriageByCanon1071p1i5 m) :=
+  fun h => (h ⟨restricted, licit⟩).elim notLicense notNecessity
 
-theorem canon1071p2_public_apostate_without_license_or_norms_fails
-    (m : MarriagePreparation)
-    (apostate : m.partyNotoriouslyAbandonedCatholicFaith)
-    (missingLicense : Not m.ordinaryPermitsMarriageOfPublicApostate) :
-    Not (MarriageOfApostateLicenseByCanon1071p2 m) := by
-  intro h
-  exact missingLicense (h apostate).1
+theorem canon1071p2_license_granted_without_adapted_canon1125_norms_fails
+    (m : RestrictedMarriageAssistanceCase) (apostate : m.partyNotoriouslyAbandonedCatholicFaith)
+    (license : m.localOrdinaryGrantedLicenseForThisAssistance)
+    (missing : Not m.applicableCanon1125NormsObservedWithNecessaryAdaptations) :
+    Not (MarriageOfApostateLicenseByCanon1071p2 m) :=
+  fun h => missing (h ⟨apostate, license⟩)
 
 theorem canon1072_premature_marriage_without_discouragement_fails
-    (m : MarriagePreparation)
-    (underAge : m.partyUnderUsualLocalMarriageAge)
-    (missing : Not m.pastorDiscouragesPrematureMarriage) :
-    Not (PrematureMarriagePastoralCounselByCanon1072 m) := by
-  intro h
-  exact missing (h underAge)
+    (m : PrematureMarriagePastoralCounselCase) (pastor : m.actorIsPastorOfSouls)
+    (young : m.youthBelowUsualMarriageAgeUnderAcceptedRegionalCustom)
+    (missing : Not m.owesCareToDissuadeYouthFromCelebratingMarriage) :
+    Not (PrematureMarriagePastoralCounselByCanon1072 m) :=
+  fun h => missing (h ⟨pastor, young⟩)
+
+theorem canon1073_diriment_impediment_without_incapacity_fails
+    (m : DirimentMarriageImpedimentCase) (impediment : m.thisPartyHasDirimentImpediment)
+    (missing : Not m.thisPartyIncapableOfContractingMarriageValidly) :
+    Not (DirimentEffectByCanon1073 m) :=
+  fun rule => missing (rule impediment)
 
 theorem canon1074_unprovable_impediment_is_not_public
     (m : MarriagePreparation)
@@ -2706,14 +2691,18 @@ theorem canon1074_unprovable_impediment_is_not_public
     Not (PublicImpedimentByCanon1074 m) := missing
 
 theorem canon1075p1_missing_supreme_declaration_blocks_divine_prohibition
-    (m : MarriagePreparation)
-    (missing : Not m.supremeAuthorityAuthenticallyDeclaresDivineMarriageProhibition) :
-    Not (DivineProhibitionDeclarationByCanon1075p1 m) := missing
+    (m : MarriageImpedimentAuthorityCase) (actor : m.authority)
+    (supreme : m.isSupremeEcclesiasticalAuthority actor)
+    (missing : Not (m.canAuthenticallyDeclareWhenDivineLawProhibitsMarriage actor)) :
+    Not (DivineProhibitionDeclarationByCanon1075p1 m) :=
+  fun h => missing ((h actor).1.mpr supreme)
 
 theorem canon1075p2_missing_supreme_authority_blocks_new_impediment
-    (m : MarriagePreparation)
-    (missing : Not m.supremeAuthorityEstablishesAdditionalBaptizedImpediments) :
-    Not (NewBaptizedImpedimentByCanon1075p2 m) := missing
+    (m : MarriageImpedimentAuthorityCase) (actor : m.authority)
+    (rule : NewBaptizedImpedimentByCanon1075p2 m)
+    (notSupreme : Not (m.isSupremeEcclesiasticalAuthority actor)) :
+    Not (m.canEstablishAdditionalImpedimentsForBaptized actor) :=
+  fun grant => notSupreme ((rule actor).mp grant)
 
 theorem canon1076_custom_impediment_without_rejection_fails
     (m : MarriagePreparation)
@@ -2724,47 +2713,48 @@ theorem canon1076_custom_impediment_without_rejection_fails
   exact missing (h (Or.inl introduced))
 
 theorem canon1077p1_temporary_prohibition_without_grave_cause_fails
-    (m : MarriagePreparation)
-    (missing : Not m.graveCauseForTemporaryMarriageProhibition) :
-    Not (TemporaryMarriageProhibitionByCanon1077p1 m) := by
-  intro h
-  exact missing h.2.1
+    (m : TemporaryMarriageProhibitionCase) (rule : TemporaryMarriageProhibitionByCanon1077p1 m)
+    (missing : Not m.graveCause) :
+    Not m.ordinaryMayProhibitThisMarriageUnderCanon1077p1 :=
+  fun faculty => missing (rule.mp faculty).2.2.2.1
 
 theorem canon1077p2_missing_supreme_diriment_authority_fails
-    (m : MarriagePreparation)
-    (missing : Not m.supremeAuthorityAddsDirimentClauseToProhibition) :
-    Not (DirimentClauseAuthorityByCanon1077p2 m) := missing
+    (m : MarriageImpedimentAuthorityCase) (actor : m.authority)
+    (rule : DirimentClauseAuthorityByCanon1077p2 m)
+    (notSupreme : Not (m.isSupremeEcclesiasticalAuthority actor)) :
+    Not (m.canAddDirimentClauseToMarriageProhibition actor) :=
+  fun grant => notSupreme ((rule actor).mp grant)
 
 theorem canon1078p1_reserved_impediment_blocks_ordinary_dispensation
-    (m : MarriagePreparation)
-    (dispenses : m.localOrdinaryDispensesEcclesiasticalImpediment)
-    (reserved : m.impedimentReservedToApostolicSee) :
-    Not (OrdinaryDispensationScopeByCanon1078p1 m) := by
-  intro h
-  exact (h dispenses) reserved
+    (m : MarriageImpedimentDispensationCase) (rule : OrdinaryDispensationScopeByCanon1078p1 m)
+    (reserved : ReservedMarriageImpedimentsByCanon1078p2 m) :
+    Not m.ordinaryHasDispensingFacultyUnderCanon1078p1 :=
+  fun faculty => ((rule.1.mp faculty).2.2.2.1) reserved
 
 theorem canon1078p2i1_missing_reserved_order_or_vow_route_fails
-    (m : MarriagePreparation)
-    (missing : Not m.impedimentFromSacredOrderOrPontificalPerpetualVow) :
-    Not (ReservedImpedimentByCanon1078p2i1 m) := missing
+    (m : MarriageImpedimentDispensationCase)
+    (noOrders : Not m.impedimentArisesFromSacredOrders)
+    (noVow : Not (m.impedimentArisesFromPublicPerpetualVowOfChastity ∧ m.vowMadeInReligiousInstituteOfPontificalRight)) :
+    Not (ReservedImpedimentByCanon1078p2i1 m) :=
+  fun h => h.elim noOrders noVow
 
 theorem canon1078p2i2_missing_crime_impediment_route_fails
-    (m : MarriagePreparation)
-    (missing : Not m.impedimentOfCrimeCanon1090) :
-    Not (ReservedImpedimentByCanon1078p2i2 m) := missing
+    (m : MarriageImpedimentDispensationCase)
+    (missing : Not m.impedimentIsCrimeImpedimentForThoseSameFacts) :
+    Not (ReservedImpedimentByCanon1078p2i2 m) :=
+  fun h => missing h.1
 
 theorem canon1078p3_consanguinity_with_dispensation_fails_non_dispensability
-    (m : MarriagePreparation)
-    (direct : m.consanguinityDirectLine)
-    (dispensed : m.dispensationFromConsanguinityGranted) :
-    Not (NonDispensableConsanguinityByCanon1078p3 m) := by
-  intro h
-  exact (h (Or.inl direct)) dispensed
+    (m : MarriageImpedimentDispensationCase)
+    (kinship : ConsanguinityExcludedFromDispensationByCanon1078p3 m)
+    (permission : m.actorMayLawfullyGrantDispensationFromThisImpediment) :
+    Not (NonDispensableConsanguinityByCanon1078p3 m) :=
+  fun h => h kinship permission
 
 theorem canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty
     (m : EmergencyMarriageDispensationCase) (h : EmergencyDispensationByCanon1079p1 m)
     (faculty : m.localOrdinaryHasCanon1079p1ImpedimentFaculty) :
-    Not m.impedimentArisesFromPresbyterate := (h.2.mp faculty).2.2.2
+    Not m.impedimentArisesFromPresbyterate := (h.2.mp faculty).2.2.2.2
 
 theorem canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_form_faculty
     (m : EmergencyMarriageDispensationCase)
@@ -2791,7 +2781,9 @@ theorem canon1079p2_missing_all_source_named_ministers_blocks_faculty
 theorem canon1079p3_occult_internal_forum_faculty_requires_confessor_route
     (m : EmergencyMarriageDispensationCase)
     (h : ConfessorEmergencyDispensationByCanon1079p3 m)
-    (case : m.urgentDangerOfDeath /\ m.confessor /\ m.occultImpediment) :
+    (case : m.dangerOfDeath /\ m.confessor /\ m.occultImpediment /\
+      m.impedimentIsEcclesiasticalPublicOrOccult /\
+      Not m.impedimentIsDirectLineOrSecondDegreeCollateralConsanguinity) :
     m.confessorHasCanon1079p3InternalFacultyWithinConfession := h.1.mpr case
 
 theorem canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable
@@ -2802,43 +2794,44 @@ theorem canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable
     m.localOrdinaryCannotBeReached := h ⟨danger, scope, communication⟩
 
 theorem canon1080_prepared_delay_without_emergency_dispensation_fails
-    (m : MarriagePreparation)
-    (ready : m.marriageFullyPreparedForCelebration /\ m.delayRisksProbableGraveEvil /\
-      m.competentAuthorityCannotBeReachedInTime)
-    (missing : Not m.emergencyDispensationGranted) :
-    Not (ImmediateMarriageDispensationByCanon1080 m) := by
-  intro h
-  exact missing (h ready)
+    (m : ImmediateMarriageDispensationCase)
+    (qualified : m.impedimentDiscoveredWhenAllPreparedForWedding ∧ m.delayRisksProbableGraveEvil ∧
+      m.cannotObtainDispensationFromCompetentAuthorityInTime ∧
+      CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m)
+    (missing : Not m.immediateMarriageDispensationFacultyUnderCanon1080p1) :
+    Not (ImmediateMarriageDispensationByCanon1080 m) :=
+  fun h => missing (h.1.mpr qualified)
 
 theorem canon1081_missing_dispensation_report_blocks_record
-    (m : MarriagePreparation)
-    (missing : Not m.dispensationReportedToLocalOrdinary) :
-    Not (DispensationRecordByCanon1081 m) := by
-  intro h
-  exact missing h.1
+    (m : ExternalMarriageDispensationRecordCase)
+    (scope : m.actorIsPastorOrPriestOrDeaconDescribedInCanon1079p2 ∧
+      m.externalForumDispensationActuallyGrantedByActor)
+    (missing : Not m.owesImmediateNotificationToLocalOrdinaryOfDispensation) :
+    Not (DispensationRecordByCanon1081 m) :=
+  fun h => missing (h scope).1
 
 theorem canon1082_internal_dispensation_without_secret_register_fails
-    (m : MarriagePreparation)
-    (internal : m.internalForumOccultDispensation)
-    (missing : Not m.internalDispensationEnteredInSecretCurialRegister) :
-    Not (InternalForumDispensationRecordByCanon1082 m) := by
-  intro h
-  exact missing (h internal)
+    (m : InternalMarriageDispensationRecordCase)
+    (scope : m.dispensationActuallyGrantedFromOccultImpediment ∧
+      m.forumIsNonsacramentalInternalForum ∧ Not m.penitentiaryRescriptProvidesOtherwise)
+    (missing : Not m.dispensationMustBeRecordedInBookKeptInSecretCuriaArchive) :
+    Not (InternalForumDispensationRecordByCanon1082 m) :=
+  fun h => missing (h scope).1
 
 theorem canon1083p1_underage_male_party_fails_marriage_age_rule
-    (m : MarriagePreparation)
-    (underAge : Not (m.malePartyAge >= 16)) :
-    Not (MarriageAgeByCanon1083p1 m) := by
-  intro h
-  exact underAge h.1
+    (m : MarriageAgeRuleCase) (rule : MarriageAgeByCanon1083p1 m)
+    (underAge : Not (m.malePartyCompletedAge >= 16))
+    (noDispensation : Not m.lawfulApplicableDispensationFromAgeImpediment) :
+    Not m.ageRuleAllowsValidContracting :=
+  fun allowed => (rule allowed).elim (fun ages => underAge ages.1) noDispensation
 
 theorem canon1083p2_higher_conference_age_without_requirement_fails
-    (m : MarriagePreparation)
-    (higher : m.conferenceSetsHigherLicitnessMarriageAge)
-    (missing : Not m.partiesMeetHigherConferenceAge) :
-    Not (HigherMarriageAgeByCanon1083p2 m) := by
-  intro h
-  exact missing (h higher)
+    (m : ConferenceMarriageAgeRuleCase) (rule : HigherMarriageAgeByCanon1083p2 m)
+    (higher : m.applicableHigherAgeEstablishedByConference)
+    (missing : Not m.partiesMeetApplicableHigherAge)
+    (noException : Not m.lawfulExceptionToHigherAgeRuleApplies) :
+    Not m.ageRuleAllowsLicitCelebration :=
+  fun allowed => (rule.2 ⟨higher, allowed⟩).elim missing noException
 
 theorem canon1106_untrusted_interpreter_blocks_marriage_form
     (f : MarriageFormDiscipline)
@@ -3376,28 +3369,28 @@ theorem canon988p2_uncommended_venial_confession_fails
     Not (VenialConfessionByCanon988p2 p) := missing
 
 theorem canon1071p1i3_prior_obligation_without_license_or_necessity_fails
-    (m : MarriagePreparation)
-    (prior : m.naturalObligationsToPriorPartnerOrChildren)
-    (missing : Not (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)) :
-    Not (PriorNaturalObligationsByCanon1071p1i3 m) := by
-  intro h
-  exact missing (h prior)
+    (m : RestrictedMarriageAssistanceCase) (restricted : m.naturalObligationsToPriorPartnerOrChildren)
+    (licit : m.assistanceLicitUnderCanon1071)
+    (notLicense : Not m.localOrdinaryGrantedLicenseForThisAssistance)
+    (notNecessity : Not m.necessityForThisAssistance) :
+    Not (PriorNaturalObligationsByCanon1071p1i3 m) :=
+  fun h => (h ⟨restricted, licit⟩).elim notLicense notNecessity
 
 theorem canon1071p1i4_public_apostasy_without_license_or_necessity_fails
-    (m : MarriagePreparation)
-    (apostasy : m.partyNotoriouslyAbandonedCatholicFaith)
-    (missing : Not (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)) :
-    Not (PublicApostateMarriageByCanon1071p1i4 m) := by
-  intro h
-  exact missing (h apostasy)
+    (m : RestrictedMarriageAssistanceCase) (restricted : m.partyNotoriouslyAbandonedCatholicFaith)
+    (licit : m.assistanceLicitUnderCanon1071)
+    (notLicense : Not m.localOrdinaryGrantedLicenseForThisAssistance)
+    (notNecessity : Not m.necessityForThisAssistance) :
+    Not (PublicApostateMarriageByCanon1071p1i4 m) :=
+  fun h => (h ⟨restricted, licit⟩).elim notLicense notNecessity
 
 theorem canon1071p1i6_minor_marriage_without_license_or_necessity_fails
-    (m : MarriagePreparation)
-    (minor : m.minorChildOfFamily /\ m.parentsUnawareOrReasonablyOpposed)
-    (missing : Not (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance)) :
-    Not (MinorMarriageByCanon1071p1i6 m) := by
-  intro h
-  exact missing (h minor)
+    (m : RestrictedMarriageAssistanceCase) (restricted : m.minorChildOfFamily ∧ m.parentsUnawareOrReasonablyOpposed)
+    (licit : m.assistanceLicitUnderCanon1071)
+    (notLicense : Not m.localOrdinaryGrantedLicenseForThisAssistance)
+    (notNecessity : Not m.necessityForThisAssistance) :
+    Not (MinorMarriageByCanon1071p1i6 m) :=
+  fun h => (h ⟨restricted, licit⟩).elim notLicense notNecessity
 
 theorem canon1137_missing_legitimate_status_blocks_marriage_origin_route
     (c : MarriageChildStatus)
@@ -4524,55 +4517,47 @@ theorem canon1091p4_consanguinity_doubt_blocks_permission
   exact (rule doubt) permitted
 
 theorem canon1078p2_missing_both_reserved_impediment_routes_fails
-    (m : MarriagePreparation)
-    (missingOrder : Not m.impedimentFromSacredOrderOrPontificalPerpetualVow)
-    (missingCrime : Not m.impedimentOfCrimeCanon1090) :
-    Not (ReservedMarriageImpedimentsByCanon1078p2 m) := by
-  intro h
-  rcases h with order | crime
-  · exact missingOrder order
-  · exact missingCrime crime
+    (m : MarriageImpedimentDispensationCase)
+    (missingOrderOrVow : Not (ReservedImpedimentByCanon1078p2i1 m))
+    (missingCrime : Not (ReservedImpedimentByCanon1078p2i2 m)) :
+    Not (ReservedMarriageImpedimentsByCanon1078p2 m) :=
+  fun h => h.elim missingOrderOrVow missingCrime
 
-theorem canon1080p1_prepared_danger_case_requires_emergency_power
-    (m : MarriagePreparation)
-    (ready : m.marriageFullyPreparedForCelebration /\
-      m.delayRisksProbableGraveEvil /\ m.competentAuthorityCannotBeReachedInTime)
-    (missing : Not m.emergencyDispensationGranted) :
-    Not (ImmediateMarriageDispensationByCanon1080p1 m) := by
-  intro h
-  exact missing (h ready).2
+theorem canon1080p1_qualified_prepared_danger_case_has_emergency_faculty
+    (m : ImmediateMarriageDispensationCase) (h : ImmediateMarriageDispensationByCanon1080p1 m)
+    (qualified : m.impedimentDiscoveredWhenAllPreparedForWedding ∧ m.delayRisksProbableGraveEvil ∧
+      m.cannotObtainDispensationFromCompetentAuthorityInTime ∧
+      CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m) :
+    m.immediateMarriageDispensationFacultyUnderCanon1080p1 :=
+  h.mpr qualified
 
 theorem canon1080p2_convalidation_danger_without_emergency_power_fails
-    (m : MarriagePreparation)
-    (case : m.delayRisksProbableGraveEvil /\ m.apostolicOrOrdinaryRecourseUnavailable)
-    (missing : Not m.emergencyConvalidationDispensationGranted) :
-    Not (MarriageConvalidationDispensationByCanon1080p2 m) := by
-  intro h
-  exact missing (h case)
+    (m : ImmediateMarriageDispensationCase)
+    (qualified : m.delayRisksProbableGraveEvil ∧ m.noTimeForRecourseToApostolicSeeOrLocalOrdinary ∧
+      CompetentActorByCanon1080 m ∧ DispensableImpedimentByCanon1080 m)
+    (missing : Not m.convalidationDispensationFacultyUnderCanon1080p2) :
+    Not (MarriageConvalidationDispensationByCanon1080p2 m) :=
+  fun h => missing (h.mpr qualified)
 
 theorem canon1084p1_antecedent_perpetual_impotence_requires_invalidity
-    (m : MarriagePreparation)
-    (impotence : m.antecedentPerpetualImpotence /\ m.impotenceAbsoluteOrRelative)
-    (notInvalid : Not m.marriageInvalid) :
-    Not (ImpotenceByCanon1084p1 m) := by
-  intro h
-  exact notInvalid (h impotence)
+    (m : MarriageImpotenceCase)
+    (impotence : QualifiedDirimentImpotenceByCanon1084p1 m)
+    (notInvalid : Not m.marriageInvalidDueToThisImpotence) :
+    Not (ImpotenceByCanon1084p1 m) :=
+  fun h => notInvalid (h impotence)
 
 theorem canon1084p2_doubtful_impotence_does_not_support_impediment_or_nullity
-    (m : MarriagePreparation)
-    (doubt : m.impotenceDoubtful)
-    (impeded : m.marriageImpeded) :
-    Not (DoubtfulImpotenceByCanon1084p2 m) := by
-  intro h
-  exact (h doubt).1 impeded
+    (m : MarriageImpotenceCase)
+    (doubt : (m.impotenceImpedimentDoubtOfLaw ∨ m.impotenceImpedimentDoubtOfFact) ∧ m.suchDoubtStillPersists)
+    (impeded : m.marriageMayBeImpededOnGroundOfThisDoubtAlone) :
+    Not (DoubtfulImpotenceByCanon1084p2 m) :=
+  fun h => (h doubt).1 impeded
 
 theorem canon1084p3_sterility_does_not_prohibit_or_invalidate
-    (m : MarriagePreparation)
-    (sterile : m.sterility)
-    (prohibited : m.marriageProhibited) :
-    Not (SterilityByCanon1084p3 m) := by
-  intro h
-  exact (h sterile).1 prohibited
+    (m : MarriageSterilityCase) (sterile : m.sterility)
+    (prohibited : m.sterilityInItselfProhibitsMarriage) :
+    Not (SterilityByCanon1084p3 m) :=
+  fun h => (h sterile).1 prohibited
 
 theorem canon1085p1_prior_marriage_bond_requires_invalidity_of_attempt
     (m : MarriagePreparation)
@@ -5433,14 +5418,13 @@ theorem canon1047p2i3_marriage_impediment_reservation_requires_apostolic_see
   intro rule
   exact missing (rule (Or.inr (Or.inr h)))
 
-theorem canon1071p1i7_proxy_marriage_without_canon1105_or_license_fails
-    (m : MarriagePreparation)
-    (proxy : m.marriageByProxy)
-    (missing : Not (m.proxyRequirementsOfCanon1105Met /\
-      (m.ordinaryLicenseForAssistance \/ m.necessityForAssistance))) :
-    Not (ProxyMarriageByCanon1071p1i7 m) := by
-  intro rule
-  exact missing (rule proxy)
+theorem canon1071p1i7_proxy_marriage_assistance_without_route_fails
+    (m : RestrictedMarriageAssistanceCase) (restricted : m.marriageByProxyDescribedByCanon1105)
+    (licit : m.assistanceLicitUnderCanon1071)
+    (notLicense : Not m.localOrdinaryGrantedLicenseForThisAssistance)
+    (notNecessity : Not m.necessityForThisAssistance) :
+    Not (ProxyMarriageByCanon1071p1i7 m) :=
+  fun h => (h ⟨restricted, licit⟩).elim notLicense notNecessity
 
 theorem canon1108p3_archive_eastern_marriage_requires_priest
     (f : MarriageFormDiscipline)

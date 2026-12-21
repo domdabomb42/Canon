@@ -1,0 +1,63 @@
+{
+  "primary_credit": 0,
+  "reviewer_worker": 2,
+  "prior_review_sha256": "9e8e9a258c640da161670186c9b3eae5a8331665e72c1bbd219e218ca5a69de5",
+  "reviewed_working_artifact_hashes": {
+    "CanonLaw/BookVII/ProceduralRules.lean": "e1bdc80ce9b851ca37c49ff65b230259b3234767c998c661d0ae74f8adbd4d81",
+    "CanonLaw/BookVII/Parallel/Agent2.lean": "5b3046fdb5e88343724dcc4c669ebba4a367a13ab70eab41a7db6c50adf631a2",
+    "review/audit/comprehensive-semantic/worker-3/SupplementalW6Batch001.lean": "720d0b342a88269934bf0fd1630ce5178e1efe0a71057d19e9b5a81602ba2316",
+    "review/audit/comprehensive-semantic/worker-3/w6-b001-owner-followup-mapping-delta.json": "5e6c6700598eaa416bbc8c342e70534d1cc144d0f7fab685bb19c51c22a0c80b"
+  },
+  "prior_commit": "fad22fcbd3558bb0281404858fe6292a9c907e55",
+  "fixture_examples": 268,
+  "reviewed_mapping_entries": 12,
+  "scope": "Read-only source-relative rereview of all revised owner-side defects; no Lean rerun by reviewer because serial slot held by owner. Does not modify frozen receipts, grades, central source registry, or approve legal applicability. Category 2 c1572 item3 source correction and c1575 language caveat continue with coordinator.",
+  "remaining_technical_objections_in_revised_scope": [],
+  "verdicts": [
+    {
+      "stable_id": "CIC:1567:p1@archive-7eb4bdf06c28",
+      "finding": "Ordinary immediate writing or completed admitted tape route, exact words for directly relevant testimony, notary record required. The p2 permission and actual-use compliance are independently mapped; ordinary p1 compliance cannot certify unlawful recording.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    },
+    {
+      "stable_id": "CIC:1567:p2@archive-7eb4bdf06c28",
+      "finding": "Prospective permission gate conditional on later transcription and signature if possible, independent actual admission/use; actual use requires completed admitted route. Test lines 96-114 cover permission and no use, admissible completion, unadmitted use, failed transcription/possible signature, and p1 immediate writing alongside p2 violation. Source supports exact bounded gate.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    },
+    {
+      "stable_id": "CIC:1569:p2@archive-7eb4bdf06c28",
+      "finding": "c1473 inability/unwillingness exception: notation, verbatim reading, both attestations; independent judge/notary signatures. Ordinary path preserved.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    },
+    {
+      "stable_id": "CIC:1572:main@archive-7eb4bdf06c28",
+      "finding": "Needed testimonial letters must be requested before consideration; all four factors remain. Corrected source item3/item4 called out separately.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    },
+    {
+      "stable_id": "CIC:1580:main@archive-7eb4bdf06c28",
+      "finding": "Separate reviewed legally payable expenses and fees, established expert capacity; equitable assessment and actual payment of each, particular law respected. Expense entitlement does not depend on services rendered.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    },
+    {
+      "stable_id": "CIC:1589:p1@archive-7eb4bdf06c28",
+      "finding": "Petition receipt triggers hearing; actual disposition requires prior hearing, source-qualified as prompt as possible, correct dispositive outcome. Before triggering conditions required disposition none.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    },
+    {
+      "stable_id": "CIC:1590:p2@archive-7eb4bdf06c28",
+      "finding": "Tribunal actor explicitly required for decree delegation; appropriate auditor/president recipients only.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    },
+    {
+      "stable_id": "CIC:1592:p1@archive-7eb4bdf06c28",
+      "finding": "Typed same-respondent/proposed decree review links p1 to p2 timely legitimate citation evidence gate; scope premise remains independently reviewed, not validity assertion.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    },
+    {
+      "stable_id": "CIC:1593:p1@archive-7eb4bdf06c28",
+      "finding": "Explicit positive admissibility or reviewed outside c1600 scope, negative inadmissible/unreviewed; actual admission requires affirmative gate. Conclusion availability distinct.",
+      "disposition": "source_relative_candidate_supported_pending_targeted_Verification_and_central_mapping_integration"
+    }
+  ]
+}

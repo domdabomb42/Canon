@@ -1,0 +1,2211 @@
+{
+  "primary_credit": 0,
+  "worker5_commit": "c8ed2c0e1e18bcecf7d00f80d6c6a606705d6ee6",
+  "scope": "supplemental mapping proposal for central regeneration, no frozen identity or source registry edit",
+  "source_declaration_names_present": true,
+  "rows": [
+    {
+      "canon": 1064,
+      "clause": "main",
+      "names": [
+        "MarriageAssistanceOrganizationCase",
+        "OrganizedMarriageAssistanceByCanon1064",
+        "canon1064_ordinary_owes_due_organization_and_opportune_expert_hearing",
+        "canon1064_missing_ordinary_assistance_blocks_marriage_care"
+      ],
+      "stable_id": "CIC:1064:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageAssistanceOrganizationCase",
+        "CanonLaw.Stage4.Matrimony.OrganizedMarriageAssistanceByCanon1064",
+        "CanonLaw.Stage4.Matrimony.canon1064_ordinary_owes_due_organization_and_opportune_expert_hearing",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1064_missing_ordinary_assistance_blocks_marriage_care"
+      ],
+      "old_mapping": [
+        "OrganizedMarriageAssistanceByCanon1064",
+        "canon1064_ordinary_organizes_assistance_and_consults_expertise_when_useful",
+        "canon1064_missing_ordinary_assistance_blocks_marriage_care"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 76096,
+        "end": 76253,
+        "clause_text_sha256": "05556f7667376813e917f1c5cdbfeebaa16a663a8ed1ec2a5851e033819a1e69",
+        "containing_canon_span": {
+          "start": 76084,
+          "end": 76254
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 27142,
+        "end": 27325,
+        "clause_text_sha256": "5d278c76ca3174ae2e3bf4cc2f474f63d170ba80ce66dc93611c6139f6a4f154",
+        "containing_canon_span": {
+          "start": 27132,
+          "end": 27326
+        }
+      }
+    },
+    {
+      "canon": 1065,
+      "clause": "p1",
+      "names": [
+        "ConfirmationBeforeMarriageCase",
+        "ConfirmationBeforeMarriageByCanon1065p1",
+        "canon1065p1_owes_confirmation_before_admission_if_possible",
+        "canon1065p1_missing_prior_confirmation_duty_fails"
+      ],
+      "stable_id": "CIC:1065:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.ConfirmationBeforeMarriageCase",
+        "CanonLaw.Stage4.Matrimony.ConfirmationBeforeMarriageByCanon1065p1",
+        "CanonLaw.Stage4.Matrimony.canon1065p1_owes_confirmation_before_admission_if_possible",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1065p1_missing_prior_confirmation_duty_fails"
+      ],
+      "old_mapping": [
+        "ConfirmationBeforeMarriageByCanon1065p1",
+        "canon1065p1_confirmation_precedes_marriage_when_possible_without_grave_inconvenience",
+        "canon1065p1_possible_confirmation_without_confirmation_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 76271,
+        "end": 76426,
+        "clause_text_sha256": "a0498ecc95529dd251d0769b548f56d3add1a71b7067a754d85e2d33872e2117",
+        "containing_canon_span": {
+          "start": 76254,
+          "end": 76576
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 27340,
+        "end": 27507,
+        "clause_text_sha256": "751c6efc4b206dac409b34bddc94a0cb0e97f382dfd756693be654c9559bdb52",
+        "containing_canon_span": {
+          "start": 27326,
+          "end": 27660
+        }
+      }
+    },
+    {
+      "canon": 1065,
+      "clause": "p2",
+      "names": [
+        "MarriageSacramentsRecommendationCase",
+        "MarriagePreparationSacramentsByCanon1065p2",
+        "canon1065p2_penitential_and_eucharistic_preparation_is_commended",
+        "canon1065p2_missing_penitential_eucharistic_preparation_blocks_rule"
+      ],
+      "stable_id": "CIC:1065:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageSacramentsRecommendationCase",
+        "CanonLaw.Stage4.Matrimony.MarriagePreparationSacramentsByCanon1065p2",
+        "CanonLaw.Stage4.Matrimony.canon1065p2_penitential_and_eucharistic_preparation_is_commended",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1065p2_missing_penitential_eucharistic_preparation_blocks_rule"
+      ],
+      "old_mapping": [
+        "MarriagePreparationSacramentsByCanon1065p2",
+        "canon1065p2_penitential_and_eucharistic_preparation_is_commended",
+        "canon1065p2_missing_penitential_eucharistic_preparation_blocks_rule"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 76432,
+        "end": 76575,
+        "clause_text_sha256": "ed1e0abb54f4c4c5fe2c8355b63627eb51354088c8c198eef77cd4e026116ef0",
+        "containing_canon_span": {
+          "start": 76254,
+          "end": 76576
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 27512,
+        "end": 27659,
+        "clause_text_sha256": "0c0f46c45339e72b77c0a0d66986969863a2dbfd32ac1cd3e1010dc6e583bc25",
+        "containing_canon_span": {
+          "start": 27326,
+          "end": 27660
+        }
+      }
+    },
+    {
+      "canon": 1066,
+      "clause": "main",
+      "names": [
+        "PreMarriageInvestigationCase",
+        "PreMarriageInvestigationByCanon1066",
+        "canon1066_proceeding_requires_established_validity_and_liceity_clearance",
+        "canon1066_missing_established_liceity_blocks_proceeding"
+      ],
+      "stable_id": "CIC:1066:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.PreMarriageInvestigationCase",
+        "CanonLaw.Stage4.Matrimony.PreMarriageInvestigationByCanon1066",
+        "CanonLaw.Stage4.Matrimony.canon1066_proceeding_requires_established_validity_and_liceity_clearance",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1066_missing_established_liceity_blocks_proceeding"
+      ],
+      "old_mapping": [
+        "PreMarriageInvestigationByCanon1066",
+        "canon1066_investigation_establishes_no_known_obstacle_before_celebration",
+        "canon1066_known_obstacle_blocks_pre_marriage_investigation"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 76588,
+        "end": 76689,
+        "clause_text_sha256": "385144b6113c38513e2d7734c821ccd8d2fac765bd807d26317c7035252d0863",
+        "containing_canon_span": {
+          "start": 76576,
+          "end": 76690
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 27670,
+        "end": 27788,
+        "clause_text_sha256": "b405535b1f467967f9a127cb4d09a2be85d08f6846e54731d4112e5296a6eaf9",
+        "containing_canon_span": {
+          "start": 27660,
+          "end": 27789
+        }
+      }
+    },
+    {
+      "canon": 1067,
+      "clause": "main",
+      "names": [
+        "MarriageInvestigationProcedureCase",
+        "InvestigationProcedureByCanon1067",
+        "canon1067_conference_sets_marriage_investigation_procedure",
+        "canon1067_missing_conference_procedure_blocks_investigation"
+      ],
+      "stable_id": "CIC:1067:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageInvestigationProcedureCase",
+        "CanonLaw.Stage4.Matrimony.InvestigationProcedureByCanon1067",
+        "CanonLaw.Stage4.Matrimony.canon1067_conference_sets_marriage_investigation_procedure",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1067_missing_conference_procedure_blocks_investigation"
+      ],
+      "old_mapping": [
+        "InvestigationProcedureByCanon1067",
+        "canon1067_conference_sets_marriage_investigation_procedure",
+        "canon1067_missing_conference_procedure_blocks_investigation"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 76702,
+        "end": 76983,
+        "clause_text_sha256": "8628f65ecea1945b623cdc26fad7e30cac28ac970aa4594e2e6daf7855d22d64",
+        "containing_canon_span": {
+          "start": 76690,
+          "end": 76984
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 27799,
+        "end": 28092,
+        "clause_text_sha256": "69d8624e2dfb366dd1a8839f81a07ccaf7c6b4d45078e3f43efc1fcf393ff23a",
+        "containing_canon_span": {
+          "start": 27789,
+          "end": 28093
+        }
+      }
+    },
+    {
+      "canon": 1068,
+      "clause": "main",
+      "names": [
+        "DeathDangerMarriageProofCase",
+        "QualifiedMarriageAffirmationByCanon1068",
+        "DeathDangerMarriageProofByCanon1068",
+        "canon1068_death_danger_uses_party_affirmation_when_other_proof_absent",
+        "canon1068_qualified_affirmation_without_sufficiency_fails"
+      ],
+      "stable_id": "CIC:1068:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.DeathDangerMarriageProofCase",
+        "CanonLaw.Stage4.Matrimony.QualifiedMarriageAffirmationByCanon1068",
+        "CanonLaw.Stage4.Matrimony.DeathDangerMarriageProofByCanon1068",
+        "CanonLaw.Stage4.Matrimony.canon1068_death_danger_uses_party_affirmation_when_other_proof_absent",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1068_qualified_affirmation_without_sufficiency_fails"
+      ],
+      "old_mapping": [
+        "DeathDangerMarriageProofByCanon1068",
+        "canon1068_death_danger_uses_party_affirmation_when_other_proof_absent",
+        "canon1068_death_danger_without_party_affirmation_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 76996,
+        "end": 77199,
+        "clause_text_sha256": "6be6e2358d2f9fa373fcb62fe84eb2b59849ccceae72a1c845ed49bbeb0245bc",
+        "containing_canon_span": {
+          "start": 76984,
+          "end": 77200
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 28103,
+        "end": 28357,
+        "clause_text_sha256": "354300f17c5bbd6b3512f8a2e708bae090c3b7a4fb1391be4ab2aad92e3b09d2",
+        "containing_canon_span": {
+          "start": 28093,
+          "end": 28358
+        }
+      }
+    },
+    {
+      "canon": 1069,
+      "clause": "main",
+      "names": [
+        "MarriageImpedimentReportingCase",
+        "ImpedimentDisclosureRecipient",
+        "EligibleDisclosureRecipientByCanon1069",
+        "ImpedimentReportingByCanon1069",
+        "canon1069_faithful_owes_known_impediment_disclosure",
+        "canon1069_known_impediment_without_report_fails"
+      ],
+      "stable_id": "CIC:1069:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentReportingCase",
+        "CanonLaw.Stage4.Matrimony.ImpedimentDisclosureRecipient",
+        "CanonLaw.Stage4.Matrimony.EligibleDisclosureRecipientByCanon1069",
+        "CanonLaw.Stage4.Matrimony.ImpedimentReportingByCanon1069",
+        "CanonLaw.Stage4.Matrimony.canon1069_faithful_owes_known_impediment_disclosure",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1069_known_impediment_without_report_fails"
+      ],
+      "old_mapping": [
+        "ImpedimentReportingByCanon1069",
+        "canon1069_known_impediment_is_reported_before_marriage",
+        "canon1069_known_impediment_without_report_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77212,
+        "end": 77345,
+        "clause_text_sha256": "01d86762c7e373c525ea3e7d1ccdd64a29071a0c6f913e0b4094c9d87438ef2b",
+        "containing_canon_span": {
+          "start": 77200,
+          "end": 77346
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 28368,
+        "end": 28510,
+        "clause_text_sha256": "d67cdf3284d7731466c1589ddb2ca8441c09ba7d018e7a8c1477e7b25ab34e7e",
+        "containing_canon_span": {
+          "start": 28358,
+          "end": 28511
+        }
+      }
+    },
+    {
+      "canon": 1070,
+      "clause": "main",
+      "names": [
+        "MarriageInvestigationNoticeCase",
+        "InvestigationNoticeByCanon1070",
+        "canon1070_investigator_owes_prompt_authentic_result_notice",
+        "canon1070_non_assisting_investigator_without_notice_fails"
+      ],
+      "stable_id": "CIC:1070:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageInvestigationNoticeCase",
+        "CanonLaw.Stage4.Matrimony.InvestigationNoticeByCanon1070",
+        "CanonLaw.Stage4.Matrimony.canon1070_investigator_owes_prompt_authentic_result_notice",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1070_non_assisting_investigator_without_notice_fails"
+      ],
+      "old_mapping": [
+        "InvestigationNoticeByCanon1070",
+        "canon1070_investigation_is_authentically_reported_to_assisting_pastor",
+        "canon1070_non_assisting_investigator_without_notice_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77358,
+        "end": 77528,
+        "clause_text_sha256": "5366556a1441586b96de0c130848cd2e73f7eb34fc1af3c4fab7058c203dfb46",
+        "containing_canon_span": {
+          "start": 77346,
+          "end": 77529
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 28521,
+        "end": 28720,
+        "clause_text_sha256": "a334e9615d3f6cbca81b1cd9e6d130973829958910b928365b211d6eed35742f",
+        "containing_canon_span": {
+          "start": 28511,
+          "end": 28721
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p1",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "RestrictedMarriageCaseByCanon1071",
+        "AssistanceLicenseConditionByCanon1071",
+        "MarriageAssistanceLicenseByCanon1071",
+        "canon1071_restricted_marriage_cases_require_ordinary_license_or_necessity",
+        "canon1071p1_any_restricted_case_without_license_fails"
+      ],
+      "stable_id": "CIC:1071:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageCaseByCanon1071",
+        "CanonLaw.Stage4.Matrimony.AssistanceLicenseConditionByCanon1071",
+        "CanonLaw.Stage4.Matrimony.MarriageAssistanceLicenseByCanon1071",
+        "CanonLaw.Stage4.Matrimony.canon1071_restricted_marriage_cases_require_ordinary_license_or_necessity",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p1_any_restricted_case_without_license_fails"
+      ],
+      "old_mapping": [
+        "MarriageAssistanceLicenseByCanon1071",
+        "canon1071_restricted_marriage_cases_require_ordinary_license_or_necessity",
+        "canon1071p1_any_restricted_case_without_license_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77546,
+        "end": 77619,
+        "clause_text_sha256": "f2d228fdc5f2a221f7f8847fafe347e82f40a40542642de033055cd73fbce509",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 28735,
+        "end": 28840,
+        "clause_text_sha256": "7484df5df317bd641dd1fa79d439e87a15614e4f3fe37ff6503204f30ac1b214",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p1i1",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
+        "VagrantMarriageByCanon1071p1i1",
+        "canon1071p1i1_vagrant_marriage_requires_license_or_necessity",
+        "canon1071p1_vagrant_marriage_without_license_or_necessity_fails"
+      ],
+      "stable_id": "CIC:1071:p1i1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.AssistanceLicenseConditionByCanon1071",
+        "CanonLaw.Stage4.Matrimony.VagrantMarriageByCanon1071p1i1",
+        "CanonLaw.Stage4.Matrimony.canon1071p1i1_vagrant_marriage_requires_license_or_necessity",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p1_vagrant_marriage_without_license_or_necessity_fails"
+      ],
+      "old_mapping": [
+        "VagrantMarriageByCanon1071p1i1",
+        "canon1071p1i1_vagrant_marriage_requires_license_or_necessity",
+        "canon1071p1_vagrant_marriage_without_license_or_necessity_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77623,
+        "end": 77642,
+        "clause_text_sha256": "01c9c56602a1661ca1ce7cb3c44362c3b7ca5bc33b1205cb2f9d71f9bbe2d52f",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 28844,
+        "end": 28869,
+        "clause_text_sha256": "83d3bf8bce3951b800d5b99a157392a90bea2a22805ec321019b8035e36355f9",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p1i2",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
+        "CivillyBarredMarriageByCanon1071p1i2",
+        "canon1071p1i2_civilly_unrecognized_marriage_requires_license_or_necessity",
+        "canon1071p1_civilly_barred_marriage_without_route_fails"
+      ],
+      "stable_id": "CIC:1071:p1i2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.AssistanceLicenseConditionByCanon1071",
+        "CanonLaw.Stage4.Matrimony.CivillyBarredMarriageByCanon1071p1i2",
+        "CanonLaw.Stage4.Matrimony.canon1071p1i2_civilly_unrecognized_marriage_requires_license_or_necessity",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p1_civilly_barred_marriage_without_route_fails"
+      ],
+      "old_mapping": [
+        "CivillyBarredMarriageByCanon1071p1i2",
+        "canon1071p1i2_civilly_unrecognized_marriage_requires_license_or_necessity",
+        "canon1071p1_civilly_barred_marriage_without_route_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77646,
+        "end": 77716,
+        "clause_text_sha256": "b9734cb92db151242abe97f06c2fbd5c06566a91f8409d50047f4201aaf135ae",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 28873,
+        "end": 28960,
+        "clause_text_sha256": "1345309aa11a879604d44b17340083b4adb2b05552de57e4bde4daf93a526307",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p1i3",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
+        "PriorNaturalObligationsByCanon1071p1i3",
+        "canon1071p1i3_prior_natural_obligations_require_license_or_necessity",
+        "canon1071p1i3_prior_obligation_without_license_or_necessity_fails"
+      ],
+      "stable_id": "CIC:1071:p1i3@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.AssistanceLicenseConditionByCanon1071",
+        "CanonLaw.Stage4.Matrimony.PriorNaturalObligationsByCanon1071p1i3",
+        "CanonLaw.Stage4.Matrimony.canon1071p1i3_prior_natural_obligations_require_license_or_necessity",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p1i3_prior_obligation_without_license_or_necessity_fails"
+      ],
+      "old_mapping": [
+        "PriorNaturalObligationsByCanon1071p1i3",
+        "canon1071p1i3_prior_natural_obligations_require_license_or_necessity",
+        "canon1071p1i3_prior_obligation_without_license_or_necessity_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77720,
+        "end": 77831,
+        "clause_text_sha256": "c3cfdf943388716af3098843469f79711a1859e2691acd50465f38a9252a404b",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 28964,
+        "end": 29086,
+        "clause_text_sha256": "f83f38255e7bd3495febc4328cc48cc87fb6e21b4bce2d3569e532e2789b1ba5",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p1i4",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
+        "PublicApostateMarriageByCanon1071p1i4",
+        "canon1071p1i4_public_apostate_marriage_requires_license_or_necessity",
+        "canon1071p1i4_public_apostasy_without_license_or_necessity_fails"
+      ],
+      "stable_id": "CIC:1071:p1i4@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.AssistanceLicenseConditionByCanon1071",
+        "CanonLaw.Stage4.Matrimony.PublicApostateMarriageByCanon1071p1i4",
+        "CanonLaw.Stage4.Matrimony.canon1071p1i4_public_apostate_marriage_requires_license_or_necessity",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p1i4_public_apostasy_without_license_or_necessity_fails"
+      ],
+      "old_mapping": [
+        "PublicApostateMarriageByCanon1071p1i4",
+        "canon1071p1i4_public_apostate_marriage_requires_license_or_necessity",
+        "canon1071p1i4_public_apostasy_without_license_or_necessity_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77835,
+        "end": 77890,
+        "clause_text_sha256": "927a2f8dbea56a6eaea379d139318ca6b1ca68ef4c388b823ee0b1c04910e102",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 29090,
+        "end": 29161,
+        "clause_text_sha256": "7efd468aeeffe42ed53d76b74a09e6b61ed3cb88ba8ea64ccc595ac54efc4931",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p1i5",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
+        "CensuredPartyMarriageByCanon1071p1i5",
+        "canon1071p1i5_censured_party_marriage_requires_license_or_necessity",
+        "canon1071p1_censured_party_without_route_fails"
+      ],
+      "stable_id": "CIC:1071:p1i5@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.AssistanceLicenseConditionByCanon1071",
+        "CanonLaw.Stage4.Matrimony.CensuredPartyMarriageByCanon1071p1i5",
+        "CanonLaw.Stage4.Matrimony.canon1071p1i5_censured_party_marriage_requires_license_or_necessity",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p1_censured_party_without_route_fails"
+      ],
+      "old_mapping": [
+        "CensuredPartyMarriageByCanon1071p1i5",
+        "canon1071p1i5_censured_party_marriage_requires_license_or_necessity",
+        "canon1071p1_censured_party_without_route_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77894,
+        "end": 77936,
+        "clause_text_sha256": "7f8e2877f2938eebbfd2fdf512c737089bb7c37464b1467ae7be036422446a6d",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 29165,
+        "end": 29211,
+        "clause_text_sha256": "9ca92a1bdb12cbdb80cea9a81e765b3414d8a4c850b45e7c439987b46a5912e1",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p1i6",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
+        "MinorMarriageByCanon1071p1i6",
+        "canon1071p1i6_minor_marriage_requires_license_or_necessity",
+        "canon1071p1i6_minor_marriage_without_license_or_necessity_fails"
+      ],
+      "stable_id": "CIC:1071:p1i6@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.AssistanceLicenseConditionByCanon1071",
+        "CanonLaw.Stage4.Matrimony.MinorMarriageByCanon1071p1i6",
+        "CanonLaw.Stage4.Matrimony.canon1071p1i6_minor_marriage_requires_license_or_necessity",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p1i6_minor_marriage_without_license_or_necessity_fails"
+      ],
+      "old_mapping": [
+        "MinorMarriageByCanon1071p1i6",
+        "canon1071p1i6_minor_marriage_requires_license_or_necessity",
+        "canon1071p1i6_minor_marriage_without_license_or_necessity_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 77940,
+        "end": 78081,
+        "clause_text_sha256": "53b354371d7d9ac6be6502b32e1a7680d2537e787769152e98715aeb71a57e96",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 29215,
+        "end": 29294,
+        "clause_text_sha256": "f5482d04110b18c576c75047c97c34cf3d751b93dc198a38b668f03f6ef4154e",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p1i7",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
+        "ProxyMarriageByCanon1071p1i7",
+        "canon1071p1i7_proxy_marriage_assistance_needs_license_or_necessity",
+        "canon1071p1i7_proxy_marriage_assistance_without_route_fails"
+      ],
+      "stable_id": "CIC:1071:p1i7@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.AssistanceLicenseConditionByCanon1071",
+        "CanonLaw.Stage4.Matrimony.ProxyMarriageByCanon1071p1i7",
+        "CanonLaw.Stage4.Matrimony.canon1071p1i7_proxy_marriage_assistance_needs_license_or_necessity",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p1i7_proxy_marriage_assistance_without_route_fails"
+      ],
+      "old_mapping": [
+        "ProxyMarriageByCanon1071p1i7",
+        "canon1071p1i7_proxy_marriage_observes_proxy_form_and_assistance_license",
+        "canon1071p1i7_proxy_marriage_without_canon1105_or_license_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 78024,
+        "end": 78081,
+        "clause_text_sha256": "559709ae0268f3ae38749bf305181f9db99a121cc50fb9684d47106f77427607",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 29298,
+        "end": 29370,
+        "clause_text_sha256": "af959e4067823ae05966a1154c45b893c4278d8ba1fd117801f911ccbbd0502b",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1071,
+      "clause": "p2",
+      "names": [
+        "RestrictedMarriageAssistanceCase",
+        "MarriageOfApostateLicenseByCanon1071p2",
+        "canon1071p2_apostate_marriage_license_requires_adapted_canon1125_norms",
+        "canon1071p2_license_granted_without_adapted_canon1125_norms_fails"
+      ],
+      "stable_id": "CIC:1071:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.RestrictedMarriageAssistanceCase",
+        "CanonLaw.Stage4.Matrimony.MarriageOfApostateLicenseByCanon1071p2",
+        "CanonLaw.Stage4.Matrimony.canon1071p2_apostate_marriage_license_requires_adapted_canon1125_norms",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1071p2_license_granted_without_adapted_canon1125_norms_fails"
+      ],
+      "old_mapping": [
+        "MarriageOfApostateLicenseByCanon1071p2",
+        "canon1071p2_public_apostate_marriage_requires_ordinary_license_and_c1125_norms",
+        "canon1071p2_public_apostate_without_license_or_norms_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 78087,
+        "end": 78264,
+        "clause_text_sha256": "e3605b72531f5d028454e51d27f0f53f34f73d0a4a5dc281172f508a93e2d11b",
+        "containing_canon_span": {
+          "start": 77529,
+          "end": 78265
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 29375,
+        "end": 29592,
+        "clause_text_sha256": "56b434bd85b2e89b2a5cf49eab869db7472ebfeb22ec0286541e56f6b7073af3",
+        "containing_canon_span": {
+          "start": 28721,
+          "end": 29593
+        }
+      }
+    },
+    {
+      "canon": 1072,
+      "clause": "main",
+      "names": [
+        "PrematureMarriagePastoralCounselCase",
+        "PrematureMarriagePastoralCounselByCanon1072",
+        "canon1072_pastors_owe_care_to_dissuade_underage_youth",
+        "canon1072_premature_marriage_without_discouragement_fails"
+      ],
+      "stable_id": "CIC:1072:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.PrematureMarriagePastoralCounselCase",
+        "CanonLaw.Stage4.Matrimony.PrematureMarriagePastoralCounselByCanon1072",
+        "CanonLaw.Stage4.Matrimony.canon1072_pastors_owe_care_to_dissuade_underage_youth",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1072_premature_marriage_without_discouragement_fails"
+      ],
+      "old_mapping": [
+        "PrematureMarriagePastoralCounselByCanon1072",
+        "canon1072_pastors_discourage_marriage_before_customary_local_age",
+        "canon1072_premature_marriage_without_discouragement_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 78277,
+        "end": 78420,
+        "clause_text_sha256": "7a67527b8ed742e7f22260987fc3e2cbc6b401478d4a567d067ba44c1e5265b0",
+        "containing_canon_span": {
+          "start": 78265,
+          "end": 78421
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 29603,
+        "end": 29795,
+        "clause_text_sha256": "c92d9978c0ced5bfd32d03ce16641544e54779dc291c9ae02f93d4cfa204c34d",
+        "containing_canon_span": {
+          "start": 29593,
+          "end": 29796
+        }
+      }
+    },
+    {
+      "canon": 1073,
+      "clause": "main",
+      "names": [
+        "DirimentMarriageImpedimentCase",
+        "DirimentEffectByCanon1073",
+        "canon1073_diriment_impediment_renders_party_incapable_of_valid_contracting",
+        "canon1073_diriment_impediment_without_incapacity_fails"
+      ],
+      "stable_id": "CIC:1073:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.DirimentMarriageImpedimentCase",
+        "CanonLaw.Stage4.Matrimony.DirimentEffectByCanon1073",
+        "CanonLaw.Stage4.Matrimony.canon1073_diriment_impediment_renders_party_incapable_of_valid_contracting",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1073_diriment_impediment_without_incapacity_fails"
+      ],
+      "old_mapping": [
+        "ProhibitionScopeByCanon1073",
+        "canon1073_prohibition_scope_is_subject_or_actual_resident",
+        "canon1073_no_prohibition_over_unrelated_nonresident"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 78481,
+        "end": 78564,
+        "clause_text_sha256": "8be9a9227c068d75f8481af21cfc310862c35963607082e0d39a73abf52999a8",
+        "containing_canon_span": {
+          "start": 78469,
+          "end": 78565
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 29850,
+        "end": 29930,
+        "clause_text_sha256": "273a3971784b16637c3d121a68214d79aedc17344d38f33f09cc1d74aee206af",
+        "containing_canon_span": {
+          "start": 29840,
+          "end": 29931
+        }
+      }
+    },
+    {
+      "canon": 1074,
+      "clause": "main",
+      "names": [
+        "PublicImpedimentByCanon1074",
+        "OccultImpedimentByCanon1074",
+        "canon1074_public_impediment_is_provable_externally",
+        "canon1074_impediment_not_provable_externally_is_occult",
+        "canon1074_unprovable_impediment_is_not_public"
+      ],
+      "stable_id": "CIC:1074:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.PublicImpedimentByCanon1074",
+        "CanonLaw.Stage4.Matrimony.OccultImpedimentByCanon1074",
+        "CanonLaw.Stage4.Matrimony.canon1074_public_impediment_is_provable_externally",
+        "CanonLaw.Stage4.Matrimony.canon1074_impediment_not_provable_externally_is_occult",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1074_unprovable_impediment_is_not_public"
+      ],
+      "old_mapping": [
+        "PublicImpedimentByCanon1074",
+        "canon1074_public_impediment_is_provable_externally",
+        "canon1074_unprovable_impediment_is_not_public"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 78577,
+        "end": 78665,
+        "clause_text_sha256": "ff07b23ad8d41661edd56b268643348bf0f09935f7e611c5333e68b68988504e",
+        "containing_canon_span": {
+          "start": 78565,
+          "end": 78666
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 29941,
+        "end": 30048,
+        "clause_text_sha256": "c6d2f3ba649e15f9dfd96a1a1f51195cae85781ce57d58a26fa09c1158de1875",
+        "containing_canon_span": {
+          "start": 29931,
+          "end": 30049
+        }
+      }
+    },
+    {
+      "canon": 1075,
+      "clause": "p1",
+      "names": [
+        "MarriageImpedimentAuthorityCase",
+        "DivineProhibitionDeclarationByCanon1075p1",
+        "canon1075p1_supreme_authority_alone_can_declare_divine_prohibition_or_diriment",
+        "canon1075p1_missing_supreme_declaration_blocks_divine_prohibition"
+      ],
+      "stable_id": "CIC:1075:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentAuthorityCase",
+        "CanonLaw.Stage4.Matrimony.DivineProhibitionDeclarationByCanon1075p1",
+        "CanonLaw.Stage4.Matrimony.canon1075p1_supreme_authority_alone_can_declare_divine_prohibition_or_diriment",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1075p1_missing_supreme_declaration_blocks_divine_prohibition"
+      ],
+      "old_mapping": [
+        "DivineProhibitionDeclarationByCanon1075p1",
+        "canon1075p1_divine_marriage_prohibitions_are_authentically_declared_by_supreme_authority",
+        "canon1075p1_missing_supreme_declaration_blocks_divine_prohibition"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 78683,
+        "end": 78803,
+        "clause_text_sha256": "45c7fafcf0bac151b123db7bc957a0077e93efc377f9ea03be1aae58d9fd6e19",
+        "containing_canon_span": {
+          "start": 78666,
+          "end": 78894
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 30063,
+        "end": 30187,
+        "clause_text_sha256": "220fa0531d33565e7a4ba4ecec424d07ee77e6ec143892c57f2835b371d2e644",
+        "containing_canon_span": {
+          "start": 30049,
+          "end": 30282
+        }
+      }
+    },
+    {
+      "canon": 1075,
+      "clause": "p2",
+      "names": [
+        "MarriageImpedimentAuthorityCase",
+        "NewBaptizedImpedimentByCanon1075p2",
+        "canon1075p2_only_supreme_authority_can_establish_other_baptized_impediments",
+        "canon1075p2_missing_supreme_authority_blocks_new_impediment"
+      ],
+      "stable_id": "CIC:1075:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentAuthorityCase",
+        "CanonLaw.Stage4.Matrimony.NewBaptizedImpedimentByCanon1075p2",
+        "CanonLaw.Stage4.Matrimony.canon1075p2_only_supreme_authority_can_establish_other_baptized_impediments",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1075p2_missing_supreme_authority_blocks_new_impediment"
+      ],
+      "old_mapping": [
+        "NewBaptizedImpedimentByCanon1075p2",
+        "canon1075p2_only_supreme_authority_establishes_other_baptized_impediments",
+        "canon1075p2_missing_supreme_authority_blocks_new_impediment"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 78809,
+        "end": 78893,
+        "clause_text_sha256": "f7390e7c51524f1a783b42f0df91ca8b03a1b5dc5f1510e2f3dc15ae8b804278",
+        "containing_canon_span": {
+          "start": 78666,
+          "end": 78894
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 30192,
+        "end": 30281,
+        "clause_text_sha256": "bb484104557c46431d7cf7c63546c2e612103dcab6184fff3afd03b840b82ed3",
+        "containing_canon_span": {
+          "start": 30049,
+          "end": 30282
+        }
+      }
+    },
+    {
+      "canon": 1076,
+      "clause": "main",
+      "names": [
+        "CustomCannotCreateImpedimentByCanon1076",
+        "canon1076_custom_cannot_introduce_or_contradict_impediment",
+        "canon1076_custom_impediment_without_rejection_fails"
+      ],
+      "stable_id": "CIC:1076:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.CustomCannotCreateImpedimentByCanon1076",
+        "CanonLaw.Stage4.Matrimony.canon1076_custom_cannot_introduce_or_contradict_impediment",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1076_custom_impediment_without_rejection_fails"
+      ],
+      "old_mapping": [
+        "CustomCannotCreateImpedimentByCanon1076",
+        "canon1076_custom_cannot_introduce_or_contradict_impediment",
+        "canon1076_custom_impediment_without_rejection_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 78906,
+        "end": 78997,
+        "clause_text_sha256": "e5ffc347a6e814506e3c43814049c22e299fe1b5714271d36130395b2da02b8e",
+        "containing_canon_span": {
+          "start": 78894,
+          "end": 78998
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 30292,
+        "end": 30388,
+        "clause_text_sha256": "83ad27780f2dc94a13f7f27503686f907198fc24239fc1aad6f87b5d6189b84c",
+        "containing_canon_span": {
+          "start": 30282,
+          "end": 30389
+        }
+      }
+    },
+    {
+      "canon": 1077,
+      "clause": "p1",
+      "names": [
+        "TemporaryMarriageProhibitionCase",
+        "TemporaryMarriageProhibitionByCanon1077p1",
+        "canon1077p1_ordinary_prohibition_is_temporary_and_grave_cause_limited",
+        "canon1077p1_temporary_prohibition_without_grave_cause_fails"
+      ],
+      "stable_id": "CIC:1077:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.TemporaryMarriageProhibitionCase",
+        "CanonLaw.Stage4.Matrimony.TemporaryMarriageProhibitionByCanon1077p1",
+        "CanonLaw.Stage4.Matrimony.canon1077p1_ordinary_prohibition_is_temporary_and_grave_cause_limited",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1077p1_temporary_prohibition_without_grave_cause_fails"
+      ],
+      "old_mapping": [
+        "TemporaryMarriageProhibitionByCanon1077p1",
+        "canon1077p1_ordinary_prohibition_is_temporary_and_grave_cause_limited",
+        "canon1077p1_temporary_prohibition_without_grave_cause_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79015,
+        "end": 79218,
+        "clause_text_sha256": "54f42d0f3be97227026c44cfa2ce77fa96693e42a02ff4ee44f8cb127e9f5754",
+        "containing_canon_span": {
+          "start": 78998,
+          "end": 79300
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 30403,
+        "end": 30631,
+        "clause_text_sha256": "a7e04cad3b86c067e334b1e7b40f4e021641f0ad6eab645348a7749527f15f6f",
+        "containing_canon_span": {
+          "start": 30389,
+          "end": 30723
+        }
+      }
+    },
+    {
+      "canon": 1077,
+      "clause": "p2",
+      "names": [
+        "MarriageImpedimentAuthorityCase",
+        "DirimentClauseAuthorityByCanon1077p2",
+        "canon1077p2_only_supreme_authority_can_add_diriment_clause",
+        "canon1077p2_missing_supreme_diriment_authority_fails"
+      ],
+      "stable_id": "CIC:1077:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentAuthorityCase",
+        "CanonLaw.Stage4.Matrimony.DirimentClauseAuthorityByCanon1077p2",
+        "CanonLaw.Stage4.Matrimony.canon1077p2_only_supreme_authority_can_add_diriment_clause",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1077p2_missing_supreme_diriment_authority_fails"
+      ],
+      "old_mapping": [
+        "DirimentClauseAuthorityByCanon1077p2",
+        "canon1077p2_only_supreme_authority_adds_diriment_clause",
+        "canon1077p2_missing_supreme_diriment_authority_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79224,
+        "end": 79299,
+        "clause_text_sha256": "d9271be85cd7b8777d42fe465880368faf70d54340b01b25975b1b309eac6125",
+        "containing_canon_span": {
+          "start": 78998,
+          "end": 79300
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 30636,
+        "end": 30722,
+        "clause_text_sha256": "7cf48521580b7802db443a5eeef48cd26fa3a8de34150161402d863b89c1c3ad",
+        "containing_canon_span": {
+          "start": 30389,
+          "end": 30723
+        }
+      }
+    },
+    {
+      "canon": 1078,
+      "clause": "p1",
+      "names": [
+        "MarriageImpedimentDispensationCase",
+        "ReservedMarriageImpedimentsByCanon1078p2",
+        "ConsanguinityExcludedFromDispensationByCanon1078p3",
+        "OrdinaryDispensationScopeByCanon1078p1",
+        "canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments",
+        "canon1078p1_reserved_impediment_blocks_ordinary_dispensation"
+      ],
+      "stable_id": "CIC:1078:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentDispensationCase",
+        "CanonLaw.Stage4.Matrimony.ReservedMarriageImpedimentsByCanon1078p2",
+        "CanonLaw.Stage4.Matrimony.ConsanguinityExcludedFromDispensationByCanon1078p3",
+        "CanonLaw.Stage4.Matrimony.OrdinaryDispensationScopeByCanon1078p1",
+        "CanonLaw.Stage4.Matrimony.canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1078p1_reserved_impediment_blocks_ordinary_dispensation"
+      ],
+      "old_mapping": [
+        "OrdinaryDispensationScopeByCanon1078p1",
+        "canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments",
+        "canon1078p1_reserved_impediment_blocks_ordinary_dispensation"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79317,
+        "end": 79539,
+        "clause_text_sha256": "2cf419de774eb74c3a137c564059bd397a80f4a474b4f42550dcbdc44dcd85f8",
+        "containing_canon_span": {
+          "start": 79300,
+          "end": 79899
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 30737,
+        "end": 30958,
+        "clause_text_sha256": "7d6640d50f831b17a04e6d9a2f334e7aefde8c65bdeb42ef08c3139374fa0207",
+        "containing_canon_span": {
+          "start": 30723,
+          "end": 31355
+        }
+      }
+    },
+    {
+      "canon": 1078,
+      "clause": "p2",
+      "names": [
+        "MarriageImpedimentDispensationCase",
+        "ReservedMarriageImpedimentsByCanon1078p2",
+        "canon1078p2_reserved_impediment_is_one_of_the_listed_classes",
+        "canon1078p2_missing_both_reserved_impediment_routes_fails"
+      ],
+      "stable_id": "CIC:1078:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentDispensationCase",
+        "CanonLaw.Stage4.Matrimony.ReservedMarriageImpedimentsByCanon1078p2",
+        "CanonLaw.Stage4.Matrimony.canon1078p2_reserved_impediment_is_one_of_the_listed_classes",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1078p2_missing_both_reserved_impediment_routes_fails"
+      ],
+      "old_mapping": [
+        "canon1078p2_missing_both_reserved_impediment_routes_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79545,
+        "end": 79609,
+        "clause_text_sha256": "aae841b88af7be032fc086d2f16113207684a576968c4cb62c12673aa824ad15",
+        "containing_canon_span": {
+          "start": 79300,
+          "end": 79899
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 30963,
+        "end": 31031,
+        "clause_text_sha256": "4abff0677cce83e134ac16ac4e4a53a59d80e105f1c138e73811ccb05e8f3c69",
+        "containing_canon_span": {
+          "start": 30723,
+          "end": 31355
+        }
+      }
+    },
+    {
+      "canon": 1078,
+      "clause": "p2i1",
+      "names": [
+        "MarriageImpedimentDispensationCase",
+        "ReservedImpedimentByCanon1078p2i1",
+        "canon1078p2i1_orders_and_pontifical_vows_are_reserved",
+        "canon1078p2i1_missing_reserved_order_or_vow_route_fails"
+      ],
+      "stable_id": "CIC:1078:p2i1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentDispensationCase",
+        "CanonLaw.Stage4.Matrimony.ReservedImpedimentByCanon1078p2i1",
+        "CanonLaw.Stage4.Matrimony.canon1078p2i1_orders_and_pontifical_vows_are_reserved",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1078p2i1_missing_reserved_order_or_vow_route_fails"
+      ],
+      "old_mapping": [
+        "ReservedImpedimentByCanon1078p2i1",
+        "canon1078p2i1_orders_and_pontifical_vows_are_reserved",
+        "canon1078p2i1_missing_reserved_order_or_vow_route_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79613,
+        "end": 79732,
+        "clause_text_sha256": "68e3255db359f8252b3d0ce387d0acc2132a2cdc660251d3c762c9dd66ca8380",
+        "containing_canon_span": {
+          "start": 79300,
+          "end": 79899
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 31035,
+        "end": 31165,
+        "clause_text_sha256": "f2b3c55eaa7934e10f89047bfd9f99db560889effcbd1be976eee1a713be2d4e",
+        "containing_canon_span": {
+          "start": 30723,
+          "end": 31355
+        }
+      }
+    },
+    {
+      "canon": 1078,
+      "clause": "p2i2",
+      "names": [
+        "MarriageImpedimentDispensationCase",
+        "ReservedImpedimentByCanon1078p2i2",
+        "canon1078p2i2_crime_impediment_is_reserved",
+        "canon1078p2i2_missing_crime_impediment_route_fails"
+      ],
+      "stable_id": "CIC:1078:p2i2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentDispensationCase",
+        "CanonLaw.Stage4.Matrimony.ReservedImpedimentByCanon1078p2i2",
+        "CanonLaw.Stage4.Matrimony.canon1078p2i2_crime_impediment_is_reserved",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1078p2i2_missing_crime_impediment_route_fails"
+      ],
+      "old_mapping": [
+        "ReservedImpedimentByCanon1078p2i2",
+        "canon1078p2i2_crime_impediment_is_reserved",
+        "canon1078p2i2_missing_crime_impediment_route_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79736,
+        "end": 79778,
+        "clause_text_sha256": "8a56bcf6df6569b99076004b767d96b67c9b510e3b581e185cb1868faa6b9c67",
+        "containing_canon_span": {
+          "start": 79300,
+          "end": 79899
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 31169,
+        "end": 31216,
+        "clause_text_sha256": "0dd07f8fb50c157f504297d2a566ec8dc0ddb5dba591e0ac6bb7973f3c1295b3",
+        "containing_canon_span": {
+          "start": 30723,
+          "end": 31355
+        }
+      }
+    },
+    {
+      "canon": 1078,
+      "clause": "p3",
+      "names": [
+        "MarriageImpedimentDispensationCase",
+        "ConsanguinityExcludedFromDispensationByCanon1078p3",
+        "NonDispensableConsanguinityByCanon1078p3",
+        "canon1078p3_direct_and_second_degree_consanguinity_cannot_be_dispensed",
+        "canon1078p3_consanguinity_with_dispensation_fails_non_dispensability"
+      ],
+      "stable_id": "CIC:1078:p3@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpedimentDispensationCase",
+        "CanonLaw.Stage4.Matrimony.ConsanguinityExcludedFromDispensationByCanon1078p3",
+        "CanonLaw.Stage4.Matrimony.NonDispensableConsanguinityByCanon1078p3",
+        "CanonLaw.Stage4.Matrimony.canon1078p3_direct_and_second_degree_consanguinity_cannot_be_dispensed",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1078p3_consanguinity_with_dispensation_fails_non_dispensability"
+      ],
+      "old_mapping": [
+        "NonDispensableConsanguinityByCanon1078p3",
+        "canon1078p3_direct_and_second_degree_consanguinity_are_not_dispensed",
+        "canon1078p3_consanguinity_with_dispensation_fails_non_dispensability"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79784,
+        "end": 79898,
+        "clause_text_sha256": "3f7feaca747ffcd2c98253305c35c4c85e4dfe1a61e70d21ff0201be39776f14",
+        "containing_canon_span": {
+          "start": 79300,
+          "end": 79899
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 31221,
+        "end": 31354,
+        "clause_text_sha256": "2cfe0b226d7b4aa0aef20066f9607b6cd28ce7e74990cc1d6b5003bf0a875f43",
+        "containing_canon_span": {
+          "start": 30723,
+          "end": 31355
+        }
+      }
+    },
+    {
+      "canon": 1079,
+      "clause": "p1",
+      "names": [
+        "EmergencyMarriageDispensationCase",
+        "EmergencyDispensationByCanon1079p1",
+        "canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments",
+        "canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty"
+      ],
+      "stable_id": "CIC:1079:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase",
+        "CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p1",
+        "CanonLaw.Stage4.Matrimony.canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty"
+      ],
+      "old_mapping": [
+        "EmergencyMarriageDispensationCase",
+        "EmergencyDispensationByCanon1079p1",
+        "canon1079p1_faculty_scope_includes_form_and_nonpresbyterate_impediments",
+        "canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty",
+        "canon1079p1_presbyterate_impediment_is_excluded_from_local_ordinary_faculty"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 79916,
+        "end": 80258,
+        "clause_text_sha256": "c67d6648d8187d44e36289046a2170c9417e21a8b6517baafe6fad5f9a804ef4",
+        "containing_canon_span": {
+          "start": 79899,
+          "end": 80835
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 31369,
+        "end": 31722,
+        "clause_text_sha256": "4acb736b3bc52e0e843009c7379a39bdc77a27673b94a6195b6ccbecb4b22068",
+        "containing_canon_span": {
+          "start": 31355,
+          "end": 32331
+        }
+      }
+    },
+    {
+      "canon": 1079,
+      "clause": "p2",
+      "names": [
+        "EmergencyMarriageDispensationCase",
+        "EmergencyDispensationByCanon1079p2",
+        "canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty",
+        "canon1079p2_missing_all_source_named_ministers_blocks_faculty"
+      ],
+      "stable_id": "CIC:1079:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase",
+        "CanonLaw.Stage4.Matrimony.EmergencyDispensationByCanon1079p2",
+        "CanonLaw.Stage4.Matrimony.canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1079p2_missing_all_source_named_ministers_blocks_faculty"
+      ],
+      "old_mapping": [
+        "EmergencyMarriageDispensationCase",
+        "EmergencyDispensationByCanon1079p2",
+        "canon1079p2_pastor_delegated_minister_or_c1116_assistant_has_scoped_faculty",
+        "canon1079p2_missing_all_source_named_ministers_blocks_faculty",
+        "canon1079p2_missing_all_source_named_ministers_blocks_faculty"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 80264,
+        "end": 80542,
+        "clause_text_sha256": "d3fc30204805eb91703190216abf3e80c8aef0989472cec60c09c116fd79a64a",
+        "containing_canon_span": {
+          "start": 79899,
+          "end": 80835
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 31727,
+        "end": 32013,
+        "clause_text_sha256": "1f76d163c3a2fbc88aeaa1d1593cbd644e4963304ca727e05bb9de912055cfc8",
+        "containing_canon_span": {
+          "start": 31355,
+          "end": 32331
+        }
+      }
+    },
+    {
+      "canon": 1079,
+      "clause": "p3",
+      "names": [
+        "EmergencyMarriageDispensationCase",
+        "ConfessorEmergencyDispensationByCanon1079p3",
+        "canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment",
+        "canon1079p3_occult_internal_forum_faculty_requires_confessor_route"
+      ],
+      "stable_id": "CIC:1079:p3@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase",
+        "CanonLaw.Stage4.Matrimony.ConfessorEmergencyDispensationByCanon1079p3",
+        "CanonLaw.Stage4.Matrimony.canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1079p3_occult_internal_forum_faculty_requires_confessor_route"
+      ],
+      "old_mapping": [
+        "EmergencyMarriageDispensationCase",
+        "ConfessorEmergencyDispensationByCanon1079p3",
+        "canon1079p3_confessor_faculty_is_internal_forum_for_occult_impediment",
+        "canon1079p3_occult_internal_forum_faculty_requires_confessor_route"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 80548,
+        "end": 80706,
+        "clause_text_sha256": "d39d168c9c4f8383b928346854002f7fa1b2dcd00ba7cdee7f5b355c7ef12e59",
+        "containing_canon_span": {
+          "start": 79899,
+          "end": 80835
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 32018,
+        "end": 32191,
+        "clause_text_sha256": "ba257e1844021939984a41a5405322016b90ea192d9e4be67abd64fde79c7b55",
+        "containing_canon_span": {
+          "start": 31355,
+          "end": 32331
+        }
+      }
+    },
+    {
+      "canon": 1079,
+      "clause": "p4",
+      "names": [
+        "EmergencyMarriageDispensationCase",
+        "OrdinaryReachabilityByCanon1079p4",
+        "canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable"
+      ],
+      "stable_id": "CIC:1079:p4@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.EmergencyMarriageDispensationCase",
+        "CanonLaw.Stage4.Matrimony.OrdinaryReachabilityByCanon1079p4",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable"
+      ],
+      "old_mapping": [
+        "EmergencyMarriageDispensationCase",
+        "OrdinaryReachabilityByCanon1079p4",
+        "canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable",
+        "canon1079p4_telegraph_or_telephone_only_means_ordinary_is_unreachable"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 80712,
+        "end": 80834,
+        "clause_text_sha256": "81a1a9b3f4bfb9fd41cfd19de139ca894e6c6897ace4bc25ead1bc9ffa724036",
+        "containing_canon_span": {
+          "start": 79899,
+          "end": 80835
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 32196,
+        "end": 32330,
+        "clause_text_sha256": "7714665de7b0d06613d5759b3f419578bb15f6ba05e5100ed9e816bdca0d8b40",
+        "containing_canon_span": {
+          "start": 31355,
+          "end": 32331
+        }
+      }
+    },
+    {
+      "canon": 1080,
+      "clause": "p1",
+      "names": [
+        "ImmediateMarriageDispensationCase",
+        "CompetentActorByCanon1080",
+        "DispensableImpedimentByCanon1080",
+        "ImmediateMarriageDispensationByCanon1080p1",
+        "canon1080p1_qualified_prepared_danger_case_has_emergency_faculty"
+      ],
+      "stable_id": "CIC:1080:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.ImmediateMarriageDispensationCase",
+        "CanonLaw.Stage4.Matrimony.CompetentActorByCanon1080",
+        "CanonLaw.Stage4.Matrimony.DispensableImpedimentByCanon1080",
+        "CanonLaw.Stage4.Matrimony.ImmediateMarriageDispensationByCanon1080p1",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1080p1_qualified_prepared_danger_case_has_emergency_faculty"
+      ],
+      "old_mapping": [
+        "canon1080p1_prepared_danger_case_requires_emergency_power"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 80852,
+        "end": 81279,
+        "clause_text_sha256": "3cddb6a7340bd1a3cc08387a9725f3923d8365ab5de489837fe7b1056dc6ff3f",
+        "containing_canon_span": {
+          "start": 80835,
+          "end": 81502
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 32345,
+        "end": 32833,
+        "clause_text_sha256": "3283f0dd6d1e7cc8e9b8df85423f011828c6874ca5fe2de8f99ee8c207147821",
+        "containing_canon_span": {
+          "start": 32331,
+          "end": 33078
+        }
+      }
+    },
+    {
+      "canon": 1080,
+      "clause": "p2",
+      "names": [
+        "ImmediateMarriageDispensationCase",
+        "CompetentActorByCanon1080",
+        "DispensableImpedimentByCanon1080",
+        "MarriageConvalidationDispensationByCanon1080p2",
+        "canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty",
+        "canon1080p2_convalidation_danger_without_emergency_power_fails"
+      ],
+      "stable_id": "CIC:1080:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.ImmediateMarriageDispensationCase",
+        "CanonLaw.Stage4.Matrimony.CompetentActorByCanon1080",
+        "CanonLaw.Stage4.Matrimony.DispensableImpedimentByCanon1080",
+        "CanonLaw.Stage4.Matrimony.MarriageConvalidationDispensationByCanon1080p2",
+        "CanonLaw.Stage4.Matrimony.canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1080p2_convalidation_danger_without_emergency_power_fails"
+      ],
+      "old_mapping": [
+        "canon1080p2_convalidation_danger_without_emergency_power_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 81285,
+        "end": 81501,
+        "clause_text_sha256": "547cb7c4d987678f6cddc7ecabe2e88e45332c91729baa172ef7d8d8b9cddcfa",
+        "containing_canon_span": {
+          "start": 80835,
+          "end": 81502
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 32838,
+        "end": 33077,
+        "clause_text_sha256": "6ae157c0a14efd130dd0abb378bc73f91a9ed9b20364097312b07a40832a7c66",
+        "containing_canon_span": {
+          "start": 32331,
+          "end": 33078
+        }
+      }
+    },
+    {
+      "canon": 1081,
+      "clause": "main",
+      "names": [
+        "ExternalMarriageDispensationRecordCase",
+        "DispensationRecordByCanon1081",
+        "canon1081_owes_immediate_external_dispensation_report_and_registration",
+        "canon1081_missing_dispensation_report_blocks_record"
+      ],
+      "stable_id": "CIC:1081:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.ExternalMarriageDispensationRecordCase",
+        "CanonLaw.Stage4.Matrimony.DispensationRecordByCanon1081",
+        "CanonLaw.Stage4.Matrimony.canon1081_owes_immediate_external_dispensation_report_and_registration",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1081_missing_dispensation_report_blocks_record"
+      ],
+      "old_mapping": [
+        "DispensationRecordByCanon1081",
+        "canon1081_external_dispensation_is_reported_and_registered",
+        "canon1081_missing_dispensation_report_blocks_record"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 81514,
+        "end": 81702,
+        "clause_text_sha256": "bf5817e54b4db4a890135964acabcae9cf0e01cf243112862e2b8de3b9719465",
+        "containing_canon_span": {
+          "start": 81502,
+          "end": 81703
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 33088,
+        "end": 33295,
+        "clause_text_sha256": "4c6f7136316f5800fe5ebf06054f638e2c1e7c38b64bcf2391eaf7bd83447f82",
+        "containing_canon_span": {
+          "start": 33078,
+          "end": 33296
+        }
+      }
+    },
+    {
+      "canon": 1082,
+      "clause": "main",
+      "names": [
+        "InternalMarriageDispensationRecordCase",
+        "InternalForumDispensationRecordByCanon1082",
+        "canon1082_nonsacramental_internal_dispensation_requires_secret_register",
+        "canon1082_internal_dispensation_without_secret_register_fails"
+      ],
+      "stable_id": "CIC:1082:main@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.InternalMarriageDispensationRecordCase",
+        "CanonLaw.Stage4.Matrimony.InternalForumDispensationRecordByCanon1082",
+        "CanonLaw.Stage4.Matrimony.canon1082_nonsacramental_internal_dispensation_requires_secret_register",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1082_internal_dispensation_without_secret_register_fails"
+      ],
+      "old_mapping": [
+        "InternalForumDispensationRecordByCanon1082",
+        "canon1082_internal_forum_occult_dispensation_uses_secret_register",
+        "canon1082_internal_dispensation_without_secret_register_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 81715,
+        "end": 82012,
+        "clause_text_sha256": "4e612fe40f30219285799ea75e4280a55e83d5e83861fc3311480201b00393ce",
+        "containing_canon_span": {
+          "start": 81703,
+          "end": 82013
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 33306,
+        "end": 33640,
+        "clause_text_sha256": "f61997abdcf3a87bbe7015b135da916a9fead48c4059aff76c2499ab0d227389",
+        "containing_canon_span": {
+          "start": 33296,
+          "end": 33641
+        }
+      }
+    },
+    {
+      "canon": 1083,
+      "clause": "p1",
+      "names": [
+        "MarriageAgeRuleCase",
+        "MarriageAgeThresholdMetByCanon1083p1",
+        "MarriageAgeByCanon1083p1",
+        "canon1083p1_minimum_age_thresholds_are_separate_by_sex",
+        "canon1083p1_underage_male_party_fails_marriage_age_rule"
+      ],
+      "stable_id": "CIC:1083:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageAgeRuleCase",
+        "CanonLaw.Stage4.Matrimony.MarriageAgeThresholdMetByCanon1083p1",
+        "CanonLaw.Stage4.Matrimony.MarriageAgeByCanon1083p1",
+        "CanonLaw.Stage4.Matrimony.canon1083p1_minimum_age_thresholds_are_separate_by_sex",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1083p1_underage_male_party_fails_marriage_age_rule"
+      ],
+      "old_mapping": [
+        "MarriageAgeByCanon1083p1",
+        "canon1083p1_minimum_age_thresholds_are_separate_by_sex",
+        "canon1083p1_underage_male_party_fails_marriage_age_rule"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 82079,
+        "end": 82209,
+        "clause_text_sha256": "eb7b4b124cf266ea0be19512b1a5eea45545827a426593cded61b73aaa3eee29",
+        "containing_canon_span": {
+          "start": 82062,
+          "end": 82318
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 33698,
+        "end": 33853,
+        "clause_text_sha256": "21069095d6bbe1c62e9be56e38e1993964896538e026801a19e71b7ac3c438cf",
+        "containing_canon_span": {
+          "start": 33684,
+          "end": 33957
+        }
+      }
+    },
+    {
+      "canon": 1083,
+      "clause": "p2",
+      "names": [
+        "ConferenceMarriageAgeRuleCase",
+        "HigherMarriageAgeByCanon1083p2",
+        "canon1083p2_conference_higher_age_is_a_liceity_rule",
+        "canon1083p2_higher_conference_age_without_requirement_fails"
+      ],
+      "stable_id": "CIC:1083:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.ConferenceMarriageAgeRuleCase",
+        "CanonLaw.Stage4.Matrimony.HigherMarriageAgeByCanon1083p2",
+        "CanonLaw.Stage4.Matrimony.canon1083p2_conference_higher_age_is_a_liceity_rule",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1083p2_higher_conference_age_without_requirement_fails"
+      ],
+      "old_mapping": [
+        "HigherMarriageAgeByCanon1083p2",
+        "canon1083p2_conference_higher_age_is_a_liceity_rule",
+        "canon1083p2_higher_conference_age_without_requirement_fails"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 82215,
+        "end": 82317,
+        "clause_text_sha256": "aa053eccca65d6c6a36873a761eff20e44c8f7558f1834d7f4e7c74d2906e27f",
+        "containing_canon_span": {
+          "start": 82062,
+          "end": 82318
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 33858,
+        "end": 33956,
+        "clause_text_sha256": "e5383c228c4aa88a047916de154a21eda100853267841cff1c7fed9a7d378961",
+        "containing_canon_span": {
+          "start": 33684,
+          "end": 33957
+        }
+      }
+    },
+    {
+      "canon": 1084,
+      "clause": "p1",
+      "names": [
+        "MarriageImpotenceCase",
+        "QualifiedDirimentImpotenceByCanon1084p1",
+        "ImpotenceByCanon1084p1",
+        "canon1084p1_qualified_antecedent_perpetual_impotence_diriments_marriage",
+        "canon1084p1_antecedent_perpetual_impotence_requires_invalidity"
+      ],
+      "stable_id": "CIC:1084:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpotenceCase",
+        "CanonLaw.Stage4.Matrimony.QualifiedDirimentImpotenceByCanon1084p1",
+        "CanonLaw.Stage4.Matrimony.ImpotenceByCanon1084p1",
+        "CanonLaw.Stage4.Matrimony.canon1084p1_qualified_antecedent_perpetual_impotence_diriments_marriage",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1084p1_antecedent_perpetual_impotence_requires_invalidity"
+      ],
+      "old_mapping": [
+        "canon1084p1_antecedent_perpetual_impotence_requires_invalidity"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 82335,
+        "end": 82490,
+        "clause_text_sha256": "f97c724971db78e6faed922f8ef13c9558b5c04dd3244ef656da1b7ee8eb6676",
+        "containing_canon_span": {
+          "start": 82318,
+          "end": 82725
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 33971,
+        "end": 34140,
+        "clause_text_sha256": "bee0b9d08d7f0c26ca5849b7aafbc96a205ade33fba9cded58b07b48daaf3cd6",
+        "containing_canon_span": {
+          "start": 33957,
+          "end": 34428
+        }
+      }
+    },
+    {
+      "canon": 1084,
+      "clause": "p2",
+      "names": [
+        "MarriageImpotenceCase",
+        "DoubtfulImpotenceByCanon1084p2",
+        "canon1084p2_persisting_legal_or_factual_impotence_doubt_blocks_action_on_that_ground",
+        "canon1084p2_doubtful_impotence_does_not_support_impediment_or_nullity"
+      ],
+      "stable_id": "CIC:1084:p2@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageImpotenceCase",
+        "CanonLaw.Stage4.Matrimony.DoubtfulImpotenceByCanon1084p2",
+        "CanonLaw.Stage4.Matrimony.canon1084p2_persisting_legal_or_factual_impotence_doubt_blocks_action_on_that_ground",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1084p2_doubtful_impotence_does_not_support_impediment_or_nullity"
+      ],
+      "old_mapping": [
+        "canon1084p2_doubtful_impotence_does_not_support_impediment_or_nullity"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 82496,
+        "end": 82641,
+        "clause_text_sha256": "522a2e5add29d11ed8c5d43e99df0ad4bde0b91437a2bc074cb12a11f5f95312",
+        "containing_canon_span": {
+          "start": 82318,
+          "end": 82725
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 34145,
+        "end": 34322,
+        "clause_text_sha256": "ae2fa199142d3ee083b8fbcbbcc2f160ab2f57e023df9cc0f6f8e2896e09a6a5",
+        "containing_canon_span": {
+          "start": 33957,
+          "end": 34428
+        }
+      }
+    },
+    {
+      "canon": 1084,
+      "clause": "p3",
+      "names": [
+        "MarriageSterilityCase",
+        "SterilityByCanon1084p3",
+        "canon1084p3_sterility_itself_neither_prohibits_nor_invalidates",
+        "canon1084p3_preserves_independent_canon1098_invalidity_ground",
+        "canon1084p3_sterility_does_not_prohibit_or_invalidate"
+      ],
+      "stable_id": "CIC:1084:p3@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.MarriageSterilityCase",
+        "CanonLaw.Stage4.Matrimony.SterilityByCanon1084p3",
+        "CanonLaw.Stage4.Matrimony.canon1084p3_sterility_itself_neither_prohibits_nor_invalidates",
+        "CanonLaw.Stage4.Matrimony.canon1084p3_preserves_independent_canon1098_invalidity_ground",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1084p3_sterility_does_not_prohibit_or_invalidate"
+      ],
+      "old_mapping": [
+        "canon1084p3_sterility_does_not_prohibit_or_invalidate"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 82647,
+        "end": 82724,
+        "clause_text_sha256": "7144b8db3017dcaef02c8ceec343050c8154ae14c0ceaefb96ee0c4b20387ce2",
+        "containing_canon_span": {
+          "start": 82318,
+          "end": 82725
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 34327,
+        "end": 34427,
+        "clause_text_sha256": "c13054d3c6400f29ac1fa0ed4ba72fda5be5bca733e7ad4efa5069108042068f",
+        "containing_canon_span": {
+          "start": 33957,
+          "end": 34428
+        }
+      }
+    },
+    {
+      "canon": 1085,
+      "clause": "p1",
+      "names": [
+        "PriorBondByCanon1085p1",
+        "canon1085p1_prior_bond_precludes_valid_marriage_attempt",
+        "canon1085p1_prior_marriage_bond_requires_invalidity_of_attempt"
+      ],
+      "stable_id": "CIC:1085:p1@archive-853b93dd0ad7",
+      "nonprimary_alias": false,
+      "qualified_names": [
+        "CanonLaw.Stage4.Matrimony.PriorBondByCanon1085p1",
+        "CanonLaw.Stage4.Matrimony.canon1085p1_prior_bond_precludes_valid_marriage_attempt",
+        "CanonLaw.Stage4.BookIVSubstantive.canon1085p1_prior_marriage_bond_requires_invalidity_of_attempt"
+      ],
+      "old_mapping": [
+        "canon1085p1_prior_marriage_bond_requires_invalidity_of_attempt"
+      ],
+      "source_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 82742,
+        "end": 82836,
+        "clause_text_sha256": "c950e909a33baf8c6a8af99763a684f4f31eeab97d71d56cd655f8dde3835978",
+        "containing_canon_span": {
+          "start": 82725,
+          "end": 83019
+        }
+      },
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+        "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "source_lock_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+        "coordinate": "normalized_page_text",
+        "start": 34442,
+        "end": 34550,
+        "clause_text_sha256": "d26b1a4321b893a9de71abae7ff0075448938013da2d3a2f3902d715e1a4c192",
+        "containing_canon_span": {
+          "start": 34428,
+          "end": 34777
+        }
+      }
+    },
+    {
+      "canon": 1080,
+      "clause": "main",
+      "names": [
+        "canon1080_prepared_delay_without_emergency_dispensation_fails"
+      ],
+      "stable_id": null,
+      "nonprimary_alias": true,
+      "qualified_names": [
+        "CanonLaw.Stage4.BookIVSubstantive.canon1080_prepared_delay_without_emergency_dispensation_fails"
+      ]
+    }
+  ],
+  "proof_inspection_unique_declaration_count": 168,
+  "stage5_bridge_declarations": [
+    "CanonLaw.Stage5.BooksIVVIIApplicability.Canon1071ReviewedRoute",
+    "CanonLaw.Stage5.BooksIVVIIApplicability.canon1071_restricted_case_needs_license_or_necessity"
+  ]
+}

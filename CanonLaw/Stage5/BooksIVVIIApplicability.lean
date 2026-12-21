@@ -56,21 +56,17 @@ theorem canon604_national_route_requires_conference_territory (c : Case)
 
 /-- C.1071 is a license or necessity condition for the identified restricted
 marriage route. This is not a finding of marriage invalidity. -/
-def Canon1071ReviewedRoute (c : Case) (m : Matrimony.MarriagePreparation) : Prop :=
+def Canon1071ReviewedRoute (c : Case) (m : Matrimony.RestrictedMarriageAssistanceCase) : Prop :=
   c.provision = "CIC:1071:p1:all" ∧ assess c = .confirmed ∧
-  Matrimony.MarriageAssistanceLicenseByCanon1071 m
+  m.assistanceLicitUnderCanon1071 ∧ Matrimony.MarriageAssistanceLicenseByCanon1071 m
 
 theorem canon1071_restricted_case_needs_license_or_necessity (c : Case)
-    (m : Matrimony.MarriagePreparation)
+    (m : Matrimony.RestrictedMarriageAssistanceCase)
     (route : Canon1071ReviewedRoute c m)
-    (restricted : m.partiesAreVagrants ∨ m.civilLawBarsOrDoesNotRecognizeMarriage ∨
-      m.naturalObligationsToPriorPartnerOrChildren ∨
-      m.partyNotoriouslyAbandonedCatholicFaith ∨ m.partyBoundByCensure ∨
-      (m.minorChildOfFamily ∧ m.parentsUnawareOrReasonablyOpposed) ∨
-      m.marriageByProxy) :
-    m.ordinaryLicenseForAssistance ∨ m.necessityForAssistance :=
+    (restricted : Matrimony.RestrictedMarriageCaseByCanon1071 m) :
+    Matrimony.AssistanceLicenseConditionByCanon1071 m :=
   Matrimony.canon1071_restricted_marriage_cases_require_ordinary_license_or_necessity
-    m route.2.2 restricted
+    m route.2.2.2 restricted route.2.2.1
 
 /-- C.1630's usable-day count is external to the temporal version selector.
 A timely appeal requires both an assessed applicable provision and the

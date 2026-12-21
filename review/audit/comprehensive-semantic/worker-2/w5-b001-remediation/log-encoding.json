@@ -1,0 +1,68 @@
+[
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/existing-semantic-repairs-fixture.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/initial-existing-semantic-repairs-fixture.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/initial-targeted-bookiv-build.log",
+    "original_sha256": "3545a027fa2fec1a09f75ab622b3fadd21aa7485a4eaf0689a3200303f313525",
+    "decoded_encoding": "utf-16",
+    "normalized_lf_utf8_sha256": "846c523927226723d04a1ca101a37dc49f66d96294c2324f49677994cfbb09f0"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/initial-targeted-proof-inspection.log",
+    "original_sha256": "f69dc252e64e54d213f70ed0bba20a41c9b9bdcc61c519802ee31bc4a32488e8",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "bba5c72456a6f492dda5bdc7a631f8e903a69a3dcfc2e49ed0784e32c122079f"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/initial-targeted-regression.log",
+    "original_sha256": "5852b44b75c5fdd27c1702167dd57beea64064821f517b798c8dc2cbc709823b",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "ac3ddbd8e19c8bbeb978f17748d7323e828bef970664572831ca77d4ef7d2e61"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/targeted-bookiv-build.log",
+    "original_sha256": "fcf409257b62c922dff9d9efaae5a6f55abb08c0b3ea4db0249cc02938f983b4",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "6e328e020cf9e1f5fe0f6cb4980c4c30e9395f8fe18f9e17d3ae8706914b8024"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/targeted-matrimony-build.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/targeted-matrimony-initial-import-error.log",
+    "original_sha256": "f519be62f74001b2eaf52522f6e2450c4ed4a9bc242ae8de4663aba506499da3",
+    "decoded_encoding": "utf-16",
+    "normalized_lf_utf8_sha256": "49850c3352eec97d45c1d71fca02d5fd4e71586074096d10d657668a19942c14"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/targeted-proof-inspection.log",
+    "original_sha256": "9a1fa0f3f70fb0a258f1f649fac7e44e6400bbb8cdcfe3909ddda14c51d8b2ca",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "f2d090ff5c5b27c5e8ee0e9f563c6184908deab7492ee7e1d4bc5a359d453bff"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/targeted-regression.log",
+    "original_sha256": "86b4ec063f9989f21d70aee14572887dd9b3e86aacb8defee2ad0fe3f2c11701",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "faaac9687da0048f7a3a60012e76e24756bd1664df6b2210d1d4d99469df51d3"
+  },
+  {
+    "path": "review/audit/comprehensive-semantic/worker-2/w5-b001-remediation/targeted-stage5-build.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decoded_encoding": "utf-8-sig",
+    "normalized_lf_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

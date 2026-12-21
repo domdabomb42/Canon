@@ -1,0 +1,478 @@
+{
+  "worker": 2,
+  "reviewed_worker": 5,
+  "batch": 1,
+  "frozen_commit": "c8ed2c0e1e18bcecf7d00f80d6c6a606705d6ee6",
+  "primary_credit": 0,
+  "frozen_artifact_hashes_verified": 8,
+  "assignment_exact_50_prefix": true,
+  "exact_source_witness_checks": 100,
+  "original_receipts": {
+    "PASS": 14,
+    "UNRESOLVED": 36,
+    "corrected": 0
+  },
+  "frozen_regressions": {
+    "files": 50,
+    "examples": 174,
+    "axiom_probe_count": 87,
+    "note": "Static review and preexisting recorded results; no independent rerun of frozen historical fixture under remediated model"
+  },
+  "category_counts": {
+    "CATEGORY_3": 32,
+    "CATEGORY_1": 3,
+    "CATEGORY_2": 2
+  },
+  "records": [
+    {
+      "stable_id": "CIC:639:p1@archive-be259afe3e25",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-001-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed aggregate clause-scope defect; authorized-debt antecedent additionally omits juridic-person debt incurred without permission (etiam); W1 owner required."
+    },
+    {
+      "stable_id": "CIC:639:p2@archive-be259afe3e25",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-002-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed aggregate scope defect; both permitted own-goods and superior-mandated institute business cases must remain separate; W1 owner required."
+    },
+    {
+      "stable_id": "CIC:639:p3@archive-be259afe3e25",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-003-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed juridic-person negative outcome absent and aggregate scope; W1 owner required."
+    },
+    {
+      "stable_id": "CIC:639:p4@archive-be259afe3e25",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-004-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed beneficiary/target error, source also misconstrued from erroneous archive instituti; AAS institui denotes action brought against beneficiary. No institute-claimant restriction in exact source. W1 owner and source proposal."
+    },
+    {
+      "stable_id": "CIC:639:p5@archive-be259afe3e25",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-005-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed certainty, ordinary revenues, legitimate amortization and duration absent; W1 owner required."
+    },
+    {
+      "stable_id": "CIC:640:main@archive-be259afe3e25",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-006-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed local circumstances and own goods omitted; satagant indicates care/effort and actual performance not guaranteed. W1 owner required."
+    },
+    {
+      "stable_id": "CIC:1064:main@archive-853b93dd0ad7",
+      "original_initial_severity": "UNRESOLVED",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-007-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Reject Category 1 interpretation framing: source directly states same c1063 assistance, conditional expert hearing if opportune, experienced and expert men/women. Actual model underrepresents explicit condition/scope. Category 3; new scoped duty and typed same-assistance context drafted. Minor Latin whitespace source proposal."
+    },
+    {
+      "stable_id": "CIC:1065:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "UNRESOLVED",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-008-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Reject Category 1 as technical omission: exact antequam ad matrimonium admittantur requires prior-admission relation, which may be supplied independent of ceremony. No need choose actual admission date; separate owed duty and actual receipt. Category 3."
+    },
+    {
+      "stable_id": "CIC:1065:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-009-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Source both sacramental recommendations represented generally but intensity (enixe) and source purpose fruitfulness not explicit; enhance and add recommendation/nonperformance boundary; receipt PASS remains historical."
+    },
+    {
+      "stable_id": "CIC:1066:main@archive-853b93dd0ad7",
+      "original_initial_severity": "UNRESOLVED",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-010-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Reject Category 1 as technical abstraction: constare debet before celebration, both valid and licit clearance required; lack of known obstacle cannot by itself supply established findings. Category 3."
+    },
+    {
+      "stable_id": "CIC:1067:main@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-011-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed conference duty to establish examination/banns or suitable procedure and subsequent pastor permission after observance missing. Category 3 drafted."
+    },
+    {
+      "stable_id": "CIC:1068:main@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-012-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed Category 3 sufficiency-direction defect plus separate Category 2 raw English typo; both separate JSONL entries preserved and alternate professional English witness sourced. Sworn-if-warranted requirement separate. Category 3 drafted."
+    },
+    {
+      "stable_id": "CIC:1069:main@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-013-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed source named recipients absent, also duty vs actual reporting; exact alternative target classes and duty drafted."
+    },
+    {
+      "stable_id": "CIC:1070:main@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-014-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed timing/result content omitted, duty not guaranteed notice; source exact assisting-pastor scope and authentic document drafted."
+    },
+    {
+      "stable_id": "CIC:1071:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-015-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed local Ordinary permission absent; additionally actual licit assistance must be the guard, not force license or necessity for every restricted marriage when nobody assists. Shared route drafted."
+    },
+    {
+      "stable_id": "CIC:1071:p1i1@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-016-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed item classification; inherits both local Ordinary license and assistance guard deficiencies; corrected shared route and item-specific tests drafted."
+    },
+    {
+      "stable_id": "CIC:1071:p1i2@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-017-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed civil-law disjunction abstract fact; inherits both local Ordinary license and assistance guard; corrected same route drafted."
+    },
+    {
+      "stable_id": "CIC:1071:p1i3@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-018-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed prior natural-obligation item scope; inherits local Ordinary actor and assistance guard; drafted."
+    },
+    {
+      "stable_id": "CIC:1071:p1i4@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-019-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed notorious rejection clause (not generic apostasy status); inherits local Ordinary actor and assistance guard; drafted."
+    },
+    {
+      "stable_id": "CIC:1071:p1i5@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-020-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed censure input and inherited scope/direction; drafted."
+    },
+    {
+      "stable_id": "CIC:1071:p1i6@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-021-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed source split overlap p1i6/i7 and inherited local Ordinary and assistance guard. Source proposal exact narrower i6 span, no inventory edit; Category 3 drafted."
+    },
+    {
+      "stable_id": "CIC:1071:p1i7@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-022-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Exact recovered item7 matches source. Inherited license/assistance guard; separate c1105 cross-reference does not impose an unconditional requirement for proxy forms in every contemplated case. Source alignment proposal."
+    },
+    {
+      "stable_id": "CIC:1071:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-023-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed grant restriction versus forced grant and adapted c1125 norms; same actual local Ordinary grant retained to prevent bypass via independent field. Drafted."
+    },
+    {
+      "stable_id": "CIC:1072:main@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-024-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "PASS requires reopening technical duty/performance distinction: local age qualification and obligation of pastoral care, not guaranteed actual discouragement. Drafted."
+    },
+    {
+      "stable_id": "CIC:1073:main@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-025-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed wholly wrong Stage4 declaration mapping (prohibition scope actually concerns c1077, not c1073). Correct exact diriment incapacity rule and mapping drafted."
+    },
+    {
+      "stable_id": "CIC:1074:main@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-026-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "PASS insufficient: source explicitly otherwise occult; old model has negative public only, and c1079 occult independent. Complement classification and c1079 same proofability condition drafted."
+    },
+    {
+      "stable_id": "CIC:1075:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-027-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed missing exclusive supreme actor and divine-law diriment declaration. Drafted."
+    },
+    {
+      "stable_id": "CIC:1075:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-028-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed exclusive competence and not actual rulemaking. Drafted."
+    },
+    {
+      "stable_id": "CIC:1076:main@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-029-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Accepted scoped source mapping of custom rejection after either triggering classification (no new repair); preserve review limits."
+    },
+    {
+      "stable_id": "CIC:1077:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-030-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed missing local ordinary, particular case, source subject alternatives and temporary/cause-persistence faculty. Drafted."
+    },
+    {
+      "stable_id": "CIC:1077:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-031-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed exclusive capability not actual addition. Drafted."
+    },
+    {
+      "stable_id": "CIC:1078:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-032-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed missing territorial/subject faculty; source reservation list actual route must connect to p2 and absolute p3. Drafted."
+    },
+    {
+      "stable_id": "CIC:1078:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-033-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "List union source matched but PASS cross-canon reservation insufficient: same union now used in p1 faculty; exact positive mapping added. No new primary credit."
+    },
+    {
+      "stable_id": "CIC:1078:p2i1@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-034-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed sacred orders/vow branches: explicit public perpetual vow of chastity in religious institute of pontifical right. Drafted."
+    },
+    {
+      "stable_id": "CIC:1078:p2i2@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-035-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "PASS exact named input but source cross-ref required same c1090 case rather than opaque independent flag. Drafted using same alleged crime case conditions; actual classification remains review dependent."
+    },
+    {
+      "stable_id": "CIC:1078:p3@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-036-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "PASS exact classes but relation to factual grant ambiguous. Legal non-dispensability specified, independent attempted actual grant; preserved cross-canon under c1079 and 1080. Drafted."
+    },
+    {
+      "stable_id": "CIC:1079:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-037-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Source-relative emergency faculty otherwise consistent at supplied scope; add explicit absolute c1078p3 non-dispensability guard to impediment faculty, preserve form faculty and p1 exact presbyterate exclusion. Drafted cross-canon supplement."
+    },
+    {
+      "stable_id": "CIC:1079:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-038-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Source-relative same p1 power, unreachable and exact actor alternatives consistent; add inherited c1078p3 absolute bar to impediment faculty, no change to form faculty. Drafted cross-canon supplement."
+    },
+    {
+      "stable_id": "CIC:1079:p3@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-039-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Source p3 uses danger of death (not necessarily p1 urgent phrase), occult actual case complement, internal forum both variants. Preserve c1078p3 absolute ban and only ecclesiastical dispensability. Drafted."
+    },
+    {
+      "stable_id": "CIC:1079:p4@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-040-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Scoped p4 deemed unreachable if only telegraph/telephone correctly one-way implication; no current-law/technology claim. Retain original scoped PASS."
+    },
+    {
+      "stable_id": "CIC:1080:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-041-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed wrong forced grant and reservation exclusion in consequent, omitted prescribed local Ordinary/occult other actors. Faculty requires source trigger and exact same eligible actor/impediment. Drafted."
+    },
+    {
+      "stable_id": "CIC:1080:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-042-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed convalidation extension missing inherited scope and exact same dispensable impediment; not actual grant. AAS official erratum and archive discrepancy separate. Drafted."
+    },
+    {
+      "stable_id": "CIC:1081:main@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-043-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed external forum actor, immediate notice and actual grant trigger absent; duty/record not factual performance. Drafted."
+    },
+    {
+      "stable_id": "CIC:1082:main@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-044-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed non-sacramental forum, rescript exception, later publicity no additional external dispensation needed absent. Drafted."
+    },
+    {
+      "stable_id": "CIC:1083:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-045-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "PASS insufficient: actual threshold classification lacks necessary legal incapacity link; correct source age rule, preserve independently lawful dispensation. Printed validum vs archive valide provenance. Drafted."
+    },
+    {
+      "stable_id": "CIC:1083:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-046-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed authority competence missing, rule incorrectly equates actual higher age norm with performance; legal requirement scoped to licit celebration and supplied exception. Drafted."
+    },
+    {
+      "stable_id": "CIC:1084:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-047-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed coeundi, either party, antecedent/perpetual and absolute/relative qualification. Drafted."
+    },
+    {
+      "stable_id": "CIC:1084:p2@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-048-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "PASS insufficient: legal/factual persisting doubt and only that ground of procedural obstacle/nullity; unrelated proven grounds remain independent. Exact historical erratum confirmed. Drafted."
+    },
+    {
+      "stable_id": "CIC:1084:p3@archive-853b93dd0ad7",
+      "original_initial_severity": "MAJOR",
+      "original_final_severity": "UNRESOLVED",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-049-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Confirmed sterility of itself not global negation of invalidity; actual c1098 independent deception cause preserved with explicit proof. Drafted."
+    },
+    {
+      "stable_id": "CIC:1085:p1@archive-853b93dd0ad7",
+      "original_initial_severity": "PASS",
+      "original_final_severity": "PASS",
+      "frozen_source_span_check": "exact Latin and English raw matches frozen inventory; semantic alignment/provenance anomalies documented separately",
+      "fixture": "review/audit/comprehensive-semantic/worker-5/provision-050-check.lean",
+      "historical_fixture_reported_verification": "passed",
+      "independent_finding": "Accepted source-relative prior-bond invalidity irrespective of consummation; no new concrete validity claim, positive mapping helper added."
+    }
+  ]
+}
