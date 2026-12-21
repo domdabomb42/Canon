@@ -21076,6 +21076,182 @@
     "verification_output": "'worker1_c188_same_grave_unjust_causal_fear_invalidates' does not depend on any axioms\n'worker1_c188_unrelated_fear_cannot_establish_causal_route' does not depend on any axioms\n'worker1_c188_same_event_deceit_causing_actual_resignation_invalid' does not depend on any axioms\n'worker1_c188_substantial_error_and_simony_independently_invalidate' does not depend on any axioms\n'worker1_c188_grave_fear_without_unjustice_no_ground_if_others_absent' does not depend on any axioms\n"
   },
   {
+    "worker": 1,
+    "stable_id": "CIC:189:p3@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "UNRESOLVED",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c189p3-calendar-deadline-actual-acceptance-communication-conditional-effect-date",
+    "semantic_comparison": "Latin resignation requiring acceptance lacks all force if not accepted within three months; one not requiring acceptance takes effect through legally made communication by resignant. English aligns. Prior selected acceptance tuple and generic actor scopes, arbitrary threeMonthsAfter, no actual exact act occurrence or c188 invalidity review, no positive lapse predicate after full expiry, no verified acceptance-required versus nonrequired classification, selected communication time with no actual communication event and presumed acceptance itself is exact effect instant. Revised c189 §2 actual accepting act-event same authority/resignation/title/person/office, continuous calendar three months cc202–203 with completed last day inclusive; applicable acceptance requirement by source with complete negative review, lapse only after final day passed with complete acceptance survey and no timely act, actual legal communication by resignant same act/title/office without acceptance, independent live valid local title and c188 defect review. Effect timing in required route explicitly conditioned on independently legally established acceptance reading (at acceptance, actual first intimation of acceptance, or lawfully deferred date/trigger), distinguishes timely acceptance from later operative effect. 1917 AAS c190 §§1–2 explicitly vacancy when acceptance notified to resignant; 1983 c189 p3 omits explicit notification requirement in accepted branch, c54 general decree intimation may matter depending on act form and applicable norm. Canonist F. G. Morrissey 2015 describes acceptance effect and lawful deferred nunc pro tunc practice for bishops. Exact historical and professional sources locked; no definitive universal current reading inferred, case-specific legal determination pending.",
+    "boundary_case": "Still-open three calendar months without acceptance cannot imply loss of force; on corresponding final day actual competent acceptance timely, day after late. After complete expiry and reviewed no timely acceptance, no force. Timely accepted act may have immediate effect if that legal timing established; otherwise actual first legally relevant notification or authorized deferred moment can be operative under established legal rule. Acceptance alone cannot determine effect if timing classification absent. No-acceptance-required resignation with complete negative requirement review and actual lawful holder communication takes effect then. Wrong actor/office/tenure or unrelated communication, operative defect or pre-effect revocation cannot establish effect.",
+    "specific_reason": "For resignation requiring acceptance, 1983 c189 §3 sets acceptance deadline but does not expressly establish effect moment. Historical 1917 c190 required notification; current source omitted explicit notice there, while c54 rules and commentary distinguish acceptance, notification and lawful deferred effect. Universal default remains disputed or insufficiently determined without qualified source/case interpretation.",
+    "supporting_evidence": [
+      "Pinned Latin/English c189 §3, c54 §1 decree notice and c6 §2 tradition.",
+      "Authoritative-domain historical AAS 1917 c190 §§1–2 exact PDF p41 sorted normalized slice [556,763) hash f68cb6b079d9a65d741ce689964067ea55b416973eb5366531b7bb9740ef16e3.",
+      "Morrissey canonical-office-loss commentary p75, exact separate PDF p1 [336,645) SHA 61a037d08122feb801b2cb7acca506f90c0518fa25022a23732968555a859041. Metadata supplemental-sources/c189-acceptance-effect-evidence.json."
+    ],
+    "attempted_repairs": [
+      "Compared controlling Latin/Vatican English, historical AAS c190 and c54 rule, c6 §2, qualified commentary and official authentic interpretation index. No canon-specific authentic interpretation found in locked list.",
+      "Implemented conditional actual timely acceptance and independent effect moment classification with immediate, actual-notification and lawfully deferred branches; modeled affirmative elapsed lapse and actual holder communication separately."
+    ],
+    "recommended_resolution": "Coordinator independently review whether c54 and other operative law determine notification or special deferred effect in a specified case; retain qualified conditional readings in universal model until supported authoritative resolution.",
+    "regression": "open CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_acceptance_on_final_calendar_day_is_timely\n    (c : OfficeResignationProcedure) act time\n    (actual : ActualAcceptanceByCanon189p2 c act time) (verified : c.calendarVerified)\n    (last : c.dateAt time = ThreeMonthAcceptanceDeadlineByCanon189p3 c) :\n    TimelyAcceptanceActByCanon189p3 c act time :=\n  ⟨actual,verified,by rw [last]; exact Nat.le_refl _⟩\n#print axioms worker1_c189p3_acceptance_on_final_calendar_day_is_timely\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_late_after_final_calendar_day_fails\n    (c : OfficeResignationProcedure) act time\n    (late : c.calendar.ordinalDay (ThreeMonthAcceptanceDeadlineByCanon189p3 c) < c.calendar.ordinalDay (c.dateAt time)) :\n    ¬ TimelyAcceptanceActByCanon189p3 c act time :=\n  fun timely => (Nat.not_lt_of_ge timely.2.2) late\n#print axioms worker1_c189p3_late_after_final_calendar_day_fails\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_elapsed_reviewed_no_acceptance_lacks_force\n    (c : OfficeResignationProcedure) (required : ResignationRequiresAcceptanceByCanon189p3 c)\n    (verified : c.calendarVerified)\n    (elapsed : c.calendar.ordinalDay (ThreeMonthAcceptanceDeadlineByCanon189p3 c) <\n      c.calendar.ordinalDay (c.dateAt c.assessmentAt))\n    (review : c.acceptanceReviewComplete) (none : ¬ TimelyAcceptanceByCanon189p3 c) :\n    ResignationWithoutForceByCanon189p3 c :=\n  ⟨required,verified,elapsed,review,none⟩\n#print axioms worker1_c189p3_elapsed_reviewed_no_acceptance_lacks_force\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_period_not_ended_cannot_lack_force_by_expiry\n    (c : OfficeResignationProcedure)\n    (notYet : c.calendar.ordinalDay (c.dateAt c.assessmentAt) ≤ c.calendar.ordinalDay (ThreeMonthAcceptanceDeadlineByCanon189p3 c)) :\n    ¬ ResignationWithoutForceByCanon189p3 c := fun lapsed => (Nat.not_lt_of_ge notYet) lapsed.2.2.1\n#print axioms worker1_c189p3_period_not_ended_cannot_lack_force_by_expiry\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_established_immediate_effect_reading\n    (c : OfficeResignationProcedure) act time\n    (operative : LegallyOperativeResignationByCanon189p3 c time)\n    (required : ResignationRequiresAcceptanceByCanon189p3 c)\n    (timely : TimelyAcceptanceActByCanon189p3 c act time)\n    (reading : c.acceptanceEffectReading act = .onAcceptance)\n    (established : c.acceptanceEffectRuleEstablished act c.actualResignation.tenure c.office .onAcceptance) :\n    EffectByCanon189p3 c time :=\n  .accepted act time time operative required timely (.onAcceptance reading established)\n#print axioms worker1_c189p3_established_immediate_effect_reading\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_established_notification_effect_reading\n    (c : OfficeResignationProcedure) act acceptedAt notifiedAt\n    (operative : LegallyOperativeResignationByCanon189p3 c notifiedAt)\n    (required : ResignationRequiresAcceptanceByCanon189p3 c)\n    (timely : TimelyAcceptanceActByCanon189p3 c act acceptedAt)\n    (reading : c.acceptanceEffectReading act = .onNotification)\n    (established : c.acceptanceEffectRuleEstablished act c.actualResignation.tenure c.office .onNotification)\n    (notice : FirstAcceptanceNotificationByCanon189p3 c act acceptedAt notifiedAt) :\n    EffectByCanon189p3 c notifiedAt :=\n  .accepted act acceptedAt notifiedAt operative required timely (.onNotification notifiedAt reading established notice)\n#print axioms worker1_c189p3_established_notification_effect_reading\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_timely_acceptance_and_authorized_deferred_effect\n    (c : OfficeResignationProcedure) act acceptedAt effectiveAt\n    (operative : LegallyOperativeResignationByCanon189p3 c effectiveAt)\n    (required : ResignationRequiresAcceptanceByCanon189p3 c)\n    (timely : TimelyAcceptanceActByCanon189p3 c act acceptedAt)\n    (reading : c.acceptanceEffectReading act = .deferred)\n    (established : c.acceptanceEffectRuleEstablished act c.actualResignation.tenure c.office .deferred)\n    (deferred : c.lawfulDeferredEffectOf act c.actualResignation.tenure c.office effectiveAt)\n    (after : acceptedAt.tick ≤ effectiveAt.tick) (byAssessment : effectiveAt.tick ≤ c.assessmentAt.tick) :\n    EffectByCanon189p3 c effectiveAt :=\n  .accepted act acceptedAt effectiveAt operative required timely (.deferred effectiveAt reading established deferred after byAssessment)\n#print axioms worker1_c189p3_timely_acceptance_and_authorized_deferred_effect\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_no_required_acceptance_actual_first_holder_communication_effect\n    (c : OfficeResignationProcedure) act time\n    (operative : LegallyOperativeResignationByCanon189p3 c time)\n    (review : c.acceptanceRequirementReviewComplete)\n    (notRequired : ¬ ResignationRequiresAcceptanceByCanon189p3 c)\n    (communicated : FirstCommunicationByResignantByCanon189p3 c act time) :\n    EffectByCanon189p3 c time :=\n  .communicated act time operative review notRequired communicated\n#print axioms worker1_c189p3_no_required_acceptance_actual_first_holder_communication_effect\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p3_no_established_effect_reading_no_timing_conclusion\n    (c : OfficeResignationProcedure) act acceptedAt time\n    (none : ∀ reading, ¬ c.acceptanceEffectRuleEstablished act c.actualResignation.tenure c.office reading) :\n    ¬ EffectDateOfAcceptanceByCanon189p3 c act acceptedAt time := by\n  intro effect\n  cases effect with\n  | onAcceptance _ established => exact none .onAcceptance established\n  | onNotification _ _ established _ => exact none .onNotification established\n  | deferred _ _ established _ _ _ => exact none .deferred established\n#print axioms worker1_c189p3_no_established_effect_reading_no_timing_conclusion",
+    "canon": 189,
+    "clause": "p3",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.OfficeResignationProcedure",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.OfficeResignationProcedure.TimelyAcceptanceByCanon189p3",
+      "CanonLaw.Stage4.OfficeResignationProcedure.EffectByCanon189p3",
+      "CanonLaw.Stage4.OfficeResignationProcedure.acceptance_after_three_months_has_no_canon189_effect",
+      "CanonLaw.Stage4.OfficeResignationProcedure.identified_timely_acceptance_gives_resignation_effect_under_canon189p3"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 60007,
+        "end": 60665
+      },
+      "exact_span": "Can. 189 — § 1. Renuntiatio, ut valeat, sive acceptatione eget sive non, auctoritati fieri debet cui provisio ad officium de quo agitur pertinet, et quidem scripto vel oretenus coram duobus testibus. § 2. Auctoritas renuntiationem iusta et proportionata causa non innixam ne acceptet. § 3. Renuntiatio quae acceptatione indiget, nisi intra tres menses acceptetur, omni vi caret; quae acceptatione non indiget effectum sortitur communicatione renuntiantis ad normam iuris facta. § 4. Renuntiatio, quamdiu effectum sortita non fuerit, a renuntiante revocari potest; effectu secuto revocari nequit, sed qui renuntiavit, officium alio ex titulo consequi potest. ",
+      "text": "Renuntiatio quae acceptatione indiget, nisi intra tres menses acceptetur, omni vi caret; quae acceptatione non indiget effectum sortitur communicatione renuntiantis ad normam iuris facta."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 16507,
+        "end": 17306
+      },
+      "exact_span": "Can. 189 §1. To be valid, a resignation, whether it requires acceptance or not, must be made to the authority to whom it pertains to make provision of the office in question; this must be done either in writing, or orally in the presence of two witnesses. §2. The authority is not to accept a resignation which is not based on a just and proportionate cause. §3. A resignation which requires acceptance lacks all force if it is not accepted within three months; one which does not require acceptance takes effect when it has been communicated by the one resigning according to the norm of law. §4. A resignation can be revoked by the one resigning as long as it has not taken effect; once it has taken effect it cannot be revoked, but the one who resigned can obtain the office by some other title. ",
+      "text": "A resignation which requires acceptance lacks all force if it is not accepted within three months; one which does not require acceptance takes effect when it has been communicated by the one resigning according to the norm of law."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T23:58:57.690706+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c189p3_acceptance_on_final_calendar_day_is_timely' does not depend on any axioms\n'worker1_c189p3_late_after_final_calendar_day_fails' does not depend on any axioms\n'worker1_c189p3_elapsed_reviewed_no_acceptance_lacks_force' does not depend on any axioms\n'worker1_c189p3_period_not_ended_cannot_lack_force_by_expiry' does not depend on any axioms\n'worker1_c189p3_established_immediate_effect_reading' does not depend on any axioms\n'worker1_c189p3_established_notification_effect_reading' does not depend on any axioms\n'worker1_c189p3_timely_acceptance_and_authorized_deferred_effect' does not depend on any axioms\n'worker1_c189p3_no_required_acceptance_actual_first_holder_communication_effect' does not depend on any axioms\n'worker1_c189p3_no_established_effect_reading_no_timing_conclusion' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:189:p4@reconciled",
+    "initial_severity": "CRITICAL",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "substantive_model",
+    "repair_id": "worker1-c189p4-prospective-revocation-before-effect-and-other-title",
+    "semantic_comparison": "Latin resignation may be revoked by resignant while not effected; once effected cannot be revoked, but former holder may obtain office by another title. English agrees. Previous RevocableBy required selected revocation act and absence of effect before time, allowing unknown effect timing to be interpreted as no effect; no actual act-event or actor/title scope. Reacquired route selected another act and generic provision relation with no actual event or distinct title, no required actual prior resignation loss nor chronology. Revised prospective faculty at query before effective resignation on complete time-specific review, legally live same resignation/title/person/office (not an already extinct request). Actual lawful revocation separately linked to occurrence and original holder actor/act/tenure/office. Post-effect explicit prohibition with equality at effect instant. Other-title nonbar from actual effective previous resignation distinguished from actual later independent canonical provision with actual distinct act/event/title and exact person/office and chronology. Uses c189 §3 conditional legally determined effect moment, whose independent interpretation remains pending; no automatic choice of acceptance or communication or deferred effect. Scope is local permission and title requirement, no general validity of later appointment from absence of revocation.",
+    "boundary_case": "Before actual legally established effect and with completed review, live resignation may be revoked without any actual revoking act. Prior effect at same instant or earlier blocks revocation, even if actor purports to revoke. Unknown effect review cannot establish permission. Actual later new canonical provision under distinct title and same office may reacquire after loss, whereas reusing original tenure, unverified title or merely a selected act cannot establish acquisition. Actual new title not inferred simply because previous resignation is irrevocable.",
+    "regression": "open CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p4_prospective_revocation_before_effect_without_actual_act\n    (c : OfficeResignationProcedure)\n    (live : c.resignationLegallyLiveAt c.resignationAct c.actualResignation.tenure c.holder c.office c.assessmentAt)\n    (review : c.effectReviewCompleteThrough c.assessmentAt)\n    (notYet : ¬ ∃ t, EffectByCanon189p3 c t ∧ t.tick ≤ c.assessmentAt.tick)\n    (none : ∀ act time, ¬ ActualLawfulRevocationByCanon189p4 c act time) :\n    RevocableByCanon189p4 c ∧ ¬ ∃ act time, ActualLawfulRevocationByCanon189p4 c act time := by\n  refine ⟨⟨c.assessedAfterResignation,Nat.le_refl _,live,review,notYet⟩,?_⟩\n  rintro ⟨act,time,actual⟩\n  exact none act time actual\n#print axioms worker1_c189p4_prospective_revocation_before_effect_without_actual_act\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p4_actual_effect_at_same_instant_bars_revocation\n    (c : OfficeResignationProcedure) time (effective : EffectByCanon189p3 c time) :\n    RevocationForbiddenAtByCanon189p4 c time ∧ ¬ RevocableAtByCanon189p4 c time :=\n  ⟨⟨time,effective,Nat.le_refl _⟩,revocation_after_effect_is_unavailable c time time effective (Nat.le_refl _)⟩\n#print axioms worker1_c189p4_actual_effect_at_same_instant_bars_revocation\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p4_incomplete_effect_review_no_established_permission\n    (c : OfficeResignationProcedure) time (incomplete : ¬ c.effectReviewCompleteThrough time) :\n    ¬ RevocableAtByCanon189p4 c time := fun revocable => incomplete revocable.2.2.2.1\n#print axioms worker1_c189p4_incomplete_effect_review_no_established_permission\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p4_actual_new_canonical_title_after_loss_reacquires\n    (c : OfficeResignationProcedure) lossTime act event time\n    (lost : EffectByCanon189p3 c lossTime)\n    (linked : c.actualResignation.facts.actEvent act = some event)\n    (occurred : c.facts.eventOccurred event time)\n    (newTitle : act ≠ c.actualResignation.tenure) (differentAct : act ≠ c.resignationAct)\n    (provided : c.newCanonicalProvision act c.actualResignation.tenure c.holder c.office time)\n    (after : lossTime.tick ≤ time.tick) (assessed : time.tick ≤ c.assessmentAt.tick) :\n    PriorResignationDoesNotBarOtherTitleByCanon189p4 c ∧ ReacquiredByOtherTitleByCanon189p4 c :=\n  ⟨⟨lossTime,lost⟩,⟨lossTime,act,event,time,lost,linked,occurred,newTitle,differentAct,provided,after,assessed⟩⟩\n#print axioms worker1_c189p4_actual_new_canonical_title_after_loss_reacquires\n\nopen CanonLaw.Stage4.OfficeResignationProcedure in\n theorem worker1_c189p4_prior_effect_without_new_title_does_not_reacquire\n    (c : OfficeResignationProcedure) time (effect : EffectByCanon189p3 c time)\n    (none : ∀ act time, ¬ c.newCanonicalProvision act c.actualResignation.tenure c.holder c.office time) :\n    PriorResignationDoesNotBarOtherTitleByCanon189p4 c ∧ ¬ ReacquiredByOtherTitleByCanon189p4 c :=\n  ⟨⟨time,effect⟩,no_other_title_no_canon189_reacquisition_route c none⟩\n#print axioms worker1_c189p4_prior_effect_without_new_title_does_not_reacquire",
+    "canon": 189,
+    "clause": "p4",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.OfficeResignationProcedure",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.OfficeResignationProcedure.RevocableByCanon189p4",
+      "CanonLaw.Stage4.OfficeResignationProcedure.ReacquiredByOtherTitleByCanon189p4",
+      "CanonLaw.Stage4.OfficeResignationProcedure.revocation_after_effect_is_unavailable",
+      "CanonLaw.Stage4.OfficeResignationProcedure.no_other_title_no_canon189_reacquisition_route"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 60007,
+        "end": 60665
+      },
+      "exact_span": "Can. 189 — § 1. Renuntiatio, ut valeat, sive acceptatione eget sive non, auctoritati fieri debet cui provisio ad officium de quo agitur pertinet, et quidem scripto vel oretenus coram duobus testibus. § 2. Auctoritas renuntiationem iusta et proportionata causa non innixam ne acceptet. § 3. Renuntiatio quae acceptatione indiget, nisi intra tres menses acceptetur, omni vi caret; quae acceptatione non indiget effectum sortitur communicatione renuntiantis ad normam iuris facta. § 4. Renuntiatio, quamdiu effectum sortita non fuerit, a renuntiante revocari potest; effectu secuto revocari nequit, sed qui renuntiavit, officium alio ex titulo consequi potest. ",
+      "text": "Renuntiatio, quamdiu effectum sortita non fuerit, a renuntiante revocari potest; effectu secuto revocari nequit, sed qui renuntiavit, officium alio ex titulo consequi potest."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 16507,
+        "end": 17306
+      },
+      "exact_span": "Can. 189 §1. To be valid, a resignation, whether it requires acceptance or not, must be made to the authority to whom it pertains to make provision of the office in question; this must be done either in writing, or orally in the presence of two witnesses. §2. The authority is not to accept a resignation which is not based on a just and proportionate cause. §3. A resignation which requires acceptance lacks all force if it is not accepted within three months; one which does not require acceptance takes effect when it has been communicated by the one resigning according to the norm of law. §4. A resignation can be revoked by the one resigning as long as it has not taken effect; once it has taken effect it cannot be revoked, but the one who resigned can obtain the office by some other title. ",
+      "text": "A resignation can be revoked by the one resigning as long as it has not taken effect; once it has taken effect it cannot be revoked, but the one who resigned can obtain the office by some other title."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:00:29.635685+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c189p4_prospective_revocation_before_effect_without_actual_act' does not depend on any axioms\n'worker1_c189p4_actual_effect_at_same_instant_bars_revocation' does not depend on any axioms\n'worker1_c189p4_incomplete_effect_review_no_established_permission' does not depend on any axioms\n'worker1_c189p4_actual_new_canonical_title_after_loss_reacquires' does not depend on any axioms\n'worker1_c189p4_prior_effect_without_new_title_does_not_reacquire' does not depend on any axioms\n"
+  },
+  {
+    "worker": 1,
+    "stable_id": "CIC:190:p1@reconciled",
+    "initial_severity": "MAJOR",
+    "final_severity": "MINOR",
+    "corrected": true,
+    "repair_kind": "combined",
+    "repair_id": "worker1-c190p1-same-issuer-simultaneous-provision-rights-and-prospective-transfer",
+    "semantic_comparison": "Latin transfer only by authority with right of provision over both office lost and office entrusted simultaneously. English aligns; archive comittitur vs AAS rendered committitur, exact locked p60 [237,357) SHA c9e68c9ec01aa01dd6f56aa478add1c088bd048f9a75faff9e610c9a0a91cfa1. Prior actual TransferCase mandatory act/event for assessing authority, two static rights of provision for issuer without time or identified tenure, so one could rely on rights held at different times. Revised prospective TransferAuthorityCase same holder and legally held exact prior tenure at proposed instant, distinct offices, same identified issuer actual right to provide both offices at this instant. Actual separate TransferCase extends and ties actual act/event/actor and same proposed actual time and transfer of exact prior tenure. Necessary authority gate flows through Canon190Prerequisites with later protections/notice independent. Does not infer actual transfer from both rights or full legality beyond clause.",
+    "boundary_case": "Authority can satisfy prospective two-office right gate without actual transfer. One right only, rights held by different persons or at a different instant, or same office rather than distinct proposed transfer offices does not qualify. Actual act is separate, and unwilling-holder protections/written communication remain additional c190 sources. Source spelling correction independent of model scope.",
+    "regression": "open CanonLaw.Stage4.OfficeTransfer in\n theorem worker1_c190p1_current_same_authority_both_rights_prospective_gate\n    (c : TransferAuthorityCase)\n    (prior : c.rightToProvideAt c.issuer c.priorOffice c.proposedAt)\n    (new : c.rightToProvideAt c.issuer c.newOffice c.proposedAt) :\n    MayTransferByCanon190p1 c := ⟨prior,new⟩\n#print axioms worker1_c190p1_current_same_authority_both_rights_prospective_gate\n\nopen CanonLaw.Stage4.OfficeTransfer in\n theorem worker1_c190p1_old_office_only_not_enough\n    (c : TransferAuthorityCase) (_prior : c.rightToProvideAt c.issuer c.priorOffice c.proposedAt)\n    (missing : ¬ c.rightToProvideAt c.issuer c.newOffice c.proposedAt) :\n    ¬ MayTransferByCanon190p1 c := fun rights => missing rights.2\n#print axioms worker1_c190p1_old_office_only_not_enough\n\nopen CanonLaw.Stage4.OfficeTransfer in\n theorem worker1_c190p1_right_at_other_time_not_current_dual_right\n    (c : TransferAuthorityCase) otherTime\n    (_old : c.rightToProvideAt c.issuer c.newOffice otherTime)\n    (nowMissing : ¬ c.rightToProvideAt c.issuer c.newOffice c.proposedAt) :\n    ¬ MayTransferByCanon190p1 c := fun rights => nowMissing rights.2\n#print axioms worker1_c190p1_right_at_other_time_not_current_dual_right\n\nopen CanonLaw.Stage4.OfficeTransfer in\n theorem worker1_c190p1_normal_transfer_prerequisite_uses_both_current_rights\n    (c : TransferCase) (effective : Canon190Prerequisites c) :\n    c.rightToProvideAt c.issuer c.priorOffice c.proposedAt ∧ c.rightToProvideAt c.issuer c.newOffice c.proposedAt :=\n  both_office_provision_rights_are_necessary c effective\n#print axioms worker1_c190p1_normal_transfer_prerequisite_uses_both_current_rights",
+    "canon": 190,
+    "clause": "p1",
+    "version_track": "reconciled_archive_witness",
+    "module": "CanonLaw.Stage4.OfficeTransfer",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.OfficeTransfer.TransferCase",
+      "CanonLaw.Stage4.OfficeTransfer.Canon190IssuerHasBothProvisionRights",
+      "CanonLaw.Stage4.OfficeTransfer.Canon190Prerequisites",
+      "CanonLaw.Stage4.OfficeTransfer.both_office_provision_rights_are_necessary"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "cache": "data/raw/2c8c22997ae76945.html",
+      "sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "locked": true,
+      "span": {
+        "start": 60688,
+        "end": 61058
+      },
+      "exact_span": "Can. 190 — § 1. Translatio ab eo tantum fieri potest, qui ius habet providendi officio quod amittitur et simul officio quod comittitur. § 2. Si translatio fiat invito officii titulari, gravis requiritur causa et, firmo semper iure rationes contrarias exponendi, servetur modus procedendi iure praescriptus. § 3. Translatio, ut effectum sortiatur, scripto intimanda est. ",
+      "text": "Translatio ab eo tantum fieri potest, qui ius habet providendi officio quod amittitur et simul officio quod comittitur."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann145-196_en.html",
+      "cache": "data/raw/2162d4c8d8adcfa4.html",
+      "sha256": "f63eac34d0ad8b11836f78cef470d3efeeb461674f4ce4a525513dbb693d899c",
+      "locked": true,
+      "span": {
+        "start": 17323,
+        "end": 17770
+      },
+      "exact_span": "Can. 190 §1. A transfer can be made only by a person who has the right of providing for the office which is lost as well as for the office which is conferred. §2. If a transfer is made when the officeholder is unwilling, a grave cause is required and the manner of proceeding prescribed by law is to be observed, always without prejudice to the right of proposing contrary arguments. §3. To take effect a transfer must be communicated in writing. ",
+      "text": "A transfer can be made only by a person who has the right of providing for the office which is lost as well as for the office which is conferred."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:01:42.763797+00:00",
+    "verification_status": "passed",
+    "regression_file": "tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean",
+    "verification_command": "lean -j 1 tmp/worker1-current.lean (per-clause regression from tests/fixtures/comprehensive_semantic_worker_1_batch_007.lean; private worktree LEAN_PATH)",
+    "verification_output": "'worker1_c190p1_current_same_authority_both_rights_prospective_gate' does not depend on any axioms\n'worker1_c190p1_old_office_only_not_enough' does not depend on any axioms\n'worker1_c190p1_right_at_other_time_not_current_dual_right' does not depend on any axioms\n'worker1_c190p1_normal_transfer_prerequisite_uses_both_current_rights' does not depend on any axioms\n"
+  },
+  {
     "worker": 2,
     "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
     "meaning": "Admission is invalid for someone currently bound by a sacred bond to an institute of consecrated life or already incorporated in a society of apostolic life, subject to preservation of canon 684. Both branches independently trigger the rule, with the transfer context affecting its application.",
@@ -29320,6 +29496,67 @@
     "completed_utc": "2026-12-20T22:54:07.766007+00:00"
   },
   {
+    "worker": 3,
+    "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
+    "canon": 1361,
+    "clause": "p4",
+    "source_witness": {
+      "source_id": "pascite_2021_la",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "coordinate": "normalized_registered_block_text_slices",
+      "clause_text_sha256": "5dddd70862fe2f43f12cb7e9fa1b32f0d752d1bfdb0c8915c77de921b0a17b5a",
+      "slices": [
+        {
+          "paragraph_index": 9,
+          "start": 234,
+          "end": 511,
+          "text_sha256": "5dddd70862fe2f43f12cb7e9fa1b32f0d752d1bfdb0c8915c77de921b0a17b5a",
+          "registered_slice_sha256": "204ed499bd25dbe654adf49c040c1b9e182b7f14586ee223fd3c482451a63815"
+        }
+      ]
+    },
+    "latin_text": "Remissio dari non debet donec, prudenti arbitrio Ordinarii, damnum forte illatum reus reparaverit; qui ad hanc reparationem vel restitutionem urgeri potest per unam ex poenis de quibus in can. 1336, §§ 2-4, quod valet etiam cum illi censura remittitur ad normam can. 1358, § 1.",
+    "english_text": "Remission must not be granted until, in the prudent judgement of the Ordinary, the offender has repaired any harm caused. The offender may be urged to make such reparation or restitution by one of the penalties mentioned in can. 1336 §§ 2-4; the same applies also when the offender is granted remission of a censure under can. 1358 § 1.",
+    "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+    "lean_declarations": [
+      "RemissionFormByCanon1361",
+      "ReparationConditionForRemissionByCanon1361p4",
+      "ReparationMayBeCompelledAfterCensureRemissionByCanon1361p4",
+      "canon1361p4_unrepaired_damage_blocks_remission",
+      "canon1361p4_reparation_can_be_compelled_even_after_censure_is_remitted"
+    ],
+    "source_verification": "Rendered revised Latin PDF p9 and English p12: Remissio dari non debet donec, prudenti arbitrio Ordinarii, damnum forte illatum reus reparaverit; qui ad hanc reparationem vel restitutionem urgeri potest per unam ex poenis de quibus in can.1336, §§2-4, quod valet etiam cum illi censura remittitur ad normam can.1358, §1. No original §4. Source c1336 §§2–4 prescriptive/prohibitory/deprivation classes, §5 dismissal not referenced. Direct c1358 §1 salvo praescripto reference. Guide §§80–81 printed p98–99 exact statements on possible early external-forum remission, internal c1357 distinction, and additional appropriate expiatory measures even after censure remission, SHA 605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9.",
+    "translation_status": "Official English equivalent prior repair in prudent judgment, coercing repair/restitution by one of listed §§2–4 penalties, applies after censure remission. Guide is separate authoritative explanatory source, not alternative translation.",
+    "meaning": "Literal statutory remission shall not be granted until offender repaired harm if caused, in prudent judgment of qualified Ordinary. Same person and offense, contemplated remission and Ordinary review must be identified. May urge offender to reparation or restitution by one of enumerated c1336 §§2–4 penalties, also when person's censure remitted under c1358 §1. Actual candidate and eligible catalogue, authority, same outstanding duty and qualified suitability needed; no actual imposition. Separate Guide §80 possible early remission with incomplete repair for external forum under good dispositions, reasonable trust and no further harm/scandal materially diverges from direct prior-repair reading.",
+    "lean_analysis": "Frozen revised repair Boolean no-damage or repaired-as-judged, no actual same delict/recipient/act/reviewer relation. Compulsion Bool `censureRemitted ∧ damageInflicted ∧ ¬ repaired` omitted permission before remission, candidate class §§2–4, qualified compelling Ordinary and restitution/appropriate relation. Reused source-relative c1358 repair predicate through generic identity-parameterized same-case review preserving prior declarations and behavior, actual penalty-for-delict and qualified Ordinary judgment exact act. Separate compulsion permission on actual outstanding reparation or restitution, candidate descriptor exact catalogue classification excludes dismissal, appropriate qualified Ordinary/penalty; explicit continued availability after actual c1358 remission, no actual imposition. Separate typed Guide possibility conditional external and reviewed good disposition/trusted commitment/no added harm. Controlling interpretation remains unresolved Category1 tied to same c1358/c1361 qualification; no technical gap.",
+    "counterexamples": "Repair of another delict or merely unknown harm absence not sufficient. If qualified Ordinary judges same actual caused harm repaired, or reviewed no harm, local direct prior repair criterion met. Unrepaired harm with genuine promise and qualified external Ordinary reasonable trust, good dispositions and no additional scandal/damage meets Guide possible early remission but fails literal prior repair criterion. Reparation compulsion candidate a qualified same-delict fine/prohibition/deprivation may be permitted before or after c1358 remission; §5 dismissal fails this source catalogue even if described suitable. Unrelated candidate or outstanding duty absent fails. Permission not actual sanction.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": true,
+    "repair_id": "c1361p4-actual-harm-repair-and-exact-compulsion-catalogue",
+    "repair_kind": "combined",
+    "correction": "Typed qualified same-delict/penalty/remission/Ordinary reparation condition with existing c1358 bridge, distinct exact §§2–4 appropriate reparation/restitution compulsion before/after actual censure remission, separate Guide conditional possibility. Technical defects remedied.",
+    "unresolved": "Category 1 controlling interpretation of source text prior repair versus official Guide §80 conditional early remission and all-forum source wording versus Guide external-forum scope; same concrete legal disagreement found at c1358 §1, direct p4 independently assessed.",
+    "specific_reason": "Qualified external Ordinary may under Guide §80 consider remission while reparation incomplete when good dispositions, trusted commitment, no scandal/other harm. Direct revised c1361 §4 prior-repair wording requires repaired harm in prudent judgment. Specific external case with actual incomplete repair and conditions of Guide met yields different source-relative outcomes. Guide distinguishes internal c1357 route. No promulgated authentic interpretation found resolving controlling scope.",
+    "supporting_evidence": [
+      "Exact official revised Latin c1361 §4 p9; English p12; c1358 §1 cross-reference, c1347 §2 serious promise provision, c1336 §§2–4 penalty scope separate from §5.",
+      "Official Dicastery Penal Sanctions User Guide §§80–81 pp98–99 (indexes97–98), SHA256 605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9, exact §80 spans in batch006 supplemental evidence; Guide external forum and incomplete repair conditional exception.",
+      "Existing independent coordinator c1358 §1 Category1 review of same legal tension, now c1361 §4 independently analyzed. Guide distinguished from promulgated authentic interpretation."
+    ],
+    "attempted_repairs": [
+      "Compared exact promulgated Latin, official translation, revised actual c1358/c1347 references and Guide §80–81 explanatory passage.",
+      "Implemented direct prior-repair scope and distinct Guide conditional external early-remission possibility, exact same actor/candidate and source-relative compulsion c1336 §§2–4 conditions, separate actual c1358 remission continuation; divergent-case regressions.",
+      "Factored prior reviewed c1358 repair condition through generic exact identifier type without altering underlying logical condition."
+    ],
+    "recommended_resolution": "Qualified canonical review to determine whether and when Guide's discretionary early-remission explanation is within prudent Ordinary judgment as statutory prior repair or an exception and how forum scope applies; retain both conditional readings and explicit unresolved classification until authoritative resolution.",
+    "qualification": "Actual legal facts, authority, candidate applicability and source scope depend on qualified review. No actual grant, validity, actual imposed penalty, law-in-force or unsupported cross-canon consistency conclusion. Compulsion technical scope fixed; distinct unresolved interpretation narrowly limited to repair prerequisite.",
+    "test_file": "review/audit/comprehensive-semantic/worker-3/Batch007.lean",
+    "compile_status": "passed",
+    "compile_command": "LEAN_PATH=worktree cache; lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch007.lean",
+    "completed_utc": "2026-12-21T00:02:36.373513+00:00"
+  },
+  {
     "worker": 4,
     "stable_id": "CIC:409:p2@archive-be259afe3e25",
     "initial_severity": "MAJOR",
@@ -31603,6 +31840,160 @@
     }
   },
   {
+    "worker": 4,
+    "stable_id": "CIC:431:p3@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned Latin and English reserve three actions?establishing, suppressing, and altering ecclesiastical provinces?to the supreme Church authority and require hearing the bishops concerned. ProvinceChangeByCanon431p3 expresses only `supremeAuthorityErectsProvince -> bishopsHeardBeforeChange`; its theorem derives hearing from erection. Thus the hearing gate for erection is represented, while suppression, alteration, the full reserved-actor scope, and an exclusive-authority boundary are not.",
+    "boundary_case": "A suppression or alteration of a province also falls within the source?s reserved authority and hearing rule. The current predicate has no event input for either action. It also cannot test an attempted act by a non-supreme actor because no competing-actor field exists.",
+    "regression": "c431p3_hearing_gate_only_covers_erection compiles and derives bishopsHeardBeforeChange from supremeAuthorityErectsProvince under the mapped predicate. `#print axioms` reports no dependencies. It confirms the erection branch only. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The pinned clause reserves establishment, suppression, or alteration of ecclesiastical provinces to the supreme authority of the Church after hearing the bishops concerned. The current predicate represents only `supremeAuthorityErectsProvince -> bishopsHeardBeforeChange`. It has no suppression or alteration event, and no exclusivity/other-actor boundary for the reservation. The mapped theorem therefore addresses only erection and does not cover the full list of reserved acts.",
+    "specific_reason": "The pinned clause reserves establishment, suppression, or alteration of ecclesiastical provinces to the supreme authority of the Church after hearing the bishops concerned. The current predicate represents only `supremeAuthorityErectsProvince -> bishopsHeardBeforeChange`. It has no suppression or alteration event, and no exclusivity/other-actor boundary for the reservation. The mapped theorem therefore addresses only erection and does not cover the full list of reserved acts.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [100051,100192) clause hash d982c8c5da8d34207f4d00202e9418dacb72da2e1f41c00275b70549fa920d7e; exact wording: Unius supremae Ecclesiae auctoritatis est, auditis quorum interest Episcopis, provincias ecclesiasticas constituere, supprimere aut innovare.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [1236,1385) clause hash 31690560f5e43c82dd9562201be3222c4daacafd294e02e7f93c4b231571bfe0; language unverified: It is only for the supreme authority of the Church to establish, suppress, or alter ecclesiastical provinces after having heard the bishops involved.",
+      "ProvinceChangeByCanon431p3 is `supremeAuthorityErectsProvince -> bishopsHeardBeforeChange`; EcclesiasticalRegion has no province-suppression or province-alteration event field and no non-supreme actor boundary.",
+      "Worker4.Batch001.c431p3_hearing_gate_only_covers_erection compiled exit 0 and reports no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared exact pinned clause text/hashes to the predicate and theorem; checked the EcclesiasticalRegion structure for suppression/alteration and actor fields, which are absent.",
+      "No shared module repair was made because the module is Worker 1-owned; requested all source-listed actions and reserved-authority boundaries."
+    ],
+    "attempted_repairs": [
+      "No shared module repair was applied because the declaration is Worker 1-owned. Requested source-scoped representation of establishment, suppression, and alteration by the supreme authority, hearing of interested bishops, and a non-supreme actor boundary regression."
+    ],
+    "recommended_resolution": "Represent all three province acts and tie each to supreme authority after hearing interested bishops; add separate establishment, suppression, alteration, and non-supreme-actor regressions.",
+    "canon": 431,
+    "clause": "p3",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ProvinceChangeByCanon431p3",
+      "province_changes_are_reserved_to_supreme_authority_after_hearing"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 100051,
+      "end": 100192,
+      "clause_text_sha256": "d982c8c5da8d34207f4d00202e9418dacb72da2e1f41c00275b70549fa920d7e",
+      "containing_canon_span": {
+        "start": 99510,
+        "end": 100193
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Unius supremae Ecclesiae auctoritatis est, auditis quorum interest Episcopis, provincias ecclesiasticas constituere, supprimere aut innovare."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 1236,
+      "end": 1385,
+      "clause_text_sha256": "31690560f5e43c82dd9562201be3222c4daacafd294e02e7f93c4b231571bfe0",
+      "containing_canon_span": {
+        "start": 672,
+        "end": 1386
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "It is only for the supreme authority of the Church to establish, suppress, or alter ecclesiastical provinces after having heard the bishops involved."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T23:56:16.804237+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed erection-hearing regression; suppression/alteration and exclusivity branches remain absent",
+    "verified_mapping_axiom_dependencies": {
+      "ProvinceChangeByCanon431p3": [],
+      "province_changes_are_reserved_to_supreme_authority_after_hearing": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:433:p1@archive-be259afe3e25",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source uses facultative language (`coniungi possunt` / ?can unite?) for the Holy See?s ability to unite neighboring provinces into ecclesiastical regions, with utility and conference proposal context. RegionalUnionByCanon433p1 instead states that neighboring provinces, a conference proposal, and usefulness imply `apostolicSeeApprovesRegionalUnion`; its theorem derives approval from those conditions. This is stronger than an authority/permission input because it forces the approval output whenever the antecedent holds. In addition, `provincesUnitedInRegion` is a separate field and is not connected to this predicate. The deontic meaning of permission versus action requires qualified review.",
+    "boundary_case": "If all antecedent fields are true, the predicate yields approval as necessary. The source?s ?can unite? describes capacity/permission and does not on its face require the Holy See to approve every qualifying proposal. The model also has no implication from its approval field to the actual region-union state.",
+    "regression": "c433p1_current_conditions_yield_approval_only compiles and proves `apostolicSeeApprovesRegionalUnion` from neighboring-provinces, conference-proposal, and usefulness inputs. `#print axioms` reports no dependencies. This confirms the mandatory implication and the absence of actual-union output from the mapped theorem. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The pinned source says the Holy See can/may unite neighboring ecclesiastical provinces into a region when advantageous and on the conference?s proposal. The predicate is an implication from neighboring provinces, conference proposal, and regional usefulness to `apostolicSeeApprovesRegionalUnion`; the mapped theorem therefore makes approval follow whenever those conditions hold. It represents a required outcome from the conditions, rather than the source?s discretionary competence/permission, and the type?s `provincesUnitedInRegion` state is not connected to the permission/approval predicate. The precise deontic reading is left for Astra and qualified canonical review; no law-in-force conclusion is made.",
+    "specific_reason": "The pinned source says the Holy See can/may unite neighboring ecclesiastical provinces into a region when advantageous and on the conference?s proposal. The predicate is an implication from neighboring provinces, conference proposal, and regional usefulness to `apostolicSeeApprovesRegionalUnion`; the mapped theorem therefore makes approval follow whenever those conditions hold. It represents a required outcome from the conditions, rather than the source?s discretionary competence/permission, and the type?s `provincesUnitedInRegion` state is not connected to the permission/approval predicate. The precise deontic reading is left for Astra and qualified canonical review; no law-in-force conclusion is made.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [100401,100629) clause hash 005c34642bd531eb67c9c72beedc7c88660f21d7f7991accde9571901d0917ea; exact wording: Si utilitas id suadeat, praesertim in nationibus ubi numerosiores adsunt Ecclesiae particulares, provinciae ecclesiasticae vicinores, proponente Episcoporum conferentia, a Sancta Sede in regiones ecclesiasticas coniungi possunt.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [1614,1839) clause hash ee4509d427821a9f41fbc3df2ab2c1554026348d1ad5d1a1cd479b89b07f9074; language unverified: If it seems advantageous, especially in nations where particular churches are more numerous, the Holy See can unite neighboring ecclesiastical provinces into ecclesiastical regions at the request of the conference of bishops.",
+      "RegionalUnionByCanon433p1 is `(neighboringProvinces ? conferenceProposesRegionalUnion ? regionalUnionUseful) -> apostolicSeeApprovesRegionalUnion`; theorem derives the approval output. The separate `provincesUnitedInRegion` field is not used in the rule or theorem.",
+      "Worker4.Batch001.c433p1_current_conditions_yield_approval_only compiled exit 0 and reports no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the exact pinned wording and mapped declaration; identified the source?s facultative wording versus the predicate?s mandatory implication and checked the separate actual-union field for a connection.",
+      "No shared module repair was made because the module is Worker 1-owned; routed deontic architecture for Astra and qualified canonical review."
+    ],
+    "attempted_repairs": [
+      "No shared module repair was applied because the module is Worker 1-owned. Request qualified disposition of the permission/competence relation and separation of authorization from actual union before changing the formalization."
+    ],
+    "recommended_resolution": "After Astra and qualified review, represent the Holy See?s facultative authority under the stated conditions without forcing approval, and separately model an actual union only if authorized; add tests for a qualifying proposal that is not approved and for approval without asserting execution.",
+    "canon": 433,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "RegionalUnionByCanon433p1",
+      "canon433p1_see_can_unite_neighboring_provinces_into_proposed_region"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 100401,
+      "end": 100629,
+      "clause_text_sha256": "005c34642bd531eb67c9c72beedc7c88660f21d7f7991accde9571901d0917ea",
+      "containing_canon_span": {
+        "start": 100385,
+        "end": 100691
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Si utilitas id suadeat, praesertim in nationibus ubi numerosiores adsunt Ecclesiae particulares, provinciae ecclesiasticae vicinores, proponente Episcoporum conferentia, a Sancta Sede in regiones ecclesiasticas coniungi possunt."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 1614,
+      "end": 1839,
+      "clause_text_sha256": "ee4509d427821a9f41fbc3df2ab2c1554026348d1ad5d1a1cd479b89b07f9074",
+      "containing_canon_span": {
+        "start": 1601,
+        "end": 1905
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "If it seems advantageous, especially in nations where particular churches are more numerous, the Holy See can unite neighboring ecclesiastical provinces into ecclesiastical regions at the request of the conference of bishops."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:05:20.404033+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed mandatory approval implication regression; discretionary authority/actual union distinction unresolved for qualified review",
+    "verified_mapping_axiom_dependencies": {
+      "RegionalUnionByCanon433p1": [],
+      "canon433p1_see_can_unite_neighboring_provinces_into_proposed_region": []
+    }
+  },
+  {
     "worker": 5,
     "stable_id": "CIC:639:p1@archive-be259afe3e25",
     "initial_severity": "PASS",
@@ -33383,6 +33774,232 @@
       "Inspected the p1 source-linked predicate and all related fields, plus the separate c1077p2 diriment-clause model. Compiled positive/negative projection checks and recorded the missing source dimensions; no shared-module edit."
     ],
     "recommended_resolution": "Worker 2 should model the p1 exclusive competence and both divine-law prohibition and diriment/nullifying declarations, then add positive, negative and boundary regressions distinguishing c1075p1 from c1077p2."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1075:p2@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source assigns only the supreme authority the right to establish other impediments for the baptized. The model predicate is a positive atom that the supreme authority establishes additional baptized impediments. It does not constrain the competence of any other actor, so it does not encode the source?s exclusive `only` scope. The source?s actor restriction is a model under-representation. No legal conclusion about any actual impediment is asserted.",
+    "boundary_case": "The model can assert supreme-authority establishment, but it has no actor-indexed relation or negative constraint to exclude an additional impediment established by a non-supreme actor. A positive supreme-authority fact alone does not express the source?s exclusive competence.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-028-check.lean: compiles positive projection and negative no-supreme-authority boundary; both mapped theorem declarations report no axioms. The absent non-supreme exclusion is confirmed by inspecting the complete mapped predicate and its field, which contain only the positive supreme-authority proposition.",
+    "unresolved": "Worker 2 owns Matrimony.lean. Request representation of the source?s exclusive competence, including a boundary that rejects establishment by a non-supreme actor.",
+    "canon": 1075,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.NewBaptizedImpedimentByCanon1075p2",
+      "CanonLaw.Stage4.Matrimony.canon1075p2_only_supreme_authority_establishes_other_baptized_impediments",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1075p2_missing_supreme_authority_blocks_new_impediment"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 78809,
+        "end": 78893
+      },
+      "clause_text_sha256": "f7390e7c51524f1a783b42f0df91ca8b03a1b5dc5f1510e2f3dc15ae8b804278",
+      "text": "Uni quoque supremae auctoritati ius est alia impedimenta pro baptizatis constituere."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 30192,
+        "end": 30281
+      },
+      "clause_text_sha256": "bb484104557c46431d7cf7c63546c2e612103dcab6184fff3afd03b840b82ed3",
+      "text": "Only the supreme authority has the right to establish other impediments for the baptized."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T23:56:34Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-028-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-028-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.NewBaptizedImpedimentByCanon1075p2",
+      "CanonLaw.Stage4.Matrimony.canon1075p2_only_supreme_authority_establishes_other_baptized_impediments",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1075p2_missing_supreme_authority_blocks_new_impediment"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; exclusive actor scope absent from the mapped proposition; Worker 2 repair pending",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.Matrimony.canon1075p2_only_supreme_authority_establishes_other_baptized_impediments": [],
+      "CanonLaw.Stage4.BookIVSubstantive.canon1075p2_missing_supreme_authority_blocks_new_impediment": []
+    },
+    "specific_reason": "The positive supreme-authority establishment field does not exclude establishment of other impediments by non-supreme actors, despite the source saying only supreme authority has this right.",
+    "supporting_evidence": [
+      "Pinned Latin c.1075 ?2 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 78809-78893, clause SHA f7390e7c51524f1a783b42f0df91ca8b03a1b5dc5f1510e2f3dc15ae8b804278: `Uni quoque supremae auctoritati ius est alia impedimenta pro baptizatis constituere.`",
+      "Pinned English c.1075 ?2 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 30192-30281, clause SHA bb484104557c46431d7cf7c63546c2e612103dcab6184fff3afd03b840b82ed3: ?Only the supreme authority has the right to establish other impediments for the baptized.?",
+      "NewBaptizedImpedimentByCanon1075p2 is definitionally m.supremeAuthorityEstablishesAdditionalBaptizedImpediments. The field records a positive supreme-authority establishment; it does not express that a non-supreme authority cannot establish such an impediment.",
+      "Targeted fixture review/audit/comprehensive-semantic/worker-5/provision-028-check.lean compiled positive and negative projections; both mapped theorem declarations report no axioms. The exclusive actor restriction is absent from the data model rather than a failed proof."
+    ],
+    "attempted_repairs": [
+      "Compared exact Latin/English wording, the full mapped field/predicate and positive/negative theorems; compiled the focused fixture. No shared-module edit because Worker 2 owns Matrimony.lean; owner request routed to coordinator."
+    ],
+    "recommended_resolution": "Worker 2 should represent the exclusive competence of the supreme authority and add positive/negative/non-supreme boundary regressions for the establishment of other impediments for the baptized."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1077:p1@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source describes a local Ordinary?s permission to prohibit marriage in a particular case, only temporarily, for a grave cause while it persists, and only for the specified personal/territorial subject groups. The model includes grave cause and cause-duration fields, but encodes all subject scope in one opaque `ordinaryHasTerritorialOrPersonalSubject` atom and has no explicit particular-case fact. It therefore does not expose the source?s two exact jurisdictional branches for independent verification. The predicate is a conjunction of conditions and has no distinct named capability/action conclusion, so its relation to the source?s `potest` (?can prohibit?) remains underspecified. No actual prohibition or legal authority over any person is asserted.",
+    "boundary_case": "The source?s personal branch includes the Ordinary?s own subjects wherever they reside; its territorial branch covers all actually present within the Ordinary?s territory. A person in neither branch must be outside this scope. The single abstract scope atom can be supplied without a testable decomposition into those source alternatives; the separate ParticularMarriageProhibition fields are not linked and use ?resides? for territory. A particular-case qualifier is also not explicit. The model does require grave cause and time limited to cause duration.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-030-check.lean: compiles positive projection of all three represented conditions, rejection when grave cause is missing, and rejection when cause-duration limit is missing. Both mapped declarations report no axioms. The fixture confirms represented cause/time conditions; it cannot test the omitted subject branches or particular-case scope because those inputs are absent from this predicate.",
+    "unresolved": "Worker 2 owns Matrimony.lean. Request explicit separate inputs for own-subject-anywhere and actually-present-in-territory scope, a particular-case qualifier, and a clearly scoped capacity/permission interpretation of `potest`; retain the grave-cause and cause-duration conditions.",
+    "canon": 1077,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.TemporaryMarriageProhibitionByCanon1077p1",
+      "CanonLaw.Stage4.Matrimony.canon1077p1_ordinary_prohibition_is_temporary_and_grave_cause_limited",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1077p1_temporary_prohibition_without_grave_cause_fails"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 79015,
+        "end": 79218
+      },
+      "clause_text_sha256": "54f42d0f3be97227026c44cfa2ce77fa96693e42a02ff4ee44f8cb127e9f5754",
+      "text": "Ordinarius loci propriis subditis ubique commorantibus et omnibus in proprio territorio actu degentibus vetare potest matrimonium in casu peculiari, sed ad tempus tantum, gravi de causa eaque perdurante."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 30403,
+        "end": 30631
+      },
+      "clause_text_sha256": "a7e04cad3b86c067e334b1e7b40f4e021641f0ad6eab645348a7749527f15f6f",
+      "text": "In a special case, the local ordinary can prohibit marriage for his own subjects residing anywhere and for all actually present in his own territory but only for a time, for a grave cause, and for as long as the cause continues."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:00:00Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-030-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-030-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.TemporaryMarriageProhibitionByCanon1077p1",
+      "CanonLaw.Stage4.Matrimony.canon1077p1_ordinary_prohibition_is_temporary_and_grave_cause_limited",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1077p1_temporary_prohibition_without_grave_cause_fails"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; grave-cause and cause-duration dimensions represented; jurisdictional alternatives and particular case not independently encoded",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.Matrimony.canon1077p1_ordinary_prohibition_is_temporary_and_grave_cause_limited": [],
+      "CanonLaw.Stage4.BookIVSubstantive.canon1077p1_temporary_prohibition_without_grave_cause_fails": []
+    },
+    "specific_reason": "The single subject-scope atom and three-condition conjunction do not expose the source?s two jurisdictional groups, particular-case qualifier, or capacity semantics for `potest`.",
+    "supporting_evidence": [
+      "Pinned Latin c.1077 p1 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 79015-79218, clause SHA 54f42d0f3be97227026c44cfa2ce77fa96693e42a02ff4ee44f8cb127e9f5754; it permits prohibition by the local Ordinary in a special case for own subjects residing anywhere and all actually present in the territory, only temporarily and for a grave cause while it persists.",
+      "Pinned English c.1077 p1 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 30403-30631, clause SHA a7e04cad3b86c067e334b1e7b40f4e021641f0ad6eab645348a7749527f15f6f; wording confirms ?special case,? two subject/location groups, temporary scope, grave cause, and cause duration.",
+      "TemporaryMarriageProhibitionByCanon1077p1 is only one opaque scope atom `ordinaryHasTerritorialOrPersonalSubject` conjoined with grave-cause and cause-duration atoms. It does not define or separately represent own subjects anywhere versus all actually present in territory, nor an explicit particular-case input. The mapped predicate is a conditions conjunction, with no separately named capacity/action result.",
+      "Related `ParticularMarriageProhibition` has `partyIsOrdinarySubject` and `partyActuallyResidesInOrdinaryTerritory`, but it is not connected to TemporaryMarriageProhibitionByCanon1077p1 and its territory field says resides rather than the source?s actually present.",
+      "Targeted fixture review/audit/comprehensive-semantic/worker-5/provision-030-check.lean compiles the conjunction projection and missing grave-cause/duration boundaries; mapped declarations report no axioms."
+    ],
+    "attempted_repairs": [
+      "Compared exact clause and predicates, inspected every field and the separate ParticularMarriageProhibition structure, and compiled the represented cause/time boundaries. No shared-module change because Worker 2 owns Matrimony.lean; owner request routed to coordinator."
+    ],
+    "recommended_resolution": "Worker 2 should model the two source subject/location alternatives, the particular-case qualifier and the capability/permission relation for the local Ordinary while preserving temporary duration and grave-cause persistence. Add positive and negative branch-specific boundary regressions."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1077:p2@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source says only the supreme authority of the Church can add a diriment/nullifying clause to a prohibition. The model is a positive fact atom that the supreme authority adds such a clause. It does not constrain whether another actor can add one and does not explicitly separate competence/permission (`potest`) from an actual addition. Thus the source?s exclusivity and capability scope are not fully represented. No theological conclusion or actual prohibition effect is inferred.",
+    "boundary_case": "The mapped predicate can be true when the supreme authority adds a clause, but it has no actor-indexed field that would reject an addition by a non-supreme actor. An actual-addition fact also does not explicitly model only the supreme authority having the capacity to add.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-031-check.lean: compiles the positive projection and negative no-supreme-addition boundary. Both mapped declarations report no axioms. The absent exclusivity/actor dimension is confirmed by inspecting the complete predicate, field and mapped theorems.",
+    "unresolved": "Worker 2 owns Matrimony.lean. Request an explicit exclusive competence/capacity representation for adding a diriment clause to a prohibition, with positive, negative, and non-supreme-actor boundary regressions.",
+    "canon": 1077,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.DirimentClauseAuthorityByCanon1077p2",
+      "CanonLaw.Stage4.Matrimony.canon1077p2_only_supreme_authority_adds_diriment_clause",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1077p2_missing_supreme_diriment_authority_fails"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 79224,
+        "end": 79299
+      },
+      "clause_text_sha256": "d9271be85cd7b8777d42fe465880368faf70d54340b01b25975b1b309eac6125",
+      "text": "Vetito clausulam dirimentem una suprema Ecclesiae auctoritas addere potest."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 30636,
+        "end": 30722
+      },
+      "clause_text_sha256": "7cf48521580b7802db443a5eeef48cd26fa3a8de34150161402d863b89c1c3ad",
+      "text": "Only the supreme authority of the Church can add a nullifying clause to a prohibition."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:05:35Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-031-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-031-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.DirimentClauseAuthorityByCanon1077p2",
+      "CanonLaw.Stage4.Matrimony.canon1077p2_only_supreme_authority_adds_diriment_clause",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1077p2_missing_supreme_diriment_authority_fails"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; exclusive actor/capability scope remains underrepresented",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.Matrimony.canon1077p2_only_supreme_authority_adds_diriment_clause": [],
+      "CanonLaw.Stage4.BookIVSubstantive.canon1077p2_missing_supreme_diriment_authority_fails": []
+    },
+    "specific_reason": "The source reserves capacity to add a diriment clause to the supreme authority alone; the field records only a positive supreme addition.",
+    "supporting_evidence": [
+      "Pinned Latin c.1077 ?2 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 79224-79299, clause SHA d9271be85cd7b8777d42fe465880368faf70d54340b01b25975b1b309eac6125: `Vetito clausulam dirimentem una suprema Ecclesiae auctoritas addere potest.` The text assigns this ability only to the supreme Church authority.",
+      "Pinned English c.1077 ?2 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 30636-30722, clause SHA 7cf48521580b7802db443a5eeef48cd26fa3a8de34150161402d863b89c1c3ad; it says only the supreme authority can add a nullifying clause to a prohibition.",
+      "DirimentClauseAuthorityByCanon1077p2 is definitionally m.supremeAuthorityAddsDirimentClauseToProhibition. It records a positive supreme-authority addition proposition but has no actor-indexed restriction excluding non-supreme additions and does not clearly encode the source?s exclusive capacity (`potest`) separately from actual addition.",
+      "Targeted fixture review/audit/comprehensive-semantic/worker-5/provision-031-check.lean compiled positive and negative projections; both mapped theorem declarations report no axioms."
+    ],
+    "attempted_repairs": [
+      "Compared exact Latin/English actor, competence and object wording with the mapped field and theorems; compiled positive and negative projections. No shared-module edit because Worker 2 owns Matrimony.lean; requested explicit source-faithful exclusive capacity model."
+    ],
+    "recommended_resolution": "Worker 2 should distinguish the authority?s capacity from an actual addition and enforce the source?s exclusive actor scope; add positive, negative, and non-supreme-actor boundary regressions."
   },
   {
     "worker": 6,
@@ -35707,5 +36324,151 @@
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
     "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
     "source_link_checker_result": "passed: 50 provisions, 100 Latin/English source spans; raw page SHA, normalized offset text, and clause SHA matched inventory"
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1594:main@archive-7eb4bdf06c28",
+    "meaning": "If the petitioner does not appear at the scheduled joinder-of-issue day/time and offers no suitable excuse, the subsequent procedural consequence is a second citation (specified in the next clause).",
+    "comparison": "The mapped absentPlaintiffWithoutExcuseWaivesInstance Boolean directly outputs waiver from the initial no-show/no-excuse trigger. The source clause itself is conditional and does not yet waive the instance; c.1594 i1 requires a renewed citation before i2?s presumed renunciation.",
+    "counterexample": "A petitioner absent without suitable excuse at the first scheduled joinder-of-issue appearance satisfies the mapped waives-instance predicate before the required second citation has issued or been ignored.",
+    "initial_severity": "CRITICAL",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested this clause be modeled as the initial trigger only, with second-citation and later presumed-renunciation consequences left to i1/i2.",
+    "regression": "CIC1594mainCheck.lean compiles positive and negative trigger cases; the mapped function returns a waiver for initial unexcused absence, without the later second-citation condition.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1594mainCheck.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1594?s opening clause states only the trigger: if the petitioner fails to appear at the scheduled joinder-of-issue time and gives no suitable excuse. The next clause requires a second citation; only failure to obey that new citation is presumed to waive the instance. The mapped function labels the initial absence trigger as waiving the instance, collapsing these sequential clauses and changing the consequence.",
+    "specific_reason": "c.1594?s opening clause states only the trigger: if the petitioner fails to appear at the scheduled joinder-of-issue time and gives no suitable excuse. The next clause requires a second citation; only failure to obey that new citation is presumed to waive the instance. The mapped function labels the initial absence trigger as waiving the instance, collapsing these sequential clauses and changing the consequence.",
+    "supporting_evidence": [
+      "Latin pinned span/hash: data/raw/8074cb56d53601e7.html 59666-59779 a5f72a7e90cddf3300fa84613980c6360bbb1f5c4ec8a228f2e93fbad47cc4e6.",
+      "English pinned span/hash: data/raw/31eef94cd49c2c7c.html 32138-32278 3bbafe78381c2ef089f0222f2088480bcd64e255628924752e0a267024cc9fae.",
+      "Agent2.lean absentPlaintiffWithoutExcuseWaivesInstance returns true for absent=true/excuse=false; the separately assigned i1/i2 rules concern second citation and failure to comply."
+    ],
+    "attempted_repairs": [
+      "Compared the conditional opening clause to its sequential i1/i2 consequences and the mapped predicate.",
+      "Compiled targeted presence/absence and excuse boundary examples.",
+      "Requested owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should map the opening clause to a trigger state, require a second citation in i1, and reserve presumed waiver/renunciation for failure to obey that second citation in i2 under cc.1524-1525.",
+    "canon": 1594,
+    "clause": "main",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1594main_unexcused_plaintiff_absence_at_litis_contestatio_triggers_waiver"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "a5f72a7e90cddf3300fa84613980c6360bbb1f5c4ec8a228f2e93fbad47cc4e6",
+      "span": [
+        59666,
+        59779
+      ],
+      "exact_span": "Si die et hora ad litis contestationem praestitutis actor neque comparuerit neque idoneam excusationem attulerit:",
+      "text": "Si die et hora ad litis contestationem praestitutis actor neque comparuerit neque idoneam excusationem attulerit:"
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "3bbafe78381c2ef089f0222f2088480bcd64e255628924752e0a267024cc9fae",
+      "span": [
+        32138,
+        32278
+      ],
+      "exact_span": "If the petitioner has not appeared on the day and at the hour prescribed for the joinder of the issue and has not offered a suitable excuse:",
+      "text": "If the petitioner has not appeared on the day and at the hour prescribed for the joinder of the issue and has not offered a suitable excuse:"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-20T23:58:12.175892+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1594mainCheck.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1594mainCheck.lean",
+    "verified_axiom_dependencies": {
+      "canon1594main_unexcused_plaintiff_absence_at_litis_contestatio_triggers_waiver": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "passed: first batch source checker verified 50 provisions / 100 Latin-English spans; pinned bytes, normalized offsets, and clause hashes matched."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1594:maini2@archive-7eb4bdf06c28",
+    "meaning": "If the petitioner does not obey the renewed citation, the petitioner is presumed to have renounced the instance under cc.1524-1525.",
+    "comparison": "The mapped instanceWaivedAfterSecondFailure predicate is an identity Boolean, and the theorem names the effect waiver. It does not represent a presumption of renunciation or the referenced c.1524-1525 rules.",
+    "counterexample": "A second-citation failure always returns a direct waiver, with no modeled presumption status or application of the referenced renunciation requirements.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because ProceduralRules.lean is Worker 3-owned. Requested explicit presumed-renunciation status and scoped dependency on cc.1524-1525; keep second-citation noncompliance as the trigger.",
+    "regression": "CIC1594maini2Check.lean compiles the identity behavior for obeyed/unobeyed second citation and checks mapped theorem dependencies.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1594maini2Check.lean (exit 0); mapped theorem has no axioms.",
+    "unresolved_reason": "c.1594 i2 states that noncompliance with the second citation gives rise to a presumption that the petitioner renounced the instance, according to cc.1524-1525. The mapped rule models immediate deterministic waiver from a Boolean secondCitationIgnored input and does not preserve the presumption or conditions supplied by those cross-referenced canons.",
+    "specific_reason": "c.1594 i2 states that noncompliance with the second citation gives rise to a presumption that the petitioner renounced the instance, according to cc.1524-1525. The mapped rule models immediate deterministic waiver from a Boolean secondCitationIgnored input and does not preserve the presumption or conditions supplied by those cross-referenced canons.",
+    "supporting_evidence": [
+      "Latin pinned i2 span/hash: data/raw/8074cb56d53601e7.html 59810-59910 817c514f6eb0c9ea4d13caf5621b30a939e81cb908fdccd195c664b7594f686f.",
+      "English pinned i2 span/hash: data/raw/31eef94cd49c2c7c.html 32328-32481 1a62d503f3bca85e99a0db55355c9039812f964fa1b643e3f9b5f08cfe753101.",
+      "ProceduralRules.lean instanceWaivedAfterSecondFailure is a Boolean identity; the source says presumed renunciation and expressly refers to cc.1524-1525."
+    ],
+    "attempted_repairs": [
+      "Compared the source legal effect and cross-reference against the mapped Boolean function and theorem.",
+      "Compiled targeted checks for second-citation failure and nonfailure.",
+      "Requested owner review/repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should preserve the effect as presumed renunciation rather than unconditional waiver and expose or clearly defer the cross-referenced c.1524-1525 conditions for canonical review.",
+    "canon": 1594,
+    "clause": "maini2",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/ProceduralRules.lean",
+    "mapped_declarations": [
+      "canon1594_failure_to_obey_second_citation_waives_instance"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "817c514f6eb0c9ea4d13caf5621b30a939e81cb908fdccd195c664b7594f686f",
+      "span": [
+        59810,
+        59910
+      ],
+      "exact_span": "si actor novae citationi non paruerit, praesumitur instantiae renuntiasse ad normam cann. 1524-1525;",
+      "text": "si actor novae citationi non paruerit, praesumitur instantiae renuntiasse ad normam cann. 1524-1525;"
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "1a62d503f3bca85e99a0db55355c9039812f964fa1b643e3f9b5f08cfe753101",
+      "span": [
+        32328,
+        32481
+      ],
+      "exact_span": "if the petitioner does not comply with the new citation, the petitioner is presumed to have renounced the trial according to the norm of cann. 1524-1525;",
+      "text": "if the petitioner does not comply with the new citation, the petitioner is presumed to have renounced the trial according to the norm of cann. 1524-1525;"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T00:04:28.475653+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1594maini2Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1594maini2Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1594_failure_to_obey_second_citation_waives_instance": []
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 50",
+    "source_link_checker_result": "first batch source checker passed 50 provisions / 100 Latin-English spans; pinned raw hashes, normalized spans, and clause hashes matched."
   }
 ]

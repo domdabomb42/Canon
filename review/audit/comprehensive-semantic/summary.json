@@ -1,33 +1,33 @@
 {
-  "updated_at_utc": "2026-12-20T23:54:31.686370+00:00",
+  "updated_at_utc": "2026-12-21T00:06:48.479615+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1118,
-  "individually_compile_verified_receipts": 1118,
+  "primary_receipts_recorded": 1150,
+  "individually_compile_verified_receipts": 1150,
   "pending_receipts": 0,
-  "remaining": 2652,
+  "remaining": 2620,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 339,
-      "individually_compile_verified": 339,
-      "remaining": 453,
-      "next_id": "CIC:189:p1@reconciled",
+      "recorded": 346,
+      "individually_compile_verified": 346,
+      "remaining": 446,
+      "next_id": "CIC:191:p1@reconciled",
       "initial_severities": {
         "MINOR": 11,
         "PASS": 19,
-        "MAJOR": 268,
+        "MAJOR": 273,
         "UNRESOLVED": 24,
-        "CRITICAL": 17
+        "CRITICAL": 19
       },
       "final_severities": {
-        "PASS": 88,
-        "UNRESOLVED": 213,
-        "MINOR": 38
+        "PASS": 92,
+        "UNRESOLVED": 214,
+        "MINOR": 40
       },
-      "corrections_reported": 296,
-      "unresolved": 213,
+      "corrections_reported": 303,
+      "unresolved": 214,
       "verified_batches": [
         {
           "batch": 1,
@@ -87,28 +87,28 @@
           "bridge_supplemental_regression_proofs": 1
         }
       ],
-      "provisional_rate_per_hour": 31.88,
-      "estimated_remaining_hours": 14.21
+      "provisional_rate_per_hour": 31.92,
+      "estimated_remaining_hours": 13.97
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 356,
-      "individually_compile_verified": 356,
-      "remaining": 440,
-      "next_id": "CIC:821:main@archive-9184880a33a2",
+      "recorded": 363,
+      "individually_compile_verified": 363,
+      "remaining": 433,
+      "next_id": "CIC:824:p2@archive-9184880a33a2",
       "initial_severities": {
-        "MAJOR": 286,
+        "MAJOR": 292,
         "MINOR": 12,
         "PASS": 8,
         "UNRESOLVED": 1,
-        "CRITICAL": 49
+        "CRITICAL": 50
       },
       "final_severities": {
-        "PASS": 287,
+        "PASS": 294,
         "UNRESOLVED": 69
       },
-      "corrections_reported": 347,
+      "corrections_reported": 354,
       "unresolved": 69,
       "verified_batches": [
         {
@@ -193,30 +193,30 @@
           "residual_receipts_triaged": 0
         }
       ],
-      "provisional_rate_per_hour": 33.48,
-      "estimated_remaining_hours": 13.14
+      "provisional_rate_per_hour": 33.49,
+      "estimated_remaining_hours": 12.93
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 308,
-      "individually_compile_verified": 308,
-      "remaining": 454,
-      "next_id": "CIC:1361:p2@1983-aas-85cd71a9fcf1",
+      "recorded": 315,
+      "individually_compile_verified": 315,
+      "remaining": 447,
+      "next_id": "CIC:1362:p1i1@1983-aas-85cd71a9fcf1",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 244,
+        "MAJOR": 251,
         "CRITICAL": 9
       },
       "final_severities": {
-        "PASS": 256,
-        "UNRESOLVED": 48,
+        "PASS": 262,
+        "UNRESOLVED": 49,
         "MINOR": 4
       },
-      "corrections_reported": 270,
-      "unresolved": 48,
+      "corrections_reported": 277,
+      "unresolved": 49,
       "verified_batches": [
         1,
         2,
@@ -225,105 +225,106 @@
         5,
         6
       ],
-      "provisional_rate_per_hour": 28.96,
-      "estimated_remaining_hours": 15.68
+      "provisional_rate_per_hour": 29.06,
+      "estimated_remaining_hours": 15.38
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 38,
-      "individually_compile_verified": 38,
-      "remaining": 435,
-      "next_id": "CIC:431:p3@archive-be259afe3e25",
+      "recorded": 42,
+      "individually_compile_verified": 42,
+      "remaining": 431,
+      "next_id": "CIC:433:p2@archive-be259afe3e25",
       "initial_severities": {
-        "PASS": 7,
-        "MAJOR": 30,
+        "PASS": 9,
+        "MAJOR": 32,
         "MINOR": 1
       },
       "final_severities": {
-        "PASS": 8,
-        "UNRESOLVED": 30
+        "PASS": 10,
+        "UNRESOLVED": 32
       },
       "corrections_reported": 1,
-      "unresolved": 30,
+      "unresolved": 32,
       "verified_batches": [],
-      "provisional_rate_per_hour": 3.57,
-      "estimated_remaining_hours": 121.74
+      "provisional_rate_per_hour": 3.87,
+      "estimated_remaining_hours": 111.23
     },
     {
       "worker": 5,
       "assigned": 473,
-      "recorded": 27,
-      "individually_compile_verified": 27,
-      "remaining": 446,
-      "next_id": "CIC:1075:p2@archive-853b93dd0ad7",
+      "recorded": 31,
+      "individually_compile_verified": 31,
+      "remaining": 442,
+      "next_id": "CIC:1078:p1@archive-853b93dd0ad7",
       "initial_severities": {
-        "PASS": 12,
-        "MAJOR": 12,
+        "PASS": 13,
+        "MAJOR": 15,
         "UNRESOLVED": 3
       },
       "final_severities": {
-        "UNRESOLVED": 24,
-        "PASS": 3
+        "UNRESOLVED": 27,
+        "PASS": 4
       },
       "corrections_reported": 0,
-      "unresolved": 24,
+      "unresolved": 27,
       "verified_batches": [],
-      "provisional_rate_per_hour": 2.54,
-      "estimated_remaining_hours": 175.67
+      "provisional_rate_per_hour": 2.86,
+      "estimated_remaining_hours": 154.54
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 50,
-      "individually_compile_verified": 50,
-      "remaining": 424,
-      "next_id": "CIC:1594:main@archive-7eb4bdf06c28",
+      "recorded": 53,
+      "individually_compile_verified": 53,
+      "remaining": 421,
+      "next_id": "CIC:1594:maini3@archive-7eb4bdf06c28",
       "initial_severities": {
-        "MAJOR": 32,
-        "PASS": 18
+        "MAJOR": 33,
+        "PASS": 19,
+        "CRITICAL": 1
       },
       "final_severities": {
-        "UNRESOLVED": 32,
-        "PASS": 18
+        "UNRESOLVED": 34,
+        "PASS": 19
       },
       "corrections_reported": 0,
-      "unresolved": 32,
+      "unresolved": 34,
       "verified_batches": [],
-      "provisional_rate_per_hour": 4.7,
-      "estimated_remaining_hours": 90.18
+      "provisional_rate_per_hour": 4.89,
+      "estimated_remaining_hours": 86.1
     }
   ],
   "initial_severities": {
     "MINOR": 41,
-    "PASS": 93,
-    "MAJOR": 872,
+    "PASS": 97,
+    "MAJOR": 896,
     "UNRESOLVED": 37,
-    "CRITICAL": 75
+    "CRITICAL": 79
   },
   "final_severities": {
-    "PASS": 660,
-    "UNRESOLVED": 416,
-    "MINOR": 42
+    "PASS": 681,
+    "UNRESOLVED": 425,
+    "MINOR": 44
   },
-  "corrections_reported_by_workers": 914,
-  "distinct_reported_repair_ids": 805,
+  "corrections_reported_by_workers": 935,
+  "distinct_reported_repair_ids": 823,
   "reported_repair_kind_receipts": {
     "pending_classification": 77,
-    "combined": 523,
-    "substantive_model": 292,
+    "combined": 538,
+    "substantive_model": 298,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 425,
-    "substantive_model": 268,
+    "combined": 437,
+    "substantive_model": 274,
     "source_provenance": 23,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 696,
+  "distinct_reported_substantive_model_repair_ids": 714,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -656,11 +657,11 @@
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 416,
-  "residual_nonpass_receipts": 458,
+  "unresolved_receipts": 425,
+  "residual_nonpass_receipts": 469,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 416,
-    "MINOR": 42
+    "UNRESOLVED": 425,
+    "MINOR": 44
   },
   "integrated_batches": [
     {
@@ -2928,15 +2929,15 @@
   "unresolved_policy_counts": {
     "integrated_semantically_verified_provisions": 589,
     "integrated_corrected_reverified_provisions": 536,
-    "CATEGORY_3_review_pending_issues": 140,
-    "CATEGORY_1_review_pending_issues": 31,
-    "unclassified_residual_provisions": 193,
-    "CATEGORY_2_review_pending_issues": 49,
+    "CATEGORY_3_review_pending_issues": 143,
+    "CATEGORY_1_review_pending_issues": 33,
+    "unclassified_residual_provisions": 194,
+    "CATEGORY_2_review_pending_issues": 50,
     "CATEGORY_1_accepted_uncertainty_issues": 11,
     "CATEGORY_3_resolved_issues": 23,
     "CATEGORY_2_resolved_issues": 29,
     "CATEGORY_2_blocked_source_issues": 4,
-    "CATEGORY_3_blocked_external_issues": 82
+    "CATEGORY_3_blocked_external_issues": 89
   },
   "unresolved_policy_failures": [
     {
@@ -4646,6 +4647,43 @@
     {
       "worker": 1,
       "stable_id": "CIC:188:main@reconciled",
+      "issue_id": "worker1-c188-actual-resignation-same-causal-fear-deceit-error-simony",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:188:main@reconciled",
+      "issue_id": "translation-CIC:188:main@reconciled-dolo",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:189:p3@reconciled",
+      "issue_id": "worker1-c189p3-calendar-deadline-actual-acceptance-communication-conditional-effect-date",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:189:p3@reconciled",
+      "issue_id": "interpretation-CIC:189:p3@reconciled",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:189:p4@reconciled",
+      "reason": "residual grade lacks triage"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:190:p1@reconciled",
       "reason": "residual grade lacks triage"
     },
     {
@@ -5609,6 +5647,22 @@
       "reason": "resolution lacks central verification"
     },
     {
+      "worker": 3,
+      "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1361p4-2021-CATEGORY_1-literal-reparation-vs-guide-early-remission",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1361p4-2021-CATEGORY_3-scoped-repair-and-catalogue-compulsion",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
       "worker": 4,
       "stable_id": "CIC:409:p2@archive-be259afe3e25",
       "issue_id": "W4-c409p2-retention-scope",
@@ -5897,6 +5951,22 @@
       "reason": "The pinned source says exempt dioceses should as a rule no longer exist and that each individual diocese and other particular church within a province?s territory must be assigned to that province. The model captures the general-rule output and uses an implication from one aggregate `churchesWithinProvinceTerritory` proposition to one aggregate `churchesAssignedToProvince` proposition. The theorem takes a single unindexed `within` proposition; it does not quantify over or identify each diocese and other particular church. The model therefore does not make the source?s per-church coverage independently expressible or testable."
     },
     {
+      "worker": 4,
+      "stable_id": "CIC:431:p3@archive-be259afe3e25",
+      "issue_id": "W4-c431p3-missing-suppression-alteration-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The pinned clause reserves establishment, suppression, or alteration of ecclesiastical provinces to the supreme authority of the Church after hearing the bishops concerned. The current predicate represents only `supremeAuthorityErectsProvince -> bishopsHeardBeforeChange`. It has no suppression or alteration event, and no exclusivity/other-actor boundary for the reservation. The mapped theorem therefore addresses only erection and does not cover the full list of reserved acts."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:433:p1@archive-be259afe3e25",
+      "issue_id": "W4-c433p1-discretionary-competence-as-required-approval",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The pinned source says the Holy See can/may unite neighboring ecclesiastical provinces into a region when advantageous and on the conference?s proposal. The predicate is an implication from neighboring provinces, conference proposal, and regional usefulness to `apostolicSeeApprovesRegionalUnion`; the mapped theorem therefore makes approval follow whenever those conditions hold. It represents a required outcome from the conditions, rather than the source?s discretionary competence/permission, and the type?s `provincesUnitedInRegion` state is not connected to the permission/approval predicate. The precise deontic reading is left for Astra and qualified canonical review; no law-in-force conclusion is made."
+    },
+    {
       "worker": 5,
       "stable_id": "CIC:639:p1@archive-be259afe3e25",
       "issue_id": "w5-c639p1-aggregate-scope",
@@ -6095,6 +6165,30 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "The p1 mapping represents divine prohibition only; source also covers divine-law diriment/nullifying effect and says only supreme authority may declare authentically."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1075:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1075p2-supreme-authority-exclusivity",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The model records positive establishment by the supreme authority but does not constrain establishment by a non-supreme actor; the source explicitly says only the supreme authority has this right."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1077:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1077p1-scope-and-potest-underrepresentation",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The model has one opaque territorial-or-personal subject atom and omits explicit particular-case and capability scope; it cannot test the two source jurisdictional groups or the source?s `potest` relation."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1077:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1077p2-exclusive-capacity-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The field states a positive addition by the supreme authority but does not encode that only the supreme authority can add a diriment clause or separate capacity from actual addition."
     },
     {
       "worker": 6,
@@ -6351,6 +6445,22 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "c.1593 ?1 gives the respondent who later appears or responds before the case is decided the ability to offer conclusions and proofs, subject to c.1600; the judge must guard against intentional and unnecessary prolongation. The mapped lateRespondentMaySubmit rule only gates a generic submission permission on the cause not yet being defined, omitting the specified submissions, cross-canon qualification, and anti-delay duty."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1594:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1594-MAIN-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1594?s opening clause states only the trigger: if the petitioner fails to appear at the scheduled joinder-of-issue time and gives no suitable excuse. The next clause requires a second citation; only failure to obey that new citation is presumed to waive the instance. The mapped function labels the initial absence trigger as waiving the instance, collapsing these sequential clauses and changing the consequence."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1594:maini2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1594-I2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1594 i2 states that noncompliance with the second citation gives rise to a presumption that the petitioner renounced the instance, according to cc.1524-1525. The mapped rule models immediate deterministic waiver from a Boolean secondCitationIgnored input and does not preserve the presumption or conditions supplied by those cross-referenced canons."
     }
   ],
   "unresolved_policy_errors": [],
