@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T00:07:50.254350+00:00",
+  "generated_at_utc": "2026-12-21T00:39:13.321513+00:00",
   "scope": "Live primary JSONL receipts with final_severity UNRESOLVED; excludes MINOR residuals",
   "cutover_receipt_ordinals": {
     "1": 207,
@@ -9,7 +9,7 @@
     "5": 0,
     "6": 0
   },
-  "total_unresolved": 426,
+  "total_unresolved": 443,
   "lacking_any_required_field": 299,
   "missing_by_field": {
     "stable_id": 0,
@@ -20,14 +20,14 @@
   },
   "by_initial_severity": {
     "CRITICAL": {
-      "total": 20,
+      "total": 21,
       "lacking_any": 16,
       "supporting_evidence": 16,
       "attempted_repairs": 16,
       "recommended_resolution": 16
     },
     "MAJOR": {
-      "total": 350,
+      "total": 366,
       "lacking_any": 239,
       "supporting_evidence": 239,
       "attempted_repairs": 239,
@@ -78,13 +78,13 @@
       "recommended_resolution": 44
     },
     "4": {
-      "total": 32
+      "total": 41
     },
     "5": {
-      "total": 27
+      "total": 29
     },
     "6": {
-      "total": 35
+      "total": 41
     }
   },
   "incomplete": [

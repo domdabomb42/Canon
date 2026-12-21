@@ -1,32 +1,32 @@
 {
-  "updated_at_utc": "2026-12-21T00:07:47.894589+00:00",
+  "updated_at_utc": "2026-12-21T00:39:00.374943+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1154,
-  "individually_compile_verified_receipts": 1154,
+  "primary_receipts_recorded": 1214,
+  "individually_compile_verified_receipts": 1214,
   "pending_receipts": 0,
-  "remaining": 2616,
+  "remaining": 2556,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 347,
-      "individually_compile_verified": 347,
-      "remaining": 445,
-      "next_id": "CIC:191:p2@reconciled",
+      "recorded": 350,
+      "individually_compile_verified": 350,
+      "remaining": 442,
+      "next_id": "CIC:193:p2@reconciled",
       "initial_severities": {
         "MINOR": 11,
         "PASS": 19,
-        "MAJOR": 273,
+        "MAJOR": 276,
         "UNRESOLVED": 24,
         "CRITICAL": 20
       },
       "final_severities": {
-        "PASS": 93,
+        "PASS": 95,
         "UNRESOLVED": 214,
-        "MINOR": 40
+        "MINOR": 41
       },
-      "corrections_reported": 304,
+      "corrections_reported": 307,
       "unresolved": 214,
       "verified_batches": [
         {
@@ -85,30 +85,43 @@
           "source_link_mappings": 369,
           "legacy_supplemental_regression_proofs": 54,
           "bridge_supplemental_regression_proofs": 1
+        },
+        {
+          "batch": 7,
+          "count": 50,
+          "start_id": "CIC:172:p2@reconciled",
+          "end_id": "CIC:193:p1@reconciled",
+          "report": "batch-007-report.md",
+          "regression_proofs": 258,
+          "source_link_mappings": 359,
+          "legacy_supplemental_regression_proofs": 54,
+          "legacy006_supplemental_regression_proofs": 17,
+          "bridge_supplemental_regression_proofs": 1,
+          "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 31.96,
-      "estimated_remaining_hours": 13.92
+      "provisional_rate_per_hour": 30.77,
+      "estimated_remaining_hours": 14.37
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 364,
-      "individually_compile_verified": 364,
-      "remaining": 432,
-      "next_id": "CIC:825:p1@archive-9184880a33a2",
+      "recorded": 385,
+      "individually_compile_verified": 385,
+      "remaining": 411,
+      "next_id": "CIC:833:maini4@archive-9184880a33a2",
       "initial_severities": {
-        "MAJOR": 292,
+        "MAJOR": 301,
         "MINOR": 12,
         "PASS": 8,
         "UNRESOLVED": 1,
-        "CRITICAL": 51
+        "CRITICAL": 63
       },
       "final_severities": {
-        "PASS": 295,
+        "PASS": 316,
         "UNRESOLVED": 69
       },
-      "corrections_reported": 355,
+      "corrections_reported": 376,
       "unresolved": 69,
       "verified_batches": [
         {
@@ -193,29 +206,29 @@
           "residual_receipts_triaged": 0
         }
       ],
-      "provisional_rate_per_hour": 33.53,
-      "estimated_remaining_hours": 12.88
+      "provisional_rate_per_hour": 33.84,
+      "estimated_remaining_hours": 12.14
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 316,
-      "individually_compile_verified": 316,
-      "remaining": 446,
-      "next_id": "CIC:1362:p1i1@CIC:1362:whole:pascite_gregem_dei_2021",
+      "recorded": 328,
+      "individually_compile_verified": 328,
+      "remaining": 434,
+      "next_id": "CIC:1364:p1@1983-aas-85cd71a9fcf1",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 252,
+        "MAJOR": 264,
         "CRITICAL": 9
       },
       "final_severities": {
-        "PASS": 263,
+        "PASS": 275,
         "UNRESOLVED": 49,
         "MINOR": 4
       },
-      "corrections_reported": 278,
+      "corrections_reported": 290,
       "unresolved": 49,
       "verified_batches": [
         1,
@@ -225,106 +238,106 @@
         5,
         6
       ],
-      "provisional_rate_per_hour": 29.11,
-      "estimated_remaining_hours": 15.32
+      "provisional_rate_per_hour": 28.83,
+      "estimated_remaining_hours": 15.05
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 42,
-      "individually_compile_verified": 42,
-      "remaining": 431,
-      "next_id": "CIC:433:p2@archive-be259afe3e25",
+      "recorded": 52,
+      "individually_compile_verified": 52,
+      "remaining": 421,
+      "next_id": "CIC:437:p2@archive-be259afe3e25",
       "initial_severities": {
-        "PASS": 9,
-        "MAJOR": 32,
+        "PASS": 10,
+        "MAJOR": 41,
         "MINOR": 1
       },
       "final_severities": {
-        "PASS": 10,
-        "UNRESOLVED": 32
+        "PASS": 11,
+        "UNRESOLVED": 41
       },
       "corrections_reported": 1,
-      "unresolved": 32,
+      "unresolved": 41,
       "verified_batches": [],
-      "provisional_rate_per_hour": 3.87,
-      "estimated_remaining_hours": 111.4
+      "provisional_rate_per_hour": 4.57,
+      "estimated_remaining_hours": 92.1
     },
     {
       "worker": 5,
       "assigned": 473,
-      "recorded": 31,
-      "individually_compile_verified": 31,
-      "remaining": 442,
-      "next_id": "CIC:1078:p1@archive-853b93dd0ad7",
+      "recorded": 38,
+      "individually_compile_verified": 38,
+      "remaining": 435,
+      "next_id": "CIC:1079:p3@archive-853b93dd0ad7",
       "initial_severities": {
-        "PASS": 13,
-        "MAJOR": 15,
+        "PASS": 18,
+        "MAJOR": 17,
         "UNRESOLVED": 3
       },
       "final_severities": {
-        "UNRESOLVED": 27,
-        "PASS": 4
+        "UNRESOLVED": 29,
+        "PASS": 9
       },
       "corrections_reported": 0,
-      "unresolved": 27,
+      "unresolved": 29,
       "verified_batches": [],
-      "provisional_rate_per_hour": 2.86,
-      "estimated_remaining_hours": 154.78
+      "provisional_rate_per_hour": 3.34,
+      "estimated_remaining_hours": 130.22
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 54,
-      "individually_compile_verified": 54,
-      "remaining": 420,
-      "next_id": "CIC:1595:p1@archive-7eb4bdf06c28",
+      "recorded": 61,
+      "individually_compile_verified": 61,
+      "remaining": 413,
+      "next_id": "CIC:1598:p2@archive-7eb4bdf06c28",
       "initial_severities": {
-        "MAJOR": 34,
-        "PASS": 19,
-        "CRITICAL": 1
+        "MAJOR": 39,
+        "PASS": 20,
+        "CRITICAL": 2
       },
       "final_severities": {
-        "UNRESOLVED": 35,
-        "PASS": 19
+        "UNRESOLVED": 41,
+        "PASS": 20
       },
       "corrections_reported": 0,
-      "unresolved": 35,
+      "unresolved": 41,
       "verified_batches": [],
-      "provisional_rate_per_hour": 4.97,
-      "estimated_remaining_hours": 84.43
+      "provisional_rate_per_hour": 5.36,
+      "estimated_remaining_hours": 77.02
     }
   ],
   "initial_severities": {
     "MINOR": 41,
-    "PASS": 97,
-    "MAJOR": 898,
+    "PASS": 104,
+    "MAJOR": 938,
     "UNRESOLVED": 37,
-    "CRITICAL": 81
+    "CRITICAL": 94
   },
   "final_severities": {
-    "PASS": 684,
-    "UNRESOLVED": 426,
-    "MINOR": 44
+    "PASS": 726,
+    "UNRESOLVED": 443,
+    "MINOR": 45
   },
-  "corrections_reported_by_workers": 938,
-  "distinct_reported_repair_ids": 826,
+  "corrections_reported_by_workers": 974,
+  "distinct_reported_repair_ids": 856,
   "reported_repair_kind_receipts": {
     "pending_classification": 77,
-    "combined": 539,
-    "substantive_model": 300,
+    "combined": 557,
+    "substantive_model": 318,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 438,
-    "substantive_model": 276,
+    "combined": 451,
+    "substantive_model": 293,
     "source_provenance": 23,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 717,
+  "distinct_reported_substantive_model_repair_ids": 747,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -657,11 +670,11 @@
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 426,
-  "residual_nonpass_receipts": 470,
+  "unresolved_receipts": 443,
+  "residual_nonpass_receipts": 488,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 426,
-    "MINOR": 44
+    "UNRESOLVED": 443,
+    "MINOR": 45
   },
   "integrated_batches": [
     {
@@ -2929,15 +2942,15 @@
   "unresolved_policy_counts": {
     "integrated_semantically_verified_provisions": 589,
     "integrated_corrected_reverified_provisions": 536,
-    "CATEGORY_3_review_pending_issues": 143,
-    "CATEGORY_1_review_pending_issues": 33,
-    "unclassified_residual_provisions": 194,
-    "CATEGORY_2_review_pending_issues": 50,
-    "CATEGORY_1_accepted_uncertainty_issues": 11,
+    "CATEGORY_3_review_pending_issues": 146,
+    "CATEGORY_1_review_pending_issues": 32,
+    "unclassified_residual_provisions": 192,
+    "CATEGORY_2_review_pending_issues": 51,
+    "CATEGORY_1_accepted_uncertainty_issues": 12,
     "CATEGORY_3_resolved_issues": 23,
     "CATEGORY_2_resolved_issues": 29,
     "CATEGORY_2_blocked_source_issues": 4,
-    "CATEGORY_3_blocked_external_issues": 90
+    "CATEGORY_3_blocked_external_issues": 107
   },
   "unresolved_policy_failures": [
     {
@@ -4679,12 +4692,34 @@
     {
       "worker": 1,
       "stable_id": "CIC:189:p4@reconciled",
-      "reason": "residual grade lacks triage"
+      "issue_id": "worker1-c189p4-prospective-revocation-before-effect-and-other-title",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 1,
       "stable_id": "CIC:190:p1@reconciled",
-      "reason": "residual grade lacks triage"
+      "issue_id": "worker1-c190p1-same-issuer-simultaneous-provision-rights-and-prospective-transfer",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:190:p1@reconciled",
+      "issue_id": "source-WEB-190-P1",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:192:main@reconciled",
+      "issue_id": "worker1-c192-actual-decree-or-removal-by-law-same-tenure-contract-right",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 2,
@@ -5649,14 +5684,6 @@
     {
       "worker": 3,
       "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1361p4-2021-CATEGORY_1-literal-reparation-vs-guide-early-remission",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
       "issue_id": "c1361p4-2021-CATEGORY_3-scoped-repair-and-catalogue-compulsion",
       "category": "CATEGORY_3",
       "state": "review_pending",
@@ -5967,6 +5994,78 @@
       "reason": "The pinned source says the Holy See can/may unite neighboring ecclesiastical provinces into a region when advantageous and on the conference?s proposal. The predicate is an implication from neighboring provinces, conference proposal, and regional usefulness to `apostolicSeeApprovesRegionalUnion`; the mapped theorem therefore makes approval follow whenever those conditions hold. It represents a required outcome from the conditions, rather than the source?s discretionary competence/permission, and the type?s `provincesUnitedInRegion` state is not connected to the permission/approval predicate. The precise deontic reading is left for Astra and qualified canonical review; no law-in-force conclusion is made."
     },
     {
+      "worker": 4,
+      "stable_id": "CIC:433:p2@archive-be259afe3e25",
+      "issue_id": "W4-c433p2-permission-versus-actual-personality",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The pinned source says an ecclesiastical region can be erected as a juridic person. The model predicate is only the bare field `regionErectedJuridicPerson`, and the mapped theorem returns that field with no condition, actor, permission, or erection event. This does not distinguish the source?s facultative ?can be erected? status from an actual-state proposition; whether the abstraction is intended as juridic capacity or an erected status needs qualified deontic review. No law-in-force conclusion is made."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:434:main@archive-be259afe3e25",
+      "issue_id": "W4-c434-missing-common-pastoral-action-function",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The pinned canon assigns a regional meeting the task of fostering both cooperation and common pastoral action in the region. RegionalMeetingLimitsByCanon434 models only `regionalMeetingFostersCooperation` for that first clause; it has no regional-meeting common-pastoral-action output. Although a separate province-level `commonPastoralActionPromoted` field exists, the c.434 predicate/theorem does not use or connect it to the meeting. The predicate?s separate powers implication does capture the restriction against conference powers absent a specific Holy See grant."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:436:p1@archive-be259afe3e25",
+      "issue_id": "W4-c436p1-unused-suffragan-heading-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The p1 header limits the listed metropolitan competences to suffragan dioceses. MetropolitanAuthority contains a `suffraganDiocese` field, but none of the three p1 competence predicates or their aggregate uses it. Thus the aggregate competence list can hold without the heading?s suffragan context; the scope field is unused. The individual subclauses may have other conditions, but the parent heading is not enforced in this mapping."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:436:p1i1@archive-be259afe3e25",
+      "issue_id": "W4-c436p1i1-unconditional-abuse-report-field",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires reporting abuses to the Roman Pontiff only ?if any? exist. SuffraganVigilanceByCanon436p1i1 is a conjunction of safeguardsFaithAndDiscipline and an unconditioned reportsAbusesToRomanPontiff proposition. No abuse-present input or conditional relation is modeled, so it does not preserve the source?s condition. The heading?s suffragan-diocese scope is separately recorded in the parent p1 assessment, not duplicated here."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:436:p1i2@archive-be259afe3e25",
+      "issue_id": "W4-c436p1i2-prior-canonical-visitation-condition",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The predicate captures an Apostolic See-approved cause and suffragan neglect as antecedents to visitation, but the source expressly requires the cause to be approved first and describes a canonical visitation. The propositional model has no event ordering/temporal relation between approval and visitation and only an unqualified `metropolitanConductsVisitation` output, so it cannot distinguish prior approval from approval after an ordinary visitation or identify the visit as canonical. The parent c.436 p1 suffragan-diocese scope is separately assessed."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:436:p1i3@archive-be259afe3e25",
+      "issue_id": "W4-c436p1i3-opaque-c421-c425-designation-case",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires designation of a diocesan administrator according to c. 421 ?2 and c. 425 ?3. The predicate reduces both references to one opaque `administratorAppointmentCaseUnderCanon421p2Or425p3` proposition implying `metropolitanDesignatesAdministrator`. It does not link to or prove the substantive c. 421 ?2 and c. 425 ?3 conditions, nor preserve distinct branches. Thus the referenced election/designation norms are unverified in this mapped declaration. The parent p1 suffragan scope is separately recorded."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:436:p2@archive-be259afe3e25",
+      "issue_id": "W4-c436p2-reversed-endowment-implication",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source says that where circumstances demand, the Apostolic See can endow the metropolitan with special functions and power, with those functions and power determined in particular law. The predicate is `(circumstancesDemandSpecialPower -> apostolicSeeConfersSpecialMetropolitanFunction) -> specialPowerDeterminedByParticularLaw`; it takes an already conditional conferral relation as premise and outputs law determination. It does not model the source?s facultative endowment relation as an output, and it has no separate special-functions result. The implication direction/meaning is materially different and requires Astra/qualified deontic review."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:436:p3@archive-be259afe3e25",
+      "issue_id": "W4-c436p3-scoped-governance-and-sacred-function-exception",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The pinned p3 paragraph limits the absence of other governance power to suffragan dioceses, then allows the metropolitan to perform sacred functions in all churches as a bishop in his own diocese and requires prior notice to the diocesan bishop when the church is a cathedral. The sole predicate is the unconditional `Not metropolitanHasOtherGovernancePower`; it does not use the existing `suffraganDiocese` field, and it omits sacred-function permission and cathedral prior notice. The shared formalization therefore does not capture the paragraph?s scope, exception, or notice conditions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:437:p1@archive-be259afe3e25",
+      "issue_id": "W4-c437p1-pallium-request-obligation-and-deadline",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source expressly binds the metropolitan to request the pallium within three months from receipt of episcopal consecration or, if already consecrated, from canonical provision, personally or through a proxy. The predicate nests a general deadline relation and request-method proposition as premises and the theorem derives only palliumSignifiesProvincialPowerInCommunion. It does not make the required request or three-month deadline an output/obligation, distinguish the two start events or already-consecrated branch, or represent receipt/signification as a separate source consequence. This is an observed mapping gap, with no law-in-force conclusion."
+    },
+    {
       "worker": 5,
       "stable_id": "CIC:639:p1@archive-be259afe3e25",
       "issue_id": "w5-c639p1-aggregate-scope",
@@ -6189,6 +6288,22 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "The field states a positive addition by the supreme authority but does not encode that only the supreme authority can add a diriment clause or separate capacity from actual addition."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1078:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1078p1-subject-scope-and-capacity",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The current implication excludes reserved impediments but omits both eligible subject/location classes and positive capacity to dispense."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1078:p2i1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1078p2i1-vow-qualifiers-underrepresented",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The grouped field does not explicitly link the source?s public, perpetual chastity-vow, and pontifical-right religious-institute qualifiers to its vow branch."
     },
     {
       "worker": 6,
@@ -6469,6 +6584,54 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "c.1594 i3 directs that c.1593 be observed when the petitioner later intervenes in the process. The mapped latePlaintiffReentryAllowed gate checks only later appearance and that the instance remains pending; it does not apply c.1593?s late-entry submissions, timing boundary, or post-decision remedies."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1595:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1595-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1595 ?1 obliges an absent petitioner or respondent without proof of a just impediment to pay litigation expenses accrued because of the absence and to indemnify the other party if necessary. The mapped predicate only returns a generic absence-cost result and omits the accrued-expense scope and conditional indemnification duty."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1595:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1595-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1595 ?2 binds both absent parties in solidum for litigation expenses. The mapped structure records both parties absent and allocates shares whose sum equals assessed costs, but that allocation identity does not express joint and several liability of each party for the full expenses."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1596:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1596-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1596 ?1 lets an interested person intervene at any instance of the litigation either as a party pursuing that person?s right or as an accessory helping a litigant. The mapped predicate conflates ?1 with ?2 by requiring beforeConclusion and a right-to-intervene Boolean, excluding the any-instance scope and not representing the accessory alternative."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1596:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1596-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1596 ?2 requires the intervenor to submit a libellus to the judge before conclusion, briefly showing the right to intervene. The mapped shared predicate checks only beforeConclusion and hasInterventionRight; it omits the libellus, submission to the judge, and brief demonstration requirements."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1596:p3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1596-P3-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1596 ?3 requires an intervenor?s admission at the procedural stage the case has reached; only if that is the proof-taking stage is a brief peremptory proof period assigned. The mapped gate requires proofPeriodReached AND shortPeremptoryProofPeriodAssigned to return true, making the conditional time assignment part of the general admission state and omitting the current-stage admission condition."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1598:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1598-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1598 ?1 requires, after proofs are collected, a decree allowing parties and advocates to inspect at the tribunal chancery acts not yet known to them, under penalty of nullity; an advocate may also request a copy. In public-good cases to avoid a most grave danger, the judge may withhold a specific act but must preserve the right of defense. The mapped rule only gates generic access after evidence collection."
     }
   ],
   "unresolved_policy_errors": [],
