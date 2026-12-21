@@ -1,0 +1,82 @@
+{
+  "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+  "classification": "CATEGORY_1_GENUINE_CANONICAL_INTERPRETATION_UNCERTAINTY",
+  "coordinator_decision": "accepted_conditional_only",
+  "proposal_sha256": "61f053cc170854a5cf2fc78c1e06ad45d2c187f92cf48f048d19950a82ff4349",
+  "independent_review": "Reviewed exact Latin and English clause witness hashes, exact three-language Dicastery Guide section 111 slices, and the cited revised c1347/c1349 Latin witnesses. All guide byte and section hashes were independently reproduced from the local PDF bytes with PyMuPDF 1.28.2 and the proposal?s explicit normalizer.",
+  "exact_uncertainty": "Whether the local statutory phrase iusta poena allows a nonperpetual censure candidate that passes the other applicable penal conditions, or whether the official Dicastery User Guide?s expiatory-only statement for this offense class excludes that candidate as a matter of local scope.",
+  "competing_readings": [
+    "Statutory just penalty wording permits an independently reviewed applicable censure candidate conditionally where the general c1349 indeterminate selection screen, actual c1347 warning and reviewed continuing contumacy, and all qualified penal conditions are satisfied. Office deprivation and other reviewed expiatory penalties remain available. This is not an assertion that any actual censure is lawful.",
+    "Guide section 111 specifically requires expiatory penalties for this culpable offense class in the three independently exact language editions. Under this narrow source-based explanatory reading, the same nonexpiatory candidate cannot meet local scope, even if c1349/c1347 conditions are independently established."
+  ],
+  "evidence": {
+    "promulgated_latin_clause_sha256": "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed",
+    "official_guide_sections": [
+      {
+        "language": "en",
+        "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+        "page_zero_based": 124,
+        "start": 505,
+        "end": 1799,
+        "page_text_sha256": "29ce3d659ecd04522083ad9620bb2443abcfb845fa81e3d7c2b67ddf86f95d96",
+        "section_text_sha256": "7b8139939d980dc2e25720f4cae544992614d2bc79df8c12a9671462a95ff078",
+        "material_phrase": "Such a penalty must be expiatory in nature",
+        "scope": "Official Dicastery user guide section 111, secondary explanatory witness; not an authentic interpretation or promulgated amendment."
+      },
+      {
+        "language": "it",
+        "source_sha256": "0b8580f76a132ba6438eba1a4fc18c50e383860a73e0272ccd7ee144b9ff7771",
+        "page_zero_based": 130,
+        "start": 47,
+        "end": 1546,
+        "page_text_sha256": "a0dfbfb3adc188788ee95e710c50b56836d219b0a462d00cd2aaa957007030df",
+        "section_text_sha256": "864525b6e9cde1e093b14bb308183fd433e4f31770f9b4c5b096cc0dc6288a20",
+        "material_phrase": "In ogni caso, la pena da imporre dovrà essere di natura espiatoria",
+        "scope": "Official Dicastery user guide section 111, secondary explanatory witness; not an authentic interpretation or promulgated amendment."
+      },
+      {
+        "language": "es",
+        "source_sha256": "fc239f5ccaaa6933f6e115d13d729df8fd8b05267d9906d4da458a373248556a",
+        "page_zero_based": 131,
+        "start": 184,
+        "end": 1825,
+        "page_text_sha256": "a8814a04d4cfd98ad5ff6cde581d875c2abc172d0e12bc4bebb151c79fdff2a7",
+        "section_text_sha256": "da963dc839130a2f30a4f7c308598c3046b1ad42020c44770ed75e5658bb7cf1",
+        "material_phrase": "En todo caso, la pena que haya de imponerse deberá ser de naturaleza expiatoria",
+        "scope": "Official Dicastery user guide section 111, secondary explanatory witness; not an authentic interpretation or promulgated amendment."
+      }
+    ],
+    "cross_canon_references": [
+      {
+        "stable_id": "CIC:1347:p1@CIC:1347:whole:pascite_gregem_dei_2021",
+        "clause_sha256": "6339e20397c5467e94b06b1ad12f2fe7a0598cbbe16703d9a56536f60e32e9ef"
+      },
+      {
+        "stable_id": "CIC:1347:p2@CIC:1347:whole:pascite_gregem_dei_2021",
+        "clause_sha256": "b0973e4cd01cac4e47de1b9b2688d331557f94ed8e7437a22bcafc06135d61aa"
+      },
+      {
+        "stable_id": "CIC:1349:main@1983-aas-85cd71a9fcf1",
+        "clause_sha256": "b0d364abc9ba6842769806f622fcef93458192945fd87adac33463503073ee1e"
+      },
+      {
+        "stable_id": "CIC:1349:main@CIC:1349:whole:pascite_gregem_dei_2021",
+        "clause_sha256": "81488343c529d9b55f1a790c6135cc873c2a4dd622f738aea72de873b550090f"
+      }
+    ]
+  },
+  "conditional_model_required": {
+    "penalty_candidate_must_be_explicitly_reviewed": true,
+    "censure_route_requires_actual_c1347_warning_and_reviewed_continued_contumacy": true,
+    "c1349_proportionality_gravity_and_nonperpetuity_conditions_preserved": true,
+    "Guide_expiatory_only_branch_and_statutory_broader_branch_separate": true,
+    "default_or_general_penalty_conclusion": false
+  },
+  "limits": [
+    "No actual penalty is selected or certified lawful.",
+    "No current law-in-force or individual applicability conclusion.",
+    "The source transcription spacing issue and English omission of iusta are separate Category 2 records, not interpretive uncertainty."
+  ],
+  "primary_credit_delta": 0,
+  "reviewed_by": "central coordinator"
+}

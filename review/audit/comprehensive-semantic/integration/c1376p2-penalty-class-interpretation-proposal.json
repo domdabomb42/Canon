@@ -1,0 +1,163 @@
+{
+  "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+  "proposal_status": "pending_independent_Category1_review",
+  "primary_credit_delta": 0,
+  "source_latin_original_registered": "Iusta poena puniatur, non exclusa officii privatione , firma damnum reparandi obligatione:",
+  "source_latin_original_sha256": "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed",
+  "source_latin_alternate_extraction": "Iusta poena puniatur, non exclusa officii privatione, firma damnum reparandi obligatione:",
+  "source_latin_alternate_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
+  "source_english": "The following are to be punished, not excluding by deprivation of office, without prejudice to the obligation of repairing the harm:",
+  "source_english_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+  "guide_witnesses": [
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+      "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+      "source_byte_count": 934770,
+      "printed_page": 125,
+      "page_zero_based": 124,
+      "coordinate": "normalized_pymupdf_page_text, line-end dehyphenation then whitespace collapse",
+      "start": 505,
+      "end": 1799,
+      "page_text_sha256": "29ce3d659ecd04522083ad9620bb2443abcfb845fa81e3d7c2b67ddf86f95d96",
+      "section_text_sha256": "7b8139939d980dc2e25720f4cae544992614d2bc79df8c12a9671462a95ff078",
+      "material_phrase": "Such a penalty must be expiatory in nature",
+      "scope": "Official Dicastery user guide section 111, secondary explanatory witness; not an authentic interpretation or promulgated amendment.",
+      "raw_page_text_sha256": "939c00196d85d72ca55e5fcc131dda01d90771206075510e934a36613b11455f",
+      "extraction_mode": "page.get_text(sort=False), default flags, UTF-8 hashes"
+    },
+    {
+      "language": "it",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Sanzioni%20penali%20Sussidio.pdf",
+      "source_sha256": "0b8580f76a132ba6438eba1a4fc18c50e383860a73e0272ccd7ee144b9ff7771",
+      "source_byte_count": 1050419,
+      "printed_page": 131,
+      "page_zero_based": 130,
+      "coordinate": "normalized_pymupdf_page_text, line-end dehyphenation then whitespace collapse",
+      "start": 47,
+      "end": 1546,
+      "page_text_sha256": "a0dfbfb3adc188788ee95e710c50b56836d219b0a462d00cd2aaa957007030df",
+      "section_text_sha256": "864525b6e9cde1e093b14bb308183fd433e4f31770f9b4c5b096cc0dc6288a20",
+      "material_phrase": "In ogni caso, la pena da imporre dovrà essere di natura espiatoria",
+      "scope": "Official Dicastery user guide section 111, secondary explanatory witness; not an authentic interpretation or promulgated amendment.",
+      "raw_page_text_sha256": "583f9a0809fb5f3e59a4cf6e112df2d8fc9153be9eb407f58c5dbc1b8736cb86",
+      "extraction_mode": "page.get_text(sort=False), default flags, UTF-8 hashes"
+    },
+    {
+      "language": "es",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Subsidio%20penal%20ES.pdf",
+      "source_sha256": "fc239f5ccaaa6933f6e115d13d729df8fd8b05267d9906d4da458a373248556a",
+      "source_byte_count": 1044622,
+      "printed_page": 132,
+      "page_zero_based": 131,
+      "coordinate": "normalized_pymupdf_page_text, line-end dehyphenation then whitespace collapse",
+      "start": 184,
+      "end": 1825,
+      "page_text_sha256": "a8814a04d4cfd98ad5ff6cde581d875c2abc172d0e12bc4bebb151c79fdff2a7",
+      "section_text_sha256": "da963dc839130a2f30a4f7c308598c3046b1ad42020c44770ed75e5658bb7cf1",
+      "material_phrase": "En todo caso, la pena que haya de imponerse deberá ser de naturaleza expiatoria",
+      "scope": "Official Dicastery user guide section 111, secondary explanatory witness; not an authentic interpretation or promulgated amendment.",
+      "raw_page_text_sha256": "0551b8efb4a567e8551aea1569b9a3d5897679812fd1ffb944ad3669da737b8a",
+      "extraction_mode": "page.get_text(sort=False), default flags, UTF-8 hashes"
+    }
+  ],
+  "cross_canon_references": [
+    {
+      "stable_id": "CIC:1347:p1@CIC:1347:whole:pascite_gregem_dei_2021",
+      "text": "Censura irrogari valide nequit, nisi antea reus semel saltem monitus sit ut a contumacia recedat, dato congruo ad resipiscentiam tempore.",
+      "witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "6339e20397c5467e94b06b1ad12f2fe7a0598cbbe16703d9a56536f60e32e9ef",
+        "slices": [
+          {
+            "paragraph_index": 7,
+            "start": 470,
+            "end": 607,
+            "text_sha256": "6339e20397c5467e94b06b1ad12f2fe7a0598cbbe16703d9a56536f60e32e9ef",
+            "registered_slice_sha256": "91bb5d706c6a8304ee1925e26b912eef0239aca174be1c5eb2e11f72dfae80d1"
+          }
+        ]
+      }
+    },
+    {
+      "stable_id": "CIC:1347:p2@CIC:1347:whole:pascite_gregem_dei_2021",
+      "text": "A contumacia recessisse dicendus est reus, quem delicti vere paenituerit, quique praeterea congruam scandali et damni reparationem dederit vel saltem id praestare serio promiserit.",
+      "witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "b0973e4cd01cac4e47de1b9b2688d331557f94ed8e7437a22bcafc06135d61aa",
+        "slices": [
+          {
+            "paragraph_index": 7,
+            "start": 613,
+            "end": 793,
+            "text_sha256": "b0973e4cd01cac4e47de1b9b2688d331557f94ed8e7437a22bcafc06135d61aa",
+            "registered_slice_sha256": "91bb5d706c6a8304ee1925e26b912eef0239aca174be1c5eb2e11f72dfae80d1"
+          }
+        ]
+      }
+    },
+    {
+      "stable_id": "CIC:1349:main@1983-aas-85cd71a9fcf1",
+      "text": "Si poena sit indeterminata neque aliud lex caveat, iudex poenas graviores, praesertim censuras, ne irroget, nisi casus gravitas id omnino postulet; perpetuas autem poenas irrogare non potest.",
+      "witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_start_zero_based": 265,
+        "pdf_page_end_zero_based": 265,
+        "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+        "ocr_clause_start": 17610,
+        "ocr_clause_end": 17806,
+        "canon_pdf_page_start_zero_based": 265,
+        "canon_pdf_page_end_zero_based": 265,
+        "canon_extracted_text_sha256": "8c2804081474d7984f6bd08e5c1324ad2db46adca4c6eb1736d0260e588aaa6d",
+        "ocr_clause_fragment_sha256": "8c2804081474d7984f6bd08e5c1324ad2db46adca4c6eb1736d0260e588aaa6d",
+        "visual_correction": null,
+        "normalized_clause_sha256": "b0d364abc9ba6842769806f622fcef93458192945fd87adac33463503073ee1e",
+        "clause_text_sha256": "b0d364abc9ba6842769806f622fcef93458192945fd87adac33463503073ee1e"
+      }
+    },
+    {
+      "stable_id": "CIC:1349:main@CIC:1349:whole:pascite_gregem_dei_2021",
+      "text": "Si poena sit indeterminata neque aliud lex caveat, iudex in poenis determinandis eas eligat quae inducto scandalo et damni gravitati proportionatae sint; poenas tamen graviores ne irroget, nisi casus gravitas id omnino postulet; perpetuas autem poenas irrogare non potest.",
+      "witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "81488343c529d9b55f1a790c6135cc873c2a4dd622f738aea72de873b550090f",
+        "slices": [
+          {
+            "paragraph_index": 7,
+            "start": 1048,
+            "end": 1320,
+            "text_sha256": "81488343c529d9b55f1a790c6135cc873c2a4dd622f738aea72de873b550090f",
+            "registered_slice_sha256": "f02a9304f43501932e022ef5aed60b24f87194df145f9e01fc6c77bada8403c5"
+          }
+        ]
+      }
+    }
+  ],
+  "competing_interpretations": [
+    "Statutory just penalty wording permits an independently reviewed applicable censure candidate conditionally where the general c1349 indeterminate selection screen, actual c1347 warning and reviewed continuing contumacy, and all qualified penal conditions are satisfied. Office deprivation and other reviewed expiatory penalties remain available. This is not an assertion that any actual censure is lawful.",
+    "Guide section 111 specifically requires expiatory penalties for this culpable offense class in the three independently exact language editions. Under this narrow source-based explanatory reading, the same nonexpiatory candidate cannot meet local scope, even if c1349/c1347 conditions are independently established."
+  ],
+  "discriminating_case": "A reviewed same-offender and same-delict censure candidate, nonperpetual, proportionate to scandal and harm, with absolute gravity if graver, adequate prior warning and continued contumacy. The conditional statutory screen can pass if all other applicable conditions independently reviewed; Guide expiatory-only screen rejects. Common expiatory candidates share the local class route without selecting between readings. Unknown review cannot establish censure route.",
+  "attempts": [
+    "Collate revised Latin exact page and English translation separately; English omission of iusta and Latin spacing artifact are separate Category 2 matters.",
+    "Review official Guide section 111 in English, Italian, Spanish, section 66 interpretation of c1349, promulgated revised c1349 exact and historical prior text, c1347 prior-warning and departure conditions. No directly controlling authentic interpretation of this specific penalty class identified.",
+    "Use typed same c1349 candidate identity and duration/competence constraints and distinct c1347 warning/contumacy review in conditional model. Preserve explicit actual penalty applicability and imposition."
+  ],
+  "reason_resolution_unjustified": "The explanatory Guide consistently prescribes expiatory penalties, while promulgated statutory iusta poena and c1349 general source do not explicitly establish an absolute nonexpiatory exclusion. A canonical decision interpreting the specific culpable offense class and status of the official Guide is necessary before selecting a single legal scope. This proposed conditional model does not classify a particular penalty as lawful or assert current-law applicability.",
+  "guide_normalization": {
+    "implementation": "re.sub(r'\\s+', ' ', re.sub(r'-\\s*\\n\\s*(?=[a-z])', '', page.get_text(sort=False))).strip()",
+    "implementation_sha256": "4e5e871aa7c2488fccaa107d7ee08b06f474a48481aaae382827802452566e48",
+    "pymupdf_version": "1.28.2",
+    "notes": "Apply directly to page text with default flags and unsorted default text extraction. Unlike Book VI clause normalize_fragment, no page-number, uppercase-header or other line removal. Section coordinates index this normalized page string; hash UTF-8 bytes of page and exact [start:end] slice."
+  }
+}

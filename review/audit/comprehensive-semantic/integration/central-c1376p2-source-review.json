@@ -1,0 +1,27 @@
+{
+  "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+  "category": "CATEGORY_2",
+  "finding": "Registered Latin extraction inserted a space before a comma, and its paired English witness omits the Latin just-penalty qualifier.",
+  "decision": "source punctuation normalized against exact same-byte PyMuPDF page extraction; translation omission documented separately; no replacement English translation invented",
+  "source_pdf": {
+    "path": "review/audit/comprehensive-semantic/authoritative-sources/pascite-gregem-dei-2021-latin-book6.pdf",
+    "sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+    "page_zero_based": 11,
+    "normalized_page_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+    "corrected_clause_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
+    "previous_registered_clause_sha256": "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed"
+  },
+  "visual_review": {
+    "rendered_page_path": "review/audit/comprehensive-semantic/integration/c1376p2-revised-pdf-page12.png",
+    "render_sha256": "112a6fe0133656b190f27f6b2ce91401dce0fa938470d7dad50d075ad6dc4bb4",
+    "result": "Official PDF page visually confirms privatione, with no space before comma."
+  },
+  "translation_discrepancy": {
+    "english_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+    "latin_phrase": "Iusta poena",
+    "english_phrase": "The following are to be punished",
+    "interpretation": "Latin controls the source-based model. English remains verbatim; no penalty class is selected here."
+  },
+  "primary_credit_delta": 0,
+  "law_in_force_certified": false
+}

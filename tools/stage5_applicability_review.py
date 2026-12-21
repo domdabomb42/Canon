@@ -37,6 +37,14 @@ SOURCE_IDENTITY_REPLACEMENTS = {
     # Stage 4 now links it to the visually collated promulgated AAS witness.
     "CIC:877:p2@archive-853b93dd0ad7": "CIC:877:p2@archive-85cd71a9fcf1",
 }
+
+CENTRAL_SOURCE_REPAIRS = {
+    "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021": {
+        "previous_clause_sha256": "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed",
+        "corrected_clause_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
+        "review_record": "review/audit/comprehensive-semantic/integration/central-c1376p2-source-review.json",
+    },
+}
 BOUNDARIES = ((1, 203), (204, 746), (747, 833), (834, 1253),
               (1254, 1310), (1311, 1399), (1400, 1752))
 PATTERNS = {
@@ -617,13 +625,23 @@ def verify_official_erratum(record: dict, canon: int, clause: str, latin: str,
         return False
     archive = record.get("pinned_archive_source")
     if archive:
-        if punctuation(composed) != punctuation(latin):
+        archive_latin = record.get("pinned_archive_latin") or composed
+        allowed_stage5_texts = {archive_latin}
+        if record.get("printed_composed_latin_text"):
+            allowed_stage5_texts.add(record["printed_composed_latin_text"])
+        if composed != archive_latin or latin not in allowed_stage5_texts:
             return False
-        if not source_witness:
+        page = normalized_source_page(archive.get("source_url", ""))
+        start, end = archive.get("start"), archive.get("end")
+        if (not page or page.get("integrity_error") or
+                page.get("sha256") != archive.get("source_sha256") or
+                archive.get("coordinate") != "normalized_page_text" or
+                not isinstance(start, int) or not isinstance(end, int) or
+                not (0 <= start < end <= len(page.get("text", ""))) or
+                page["text"][start:end] != archive_latin or
+                hashlib.sha256(page["text"][start:end].encode("utf-8")).hexdigest() !=
+                    archive.get("clause_text_sha256")):
             return False
-        for key in ("source_url", "source_sha256", "coordinate", "start", "end", "clause_text_sha256"):
-            if archive.get(key) != source_witness.get(key):
-                return False
     for coordinates in (original, erratum):
         witness = {**coordinates, "source_url": record["source_url"], "source_sha256": record["source_sha256"]}
         checked, _ = exact_other_pdf_witness({"source_witness": witness}, coordinates["text"])
@@ -768,6 +786,16 @@ def exact_latin_source_witness(row: dict, roster: dict, latin: str) -> tuple[dic
                 or not verify_composite_aas_witness(supplied, latin, ROOT / "data/editions/book6_1983_aas.pdf")):
             return None, "official_erratum_composite_witness_mismatch"
         return supplied, "original_and_official_erratum_composite_verified_in_locked_pdf"
+    if supplied.get("coordinate") == "normalized_pdf_page_text_joined":
+        from aas_joined_page_witness import verify_joined_aas_witness
+        registered = next((correction for correction in load(ROOT / "data/source_corrections.json")["corrections"]
+                           if correction["id"] == row.get("source_correction_id")), None)
+        pdf_path = ROOT / "data/editions/book6_1983_aas.pdf"
+        if (not registered or registered.get("controlling_witness_coordinates") != supplied
+                or registered.get("controlling_witness_latin_text") != latin
+                or not verify_joined_aas_witness(supplied, latin, pdf_path)):
+            return None, "joined_aas_page_witness_mismatch"
+        return supplied, "exact_joined_aas_page_slices_and_hash_verified"
     source_url = supplied.get("source_url") or roster.get("latin_url")
     source_hash = supplied.get("source_sha256") or supplied.get("source_lock_sha256")
     clause_hash = supplied.get("clause_text_sha256")
@@ -847,6 +875,27 @@ def exact_latin_source_witness(row: dict, roster: dict, latin: str) -> tuple[dic
     return recovered, "exact_clause_span_recovered_from_pinned_parent"
 
 
+@lru_cache(maxsize=None)
+def verified_source_correction_review(correction_id: str | None) -> dict | None:
+    """Accept a coordinator review only for the exact registered correction."""
+    if not correction_id:
+        return None
+    registry = load(ROOT / "data/source_corrections.json")
+    correction = next((entry for entry in registry["corrections"]
+                       if entry.get("id") == correction_id), None)
+    if not correction:
+        return None
+    review = correction.get("central_source_review")
+    if not isinstance(review, dict) or review.get("decision") != "accepted":
+        return None
+    proposal = {key: value for key, value in correction.items() if key != "central_source_review"}
+    serialized = json.dumps(proposal, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    proposal_hash = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+    if review.get("source_record_sha256") != proposal_hash:
+        return None
+    return review
+
+
 def registered_prior_extraction_verified(row: dict, alternate: dict | None) -> bool:
     """Verify the retained registered slices before crediting an alternate extraction."""
     anomaly = row.get("source_anomaly")
@@ -892,6 +941,15 @@ def has_exact_source_coordinates(witness: dict | None) -> bool:
                     and isinstance(item.get("start"), int)
                     and isinstance(item.get("end"), int) and item["start"] < item["end"]
                     and re.fullmatch(r"[0-9a-f]{64}", str(item.get("text_sha256", "")))
+                    for item in slices))
+    if witness.get("coordinate") == "normalized_pdf_page_text_joined":
+        return (witness.get("join_rule") == "join_ordered_adjacent_page_slices_with_single_space"
+                and isinstance(slices, list) and len(slices) >= 2 and all(
+                    isinstance(item.get("page_zero_based"), int)
+                    and isinstance(item.get("start"), int)
+                    and isinstance(item.get("end"), int) and item["start"] < item["end"]
+                    and re.fullmatch(r"[0-9a-f]{64}", str(item.get("page_text_sha256", "")))
+                    and re.fullmatch(r"[0-9a-f]{64}", str(item.get("clause_text_sha256", "")))
                     for item in slices))
     return (witness.get("coordinate") == "normalized_registered_block_text_slices" and
             witness.get("join_rule") == "single_ASCII_space_between_registered_slices" and
@@ -958,7 +1016,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
         issues.append("alternate_english_witness_verification_pending")
     if row.get("registered_version_comparison"):
         issues.append("registered_version_comparison_requires_review")
-    if row.get("source_correction_id"):
+    source_correction_review = verified_source_correction_review(row.get("source_correction_id"))
+    if row.get("source_correction_id") and not source_correction_review:
         # A separate documentary witness may verify the corrected clause
         # bytes without resolving the discrepancy in the original web page.
         issues.append("source_transcription_review_pending")
@@ -1040,7 +1099,9 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
             "correction_id": row["source_correction_id"],
             "raw_web_provenance": row.get("source_provenance"),
             "source_anomaly": row.get("source_anomaly"),
-            "independent_transcription_review_pending": True,
+            "independent_transcription_review_pending": source_correction_review is None,
+            **({"central_source_review": source_correction_review}
+               if source_correction_review else {}),
         }} if row.get("source_correction_id") else {}),
         "source_span": ({key: witness[key] for key in
             ("coordinate", "start", "end", "containing_canon_span", "slices", "join_rule", "replacement_from", "replacement_to")
@@ -1321,8 +1382,35 @@ def main() -> None:
             record604["provisions"] = [p for p in record604["provisions"]
                 if p["stable_id"] != alias]
         saved = {p["stable_id"] for record in state["records"] for p in record["provisions"]}
+        saved_by_id = {p["stable_id"]: p for record in state["records"]
+                       for p in record["provisions"]}
         for stable, row in central.items():
             if stable in saved:
+                stage5_row = saved_by_id[stable]
+                repair = CENTRAL_SOURCE_REPAIRS.get(stable)
+                if repair:
+                    central_witness = row.get("source_witness") or {}
+                    review_path = ROOT / repair["review_record"]
+                    review_record = json.loads(review_path.read_text(encoding="utf-8"))
+                    if (central_witness.get("clause_text_sha256") != repair["corrected_clause_sha256"] or
+                            review_record.get("stable_id") != stable or
+                            review_record.get("decision") != "source punctuation normalized against exact same-byte PyMuPDF page extraction; translation omission documented separately; no replacement English translation invented" or
+                            stage5_row["source"].get("source_text_sha256") not in {
+                                repair["previous_clause_sha256"], repair["corrected_clause_sha256"]}):
+                        raise SystemExit(f"Central source repair evidence no longer matches {stable}")
+                    stage5_row["source"]["source_text_sha256"] = repair["corrected_clause_sha256"]
+                    stage5_row["source"]["source_repair_review"] = {
+                        "review_record": repair["review_record"],
+                        "review_record_sha256": hashlib.sha256(review_path.read_bytes()).hexdigest(),
+                        "status": "central_exact_source_recovery_reviewed",
+                    }
+                if (row.get("english_language_status") == "verified_historical_comparative_translation"
+                        and row.get("translation_witness")):
+                    translation = row["translation_witness"]
+                    stage5_row["english_language_status"] = row["english_language_status"]
+                    stage5_row["source"]["english_url"] = translation.get("source_url")
+                    stage5_row["source"]["english_sha256"] = translation.get("source_sha256")
+                    stage5_row["source"]["english_text_sha256"] = translation.get("text_sha256")
                 continue
             version_id = (row.get("source_version") or {}).get("id")
             parent = f"CIC:{row['canon']}:main@{version_id}"
@@ -1511,7 +1599,9 @@ def main() -> None:
             "current_source_inventory_sha256": source_hash,
             "saved_identities_reassessed": 0,
             "latin_text_hash_changes": 0,
+            "latin_text_changes": [],
             "latin_source_page_hash_changes": 0,
+            "latin_source_page_changes": [],
             "english_translation_realignments": [],
             "law_in_force_certified": False,
         }
@@ -1597,10 +1687,39 @@ def main() -> None:
                     if source_inventory_changed:
                         if previous.get("latin_excerpt_sha256") != provision.get("latin_excerpt_sha256"):
                             source_reassessment["latin_text_hash_changes"] += 1
+                            source_reassessment["latin_text_changes"].append({
+                                "stable_id": previous["stable_id"],
+                                "previous_latin_excerpt_sha256": previous.get("latin_excerpt_sha256"),
+                                "current_latin_excerpt_sha256": provision.get("latin_excerpt_sha256"),
+                                "source_correction_id": provision.get("source_correction_id"),
+                                "source_witness_status": provision.get("source_witness_status"),
+                                "source_sha256": (provision.get("source") or {}).get("source_sha256"),
+                                "exact_source_verified": provision.get("mechanically_assessed") is True and
+                                    provision.get("source_witness_status") in {
+                                        "exact_clause_span_verified_in_locked_pdf",
+                                        "original_and_official_erratum_composite_verified_in_locked_pdf",
+                                        "exact_clause_span_recovered_from_registered_witness",
+                                        "exact_clause_span_and_hash_verified",
+                                    },
+                            })
                         old_latin_source = (previous.get("source") or {}).get("latin_sha256")
                         new_latin_source = (provision.get("source") or {}).get("latin_sha256")
                         if old_latin_source and new_latin_source and old_latin_source != new_latin_source:
                             source_reassessment["latin_source_page_hash_changes"] += 1
+                            source_reassessment["latin_source_page_changes"].append({
+                                "stable_id": previous["stable_id"],
+                                "previous_source_sha256": old_latin_source,
+                                "current_source_sha256": new_latin_source,
+                                "source_correction_id": provision.get("source_correction_id"),
+                                "source_witness_status": provision.get("source_witness_status"),
+                                "exact_source_verified": provision.get("mechanically_assessed") is True and
+                                    provision.get("source_witness_status") in {
+                                        "exact_clause_span_verified_in_locked_pdf",
+                                        "original_and_official_erratum_composite_verified_in_locked_pdf",
+                                        "exact_clause_span_recovered_from_registered_witness",
+                                        "exact_clause_span_and_hash_verified",
+                                    },
+                            })
                         source_reassessment["saved_identities_reassessed"] += 1
                     # Preserve separately recorded Stage 7 merge evidence; the
                     # Stage 5 source assessment itself is rebuilt from witnesses.
@@ -1656,9 +1775,15 @@ def main() -> None:
         if source_inventory_changed:
             if (source_reassessment["saved_identities_reassessed"] != sum(
                     len(record["provisions"]) for record in state["records"]) or
-                    source_reassessment["latin_text_hash_changes"] != 0 or
-                    source_reassessment["latin_source_page_hash_changes"] != 0):
-                raise SystemExit("Reviewed source change altered a saved Latin identity or hash")
+                    source_reassessment["latin_source_page_hash_changes"] != len(
+                        source_reassessment["latin_source_page_changes"]) or
+                    any(not item["exact_source_verified"]
+                        for item in source_reassessment["latin_source_page_changes"]) or
+                    source_reassessment["latin_text_hash_changes"] != len(
+                        source_reassessment["latin_text_changes"]) or
+                    any(not item["exact_source_verified"]
+                        for item in source_reassessment["latin_text_changes"])):
+                raise SystemExit("Reviewed source change lacks complete identity or exact-witness reconciliation")
             state["source_inventory_sha256"] = source_hash
             state["source_inventory_reassessment"] = source_reassessment
         verification = [

@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1178,
-    "distinct_mapped_theorems": 1148
+    "stage4_module_theorem_declarations": 1185,
+    "distinct_mapped_theorems": 1154
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -2169,7 +2169,20 @@
       "proved_theorem_declarations": [
         "layperson_may_acquire_fuller_sacred_studies"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-229-P2",
+      "controlling_latin_text": "Iure quoque gaudent pleniorem illam in scientiis sacris acquirendi cognitionem, quae in ecclesiasticis universitatibus facultatibusve aut in institutis scientiarum religiosarum traduntur, ibidem lectiones frequentando et gradus academicos consequendo.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a",
+        "start": 530,
+        "end": 781,
+        "clause_text_sha256": "18f01e7f4c5a6c5883c6b25ff89b0dc47c7dd29e39610d7f2621a2f278afc269"
+      },
+      "source_context_note": "The formal model uses scientiarum from the exact controlling AAS witness. The raw Vatican archive spelling scientiarium and its pinned source span remain preserved; this is a source transcription correction, not a law-in-force conclusion."
     },
     {
       "stable_id": "CIC:229:p3@archive-be259afe3e25",
@@ -20231,6 +20244,9 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "EpiscopalFunctionReassignmentCase",
+        "ActualHabitualReassignmentByCanon408p2",
+        "HabitualReassignmentViolationByCanon408p2",
         "NoHabitualReassignmentByCanon408p2",
         "canon408p2_competent_coadjutor_or_auxiliary_functions_not_habitually_reassigned"
       ],
@@ -20280,6 +20296,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "CoadjutorSuccessionCase",
+        "SucceedsAsDiocesanBishopAtCanon409p1",
         "AutomaticSuccessionByCanon409p1",
         "coadjutor_succession_requires_vacancy_and_possession"
       ],
@@ -20329,13 +20347,29 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "AuxiliaryContinuityCase",
+        "RetainedAuxiliaryPowerByCanon409p2",
+        "SubordinateExerciseDutyByCanon409p2",
         "AuxiliaryContinuityByCanon409p2",
         "canon409p2_auxiliary_keeps_only_former_vicar_power_under_administrator"
       ],
       "proved_theorem_declarations": [
         "canon409p2_auxiliary_keeps_only_former_vicar_power_under_administrator"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-409-P2",
+      "controlling_latin_text": "Vacante sede episcopali, nisi aliud a competenti auctoritate statutum fuerit, Episcopus auxiliaris, donec novus Episcopus possessionem sedis ceperit, omnes et solas servat potestates et facultates quibus sede plena, tamquam Vicarius generalis vel tamquam Vicarius episcopalis, gaudebat; quod si ad munus Administratoris dioecesani non fuerit designatus, eandem suam potestatem, a iure quidem collatam, exerceat sub auctoritate Administratoris dioecesani, qui regimini dioecesis praeest.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 104,
+        "page_text_sha256": "f7c9e0e25d3d45c296c2499ad415240bb690ee13cef39d998097d3e31373c732",
+        "start": 1868,
+        "end": 2354,
+        "clause_text_sha256": "5c3670f7b2ef821de1ec4b5ddc2587b6e06c71afe9fdefd6d9a5e50e3adf3e9f"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:410:main@archive-be259afe3e25",
@@ -20378,13 +20412,29 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "AuxiliaryResidenceCase",
+        "PermittedAbsenceByCanon410",
+        "AbsenceViolationByCanon410",
         "AuxiliaryResidenceByCanon410",
         "canon410_coadjutor_and_auxiliaries_reside_in_diocese_with_limited_vacation"
       ],
       "proved_theorem_declarations": [
         "canon410_coadjutor_and_auxiliaries_reside_in_diocese_with_limited_vacation"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-410-MAIN",
+      "controlling_latin_text": "Episcopus coadiutor et Episcopus auxiliaris obligatione tenentur, sicut et ipse Episcopus dioecesanus, residendi in dioecesi; a qua, praeterquam ratione alicuius officii extra dioecesim implendi aut feriarum causa, quae ultra mensem ne protrahantur, nonnisi ad breve tempus discedant.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 11,
+        "end": 295,
+        "clause_text_sha256": "1ba08a65a97802a9fc9d0486f57c7f88448fca11f399dc829e0068328c4e79f8"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:411:main@archive-be259afe3e25",
@@ -20427,8 +20477,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "AuxiliaryResignationCase",
+        "AuxiliaryRetirementSupportByCanon411",
+        "AuxiliaryRetiredFromSameSeeByCanon411",
         "AuxiliaryResignationByCanon411",
-        "canon411_coadjutor_and_auxiliary_resignation_uses_canons_401_and_402p2"
+        "canon411_coadjutor_and_auxiliary_resignation_uses_canons_401_and_402p2",
+        "AuxiliaryAgeResignationRequestByCanon411",
+        "AuxiliaryGraveCauseEarnestRequestByCanon411",
+        "AuxiliaryConferenceSupportDutyByCanon411",
+        "AuxiliaryPrimaryDiocesanSupportDutyByCanon411",
+        "AuxiliaryRetirementSupportFulfilledByCanon411"
       ],
       "proved_theorem_declarations": [
         "canon411_coadjutor_and_auxiliary_resignation_uses_canons_401_and_402p2"
@@ -20476,6 +20534,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "ImpededSeeCase",
+        "EpiscopalImpedimentCause",
         "SeeImpedimentByCanon412",
         "canon412_impeded_see_requires_canonical_cause_and_inability_even_to_write"
       ],
@@ -20525,8 +20585,17 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "ImpededGovernanceCase",
+        "ListPreparationDutyByCanon413p1",
+        "OrderedListByCanon413p1",
+        "NoContraryProvisionByCanon413",
+        "NoAvailableCoadjutorByCanon413",
         "ImpededGovernanceByCanon413p1",
-        "canon413p1_interim_governance_list_is_ordered_communicated_renewed_and_secret"
+        "canon413p1_interim_governance_list_is_ordered_communicated_renewed_and_secret",
+        "OperativeOrderedListByCanon413p1",
+        "ListCommunicationDutyByCanon413p1",
+        "ListRenewalDutyByCanon413p1",
+        "ListSecrecyDutyByCanon413p1"
       ],
       "proved_theorem_declarations": [
         "canon413p1_interim_governance_list_is_ordered_communicated_renewed_and_secret"
@@ -20574,13 +20643,27 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "ActualConsultorSelectionByCanon413p2",
         "ImpededGovernanceFallbackByCanon413p2",
         "canon413p2_without_coadjutor_or_list_consultors_choose_priest"
       ],
       "proved_theorem_declarations": [
         "canon413p2_without_coadjutor_or_list_consultors_choose_priest"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-413-P2",
+      "controlling_latin_text": "Si deficiat aut impediatur Episcopus coadiutor atque elenchus, de quo in § 1, non suppetat, collegii consultorum est sacerdotem eligere, qui dioecesim regat.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 1170,
+        "end": 1327,
+        "clause_text_sha256": "3c68e153597616834f144c1d5cd908e93e462d9db73d709640886f26c36615e3"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:413:p3@archive-be259afe3e25",
@@ -20623,13 +20706,28 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "ActualAssumedGovernanceByCanon413",
+        "ActualNoticeByCanon413p3",
         "ImpededGovernorNoticeByCanon413p3",
         "canon413p3_interim_governor_promptly_notifies_holy_see"
       ],
       "proved_theorem_declarations": [
         "canon413p3_interim_governor_promptly_notifies_holy_see"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-413-P3",
+      "controlling_latin_text": "Qui dioecesis regimen, ad normam §§ 1 vel 2, susceperit, quam primum Sanctam Sedem moneat de sede impedita ac de suscepto munere.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 1333,
+        "end": 1462,
+        "clause_text_sha256": "3071bb5c1ffba84e6819d4471b9a78af364e5b83849d0dd77a43c1e169ad94c5"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:414:main@archive-be259afe3e25",
@@ -20672,13 +20770,29 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "InterimAdministratorCompetenceCase",
+        "InterimAdministratorPowerByCanon414",
+        "InterimAdministratorDutyByCanon414",
         "InterimAdministratorLawByCanon414",
         "canon414_interim_pastoral_governor_has_administrator_power_and_duties"
       ],
       "proved_theorem_declarations": [
         "canon414_interim_pastoral_governor_has_administrator_power_and_duties"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-414-MAIN",
+      "controlling_latin_text": "Quilibet ad normam can. 413 vocatus ut ad interim dioecesis curam pastoralem gerat pro tempore quo sedes impeditur tantum, in cura pastorali dioecesis exercenda tenetur obligationibus atque potestate gaudet, quae iure Administratori dioecesano competunt.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 1474,
+        "end": 1728,
+        "clause_text_sha256": "ffa0af6a37f73def40d77f1037fd646b312b8da1f3fb3acfa79f095231c805d0"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:415:main@archive-be259afe3e25",
@@ -20721,13 +20835,30 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "PenalImpedimentCase",
+        "MetropolitanReferralByCanon415",
+        "SuffraganReferralByCanon415",
         "PenalImpedimentByCanon415",
-        "canon415_penal_bar_to_bishop_function_is_referred_to_holy_see"
+        "canon415_penal_bar_to_bishop_function_is_referred_to_holy_see",
+        "ActualImmediateHolySeeReferralByCanon415"
       ],
       "proved_theorem_declarations": [
         "canon415_penal_bar_to_bishop_function_is_referred_to_holy_see"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-415-MAIN",
+      "controlling_latin_text": "Si Episcopus dioecesanus poena ecclesiastica a munere exercendo prohibeatur, Metropolita aut, si is deficiat vel de eodem agatur, suffraganeus antiquior promotione ad Sanctam Sedem statim recurrat, ut ipsa provideat.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 105,
+        "page_text_sha256": "8bcb44c68ee9eb7c707ffc39fb09b4256652891c2fdd4d07175912aa9c03a6b6",
+        "start": 1740,
+        "end": 1956,
+        "clause_text_sha256": "bb963d5978c7dbd6ac6e94e84ccd19b8eb1fe88deb4790d1af248b78b2b1e643"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:416:main@archive-be259afe3e25",
@@ -20770,6 +20901,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "VacancyCause",
+        "VacantSeeAdministration",
+        "ActualVacancyCauseByCanon416",
+        "SuccessorHasPossessionByCanon416",
+        "VacantSeeAt",
         "SeeVacancyByCanon416",
         "see_vacancy_is_limited_to_listed_legal_causes"
       ],
@@ -20819,8 +20955,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "VicarActContinuityCase",
         "VicarContinuityByCanon417",
-        "vicar_acts_remain_effective_before_certain_notice"
+        "vicar_acts_remain_effective_before_certain_notice",
+        "DeathContinuityReferenceByCanon417",
+        "PontificalContinuityReferenceByCanon417"
       ],
       "proved_theorem_declarations": [
         "vicar_acts_remain_effective_before_certain_notice"
@@ -20868,13 +21007,36 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "EpiscopalTransferCase",
+        "ActualNewSeePossessionByCanon418p1",
+        "TransferDutyFulfilledByCanon418p1",
+        "OldSeeVacantAtNewPossessionByCanon418p1",
         "TransferPossessionByCanon418p1",
-        "canon418p1_transferred_bishop_takes_new_see_within_two_months_and_old_see_vacates"
+        "canon418p1_actual_new_possession_vacates_old_see",
+        "canon418p1_fulfilled_transfer_observes_legal_deadline",
+        "ActualEpiscopalTransferByCanon418",
+        "TransferNoticeContextByCanon418",
+        "NewSeePossessionDutyByCanon418p1",
+        "NewSeePossessionEventByCanon418"
       ],
       "proved_theorem_declarations": [
-        "canon418p1_transferred_bishop_takes_new_see_within_two_months_and_old_see_vacates"
+        "canon418p1_actual_new_possession_vacates_old_see",
+        "canon418p1_fulfilled_transfer_observes_legal_deadline"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-418-P1",
+      "controlling_latin_text": "A certa translationis notitia, Episcopus intra duos menses debet dioecesim ad quam petere eiusque canonicam possessionem capere; die autem captae possessionis dioecesis novae, dioecesis a qua vacat.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 511,
+        "end": 709,
+        "clause_text_sha256": "51c7261ca3ccaa2052feebc8d0065f209d50a57a8909d67d67f9e4703ad876af"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:418:p2@archive-be259afe3e25",
@@ -20917,14 +21079,21 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "TransferInterimScopeByCanon418p2",
+        "FormerVicarPowerCeasesByCanon418p2i1",
         "TransferInterimStatusByCanon418p2i1",
         "TransferRemunerationByCanon418p2i2",
         "canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends",
-        "canon418p2i2_transferred_bishop_receives_entire_office_remuneration"
+        "canon418p2i2_entitlement_is_full_office_remuneration",
+        "canon418p2i2_actual_full_remuneration_preserves_entitlement",
+        "TransferNoticeContextByCanon418",
+        "NewSeePossessionEventByCanon418",
+        "ActualTransferRemunerationByCanon418p2i2"
       ],
       "proved_theorem_declarations": [
         "canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends",
-        "canon418p2i2_transferred_bishop_receives_entire_office_remuneration"
+        "canon418p2i2_entitlement_is_full_office_remuneration",
+        "canon418p2i2_actual_full_remuneration_preserves_entitlement"
       ],
       "blocker": null
     },
@@ -20969,8 +21138,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "TransferInterimScopeByCanon418p2",
+        "FormerVicarPowerCeasesByCanon418p2i1",
         "TransferInterimStatusByCanon418p2i1",
-        "canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends"
+        "canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends",
+        "NewSeePossessionEventByCanon418"
       ],
       "proved_theorem_declarations": [
         "canon418p2i1_transferred_bishop_has_administrator_status_and_vicar_power_ends"
@@ -21018,11 +21190,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "TransferInterimScopeByCanon418p2",
         "TransferRemunerationByCanon418p2i2",
-        "canon418p2i2_transferred_bishop_receives_entire_office_remuneration"
+        "canon418p2i2_entitlement_is_full_office_remuneration",
+        "canon418p2i2_actual_full_remuneration_preserves_entitlement",
+        "ActualTransferRemunerationByCanon418p2i2"
       ],
       "proved_theorem_declarations": [
-        "canon418p2i2_transferred_bishop_receives_entire_office_remuneration"
+        "canon418p2i2_entitlement_is_full_office_remuneration",
+        "canon418p2i2_actual_full_remuneration_preserves_entitlement"
       ],
       "blocker": null
     },
@@ -21067,6 +21243,10 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "VacancyGovernanceCase",
+        "PriorToAdministratorByCanon419",
+        "ActualGovernanceAssumedByCanon419",
+        "ActualSummonsByCanon419",
         "InterimGovernanceByCanon419",
         "InterimGovernanceSummonsByCanon419",
         "canon419_interim_governor_convokes_consultors_without_delay"
@@ -21074,7 +21254,20 @@
       "proved_theorem_declarations": [
         "canon419_interim_governor_convokes_consultors_without_delay"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-419-MAIN",
+      "controlling_latin_text": "Sede vacante, regimen dioecesis, usque ad constitutionem Administratoris dioecesani, ad Episcopum auxiliarem, et si plures sint, ad eum qui promotione sit antiquior devolvitur; deficiente autem Episcopo auxiliari, ad collegium consultorum, nisi a Sancta Sede aliter provisum fuerit. Qui ita regimen dioecesis assumit, sine mora convocet collegium competens ad deputandum Administratorem dioecesanum.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 106,
+        "page_text_sha256": "d482401123dcc71fdea473d46ff35ea686b68086659c29e11c51f679beeafd5e",
+        "start": 1081,
+        "end": 1480,
+        "clause_text_sha256": "3e7e253d19c31472472b45ec1c8777aa05a27672d58e163e27e0f5426620efd8"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:420:main@archive-be259afe3e25",
@@ -21117,8 +21310,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "MissionVacancyKind",
+        "MissionVacancyCase",
         "ProVicarVacancyByCanon420",
-        "canon420_vicar_or_prefect_designates_limited_pro_vicar_for_vacancy"
+        "canon420_vicar_or_prefect_designates_limited_pro_vicar_for_vacancy",
+        "ActualMissionVacancyByCanon420",
+        "ActualProGovernanceByCanon420"
       ],
       "proved_theorem_declarations": [
         "canon420_vicar_or_prefect_designates_limited_pro_vicar_for_vacancy"
@@ -21166,6 +21363,10 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "AdministratorElectionCase",
+        "ActualVacancyNoticeByCanon421",
+        "ElectoralCollegeByCanon421",
+        "ElectionWithinEightDaysByCanon421p1",
         "AdministratorElectionByCanon421",
         "diocesan_administrator_election_has_eight_day_deadline"
       ],
@@ -21215,6 +21416,9 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "MissedAdministratorElectionByCanon421p2",
+        "MetropolitanDesignationByCanon421p2",
+        "SeniorSuffraganDesignationByCanon421p2",
         "AdministratorFallbackByCanon421p2",
         "canon421p2_missed_election_deadline_devolves_designation"
       ],
@@ -21264,6 +21468,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "VacancyNoticeCase",
+        "DeathNoticeDutyByCanon422",
+        "ElectionNoticeDutyByCanon422",
+        "ActualDeathNoticeByCanon422",
+        "ActualElectionNoticeByCanon422",
         "NoticeByCanon422",
         "canon422_death_and_election_are_reported_to_apostolic_see"
       ],
@@ -21313,6 +21522,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "InvalidMultipleElectionByCanon423p1",
         "AdministratorUniquenessByCanon423p1",
         "canon423p1_single_administrator_is_required_for_valid_election"
       ],
@@ -21362,6 +21572,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "FinanceConcurrentOfficeProhibitedByCanon423p2",
+        "ActualTemporaryFinanceReplacementByCanon423p2",
         "AdministratorFinanceSeparationByCanon423p2",
         "canon423p2_finance_officer_cannot_concurrently_be_administrator"
       ],
@@ -21461,10 +21673,10 @@
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
         "AdministratorEligibilityByCanon425",
-        "administrator_must_be_priest_at_least_thirty_five_and_suitable"
+        "administrator_valid_eligibility_requires_priest_age_and_no_prior_see_status"
       ],
       "proved_theorem_declarations": [
-        "administrator_must_be_priest_at_least_thirty_five_and_suitable"
+        "administrator_valid_eligibility_requires_priest_age_and_no_prior_see_status"
       ],
       "blocker": null
     },
@@ -21558,6 +21770,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "InvalidAdministratorActCase",
+        "InvalidCandidateConditionsByCanon425p3",
+        "MetropolitanRemedialDesignationByCanon425p3",
+        "SuffraganRemedialDesignationByCanon425p3",
+        "NullAdministratorActByCanon425p3",
         "InvalidAdministratorRemedyByCanon425p3",
         "canon425p3_invalid_candidate_conditions_cause_designation_and_null_acts"
       ],
@@ -21607,6 +21824,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "CaretakerSpecificPowerByCanon426",
         "CaretakerPowerByCanon426",
         "canon426_pre_administrator_governor_has_vicar_general_power"
       ],
@@ -21656,13 +21874,30 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "AdministratorStatusCase",
+        "ActingAdministratorAt",
+        "AdministratorPowerByCanon427p1",
+        "AdministratorDutyByCanon427p1",
         "AdministratorPowerLimitsByCanon427p1",
         "canon427p1_administrator_power_excludes_natural_and_legal_exceptions"
       ],
       "proved_theorem_declarations": [
         "canon427p1_administrator_power_excludes_natural_and_legal_exceptions"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-427-P1",
+      "controlling_latin_text": "Administrator dioecesanus tenetur obligationibus et gaudet potestate Episcopi dioecesani, iis exclusis quae ex rei natura aut ipso iure excipiuntur.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 107,
+        "page_text_sha256": "e928278f7e4df576ce520c81ea5422de98c5f698c5da57ef7c8c3a7010c8c821",
+        "start": 1365,
+        "end": 1513,
+        "clause_text_sha256": "494e9708810b2ae049fb38dc7f067e2e4c221a9f840d364561f47f20c47a1c1d"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:427:p2@archive-be259afe3e25",
@@ -21705,6 +21940,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "AdministratorProfessionDutyByCanon427p2",
         "AdministratorPowerByCanon427p2",
         "accepted_administrator_election_confers_lawful_power"
       ],
@@ -21754,13 +21990,28 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
-        "CaretakerRestraintByCanon428",
-        "caretaker_preserves_vacant_diocese_and_avoids_prejudicial_acts"
+        "CaretakerRestraintCase",
+        "InnovationProhibitedByCanon428p1",
+        "ActualCaretakerViolationByCanon428",
+        "innovation_in_vacant_see_is_prohibited"
       ],
       "proved_theorem_declarations": [
-        "caretaker_preserves_vacant_diocese_and_avoids_prejudicial_acts"
+        "innovation_in_vacant_see_is_prohibited"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-428-P1",
+      "controlling_latin_text": "Sede vacante nihil innovetur.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 107,
+        "page_text_sha256": "e928278f7e4df576ce520c81ea5422de98c5f698c5da57ef7c8c3a7010c8c821",
+        "start": 1683,
+        "end": 1712,
+        "clause_text_sha256": "83c80064cfe5cbb5cacf1127abc3f669c3247bbef2ab5d682ba1eb500532367f"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:428:p2@archive-be259afe3e25",
@@ -21803,13 +22054,31 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
-        "CaretakerRestraintByCanon428",
-        "caretaker_preserves_vacant_diocese_and_avoids_prejudicial_acts"
+        "CaretakerRestraintCase",
+        "PrejudicialActProhibitedByCanon428p2",
+        "DocumentInterferenceProhibitedByCanon428p2",
+        "ActualCaretakerViolationByCanon428",
+        "prejudicial_governor_act_in_vacant_see_is_prohibited",
+        "document_interference_through_another_is_prohibited"
       ],
       "proved_theorem_declarations": [
-        "caretaker_preserves_vacant_diocese_and_avoids_prejudicial_acts"
+        "prejudicial_governor_act_in_vacant_see_is_prohibited",
+        "document_interference_through_another_is_prohibited"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-428-P2",
+      "controlling_latin_text": "Illi qui ad interim dioecesis regimen curant, vetantur quidpiam agere quod vel dioecesi vel episcopalibus iuribus praeiudicium aliquod afferre possit; speciatim prohibentur ipsi, ac proinde alii quicumque, quominus sive per se sive per alium curiae dioecesanae documenta quaelibet subtrahant vel destruant, aut in iis quidquam immutent.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 107,
+        "page_text_sha256": "e928278f7e4df576ce520c81ea5422de98c5f698c5da57ef7c8c3a7010c8c821",
+        "start": 1718,
+        "end": 2054,
+        "clause_text_sha256": "969f7acd4412d6ec5ff5049b5179ecc55ce799e9c18bb3d9fa7373b5691d814c"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:429:main@archive-be259afe3e25",
@@ -21852,8 +22121,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "ApplicableMassObligationByCanon429",
+        "AdministratorResidenceDutyByCanon429",
+        "AdministratorMassDutyByCanon429",
+        "ActualAdministratorResidenceByCanon429",
+        "ActualAdministratorMassByCanon429",
         "AdministratorResidenceAndMassByCanon429",
-        "canon429_administrator_resides_and_applies_mass_for_people"
+        "canon429_administrator_resides_and_applies_mass_for_people",
+        "Canon388DischargeRouteByCanon429"
       ],
       "proved_theorem_declarations": [
         "canon429_administrator_resides_and_applies_mass_for_people"
@@ -21950,13 +22225,34 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/EpiscopalGovernance.lean",
       "lean_declarations": [
+        "AdministratorReplacementElectionCase",
+        "ReplacementElectionByCanon430p2",
+        "TimelyReplacementElectionByCanon430p2",
+        "AdministratorCessationCase",
+        "AdministratorResignationByCanon430p2",
+        "AdministratorDeathByCanon430p2",
+        "AdministratorReplacementDutyByCanon430p2",
         "AdministratorRemovalByCanon430p2",
-        "administrator_removal_is_reserved_to_holy_see"
+        "administrator_removal_is_reserved_to_holy_see",
+        "SameVacancyContinuesAtCessationByCanon430p2"
       ],
       "proved_theorem_declarations": [
         "administrator_removal_is_reserved_to_holy_see"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-430-P2",
+      "controlling_latin_text": "Administratoris dioecesani remotio Sanctae Sedi reservatur; renuntiatio quae forte ab ipso fiat, authentica forma exhibenda est collegio ad electionem competenti, neque acceptatione eget; remoto aut renuntiante Administratore dioecesano, aut eodem defuncto, alius eligatur Administrator dioecesanus ad normam can. 421.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 108,
+        "page_text_sha256": "05852a5a7eecda75273a1ff7e7063bff138ef1b6b192a717d21d9e6d6ab6e5c2",
+        "start": 139,
+        "end": 457,
+        "clause_text_sha256": "2e43f74153aab7c62716d13d05d952a1df2c360017e18cf7c7fafac061e341af"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:431:p1@archive-be259afe3e25",
@@ -21999,8 +22295,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "ProvinceScope",
+        "ProvinceFormationCase",
+        "ActualProvinceFormationByCanon431p1",
         "ProvinceFormationByCanon431p1",
-        "canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action"
+        "canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action",
+        "ProvinceFormationDutyByCanon431p1"
       ],
       "proved_theorem_declarations": [
         "canon431p1_neighboring_churches_are_grouped_for_bounded_common_pastoral_action"
@@ -22048,6 +22348,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "ProvinceAssignmentCase",
+        "ActualProvinceAssignmentByCanon431p2",
         "ProvinceAssignmentByCanon431p2",
         "canon431p2_particular_churches_in_province_territory_are_assigned_to_it"
       ],
@@ -22097,6 +22399,9 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "ProvinceChangeCase",
+        "ProvinceChangeKind",
+        "ActualProvinceChangeByCanon431p3",
         "ProvinceChangeByCanon431p3",
         "province_changes_are_reserved_to_supreme_authority_after_hearing"
       ],
@@ -22146,6 +22451,9 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "ProvinceAuthorityCase",
+        "ProvinceCouncilAuthorityByCanon432p1",
+        "ProvinceMetropolitanAuthorityByCanon432p1",
         "ProvinceAuthorityByCanon432p1",
         "canon432p1_province_authority_belongs_to_council_and_metropolitan_under_law"
       ],
@@ -22195,6 +22503,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "ProvinceScope",
+        "CanonicalProvinceAt",
         "ProvincePersonalityByCanon432p2",
         "province_personality_is_acquired_ipso_iure"
       ],
@@ -22244,13 +22554,28 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "RegionalUnionCase",
+        "ActualRegionalUnionByCanon433p1",
         "RegionalUnionByCanon433p1",
         "canon433p1_see_can_unite_neighboring_provinces_into_proposed_region"
       ],
       "proved_theorem_declarations": [
         "canon433p1_see_can_unite_neighboring_provinces_into_proposed_region"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-433-P1",
+      "controlling_latin_text": "Si utilitas id suadeat, praesertim in nationibus ubi numerosiores adsunt Ecclesiae particulares, provinciae ecclesiasticae viciniores, proponente Episcoporum conferentia, a Sancta Sede in regiones ecclesiasticas coniungi possunt.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 108,
+        "page_text_sha256": "05852a5a7eecda75273a1ff7e7063bff138ef1b6b192a717d21d9e6d6ab6e5c2",
+        "start": 1349,
+        "end": 1578,
+        "clause_text_sha256": "b17ade214ff9030d501ec3a767cadf70f6bdc50dc635586ff66664614b218a56"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:433:p2@archive-be259afe3e25",
@@ -22293,6 +22618,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "ActualRegionalPersonalityErectionByCanon433p2",
         "RegionalPersonalityByCanon433p2",
         "canon433p2_region_may_be_erected_as_juridic_person"
       ],
@@ -22342,13 +22668,100 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "RegionalMeetingCase",
+        "RegionalPastoralFunctionsFulfilledByCanon434",
+        "SpecialRegionalConferencePowerByCanon434",
+        "ConferencePowerUnavailableByCanon434",
+        "AuxiliaryConventionLeadershipCase",
+        "AuxiliaryConventionLeadershipExcludedByAuthentic434And452",
         "RegionalMeetingLimitsByCanon434",
-        "canon434_regional_meeting_has_no_conference_power_without_grant"
+        "canon434_regional_meeting_has_no_conference_power_without_grant",
+        "RegionalPastoralFunctionsDutyByCanon434"
       ],
       "proved_theorem_declarations": [
         "canon434_regional_meeting_has_no_conference_power_without_grant"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-434-MAIN",
+      "controlling_latin_text": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere; quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates, eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "official_erratum_composite",
+        "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+        "slices": [
+          {
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 108,
+            "page_text_sha256": "05852a5a7eecda75273a1ff7e7063bff138ef1b6b192a717d21d9e6d6ab6e5c2",
+            "start": 1651,
+            "end": 1950,
+            "clause_text_sha256": "8271504b97d909a3bb5dbc737642a5b356b6813ad07d6c55a3521813543b3a25",
+            "text": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere ; quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint.",
+            "role": "original_clause"
+          },
+          {
+            "coordinate": "raw_sorted_PyMuPDF_page_text",
+            "page_zero_based": 352,
+            "page_text_sha256": "7aec1cbf01d50bead964f3792b011ddc767f5f57712784d8801615f50479821e",
+            "start": 1117,
+            "end": 1161,
+            "clause_text_sha256": "6b1abe1abe431c91ab840564847f2ca48b1157a2692df0fe3995c5970a78fff8",
+            "text": " »   434            »      potestates, eidem",
+            "role": "published_erratum"
+          }
+        ],
+        "replacement_from": "potestates eidem",
+        "replacement_to": "potestates, eidem",
+        "clause_text_sha256": "757f623e221a30a0e0589791e8ad2d9f9a547fa0d3cd0539f1ad59c03e2d756b"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span.",
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-434-MAIN",
+        "canon": 434,
+        "provision": "main",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 108,
+          "page_text_sha256": "05852a5a7eecda75273a1ff7e7063bff138ef1b6b192a717d21d9e6d6ab6e5c2",
+          "start": 1651,
+          "end": 1950,
+          "clause_text_sha256": "8271504b97d909a3bb5dbc737642a5b356b6813ad07d6c55a3521813543b3a25",
+          "text": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere ; quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint."
+        },
+        "erratum": {
+          "coordinate": "raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 352,
+          "page_text_sha256": "7aec1cbf01d50bead964f3792b011ddc767f5f57712784d8801615f50479821e",
+          "start": 1117,
+          "end": 1161,
+          "clause_text_sha256": "6b1abe1abe431c91ab840564847f2ca48b1157a2692df0fe3995c5970a78fff8",
+          "text": " »   434            »      potestates, eidem"
+        },
+        "original_reading": "potestates eidem",
+        "corrected_reading": "potestates, eidem",
+        "composed_latin_text": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere ; quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates, eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint.",
+        "archive_source_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+          "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+          "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+          "coordinate": "normalized_page_text",
+          "start": 100702,
+          "end": 101000,
+          "clause_text_sha256": "cb19f87d36728b6ebb005507b3c700175f85c3f9dba2d913a374a5c8f463cc4e",
+          "containing_canon_span": {
+            "start": 100691,
+            "end": 101001
+          },
+          "text": "Ad conventum Episcoporum regionis ecclesiasticae pertinet cooperationem et actionem pastoralem communem in regione fovere quae tamen in canonibus huius Codicis conferentiae Episcoporum tribuuntur potestates, eidem conventui non competunt, nisi quaedam specialiter a Sancta Sede ei concessa fuerint."
+        },
+        "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Exact original AAS clause and appendix row validated. Archive already contains erratum comma after potestates but misses semicolon after fovere. Corrected Book II witness uses separately verified official_erratum_composite; raw archive witness preserved under archive_source_witness and not used as if it were the corrected composite. Physical print, individual effect date and qualified interpretation remain pending."
+      }
     },
     {
       "stable_id": "CIC:435:main@archive-be259afe3e25",
@@ -22391,6 +22804,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "MetropolitanOfficeCase",
         "MetropolitanOfficeByCanon435",
         "canon435_metropolitan_office_is_attached_to_pontiff_approved_or_determined_see"
       ],
@@ -22440,6 +22854,8 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "MetropolitanCompetenceCase",
+        "MetropolitanSuffraganScope",
         "MetropolitanEnumeratedCompetenceByCanon436p1",
         "canon436p1_lists_limited_metropolitan_competences_in_suffragan_dioceses"
       ],
@@ -22489,6 +22905,9 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "ActualVigilanceByCanon436p1i1",
+        "AbuseReportingDutyByCanon436p1i1",
+        "ActualAbuseReportByCanon436p1i1",
         "SuffraganVigilanceByCanon436p1i1",
         "metropolitan_reports_abuses_and_safeguards_discipline"
       ],
@@ -22538,6 +22957,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "ActualMetropolitanVisitationByCanon436p1i2",
         "MetropolitanVisitationByCanon436p1i2",
         "metropolitan_visits_only_after_approved_cause_and_neglect"
       ],
@@ -22587,6 +23007,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "AdministratorDesignationByCanon436p1i3",
         "MetropolitanAdministratorDesignationByCanon436p1i3",
         "canon436p1i3_metropolitan_designates_administrator_in_statutory_fallback_cases"
       ],
@@ -22636,6 +23057,7 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
       "lean_declarations": [
+        "MetropolitanSpecialFacultyByCanon436p2",
         "MetropolitanSpecialPowersByCanon436p2",
         "canon436p2_special_metropolitan_power_is_set_by_particular_law"
       ],
@@ -33964,7 +34386,7 @@
       "clause": "p2",
       "version_track": "pinned_archive_page_witness",
       "latin_text": "In libro baptizatorum adnotentur quoque adscriptio Ecclesiae sui iuris vel ad aliam transitus, necnon confirmatio, item quae pertinent ad statum canonicum christifidelium, ratione matrimonii, salvo quidem praescripto can. 1133, ratione adoptionis, ratione suscepti ordinis sacri, necnon professionis perpetuae in instituto religioso emissae; eaeque adnotationes in documento accepti baptismi semper referantur.",
-      "english_text": "In libro baptizatorum adnotentur quoque adscriptio Ecclesiae sui iuris vel ad aliam transitus, necnon confirmatio, item quae pertinent ad statum canonicum christifidelium, ratione matrimonii, salvo quidem praescripto can. 1133, ratione adoptionis, ratione suscepti ordinis sacri, necnon professionis perpetuae in instituto religioso emissae; eaeque adnotationes in documento accepti baptismi semper referantur.",
+      "english_text": "In the baptismal register are also to be noted confirmation and those things which pertain to the canonical status of the Christian faithful by reason of marriage, without prejudice to the prescript of can. 1133, of adoption, of the reception of sacred orders, of perpetual profession made in a religious institute, and of change of rite. These notations are always to be noted on a baptismal certificate.",
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
         "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
@@ -33983,16 +34405,13 @@
         "source_sha256": "4f0ae89044805518715766b004181616aaa5a5488faa126d4709e775360220b9",
         "source_lock_sha256": "4f0ae89044805518715766b004181616aaa5a5488faa126d4709e775360220b9",
         "coordinate": "normalized_page_text",
-        "start": 38664,
-        "end": 39074,
-        "clause_text_sha256": "810f5c456be0d1ace2672e1bed11cba76559ab3b406f7f224eb875f7fa3a1617",
-        "containing_canon_span": {
-          "start": 38378,
-          "end": 39866
-        }
+        "start": 56094,
+        "end": 56499,
+        "clause_text_sha256": "5cef33b96eb82d1e95903eb35660ba9f6cc0b83c36b05618bb5cb766daa268f9",
+        "witness_label": "Earlier version"
       },
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "alignment_status": "reviewed_historical_english_matches_archived_latin",
+      "english_language_status": "reviewed_current",
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
@@ -43328,11 +43747,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ConsecratedLife.lean",
       "lean_declarations": [
-        "InstituteDebtByCanon639",
-        "canon639_debt_liability_follows_juridic_personal_and_transactional_capacity"
+        "JuridicDebtCaseByCanon639p1",
+        "JuridicDebtLiabilityByCanon639p1",
+        "juridic_person_answers_for_own_contracted_debt_by_canon639p1"
       ],
       "proved_theorem_declarations": [
-        "canon639_debt_liability_follows_juridic_personal_and_transactional_capacity"
+        "juridic_person_answers_for_own_contracted_debt_by_canon639p1"
       ],
       "blocker": null
     },
@@ -43475,11 +43895,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ConsecratedLife.lean",
       "lean_declarations": [
-        "InstituteDebtByCanon639",
-        "canon639_debt_liability_follows_juridic_personal_and_transactional_capacity"
+        "EnrichmentActionCaseByCanon639p4",
+        "EnrichmentActionAvailableByCanon639p4",
+        "ActualEnrichmentActionByCanon639p4",
+        "action_available_against_contract_beneficiary_by_canon639p4"
       ],
       "proved_theorem_declarations": [
-        "canon639_debt_liability_follows_juridic_personal_and_transactional_capacity"
+        "action_available_against_contract_beneficiary_by_canon639p4"
       ],
       "blocker": null
     },
@@ -43573,11 +43995,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/ConsecratedLife.lean",
       "lean_declarations": [
+        "InstituteCharityCaseByCanon640",
+        "ActualCollectiveWitnessEffortByCanon640",
+        "AppropriateOwnGoodsContributionByCanon640",
+        "ActualContributionToChurchByCanon640",
+        "ActualContributionToPoorByCanon640",
         "InstituteAlmsgivingByCanon640",
-        "canon640_institute_contributes_to_church_and_poor_according_to_means"
+        "canon640_appropriate_contribution_uses_own_goods_and_means_at_transfer"
       ],
       "proved_theorem_declarations": [
-        "canon640_institute_contributes_to_church_and_poor_according_to_means"
+        "canon640_appropriate_contribution_uses_own_goods_and_means_at_transfer"
       ],
       "blocker": null
     },

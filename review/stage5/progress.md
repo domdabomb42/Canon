@@ -19,39 +19,38 @@ Fully integrated: **0 canons, 0 provisions**. Partially integrated provisions: *
 
 ## Registered source text reconciliation
 
-Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amendment identities. 7 identities have a different Latin text hash in Stage 4 coverage; 0 proof-to-text mappings remain pending, and known alternate-extractor cases are separately identified. Identity-level hashes, source URLs, and prior Stage 4 source witnesses are in `progress.json`. No interpretive or law-in-force conclusion is recorded.
+Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amendment identities. 11 identities have a different Latin text hash in Stage 4 coverage; 0 proof-to-text mappings remain pending, and known alternate-extractor cases are separately identified. Identity-level hashes, source URLs, and prior Stage 4 source witnesses are in `progress.json`. No interpretive or law-in-force conclusion is recorded.
 
 ## Unresolved applicability issues
 
 - legislative_history_and_effective_scope_unverified: 3770 provision witnesses
-- english_witness_status_requires_review: 3030 provision witnesses
+- english_witness_status_requires_review: 3025 provision witnesses
 - authority_requires_case_review: 722 provision witnesses
 - exception_or_dispensation_requires_case_review: 637 provision witnesses
 - jurisdiction_requires_case_review: 502 provision witnesses
 - temporal_requires_case_review: 438 provision witnesses
 - earlier_version_history_incomplete: 381 provision witnesses
-- english_translation_unavailable: 245 provision witnesses
+- english_translation_unavailable: 242 provision witnesses
 - precedence_or_conflict_requires_case_review: 142 provision witnesses
-- source_transcription_review_pending: 50 provision witnesses
-- source_witness_conflict_review_pending: 43 provision witnesses
-- translation_semantic_discrepancy_requires_review: 24 provision witnesses
-- official_erratum_applicability_review_pending: 13 provision witnesses
+- source_transcription_review_pending: 96 provision witnesses
+- source_witness_conflict_review_pending: 85 provision witnesses
+- translation_semantic_discrepancy_requires_review: 36 provision witnesses
+- official_erratum_applicability_review_pending: 20 provision witnesses
 - supplementary_authority_effective_scope_review_pending: 2 provision witnesses
-- official_erratum_witness_verification_pending: 2 provision witnesses
 - english_page_contains_latin_not_english_translation: 1 provision witnesses
 
 ## Book IV and VII Step 5 revisit
 
 Source and theorem status is taken from the current main-branch Stage 4 coverage files. The Book VII coverage generator now maps reviewed parallel declarations to their source witnesses. Five adequacy candidates remain uncredited.
 
-- Book 4: 741 versioned witnesses; 741 source-linked Stage 4 mappings on main; 0 pending there; 0 exact Latin span gaps. Coverage SHA-256: `86695687421237d0e35a22b8bc4c26f33afbae6a98a8412e4fb6810ab3313bdc`.
-- Book 7: 786 versioned witnesses; 786 source-linked Stage 4 mappings on main; 0 pending there; 0 exact Latin span gaps. Coverage SHA-256: `67d55aa3a7bab92a3185878989e474c14da1b39a71e86608f710e3ba9ca23888`.
+- Book 4: 741 versioned witnesses; 741 source-linked Stage 4 mappings on main; 0 pending there; 0 exact Latin span gaps. Coverage SHA-256: `1ab526ad2aaa6066f869260cc77d2884d55a1a02f5f4fa81145d5592bba89eec`.
+- Book 7: 786 versioned witnesses; 786 source-linked Stage 4 mappings on main; 0 pending there; 0 exact Latin span gaps. Coverage SHA-256: `24a5216605b22ff3943a749c73a2e30faa5ab6608d598f976413b090af35dc1e`.
 - Book VII merged parallel modules imported by `CanonLaw.lean`: 7; central proof-to-witness mapping has been regenerated.
 - Merged assignment evidence: 567 locally reviewed proof rows; 6 source-blocked rows; 5 adequacy-review candidates. Three source spans recovered in focused tests are now reconciled in the central Book VII inventory.
 
 ## Source inventory change review
 
-Source inventory SHA-256 changed from `0e551d33bd4fab4d20d48fdcbbdde05afffa7cf9f19e707baf396c22f3379e39` to `1e9a3fe9e91b4090a4b12430b006d36607603de7221195d0ba09c3570defb93d` after source reconciliation.
+Source inventory SHA-256 changed from `f1354dc83efb71195f2e9bc84dd2026728835d34d5009eafa1a5e7159dc2bca4` to `ff7696b0b9fedd880e055c4ff502d7b0c2fd2fa5659d4b49a2edf2c739e8fb56` after source reconciliation.
 All 3770 saved identities were reassessed; Latin text hash changes: 0; Latin source page hash changes: 0.
 English witness changes are recorded separately and do not certify translation quality or law in force.
 - CIC:1685:main@archive-7eb4bdf06c28: English text hash `f7ba54c43bff6727f97f0dd7651737662dafbaddb2e4c96aad9b4f6c19e62732` to `92cf216d9ca2cd88d1a85275192309d7b68e27d6a878a4d45d7d77c06fe9318c`; The earlier embedded c.1685 notification/register text was replaced by the translation under the revised Briefer Process heading.

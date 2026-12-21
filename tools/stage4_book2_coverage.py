@@ -1541,6 +1541,22 @@ def build() -> dict:
                     raise ValueError("c.604 p3 archive alias no longer matches registered insertion")
                 continue
             selected, split_recovery = recover_verified_split_text(n, cid, selected, canon)
+            if (n, cid) == (535, "p2"):
+                # The English Vatican consolidation presents the 2016 Latin
+                # amendment in §2, then labels the original English wording
+                # "Earlier version". The archive Latin witness is the original
+                # wording, so bind it to that exact historical English span;
+                # never expose the Latin extraction as English.
+                selected = dict(selected)
+                selected["english_text"] = (
+                    "In the baptismal register are also to be noted confirmation and those things "
+                    "which pertain to the canonical status of the Christian faithful by reason of "
+                    "marriage, without prejudice to the prescript of can. 1133, of adoption, of the "
+                    "reception of sacred orders, of perpetual profession made in a religious institute, "
+                    "and of change of rite. These notations are always to be noted on a baptismal certificate."
+                )
+                selected["english_language_status"] = "reviewed_current"
+                selected["alignment_status"] = "reviewed_historical_english_matches_archived_latin"
             decls = DECLARATIONS.get((n, cid), [])
             module = ("PeopleOfGod" if n <= 211 else
                       "ClericalLifeAndPrelatures" if 273 <= n <= 297 else
@@ -1581,6 +1597,29 @@ def build() -> dict:
                         source_spans[lang] = span
                     else:
                         source_errors.append(f"{lang} clause text has no unique exact span in pinned canon source")
+            if (n, cid) == (535, "p2"):
+                # The historical English paragraph is an explicitly labeled
+                # witness at the end of the locked English page, outside the
+                # current-translation span returned by the page parser.
+                english_source = manifest[canon["english"]["url"]]
+                historical_start, historical_end = 56094, 56499
+                historical_page = page_cache.get(canon["english"]["url"])
+                if historical_page is None:
+                    historical_page = pinned_page(english_source)
+                    page_cache[canon["english"]["url"]] = historical_page
+                historical_text = selected["english_text"]
+                if historical_page[historical_start:historical_end] != historical_text:
+                    raise ValueError("c.535 p2 historical English witness coordinates no longer match the locked page")
+                source_spans["english"] = {
+                    "source_url": english_source["url"],
+                    "source_sha256": english_source["sha256"],
+                    "source_lock_sha256": english_source["lock_sha256"],
+                    "coordinate": "normalized_page_text",
+                    "start": historical_start,
+                    "end": historical_end,
+                    "clause_text_sha256": digest(historical_text),
+                    "witness_label": "Earlier version",
+                }
             if "latin" not in source_spans and not source_errors:
                 source_errors.append("No Latin source clause/span is available in the selected local canon record")
             complete = bool(decls and theorem_decls and not missing_decl and "latin" in source_spans)
@@ -1717,7 +1756,16 @@ def build() -> dict:
                     verified = verify_composite_aas_witness(coordinates, corrected, aas_path)
                 else:
                     with pymupdf.open(aas_path) as document:
-                        aas_page = normalize_fragment(document[coordinates["page_zero_based"]].get_text())
+                        page = document[coordinates["page_zero_based"]]
+                        if coordinates["coordinate"] == "normalized_raw_sorted_PyMuPDF_page_text":
+                            aas_page = normalize_fragment(page.get_text(sort=True))
+                        elif coordinates["coordinate"] == "normalized_pdf_page_text":
+                            aas_page = normalize_fragment(page.get_text())
+                        else:
+                            raise ValueError(
+                                f"{correction_id}: unsupported controlling AAS text coordinate "
+                                f"{coordinates['coordinate']}"
+                            )
                     verified = (
                         digest(aas_page) == coordinates["page_text_sha256"]
                         and aas_page[coordinates["start"]:coordinates["end"]] == corrected
@@ -1734,6 +1782,12 @@ def build() -> dict:
                     "and its registered official erratum where applicable. The raw Vatican HTML "
                     "witness retains its exact pinned hash and span."
                 )
+                if correction_id == "WEB-229-P2":
+                    row["source_context_note"] = (
+                        "The formal model uses scientiarum from the exact controlling AAS witness. "
+                        "The raw Vatican archive spelling scientiarium and its pinned source span "
+                        "remain preserved; this is a source transcription correction, not a law-in-force conclusion."
+                    )
                 if (n, cid) == (688, "p2"):
                     row["source_context_note"] += (
                         " The English rendering corroborates departure terminology only; its authority "

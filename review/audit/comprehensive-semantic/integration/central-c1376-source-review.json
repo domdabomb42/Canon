@@ -1,0 +1,28 @@
+{
+  "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
+  "decision": "source normalization and separate historical English witness accepted after independent hash-bound extraction review",
+  "proposal_sha256": "8bfaa3a1255c9b4b4c322be7aa5f8892c08b6f09da2513ee58a7d9f39eeb74fc",
+  "latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "latin_clause_normalized_sha256": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+  "english_clause_sha256": "1cc0ff0261fe134877c50e1acd18abd5f84d3e79fab9e3160cac580ff718d71b",
+  "parallel_print_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+  "limits": [
+    "LEV 1983 printed edition is a separate witness; original AAS physical printing remains unverified",
+    "historical comparative English does not establish current law or legal interpretation",
+    "Latin transcription normalized only by removal of an anomalous circumflex, with no semantic effect identified"
+  ],
+  "reviewed_by": "central coordinator; independent PyMuPDF extraction and hash recomputation",
+  "primary_credit_delta": 0,
+  "coordinate_review": {
+    "worker_proposal_clause_bbox_included_heading": true,
+    "independently_verified_clause_bbox": [
+      326,
+      323,
+      540,
+      367
+    ],
+    "raw_clause_sha256": "805c7c10b0e5e20c660554dbc61cbecc34afd1afeefbd5c52d2b0ee7ca8be6ef",
+    "normalized_clause_sha256": "1cc0ff0261fe134877c50e1acd18abd5f84d3e79fab9e3160cac580ff718d71b",
+    "status": "registered corrected clause-only coordinate; raw and normalized extraction independently reproduced"
+  }
+}

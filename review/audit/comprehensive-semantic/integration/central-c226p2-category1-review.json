@@ -1,0 +1,37 @@
+{
+  "stable_id": "CIC:226:p2@archive-be259afe3e25",
+  "issue_id": "worker1-c226p2-direct-title-ii-parent-scope",
+  "worker": 1,
+  "reviewer": "coordinator",
+  "decision": "accepted",
+  "proposal_sha256": "9b380649df3ac1062bd3d9a024d0efacccb1d1388edea4c430489d1821e555ea",
+  "primary_credit_delta": 0,
+  "status": "genuine_category1_uncertainty_independently_reviewed; qualified canonical review remains required",
+  "exact_uncertainty": "Whether c.226 ?2, placed in Title II on lay faithful, directly recognizes its general parental education right/gravest obligation for nonlay or non-Christian parents, separately from the explicitly Christian-parent care route.",
+  "reading_1": {
+    "name": "lay-title-context",
+    "effect": "Direct c.226 ?2 routes are contextual to lay faithful; ordinary natural or other canonical parental rights and duties remain independent. Christian formation additionally requires the Christian-parent conditions.",
+    "support": "Title II and c.224 lay context; official 1997 Ecclesiae de mysterio ?4 footnote 47 cites c.226 as a matter proper to secular condition; c.110, c.1136 and c.793 identify other parent/education rules."
+  },
+  "reading_2": {
+    "name": "parental-text",
+    "effect": "The unqualified first-sentence ?Parentes? recognizes general parental education right and gravest duty; the following `parentum christianorum` clause adds specifically Christian care.",
+    "support": "Promulgated Latin distinguishes unqualified `Parentes` from `parentum christianorum`; Vatican II Gravissimum educationis n.3 states the grave education obligation for parents generally and separately discusses Christian education."
+  },
+  "independent_source_review": {
+    "promulgated_latin_english": "Primary c.226 text was checked in the locked Code witnesses; p2 first names `Parentes, cum vitam filiis contulerint` and later specifies `parentum christianorum` for primary Christian formation.",
+    "ecclesiae_de_mysterio_aas_sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+    "ecclesiae_de_mysterio_printed_page": 860,
+    "ecclesiae_de_mysterio_evidence": "?4 footnote 47 cites c.226 among provisions proper to secular condition; the surrounding paragraph distinguishes duties of every faithful, ordained or non-ordained, from direct service to ordained ministry.",
+    "gravissimum_educationis": "Official Vatican II Declaration, n.3, states that parents, because they gave life, have a most serious obligation to educate their children; it separately describes Christian education and Christian-family care."
+  },
+  "why_unresolved": "The official instruction cites c.226 as a whole but does not expressly distinguish its unqualified parental first sentence from the specifically Christian clause. Gravissimum educationis supports broad substantive parental duty but does not decide direct statutory Title II scope or coercive application to non-Catholics. The two readings can be modeled without treating general parental obligations as absent under other law.",
+  "model_constraints": "Keep parent identity, same-child/adopter c.110 relationship, general education right/gravest duty, Christian-parent formation, and actual education events distinct. Do not infer coercive jurisdiction or a legal validity conclusion.",
+  "review_evidence": [
+    "Worker proposal fingerprint independently recomputed and matched.",
+    "Official Ecclesiae de mysterio AAS PDF hash and p.860 Latin context/footnotes independently checked.",
+    "Official Gravissimum educationis n.3 checked against Vatican publication.",
+    "No law-in-force, education-custody, or sacramental validity conclusion accepted."
+  ],
+  "batch_status": "receipt and model remain provisional until central batch integration"
+}

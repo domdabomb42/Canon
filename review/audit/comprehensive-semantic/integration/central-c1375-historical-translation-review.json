@@ -1,0 +1,39 @@
+{
+  "stable_id": "CIC:1375:main@1983-aas-85cd71a9fcf1",
+  "worker_proposal_path": "review/audit/comprehensive-semantic/worker-3/c1375-1983-synopsis-translation-proposal.json",
+  "worker_proposal_sha256": "824480ffcfa1335af7b29ea38cb3d4775f5ae2e8f2d4b66fa2237bb8cff706d0",
+  "primary_credit_delta": 0,
+  "central_review_status": "historical English witness independently verified and registered; original Latin remains unchanged; integration pending",
+  "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+  "printed_page": 26,
+  "page_zero_based": 25,
+  "bbox_points_top_left": [
+    326,
+    527,
+    540,
+    626
+  ],
+  "english_clause_sha256": "a10122b1bb7f98395853515e1e0b9e23e1e057d8da37bbfa22d574d014a6af44",
+  "historical_english": "Those who impede the freedom of ministry, of election, or of ecclesiastical power or the legitimate use of sacred goods or other ecclesiastical goods or who greatly intimidate an elector, one elected, or one who exercises ecclesiastical power or ministry can be punished with a just penalty.",
+  "original_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "original_latin_clause_sha256": "1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96",
+  "source_reconciliation": {
+    "status": "official historical comparative Latin synopsis and separate 1983 LEV print corroborate pinned AAS OCR clause; no AAS correction found in reviewed 1983 corrigenda appendix",
+    "lev_printed_page": 239,
+    "lev_image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+    "limitation": "The original physical AAS printing has not been independently inspected; AAS OCR bytes remain the registered source witness."
+  },
+  "translation_differences": {
+    "status": "documented; exact historical English retained and original Latin controls the formal model",
+    "latin": "perterrent electorem vel electum vel eum qui potestatem vel ministerium ecclesiasticum exercuit, iusta poena puniri possunt.",
+    "english": "who greatly intimidate an elector, one elected, or one who exercises ecclesiastical power or ministry can be punished with a just penalty.",
+    "differences": [
+      "English adds ?greatly?; Latin uses perfect `exercuit` while English reads present ?exercises?.",
+      "Latin `puniri possunt` is permissive; English ?can be punished? preserves permission."
+    ],
+    "semantic_handling": "Preserve the Latin tense and permissive penalty route; preserve and expose English intensity/tense wording as source-specific differences."
+  },
+  "independent_extraction": "PDF hashes, exact PyMuPDF clip extraction, normalized hashes, and visuals recomputed against copied source PDFs.",
+  "registered_artifact": "data/historical_translation_witnesses.json",
+  "regression": "tests/test_stage4_book6_inventory.py::test_canon1375_historical_comparative_translation_keeps_source_differences"
+}

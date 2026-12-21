@@ -1,0 +1,37 @@
+{
+  "stable_id": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+  "category": "CATEGORY_2",
+  "finding": "The original 1983 c.230 ?1 source witness is absent from the current provision-version inventory, which contains the Spiritus Domini 2021 replacement and an updated archive witness.",
+  "central_status": "confirmed_source_gap; remediation requires inventory identity and six-worker assignment reconciliation before primary credit",
+  "proposal_sha256": "15ceb4d45e7717db4ac36af0d4c633b0a78655f4915c7b53795bdb5646912c00",
+  "source_bytes_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "independent_verification": {
+    "coordinate_method": "book6_1983_witnesses.normalize_fragment (function-source SHA 4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6; PyMuPDF 1.28.2)",
+    "raw_page_sha256": "56f690f6fd8da22f7f476bd1a1cc319ecf449bc6eab65b5c3a5d1ab5bc8a9005",
+    "raw_clause_sha256": "983fe07003c27913c2f972a4a9deacca18f14abdd5e5ba07a60d12dc6906678b",
+    "normalized_page_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+    "normalized_clause_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+    "sorted_normalized_page_sha256": "66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a",
+    "all_three_coordinate_variants_reproduced": true,
+    "source_scope": "Exact OCR-retypeset AAS 1983 witness; original physical print and legal effect are not independently certified.",
+    "raw_and_normalized_methods": [
+      "raw PyMuPDF get_text(sort=False)",
+      "book6_1983_witnesses.normalize_fragment(get_text(sort=False))",
+      "book6_1983_witnesses.normalize_fragment(get_text(sort=True))"
+    ]
+  },
+  "translation_status": "Historical 1983 English text was retrieved and hash-verified from WIPO Lex. It remains a secondary repository witness with translator provenance unverified, not a controlling source; no translation is invented.",
+  "proposed_action": "Add a separate historical version identity only after central source registration and exclusive assignment reconciliation; assess its source-relative model independently from the 2021 and updated archive wording.",
+  "primary_credit": 0,
+  "law_in_force_certified": false,
+  "historical_english_secondary_witness": {
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/9033",
+    "local_path": "data/raw/supplemental/c230p1-wipolex-historical-en.html",
+    "source_sha256": "8379552e08b85a4b1269b696711a8b59b3d6064a524231073298bb5bb7c0228f",
+    "normalized_page_sha256": "011ab9080d71212da70385c89c644e93271153efe188a4c40f2550a3be958f40",
+    "clause_sha256": "075ec9dd63b1dc5a9d1647006b2d2eaeeb04019845af3eca10676b6165c9511d",
+    "exact_text": "Lay men who possess the age and qualifications established by decree of the conference of bishops can be admitted on a stable basis through the prescribed liturgical rite to the ministries of lector and acolyte. Nevertheless, the conferral of these ministries does not grant them the right to obtain support or remuneration from the Church.",
+    "metadata": "WIPO Lex labels the page as the Holy See Code of Canon Law, 1983 version, and lists an English main text. The repository is secondary and provides no translator certification on the evidence reviewed.",
+    "scope": "May be preserved as a version-specific secondary comparative translation only; original Latin remains controlling; no current applicability claim."
+  }
+}

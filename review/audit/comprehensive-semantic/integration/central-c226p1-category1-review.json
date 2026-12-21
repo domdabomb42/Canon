@@ -1,0 +1,38 @@
+{
+  "stable_id": "CIC:226:p1@archive-be259afe3e25",
+  "issue_id": "worker1-c226p1-married-cleric-direct-statutory-subject-scope",
+  "worker": 1,
+  "reviewer": "coordinator",
+  "decision": "accepted",
+  "proposal_sha256": "ed2925642226718659710d8b7633ee4a3ffe82c14ff5091a079e54fd569a1994",
+  "primary_credit_delta": 0,
+  "status": "genuine_category1_uncertainty_independently_reviewed; qualified canonical review remains required",
+  "exact_uncertainty": "Whether c.226 ?1 directly applies to a married cleric living in the marital state, given its placement in Title II on lay faithful, the historical omission of Laici from promulgated wording, and the general marital-state phrase.",
+  "reading_1": {
+    "name": "lay-title-context",
+    "effect": "A same married cleric is not within this direct c.226 ?1 route; duties under other canons remain separate.",
+    "support": "Title II and c.224 concern lay faithful; c.225 is immediately preceding; official 1997 Ecclesiae de mysterio ?4 footnote 47 groups c.226 with matters proper to secular condition; pre-promulgation drafts explicitly include Laici."
+  },
+  "reading_2": {
+    "name": "married-faithful-text",
+    "effect": "A same married cleric may fall within this direct c.226 ?1 route because promulgated wording says Qui in statu coniugali vivunt without an explicit lay qualifier; this does not negate clerical distinction or other independent duties.",
+    "support": "Promulgated Latin and Vatican English use a general marital-state description; cc.281 ?3 and 1031 ?2 recognize married deacons/candidates and cc.1134?1135 address spouses, though these do not settle c.226 direct scope."
+  },
+  "independent_source_review": {
+    "promulgated_latin_aas_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "promulgated_clause_sha256": "c88a57e76dc6748e04b21a4b12b4f9439fd691a43d4e2b78d4bd453bf3e31909",
+    "ecclesiae_de_mysterio_aas_sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+    "instruction_page_zero_based": 859,
+    "instruction_printed_page": 860,
+    "verified_text": "Codex, postquam iura et officia omnium fidelium pertractavit, in subsequenti titulo, qui iura et officia recenset fidelium laicorum, non de iis tantum disserit quae propria sunt condicionis saecularis ... Quaedam horum officiorum ad unumquemque fidelem spectat, sive ordinatum sive non ordinatum ... Footnote 47 cites cann. 225 ?2, 226, 227, 231 ?2; footnote 48 cites cann. 225 ?1, 228 ?2, 229, 231 ?1.",
+    "assessment": "This official contextual evidence weighs strongly toward lay-title scope. It does not expressly adjudicate whether married clerics are excluded from the exact c.226 ?1 route after the promulgated wording omitted Laici; no authentic specific interpretation was identified."
+  },
+  "why_unresolved": "Both readings have identifiable textual/systematic support, agree for married lay faithful, and differ for the same married cleric. The official instruction strongly favors the contextual reading but leaves the precise effect of the omitted Laici unadjudicated. Qualified canonical review is required before a single route is selected.",
+  "model_constraints": "Keep both routes conditional; do not infer absence of family duties for clerics under other canons. Keep the repaired marital-state, same-person, norm/performance, and actual-work semantics separate from this scope question.",
+  "review_evidence": [
+    "Primary c.226 Latin/English and AAS witness reported and checked against exact source hash/span in the worker receipt.",
+    "Official Ecclesiae de mysterio AAS p860 text and footnotes independently read from the locked PDF; file hash verified.",
+    "No law-in-force or marital-validity conclusion accepted."
+  ],
+  "batch_status": "receipt and model remain provisional until central batch integration"
+}

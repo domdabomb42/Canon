@@ -119,7 +119,43 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                       {p["stable_id"] for p in book6})
         original = [p for p in book6 if "@1983-aas-" in p["stable_id"]]
         self.assertEqual(len(original), 201)
-        self.assertTrue(all(p["source"]["english_url"] is None for p in original))
+        c1373 = next(p for p in original if p["stable_id"] ==
+                     "CIC:1373:main@1983-aas-85cd71a9fcf1")
+        self.assertEqual(c1373["source"]["english_url"],
+                         "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf")
+        self.assertEqual(c1373["source"]["english_sha256"],
+                         "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b")
+        self.assertTrue(c1373["english_text_present"])
+        c1374 = next(p for p in original if p["stable_id"] ==
+                     "CIC:1374:main@1983-aas-85cd71a9fcf1")
+        self.assertEqual(c1374["source"]["english_sha256"],
+                         "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b")
+        c1375 = next(p for p in original if p["stable_id"] ==
+                     "CIC:1375:main@1983-aas-85cd71a9fcf1")
+        self.assertEqual(c1375["source"]["english_text_sha256"],
+                         "a10122b1bb7f98395853515e1e0b9e23e1e057d8da37bbfa22d574d014a6af44")
+        self.assertEqual(c1375["english_language_status"],
+                         "verified_historical_comparative_translation")
+        c1376 = next(p for p in original if p["stable_id"] ==
+                     "CIC:1376:main@1983-aas-85cd71a9fcf1")
+        self.assertEqual(c1376["source"]["english_text_sha256"],
+                         "1cc0ff0261fe134877c50e1acd18abd5f84d3e79fab9e3160cac580ff718d71b")
+        self.assertEqual(c1376["english_language_status"],
+                         "verified_historical_comparative_translation")
+        c1377 = next(p for p in original if p["stable_id"] ==
+                     "CIC:1377:main@1983-aas-85cd71a9fcf1")
+        self.assertEqual(c1377["source"]["english_text_sha256"],
+                         "4a4000eebaf11d43e7daff64eea6629804abf7f9db883983dac75a9b46014056")
+        self.assertEqual(c1377["english_language_status"],
+                         "verified_historical_comparative_translation")
+        revised_c1376p2 = next(p for p in self.state["records"][1375]["provisions"]
+                               if p["stable_id"] == "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021")
+        self.assertEqual(revised_c1376p2["source"]["source_text_sha256"],
+                         "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553")
+        self.assertEqual(revised_c1376p2["source"]["source_repair_review"]["status"],
+                         "central_exact_source_recovery_reviewed")
+        self.assertTrue(all(p["source"]["english_url"] is None
+                            for p in original if p not in (c1373, c1374, c1375, c1376, c1377)))
         self.assertEqual({r["stable_id"] for r in self.state["book6_historical_OCR_corrections"]}, {
             "CIC:1358:p2@1983-aas-85cd71a9fcf1",
             "CIC:1372:main@1983-aas-85cd71a9fcf1",
@@ -130,6 +166,8 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             "CIC:1342:p3@1983-aas-85cd71a9fcf1",
             "CIC:1354:p3@1983-aas-85cd71a9fcf1",
             "CIC:1356:p1i1@1983-aas-85cd71a9fcf1",
+            "CIC:1376:main@1983-aas-85cd71a9fcf1",
+            "CIC:1377:main@1983-aas-85cd71a9fcf1",
             "CIC:1379:main@1983-aas-85cd71a9fcf1",
         })
         for canon, clause, version in (
@@ -229,7 +267,10 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 self.assertTrue(reviewed["source_span_present"])
                 self.assertEqual(reviewed["editorial_source_correction"]["correction_id"], correction["id"])
                 self.assertIn("source_transcription_review_pending", reviewed["unresolved_applicability"])
-                self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
+                if correction.get("central_source_review", {}).get("decision") == "accepted":
+                    self.assertNotIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
+                else:
+                    self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
                 self.assertFalse(reviewed["independent_legal_review"])
                 self.assertFalse(reviewed["fully_integrated"])
                 # Rendered AAS spacing before punctuation is preserved in the
@@ -240,9 +281,14 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 uncorrected = re.sub(pattern, lambda _: correction["observed"], row["latin_text"], count=1)
                 self.assertNotEqual(uncorrected, row["latin_text"])
                 mismatched = assess_clause({**row, "latin_text": uncorrected}, roster[canon - 1], 1)
-                self.assertFalse(mismatched["mechanically_assessed"])
-                self.assertIn(mismatched["source_witness_status"], {
-                    "pinned_pdf_clause_text_mismatch", "pinned_pdf_clause_slices_mismatch"})
+                # The pinned archive's original clause remains an exact
+                # source witness even when it disagrees with the separately
+                # collated AAS witness. Keep the identity mechanically
+                # assessed and retain the source conflict for review.
+                self.assertTrue(mismatched["mechanically_assessed"])
+                self.assertEqual(mismatched["stable_id"], f"CIC:{canon}:{clause}@reconciled")
+                self.assertIn("source_transcription_review_pending", mismatched["unresolved_applicability"])
+                self.assertIn("source_witness_conflict_review_pending", mismatched["unresolved_applicability"])
                 rebuilt = assess_clause({
                     **row,
                     "raw_latin_text": raw.get("raw_latin_text") or raw["latin_text"],
@@ -250,8 +296,9 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                     "controlling_source_witness": correction["controlling_witness_coordinates"],
                 }, roster[canon - 1], 1)
                 self.assertEqual(rebuilt["source"], reviewed["source"])
-                self.assertNotIn("raw_web_witness", rebuilt["editorial_source_correction"]["raw_web_provenance"])
-                self.assertEqual(rebuilt["editorial_source_correction"]["raw_web_provenance"]["raw_web_latin_sha256"],
+                raw_provenance = rebuilt["editorial_source_correction"]["raw_web_provenance"]
+                self.assertEqual(raw_provenance["raw_web_witness"]["source_url"], correction["web_source"])
+                self.assertEqual(raw_provenance["raw_web_latin_sha256"],
                                  hashlib.sha256((raw.get("raw_latin_text") or raw["latin_text"]).encode()).hexdigest())
 
     def test_book_two_corrective_witnesses_preserve_original_html_identity(self):
@@ -282,7 +329,10 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 raw_provenance = reviewed["editorial_source_correction"]["raw_web_provenance"]
                 self.assertEqual(raw_provenance["raw_web_witness"], original["source_witness"])
                 self.assertEqual(raw_provenance["raw_web_latin_sha256"], hashlib.sha256(original["latin_text"].encode()).hexdigest())
-                self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
+                if correction.get("central_source_review", {}).get("decision") == "accepted":
+                    self.assertNotIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
+                else:
+                    self.assertIn("source_witness_conflict_review_pending", reviewed["unresolved_applicability"])
                 self.assertFalse(reviewed["fully_integrated"])
                 if composite:
                     self.assertIn("official_erratum_applicability_review_pending", reviewed["unresolved_applicability"])

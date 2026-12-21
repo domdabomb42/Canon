@@ -28,6 +28,48 @@ from book6_1983_witnesses import (  # noqa: E402
 )
 
 MODULE = ROOT / "CanonLaw/Stage4/PenalLaw.lean"
+HISTORICAL_TRANSLATIONS = ROOT / "data/historical_translation_witnesses.json"
+
+
+def historical_translation_for(clause: dict) -> dict | None:
+    """Verify and return a narrowly registered historical English witness."""
+    stable_id = f"CIC:{clause['canon']}:{clause['clause']}@1983-aas-85cd71a9fcf1"
+    manifest = read(HISTORICAL_TRANSLATIONS)
+    entry = next((item for item in manifest["witnesses"]
+                  if item["stable_id"] == stable_id), None)
+    if entry is None:
+        return None
+    source_path = ROOT / entry["source_path"]
+    raw_source = source_path.read_bytes()
+    if digest(raw_source) != entry["source_sha256"]:
+        raise ValueError(f"Historical English PDF hash mismatch for {stable_id}")
+    with pymupdf.open(stream=raw_source, filetype="pdf") as pdf:
+        page = pdf[entry["page_zero_based"]]
+        raw_text = page.get_text(clip=pymupdf.Rect(entry["clause_bbox"]), sort=False)
+    if raw_text != entry["raw_text"] or digest(raw_text) != entry["raw_text_sha256"]:
+        raise ValueError(f"Historical English exact clause extraction mismatch for {stable_id}")
+    normalized = normalize_fragment(raw_text)
+    if normalized != entry["text"] or digest(normalized) != entry["text_sha256"]:
+        raise ValueError(f"Historical English normalized clause mismatch for {stable_id}")
+    return {
+        "text": normalized,
+        "witness": {
+            "source_url": entry["source_url"],
+            "source_sha256": entry["source_sha256"],
+            "coordinate": "pymupdf_pdf_page_clip",
+            "page_zero_based": entry["page_zero_based"],
+            "printed_page": entry["printed_page"],
+            "column": entry["column"],
+            "clause_bbox": entry["clause_bbox"],
+            "raw_text_sha256": entry["raw_text_sha256"],
+            "normalization": entry["normalization"],
+            "text_sha256": entry["text_sha256"],
+            "language_status": "verified_historical_comparative_translation",
+            "scope": entry["scope"],
+            "semantic_scope_review": entry.get("semantic_scope_review"),
+            "translation_difference": entry.get("translation_difference"),
+        },
+    }
 
 CANON1315_DETERMINATION_MODEL = [
     "Canon1315TextVersion", "Canon1315DeterminationMode",
@@ -690,7 +732,8 @@ _hash, _theorem = _EXPIATORY_1336_1344[(1342, "p1")]
 _HISTORICAL_DIRECT_BATCHES[(1342, "p1")] = (
     _hash,
     ["OriginalCanon1342DecreeAct", "OriginalCanon1342DecreeCase", "OriginalDecreeSourceRouteByCanon1342p1"],
-    [_theorem, "canon1342p1_1983_remedy_or_penance_decree_has_no_just_cause_gate",
+    [_theorem, "canon1342p1_1983_just_cause_and_procedure_allow_penalty_decree",
+     "canon1342p1_1983_remedy_or_penance_decree_has_no_just_cause_gate",
      "canon1342p1_1983_no_just_cause_no_penalty_decree_source_route"],
 )
 
@@ -993,8 +1036,8 @@ _OFFENSES_1367_1385 = {
     (1373, "main"): ("fd46a8b03ca1c1666af04b0a7630aa24ffea47b43e627d2b955dd59103a02127", ["canon1373_1983_hatred_or_disobedience_creates_interdict_or_just_penalty_duty"]),
     (1374, "main"): ("fd45dd7e9a335f00549ffd8b918455bb59de489f23eaee6a033642a6a4f39785", ["canon1374_1983_member_just_penalty_route", "canon1374_1983_promoter_interdict_route"]),
     (1375, "main"): ("1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96", ["canon1375_1983_each_listed_liberty_interference_requires_just_penalty"]),
-    (1376, "main"): ("d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc", ["canon1376_1983_profanation_of_sacred_thing_requires_just_penalty"]),
-    (1377, "main"): ("6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b", ["canon1377_1983_unlicensed_alienation_requires_just_penalty"]),
+    (1376, "main"): ("c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438", ["canon1376_1983_profanation_of_sacred_thing_requires_just_penalty"]),
+    (1377, "main"): ("150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96", ["canon1377_1983_unlicensed_alienation_requires_just_penalty"]),
     (1378, "p1"): ("b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9", ["canon1378p1_1983_reviewed_c977_violation_triggers_reserved_excommunication"]),
     (1378, "p2"): ("986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d", ["canon1378p2_1983_listed_attempts_trigger_status_specific_automatic_penalty", "canon1378p2_1983_clerical_status_selects_suspension_over_interdict"]),
     (1378, "p2i1"): ("12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331", ["canon1378p2i1_1983_nonpriest_eucharistic_attempt_triggers_p2_penalty"]),
@@ -1164,7 +1207,7 @@ REVISED_DIRECT_SOURCE_GUARDS.update({
     (1376, "p1"): "b63c114e5d1d0c3ac1fe7e70ae62c59da0cbcfc8dac8b45ca2a1090ca2cdf791",
     (1376, "p1i1"): "ec2aa27c8b624edda683530e00a57b84523bc1addabe8b86b89570a856b1fe97",
     (1376, "p1i2"): "188ada25d7b33150295c82ff31fd6605a2d4c6fe635eace86513903cc5c69264",
-    (1376, "p2"): "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed",
+    (1376, "p2"): "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
     (1376, "p2i1"): "9f7f62cafbed56e7ccba672663398e55b7714eae662f0c95b388966cb9bb05c7",
     (1376, "p2i2"): "3e6e1afe42353db4fb69d0de4849b195ee6b693d91f6c3d82bea5a758f584743",
     (1377, "p1"): "4b056d11a95aeb1c21d8b459aea3b1a9eb3a2c0d3e4e6bdd080e77bcdc466801",
@@ -2781,6 +2824,11 @@ REVISED_SPACING_RECOVERY = {
         "59e191a87c9fa86176869778bf89af1068dfdc5efcbe1f885eb829bcaa937f7f",
         "59ae1dc5cbcea9e9487bcdccb992714c25f89f1c8faa7d59500e3091a4fcc82a"),
 
+    ("CIC:1376:whole:pascite_gregem_dei_2021", "p2"): (
+        11, "privatione ,", "privatione,",
+        "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed",
+        "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553"),
+
     ("CIC:1317:whole:pascite_gregem_dei_2021", "main"): (
         1, "constitu antur", "constituantur",
         "2f246d8113815ab41c72512fdfc9340852d727b47c2cd8595edb8d6cba0f7b41",
@@ -2849,6 +2897,17 @@ REVISED_ENGLISH_SPACING_RECOVERY = {
 
 
 REVISED_TRANSLATION_SEMANTIC_DISCREPANCIES = {
+    ("CIC:1376:whole:pascite_gregem_dei_2021", "p2"): {
+        "status": "documented_translation_omission",
+        "latin_text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
+        "english_text_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+        "latin_phrase": "Iusta poena",
+        "english_phrase": "The following are to be punished",
+        "latin_pdf_pages_zero_based": [11],
+        "english_pdf_pages_zero_based": [13],
+        "source_based_reading": "The Latin expressly specifies a just penalty; the registered English rendering omits that qualifier.",
+        "qualification": "The English source is retained verbatim as a separate witness. The Latin controls the source-based model; no replacement translation is invented and no penalty class is selected by this note.",
+    },
     ("CIC:1342:whole:pascite_gregem_dei_2021", "p3"): {
         "status": "documented_source_scope_difference",
         "latin_text_sha256": "aa4817d6efefef9e9ee75f3a151867a7e0969894cc3e59d4450536bfc53319a8",
@@ -3150,14 +3209,26 @@ def build() -> dict:
     for clause in historical["clauses"]:
         agent_collated = clause.get("agent_visual_collation") is not None
         editorial = clause["source_witness"].get("editorial_correction")
+        translation = historical_translation_for(clause)
         rows.append({
             **clause,
             "version_track": "pinned_1983_archive_witness",
-            "alignment_status": ("original_1983_Latin_agent_visually_collated;_no_English_translation"
+            "alignment_status": ("original_1983_Latin_agent_visually_collated;_verified_historical_English_witness_scope_review_pending"
+                                 if translation and translation["witness"].get("semantic_scope_review") and agent_collated else
+                                 "original_1983_Latin_and_official_historical_English_witness_verified;_scope_review_pending"
+                                 if translation and translation["witness"].get("semantic_scope_review") else
+                                 "original_1983_Latin_and_historical_English_witness_verified;_translation_differences_documented"
+                                 if translation and translation["witness"].get("translation_difference") else
+                                 "original_1983_Latin_and_official_historical_English_witness_verified"
+                                 if translation else
+                                 "original_1983_Latin_agent_visually_collated;_no_English_translation"
                                  if agent_collated else (
                                      "original_1983_Latin_editorially_normalized_distinct_printed_edition_collated_original_AAS_print_pending;_no_English_translation"
                                      if editorial else "original_1983_Latin_OCR;_no_English_translation")),
-            "english_language_status": "translation_unavailable",
+            "english_text": translation["text"] if translation else None,
+            "translation_witness": translation["witness"] if translation else None,
+            "english_language_status": (translation["witness"]["language_status"]
+                                        if translation else "translation_unavailable"),
             "source_inventory_snapshot_verified": False,
             "legislative_applicability": "original_1983_version;_individual_applicability_not_certified",
             "mathematical_formalization": "partial",

@@ -1,0 +1,25 @@
+{
+  "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
+  "category": "CATEGORY_2",
+  "decision": "editorial diacritic normalization and historical English witness accepted after independent extraction and visual review",
+  "proposal_sha256": "f5d380efac53bfbc0028efaf56989f9c880dfc977b3a70eb57b7bc45034d6fd1",
+  "primary_credit_delta": 0,
+  "pinned_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "raw_AAS_clause_sha256": "7ef31b6c0af8787cd248282793c8fbd620849e583052df15eb2d82e4f9c4e8ac",
+  "original_AAS_normalized_ocr_clause_sha256": "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
+  "normalized_latin_sha256": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
+  "historical_English_clause_sha256": "4a4000eebaf11d43e7daff64eea6629804abf7f9db883983dac75a9b46014056",
+  "LEV_1983_print_witness": {
+    "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+    "printed_page": 239,
+    "observed_reading": "alienat",
+    "original_AAS_physical_print_verified": false
+  },
+  "source_comparison": "Pinned retypeset AAS OCR reads ali?n?t; official Dicastery historical Latin synopsis and visually inspected separate LEV 1983 p239 read alienat. Difference is diacritic-only, with no semantic effect identified.",
+  "translation_scope": "Official Dicastery comparative historical English witness is separately exact and does not certify law in force or legal interpretation.",
+  "limitations": [
+    "Original physical AAS printing remains unverified.",
+    "This source repair does not change current law status."
+  ],
+  "independent_review": "Central coordinator reproduced the exact Latin and English PDF clip text hashes from pinned source bytes and visually inspected the LEV p239 page image."
+}

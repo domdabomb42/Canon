@@ -1,0 +1,33 @@
+{
+  "stable_id": "CIC:1374:main@1983-aas-85cd71a9fcf1",
+  "worker_proposal_path": "review/audit/comprehensive-semantic/worker-3/c1374-1983-synopsis-translation-proposal.json",
+  "worker_proposal_sha256": "5d2b95e2c61a88381b91c09601edd2ee170341462668bad780f612bcf04fa5bb",
+  "primary_credit_delta": 0,
+  "central_review_status": "historical translation registered and independently regenerated through Stage 4 and Stage 5; primary integration pending",
+  "source_version": "1983 historical right comparison column in the official June 2022 Book VI Synopsis",
+  "english_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+  "printed_page": 27,
+  "page_zero_based": 26,
+  "bbox_points_top_left": [
+    326,
+    92,
+    540,
+    165
+  ],
+  "english_text": "A person who joins an association which plots against the Church is to be punished with a just penalty; however, a person who promotes or directs an association of this kind is to be punished with an interdict.",
+  "english_text_sha256": "b5c4c548dc0fcf7457a5b774c1ebb68a155faf847ef76f430528b894087c2249",
+  "latin_comparison_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+  "latin_comparison_limit": "Historical synopsis extraction differs from frozen AAS only by a space before semicolon; no Latin correction or substantive difference asserted.",
+  "independent_verification": {
+    "source_pdf_hash_recomputed": true,
+    "raw_and_normalized_extraction_recomputed": true,
+    "visual_comparison": true,
+    "method": "PyMuPDF get_text(clip=Rect(bbox), sort=False), then book6_1983_witnesses.normalize_fragment; exact raw and normalized hashes matched.",
+    "visual_evidence": "review/audit/comprehensive-semantic/integration/c1374-1983-synopsis-visual/c1374-synopsis-en.png",
+    "historical_translation_repair": "data/historical_translation_witnesses.json and tools/stage4_book6_coverage.py",
+    "focused_regression": "tests/test_stage4_book6_inventory.py; 30 passed",
+    "downstream_stage5_status": "exact English witness present with locked source and normalized clause hashes",
+    "limitations": "Historical witness is separate from revised version; no correction to Latin or current applicability is inferred."
+  },
+  "semantic_limit": "The 1983 text is kept distinct from the revised 2021 translation; no current applicability or legal effect is inferred."
+}

@@ -1,0 +1,60 @@
+{
+  "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+  "primary_credit_delta": 0,
+  "worker_proposal_path": "review/audit/comprehensive-semantic/worker-3/c1373-1983-synopsis-translation-proposal.json",
+  "worker_proposal_sha256": "a1b7ab874b4e51c1a485cc71068c85a2be86dd6c5e36166976dcad7f735ba0c7",
+  "central_review_status": "historical translation registered, generated, and independently reverified in Stage 4 and Stage 5; primary integration still pending",
+  "reviewed_at_utc": "2026-12-21",
+  "latin_source_status": "existing AAS 1983 source remains controlling and unchanged",
+  "historical_english_witness": {
+    "status": "accepted_as_distinct_official_comparative_1983_translation_witness",
+    "source": "Dicastery for Legislative Texts, Book VI Synopsis 2021/1983, June 2022, right comparison column labelled CIC 1983",
+    "english_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+    "english_printed_page": 26,
+    "pdf_page_zero_based": 25,
+    "bbox_points_top_left": [
+      326,
+      662,
+      540,
+      761
+    ],
+    "normalized_clause_sha256": "37b0c8b329c2a7b41839f1b422039b5224b50cae35a4eaa0953732d0a93d7c81",
+    "translation": "A person who publicly incites among subjects animosities or hatred against the Apostolic See or an ordinary because of some act of power or ecclesiastical ministry or provokes subjects to disobey them is to be punished by an interdict or other just penalties.",
+    "role_limit": "historical comparative translation only; does not amend or control the original Latin and does not establish current applicability",
+    "registered_artifact": "data/historical_translation_witnesses.json",
+    "registered_stage4_status": "verified_historical_comparative_translation",
+    "generator": "tools/stage4_book6_coverage.py historical_translation_for",
+    "regression": "tests/test_stage4_book6_inventory.py::test_canon1373_historical_comparative_translation_rebuilds_exactly",
+    "downstream_stage5_status": "exact English witness present; translation span hash and source PDF hash carried through Stage 5"
+  },
+  "independent_verification": {
+    "pdf_hash_recomputed": true,
+    "visual_comparison": true,
+    "extraction_recomputed": true,
+    "method": "PyMuPDF get_text(clip=Rect(bbox), sort=False), then tools/book6_1983_witnesses.py normalize_fragment; source bytes, raw text and normalized text hashes matched proposal",
+    "visual_files": [
+      "review/audit/comprehensive-semantic/integration/c1373-1983-synopsis-visual/c1373-synopsis-en.png",
+      "review/audit/comprehensive-semantic/integration/c1373-1983-synopsis-visual/c1373-synopsis-en-title.png",
+      "review/audit/comprehensive-semantic/integration/c1373-1983-synopsis-visual/c1373-synopsis-la.png",
+      "review/audit/comprehensive-semantic/integration/c1373-1983-synopsis-visual/c1373-synopsis-la-title.png"
+    ],
+    "scope": "No interpretation or law-in-force claim was accepted.",
+    "stage4_generator_run": "passed; 462 source/version rows generated",
+    "focused_regression": "29 passed",
+    "downstream_rebuild": "Stage 4 Book VI inventory, reconciled candidate inventory, seven-book assessment, and Stage 5 refresh/sync passed",
+    "limitations": "The original Latin remains source; the translation does not settle the Category1 scope issue or certify law in force."
+  },
+  "category1_independent_disposition": {
+    "status": "accepted_as_genuine_conditional_interpretive_uncertainty; qualified penal-law review remains required before selecting a single reading",
+    "exact_uncertainty": "Original 1983 c.1373 contains ?Qui publice aut subditorum simultates vel odia ? excitat?. The syntactic scope of publice and aut with the genitive subditorum is disputed.",
+    "reading_a": "publicity is required for incitement of animosities or hatred among subjects against the See/Ordinary",
+    "reading_b": "publicity and incitement of subjects? animosities/hatred are alternative routes, so subject-directed incitement need not itself be public",
+    "evidence": "The official 1983 English comparison renders ?publicly incites among subjects?; the original Latin preserves ?aut?. Code c.18 supports strict interpretation of penal laws, but does not settle this exact grammatical scope. Revised 2021 c.1373 uses different wording and is not controlling for the 1983 witness.",
+    "discriminating_cases": [
+      "private incitement among subjects",
+      "public incitement against the See/Ordinary directed only to non-subjects"
+    ],
+    "model_requirement": "Keep both readings conditional, preserve the separate subject-disobedience route, and do not infer a general penalty or case-level liability conclusion.",
+    "reason_further_resolution_not_claimed": "The source, translation, and cross-canon evidence have been checked; the remaining question is canonical interpretation of the original penal text, requiring qualified review."
+  }
+}

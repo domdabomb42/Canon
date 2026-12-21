@@ -113,6 +113,30 @@ class Book2InventoryRegressionTests(unittest.TestCase):
                 self.assertEqual(text, source_text)
                 self.assertEqual(hashlib.sha256(text.encode("utf-8")).hexdigest(), witness["clause_text_sha256"])
 
+    def test_canon229p2_aas_spelling_correction_preserves_archive_and_exact_span(self):
+        row = self.by_id["CIC:229:p2@archive-be259afe3e25"]
+        self.assertEqual(row["source_correction_id"], "WEB-229-P2")
+        self.assertIn("institutis scientiarium religiosarum", row["latin_text"])
+        self.assertIn("institutis scientiarum religiosarum", row["controlling_latin_text"])
+        witness = row["controlling_source_witness"]
+        self.assertEqual(witness["coordinate"], "normalized_raw_sorted_PyMuPDF_page_text")
+        source = ROOT / "data/editions/book6_1983_aas.pdf"
+        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), witness["source_sha256"])
+        import pymupdf
+        from book6_1983_witnesses import normalize_fragment
+        with pymupdf.open(source) as pdf:
+            page = normalize_fragment(pdf[witness["page_zero_based"]].get_text(sort=True))
+        self.assertEqual(hashlib.sha256(page.encode("utf-8")).hexdigest(), witness["page_text_sha256"])
+        text = page[witness["start"]:witness["end"]]
+        self.assertEqual(text, row["controlling_latin_text"])
+        self.assertEqual(hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                         witness["clause_text_sha256"])
+        correction = next(item for item in json.loads(
+            (ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
+                          if item["id"] == "WEB-229-P2")
+        self.assertEqual(correction["central_source_review"]["decision"], "accepted")
+        self.assertNotIn("certified", row["source_context_note"].lower())
+
     def test_c279_split_recovery_is_exactly_verified_against_pinned_parent(self):
         row = self.by_id["CIC:279:p2@archive-be259afe3e25"]
         recovery = row["source_split_recovery"]

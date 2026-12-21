@@ -53,6 +53,12 @@ EDITORIALLY_NORMALIZED_TEXT = {
     (1323, "maini4"): (
         "5581668125a297b123b628915b0849668cb2d73d29fd0e595f1f6c3f083e4841",
         "maius", "malus"),
+    (1376, "main"): (
+        "d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc",
+        "profan\u00e2t", "profanat"),
+    (1377, "main"): (
+        "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
+        "ali\u00e9n\u00e2t", "alienat"),
 }
 EDITORIALLY_NORMALIZED_HASHES = {
     (1356, "p1i1"): "4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee",
@@ -62,6 +68,8 @@ EDITORIALLY_NORMALIZED_HASHES = {
     (1327, "main"): "22bd5a4071b1b2be02ead6a31ad4ccbd1dbf989a5b2567d50abbbdb4a86bcf0a",
     (1326, "p1i3"): "8a594d4b8839437bfe5b11cd7fb4a2e9850b5419d2e1bad1fbb63720435029f8",
     (1323, "maini4"): "16b6103f2798edcac106f4d91abdd60d31e71c24f2a6fd8533c50f5d46c9e113",
+    (1376, "main"): "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+    (1377, "main"): "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
 }
 # Independent scan of the 1983 Libreria Editrice Vaticana edition. This
 # witnesses the corrected readings, not the physical AAS printing. The image
@@ -136,6 +144,56 @@ def printed_edition_corroboration(page: int, crop: list[int], reading: str) -> d
     }
 
 EDITORIAL_CORROBORATION = {
+    (1377, "main"): {
+        "correction_method": "editorial_diacritic_normalization",
+        "raw_observed_reading": "ali\u00e9n\u00e2t",
+        "normalized_reading": "alienat",
+        "printed_edition_corroboration": {
+            **LEV_PRINTED_EDITION,
+            "independent_review_pending": False,
+            "clause_page": {
+                "printed_page": 239, "leaf_number": 270,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+                "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+                "image_dimensions_px": [1500, 2300],
+                "clause_crop_xyxy_px": [160, 850, 1360, 960],
+            },
+            "observed_corrected_reading": "alienat",
+        },
+        "rendered_pdf_page_zero_based": 271,
+        "original_print_verified": False,
+        "independent_review_pending": False,
+        "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+        ],
+        "qualification": "The pinned OCR-retypeset AAS text renders ali\u00e9n\u00e2t. The official Dicastery historical Latin synopsis and separate 1983 LEV printed edition p. 239 read alienat. The diacritic normalization has no identified semantic effect. Original AAS physical printing remains unverified.",
+    },
+    (1376, "main"): {
+        "correction_method": "editorial_diacritic_normalization",
+        "raw_observed_reading": "profan\u00e2t",
+        "normalized_reading": "profanat",
+        "printed_edition_corroboration": {
+            **LEV_PRINTED_EDITION,
+            "independent_review_pending": False,
+            "clause_page": {
+                **{
+                    "printed_page": 239, "leaf_number": 270,
+                    "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+                    "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+                    "image_dimensions_px": [1500, 2300],
+                    "clause_crop_xyxy_px": [160, 743, 1360, 840],
+                },
+            },
+            "observed_corrected_reading": "profanat",
+        },
+        "rendered_pdf_page_zero_based": 271,
+        "original_print_verified": False,
+        "independent_review_pending": False,
+        "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+        ],
+        "qualification": "Pinned AAS OCR-retypeset text renders profan?t. The Dicastery official historical Latin synopsis and distinct 1983 LEV printed edition p. 239 both read profanat. Normalization removes only the anomalous circumflex; no semantic effect is identified. The original physical AAS printing remains unverified.",
+    },
     (1356, "p1i1"): {
         "correction_method": "editorial_punctuation_normalization",
         "raw_observed_reading": "Ordinarius'",
@@ -392,8 +450,8 @@ AGENT_VISUALLY_COLLATED = {
     (1373, "main"): "fd46a8b03ca1c1666af04b0a7630aa24ffea47b43e627d2b955dd59103a02127",
     (1374, "main"): "fd45dd7e9a335f00549ffd8b918455bb59de489f23eaee6a033642a6a4f39785",
     (1375, "main"): "1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96",
-    (1376, "main"): "d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc",
-    (1377, "main"): "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
+    (1376, "main"): "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+    (1377, "main"): "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
     (1378, "p1"): "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
     (1378, "p2"): "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
     (1378, "p2i1"): "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",

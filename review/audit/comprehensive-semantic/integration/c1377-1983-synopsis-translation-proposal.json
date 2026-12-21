@@ -1,0 +1,174 @@
+{
+  "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Historical comparative English witness and corroboration of original editorial diacritic normalization. Preserve original AAS raw hash and stable ID, original physical AAS print unverified.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 23,
+      "page_zero_based": 22,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        306,
+        615,
+        556,
+        644
+      ],
+      "heading_bbox": [
+        306,
+        600,
+        556,
+        615
+      ],
+      "heading_raw": " \nCan. 1377 \n",
+      "heading_raw_sha256": "9b0b59aae908afdcf37da33693e18f1a784732ebca949ecb2285274624774662",
+      "raw_clause_text": "Qui sine praescripta licentia bona ecclesiastica \nalienat, iusta poena puniatur. \n",
+      "raw_clause_sha256": "1119ec0b04dd32c3666e221a6311a9ec218ea4db3fb29fb61b00892d67e9338c",
+      "normalized_text": "Qui sine praescripta licentia bona ecclesiastica alienat, iusta poena puniatur.",
+      "normalized_clause_sha256": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1377-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1377-synopsis-visual/c1377-synopsis-la-crop.png",
+          "page_zero_based": 22,
+          "sha256": "aa1930d754b1ea69ed39a06c58bee74dacf74061a78a252f56a094b55c27f6bf",
+          "pixel_dimensions": [
+            750,
+            132
+          ],
+          "clip_points": [
+            306,
+            600,
+            556,
+            644
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw) (unchanged shared source extractor; line-end dehyphenation and whitespace collapse)."
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        326,
+        401,
+        540,
+        445
+      ],
+      "heading_bbox": [
+        326,
+        387,
+        540,
+        401
+      ],
+      "heading_raw": "Can. 1377 \n",
+      "heading_raw_sha256": "76cef9c8b5c6c9e3ea2be07119f43886278baa0e86384e740953db8f34e65799",
+      "raw_clause_text": "A person who alienates ecclesiastical \ngoods without the prescribed permission is \nto be punished with a just penalty. \n",
+      "raw_clause_sha256": "788db9707376ddae0ea171f233fd9c7c9bc04093099520afbce9b1138d400231",
+      "normalized_text": "A person who alienates ecclesiastical goods without the prescribed permission is to be punished with a just penalty.",
+      "normalized_clause_sha256": "4a4000eebaf11d43e7daff64eea6629804abf7f9db883983dac75a9b46014056",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1377-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1377-synopsis-visual/c1377-synopsis-en-crop.png",
+          "page_zero_based": 26,
+          "sha256": "ce4574d7e21468fe02aa10ad1f61ecbfb9d81d134fe7f6cdd081e9f9c6f29099",
+          "pixel_dimensions": [
+            642,
+            174
+          ],
+          "clip_points": [
+            326,
+            387,
+            540,
+            445
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw) (unchanged shared source extractor; line-end dehyphenation and whitespace collapse)."
+    }
+  ],
+  "textual_comparison": "The official historical Latin synopsis and separate LEV 1983 printed edition p239 show alienat (LEV at line break alie-/nat). The rendered OCR-retypeset AAS includes accents in aliénât. The diacritic normalization has no semantic effect; original physical AAS printing unverified. Historic comparative English aligns with alienation, prescribed permission and just penalty.",
+  "parallel_print": {
+    "source_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+    "source_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+    "printed_page": 239,
+    "leaf_number": 270,
+    "image_dimensions_px": [
+      1500,
+      2300
+    ],
+    "clause_crop_xyxy_px": [
+      160,
+      850,
+      1360,
+      960
+    ],
+    "observed_reading": "alie- / nat",
+    "scope": "Separate 1983 LEV edition. AAS physical print unverified."
+  }
+}

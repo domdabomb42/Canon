@@ -1,0 +1,75 @@
+{
+  "proposal_status": "pending_central_inventory_and_assignment_reconciliation",
+  "primary_credit": 0,
+  "proposed_stable_id": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+  "version_track": "pinned_1983_archive_witness",
+  "canon": 230,
+  "clause": "p1",
+  "controlling_witness": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate_variants": [
+      {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "56f690f6fd8da22f7f476bd1a1cc319ecf449bc6eab65b5c3a5d1ab5bc8a9005",
+        "start": 1023,
+        "end": 1327,
+        "clause_text_sha256": "983fe07003c27913c2f972a4a9deacca18f14abdd5e5ba07a60d12dc6906678b",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcopo-\nrum conferentiae decreto statutis, per ritum liturgicum praescriptum \nad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen \nministeriorum collatio eisdem ius non confert ad sustentationem remu-\nnerationemve ab Ecclesia praestandam."
+      },
+      {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+        "start": 974,
+        "end": 1272,
+        "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+      },
+      {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a",
+        "start": 970,
+        "end": 1268,
+        "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+      }
+    ],
+    "visual_render_sha256": "91b1aabc4df5009049ad5df40befcf10ce883b7b8b2b390f0b1a44ecdf1dfda1",
+    "limitations": "Exact rendered OCR AAS and page text; no independent physical-print certification."
+  },
+  "historical_english_candidate": {
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/9033",
+    "cache_path": "data/raw/supplemental/c230p1-wipolex-historical-en.html",
+    "source_sha256": "8379552e08b85a4b1269b696711a8b59b3d6064a524231073298bb5bb7c0228f",
+    "coordinate": "normalized_beautifulsoup_html_text",
+    "page_text_sha256": "011ab9080d71212da70385c89c644e93271153efe188a4c40f2550a3be958f40",
+    "start": 89883,
+    "end": 90223,
+    "clause_text_sha256": "075ec9dd63b1dc5a9d1647006b2d2eaeeb04019845af3eca10676b6165c9511d",
+    "status": "historical_wording_secondary_repository_not_controlling",
+    "qualification": "WIPO Lex reproduction of earlier English Code wording, exact lay men text. Not an official Vatican translation certification; independent coordinator review required before adopting as versioned English witness."
+  },
+  "archive_identity": "CIC:230:p1@archive-be259afe3e25",
+  "registered_replacement_identity": "CIC:230:p1@CIC:230:p1:spiritus_domini_2021",
+  "version_difference": "Original AAS Viri laici, replaced by Laici in 2021 amendment and updated archived HTML. Never assign historical male qualifier to updated archive witness. Historical English candidate uses lay men; both existing frozen archive/registered English witnesses use lay persons.",
+  "assignment_change": "None. Historical source identification proposal only; coordinator owns review, inventory and six-way assignment reconciliation.",
+  "prior_proposal_sha256": "e7b738ce780be7c9e8f43546a583144e765f6591abddd66adfb8d2d113965309",
+  "extraction_method": {
+    "pdf_library": "PyMuPDF 1.28.2",
+    "locked_pdf_path": "data/editions/book6_1983_aas.pdf",
+    "page_zero_based": 67,
+    "normalizer": "tools/book6_1983_witnesses.py::normalize_fragment",
+    "worker_normalizer_module_sha256": "dcf79f1a193062607b38de359917ddbfcf4bb60b8ed676f7c6a6816b31eacf46",
+    "central_normalizer_module_sha256": "cf9b32dc9aafb4ed27e472b970a04c493b57bdc31d9845d99df60ede7008936a",
+    "normalizer_function_source_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+    "normalizer_function_source": "def normalize_fragment(raw: str) -> str:\n    lines = []\n    for line in raw.splitlines():\n        stripped = line.strip()\n        if re.fullmatch(r\"\\d{1,3}\", stripped):\n            continue\n        if stripped.startswith(\"L I B . VI\") or re.match(r\"^PARS\\s+[IVX ]+\\s*-\", stripped):\n            continue\n        if stripped and len(stripped) > 3 and stripped.upper() == stripped and not any(c.isdigit() for c in stripped):\n            continue\n        lines.append(line)\n    text = \"\\n\".join(lines)\n    text = re.sub(r\"-\\s*\\n\\s*(?=[a-z])\", \"\", text)\n    return re.sub(r\"\\s+\", \" \", text).strip()\n",
+    "chain_raw": "pymupdf.open(path)[67].get_text()",
+    "chain_normalized_raw": "normalize_fragment(pymupdf.open(path)[67].get_text())",
+    "chain_normalized_sorted": "normalize_fragment(pymupdf.open(path)[67].get_text(sort=True))",
+    "central_stage5_coordinate": "normalized_pdf_page_text uses exact_other_pdf_witness and normalize_fragment on unsorted get_text()",
+    "verified_both_pdf_caches": true
+  }
+}

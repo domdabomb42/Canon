@@ -95,15 +95,119 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                     self.assertTrue(row["historical_direct_proof"]["source_qualification"])
                 else:
                     self.assertIn("visual_collation_pending", row["source_transcription_status"])
-                self.assertIsNone(row["english_text"])
+                if (row["canon"], row["clause"]) in {(1373, "main"), (1374, "main"), (1375, "main"), (1376, "main"), (1377, "main")}:
+                    self.assertIsNotNone(row["english_text"])
+                    self.assertEqual(row["translation_witness"]["language_status"],
+                                     "verified_historical_comparative_translation")
+                else:
+                    self.assertIsNone(row["english_text"])
+                    self.assertIsNone(row["translation_witness"])
         self.assertEqual(len(original), 201)
         self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original),
                          len(AGENT_VISUALLY_COLLATED))
         self.assertEqual(self.coverage["mathematical_coverage"]["historical_agent_visually_collated_witnesses"], len(AGENT_VISUALLY_COLLATED))
-        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 11)
+        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 12)
         self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), len(EDITORIALLY_NORMALIZED_TEXT))
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
+
+    def test_canon1373_historical_comparative_translation_rebuilds_exactly(self):
+        row = next(r for r in self.rows if r["stable_id"] ==
+                   "CIC:1373:main@1983-aas-85cd71a9fcf1")
+        witness = row["translation_witness"]
+        self.assertEqual(witness["source_sha256"],
+                         "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b")
+        self.assertEqual(witness["page_zero_based"], 25)
+        self.assertEqual(witness["printed_page"], 26)
+        self.assertEqual(witness["column"], "CIC 1983 historical right comparison column")
+        self.assertEqual(row["alignment_status"],
+                         "original_1983_Latin_agent_visually_collated;_verified_historical_English_witness_scope_review_pending")
+        self.assertEqual(row["english_language_status"],
+                         "verified_historical_comparative_translation")
+        self.assertEqual(witness["semantic_scope_review"]["status"],
+                         "genuine_conditional_category1_uncertainty_independently_reviewed; qualified penal-law review required before selecting a single reading")
+        self.assertEqual(digest(row["english_text"]), witness["text_sha256"])
+        entry = json.loads((ROOT / "data/historical_translation_witnesses.json")
+                           .read_text(encoding="utf-8"))["witnesses"][0]
+        source = ROOT / entry["source_path"]
+        self.assertEqual(digest(source.read_bytes()), entry["source_sha256"])
+        with pymupdf.open(source) as pdf:
+            raw = pdf[entry["page_zero_based"]].get_text(
+                clip=pymupdf.Rect(entry["clause_bbox"]), sort=False)
+        self.assertEqual(raw, entry["raw_text"])
+        self.assertEqual(digest(raw), entry["raw_text_sha256"])
+        self.assertEqual(normalize_fragment(raw), row["english_text"])
+
+    def test_canon1374_historical_comparative_translation_rebuilds_exactly(self):
+        row = next(r for r in self.rows if r["stable_id"] ==
+                   "CIC:1374:main@1983-aas-85cd71a9fcf1")
+        witness = row["translation_witness"]
+        self.assertEqual(witness["page_zero_based"], 26)
+        self.assertEqual(witness["printed_page"], 27)
+        self.assertEqual(row["alignment_status"],
+                         "original_1983_Latin_and_official_historical_English_witness_verified")
+        self.assertEqual(digest(row["english_text"]),
+                         "b5c4c548dc0fcf7457a5b774c1ebb68a155faf847ef76f430528b894087c2249")
+        self.assertIn("promotes or directs", row["english_text"])
+        self.assertIn("takes office", next(r for r in self.rows
+                                            if r["canon"] == 1374 and
+                                            r["version_track"] == "registered_2021_replacement_witness")
+                      ["english_text"])
+
+    def test_canon1375_historical_comparative_translation_keeps_source_differences(self):
+        row = next(r for r in self.rows if r["stable_id"] ==
+                   "CIC:1375:main@1983-aas-85cd71a9fcf1")
+        self.assertEqual(digest(row["english_text"]),
+                         "a10122b1bb7f98395853515e1e0b9e23e1e057d8da37bbfa22d574d014a6af44")
+        self.assertIn("can be punished", row["english_text"])
+        self.assertIn("greatly intimidate", row["english_text"])
+        self.assertEqual(row["translation_witness"]["translation_difference"]["status"],
+                         "source_wording_difference_documented; original Latin controls the source-based model")
+        self.assertEqual(row["alignment_status"],
+                         "original_1983_Latin_and_historical_English_witness_verified;_translation_differences_documented")
+
+    def test_canon1376_historical_source_normalization_and_translation_rebuild_exactly(self):
+        row = self.by_id["CIC:1376:main@1983-aas-85cd71a9fcf1"]
+        correction = row["source_witness"]["editorial_correction"]
+        self.assertEqual(correction["raw_observed_reading"], "profanât")
+        self.assertEqual(correction["normalized_reading"], "profanat")
+        self.assertFalse(correction["original_print_verified"])
+        self.assertFalse(correction["independent_review_pending"])
+        self.assertEqual(row["latin_text"],
+                         "Qui rem sacram, mobilem vel immobilem, profanat iusta poena puniatur.")
+        self.assertEqual(row["english_text"],
+                         "A person who profanes a movable or immovable sacred object is to be punished with a just penalty.")
+        self.assertEqual(row["translation_witness"]["text_sha256"],
+                         "1cc0ff0261fe134877c50e1acd18abd5f84d3e79fab9e3160cac580ff718d71b")
+
+    def test_canon1377_historical_source_normalization_and_translation_rebuild_exactly(self):
+        row = self.by_id["CIC:1377:main@1983-aas-85cd71a9fcf1"]
+        correction = row["source_witness"]["editorial_correction"]
+        self.assertEqual(correction["raw_observed_reading"], "ali\u00e9n\u00e2t")
+        self.assertEqual(correction["normalized_reading"], "alienat")
+        self.assertFalse(correction["original_print_verified"])
+        self.assertFalse(correction["independent_review_pending"])
+        self.assertEqual(row["latin_text"],
+                         "Qui sine praescripta licentia bona ecclesiastica alienat, iusta poena puniatur.")
+        self.assertEqual(row["english_text"],
+                         "A person who alienates ecclesiastical goods without the prescribed permission is to be punished with a just penalty.")
+        self.assertEqual(row["translation_witness"]["text_sha256"],
+                         "4a4000eebaf11d43e7daff64eea6629804abf7f9db883983dac75a9b46014056")
+
+    def test_revised_canon1376p2_source_spacing_and_translation_omission_are_separate(self):
+        row = self.by_id["CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021"]
+        self.assertEqual(row["latin_text"],
+                         "Iusta poena puniatur, non exclusa officii privatione, firma damnum reparandi obligatione:")
+        self.assertEqual(row["source_witness"]["source_sha256"],
+                         "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9")
+        self.assertEqual(row["source_witness"]["page_zero_based"], 11)
+        self.assertEqual(row["source_witness"]["clause_text_sha256"],
+                         "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553")
+        self.assertEqual(row["source_anomaly"]["previous_extraction_text"],
+                         "Iusta poena puniatur, non exclusa officii privatione , firma damnum reparandi obligatione:")
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertEqual(discrepancy["status"], "documented_translation_omission")
+        self.assertIn("Latin expressly specifies a just penalty", discrepancy["source_based_reading"])
 
     def test_canon1355_official_1983_erratum_is_separate_from_original_witness(self):
         proposal = ROOT / "review/audit/comprehensive-semantic/worker-3/official_errata_witnesses_006.json"

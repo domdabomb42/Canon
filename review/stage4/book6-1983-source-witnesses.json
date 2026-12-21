@@ -4,7 +4,7 @@
   "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
   "extraction_limit": "AAS OCR and paragraph/item splitting; independent source and canonical review pending",
   "agent_visually_collated_clause_count": 190,
-  "editorially_normalized_unverified_original_clause_count": 6,
+  "editorially_normalized_unverified_original_clause_count": 8,
   "canon_count": 89,
   "clause_count": 201,
   "clauses": [
@@ -5504,7 +5504,7 @@
       "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
       "canon": 1376,
       "clause": "main",
-      "latin_text": "Qui rem sacram, mobilem vel immobilem, profanât iusta poena puniatur.",
+      "latin_text": "Qui rem sacram, mobilem vel immobilem, profanat iusta poena puniatur.",
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
         "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
@@ -5518,15 +5518,70 @@
         "canon_extracted_text_sha256": "007c7bbee5b4f9e79fdbbe55bd64b14dee6bc2c3ee91e79d774cd87c69df52b0",
         "ocr_clause_fragment_sha256": "007c7bbee5b4f9e79fdbbe55bd64b14dee6bc2c3ee91e79d774cd87c69df52b0",
         "visual_correction": null,
-        "normalized_clause_sha256": "d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc",
-        "clause_text_sha256": "d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc"
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc",
+          "replacement_from": "profanât",
+          "replacement_to": "profanat",
+          "correction_method": "editorial_diacritic_normalization",
+          "raw_observed_reading": "profanât",
+          "normalized_reading": "profanat",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": false,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 239,
+              "leaf_number": 270,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+              "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                160,
+                743,
+                1360,
+                840
+              ]
+            },
+            "observed_corrected_reading": "profanat"
+          },
+          "rendered_pdf_page_zero_based": 271,
+          "original_print_verified": false,
+          "independent_review_pending": false,
+          "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+          ],
+          "qualification": "Pinned AAS OCR-retypeset text renders profan?t. The Dicastery official historical Latin synopsis and distinct 1983 LEV printed edition p. 239 both read profanat. Normalization removes only the anomalous circumflex; no semantic effect is identified. The original physical AAS printing remains unverified."
+        },
+        "normalized_clause_sha256": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+        "clause_text_sha256": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438"
       },
       "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
       "agent_visual_collation": {
         "pdf_page_zero_based": 269,
         "printed_page": 239,
         "date": "2026-12-19",
-        "normalized_clause_sha256": "d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc",
+        "normalized_clause_sha256": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
         "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
       },
       "english_text": null,
@@ -5536,7 +5591,7 @@
       "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
       "canon": 1377,
       "clause": "main",
-      "latin_text": "Qui sine praescripta licentia bona ecclesiastica aliénât, iusta poena puniatur.",
+      "latin_text": "Qui sine praescripta licentia bona ecclesiastica alienat, iusta poena puniatur.",
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
         "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
@@ -5550,15 +5605,70 @@
         "canon_extracted_text_sha256": "7ef31b6c0af8787cd248282793c8fbd620849e583052df15eb2d82e4f9c4e8ac",
         "ocr_clause_fragment_sha256": "7ef31b6c0af8787cd248282793c8fbd620849e583052df15eb2d82e4f9c4e8ac",
         "visual_correction": null,
-        "normalized_clause_sha256": "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
-        "clause_text_sha256": "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b"
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
+          "replacement_from": "aliénât",
+          "replacement_to": "alienat",
+          "correction_method": "editorial_diacritic_normalization",
+          "raw_observed_reading": "aliénât",
+          "normalized_reading": "alienat",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": false,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 239,
+              "leaf_number": 270,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+              "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                160,
+                850,
+                1360,
+                960
+              ]
+            },
+            "observed_corrected_reading": "alienat"
+          },
+          "rendered_pdf_page_zero_based": 271,
+          "original_print_verified": false,
+          "independent_review_pending": false,
+          "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+          ],
+          "qualification": "The pinned OCR-retypeset AAS text renders aliénât. The official Dicastery historical Latin synopsis and separate 1983 LEV printed edition p. 239 read alienat. The diacritic normalization has no identified semantic effect. Original AAS physical printing remains unverified."
+        },
+        "normalized_clause_sha256": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
+        "clause_text_sha256": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96"
       },
       "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
       "agent_visual_collation": {
         "pdf_page_zero_based": 269,
         "printed_page": 239,
         "date": "2026-12-19",
-        "normalized_clause_sha256": "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
+        "normalized_clause_sha256": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
         "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
       },
       "english_text": null,
