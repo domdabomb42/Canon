@@ -1,0 +1,20 @@
+import CanonLaw.Stage4.FaithfulRights
+
+#check CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy
+#print axioms CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy
+#check CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacyProtectionByCanon220
+#print axioms CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacyProtectionByCanon220
+#check CanonLaw.Stage4.FaithfulRights.GoodReputationProtectionByCanon220
+#print axioms CanonLaw.Stage4.FaithfulRights.GoodReputationProtectionByCanon220
+#check CanonLaw.Stage4.FaithfulRights.PrivacyRightByCanon220
+#print axioms CanonLaw.Stage4.FaithfulRights.PrivacyRightByCanon220
+#check CanonLaw.Stage4.FaithfulRights.IllegitimateReputationalHarmProhibitedByCanon220
+#print axioms CanonLaw.Stage4.FaithfulRights.IllegitimateReputationalHarmProhibitedByCanon220
+#check CanonLaw.Stage4.FaithfulRights.ActualActionByCanon220
+#print axioms CanonLaw.Stage4.FaithfulRights.ActualActionByCanon220
+#check CanonLaw.Stage4.FaithfulRights.ActualReputationalViolationByCanon220
+#print axioms CanonLaw.Stage4.FaithfulRights.ActualReputationalViolationByCanon220
+#check CanonLaw.Stage4.FaithfulRights.ActualPrivacyViolationByCanon220
+#print axioms CanonLaw.Stage4.FaithfulRights.ActualPrivacyViolationByCanon220
+#check CanonLaw.Stage4.FaithfulRights.illegitimate_reputational_harm_is_excluded
+#print axioms CanonLaw.Stage4.FaithfulRights.illegitimate_reputational_harm_is_excluded

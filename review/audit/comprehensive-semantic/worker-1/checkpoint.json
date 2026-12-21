@@ -2,9 +2,9 @@
   "worker": 1,
   "assignment_generation": "six-worker-v2-20261220",
   "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
-  "completed": 400,
-  "assessed": 400,
-  "next_id": "CIC:220:main@archive-be259afe3e25",
+  "completed": 401,
+  "assessed": 401,
+  "next_id": "CIC:221:p1@archive-be259afe3e25",
   "assigned": 792,
   "verified_batches": [
     {
@@ -99,5 +99,15 @@
       "report": "batch-008-remediation-report.md",
       "evidence_manifest": "batch-008-remediation-evidence-manifest.json"
     }
+  },
+  "partial_batch_preparation": {
+    "batch": 9,
+    "count": 1,
+    "start_id": "CIC:220:main@archive-be259afe3e25",
+    "end_id": "CIC:220:main@archive-be259afe3e25",
+    "individual_compiles_passed": 1,
+    "regression_proofs": 4,
+    "direct_source_mappings": 9,
+    "status": "paused_before_next_provision_at_coordinator_request"
   }
 }

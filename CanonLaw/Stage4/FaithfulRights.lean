@@ -396,21 +396,53 @@ theorem coercion_not_permitted_in_state_selection
   ⟨⟨coherent_baptism_constitutes_person c.baptismalPerson, choosing⟩, coercion⟩
 
 structure ReputationAndPrivacy where
-  person : Prop
-  goodReputation : Prop
-  privacyRight : Prop
-  actionHarmsReputation : Prop
-  actionViolatesPrivacy : Prop
-  harmIsLegitimate : Prop
+  facts : CoherentFacts
+  person : SubjectId
+  actor : SubjectId
+  action : EventId
+  actionAt : Instant
+  assessedAt : Instant
+  recognizedPersonAt : SubjectId -> Instant -> Prop
+  goodReputationBeforeAction : SubjectId -> EventId -> Instant -> Prop
+  harmsReputation : EventId -> SubjectId -> SubjectId -> Prop
+  reputationalHarmIllegitimate : EventId -> SubjectId -> SubjectId -> Instant -> Prop
+  injuresPrivacyProtectionRight : EventId -> SubjectId -> SubjectId -> Instant -> Prop
 
+/-- The source protects persons without requiring baptized status.
+The right to protection of privacy and the protection of good reputation
+are separate from evidence of a particular injurious act. -/
 def ReputationAndPrivacyProtectionByCanon220 (c : ReputationAndPrivacy) : Prop :=
-  (c.actionHarmsReputation → c.harmIsLegitimate) ∧
-    ¬ c.actionViolatesPrivacy
+  c.recognizedPersonAt c.person c.actionAt
+
+def GoodReputationProtectionByCanon220 (c : ReputationAndPrivacy) : Prop :=
+  ReputationAndPrivacyProtectionByCanon220 c ∧
+  c.goodReputationBeforeAction c.person c.action c.actionAt
+
+def PrivacyRightByCanon220 (c : ReputationAndPrivacy) : Prop :=
+  ReputationAndPrivacyProtectionByCanon220 c
+
+def IllegitimateReputationalHarmProhibitedByCanon220 (c : ReputationAndPrivacy) : Prop :=
+  GoodReputationProtectionByCanon220 c ∧
+  c.reputationalHarmIllegitimate c.action c.actor c.person c.actionAt
+
+def ActualActionByCanon220 (c : ReputationAndPrivacy) : Prop :=
+  c.facts.facts.eventOccurred c.action c.actionAt ∧
+  c.actionAt.tick <= c.assessedAt.tick
+
+def ActualReputationalViolationByCanon220 (c : ReputationAndPrivacy) : Prop :=
+  IllegitimateReputationalHarmProhibitedByCanon220 c ∧
+  ActualActionByCanon220 c ∧ c.harmsReputation c.action c.actor c.person
+
+def ActualPrivacyViolationByCanon220 (c : ReputationAndPrivacy) : Prop :=
+  PrivacyRightByCanon220 c ∧ ActualActionByCanon220 c ∧
+  c.injuresPrivacyProtectionRight c.action c.actor c.person c.actionAt
 
 theorem illegitimate_reputational_harm_is_excluded
-    (c : ReputationAndPrivacy) (h : ReputationAndPrivacyProtectionByCanon220 c)
-    (harm : c.actionHarmsReputation) (notLegitimate : ¬ c.harmIsLegitimate) : False :=
-  notLegitimate (h.1 harm)
+    (c : ReputationAndPrivacy)
+    (protection : GoodReputationProtectionByCanon220 c)
+    (illegitimate : c.reputationalHarmIllegitimate c.action c.actor c.person c.actionAt) :
+    IllegitimateReputationalHarmProhibitedByCanon220 c :=
+  ⟨protection, illegitimate⟩
 
 structure EcclesiasticalJudicialProtection where
   faithful : Prop

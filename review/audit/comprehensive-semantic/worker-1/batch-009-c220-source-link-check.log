@@ -1,0 +1,27 @@
+CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy : Type
+'CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy' does not depend on any axioms
+CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacyProtectionByCanon220
+  (c : CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy) : Prop
+'CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacyProtectionByCanon220' does not depend on any axioms
+CanonLaw.Stage4.FaithfulRights.GoodReputationProtectionByCanon220
+  (c : CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy) : Prop
+'CanonLaw.Stage4.FaithfulRights.GoodReputationProtectionByCanon220' does not depend on any axioms
+CanonLaw.Stage4.FaithfulRights.PrivacyRightByCanon220 (c : CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy) : Prop
+'CanonLaw.Stage4.FaithfulRights.PrivacyRightByCanon220' does not depend on any axioms
+CanonLaw.Stage4.FaithfulRights.IllegitimateReputationalHarmProhibitedByCanon220
+  (c : CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy) : Prop
+'CanonLaw.Stage4.FaithfulRights.IllegitimateReputationalHarmProhibitedByCanon220' does not depend on any axioms
+CanonLaw.Stage4.FaithfulRights.ActualActionByCanon220 (c : CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy) : Prop
+'CanonLaw.Stage4.FaithfulRights.ActualActionByCanon220' does not depend on any axioms
+CanonLaw.Stage4.FaithfulRights.ActualReputationalViolationByCanon220
+  (c : CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy) : Prop
+'CanonLaw.Stage4.FaithfulRights.ActualReputationalViolationByCanon220' does not depend on any axioms
+CanonLaw.Stage4.FaithfulRights.ActualPrivacyViolationByCanon220
+  (c : CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy) : Prop
+'CanonLaw.Stage4.FaithfulRights.ActualPrivacyViolationByCanon220' does not depend on any axioms
+CanonLaw.Stage4.FaithfulRights.illegitimate_reputational_harm_is_excluded
+  (c : CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy)
+  (protection : CanonLaw.Stage4.FaithfulRights.GoodReputationProtectionByCanon220 c)
+  (illegitimate : c.reputationalHarmIllegitimate c.action c.actor c.person c.actionAt) :
+  CanonLaw.Stage4.FaithfulRights.IllegitimateReputationalHarmProhibitedByCanon220 c
+'CanonLaw.Stage4.FaithfulRights.illegitimate_reputational_harm_is_excluded' does not depend on any axioms

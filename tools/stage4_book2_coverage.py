@@ -45,7 +45,7 @@ DECLARATIONS = {
     (217, "main"): ["ChristianEducationAim", "ChristianEducationRight", "QualifyingChristianEducationByCanon217", "ActualChristianEducationByCanon217", "ChristianEducationByCanon217", "canon217_education_has_human_and_salvific_ends"],
     (218, "main"): ["SacredInquiryActivity", "SacredInquiryCase", "ActualSacredInquiryActivityByCanon218", "SacredInquiryFreedomByCanon218", "inquiry_right_requires_expertise_and_retains_submission"],
     (219, "main"): ["StateOfLifeFreedom", "ActualCoercionByCanon219", "FreedomViolatedByCanon219", "FreedomObservedByCanon219", "FreedomByCanon219", "coercion_not_permitted_in_state_selection"],
-    (220, "main"): ["ReputationAndPrivacyProtectionByCanon220", "illegitimate_reputational_harm_is_excluded"],
+    (220, "main"): ["ReputationAndPrivacy", "ReputationAndPrivacyProtectionByCanon220", "GoodReputationProtectionByCanon220", "PrivacyRightByCanon220", "IllegitimateReputationalHarmProhibitedByCanon220", "ActualActionByCanon220", "ActualReputationalViolationByCanon220", "ActualPrivacyViolationByCanon220", "illegitimate_reputational_harm_is_excluded"],
     (221, "p1"): ["VindicationByCanon221p1", "faithful_rights_are_vindicated_in_competent_forum"],
     (221, "p2"): ["JudgmentByCanon221p2", "summoned_faithful_is_judged_by_law_applied_with_equity"],
     (221, "p3"): ["PenaltyByCanon221p3", "canonical_penalty_requires_legal_norm"],
