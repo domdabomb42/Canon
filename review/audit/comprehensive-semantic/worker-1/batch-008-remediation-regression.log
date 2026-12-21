@@ -1,0 +1,233 @@
+'worker1_c193p2_early_fixed_grave_procedure' does not depend on any axioms
+'worker1_c193p2_same_superior_valid_proper_law_cause' does not depend on any axioms
+'worker1_c193p2_no_grave_and_no_same_proper_law_cause' does not depend on any axioms
+'worker1_c193p2_missing_applicable_proper_law' does not depend on any axioms
+'worker1_c193p2_endpoint_not_early_removal' does not depend on any axioms
+'worker1_c193p3_lawful_grant_same_authority_just_cause' does not depend on any axioms
+'worker1_c193p3_different_agents_can_exercise_same_authority' does not depend on any axioms
+'worker1_c193p3_no_same_authority_judgment_even_same_agent' does not depend on any axioms
+'worker1_c193p3_no_law_authorizing_grant' does not depend on any axioms
+'worker1_c193p3_other_office_just_cause_is_insufficient' does not depend on any axioms
+'worker1_c193p4_exact_written_notice_at_assessment' does not depend on any axioms
+'worker1_c193p4_exact_decree_and_intimation' does not depend on any axioms
+'worker1_c193p4_competent_legitimate_decree_without_notice_insufficient' does not depend on any axioms
+'worker1_c193p4_only_oral_notice_insufficient' does not depend on any axioms
+'worker1_c193p4_other_decree_intimation_cannot_be_recognized' does not depend on any axioms
+'worker1_c194p1_ground_in_identified_held_tenure_is_automatic' does not depend on any axioms
+'worker1_c194p1_ground_before_tenure_not_removal' does not depend on any axioms
+'worker1_c194p1_ground_after_assessment_not_removal_yet' does not depend on any axioms
+'worker1_c194p1_no_actual_same_tenure_holding_blocks_all_routes' does not depend on any axioms
+'worker1_c194p1_exact_tenure_link_to_c192' does not depend on any axioms
+'worker1_c194p1i1_actual_loss_route_during_tenure' does not depend on any axioms
+'worker1_c194p1i1_no_proved_loss_despite_absent_cleric_status' does not depend on any axioms
+'worker1_c194p1i1_other_person_loss_cannot_supply_same_person' does not depend on any axioms
+'worker1_c194p1i1_actual_loss_does_not_require_c194_declaration' does not depend on any axioms
+'worker1_c194p1i2_actual_public_faith_defection' does not depend on any axioms
+'worker1_c194p1i2_actual_public_communion_defection' does not depend on any axioms
+'worker1_c194p1i2_private_defection_not_ground' does not depend on any axioms
+'worker1_c194p1i2_publicity_and_defection_must_match_event' does not depend on any axioms
+'worker1_c194p1i3_civil_only_attempt_actual_cleric_and_tenure' does not depend on any axioms
+'worker1_c194p1i3_general_attempt_no_civil_mode_requirement' does not depend on any axioms
+'worker1_c194p1i3_not_cleric_at_attempt_cannot_trigger_route' does not depend on any axioms
+'worker1_c194p1i3_no_actual_attempt_event_cannot_trigger' does not depend on any axioms
+'worker1_c194p2_actual_declaration_of_same_removal_suffices_local_gate' does not depend on any axioms
+'worker1_c194p2_automatic_marriage_attempt_without_declaration_not_enforceable' does not depend on any axioms
+'worker1_c194p2_old_tenure_declaration_not_same_removal' does not depend on any axioms
+'worker1_c194p2_declaration_after_assessment_no_present_enforcement' does not depend on any axioms
+'worker1_c194p2_no_actual_declaration_event_cannot_establish' does not depend on any axioms
+'worker1_c194p2_declared_event_must_be_actual_same_ground' does not depend on any axioms
+'worker1_c195_actual_decree_support_duty_without_arrangement' does not depend on any axioms
+'worker1_c195_issued_decree_without_effect_no_duty' does not depend on any axioms
+'worker1_c195_no_written_intimation_at_effect_no_duty' does not depend on any axioms
+'worker1_c195_actually_otherwise_provided_blocks_default' does not depend on any axioms
+'worker1_c195_incomplete_other_support_survey_no_default' does not depend on any axioms
+'worker1_c195_same_authority_actual_suitable_plan' does not depend on any axioms
+'worker1_c195_other_authority_arrangement_not_fulfillment' does not depend on any axioms
+'worker1_c196p1_prospective_lawful_prerequisite_no_actual_instrument_required' does not depend on any axioms
+'worker1_c196p1_norm_without_proven_delict_insufficient' does not depend on any axioms
+'worker1_c196p1_other_office_penalty_not_exact_prerequisite' does not depend on any axioms
+'worker1_c196p1_no_authority_over_tenure_no_permission' does not depend on any axioms
+'worker1_c196p1_missing_applicable_procedure_no_permission' does not depend on any axioms
+'worker1_c196p2_actual_event_complete_rules_no_suspensive_challenge' does not depend on any axioms
+'worker1_c196p2_before_penal_sentence_no_legal_effect' does not depend on any axioms
+'worker1_c196p2_missing_governing_penal_effect_rule' does not depend on any axioms
+'worker1_c196p2_actual_suspensive_challenge_blocks_same_instrument_effect' does not depend on any axioms
+'worker1_c196p2_historical_event_at_query_endpoint' does not depend on any axioms
+'worker1_c196p2_historical_event_by_later_query' does not depend on any axioms
+'worker1_c196p2_actual_effect_must_be_same_loss_event' does not depend on any axioms
+'worker1_c197_applicable_versioned_civil_rule_with_no_exception' depends on axioms: [propext]
+'worker1_c197_visitation_right_not_categorically_blocked' depends on axioms: [propext]
+'worker1_c197_obligation_release_matches_not_acquisition' depends on axioms: [propext]
+'worker1_c197_invalid_nation_no_reception' depends on axioms: [propext]
+'worker1_c197_same_version_rule_conditions_not_automatic' depends on axioms: [propext]
+'worker1_c197_effect_specific_canonical_exception' depends on axioms: [propext]
+'worker1_c198_civil_requirements_and_good_faith_throughout' depends on axioms: [propext]
+'worker1_c198_bad_faith_at_exact_endpoint_blocks_ordinary' depends on axioms: [propext]
+'worker1_c198_bad_faith_at_exact_start_blocks_ordinary' depends on axioms: [propext]
+'worker1_c198_good_faith_without_actual_civil_requirements_not_validity_ground' depends on axioms: [propext]
+'worker1_c198_reserved_criminal_action_requires_exact_penal_conditions' does not depend on any axioms
+'worker1_c198_reserved_criminal_action_unfulfilled_not_prescribed' does not depend on any axioms
+'worker1_c199_alias_of_excluded_boundary_blocks_prescription' depends on axioms: [propext]
+'worker1_c199_unrelated_class_not_same_identified_object' does not depend on any axioms
+'worker1_c199_any_exclusion_blocks_actual_civil_prerequisites' depends on axioms: [propext]
+'worker1_c199_direct_object_identified' does not depend on any axioms
+'worker1_c199n1_natural_law_right_excluded' does not depend on any axioms
+'worker1_c199n1_positive_divine_law_obligation_excluded' does not depend on any axioms
+'worker1_c199n1_specialist_office_label_needs_right_classification' does not depend on any axioms
+'worker1_c199n1_divine_right_alias_same_legal_object' depends on axioms: [propext]
+'worker1_c199n2_sole_apostolic_route_excludes_same_right' does not depend on any axioms
+'worker1_c199n2_visitation_right_id_recognized_without_extra_alias' does not depend on any axioms
+'worker1_c199n2_actual_alternative_defeats_sole_privilege' does not depend on any axioms
+'worker1_c199n2_unknown_route_survey_no_sole_privilege' does not depend on any axioms
+'worker1_c199n2_no_legal_privilege_route_not_sole_privilege' does not depend on any axioms
+'worker1_c199n3_direct_spiritual_right_excluded' does not depend on any axioms
+'worker1_c199n3_direct_spiritual_obligation_excluded' does not depend on any axioms
+'worker1_c199n3_no_direct_faithful_spiritual_bearing_no_n3_class' does not depend on any axioms
+'worker1_c199n3_specialist_label_without_right_or_obligation' does not depend on any axioms
+'worker1_c199n4_certain_undoubted_ecclesiastical_boundary_excluded' does not depend on any axioms
+'worker1_c199n4_civil_boundary_not_ecclesiastical_class' does not depend on any axioms
+'worker1_c199n4_certain_but_doubted_boundary_not_n4_class' does not depend on any axioms
+'worker1_c199n4_other_boundary_segment_not_certainty_for_this_one' does not depend on any axioms
+'worker1_c199n5_offering_without_mass_obligation_excluded' does not depend on any axioms
+'worker1_c199n5_mass_obligation_without_offering_excluded' does not depend on any axioms
+'worker1_c199n5_generic_obligation_same_mass_obligation_excludes_civil_release' depends on axioms: [propext]
+'worker1_c199n5_unclassified_offering_not_automatically_obligation' depends on axioms: [propext]
+'worker1_c199n6_office_legal_sacred_order_exercise_requirements_exclude' does not depend on any axioms
+'worker1_c199n6_no_ecclesiastical_office_no_n6_class' does not depend on any axioms
+'worker1_c199n6_other_office_norm_not_requirement_here' does not depend on any axioms
+'worker1_c199n6_requirement_absent_applicable_norm_not_enough' does not depend on any axioms
+'worker1_c199n7_joint_visitation_both_consequences' does not depend on any axioms
+'worker1_c199n7_joint_visitation_ongoing_subjection_prevents_joint' does not depend on any axioms
+'worker1_c199n7_corresponding_visitation_exclusion_even_subjection_remains' does not depend on any axioms
+'worker1_c199n7_corresponding_visitation_transfer_not_total_loss' does not depend on any axioms
+'worker1_c199n7_joint_obedience_both_consequences' does not depend on any axioms
+'worker1_c199n7_joint_obedience_ongoing_visitor_prevents_joint' does not depend on any axioms
+'worker1_c199n7_corresponding_obedience_even_visitor_remains' does not depend on any axioms
+'worker1_c199n7_corresponding_obedience_still_subject_no_total_loss' does not depend on any axioms
+'worker1_c199n7_unknown_visitation_authority_scope_no_exclusion' does not depend on any axioms
+'worker1_c199n7_other_effect_not_same_prescription_case' depends on axioms: [propext]
+'worker1_c200_unselected_known_express_rule_blocks_default' does not depend on any axioms
+'worker1_c200_complete_survey_no_in_scope_exception' does not depend on any axioms
+'worker1_c200_express_but_not_applicable_is_not_exception' does not depend on any axioms
+'worker1_c200_incomplete_survey_no_default' does not depend on any axioms
+'worker1_c200_context_default_only_matching_scope' does not depend on any axioms
+'worker1_c200_context_express_rule_no_default' depends on axioms: [propext]
+'worker1_c200_default_scope_does_not_license_other_aspect' does not depend on any axioms
+'worker1_c201p1_continuous_uninterrupted_even_unaware_unable' does not depend on any axioms
+'worker1_c201p1_given_interval_start_and_finish_count' does not depend on any axioms
+'worker1_c201p1_express_contrary_no_default_count' does not depend on any axioms
+'worker1_c201p1_outside_interval_not_counted' does not depend on any axioms
+'worker1_c201p2_own_right_entitled_aware_able_counts' does not depend on any axioms
+'worker1_c201p2_aware_able_but_no_own_right_not_counted' does not depend on any axioms
+'worker1_c201p2_no_entitlement_to_useful_time_not_counted' does not depend on any axioms
+'worker1_c201p2_unaware_or_unable_either_blocks' does not depend on any axioms
+'worker1_c201p2_different_action_awareness_not_same' does not depend on any axioms
+'worker1_c202p1_default_midnight_and_24_hour_day' does not depend on any axioms
+'worker1_c202p1_express_alternate_start_default_duration' does not depend on any axioms
+'worker1_c202p1_day_without_default_duration_not_legal_default_day' does not depend on any axioms
+'worker1_c202p1_week_seven_days_with_default_scope' does not depend on any axioms
+'worker1_c202p1_month_30_days_and_default_day_conversion' does not depend on any axioms
+'worker1_c202p1_year_365_days_and_default_day_conversion' does not depend on any axioms
+'worker1_c202p1_calendar_specified_no_fixed_month_or_year' depends on axioms: [propext]
+'worker1_c202p1_unknown_calendar_survey_no_ordinary_noncalendar' does not depend on any axioms
+'worker1_c202p2_continuous_month_calendar_without_designation' does not depend on any axioms
+'worker1_c202p2_continuous_year_calendar_without_designation' does not depend on any axioms
+'worker1_c202p2_continuous_calendar_no_any_fixed_hours' does not depend on any axioms
+'worker1_c202p2_continuous_week_not_calendar_month_or_year' does not depend on any axioms
+'worker1_c202p2_no_default_rule_no_local_calendar_requirement' does not depend on any axioms
+'worker1_c203p1_actual_period_at_legal_day_start_counted' depends on axioms: [propext]
+'worker1_c203p1_later_start_default_not_counted' depends on axioms: [propext]
+'worker1_c203p1_express_inclusion_later_day' does not depend on any axioms
+'worker1_c203p1_express_exclusion_even_beginning_of_day' does not depend on any axioms
+'worker1_c203p1_raw_distinct_endpoint_count_increment' depends on axioms: [propext]
+'worker1_c203p1_raw_same_date_at_most_once' does not depend on any axioms
+'worker1_c203p2_default_final_day_included' does not depend on any axioms
+'worker1_c203p2_express_rule_can_include_or_exclude_final' does not depend on any axioms
+'worker1_c203p2_triggering_anchor_conditional' depends on axioms: [propext]
+'worker1_c203p2_first_counted_anchor_conditional' depends on axioms: [propext]
+'worker1_c203p2_excluded_trigger_means_distinct_anchor_dates' does not depend on any axioms
+'worker1_c203p2_counted_trigger_means_same_anchor_dates' depends on axioms: [propext]
+'worker1_c203p2_valid_calendar_endpoint_under_applicable_rules' does not depend on any axioms
+'worker1_c203p2_missing_corresponding_day_month_end' depends on axioms: [propext]
+'worker1_c203p2_paused_useful_span_no_direct_calendar_route' does not depend on any axioms
+'worker1_c203p2_invalid_calendar_endpoint_not_legal' does not depend on any axioms
+'worker1_c203p2_actual_express_endpoint_rejects_default' does not depend on any axioms
+'worker1_c204p1_baptismal_faithful_source_call' does not depend on any axioms
+'worker1_c204p1_communion_not_precondition_for_source_faithful' does not depend on any axioms
+'worker1_c204p1_mission_call_independent_of_actual_exercise' does not depend on any axioms
+'worker1_c204p1_all_three_source_participations' does not depend on any axioms
+'worker1_c204p2_same_church_and_successor_governance' does not depend on any axioms
+'worker1_c204p2_missing_successor_governance_blocks_description' does not depend on any axioms
+'worker1_c204p2_unrelated_successor_communion_not_same_governance' does not depend on any axioms
+'worker1_c204p2_subsistence_distinct_relation_not_identity' does not depend on any axioms
+'worker1_c205_same_person_church_time_three_bonds' does not depend on any axioms
+'worker1_c205_baptismal_faithful_no_profession_not_full' does not depend on any axioms
+'worker1_c205_other_church_sacramental_bond_insufficient' does not depend on any axioms
+'worker1_c205_no_governance_bond_no_full_communion' does not depend on any axioms
+'worker1_c205_no_visible_union_no_full_communion' does not depend on any axioms
+'worker1_c206p1_actual_recognized_desire_special_union' does not depend on any axioms
+'worker1_c206p1_relation_before_baptism' does not depend on any axioms
+'worker1_c206p1_desire_union_without_life_evidence' does not depend on any axioms
+'worker1_c206p1_no_explicit_desire_for_identified_church' does not depend on any axioms
+'worker1_c206p1_life_bond_same_person' does not depend on any axioms
+'worker1_c206p2_care_due_without_actual_invitation' does not depend on any axioms
+'worker1_c206p2_specific_prerogative_available' does not depend on any axioms
+'worker1_c206p2_generic_christian_prerogative_without_catechumen_norm' does not depend on any axioms
+'worker1_c206p2_missing_same_catechumen_grant_prevents_fulfillment' does not depend on any axioms
+'worker1_c206p2_complete_actual_care' does not depend on any axioms
+'worker1_c207p1_recognized_minister_is_cleric' does not depend on any axioms
+'worker1_c207p1_reviewed_nonminister_is_lay' does not depend on any axioms
+'worker1_c207p1_unknown_status_not_lay' does not depend on any axioms
+'worker1_c207p1_cannot_both' does not depend on any axioms
+'worker1_c207p2_recognized_profession_either_role' does not depend on any axioms
+'worker1_c207p2_unrecognized_bond_excluded' does not depend on any axioms
+'worker1_c207p2_cleric_retains_source_state_description' does not depend on any axioms
+'worker1_c208_distinct_functions_equal_dignity' does not depend on any axioms
+'worker1_c208_missing_cooperation_preserves_equality' does not depend on any axioms
+'worker1_c208_both_cooperate_according_to_own_function' does not depend on any axioms
+'worker1_c209p1_duty_of_faithful' does not depend on any axioms
+'worker1_c209p1_noncompliant_conduct_retains_duty' does not depend on any axioms
+'worker1_c209p1_actual_maintenance_and_conduct' does not depend on any axioms
+'worker1_c209p2_universal_owed_duty_without_diligence' does not depend on any axioms
+'worker1_c209p2_particular_duty_requires_legal_belonging' does not depend on any axioms
+'worker1_c209p2_particular_same_duty_fulfilled' does not depend on any axioms
+'worker1_c210_own_condition_duty' does not depend on any axioms
+'worker1_c210_missing_sanctification_effort_retains_duty' does not depend on any axioms
+'worker1_c210_effort_toward_all_three' does not depend on any axioms
+'worker1_c211_right_and_duty_attach' does not depend on any axioms
+'worker1_c211_no_work_still_right_and_duty' does not depend on any axioms
+'worker1_c211_actual_same_faithful_work' does not depend on any axioms
+'worker1_c211_future_only_event_not_actual_work' does not depend on any axioms
+'worker1_c212p1_teacher_or_ruler_applicable' does not depend on any axioms
+'worker1_c212p1_private_statement_no_source_duty' does not depend on any axioms
+'worker1_c212p1_duty_without_obedience' does not depend on any axioms
+'worker1_c212p2_permission_without_communication' does not depend on any axioms
+'worker1_c212p2_unrelated_recipient_not_licensed' does not depend on any axioms
+'worker1_c212p2_own_content_required' does not depend on any axioms
+'worker1_c212p3_qualified_opinion_right_without_required_expression' does not depend on any axioms
+'worker1_c212p3_required_audience_expression_duty_not_performance' does not depend on any axioms
+'worker1_c212p3_dignity_safeguard_required' does not depend on any axioms
+'worker1_c212p3_recipient_scope_required' does not depend on any axioms
+'worker1_c213_right_with_no_actual_assistance' does not depend on any axioms
+'worker1_c213_other_spiritual_goods_included' does not depend on any axioms
+'worker1_c213_unrelated_person_not_sacred_pastor_route' does not depend on any axioms
+'worker1_c214_approved_rite_right_without_exercise' does not depend on any axioms
+'worker1_c214_spiritual_life_right_separate_from_rite_approval' does not depend on any axioms
+'worker1_c214_discordant_form_excluded' does not depend on any axioms
+'worker1_c215_freedom_without_founding' does not depend on any axioms
+'worker1_c215_unrelated_aim_excluded' does not depend on any axioms
+'worker1_c215_meeting_without_foundation_event' does not depend on any axioms
+'worker1_c216_apostolic_right_without_actual_promotion' does not depend on any axioms
+'worker1_c216_same_undertaking_actual_consent' does not depend on any axioms
+'worker1_c216_later_consent_excluded' does not depend on any axioms
+'worker1_c216_actual_unauthorized_claim' does not depend on any axioms
+'worker1_c217_education_right_without_receipt' does not depend on any axioms
+'worker1_c217_qualified_instruction_three_aims' does not depend on any axioms
+'worker1_c217_missing_living_mystery_aim' does not depend on any axioms
+'worker1_c218_inquiry_freedom_without_expression_or_exercise' does not depend on any axioms
+'worker1_c218_prudent_expression_qualified' does not depend on any axioms
+'worker1_c218_imprudent_expression_excluded' does not depend on any axioms
+'worker1_c218_due_submission_required' does not depend on any axioms
+'worker1_c219_actual_coercion_violates_retained_right' does not depend on any axioms
+'worker1_c219_unknown_coercion_not_certified_absent' does not depend on any axioms
+'worker1_c219_surveyed_freedom_observed' does not depend on any axioms

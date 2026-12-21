@@ -504,6 +504,7 @@ inductive CalendarPeriod where
   | weeks : Nat → CalendarPeriod
   | months : Nat → CalendarPeriod
   | years : Nat → CalendarPeriod
+  deriving DecidableEq, Repr
 
 structure FinalEndpoint where
   date : CalendarDate
@@ -587,29 +588,63 @@ structure CalendarEndpointCase where
   sameDurationSubject : duration.source.subject = source.subject
   sameDurationPeriod : duration.source.interval = source.interval
   sameDurationUnit : duration.unit = period.unit
+  legalDuration : CalendarPeriod
+  legalDurationLaw : VersionId
+  applicableDurationRule : VersionId -> ComputationSubject -> Interval -> Prop
+  lawPrescribesDuration : VersionId -> ComputationSubject -> Interval -> CalendarPeriod -> Prop
   usefulCalendarSpanUninterrupted : Prop
   expressEndpoint : VersionId → ComputationSubject → Interval → FinalEndpoint → Prop
 
+def CalendarMonthOrYear (period : CalendarPeriod) : Prop :=
+  match period with
+  | .weeks _ => False
+  | .months _ | .years _ => True
+
+/-- The alternative readings concern month/year date correspondence.
+The week's count always starts with the first counted day. -/
 def CalendarAnchorDateByCanon203p2 (c : CalendarEndpointCase) : CalendarDate :=
-  match c.reading with
-  | .triggeringDate => c.triggerDate
-  | .firstCountedDate => c.firstCountedDate
+  match c.period with
+  | .weeks _ => c.firstCountedDate
+  | .months _ | .years _ =>
+    match c.reading with
+    | .triggeringDate => c.triggerDate
+    | .firstCountedDate => c.firstCountedDate
+
+def SpecifiedCalendarDurationByCanon203p2 (c : CalendarEndpointCase) : Prop :=
+  c.legalDuration = c.period ∧
+  c.applicableDurationRule c.legalDurationLaw c.source.subject c.source.interval ∧
+  c.lawPrescribesDuration c.legalDurationLaw c.source.subject c.source.interval c.legalDuration
 
 def CalendarPeriodAuthorizedByCanon203p2 (c : CalendarEndpointCase) : Prop :=
   c.period.positive ∧
   (c.duration.mode = .continuous ∨ c.usefulCalendarSpanUninterrupted) ∧
-  match c.period with
-  | .weeks _ => FixedUnitDaysByCanon202 c.duration 7
-  | .months _ | .years _ => CalendarReckoningByCanon202 c.duration
+  (match c.period with
+   | .weeks _ => FixedUnitDaysByCanon202 c.duration 7
+   | .months _ | .years _ => CalendarReckoningByCanon202 c.duration) ∧
+  SpecifiedCalendarDurationByCanon203p2 c
 
-/-- These default endpoint requirements apply only to a legally identified
-calendar period for which direct calendar advancement is justified. Raw
-calendar arithmetic remains available but does not certify a deadline. -/
-inductive Canon203p2FinalDay (c : CalendarEndpointCase) : FinalEndpoint → Prop where
-  | byCalendar : UsesDefaultComputation c.source →
-      CalendarPeriodAuthorizedByCanon203p2 c →
-      c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date →
+/-- Inclusive first and final counted days must total exactly seven per week.
+This arithmetic applies to a continuous or uninterrupted useful calendar span;
+it does not choose either disputed month/year correspondence reading. -/
+def WeeklyEndpointByCanon203p2 (c : CalendarEndpointCase) (n : Nat)
+    (date : CalendarDate) : Prop :=
+  c.calendar.ordinalDay date + 1 = c.calendar.ordinalDay c.firstCountedDate + 7 * n
+
+/-- Direct advancement requires the exact legally prescribed period, an
+applicable default endpoint rule, and a valid date in the supplied calendar. -/
+inductive Canon203p2FinalDay (c : CalendarEndpointCase) : FinalEndpoint -> Prop where
+  | byCalendar : UsesDefaultComputation c.source ->
+      CalendarPeriodAuthorizedByCanon203p2 c ->
+      CalendarMonthOrYear c.period ->
+      c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date ->
       Canon203p2FinalDay c (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period)
+  | byWeek (n : Nat) (date : CalendarDate) :
+      c.period = .weeks n ->
+      UsesDefaultComputation c.source ->
+      CalendarPeriodAuthorizedByCanon203p2 c ->
+      c.calendar.validDate date ->
+      WeeklyEndpointByCanon203p2 c n date ->
+      Canon203p2FinalDay c ⟨date, true⟩
 
 def ExpressFinalEndpointByCanon203p2 (c : CalendarEndpointCase)
     (provision : VersionId) (endpoint : FinalEndpoint) : Prop :=
@@ -620,15 +655,34 @@ def ExpressFinalEndpointByCanon203p2 (c : CalendarEndpointCase)
 
 theorem positive_week_period_ends_after_seven_times_n_days
     (c : CalendarEndpointCase) (n : Nat) (weeks : c.period = .weeks n)
-    (defaultRule : UsesDefaultComputation c.source)
+    (date : CalendarDate) (defaultRule : UsesDefaultComputation c.source)
     (authorized : CalendarPeriodAuthorizedByCanon203p2 c)
-    (valid : c.calendar.validDate (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date) :
-    Canon203p2FinalDay c (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period) ∧
-    c.calendar.ordinalDay (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date =
-      c.calendar.ordinalDay (CalendarAnchorDateByCanon203p2 c) + 7 * n := by
-  refine ⟨.byCalendar defaultRule authorized valid, ?_⟩
-  rw [weeks]
-  exact c.calendar.weeksAdvanceSevenDays _ n
+    (valid : c.calendar.validDate date) (counted : WeeklyEndpointByCanon203p2 c n date) :
+    Canon203p2FinalDay c ⟨date, true⟩ ∧
+    c.calendar.ordinalDay date + 1 = c.calendar.ordinalDay c.firstCountedDate + 7 * n :=
+  ⟨.byWeek n date weeks defaultRule authorized valid counted, counted⟩
+
+theorem week_endpoint_counts_exactly_seven_days_per_week
+    (c : CalendarEndpointCase) (n : Nat) (weeks : c.period = .weeks n)
+    (endpoint : FinalEndpoint) (h : Canon203p2FinalDay c endpoint) :
+    WeeklyEndpointByCanon203p2 c n endpoint.date := by
+  cases h with
+  | byCalendar _ _ calendar _ =>
+      rw [weeks] at calendar
+      exact False.elim calendar
+  | byWeek actualN date actualWeeks _ _ _ counted =>
+      have equalN := CalendarPeriod.weeks.inj (weeks.symm.trans actualWeeks)
+      subst actualN
+      exact counted
+
+theorem mismatched_prescribed_duration_blocks_calendar_endpoint
+    (c : CalendarEndpointCase) (endpoint : FinalEndpoint)
+    (mismatch : Not (c.legalDuration = c.period)) :
+    Not (Canon203p2FinalDay c endpoint) := by
+  intro h
+  cases h with
+  | byCalendar _ authorization _ _ => exact mismatch authorization.2.2.2.1
+  | byWeek _ _ _ _ authorization _ _ => exact mismatch authorization.2.2.2.1
 
 theorem positive_month_period_ends_in_corresponding_month
     (c : CalendarEndpointCase) (n : Nat) (months : c.period = .months n)
@@ -639,7 +693,7 @@ theorem positive_month_period_ends_in_corresponding_month
     c.calendar.monthSerial (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date.year
       (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date.month =
       c.calendar.monthSerial (CalendarAnchorDateByCanon203p2 c).year (CalendarAnchorDateByCanon203p2 c).month + n := by
-  refine ⟨.byCalendar defaultRule authorized valid, ?_⟩
+  refine ⟨.byCalendar defaultRule authorized (by simp [CalendarMonthOrYear, months]) valid, ?_⟩
   rw [months]
   exact c.calendar.monthsAdvanceSerial _ n
 
@@ -653,23 +707,28 @@ theorem positive_year_period_ends_in_corresponding_year_and_month
       (CalendarAnchorDateByCanon203p2 c).year + n ∧
     (defaultFinalEndpoint c.calendar.model (CalendarAnchorDateByCanon203p2 c) c.period).date.month =
       (CalendarAnchorDateByCanon203p2 c).month := by
-  refine ⟨.byCalendar defaultRule authorized valid, ?_, ?_⟩
+  refine ⟨.byCalendar defaultRule authorized (by simp [CalendarMonthOrYear, years]) valid, ?_, ?_⟩
   · rw [years]; exact c.calendar.yearsAdvanceNumber _ n
   · rw [years]; exact c.calendar.yearsRetainMonth _ n
 
 theorem every_canon203p2_endpoint_finishes_with_its_final_day
     (c : CalendarEndpointCase) (endpoint : FinalEndpoint)
     (valid : Canon203p2FinalDay c endpoint) : endpoint.endsWithDay = true := by
-  cases valid
-  cases c.period <;> rfl
+  cases valid with
+  | byCalendar _ _ _ _ => cases c.period <;> rfl
+  | byWeek _ _ _ _ _ _ _ => rfl
 
 theorem zero_length_calendar_period_is_not_canon203p2_period
     (c : CalendarEndpointCase) (endpoint : FinalEndpoint)
     (zero : c.period = .weeks 0) :
-    ¬ Canon203p2FinalDay c endpoint := by
+    Not (Canon203p2FinalDay c endpoint) := by
   intro valid
   cases valid with
-  | byCalendar _ authorized _ =>
+  | byCalendar _ authorized _ _ =>
+      have positive := authorized.1
+      rw [zero] at positive
+      exact (Nat.not_lt_zero 0) positive
+  | byWeek _ _ _ _ authorized _ _ =>
       have positive := authorized.1
       rw [zero] at positive
       exact (Nat.not_lt_zero 0) positive
@@ -677,10 +736,11 @@ theorem zero_length_calendar_period_is_not_canon203p2_period
 theorem contrary_endpoint_has_no_default_canon203p2_route
     (c : CalendarEndpointCase) (other endpoint : FinalEndpoint) provision
     (express : ExpressFinalEndpointByCanon203p2 c provision other) :
-    ¬ Canon203p2FinalDay c endpoint := by
+    Not (Canon203p2FinalDay c endpoint) := by
   intro valid
   cases valid with
-  | byCalendar defaultRule _ _ => exact defaultRule.2 ⟨provision, express.1⟩
+  | byCalendar defaultRule _ _ _ => exact defaultRule.2 ⟨provision, express.1⟩
+  | byWeek _ _ _ defaultRule _ _ _ => exact defaultRule.2 ⟨provision, express.1⟩
 
 theorem missing_day_uses_month_end (original last : Nat) (h : last < original) :
     correspondingOrLast original last = last := by

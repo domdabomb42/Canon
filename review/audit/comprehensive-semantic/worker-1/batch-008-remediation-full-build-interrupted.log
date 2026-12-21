@@ -1,0 +1,9 @@
+Batch008 remediation verification incident, worker 1 private worktree
+An attempted targeted Lake command used nested PowerShell arrays and threw ArgumentOutOfRangeException from Substring(7). It inadvertently invoked a full Lake build without target arguments. The result was stopped in private session 17330 after transient toolchain file reads. This log records the captured failure lines, not a complete build transcript.
+[1922/1986] ClericalIncardination
+error: CanonLaw/Stage4/ClericalIncardination.lean:1:0: failed to read file 'c:\Users\jklus\.elan\toolchains\leanprover--lean4---v4.35.0\lib\lean\Init\Data\Vector\Extract.olean.private'
+[1923/1986] OfficeCompatibilityAndVacancy
+error: CanonLaw/Stage4/OfficeCompatibilityAndVacancy.lean:1:0: failed to read file 'c:\Users\jklus\.elan\toolchains\leanprover--lean4---v4.35.0\lib\lean\Init\Data\Iterators\Lemmas\Combinators\Monadic\FlatMap.olean.private'
+[1924/1986] PenalLaw
+error: CanonLaw/Stage4/PenalLaw.lean:1:0: failed to read file 'c:\Users\jklus\.elan\toolchains\leanprover--lean4---v4.35.0\lib\lean\Init\Data\Vector\Extract.olean.private'
+Session exited 1 after interruption. No cache was deleted. The coordinator requested scoped proof inspection only; private full build is not certified by this remediation.

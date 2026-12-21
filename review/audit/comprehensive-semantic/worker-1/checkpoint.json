@@ -88,6 +88,16 @@
     "regression_proofs_authored": 233,
     "report": "batch-008-report.md",
     "evidence_manifest": "batch-008-evidence-manifest.json",
-    "status": "awaiting_coordinator_full_build_proof_and_source_integration_verification"
+    "status": "worker_scoped_supplemental_gates_passed_awaiting_coordinator_full_build_and_integration",
+    "supplemental_remediation": {
+      "primary_credit": 0,
+      "reverified_existing_regression_proofs": 233,
+      "supplemental_regression_proofs": 11,
+      "direct_mapping_names_checked": 424,
+      "scoped_declarations_inspected": 527,
+      "source_regression_tests_passed": 9,
+      "report": "batch-008-remediation-report.md",
+      "evidence_manifest": "batch-008-remediation-evidence-manifest.json"
+    }
   }
 }
