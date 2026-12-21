@@ -1,0 +1,26 @@
+{
+  "id": "WEB-823-P1",
+  "canon": "823",
+  "provision": "p1",
+  "language": "latin",
+  "observed": "Ut veritatum fidei morumque integritas servetur, officum et ius est Ecclesiae pastoribus invigilandi, ne scriptis aut usu instrumentorum communicationis socialis christifidelium fidei aut moribus detrimentum afferatur; item exigendi, ut quae fidem moresve tangant a christifidelibus edenda suo iudicio subiciantur; necnon reprobandi scripta quae rectae fidei aut bonis moribus noceant.",
+  "editorial_reading": "Ut veritatum fidei morumque integritas servetur, officium et ius est Ecclesiae pastoribus invigilandi, ne scriptis aut usu instrumentorum communicationis socialis christifidelium fidei aut moribus detrimentum afferatur; item exigendi, ut quae scripta fidem moresve tangant a christifidelibus edenda suo iudicio subiciantur; necnon reprobandi scripta quae rectae fidei aut bonis moribus noceant.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p149",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+  "controlling_witness_latin_text": "Ut veritatum fidei morumque integritas servetur, officium et ius est Ecclesiae pastoribus invigilandi, ne scriptis aut usu instrumentorum communicationis socialis christifidelium fidei aut moribus detrimentum afferatur; item exigendi, ut quae scripta fidem moresve tangant a christifidelibus edenda suo iudicio subiciantur; necnon reprobandi scripta quae rectae fidei aut bonis moribus noceant.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 179,
+    "page_text_sha256": "e301afad7340380160f04f95a22cb885d9ab8294592fb8dcac80db2e40e1f7cb",
+    "start": 666,
+    "end": 1060,
+    "clause_text_sha256": "210431f2ac5a9fc36e37a1c653617e9c080ff7647893fe528c5b5c547490395d"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Original AAS officium and quae scripta fidem; electronic archive officum and omission of scripta. English duty and right, writings to be published corroborate. The latter restores the review-demand object as writings. Individual applicability unapproved."
+}

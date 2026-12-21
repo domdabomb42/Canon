@@ -1,0 +1,16 @@
+{
+  "proposed_effect_id": "praedicate_evangelium_2022_art124_c745_competence",
+  "anchor_stable_id": "CIC:745:main@archive-be259afe3e25",
+  "evidence_file": "c745-praedicate-evangelium-art124-evidence.json",
+  "evidence_sha256": "0d0629b94f497956eb6b8e9fa46b26965a9e89cda6c49e70fe243b141fe227ac",
+  "proposed_stage4_declarations": [
+    "SocietyReservedExtensionCompetenceByPraedicateEvangeliumArticle124",
+    "canon745_article124_competence_for_qualified_reserved_extension"
+  ],
+  "already_modeled_conditional_declarations": [
+    "SocietyReservedExtensionConditionalRule",
+    "society_reserved_extension_requires_qualified_primary_authority"
+  ],
+  "primary_credit": false,
+  "individual_applicability_certified": false
+}

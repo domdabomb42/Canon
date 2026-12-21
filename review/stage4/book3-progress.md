@@ -20,8 +20,8 @@ Each batch received a targeted Lean build. The c.826 §1 cross-reference is an e
 - Total versioned clause witnesses: 156.
 - Mathematical coverage relative to the identified witness text: 156/156 (100.0%).
 - Partial mathematical witnesses: 0.
-- Stage 4 module theorem declarations: 243.
-- Distinct mapped theorem declarations: 225.
+- Stage 4 module theorem declarations: 271.
+- Distinct mapped theorem declarations: 254.
 
 The coverage figure counts only witnesses mapped to a typed model and at least one elaborated theorem declaration. It does not count legal or source certification.
 
@@ -30,7 +30,7 @@ The coverage figure counts only witnesses mapped to a typed model and at least o
 Each archive clause span is located uniquely in pinned local source bytes; source and clause text hashes are recorded. Registered c.750 amendment slices and reconstructed Latin/English texts are hash checked. `snapshot_verified` remains false because the source lock records cached bytes with original download times unknown.
 
 - Full `lake build`: passed.
-- Proof-dependency audit: passed (20959 declarations, 9799 theorems, 0 violations).
+- Proof-dependency audit: passed (21330 declarations, 9850 theorems, 0 violations).
 - Full regression results are recorded in `review/stage4/final-completion-progress.md`.
 
 ## Open certification work

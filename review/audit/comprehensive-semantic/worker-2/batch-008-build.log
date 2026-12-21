@@ -1,0 +1,65 @@
+✔ [12/14] Built CanonLaw.Stage4.TeachingAuthority (5.9s)
+✔ [13/18] Built CanonLaw.Stage4.EducationAndPublication (5.1s)
+✔ [116/120] Built CanonLaw.Stage4.SacramentalFoundations (4.7s)
+✔ [117/121] Built CanonLaw.Stage4.BaptismAndConfirmation (4.8s)
+✔ [118/121] Built CanonLaw.Stage4.SecularInstitutesAndSocieties (5.9s)
+✔ [119/122] Built CanonLaw.Stage4.Eucharist (5.2s)
+✔ [120/122] Built CanonLaw.Stage4.PenanceAndAnointing (4.7s)
+✔ [122/126] Built CanonLaw.Stage4.HolyOrders (4.6s)
+✔ [124/126] Built CanonLaw.Stage4.WorshipAndSacredPlaces (4.0s)
+⚠ [126/126] Built CanonLaw.Stage4.BookIVSubstantive (6.7s)
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:104:5: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:501:5: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:951:5: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:952:5: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:3174:5: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:4375:5: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:4423:5: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:5332:5: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CanonLaw/Stage4/BookIVSubstantive.lean:5333:5: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (126 jobs).

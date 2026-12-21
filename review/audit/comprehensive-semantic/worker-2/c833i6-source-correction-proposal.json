@@ -1,0 +1,26 @@
+{
+  "id": "WEB-833-MAINI6",
+  "canon": "833",
+  "provision": "maini6",
+  "language": "latin",
+  "observed": "coram loci Ordinario eiusve delegato, parochi, rector, magistri theologiae et phiosophiae in seminariis, initio suscepti muneris; promovendi ad ordinem diaconatus;",
+  "editorial_reading": "coram loci Ordinario eiusve delegato, parochi, rector, magistri theologiae et philosophiae in seminariis, initio suscepti muneris ; promovendi ad ordinem diaconatus;",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p151",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+  "controlling_witness_latin_text": "coram loci Ordinario eiusve delegato, parochi, rector, magistri theologiae et philosophiae in seminariis, initio suscepti muneris ; promovendi ad ordinem diaconatus;",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 181,
+    "page_text_sha256": "ba60c25b52d8fb7ab7fa4c3207a2d16d7052fe01108fd830d46dcabf9a22289d",
+    "start": 1628,
+    "end": 1793,
+    "clause_text_sha256": "fefd83bf882f189e1a76371d09e12e1a4ced6de06e2dc9182a241c969ff4679f"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "AAS philosophiae vs electronic phiosophiae. EN teachers of philosophy corroborates; no semantic dispute. Printed spaces before punctuation preserved. Individual applicability unapproved."
+}

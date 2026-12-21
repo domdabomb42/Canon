@@ -1,0 +1,65 @@
+{
+  "proposed_effect_id": "authentic_interpretation_830p3_1987",
+  "anchor_stable_id": "CIC:830:p3@archive-9184880a33a2",
+  "effect_kind": "authentic_interpretation",
+  "textual_replacement": false,
+  "source_witnesses": [
+    {
+      "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can830-par3.html",
+      "cache_path": "data/raw/instruments/authentic_interpretation_830p3_1987_la.html",
+      "source_sha256": "e5ca55e919b455947f7638fa457f6109a2625de2a37b4f7b95875d58eac7232e",
+      "coordinates": {
+        "coordinate": "normalized_page_text",
+        "page_text_sha256": "9f10d983a98dcb1e8c85e0b8e16d206bee502a05307da86fac03fb79541172ac",
+        "start": 314,
+        "end": 890,
+        "slice_text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando propositis in plenario coetu die 29 aprilis 1987 dubiis, quae sequuntur, respondendum esse censuerunt ut infra: II D. Utrum licentia, de qua in can. 830, § 3, imprimendo sit in libris typis editis, indicatis nomine concedentis, die et loco concessionis ». R. Affirmative. Summus Pontifex Ioannes Paulus II in Audientia die 20 iunii 1987 infrascripto impertita, de supradicta decisione certior factus, eam publicari iussit . Rosalius Iosephus Card. Castillo Lara Praeses Iulianus Herranz a Secretis",
+        "slice_sha256": "31c162472aab2a018e209b2012ffe93106dbf4ea1020580e7ce13ddd165ecf22"
+      }
+    },
+    {
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "cache_path": "data/raw/instruments/aas_79_1987.pdf",
+      "source_sha256": "d5339d1b303917be678ad65bf44d738cb625d9a03bfaa5973b44e25dd9c3dc4d",
+      "coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_index": 1248,
+        "printed_page": 1249,
+        "normalization": "PyMuPDF get_text() then whitespace collapse",
+        "page_text_sha256": "cc347ac910a5afe9bd103a6327c543b3395bbb1162781f167ef283dfbb4043e7",
+        "slices": [
+          {
+            "start": 141,
+            "end": 332,
+            "slice_text": "Patres Pontificiae Commissionis Codici Iuris Canonici Authentice Interpretando propositis in plenario coetu die 29 aprilis 1987 dubiis, quae sequuntur, respondendum esse censuerunt ut infra :",
+            "slice_sha256": "a568d4055703becffd76d85ba5f7d801af796d6c52f1213d79c10f48a12dc70f"
+          },
+          {
+            "start": 534,
+            "end": 695,
+            "slice_text": "I I D. « Utrum licentia, de qua in can. 830 § 3, imprimenda sit in libris typis editis, indicatis nomine concedentis, die et loco concessionis ». R. Affirmative.",
+            "slice_sha256": "c0cb2766302568177ab70107cb7d9b5b3e3e90a2c913552b139ab27b573deccb"
+          },
+          {
+            "start": 946,
+            "end": 1187,
+            "slice_text": "Summus Pontifex Ioannes Paulus II in Audientia die 20 iunii 1987 infrascripto impertita, de supradicta decisione certior factus, eam pubblicari iussit. ROSALIUS IOSEPHUS Card. CASTILLO LARA, Praeses 81 - A. A. S. Iulianus Herranz, a Secretis",
+            "slice_sha256": "69c31a8bd4fe45e90391b9abc265a7762784c3534a036f0af056243ea88d2a4a"
+          }
+        ]
+      },
+      "publication_context": {
+        "issue_pdf_index": 1136,
+        "date_as_issue_header": "1987-09-03",
+        "issue_page_sha256": "62561ae54c8b4973251f3cc7afb79c6ed08b8d86f38b5afeed60c77c305614df"
+      },
+      "rendered_visual": "aas-79-interpretation-page.png"
+    }
+  ],
+  "summary": "Affirmative response: permission in c830 p3 must be printed in published books with grantor name, day and place. AAS rendered imprimenda vs Dicastery HTML imprimendo typographical discrepancy; exact AAS controlling witness establishes affirmative effect.",
+  "proposed_stage4_declarations": [
+    "PrintedBookPermissionBy1987Interpretation",
+    "canon830p3_printed_books_show_permission_grantor_day_and_place"
+  ],
+  "review_limits": "AAS issue dated 3 September 1987, audience 20 June and plenary 29 April. Cite named source-specific interpretation without current-law or individual effect-date certification. CDF instruction 1992 art12(4) corroborates printing requirement; AAS exact imprimenda controls over later HTML typo imprimendo."
+}

@@ -1,0 +1,23 @@
+{
+  "canon": 822,
+  "clause": "p3",
+  "original_page_index": 179,
+  "original_page_sha256": "e301afad7340380160f04f95a22cb885d9ab8294592fb8dcac80db2e40e1f7cb",
+  "original_span": [
+    397,
+    649
+  ],
+  "original_text": "Omnes christifideles, ii praesertim qui quoquo modo in eorundem instrumentorum ordinatione aut usu partem habent, solliciti sint operam adiutricem actioni pastorali praestare, ita ut Ecclesia eti.?.m iisdem instrumentis munus suum efficaciter exerceat.",
+  "original_sha256": "a475357206f0c6afb92214b268bfeba758a5352c7bbf142c6fa4f03bbfce838b",
+  "erratum_page_index": 353,
+  "erratum_raw_sorted_span": [
+    1709,
+    1758
+  ],
+  "erratum_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+  "erratum_text": " »    822, § 3       »     etiam his instrumentis",
+  "erratum_sha256": "72bce8dde902e7e662545af95a2f543916bc7dc4764dc844a7da687575e70d8d",
+  "composed": "Omnes christifideles, ii praesertim qui quoquo modo in eorundem instrumentorum ordinatione aut usu partem habent, solliciti sint operam adiutricem actioni pastorali praestare, ita ut Ecclesia etiam his instrumentis munus suum efficaciter exerceat.",
+  "composed_sha256": "2f0cce8b8e4aec19a029d815a83aceee5b82b0bd159f5f85f9da229b708abcc0",
+  "composition_note": "Official erratum etiam his instrumentis replaces prior OCR reading eti.?.m iisdem instrumentis. Archive agrees exactly."
+}

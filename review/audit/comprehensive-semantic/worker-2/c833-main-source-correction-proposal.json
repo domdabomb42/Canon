@@ -1,0 +1,26 @@
+{
+  "id": "WEB-833-MAIN",
+  "canon": "833",
+  "provision": "main",
+  "language": "latin",
+  "observed": "Obligatione emittendi personaliter professionem fidei, secundum formulam a Sede Apostolica probatam, tenetur:",
+  "editorial_reading": "Obligatione emittendi personaliter professionem fidei, secundum formulam a Sede Apostolica probatam, tenentur :",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p151",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+  "controlling_witness_latin_text": "Obligatione emittendi personaliter professionem fidei, secundum formulam a Sede Apostolica probatam, tenentur :",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 181,
+    "page_text_sha256": "ba60c25b52d8fb7ab7fa4c3207a2d16d7052fe01108fd830d46dcabf9a22289d",
+    "start": 933,
+    "end": 1044,
+    "clause_text_sha256": "bb0734558f6b03b02bda73a2e1e883ce444e2835dab10948ec4772780bad853f"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "AAS plural tenentur (listed persons are bound), archive singular tenetur; punctuation spacing colon also differs. EN plural aligned; no change in operative sense. Individual applicability unapproved."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "praedicate_evangelium_2022_art124_c745_competence",
+  "source_url": "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/20220319-costituzione-ap-praedicate-evangelium.pdf",
+  "coordinator_locked_path": "review/audit/comprehensive-semantic/authoritative-sources/praedicate-evangelium-2022-en.pdf",
+  "source_sha256": "b0a97f9375b1400780e7e140e9a4a9413e28fa9435abdf171b5c3170a6734874",
+  "coordinate": "PyMuPDF_get_text_whitespace_collapse",
+  "page_zero_based": 40,
+  "printed_page": 41,
+  "page_sha256": "70526bab3abfb6be06464c0344e1dca0c2368769f7dbbc631f0472427b79979f",
+  "article_span": [
+    403,
+    1481
+  ],
+  "article_text": "Art. 124 §1. In accordance with canonical norms, the Dicastery deals with matters belonging to the competence of the Apostolic See regarding the life and activity of the Institutes of Consecrated Life and Societies of Apostolic Life, particularly with regard to: 1. the approval of Constitutions and their amendments; 2. ordinary government and discipline of members; 3. the incorporation and formation of members, including through specific norms and directives; 4. temporal goods and their administration; 5. the apostolate; 6. extraordinary measures of governance. §2. The following also belong to the competence of the Dicastery, according to the norm of law: 1. the transfer of a member to another approved form of consecrated life; 2. the extension of absence and exclaustration beyond the term granted by the supreme Moderators; 3. the indult for members in perpetual vows to depart from Institutes of Consecrated Life or Societies of Apostolic Life of Pontifical right; 4. imposed exclaustration; 5. the examination of appeals against the decree of dismissal of members.",
+  "article_sha256": "2164968a277d009ef52ad4c0bd6587ac53272bd3e8bec11c4192be4b7bcca6e9",
+  "relevant_span": [
+    1141,
+    1481
+  ],
+  "relevant_text": "2. the extension of absence and exclaustration beyond the term granted by the supreme Moderators; 3. the indult for members in perpetual vows to depart from Institutes of Consecrated Life or Societies of Apostolic Life of Pontifical right; 4. imposed exclaustration; 5. the examination of appeals against the decree of dismissal of members.",
+  "relevant_sha256": "0201bf617811f59d731d8feb2ab69f885c87361ce7424633ca87060b933ab508",
+  "review_limit": "Scope includes ICL and SAL; ?2 according to norm of law, competence for extension of absence/exclaustration beyond term granted by supreme Moderators. c745 qualifying legitimate society absence, proposed extension beyond granted term, actual approval distinct. Original published 2025 private reply not verified; no case-specific eligibility, current law, effect or grant inferred. Section signs OCR replacement confirmed coordinator raster."
+}

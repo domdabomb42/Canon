@@ -220,48 +220,48 @@ DECLARATIONS = {
     (813, "main"): ["StudentPastoralCare", "ecclesial_student_pastoral_care_is_explicitly_modeled", "canon813_catholic_centers_in_all_universities_assist_youth_especially_spiritually"],
     (814, "main"): ["OtherHigherInstituteUniversityPrescriptsByCanon814", "canon814_each_university_prescript_applies_by_equal_reason_to_other_higher_institutes"],
     (815, "main"): ["EcclesiasticalUniversityPurpose", "ecclesiastical_higher_institute_has_both_named_purposes"],
-    (816, "p1"): ["EcclesiasticalUniversityValidlyErected", "unerected_institution_cannot_satisfy_ecclesiastical_university_model"],
+    (816, "p1"): ["EcclesiasticalInstitutionConstitutionSourceGate", "EcclesiasticalInstitutionConstitutionByCanon816p1", "canon816p1_constituted_ecclesiastical_university_or_faculty_requires_see_erection_or_approval", "canon816p1_superior_direction_belongs_to_apostolic_see"],
     (816, "p2"): ["EcclesiasticalUniversityFormationPlan", "ecclesiastical_university_statutes_and_program_need_see_approval"],
     (817, "main"): ["EcclesiasticalDegreeAuthority", "ecclesiastical_degrees_need_see_authority"],
     (818, "main"): ["EcclesiasticalUniversityObservesCatholicNorms", "ecclesiastical_university_observes_catholic_university_rules"],
     (819, "main"): ["HigherStudyCandidateByCanon819", "HigherStudyDutyByCanon819",
         "canon819_required_study_is_conditioned_on_church_good_and_listed_qualities"],
-    (820, "main"): ["AcademicCooperationNorm", "interuniversity_norm_includes_exchange_and_common_research"],
-    (821, "main"): ["HigherInstituteProvisionWhenFeasible", "higher_institute_provision_is_conditioned_by_feasibility"],
-    (822, "p1"): ["PastoralUseOfCommunications", "pastoral_media_ministry_includes_faithful_cooperation"],
-    (822, "p2"): ["MediaUserResponsibility", "media_user_duty_is_conditional_on_faithful_user_status"],
-    (822, "p3"): ["MediaUserResponsibility", "media_user_duty_is_conditional_on_faithful_user_status"],
-    (823, "p1"): ["EcclesialMediaOversight", "PastoralUseOfCommunications", "threatened_faith_or_morals_requires_pastoral_oversight"],
-    (823, "p2"): ["EcclesialMediaOversight", "threatened_faith_or_morals_requires_pastoral_oversight"],
-    (824, "p1"): ["OrdinaryPublicationLicense", "ordinary_controls_required_book_license"],
+    (820, "main"): ["AcademicCooperationNorm", "canon820_mutual_assistance_of_faculties_as_subject_permits", "canon820_mutual_interinstitution_cooperation_advances_sciences_through_named_means"],
+    (821, "main"): ["HigherInstituteProvisionWhenFeasible", "higher_institute_provision_is_conditioned_by_feasibility", "canon821_religious_sciences_institutes_teach_theology_and_christian_culture"],
+    (822, "p1"): ["PastoralUseOfCommunications", "canon822p1_pastor_endeavors_to_use_communication_under_church_right"],
+    (822, "p2"): ["PastoralMediaTeachingByCanon822p2", "canon822p2_pastors_teach_faithful_cooperation_for_human_and_christian_spirit"],
+    (822, "p3"): ["FaithfulPastoralMediaSupportByCanon822p3", "canon822p3_all_faithful_assist_pastoral_action_with_media_involved_priority"],
+    (823, "p1"): ["EcclesialMediaOversight", "canon823p1_pastors_have_right_and_duty_of_ongoing_watchfulness", "canon823p1_faithful_writings_for_publication_touching_faith_or_morals_submission", "canon823p1_harmful_writings_condemnation_right_and_duty"],
+    (823, "p2"): ["Canon823p2AssignedScope", "EcclesialMediaOversightJurisdictionByCanon823p2", "canon823p2_each_entrusted_or_universal_authority_has_canon823p1_rights_and_duties"],
+    (824, "p1"): ["DefaultOrdinaryEligibleByCanon824p1", "OrdinaryPublicationLicense", "ordinary_controls_required_book_license"],
     (824, "p2"): ["PublicWritingScope", "public_writings_are_within_publication_rules"],
-    (825, "p1"): ["ScripturePublicationGate", "scripture_republication_requires_one_named_approval", "ScriptureTranslationSameAuthorityByCanon825p1", "canon825p1_translation_uses_same_approving_authority_and_annotations"],
-    (825, "p2"): ["CatholicFaithfulScriptureTranslationByCanon825p2", "canon825p2_translation_has_collaboration_annotations_and_conference_permission"],
-    (826, "p2"): ["LiturgicalReeditionGate", "new_liturgical_edition_needs_both_approval_levels"],
+    (825, "p1"): ["ScripturePublicationGate", "scripture_publication_requires_one_named_approval", "ScriptureTranslationSameAuthorityByCanon825p1", "canon825p1_translation_uses_same_approving_authority_and_annotations"],
+    (825, "p2"): ["CatholicFaithfulScriptureTranslationByCanon825p2", "canon825p2_translation_has_collaboration_annotations_and_conference_permission", "canon825p2_grants_annotated_collaborative_translation_route"],
+    (826, "p2"): ["LiturgicalReeditionGate", "canon826p2_reprint_requires_attested_agreement_with_approved_edition"],
     (826, "p1"): ["Canon826p1Compliance", "liturgical_book_matter_observes_applicable_canon838_prescription"],
     (826, "p3"): ["PrayerBookPublicationGate", "prayer_book_publication_requires_local_ordinary_license"],
-    (827, "p1"): ["CatecheticalPublicUseGate", "catechetical_publication_requires_ecclesiastical_approval"],
+    (827, "p1"): ["CatecheticalPublicUseGate", "catechetical_publication_requires_ecclesiastical_approval", "canon827p1_archive_conference_catechism_preserves_prior_see_approval", "canon827p1_revised_conference_catechism_preserves_prior_see_confirmation"],
     (827, "p2"): ["ReligiousTextbookUseGate", "religious_textbook_use_requires_competent_ecclesiastical_approval"],
     (827, "p3"): ["OrdinaryJudgmentRecommendationByCanon827p3", "nontext_religious_or_moral_writings_are_recommended_for_ordinary_judgment"],
     (827, "p4"): ["ReligiousWorkInChurchGateFromFacts", "ReligiousWorkInChurchGate",
         "canon827p4_religion_or_moral_publication_in_church_needs_approval"],
-    (828, "main"): ["EcclesiasticalActsCollectionReprint", "unpermitted_acts_collection_reprint_fails_gate"],
-    (829, "main"): ["NewEditionSeparatePermission", "prior_edition_license_does_not_cover_new_edition"],
-    (830, "p1"): ["CensorAppointmentRoute", "censor_route_requires_ordinary_commission_or_approval"],
-    (830, "p2"): ["ReviewToLicenseRoute", "negative_censor_report_does_not_satisfy_review_to_license"],
-    (830, "p3"): ["WrittenCensorReview", "review_requires_written_impartial_censor_judgment"],
+    (828, "main"): ["EcclesiasticalActsCollectionReprint", "unpermitted_acts_collection_reprint_fails_gate", "canon828_reprint_observes_every_condition_prescribed_by_issuer"],
+    (829, "main"): ["NewEditionSeparatePermission", "prior_edition_license_does_not_cover_new_edition", "canon829_original_approval_or_permission_valid_for_original_text"],
+    (830, "p1"): ["CensorAppointmentRoute", "canon830p1_ordinary_retains_right_to_entrust_approved_person", "canon830p1_conference_has_faculties_to_list_or_establish_commission", "canon830p1_listed_censors_have_qualifications_and_availability", "canon830p1_local_ordinary_may_consult_established_commission"],
+    (830, "p2"): ["CensorReviewStandardsByCanon830p2", "canon830p2_censor_judges_impartially_according_to_magisterial_doctrine"],
+    (830, "p3"): ["WrittenCensorReview", "canon830p3_censor_bound_to_give_written_opinion", "canon830p3_favorable_opinion_and_prudent_judgment_prescribe_grant", "canon830p3_granted_license_expresses_name_time_and_place", "canon830p3_denial_requires_reasons_communicated_to_author"],
     (831, "p1"): ["FaithfulHostilePeriodicalRestriction", "HostilePeriodicalWritingGate", "faithful_writer_needs_just_reason_for_hostile_periodical", "cleric_periodical_permission_is_not_replaced_by_just_reason"],
-    (831, "p2"): ["BroadcastDoctrinalParticipation", "broadcast_doctrinal_participation_requires_conference_norm"],
+    (831, "p2"): ["BroadcastDoctrinalParticipation", "broadcast_doctrinal_participation_requires_conference_norm", "canon831p2_conference_charged_to_establish_broadcast_requirements"],
     (832, "main"): ["ReligiousMemberPublicationGate", "religious_member_needs_major_superior_permission"],
     (833, "main"): ["ProfessionRequired", "profession_is_personal_and_uses_approved_formula", "canon833_profession_preserves_formula_and_forum_requirement"],
-    (833, "maini1"): ["ProfessionVenueMatchesOffice", "council_consultative_vote_is_within_profession_rule"],
-    (833, "maini2"): ["ProfessionVenueMatchesOffice", "cardinal_profession_requires_statutory_venue"],
-    (833, "maini3"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
-    (833, "maini4"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
-    (833, "maini5"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
-    (833, "maini6"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
-    (833, "maini7"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
-    (833, "maini8"): ["ProfessionDutyByCanon833", "canon833_profession_preserves_formula_and_forum_requirement"],
+    (833, "maini1"): ["CouncilAndSynodProfessionByCanon833i1", "council_consultative_vote_is_within_profession_rule", "canon833i1_president_professes_before_council_or_synod"],
+    (833, "maini2"): ["CardinalProfessionByCanon833i2", "canon833i2_cardinal_promotion_requires_profession_under_college_statutes"],
+    (833, "maini3"): ["EpiscopalProfessionByCanon833i3", "canon833i3_episcopal_promotion_or_equivalence_requires_profession_before_see_delegate"],
+    (833, "maini4"): ["DiocesanAdministratorProfessionByCanon833i4", "canon833i4_diocesan_administrator_professes_before_college_of_consultors"],
+    (833, "maini5"): ["VicarProfessionByCanon833i5", "canon833i5_vicars_profess_before_diocesan_bishop_or_delegate"],
+    (833, "maini6"): ["PastoralSeminaryAndDiaconateProfessionByCanon833i6", "canon833i6_named_offices_profess_at_beginning_before_ordinary_or_delegate", "canon833i6_diaconate_candidate_professes_before_ordinary_or_delegate"],
+    (833, "maini7"): ["UniversityProfessionByCanon833i7", "canon833i7_university_rectors_and_relevant_teachers_profess_at_commencement", "canon833i7_rector_profession_uses_chancellor_or_fallback_ordinary", "canon833i7_teacher_profession_uses_priest_rector_or_ordinary"],
+    (833, "maini8"): ["SuperiorProfessionByCanon833i8", "canon833i8_clerical_institute_or_society_superiors_profess_under_constitutions"],
 }
 
 UNRESOLVED = {}
@@ -388,11 +388,6 @@ def build() -> dict:
         and entry.get("controlling_witness", "").endswith("AAS-75-1983-II-ocr.pdf")
         and 747 <= int(entry["canon"]) <= 833
     }
-    official_errata = {
-        (int(entry["canon"]), entry["provision"]): entry
-        for entry in read("data/source_corrections.json")["official_errata_witnesses"]
-        if 747 <= int(entry["canon"]) <= 833
-    }
     rows = []
     for n, canon in canon_by_num.items():
         selected = {c["id"]: c for c in rec_by_id[canon["id"]]["clauses"]}
@@ -471,8 +466,6 @@ def build() -> dict:
                     "and its registered official erratum where applicable. The archive remains pinned "
                     "to its exact raw HTML witness."
                 )
-            if (n, clause["id"]) in official_errata:
-                row["official_erratum_witness"] = official_errata[(n, clause["id"])]
             rows.append(row)
 
     version = next(v for v in versions if v["id"] == "CIC:750:whole:ad_tuendam_fidem_1998")
@@ -530,6 +523,44 @@ def build() -> dict:
                 row["blocker"] = "Typed model is present, but no substantive theorem mapped to this clause has been proved yet."
         else:
             row["proved_theorem_declarations"] = []
+    # Authentic interpretations are source-linked separately from the
+    # statutory provision witness. Preserve the interpretation's effect and
+    # applicability limits without merging its text into the canon.
+    from verify_authentic_interpretation_sources import verify_effect_registry
+    authentic_registry = read("data/amendments/authentic_interpretation_effects.json")
+    source_verification = verify_effect_registry()
+    if source_verification["effects"] != len(authentic_registry["effects"]):
+        raise ValueError("Authentic-interpretation source registry verification count mismatch")
+    authentic_by_anchor = {}
+    for entry in authentic_registry["effects"]:
+        if entry.get("anchor_stable_id"):
+            authentic_by_anchor.setdefault(entry["anchor_stable_id"], []).append(entry)
+    authentic_declarations = {
+        "authentic_interpretation_830p3_1987": [
+            "PrintedBookPermissionBy1987Interpretation",
+            "canon830p3_printed_books_show_permission_grantor_day_and_place",
+        ],
+    }
+    for row in rows:
+        for entry in authentic_by_anchor.get(row["stable_id"], []):
+            declarations = authentic_declarations.get(entry["id"])
+            if not declarations:
+                continue
+            module = (ROOT / "CanonLaw/Stage4/EducationAndPublication.lean").read_text(encoding="utf-8")
+            declaration_kinds = {
+                name: kind for kind, name in re.findall(
+                    r"^[ \t]*(def|theorem|lemma|abbrev|structure|inductive)[ \t\n]+([\w'!?]+)", module, re.M)
+            }
+            missing = set(declarations) - set(declaration_kinds)
+            if missing or not any(declaration_kinds.get(name) in {"theorem", "lemma"} for name in declarations):
+                raise ValueError(f"Authentic-interpretation declaration mapping is not theorem-backed: {entry['id']}")
+            row.setdefault("supplementary_authentic_interpretations", []).append({
+                "effect_id": entry["id"],
+                "declarations": declarations,
+                "source_verified": True,
+                "applicability": "qualified_review_pending",
+                "law_in_force_certified": False,
+            })
     mapped = sum(r["mathematical_formalization"] == "complete" for r in rows)
     partial = len(rows) - mapped
     audit_result = read("results/proof_dependencies.json") if (ROOT / "results/proof_dependencies.json").exists() else {}

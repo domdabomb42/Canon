@@ -1,26 +1,26 @@
 # Comprehensive Stage 4 semantic audit progress
 
-Updated 2026-12-21T01:41:42.090325+00:00. Baseline commit `a7eec678fa5d7697db50b5cfd95d1519589bd4b7`.
+Updated 2026-12-21T02:24:31.384793+00:00. Baseline commit `a7eec678fa5d7697db50b5cfd95d1519589bd4b7`.
 
-**1271/3770 primary assessments with individual compile evidence recorded.** 2499 remaining, including 0 pending receipts.
-Worker-reported corrected provision receipts: 995. Unresolved: 467.
-Residual non-PASS grades are retained in unresolved.json: {'UNRESOLVED': 467, 'MINOR': 45}.
-Distinct reported repair identifiers: 875 (0 corrected receipts awaiting a repair identifier).
-Reported primary repair kinds by receipt: {'pending_classification': 77, 'combined': 565, 'substantive_model': 331, 'source_provenance': 3, 'declaration_mapping': 19}. Distinct repair IDs, including related repair references: {'pending_classification': 68, 'combined': 459, 'substantive_model': 304, 'source_provenance': 23, 'declaration_mapping': 18, 'mixed_classification': 3}. Distinct substantive-model repair IDs with explicit type: 766.
-Integrated and main-verified batch provisions: 1000.
-Integrated provisions with final PASS or independently reviewed closure and no open issues: 685. Corrected and reverified within that scope: 631.
-Unresolved policy issue counts: {'integrated_semantically_verified_provisions': 685, 'integrated_corrected_reverified_provisions': 631, 'CATEGORY_3_resolved_issues': 82, 'CATEGORY_1_accepted_uncertainty_issues': 18, 'CATEGORY_3_review_pending_issues': 88, 'unclassified_residual_provisions': 192, 'CATEGORY_2_review_pending_issues': 32, 'CATEGORY_1_review_pending_issues': 26, 'CATEGORY_2_resolved_issues': 50, 'CATEGORY_2_blocked_source_issues': 4, 'CATEGORY_3_blocked_external_issues': 131}. Unclassified or otherwise blocked records: 473; journal errors: 0.
+**1327/3770 primary assessments with individual compile evidence recorded.** 2443 remaining, including 0 pending receipts.
+Worker-reported corrected provision receipts: 1027. Unresolved: 483.
+Residual non-PASS grades are retained in unresolved.json: {'UNRESOLVED': 483, 'MINOR': 45}.
+Distinct reported repair identifiers: 905 (0 corrected receipts awaiting a repair identifier).
+Reported primary repair kinds by receipt: {'pending_classification': 77, 'combined': 568, 'substantive_model': 360, 'source_provenance': 3, 'declaration_mapping': 19}. Distinct repair IDs, including related repair references: {'pending_classification': 68, 'combined': 462, 'substantive_model': 330, 'source_provenance': 24, 'declaration_mapping': 18, 'mixed_classification': 3}. Distinct substantive-model repair IDs with explicit type: 795.
+Integrated and main-verified batch provisions: 1050.
+Integrated provisions with final PASS or independently reviewed closure and no open issues: 735. Corrected and reverified within that scope: 679.
+Unresolved policy issue counts: {'integrated_semantically_verified_provisions': 735, 'integrated_corrected_reverified_provisions': 679, 'CATEGORY_3_resolved_issues': 82, 'CATEGORY_1_accepted_uncertainty_issues': 18, 'CATEGORY_3_review_pending_issues': 89, 'unclassified_residual_provisions': 192, 'CATEGORY_2_review_pending_issues': 33, 'CATEGORY_1_review_pending_issues': 27, 'CATEGORY_2_resolved_issues': 58, 'CATEGORY_2_blocked_source_issues': 4, 'CATEGORY_3_blocked_external_issues': 147}. Unclassified or otherwise blocked records: 492; journal errors: 0.
 Explicitly structured translation discrepancies: 32. Further differences are documented in individual receipt comparisons.
-Initial grades: {'MINOR': 41, 'PASS': 116, 'MAJOR': 970, 'UNRESOLVED': 40, 'CRITICAL': 104}. Final grades: {'PASS': 759, 'UNRESOLVED': 467, 'MINOR': 45}.
+Initial grades: {'MINOR': 41, 'PASS': 124, 'MAJOR': 998, 'UNRESOLVED': 47, 'CRITICAL': 117}. Final grades: {'PASS': 799, 'UNRESOLVED': 483, 'MINOR': 45}.
 
 | Worker | Assigned | Compile-verified receipts | Corrected (reported) | Unresolved | Batches | Provisions/hour | Remaining hours (provisional) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 792 | 350 | 307 | 214 | 7 | 28.18 | 15.69 |
-| 2 | 796 | 400 | 389 | 69 | 7 | 32.2 | 12.3 |
-| 3 | 762 | 336 | 298 | 49 | 6 | 27.05 | 15.75 |
-| 4 | 473 | 63 | 1 | 48 | 0 | 5.07 | 80.83 |
-| 5 | 473 | 50 | 0 | 36 | 0 | 4.03 | 105.08 |
-| 6 | 474 | 72 | 0 | 51 | 0 | 5.8 | 69.35 |
+| 1 | 792 | 370 | 326 | 214 | 7 | 28.17 | 14.98 |
+| 2 | 796 | 400 | 389 | 69 | 8 | 30.45 | 13.0 |
+| 3 | 762 | 349 | 311 | 49 | 6 | 26.57 | 15.54 |
+| 4 | 473 | 70 | 1 | 55 | 0 | 5.33 | 75.62 |
+| 5 | 473 | 58 | 0 | 41 | 0 | 4.42 | 93.98 |
+| 6 | 474 | 80 | 0 | 55 | 0 | 6.09 | 64.69 |
 
 Worker receipts are provisional until reviewed, built and integrated. Untriaged and pending Category 1 findings are completion failures. Category 2 and 3 findings require repair and re-verification. Rates include startup and interruptions.
 

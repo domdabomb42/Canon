@@ -1,0 +1,605 @@
+{
+  "batch": 8,
+  "coverage_rows": 897,
+  "assessed_rows": 50,
+  "source_link_mappings": 142,
+  "alternate_source_rows_verified": 6,
+  "provisional_c835p4_in_memory_generator_alternate_verified_by": "tests/test_worker2_book4_aas_alternate.py: 3 passed, no registry modification",
+  "source_id_reconciliation": {
+    "WEB-833-I1": "WEB-833-MAINI1"
+  },
+  "primary_checks": [
+    {
+      "stable_id": "CIC:816:p1@archive-9184880a33a2",
+      "declarations": [
+        "EcclesiasticalInstitutionConstitutionSourceGate",
+        "EcclesiasticalInstitutionConstitutionByCanon816p1",
+        "canon816p1_constituted_ecclesiastical_university_or_faculty_requires_see_erection_or_approval",
+        "canon816p1_superior_direction_belongs_to_apostolic_see"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:816:p2@archive-9184880a33a2",
+      "declarations": [
+        "EcclesiasticalUniversityFormationPlan",
+        "ecclesiastical_university_statutes_and_program_need_see_approval"
+      ],
+      "source_correction_id": "WEB-816-P2",
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:817:main@archive-9184880a33a2",
+      "declarations": [
+        "EcclesiasticalDegreeAuthority",
+        "ecclesiastical_degrees_need_see_authority"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:818:main@archive-9184880a33a2",
+      "declarations": [
+        "EcclesiasticalUniversityObservesCatholicNorms",
+        "ecclesiastical_university_observes_catholic_university_rules"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:819:main@archive-9184880a33a2",
+      "declarations": [
+        "HigherStudyCandidateByCanon819",
+        "HigherStudyDutyByCanon819",
+        "canon819_required_study_is_conditioned_on_church_good_and_listed_qualities"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:820:main@archive-9184880a33a2",
+      "declarations": [
+        "AcademicCooperationNorm",
+        "canon820_mutual_assistance_of_faculties_as_subject_permits",
+        "canon820_mutual_interinstitution_cooperation_advances_sciences_through_named_means"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:821:main@archive-9184880a33a2",
+      "declarations": [
+        "HigherInstituteProvisionWhenFeasible",
+        "higher_institute_provision_is_conditioned_by_feasibility",
+        "canon821_religious_sciences_institutes_teach_theology_and_christian_culture"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:822:p1@archive-9184880a33a2",
+      "declarations": [
+        "PastoralUseOfCommunications",
+        "canon822p1_pastor_endeavors_to_use_communication_under_church_right"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:822:p2@archive-9184880a33a2",
+      "declarations": [
+        "PastoralMediaTeachingByCanon822p2",
+        "canon822p2_pastors_teach_faithful_cooperation_for_human_and_christian_spirit"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:822:p3@archive-9184880a33a2",
+      "declarations": [
+        "FaithfulPastoralMediaSupportByCanon822p3",
+        "canon822p3_all_faithful_assist_pastoral_action_with_media_involved_priority"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:823:p1@archive-9184880a33a2",
+      "declarations": [
+        "EcclesialMediaOversight",
+        "canon823p1_pastors_have_right_and_duty_of_ongoing_watchfulness",
+        "canon823p1_faithful_writings_for_publication_touching_faith_or_morals_submission",
+        "canon823p1_harmful_writings_condemnation_right_and_duty"
+      ],
+      "source_correction_id": "WEB-823-P1",
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:823:p2@archive-9184880a33a2",
+      "declarations": [
+        "Canon823p2AssignedScope",
+        "EcclesialMediaOversightJurisdictionByCanon823p2",
+        "canon823p2_each_entrusted_or_universal_authority_has_canon823p1_rights_and_duties"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:824:p1@archive-9184880a33a2",
+      "declarations": [
+        "DefaultOrdinaryEligibleByCanon824p1",
+        "OrdinaryPublicationLicense",
+        "ordinary_controls_required_book_license"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:824:p2@archive-9184880a33a2",
+      "declarations": [
+        "PublicWritingScope",
+        "public_writings_are_within_publication_rules"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:825:p1@archive-9184880a33a2",
+      "declarations": [
+        "ScripturePublicationGate",
+        "scripture_publication_requires_one_named_approval",
+        "ScriptureTranslationSameAuthorityByCanon825p1",
+        "canon825p1_translation_uses_same_approving_authority_and_annotations"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:825:p2@archive-9184880a33a2",
+      "declarations": [
+        "CatholicFaithfulScriptureTranslationByCanon825p2",
+        "canon825p2_translation_has_collaboration_annotations_and_conference_permission",
+        "canon825p2_grants_annotated_collaborative_translation_route"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:826:p1@archive-9184880a33a2",
+      "declarations": [
+        "Canon826p1Compliance",
+        "liturgical_book_matter_observes_applicable_canon838_prescription"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:826:p2@archive-9184880a33a2",
+      "declarations": [
+        "LiturgicalReeditionGate",
+        "canon826p2_reprint_requires_attested_agreement_with_approved_edition"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:826:p3@archive-9184880a33a2",
+      "declarations": [
+        "PrayerBookPublicationGate",
+        "prayer_book_publication_requires_local_ordinary_license"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:827:p1@archive-9184880a33a2",
+      "declarations": [
+        "CatecheticalPublicUseGate",
+        "catechetical_publication_requires_ecclesiastical_approval",
+        "canon827p1_archive_conference_catechism_preserves_prior_see_approval",
+        "canon827p1_revised_conference_catechism_preserves_prior_see_confirmation"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:827:p2@archive-9184880a33a2",
+      "declarations": [
+        "ReligiousTextbookUseGate",
+        "religious_textbook_use_requires_competent_ecclesiastical_approval"
+      ],
+      "source_correction_id": "WEB-827-P2",
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:827:p3@archive-9184880a33a2",
+      "declarations": [
+        "OrdinaryJudgmentRecommendationByCanon827p3",
+        "nontext_religious_or_moral_writings_are_recommended_for_ordinary_judgment"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:827:p4@archive-9184880a33a2",
+      "declarations": [
+        "ReligiousWorkInChurchGateFromFacts",
+        "ReligiousWorkInChurchGate",
+        "canon827p4_religion_or_moral_publication_in_church_needs_approval"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:828:main@archive-9184880a33a2",
+      "declarations": [
+        "EcclesiasticalActsCollectionReprint",
+        "unpermitted_acts_collection_reprint_fails_gate",
+        "canon828_reprint_observes_every_condition_prescribed_by_issuer"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:829:main@archive-9184880a33a2",
+      "declarations": [
+        "NewEditionSeparatePermission",
+        "prior_edition_license_does_not_cover_new_edition",
+        "canon829_original_approval_or_permission_valid_for_original_text"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:830:p1@archive-9184880a33a2",
+      "declarations": [
+        "CensorAppointmentRoute",
+        "canon830p1_ordinary_retains_right_to_entrust_approved_person",
+        "canon830p1_conference_has_faculties_to_list_or_establish_commission",
+        "canon830p1_listed_censors_have_qualifications_and_availability",
+        "canon830p1_local_ordinary_may_consult_established_commission"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:830:p2@archive-9184880a33a2",
+      "declarations": [
+        "CensorReviewStandardsByCanon830p2",
+        "canon830p2_censor_judges_impartially_according_to_magisterial_doctrine"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:830:p3@archive-9184880a33a2",
+      "declarations": [
+        "WrittenCensorReview",
+        "canon830p3_censor_bound_to_give_written_opinion",
+        "canon830p3_favorable_opinion_and_prudent_judgment_prescribe_grant",
+        "canon830p3_granted_license_expresses_name_time_and_place",
+        "canon830p3_denial_requires_reasons_communicated_to_author"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:831:p1@archive-9184880a33a2",
+      "declarations": [
+        "FaithfulHostilePeriodicalRestriction",
+        "HostilePeriodicalWritingGate",
+        "faithful_writer_needs_just_reason_for_hostile_periodical",
+        "cleric_periodical_permission_is_not_replaced_by_just_reason"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:831:p2@archive-9184880a33a2",
+      "declarations": [
+        "BroadcastDoctrinalParticipation",
+        "broadcast_doctrinal_participation_requires_conference_norm",
+        "canon831p2_conference_charged_to_establish_broadcast_requirements"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:832:main@archive-9184880a33a2",
+      "declarations": [
+        "ReligiousMemberPublicationGate",
+        "religious_member_needs_major_superior_permission"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:main@archive-9184880a33a2",
+      "declarations": [
+        "ProfessionRequired",
+        "profession_is_personal_and_uses_approved_formula",
+        "canon833_profession_preserves_formula_and_forum_requirement"
+      ],
+      "source_correction_id": "WEB-833-MAIN",
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:maini1@archive-9184880a33a2",
+      "declarations": [
+        "CouncilAndSynodProfessionByCanon833i1",
+        "council_consultative_vote_is_within_profession_rule",
+        "canon833i1_president_professes_before_council_or_synod"
+      ],
+      "source_correction_id": "WEB-833-I1",
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:maini2@archive-9184880a33a2",
+      "declarations": [
+        "CardinalProfessionByCanon833i2",
+        "canon833i2_cardinal_promotion_requires_profession_under_college_statutes"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:maini3@archive-9184880a33a2",
+      "declarations": [
+        "EpiscopalProfessionByCanon833i3",
+        "canon833i3_episcopal_promotion_or_equivalence_requires_profession_before_see_delegate"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:maini4@archive-9184880a33a2",
+      "declarations": [
+        "DiocesanAdministratorProfessionByCanon833i4",
+        "canon833i4_diocesan_administrator_professes_before_college_of_consultors"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:maini5@archive-9184880a33a2",
+      "declarations": [
+        "VicarProfessionByCanon833i5",
+        "canon833i5_vicars_profess_before_diocesan_bishop_or_delegate"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:maini6@archive-9184880a33a2",
+      "declarations": [
+        "PastoralSeminaryAndDiaconateProfessionByCanon833i6",
+        "canon833i6_named_offices_profess_at_beginning_before_ordinary_or_delegate",
+        "canon833i6_diaconate_candidate_professes_before_ordinary_or_delegate"
+      ],
+      "source_correction_id": "WEB-833-MAINI6",
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:maini7@archive-9184880a33a2",
+      "declarations": [
+        "UniversityProfessionByCanon833i7",
+        "canon833i7_university_rectors_and_relevant_teachers_profess_at_commencement",
+        "canon833i7_rector_profession_uses_chancellor_or_fallback_ordinary",
+        "canon833i7_teacher_profession_uses_priest_rector_or_ordinary"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:833:maini8@archive-9184880a33a2",
+      "declarations": [
+        "SuperiorProfessionByCanon833i8",
+        "canon833i8_clerical_institute_or_society_superiors_profess_under_constitutions"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:834:p1@archive-853b93dd0ad7",
+      "declarations": [
+        "SanctifyingLiturgy",
+        "canon834p1_liturgy_exercises_christ_priestly_office_and_sanctifies_by_signs",
+        "canon834p1_missing_signs_blocks_liturgy"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:834:p2@archive-853b93dd0ad7",
+      "declarations": [
+        "PublicWorshipByCanon834p2",
+        "canon834p2_public_worship_requires_deputated_persons_and_approved_act",
+        "canon834p2_missing_deputation_blocks_public_worship"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:835:p1@archive-853b93dd0ad7",
+      "declarations": [
+        "BishopLiturgicalModerationByCanon835p1",
+        "canon835p1_bishop_moderates_promotes_and_guards_liturgy",
+        "canon835p1_missing_episcopal_moderation_blocks_role"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:835:p2@archive-853b93dd0ad7",
+      "declarations": [
+        "PresbyterSanctifyingMinistryByCanon835p2",
+        "canon835p2_presbyter_sanctifies_under_bishop_authority",
+        "canon835p2_missing_bishop_relation_blocks_presbyteral_role"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:835:p3@archive-853b93dd0ad7",
+      "declarations": [
+        "DeaconSanctifyingParticipationByCanon835p3",
+        "canon835p3_deacon_participates_according_to_law",
+        "canon835p3_missing_legal_participation_blocks_deacon_route"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:835:p4@archive-853b93dd0ad7",
+      "declarations": [
+        "FaithfulSanctifyingParticipationByCanon835p4",
+        "canon835p4_faithful_and_parents_participate_in_sanctifying_mission",
+        "canon835p4_missing_parental_formation_blocks_joint_route"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:836:main@archive-853b93dd0ad7",
+      "declarations": [
+        "FaithGroundedWorship",
+        "canon836_ministers_nourish_faith_that_underlies_worship",
+        "canon836_missing_faith_basis_blocks_worship_model"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:837:p1@archive-853b93dd0ad7",
+      "declarations": [
+        "EcclesialNatureByCanon837p1",
+        "canon837p1_liturgy_is_the_action_of_the_whole_church",
+        "canon837p1_private_only_celebration_blocks_ecclesial_nature"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:837:p2@archive-853b93dd0ad7",
+      "declarations": [
+        "CommonParticipationByCanon837p2",
+        "canon837p2_common_celebration_requires_presence_and_active_participation",
+        "canon837p2_missing_common_celebration_blocks_participation"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "exact_clause_span_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    },
+    {
+      "stable_id": "CIC:838:p1@CIC:838:whole:magnum_principium_2017",
+      "declarations": [
+        "LiturgicalModerationByCanon838p1",
+        "canon838p1_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_magnum_principium_2017_allocates_liturgical_moderation_authority"
+      ],
+      "source_correction_id": null,
+      "source_transcription_status": "registered_slice_and_clause_hash_verified",
+      "raw_witness_exact": true,
+      "mapping_exact": true
+    }
+  ]
+}

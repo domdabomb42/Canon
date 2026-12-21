@@ -1283,6 +1283,30 @@ def QualifiedSocietyReservedExtensionAuthority (e : SocietyOutOfSocietyExtension
   SocietyReservedExtensionExceedsThreeYearLimit e ∧
   e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument ∧ e.dicasteryApprovesThisExtension
 
+/-- Article 124 sections 1 and 2(2) of Praedicate Evangelium assign the
+Dicastery competence to extend absence beyond the term granted by supreme
+Moderators, according to law, within its jurisdiction over Institutes and
+Societies of Apostolic Life. The applicability of that authority to the
+particular absence remains a case input; competence is not actual approval. -/
+def SocietyReservedExtensionCompetenceByPraedicateEvangeliumArticle124
+    (e : SocietyOutOfSocietyExtensionCase)
+    (article124ApplicableToThisCanon745Absence : Prop)
+    (extensionBeyondTermGrantedBySupremeModerator : Prop) : Prop :=
+  (e.originalIndultWasLegitimatelyGrantedUnderCanon745 ∧
+    SocietyReservedExtensionExceedsThreeYearLimit e ∧
+    article124ApplicableToThisCanon745Absence ∧ extensionBeyondTermGrantedBySupremeModerator) →
+    e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument
+
+theorem canon745_article124_competence_for_qualified_reserved_extension
+    (e : SocietyOutOfSocietyExtensionCase)
+    (articleApplicable beyondGrantedTerm : Prop)
+    (rule : SocietyReservedExtensionCompetenceByPraedicateEvangeliumArticle124 e articleApplicable beyondGrantedTerm)
+    (original : e.originalIndultWasLegitimatelyGrantedUnderCanon745)
+    (beyondThreeYears : SocietyReservedExtensionExceedsThreeYearLimit e)
+    (applies : articleApplicable) (beyond : beyondGrantedTerm) :
+    e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument :=
+  rule ⟨original, beyondThreeYears, applies, beyond⟩
+
 def SocietyReservedExtensionConditionalRule (e : SocietyOutOfSocietyExtensionCase) : Prop :=
   e.actualReservedExtensionGranted → QualifiedSocietyReservedExtensionAuthority e
 

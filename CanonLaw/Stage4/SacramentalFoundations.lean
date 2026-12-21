@@ -8,8 +8,9 @@ sacrament's theological validity. -/
 namespace CanonLaw.Stage4.SacramentalFoundations
 
 structure LiturgicalAuthorityByCanon838 where
-  liturgicalModerationDependsOnChurchAuthority : Prop
-  apostolicSeeOrDiocesanBishopExercisesAuthority : Prop
+  liturgicalModerationDependsSolelyOnChurchAuthority : Prop
+  apostolicSeeHasAuthorityForLiturgicalModeration : Prop
+  diocesanBishopHasAuthorityForLiturgicalModerationAsProvidedByLaw : Prop
   apostolicSeeOrdersUniversalLiturgy : Prop
   apostolicSeePublishesLiturgicalBooks : Prop
   apostolicSeeRecognizesConferenceAdaptations : Prop
@@ -20,7 +21,15 @@ structure LiturgicalAuthorityByCanon838 where
   allSubjectToDiocesanNorms : Prop
 
 def LiturgicalModerationByCanon838p1 (a : LiturgicalAuthorityByCanon838) : Prop :=
-  a.liturgicalModerationDependsOnChurchAuthority /\ a.apostolicSeeOrDiocesanBishopExercisesAuthority
+  a.liturgicalModerationDependsSolelyOnChurchAuthority ∧
+    a.apostolicSeeHasAuthorityForLiturgicalModeration ∧
+    a.diocesanBishopHasAuthorityForLiturgicalModerationAsProvidedByLaw
+
+theorem canon838p1_magnum_principium_2017_allocates_liturgical_moderation_authority
+    (a : LiturgicalAuthorityByCanon838) (rule : LiturgicalModerationByCanon838p1 a) :
+    a.liturgicalModerationDependsSolelyOnChurchAuthority ∧
+      a.apostolicSeeHasAuthorityForLiturgicalModeration ∧
+      a.diocesanBishopHasAuthorityForLiturgicalModerationAsProvidedByLaw := rule
 
 def UniversalLiturgicalAuthorityByCanon838p2 (a : LiturgicalAuthorityByCanon838) : Prop :=
   a.apostolicSeeOrdersUniversalLiturgy /\ a.apostolicSeePublishesLiturgicalBooks /\
@@ -41,20 +50,27 @@ inductive SanctifyingRole where
   | bishop | presbyter | deacon | faithful | parent
   deriving DecidableEq, Repr
 
+/-- Source-relative theological description; the supplied propositions do not
+constitute an independent judgment of sacramental validity. -/
 structure SanctifyingLiturgyByCanon834p1 where
   exercisesChristPriestlyOffice : Prop
   sanctificationSignifiedByVisibleSigns : Prop
-  sanctificationEffectedInTheProperWay : Prop
-  publicWorshipByMysticalBodyHeadAndMembers : Prop
+  sanctificationEffectedInMannerProperToEachSign : Prop
+  wholePublicWorshipOfGodByMysticalBodyHeadAndMembers : Prop
+  churchFulfillsSanctifyingFunctionInParticularWayThroughSacredLiturgy : Prop
 
 def SanctifyingLiturgy (l : SanctifyingLiturgyByCanon834p1) : Prop :=
-  l.exercisesChristPriestlyOffice /\ l.sanctificationSignifiedByVisibleSigns /\
-  l.sanctificationEffectedInTheProperWay /\ l.publicWorshipByMysticalBodyHeadAndMembers
+  l.exercisesChristPriestlyOffice ∧ l.sanctificationSignifiedByVisibleSigns ∧
+    l.sanctificationEffectedInMannerProperToEachSign ∧
+    l.wholePublicWorshipOfGodByMysticalBodyHeadAndMembers ∧
+    l.churchFulfillsSanctifyingFunctionInParticularWayThroughSacredLiturgy
 
 theorem canon834p1_liturgy_exercises_christ_priestly_office_and_sanctifies_by_signs
     (l : SanctifyingLiturgyByCanon834p1) (h : SanctifyingLiturgy l) :
-    l.exercisesChristPriestlyOffice /\ l.sanctificationSignifiedByVisibleSigns /\
-    l.sanctificationEffectedInTheProperWay /\ l.publicWorshipByMysticalBodyHeadAndMembers := h
+    l.exercisesChristPriestlyOffice ∧ l.sanctificationSignifiedByVisibleSigns ∧
+    l.sanctificationEffectedInMannerProperToEachSign ∧
+    l.wholePublicWorshipOfGodByMysticalBodyHeadAndMembers ∧
+    l.churchFulfillsSanctifyingFunctionInParticularWayThroughSacredLiturgy := h
 
 structure PublicLiturgicalAct where
   personsLegitimatelyDeputated : Prop
@@ -71,71 +87,98 @@ theorem canon834p2_public_worship_requires_deputated_persons_and_approved_act
       a.performedInNameOfChurch := h
 
 structure SanctifyingMinistryByCanon835 where
-  bishopModeratesPromotesAndGuardsLiturgy : Prop
+  bishopModeratesPromotesAndGuardsEntireLiturgicalLifeInEntrustedChurch : Prop
+  bishopsExerciseSanctifyingFunctionInFirstPlace : Prop
+  bishopsAreHighPriests : Prop
+  bishopsPrincipalDispensersOfMysteriesOfGod : Prop
   presbyterServesUnderBishopAuthority : Prop
-  deaconParticipatesAccordingToLaw : Prop
-  faithfulActivelyParticipateAccordingToRole : Prop
-  parentsProvideChristianFamilyAndChildFormation : Prop
-
-def SanctifyingRolesByCanon835 (m : SanctifyingMinistryByCanon835) : Prop :=
-  m.bishopModeratesPromotesAndGuardsLiturgy /\
-  m.presbyterServesUnderBishopAuthority /\
-  m.deaconParticipatesAccordingToLaw /\
-  m.faithfulActivelyParticipateAccordingToRole /\
-  m.parentsProvideChristianFamilyAndChildFormation
+  presbytersExerciseSanctifyingFunction : Prop
+  presbytersShareInChristsPriesthood : Prop
+  presbytersAreChristsMinisters : Prop
+  presbytersConsecratedToCelebrateDivineWorship : Prop
+  presbytersConsecratedToSanctifyPeople : Prop
+  deaconsHavePartInCelebrationOfDivineWorshipAccordingToLegalPrescripts : Prop
+  otherFaithfulHaveOwnPartInSanctifyingFunction : Prop
+  otherFaithfulActivelyParticipateInLiturgyInOwnWay : Prop
+  otherFaithfulParticipationEspeciallyEucharistic : Prop
+  parentsShareInSanctifyingFunctionInParticularWay : Prop
+  parentsLeadConjugalLifeInChristianSpirit : Prop
+  parentsProvideChristianEducationOfChildren : Prop
 
 def BishopLiturgicalModerationByCanon835p1 (m : SanctifyingMinistryByCanon835) : Prop :=
-  m.bishopModeratesPromotesAndGuardsLiturgy
+  m.bishopModeratesPromotesAndGuardsEntireLiturgicalLifeInEntrustedChurch ∧
+    m.bishopsExerciseSanctifyingFunctionInFirstPlace ∧ m.bishopsAreHighPriests ∧
+    m.bishopsPrincipalDispensersOfMysteriesOfGod
 
 def PresbyterSanctifyingMinistryByCanon835p2 (m : SanctifyingMinistryByCanon835) : Prop :=
-  m.presbyterServesUnderBishopAuthority
+  m.presbyterServesUnderBishopAuthority ∧ m.presbytersExerciseSanctifyingFunction ∧
+    m.presbytersShareInChristsPriesthood ∧ m.presbytersAreChristsMinisters ∧
+    m.presbytersConsecratedToCelebrateDivineWorship ∧ m.presbytersConsecratedToSanctifyPeople
 
 def DeaconSanctifyingParticipationByCanon835p3 (m : SanctifyingMinistryByCanon835) : Prop :=
-  m.deaconParticipatesAccordingToLaw
+  m.deaconsHavePartInCelebrationOfDivineWorshipAccordingToLegalPrescripts
+
+def OtherFaithfulSanctifyingRoleByCanon835p4 (m : SanctifyingMinistryByCanon835) : Prop :=
+  m.otherFaithfulHaveOwnPartInSanctifyingFunction ∧
+    m.otherFaithfulActivelyParticipateInLiturgyInOwnWay ∧
+    m.otherFaithfulParticipationEspeciallyEucharistic
+
+def ParentSanctifyingRoleByCanon835p4 (m : SanctifyingMinistryByCanon835) : Prop :=
+  m.parentsShareInSanctifyingFunctionInParticularWay ∧
+    m.parentsLeadConjugalLifeInChristianSpirit ∧ m.parentsProvideChristianEducationOfChildren
 
 def FaithfulSanctifyingParticipationByCanon835p4 (m : SanctifyingMinistryByCanon835) : Prop :=
-  m.faithfulActivelyParticipateAccordingToRole /\
-  m.parentsProvideChristianFamilyAndChildFormation
+  OtherFaithfulSanctifyingRoleByCanon835p4 m ∧ ParentSanctifyingRoleByCanon835p4 m
+
+def SanctifyingRolesByCanon835 (m : SanctifyingMinistryByCanon835) : Prop :=
+  BishopLiturgicalModerationByCanon835p1 m ∧ PresbyterSanctifyingMinistryByCanon835p2 m ∧
+    DeaconSanctifyingParticipationByCanon835p3 m ∧ FaithfulSanctifyingParticipationByCanon835p4 m
 
 theorem canon835p1_bishop_moderates_promotes_and_guards_liturgy
     (m : SanctifyingMinistryByCanon835) (h : BishopLiturgicalModerationByCanon835p1 m) :
-    m.bishopModeratesPromotesAndGuardsLiturgy := h
+    m.bishopModeratesPromotesAndGuardsEntireLiturgicalLifeInEntrustedChurch ∧
+      m.bishopsExerciseSanctifyingFunctionInFirstPlace ∧ m.bishopsAreHighPriests ∧
+      m.bishopsPrincipalDispensersOfMysteriesOfGod := h
 
 theorem canon835p2_presbyter_sanctifies_under_bishop_authority
     (m : SanctifyingMinistryByCanon835) (h : PresbyterSanctifyingMinistryByCanon835p2 m) :
-    m.presbyterServesUnderBishopAuthority := h
+    m.presbyterServesUnderBishopAuthority ∧ m.presbytersExerciseSanctifyingFunction ∧
+      m.presbytersShareInChristsPriesthood ∧ m.presbytersAreChristsMinisters ∧
+      m.presbytersConsecratedToCelebrateDivineWorship ∧ m.presbytersConsecratedToSanctifyPeople := h
 
 theorem canon835p3_deacon_participates_according_to_law
     (m : SanctifyingMinistryByCanon835) (h : DeaconSanctifyingParticipationByCanon835p3 m) :
-    m.deaconParticipatesAccordingToLaw := h
+    m.deaconsHavePartInCelebrationOfDivineWorshipAccordingToLegalPrescripts := h
 
 theorem canon835p4_faithful_and_parents_participate_in_sanctifying_mission
-    (m : SanctifyingMinistryByCanon835)
-    (h : FaithfulSanctifyingParticipationByCanon835p4 m) :
-    m.faithfulActivelyParticipateAccordingToRole /\
-      m.parentsProvideChristianFamilyAndChildFormation := h
+    (m : SanctifyingMinistryByCanon835) (h : FaithfulSanctifyingParticipationByCanon835p4 m) :
+    OtherFaithfulSanctifyingRoleByCanon835p4 m ∧ ParentSanctifyingRoleByCanon835p4 m := h
 
 theorem canon835_distinguishes_episcopal_presbyteral_diaconal_and_faithful_roles
     (m : SanctifyingMinistryByCanon835) (h : SanctifyingRolesByCanon835 m) :
-    m.bishopModeratesPromotesAndGuardsLiturgy /\
-    m.presbyterServesUnderBishopAuthority /\ m.deaconParticipatesAccordingToLaw /\
-    m.faithfulActivelyParticipateAccordingToRole /\
-    m.parentsProvideChristianFamilyAndChildFormation := h
+    BishopLiturgicalModerationByCanon835p1 m ∧ PresbyterSanctifyingMinistryByCanon835p2 m ∧
+      DeaconSanctifyingParticipationByCanon835p3 m ∧ FaithfulSanctifyingParticipationByCanon835p4 m := h
 
 structure FaithGroundedWorshipByCanon836 where
   worshipProceedsFromFaith : Prop
   worshipRestsOnFaith : Prop
-  sacredMinistersStimulateAndIllustrateFaith : Prop
-  wordMinistryNourishesFaith : Prop
+  christianWorshipExercisesCommonPriesthoodOfFaithful : Prop
+  sacredMinistersChargedDiligentlyToArouseAndEnlightenFaith : Prop
+  ministryOfWordEspeciallyServesThisCharge : Prop
+  ministryOfWordGivesBirthToFaithAndNourishesFaith : Prop
 
 def FaithGroundedWorship (w : FaithGroundedWorshipByCanon836) : Prop :=
-  w.worshipProceedsFromFaith /\ w.worshipRestsOnFaith /\
-  w.sacredMinistersStimulateAndIllustrateFaith /\ w.wordMinistryNourishesFaith
+  w.worshipProceedsFromFaith ∧ w.worshipRestsOnFaith ∧
+    w.christianWorshipExercisesCommonPriesthoodOfFaithful ∧
+    w.sacredMinistersChargedDiligentlyToArouseAndEnlightenFaith ∧
+    w.ministryOfWordEspeciallyServesThisCharge ∧ w.ministryOfWordGivesBirthToFaithAndNourishesFaith
 
 theorem canon836_ministers_nourish_faith_that_underlies_worship
     (w : FaithGroundedWorshipByCanon836) (h : FaithGroundedWorship w) :
-    w.worshipProceedsFromFaith /\ w.worshipRestsOnFaith /\
-    w.sacredMinistersStimulateAndIllustrateFaith /\ w.wordMinistryNourishesFaith := h
+    w.worshipProceedsFromFaith ∧ w.worshipRestsOnFaith ∧
+      w.christianWorshipExercisesCommonPriesthoodOfFaithful ∧
+      w.sacredMinistersChargedDiligentlyToArouseAndEnlightenFaith ∧
+      w.ministryOfWordEspeciallyServesThisCharge ∧ w.ministryOfWordGivesBirthToFaithAndNourishesFaith := h
 
 structure OtherSanctifyingMeansByCanon839 where
   ecclesialPrayer : Prop
@@ -181,37 +224,43 @@ theorem canon840_sacraments_express_faith_and_build_communion_with_due_care
 
 structure LiturgicalAssemblyByCanon837 where
   celebrationIsEcclesialNotPrivate : Prop
+  churchIsSacramentOfUnityHolyPeopleGatheredAndOrderedUnderBishops : Prop
+  belongsToWholeChurchBody : Prop
   manifestsAndAffectsWholeChurchBody : Prop
-  membersParticipateAccordingToOrderAndRole : Prop
-  commonCelebrationObservedWherePossible : Prop
-  frequentAndActiveParticipationPromoted : Prop
-
-def EcclesialLiturgicalAssembly (a : LiturgicalAssemblyByCanon837) : Prop :=
-  a.celebrationIsEcclesialNotPrivate /\ a.manifestsAndAffectsWholeChurchBody /\
-  a.membersParticipateAccordingToOrderAndRole /\
-  (a.commonCelebrationObservedWherePossible /\ a.frequentAndActiveParticipationPromoted)
+  touchesIndividualMembersDifferentlyAccordingToOrderFunctionAndActualParticipation : Prop
+  liturgicalActionByNatureEntailsCommonCelebration : Prop
+  commonCelebrationPossible : Prop
+  boundToCelebrateWithPresenceOfFaithful : Prop
+  boundToCelebrateWithActiveParticipationOfFaithful : Prop
 
 def EcclesialNatureByCanon837p1 (a : LiturgicalAssemblyByCanon837) : Prop :=
-  a.celebrationIsEcclesialNotPrivate /\ a.manifestsAndAffectsWholeChurchBody /\
-    a.membersParticipateAccordingToOrderAndRole
+  a.celebrationIsEcclesialNotPrivate ∧
+    a.churchIsSacramentOfUnityHolyPeopleGatheredAndOrderedUnderBishops ∧
+    a.belongsToWholeChurchBody ∧ a.manifestsAndAffectsWholeChurchBody ∧
+    a.touchesIndividualMembersDifferentlyAccordingToOrderFunctionAndActualParticipation
 
 def CommonParticipationByCanon837p2 (a : LiturgicalAssemblyByCanon837) : Prop :=
-  a.commonCelebrationObservedWherePossible /\ a.frequentAndActiveParticipationPromoted
+  a.liturgicalActionByNatureEntailsCommonCelebration ∧ a.commonCelebrationPossible →
+    a.boundToCelebrateWithPresenceOfFaithful ∧ a.boundToCelebrateWithActiveParticipationOfFaithful
+
+def EcclesialLiturgicalAssembly (a : LiturgicalAssemblyByCanon837) : Prop :=
+  EcclesialNatureByCanon837p1 a ∧ CommonParticipationByCanon837p2 a
 
 theorem canon837_liturgy_is_ecclesial_and_fosters_common_active_participation
     (a : LiturgicalAssemblyByCanon837) (h : EcclesialLiturgicalAssembly a) :
-    a.celebrationIsEcclesialNotPrivate /\ a.manifestsAndAffectsWholeChurchBody /\
-    a.membersParticipateAccordingToOrderAndRole /\
-    (a.commonCelebrationObservedWherePossible /\ a.frequentAndActiveParticipationPromoted) := h
+    EcclesialNatureByCanon837p1 a ∧ CommonParticipationByCanon837p2 a := h
 
 theorem canon837p1_liturgy_is_the_action_of_the_whole_church
     (a : LiturgicalAssemblyByCanon837) (h : EcclesialNatureByCanon837p1 a) :
-    a.celebrationIsEcclesialNotPrivate /\ a.manifestsAndAffectsWholeChurchBody /\
-      a.membersParticipateAccordingToOrderAndRole := h
+    a.celebrationIsEcclesialNotPrivate ∧
+    a.churchIsSacramentOfUnityHolyPeopleGatheredAndOrderedUnderBishops ∧
+    a.belongsToWholeChurchBody ∧ a.manifestsAndAffectsWholeChurchBody ∧
+    a.touchesIndividualMembersDifferentlyAccordingToOrderFunctionAndActualParticipation := h
 
-theorem canon837p2_common_celebration_promotes_frequent_active_participation
-    (a : LiturgicalAssemblyByCanon837) (h : CommonParticipationByCanon837p2 a) :
-    a.commonCelebrationObservedWherePossible /\ a.frequentAndActiveParticipationPromoted := h
+theorem canon837p2_common_celebration_requires_presence_and_active_participation
+    (a : LiturgicalAssemblyByCanon837) (rule : CommonParticipationByCanon837p2 a)
+    (scope : a.liturgicalActionByNatureEntailsCommonCelebration ∧ a.commonCelebrationPossible) :
+    a.boundToCelebrateWithPresenceOfFaithful ∧ a.boundToCelebrateWithActiveParticipationOfFaithful := rule scope
 
 structure SacramentalNormAuthorityByCanon841 where
   validityRequirementsDefinedBySupremeAuthority : Prop

@@ -34527,6 +34527,545 @@
     }
   },
   {
+    "worker": 4,
+    "stable_id": "CIC:441:maini4@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source item assigns the conference several acts: determine the agenda and questions to be treated; set the plenary council?s opening and duration; transfer it; extend it; and dissolve it. The mapped predicate contributes only `conferenceSetsAgendaAndDuration`. That field partially reflects agenda/duration but does not represent the separate determination of questions, setting the opening, or the transfer, extension, and dissolution acts. The finding is limited to these omitted outputs; no legal conclusion about the exercise of those powers is made.",
+    "boundary_case": "The mapped rule can expose the conference agenda/duration field without any propositions for deciding questions, setting the opening, transferring, extending, or dissolving the plenary council. Those listed powers are not derivable from this output. The preserved agenda/duration field is not treated as covering the omitted acts.",
+    "regression": "`c441p1i4_mapped_competence_exposes_only_agenda_duration` projects the aggregate?s `conferenceSetsAgendaAndDuration` conjunct; it compiled exit 0 and `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped p1i4 output captures an agenda/duration field but omits distinct source-listed powers to determine questions, set the opening, transfer, extend, and dissolve the council.",
+    "specific_reason": "The source item assigns the conference several acts: determine the agenda and questions to be treated; set the plenary council?s opening and duration; transfer it; extend it; and dissolve it. The mapped predicate contributes only `conferenceSetsAgendaAndDuration`. That field partially reflects agenda/duration but does not represent the separate determination of questions, setting the opening, or the transfer, extension, and dissolution acts. The finding is limited to these omitted outputs; no legal conclusion about the exercise of those powers is made.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [103863,104006) clause hash 37c4ef8e31794cd4ce1266b5cfa99643896243d425382575e0753b445f64eb9c; exact wording: ordinem agendi et quaestiones tractandas determinare, concilii plenarii initium ac periodum indicere, illud transferre, prorogare et absolvere.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5316,5454) clause hash 6484d0ee65cef4fad6d9e53d2284a06175ee893dfc0c89cc5a3664887bb45967; language unverified: to determine the agenda and questions to be treated, set the opening and duration of a plenary council, transfer, extend, and dissolve it.",
+      "The full mapped c.441 aggregate lists `conferenceSetsAgendaAndDuration` as its only p1i4-relevant output; it has no fields for questions, council opening, transfer, extension, or dissolution.",
+      "Worker4.Batch001.c441p1i4_mapped_competence_exposes_only_agenda_duration compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared each verb and object in the exact pinned source with the mapped predicate fields and theorem output.",
+      "Compiled a focused projection of the p1i4 output and inspected axiom dependencies; the aggregate exposes only the agenda/duration field for these actions."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Add separate outputs for determining questions, setting the council opening, transfer, extension, and dissolution; preserve agenda and duration as distinct source-mapped items where needed."
+    ],
+    "recommended_resolution": "Represent the conference?s power to determine agenda and questions, set opening and duration, transfer, extend, and dissolve the plenary council with separate outputs; add a regression showing each of the latter actions is absent when its corresponding condition/output is not supplied.",
+    "canon": 441,
+    "clause": "maini4",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "PlenaryCompetenceByCanon441",
+      "canon441_conference_controls_plenary_convocation_place_president_and_agenda"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 103863,
+      "end": 104006,
+      "clause_text_sha256": "37c4ef8e31794cd4ce1266b5cfa99643896243d425382575e0753b445f64eb9c",
+      "containing_canon_span": {
+        "start": 103599,
+        "end": 104007
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "ordinem agendi et quaestiones tractandas determinare, concilii plenarii initium ac periodum indicere, illud transferre, prorogare et absolvere."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5316,
+      "end": 5454,
+      "clause_text_sha256": "6484d0ee65cef4fad6d9e53d2284a06175ee893dfc0c89cc5a3664887bb45967",
+      "containing_canon_span": {
+        "start": 5018,
+        "end": 5455
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "to determine the agenda and questions to be treated, set the opening and duration of a plenary council, transfer, extend, and dissolve it."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:45:23.795958+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed mapped agenda/duration projection; confirmed distinct questions/opening/transfer/extension/dissolution outputs are absent",
+    "verified_mapping_axiom_dependencies": {
+      "PlenaryCompetenceByCanon441": [],
+      "canon441_conference_controls_plenary_convocation_place_president_and_agenda": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:442:p1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The c. 442 p1 heading assigns the listed provincial-council acts to the metropolitan only with the consent of the majority of suffragan bishops. The mapped `ProvincialCompetenceByCanon442p1` predicate contains provincial-council convocation, place within the province, and metropolitan agenda/duration outputs, but no majority-suffragan-consent condition. The mapped rule can therefore expose the listed outputs without that source condition. This finding concerns the heading-level consent gate on the mapped aggregate; it does not certify exercise of any power.",
+    "boundary_case": "The compiled fixture derives the mapped metropolitan-convocation output while carrying an unrelated proposition that majority suffragan consent is absent. No field in the mapped structure links majority consent to convocation, place selection, or agenda/duration. The heading?s consent condition therefore has no mapped gate across the listed acts.",
+    "regression": "`c442p1_mapped_outputs_do_not_require_majority_suffragan_consent` projects metropolitan convocation from `ProvincialCompetenceByCanon442p1` alongside an unrelated `Not majorityConsent` proposition; it compiled exit 0 with no axiom dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped c. 442 p1 aggregate omits the source heading?s majority-suffragan-consent condition.",
+    "specific_reason": "The c. 442 p1 heading assigns the listed provincial-council acts to the metropolitan only with the consent of the majority of suffragan bishops. The mapped `ProvincialCompetenceByCanon442p1` predicate contains provincial-council convocation, place within the province, and metropolitan agenda/duration outputs, but no majority-suffragan-consent condition. The mapped rule can therefore expose the listed outputs without that source condition. This finding concerns the heading-level consent gate on the mapped aggregate; it does not certify exercise of any power.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [104023,104096) clause hash 6613808e42a1a68c23c1d179f608cc131d5d56e7b19323fce3aa5d42ec38c062; exact wording: Metropolitae, de consensu maioris partis Episcoporum suffraganeorum, est:",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5468,5553) clause hash c405c7b1aa26c19e1bf6fcfe9924472b4a7cae8ab592b3d387b7d50b85b0576d; language unverified: It is for the metropolitan with the consent of the majority of the suffragan bishops:",
+      "Mapped ProvincialCompetenceByCanon442p1 contains convocation, place, and agenda/duration outputs but no majority-suffragan-consent condition; the mapped structure has no majority-consent field.",
+      "Worker4.Batch001.c442p1_mapped_outputs_do_not_require_majority_suffragan_consent compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the exact pinned heading?s actor and majority-consent condition with all outputs and inputs of the mapped predicate.",
+      "Compiled a focused no-consent boundary fixture; it derives the convocation output independently of an abstract absent-consent proposition and has no axiom dependencies."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Add a majority-suffragan-consent condition to the mapped provincial competence relation and apply it to the listed acts; test absence of consent against each affected output."
+    ],
+    "recommended_resolution": "Represent majority suffragan consent as a required input to the metropolitan?s c. 442 p1 powers, preserving the separate act and scope outputs; add a boundary where consent is absent and the relevant power outputs cannot be derived.",
+    "canon": 442,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ProvincialConvocationByCanon442p1",
+      "provincial_council_convocation_requires_majority_suffragan_consent"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 104023,
+      "end": 104096,
+      "clause_text_sha256": "6613808e42a1a68c23c1d179f608cc131d5d56e7b19323fce3aa5d42ec38c062",
+      "containing_canon_span": {
+        "start": 104007,
+        "end": 104507
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Metropolitae, de consensu maioris partis Episcoporum suffraganeorum, est:"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5468,
+      "end": 5553,
+      "clause_text_sha256": "c405c7b1aa26c19e1bf6fcfe9924472b4a7cae8ab592b3d387b7d50b85b0576d",
+      "containing_canon_span": {
+        "start": 5455,
+        "end": 5997
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "It is for the metropolitan with the consent of the majority of the suffragan bishops:"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:51:58.325508+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed no-consent boundary projection; confirmed mapped relation lacks majority suffragan consent gate",
+    "verified_mapping_axiom_dependencies": {
+      "ProvincialConvocationByCanon442p1": [],
+      "provincial_council_convocation_requires_majority_suffragan_consent": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:442:p1i1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source item is the metropolitan?s act of convoking a provincial council, under c. 442 p1?s heading requiring consent of a majority of suffragan bishops. The mapped `ProvincialCompetenceByCanon442p1` gives `metropolitanConvokes` as an output with no consent input; the p1i1 regression derives that output while an independent majority-consent proposition is false. The actor is present, but the source condition is not. The inventory maps this newer predicate and theorem; an older unmapped declaration elsewhere is not used as evidence of this mapped relation.",
+    "boundary_case": "With `Not majorityConsent` present, `ProvincialCompetenceByCanon442p1` still derives `metropolitanConvokes`. The source heading conditions the metropolitan?s convocation act on majority suffragan consent. The mapped output preserves the metropolitan actor but not the required consent gate.",
+    "regression": "`c442p1i1_mapped_convocation_ignores_majority_suffragan_consent` derives metropolitan convocation and `Not majorityConsent` from the mapped predicate plus an independent no-consent proposition; it compiled exit 0 and `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped p1i1 convocation output does not require the majority suffragan consent stated in the c. 442 p1 heading.",
+    "specific_reason": "The source item is the metropolitan?s act of convoking a provincial council, under c. 442 p1?s heading requiring consent of a majority of suffragan bishops. The mapped `ProvincialCompetenceByCanon442p1` gives `metropolitanConvokes` as an output with no consent input; the p1i1 regression derives that output while an independent majority-consent proposition is false. The actor is present, but the source condition is not. The inventory maps this newer predicate and theorem; an older unmapped declaration elsewhere is not used as evidence of this mapped relation.",
+    "supporting_evidence": [
+      "Latin item source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [104100,104132) clause hash 653de7498ed6d5b8cb21824e5bc40e7302507a07513df017eb10baed7847a98b; exact wording: convocare concilium provinciale;",
+      "English item source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5557,5589) clause hash 7991859b1476467006fcfb5e6034db68633f01fc5991efc71b0f18ba2836e4dd; language unverified: to convoke a provincial council;",
+      "Mapped ProvincialCompetenceByCanon442p1 has a `metropolitanConvokes` output but no majority-suffragan-consent field or implication antecedent.",
+      "Worker4.Batch001.c442p1i1_mapped_convocation_ignores_majority_suffragan_consent compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the source item with its heading-level consent condition and the mapped p1i1 relation, checking actor and required input separately.",
+      "Compiled the no-consent boundary projection and inspected axiom dependencies; mapped convocation remains derivable without consent."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Require majority suffragan consent in the mapped convocation relation, with a negative regression showing the metropolitan cannot convoke absent that consent."
+    ],
+    "recommended_resolution": "Compose the metropolitan convocation output with the heading?s majority-suffragan-consent condition; retain the metropolitan as actor and test the same output with consent present and absent.",
+    "canon": 442,
+    "clause": "p1i1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ProvincialCompetenceByCanon442p1",
+      "canon442p1_metropolitan_controls_provincial_council_convocation_and_procedure"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 104100,
+      "end": 104132,
+      "clause_text_sha256": "653de7498ed6d5b8cb21824e5bc40e7302507a07513df017eb10baed7847a98b",
+      "containing_canon_span": {
+        "start": 104007,
+        "end": 104507
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "convocare concilium provinciale;"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5557,
+      "end": 5589,
+      "clause_text_sha256": "7991859b1476467006fcfb5e6034db68633f01fc5991efc71b0f18ba2836e4dd",
+      "containing_canon_span": {
+        "start": 5455,
+        "end": 5997
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "to convoke a provincial council;"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:56:27.031294+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed metropolitan-convocation/no-consent boundary; confirmed majority-consent gate absent",
+    "verified_mapping_axiom_dependencies": {
+      "ProvincialCompetenceByCanon442p1": [],
+      "canon442p1_metropolitan_controls_provincial_council_convocation_and_procedure": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:442:p1i2@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source item assigns the metropolitan the selection of a provincial-council place within the province, under the p1 heading?s majority-suffragan-consent condition. The mapped component is only `provincialPlaceWithinProvince`: it records the territorial bound but neither the metropolitan as selector nor the heading-level consent gate. The place output therefore preserves the geographic scope but omits the actor and consent conditions.",
+    "boundary_case": "The mapped output can be present alongside an independent proposition that majority suffragan consent is absent. It also has no predicate saying the metropolitan selected the place. Thus only the place-within-province state is captured; selection by the named actor under the stated consent condition is not.",
+    "regression": "`c442p1i2_mapped_place_scope_lacks_metropolitan_selector_and_consent` projects `provincialPlaceWithinProvince` and an independent `Not majorityConsent` proposition from the mapped aggregate; it compiled exit 0 and `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped p1i2 output records the within-province location bound but omits the metropolitan selector and majority-suffragan-consent gate.",
+    "specific_reason": "The source item assigns the metropolitan the selection of a provincial-council place within the province, under the p1 heading?s majority-suffragan-consent condition. The mapped component is only `provincialPlaceWithinProvince`: it records the territorial bound but neither the metropolitan as selector nor the heading-level consent gate. The place output therefore preserves the geographic scope but omits the actor and consent conditions.",
+    "supporting_evidence": [
+      "Latin item source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [104136,104216) clause hash 9e4e05faa48812646cb96ee5d8b48aafda67fbb326875ecf3b16760ed2d7850a; exact wording: locum ad celebrandum concilium provinciale intra provinciae territorium eligere;",
+      "English item source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5593,5686) clause hash a6064aa3ff81158c729a4dec64a9abb7b19d271b07ef55e679ded93963d037b1; language unverified: to select the place to celebrate the provincial council within the territory of the province;",
+      "Mapped ProvincialCompetenceByCanon442p1 uses `provincialPlaceWithinProvince`, with no selector or majority-suffragan-consent field for this place-selection output.",
+      "Worker4.Batch001.c442p1i2_mapped_place_scope_lacks_metropolitan_selector_and_consent compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the exact place-selection source wording with its p1 heading conditions and the mapped place output; separated actor, territory, and consent.",
+      "Compiled a focused projection and inspected its axiom dependencies; the output retains only the within-province place state."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Add a metropolitan-selected-place relation constrained to province territory and gated by majority suffragan consent; test wrong actor, out-of-province place, and absent-consent cases."
+    ],
+    "recommended_resolution": "Represent the metropolitan as selecting the provincial-council place, retain the within-province boundary, and require the p1 majority-suffragan-consent condition; add independent boundary regressions for each condition.",
+    "canon": 442,
+    "clause": "p1i2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ProvincialCompetenceByCanon442p1",
+      "canon442p1_metropolitan_controls_provincial_council_convocation_and_procedure"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 104136,
+      "end": 104216,
+      "clause_text_sha256": "9e4e05faa48812646cb96ee5d8b48aafda67fbb326875ecf3b16760ed2d7850a",
+      "containing_canon_span": {
+        "start": 104007,
+        "end": 104507
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "locum ad celebrandum concilium provinciale intra provinciae territorium eligere;"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5593,
+      "end": 5686,
+      "clause_text_sha256": "a6064aa3ff81158c729a4dec64a9abb7b19d271b07ef55e679ded93963d037b1",
+      "containing_canon_span": {
+        "start": 5455,
+        "end": 5997
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "to select the place to celebrate the provincial council within the territory of the province;"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:04:05.808158+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed within-province field and absent-consent boundary; confirmed selector and consent links are absent",
+    "verified_mapping_axiom_dependencies": {
+      "ProvincialCompetenceByCanon442p1": [],
+      "canon442p1_metropolitan_controls_provincial_council_convocation_and_procedure": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:442:p1i3@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source item assigns the metropolitan, under the p1 heading?s majority-suffragan-consent condition, to determine both agenda and questions, set the provincial council?s opening and duration, transfer it, extend it, and dissolve it. The mapped component `metropolitanSetsAgendaAndDuration` partially represents agenda/duration and names the metropolitan, but omits determination of questions, setting the opening, transfer, extension, dissolution, and the heading?s consent gate.",
+    "boundary_case": "The mapped agenda/duration output can be derived alongside an independent proposition that majority suffragan consent is absent. No output represents the metropolitan?s authority over questions, opening, transfer, extension, or dissolution. The metropolitan actor is preserved for the agenda/duration field only.",
+    "regression": "`c442p1i3_agenda_duration_only_and_no_majority_consent_gate` projects `metropolitanSetsAgendaAndDuration` and an independent `Not majorityConsent` proposition from the mapped aggregate; it compiled exit 0 and `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped p1i3 output covers only metropolitan agenda/duration; the source-listed questions, opening, transfer, extension, and dissolution acts and the majority-consent gate are absent.",
+    "specific_reason": "The source item assigns the metropolitan, under the p1 heading?s majority-suffragan-consent condition, to determine both agenda and questions, set the provincial council?s opening and duration, transfer it, extend it, and dissolve it. The mapped component `metropolitanSetsAgendaAndDuration` partially represents agenda/duration and names the metropolitan, but omits determination of questions, setting the opening, transfer, extension, dissolution, and the heading?s consent gate.",
+    "supporting_evidence": [
+      "Latin item source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [104220,104367) clause hash f5e4ff10791390374bc9a8fb117940b3418d96d5038257b53c603725edeed1b7; exact wording: ordinem agendi et quaestiones tractandas determinare, concilii provincialis initium et periodum indicere, illud transferre, prorogare et absolvere.",
+      "English item source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5690,5833) clause hash 42cfa8b31a4dd2d6bf92a4cb03716bfdab6b38c7c6f40eec88d134023c58e0e3; language unverified: to determine the agenda and questions to be treated, set the opening and duration of the provincial council, transfer, extend, and dissolve it.",
+      "Mapped ProvincialCompetenceByCanon442p1 has `metropolitanSetsAgendaAndDuration` for this item but no question, opening, transfer, extension, or dissolution fields and no majority-consent input.",
+      "Worker4.Batch001.c442p1i3_agenda_duration_only_and_no_majority_consent_gate compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared each source verb/object with the mapped output and checked the heading-level consent condition separately.",
+      "Compiled a focused agenda/duration and no-consent boundary projection and inspected its axiom dependencies."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Add separate agenda/questions, opening, transfer, extension, and dissolution outputs, and require the p1 majority-suffragan-consent condition; test the absent-consent case."
+    ],
+    "recommended_resolution": "Represent the metropolitan?s full c. 442 p1i3 action list with distinct outputs and compose each with the heading?s majority-consent condition; preserve the actor and add source-mapped regressions for each omitted act.",
+    "canon": 442,
+    "clause": "p1i3",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ProvincialCompetenceByCanon442p1",
+      "canon442p1_metropolitan_controls_provincial_council_convocation_and_procedure"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 104220,
+      "end": 104367,
+      "clause_text_sha256": "f5e4ff10791390374bc9a8fb117940b3418d96d5038257b53c603725edeed1b7",
+      "containing_canon_span": {
+        "start": 104007,
+        "end": 104507
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "ordinem agendi et quaestiones tractandas determinare, concilii provincialis initium et periodum indicere, illud transferre, prorogare et absolvere."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5690,
+      "end": 5833,
+      "clause_text_sha256": "42cfa8b31a4dd2d6bf92a4cb03716bfdab6b38c7c6f40eec88d134023c58e0e3",
+      "containing_canon_span": {
+        "start": 5455,
+        "end": 5997
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "to determine the agenda and questions to be treated, set the opening and duration of the provincial council, transfer, extend, and dissolve it."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:08:48.180877+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed agenda/duration/no-consent projection; confirmed listed action outputs and consent gate are absent",
+    "verified_mapping_axiom_dependencies": {
+      "ProvincialCompetenceByCanon442p1": [],
+      "canon442p1_metropolitan_controls_provincial_council_convocation_and_procedure": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:442:p2@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source gives the metropolitan the presidency and, when the metropolitan is legitimately impeded, gives it to a suffragan bishop elected by the other suffragan bishops. The mapped predicate encodes only `metropolitanLegitimatelyImpeded ? electedSuffraganPresides`. Although the structure has `suffraganElectedByOtherSuffragans`, the mapped predicate does not use it; and the predicate has no nonimpeded branch requiring the metropolitan to preside. Thus the impediment-triggered replacement direction is present, but election provenance and the default metropolitan-presidency relation are absent.",
+    "boundary_case": "The rule derives elected-suffragan presiding from legitimate impediment even when the separate `suffraganElectedByOtherSuffragans` field is false. When the metropolitan is not impeded, the implication is vacuously satisfied and the mapped model has no metropolitan-presides output. The source names both the election provenance and the metropolitan default.",
+    "regression": "`c442p2_elected_suffragan_output_ignores_election_by_other_suffragans` derives elected-suffragan presiding with the election-by-other-suffragans field negated; `c442p2_rule_allows_unimpeded_case_without_metropolitan_presiding_output` shows the predicate holds in the unimpeded case without a metropolitan-presides output. Both compiled exit 0 and `#print axioms` reports no dependencies. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped p2 predicate omits both the required election by other suffragan bishops and the metropolitan-presides branch when the metropolitan is not impeded.",
+    "specific_reason": "The source gives the metropolitan the presidency and, when the metropolitan is legitimately impeded, gives it to a suffragan bishop elected by the other suffragan bishops. The mapped predicate encodes only `metropolitanLegitimatelyImpeded ? electedSuffraganPresides`. Although the structure has `suffraganElectedByOtherSuffragans`, the mapped predicate does not use it; and the predicate has no nonimpeded branch requiring the metropolitan to preside. Thus the impediment-triggered replacement direction is present, but election provenance and the default metropolitan-presidency relation are absent.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [104373,104506) clause hash f89b7119811fd07b9a124736fcc8d8000271a3e4acf36b2570979a2c2871a247; exact wording: Metropolitae, eoque legitime impedito, Episcopi suffraganei ab aliis Episcopis suffraganeis electi est concilio provinciali praeesse.",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [5838,5996) clause hash 01a7e7e50e869c1f577cf901fd003dca9c016e077753839960aa1a8be888fbab; language unverified: It is for the metropolitan or, if he is legitimately impeded, a suffragan bishop elected by the other sufuffagan bishops to preside over a provincial council.",
+      "Mapped ProvincialPresidencyByCanon442p2 is only `metropolitanLegitimatelyImpeded ? electedSuffraganPresides`; it does not reference `suffraganElectedByOtherSuffragans` and has no metropolitan-presides output.",
+      "Both focused c442p2 regressions compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the source?s normal metropolitan presidency, impediment condition, alternate election provenance, and alternate presiding output with the mapped predicate and structure fields.",
+      "Compiled the election-provenance and nonimpeded boundaries and inspected axiom dependencies."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Encode metropolitan presidency as the default branch and condition the elected-suffragan alternate on both legitimate impediment and election by the other suffragans; add separate boundary checks."
+    ],
+    "recommended_resolution": "Model the metropolitan as presiding absent legitimate impediment; if impeded, require election by the other suffragan bishops before the elected suffragan presides. Test unimpeded, impeded-and-elected, and impeded-without-required-election cases.",
+    "canon": 442,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "ProvincialPresidencyByCanon442p2",
+      "canon442p2_impeded_metropolitan_is_replaced_by_elected_suffragan_president"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 104373,
+      "end": 104506,
+      "clause_text_sha256": "f89b7119811fd07b9a124736fcc8d8000271a3e4acf36b2570979a2c2871a247",
+      "containing_canon_span": {
+        "start": 104007,
+        "end": 104507
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Metropolitae, eoque legitime impedito, Episcopi suffraganei ab aliis Episcopis suffraganeis electi est concilio provinciali praeesse."
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 5838,
+      "end": 5996,
+      "clause_text_sha256": "01a7e7e50e869c1f577cf901fd003dca9c016e077753839960aa1a8be888fbab",
+      "containing_canon_span": {
+        "start": 5455,
+        "end": 5997
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "It is for the metropolitan or, if he is legitimately impeded, a suffragan bishop elected by the other sufuffagan bishops to preside over a provincial council."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:14:09.078504+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed election-provenance and unimpeded boundaries; confirmed default presidency and election gate are absent",
+    "verified_mapping_axiom_dependencies": {
+      "ProvincialPresidencyByCanon442p2": [],
+      "canon442p2_impeded_metropolitan_is_replaced_by_elected_suffragan_president": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:443:p1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The heading states that the enumerated persons must be called to particular councils and have deliberative voting rights (`convocandi sunt ... ius habent suffragii deliberativi`). The mapped predicate contains call-status Props for the enumerated classes and a `deliberativeVotesGrantedToListedBishops` Prop; the aggregate theorem simply returns those assumed fields. It does not distinguish a duty to call from the actual state that a person is called, or connect a council?s failure to call with breach of the stated duty. The voting-right state is present, but the required calling obligation is not separately represented.",
+    "boundary_case": "The mapped aggregate asserts `diocesanBishopCalled` and related call-status fields as Prop outputs. Its theorem takes the aggregate predicate as a premise and returns those same fields; there is no obligation predicate that remains in force when the actual call status is false. The aggregate vote-right field is present.",
+    "regression": "`c443p1_mapped_heading_exposes_call_and_vote_fields` projects call-status and vote-right fields from `DeliberativeMembershipByCanon443p1`; it compiled exit 0 and `#print axioms` reports no dependencies. Source/model inspection shows the type is a conjunction of Props and the mapped theorem is identity on that conjunction, with no separate call-duty relation. Command: lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0).",
+    "unresolved": "The mapped p1 heading represents called-status Props but not the source?s mandatory obligation to call the enumerated persons.",
+    "specific_reason": "The heading states that the enumerated persons must be called to particular councils and have deliberative voting rights (`convocandi sunt ... ius habent suffragii deliberativi`). The mapped predicate contains call-status Props for the enumerated classes and a `deliberativeVotesGrantedToListedBishops` Prop; the aggregate theorem simply returns those assumed fields. It does not distinguish a duty to call from the actual state that a person is called, or connect a council?s failure to call with breach of the stated duty. The voting-right state is present, but the required calling obligation is not separately represented.",
+    "supporting_evidence": [
+      "Latin source be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 span [104523,104614) clause hash 3edbc062177517a6fa47b1631a15387f6dd967dfff7f05219c34e8fdfa38e961; exact wording: Ad concilia particularia convocandi sunt atque in eisdem ius habent suffragii deliberativi:",
+      "English source 5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e span [6010,6112) clause hash 95729dd3dc80e0ff901c47228da02658f49d6dc9180379a97d4eaa36b24343d6; language unverified: The following must be called to particular councils and have the right of a deliberative vote in them:",
+      "DeliberativeMembershipByCanon443p1 is a conjunction of call-status fields and `deliberativeVotesGrantedToListedBishops`; canon443p1_three_bishop_classes_are_called_with_deliberative_vote returns the same assumed conjunction.",
+      "Worker4.Batch001.c443p1_mapped_heading_exposes_call_and_vote_fields compiled exit 0 with no axiom dependencies."
+    ],
+    "attempted_resolutions": [
+      "Compared the heading?s mandatory call phrase and deliberative-right phrase separately with the aggregate predicate and mapped theorem output.",
+      "Compiled the aggregate call/vote field projection and inspected the theorem shape; no separate call-duty operator or violation boundary is present."
+    ],
+    "attempted_repairs": [
+      "No shared-module change was made because CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean is Worker 1-owned. Represent the duty to call as distinct from a current called-status proposition and preserve the deliberative voting right as a separate legal status; add a boundary for an uncalled person despite the duty."
+    ],
+    "recommended_resolution": "Add an explicit duty-to-call relation for the enumerated member classes, distinct from actual call status, and retain the deliberative voting right as a separate output; obtain qualified canonical review of the normative encoding.",
+    "canon": 443,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/RegionalAndDiocesanCouncils.lean",
+    "mapped_declarations": [
+      "DeliberativeMembershipByCanon443p1",
+      "canon443p1_three_bishop_classes_are_called_with_deliberative_vote"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 104523,
+      "end": 104614,
+      "clause_text_sha256": "3edbc062177517a6fa47b1631a15387f6dd967dfff7f05219c34e8fdfa38e961",
+      "containing_canon_span": {
+        "start": 104507,
+        "end": 106441
+      },
+      "status": "pinned source page/span/clause hash passed; exact pinned wording checked",
+      "text": "Ad concilia particularia convocandi sunt atque in eisdem ius habent suffragii deliberativi:"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann431-459_en.html",
+      "source_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "source_lock_sha256": "5f709751298d42fdea5b2bffe3b33dfc4d3be440176dc9a7c749ac697585265e",
+      "coordinate": "normalized_page_text",
+      "start": 6010,
+      "end": 6112,
+      "clause_text_sha256": "95729dd3dc80e0ff901c47228da02658f49d6dc9180379a97d4eaa36b24343d6",
+      "containing_canon_span": {
+        "start": 5997,
+        "end": 8038
+      },
+      "status": "pinned translation page/span/clause hash passed; language remains unverified",
+      "text": "The following must be called to particular councils and have the right of a deliberative vote in them:"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:17:52.371513+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/batch-001-regressions.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "pinned_page_span_clause_hash_passed",
+    "batch_proof_verification": "passed aggregate call/vote field projection; identified unrepresented call-duty modality",
+    "verified_mapping_axiom_dependencies": {
+      "DeliberativeMembershipByCanon443p1": [],
+      "canon443p1_three_bishop_classes_are_called_with_deliberative_vote": []
+    }
+  },
+  {
     "worker": 5,
     "stable_id": "CIC:639:p1@archive-be259afe3e25",
     "initial_severity": "PASS",
@@ -37206,6 +37745,378 @@
       "Inspected c1084p3 and c1098 definitions and compiled their cross-input boundary. No shared code edit because Worker 2 owns Matrimony.lean; no canonical or factual nullity conclusion was made."
     ],
     "recommended_resolution": "Worker 2 should encode the c1098 reservation so the sterility rule’s exception is preserved. Keep actual c1098 applicability and marriage-nullity determinations within qualified review."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1085:p2@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The source states that even if a prior marriage is invalid or dissolved for any cause, another marriage is not permitted until the prior nullity or dissolution has been established legitimately and certainly. The model uses only lack of certainty in `priorMarriageNullityOrDissolutionCertain` to imply `Not marriageValid`; it does not separately represent legitimate establishment or prior-marriage status. The model’s `Not marriageValid` conclusion also goes beyond the source’s `non licet` wording unless that prohibition is independently interpreted as invalidity; that force is left unresolved for qualified review.",
+    "boundary_case": "The fixture checks the current certainty-to-no-validity implication, vacuity when the certainty flag holds, and that the predicate has no separate `priorMarriageBond` guard. This does not establish whether the source’s status conditions are complete or whether non licet entails invalidity. No actual prior marriage, attempted marriage, or nullity result is inferred.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-051-check.lean: targeted compile passed the modeled implication and certainty/no-prior-bond boundaries; mapped theorem reports no axioms. Unused-variable warnings in two independence examples are intentional demonstrations that the current predicate does not use the prior certainty input when constructing a consequence from separate assumptions.",
+    "unresolved": "Category 3: legitimate establishment is not an explicit modeled condition. Category 1: the force of non licet versus the model’s Not marriageValid output requires qualified canonical review. Worker 2 owns Matrimony.lean.",
+    "canon": 1085,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.UnestablishedPriorBondByCanon1085p2",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1085p2_unestablished_prior_nullity_blocks_new_valid_marriage"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 82842,
+        "end": 83018
+      },
+      "clause_text_sha256": "32f128972ed7b327a20efc16dbb6fa5c88ca3ea173be56b043e010180bdafe2f",
+      "text": "Quamvis prius matrimonium sit irritum aut solutum qualibet ex causa, non ideo licet aliud contrahere, antequam de prioris nullitate aut solutione legitime et certo constiterit."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 34555,
+        "end": 34776
+      },
+      "clause_text_sha256": "25434442ff59e23f29b637a2a33d8f58fcb137d31acdb2277e2d0b9a896efba0",
+      "text": "Even if the prior marriage is invalid or dissolved for any reason, it is not on that account permitted to contract another before the nullity or dissolution of the prior marriage is established legitimately and certainly."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:41:34Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-051-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-051-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.UnestablishedPriorBondByCanon1085p2",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1085p2_unestablished_prior_nullity_blocks_new_valid_marriage"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_official_vatican_page_review",
+    "batch_proof_verification": "targeted compile and axiom inspection passed; current certainty implication checked; legitimate-establishment and non-licet force issues triaged",
+    "post_repair_translation_status": "language_unverified",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1085p2_unestablished_prior_nullity_blocks_new_valid_marriage": []
+    },
+    "specific_reason": "The source requires legitimate and certain prior status, while the model has a certainty-only field and maps the prohibition to a validity output without resolving the canonical force of non licet.",
+    "supporting_evidence": [
+      "Pinned Latin c.1085 p2 SHA 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 82842-83018, clause SHA 32f128972ed7b327a20efc16dbb6fa5c88ca3ea173be56b043e010180bdafe2f: source says prior invalid/dissolved marriage for any cause; no other contract is permitted until prior nullity/dissolution is established legitimately and certainly.",
+      "Pinned English c.1085 p2 SHA 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 34555-34776, clause SHA 25434442ff59e23f29b637a2a33d8f58fcb137d31acdb2277e2d0b9a896efba0; translation status remains unverified.",
+      "UnestablishedPriorBondByCanon1085p2 is only `Not priorMarriageNullityOrDissolutionCertain -> Not marriageValid`; no separate `legitimate` status or prior-marriage condition is referenced.",
+      "The fixture compiles current rule behavior and confirms `priorMarriageBond` is unused by p2. It does not adjudicate how non licet affects validity or apply the rule to an actual marriage.",
+      "The adjacent c1085 p1 uses explicit invalid-attempt wording, but this receipt does not conclude that the p2 wording has a distinct or identical canonical effect."
+    ],
+    "attempted_repairs": [
+      "Compared exact p2 source status and prohibition wording with the predicate, fields, theorem, and adjacent p1 phrasing; compiled the current implication/boundary without code edits. Requested qualified review for non licet force and Worker 2 review for the missing legitimate-status dimension."
+    ],
+    "recommended_resolution": "Worker 2 should explicitly represent the source’s legitimate-and-certain establishment condition and prior-marriage status. Astra and qualified canonical review should resolve whether non licet itself entails invalidity; do not make an actual marriage-nullity determination."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1086:p2@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned archive clause says a dispensation from this impediment is not to be granted unless the conditions mentioned in canons 1125 and 1126 have been fulfilled. The c1086 p2 predicate represents the necessary direction that a granted disparity dispensation implies a generic `disparityDispensationConditionsFulfilled` proposition. That field is an opaque Prop on `MarriagePreparation`; the source-specific c1125 and c1126 conditions are represented separately on `MarriageFollowupDiscipline`, with no explicit mapping or shared input linking them to this c1086 field. The implication direction is represented, but the source-referenced conditions cannot be verified from the current c1086 model. This is a representation/linkage issue only; no conclusion is made about which conditions apply in a case or the legal effect of any dispensation.",
+    "boundary_case": "The fixture checks the abstract grant-implies-generic-condition predicate and the theorem rejecting the predicate when a grant and missing generic condition are supplied. It also checks the separately typed c1125/c1126 declarations. It does not establish that those source-referenced conditions are represented by the generic flag, nor does it decide any actual dispensation case.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-054-check.lean: targeted compile passed abstract implication/boundary checks and declaration inspection; mapped theorem reports no axioms.",
+    "unresolved": "Category 3: the generic conditions flag has no explicit mapping to the source-referenced c1125 and c1126 conditions. Worker 2 owns Matrimony.lean.",
+    "canon": 1086,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.DisparityOfCultDispensationByCanon1086p2",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1086p2_dispensation_without_conditions_fails",
+      "CanonLaw.Stage4.Matrimony.MixedMarriageLicenseByCanon1125",
+      "CanonLaw.Stage4.Matrimony.MixedPromiseProcedureByCanon1126"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 83187,
+        "end": 83281
+      },
+      "clause_text_sha256": "bc5ace3654e4b1bc09fde98b19ba707cbc317b6b689c10b694a88ba3a8e8cf3f",
+      "text": "Ab hoc impedimento ne dispensetur, nisi impletis condicionibus de quibus in can. 1125 et 1126."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed_alignment_unverified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 34949,
+        "end": 35077
+      },
+      "clause_text_sha256": "9cbe31af778f9c1a11bb9e4543304df6ec8c9542f142d067b3b8266c0a543342",
+      "text": "A person is not to be dispensed from this impediment unless the conditions mentioned in cann. 1125 and 1126 have been fulfilled."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:57:05Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-054-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-054-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.DisparityOfCultDispensationByCanon1086p2",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1086p2_dispensation_without_conditions_fails",
+      "CanonLaw.Stage4.Matrimony.MixedMarriageLicenseByCanon1125",
+      "CanonLaw.Stage4.Matrimony.MixedPromiseProcedureByCanon1126"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_pinned_inventory_text_hash_review",
+    "batch_proof_verification": "targeted compile and no-axiom inspection passed; abstract implication checked and source-specific linkage gap retained for Worker 2 review",
+    "post_repair_translation_status": "language_unverified_alignment_unreviewed_same_id",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1086p2_dispensation_without_conditions_fails": []
+    },
+    "specific_reason": "The c1086 predicate constrains a grant by an opaque generic flag, without an explicit mapping to the c1125/c1126 conditions named in the source; source-specific condition coverage therefore remains unverified.",
+    "supporting_evidence": [
+      "Pinned Latin source SHA-256 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 83187-83281, clause SHA-256 bc5ace3654e4b1bc09fde98b19ba707cbc317b6b689c10b694a88ba3a8e8cf3f. It expressly refers to conditions in canons 1125 and 1126.",
+      "Pinned English source SHA-256 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 34949-35077, clause SHA-256 9cbe31af778f9c1a11bb9e4543304df6ec8c9542f142d067b3b8266c0a543342. Inventory alignment is unreviewed and language remains unverified.",
+      "DisparityOfCultDispensationByCanon1086p2 is `disparityDispensationGranted -> disparityDispensationConditionsFulfilled`; `disparityDispensationConditionsFulfilled` is a bare Prop field on MarriagePreparation with no explicit c1125/c1126 link.",
+      "The c1125/c1126 model declarations checked by the fixture take a separate MarriageFollowupDiscipline input. The c1125 license predicate contains its named cause/promise/information/instruction terms, while c1126 is represented by a conference-set procedure predicate; neither is referenced by the c1086p2 predicate or theorem.",
+      "The fixture compiles the current generic implication and missing-flag boundary. It does not claim that the generic flag is false when any specific condition is absent, or determine a concrete dispensation case."
+    ],
+    "attempted_repairs": [
+      "Compared the exact c1086 p2 source spans with the c1086 predicate/field and the separately modeled c1125/c1126 declarations; compiled focused abstract implication and failure-boundary checks. No code edit was made because Worker 2 owns Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should explicitly map the generic c1086 conditions input to the source-referenced c1125 and c1126 condition structures, or preserve a documented abstraction boundary that makes those conditions verifiable. Keep any cross-canon interpretation or case-specific conclusion within qualified review."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1086:p3@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned archive clause says that when, at the time marriage was contracted, a party was commonly held baptized or baptism was doubtful, validity of the marriage is to be presumed under c1060 until certainty proves one party baptized and the other not. The c1086 p3 predicate represents only the conditional exclusion of a certain disparity determination while a common/doubtful baptism input holds. It does not encode the stated time-of-contract qualifier and does not link that input to `FavorOfMarriageByCanon1060` or a modeled `marriageValid` presumption. The separate c1060 predicate is not consumed by the c1086 p3 predicate or theorem. This is a representation/linkage gap relative to the source wording; no actual validity or nullity conclusion is made.",
+    "boundary_case": "The fixture checks the current mapping from the generic common/doubtful baptism input to absence of certainty that one party is baptized and the other is not, and the theorem boundary when certainty is supplied. It also inspects the separate c1060 favor predicate. It does not prove the source's presumption is represented by that separate predicate or decide an actual marriage case.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-055-check.lean: targeted compile passed current doubt/certainty mapping and boundary; the mapped theorem reports no axioms.",
+    "unresolved": "Category 3: c1086 p3 models only a no-certain-disparity consequence and lacks explicit time-of-contract and c1060 validity-presumption linkage. Worker 2 owns Matrimony.lean.",
+    "canon": 1086,
+    "clause": "p3",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.DisparityOfCultDoubtByCanon1086p3",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1086p3_baptism_doubt_preserves_favor_until_certainty",
+      "CanonLaw.Stage4.Matrimony.FavorOfMarriageByCanon1060",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1060_contrary_evidence_blocks_favor_of_marriage"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 83287,
+        "end": 83536
+      },
+      "clause_text_sha256": "1c42208726256ad60353b9b4120804a463b857c6eb6e3a2c17267c9dacdfdf73",
+      "text": "Si pars tempore contracti matrimonii tamquam baptizata communiter habebatur aut eius baptismus erat dubius, praesumenda est, ad normam can. 1060, validitas matrimonii, donec certo probetur alteram partem baptizatam esse, alteram vero non baptizatam."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed_alignment_unverified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 35082,
+        "end": 35369
+      },
+      "clause_text_sha256": "6fd147027bc9d0c93d8337585969019c08ee04f77364a6a6341161c9d6ad6c2e",
+      "text": "If at the time the marriage was contracted one party was commonly held to have been baptized or the baptism was doubtful, the validity of the marriage must be presumed according to the norm of can. 1060 until it is proven with certainty that one party was baptized but the other was not."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:04:28Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-055-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-055-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.DisparityOfCultDoubtByCanon1086p3",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1086p3_baptism_doubt_preserves_favor_until_certainty",
+      "CanonLaw.Stage4.Matrimony.FavorOfMarriageByCanon1060",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1060_contrary_evidence_blocks_favor_of_marriage"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_pinned_inventory_text_hash_review",
+    "batch_proof_verification": "targeted compile and no-axiom inspection passed; current uncertainty/certainty rule checked while validity-presumption/time linkage gap is triaged",
+    "post_repair_translation_status": "language_unverified_alignment_unreviewed_same_id",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1086p3_baptism_doubt_preserves_favor_until_certainty": []
+    },
+    "specific_reason": "The source includes a time-of-contract condition and a validity presumption under c1060; the p3 predicate only excludes certainty of disparity under a generic common/doubtful baptism input and is not linked to the separate c1060 favor predicate.",
+    "supporting_evidence": [
+      "Pinned Latin source SHA-256 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 83287-83536, clause SHA-256 1c42208726256ad60353b9b4120804a463b857c6eb6e3a2c17267c9dacdfdf73. Text includes `tempore contracti matrimonii`, common holding/doubt, presumption of validity under c1060, and the certainty stopping condition.",
+      "Pinned English source SHA-256 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 35082-35369, clause SHA-256 6fd147027bc9d0c93d8337585969019c08ee04f77364a6a6341161c9d6ad6c2e; language/alignment remain unverified.",
+      "DisparityOfCultDoubtByCanon1086p3 is `baptismCommonlyHeldOrDoubtful -> Not certainOneBaptizedOtherNot`; no time-of-contract or `marriageValid` output appears in that predicate.",
+      "FavorOfMarriageByCanon1060 separately refers to `favorOfLawApplied` and `contraryEvidenceProvesInvalidity`, but the c1086 p3 predicate/theorem does not consume or imply that predicate.",
+      "Fixture compilation verifies only the current c1086 p3 rule and its certainty boundary; it does not settle canonical presumption effects or facts in an actual case."
+    ],
+    "attempted_repairs": [
+      "Compared the exact source conditions and consequence with c1086 p3, the c1060 predicate, and their theorems; compiled a focused rule/boundary fixture. No code edit was made because Worker 2 owns Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should represent the source's time-of-contract condition and explicitly link the c1086 p3 presumption to the c1060 validity-presumption model, or document an abstraction that lets this source mapping be verified. Keep actual validity and cross-canon interpretation questions within qualified review."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1088:main@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned archive clause says that persons bound by a public perpetual vow of chastity in a religious institute invalidly attempt marriage. The model predicate maps its `publicPerpetualVowChastityImpediment` input to the `marriageInvalid` output, matching the consequence direction. The input is a bare Prop and no model field or declaration makes the source's religious-institute qualifier explicit; its name covers public/perpetual/vow/chastity but not institute membership. The consequence mapping is represented, while full antecedent scope remains unverified. No legal effect for any actual person or marriage is asserted.",
+    "boundary_case": "The fixture checks that the model's generic vow-impediment input yields the invalidity output, that absence of that input makes the conditional vacuous, and that a contrary non-invalid output is incompatible with the predicate under the input. It does not distinguish vows in a religious institute from other public perpetual vows, because no such qualifier exists in the modeled input.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-057-check.lean: targeted compile passed positive, no-input vacuity, contrary-output boundary, and mapped theorem axiom inspection.",
+    "unresolved": "Category 3: the model input does not explicitly encode the source's `in instituto religioso` qualifier. Worker 2 owns Matrimony.lean.",
+    "canon": 1088,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.PerpetualVowMarriageAttemptByCanon1088",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1088_public_perpetual_vow_impediment_requires_invalidity"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 83634,
+        "end": 83741
+      },
+      "clause_text_sha256": "bbacc1675db22cf15dcd45d331f25f3604f7ae131a0fff2b0589db7467dd6ed8",
+      "text": "Invalide matrimonium attentant, qui voto publico perpetuo castitatis in instituto religioso adstricti sunt."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed_alignment_unverified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 35441,
+        "end": 35543
+      },
+      "clause_text_sha256": "6b7b3a3457441d7e89474e79c766ac63b89a7fce9d446d33fb7dbc66bb72f6af",
+      "text": "Those bound by a public perpetual vow of chastity in a religious institute invalidly attempt marriage."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:14:14Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-057-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-057-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.PerpetualVowMarriageAttemptByCanon1088",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1088_public_perpetual_vow_impediment_requires_invalidity"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_pinned_inventory_text_hash_review",
+    "batch_proof_verification": "targeted compile and no-axiom inspection passed; missing religious-institute antecedent qualifier preserved as Cat 3 gap",
+    "post_repair_translation_status": "language_unverified_alignment_unreviewed_same_id",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1088_public_perpetual_vow_impediment_requires_invalidity": []
+    },
+    "specific_reason": "The source restricts the antecedent to a public perpetual vow of chastity in a religious institute. The bare modeled Prop names public/perpetual/vow/chastity but has no explicit religious-institute condition or definition.",
+    "supporting_evidence": [
+      "Pinned archive Latin source SHA-256 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 83634-83741, clause SHA-256 bbacc1675db22cf15dcd45d331f25f3604f7ae131a0fff2b0589db7467dd6ed8; the antecedent expressly includes `in instituto religioso`.",
+      "Pinned archive English source SHA-256 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 35441-35543, clause SHA-256 6b7b3a3457441d7e89474e79c766ac63b89a7fce9d446d33fb7dbc66bb72f6af; translation language/alignment remain unverified.",
+      "MarriagePreparation.publicPerpetualVowChastityImpediment is a bare Prop. PerpetualVowMarriageAttemptByCanon1088 maps it to `marriageInvalid`; there is no religious-institute field or explicit mapping in this module.",
+      "The fixture compiles the consequence and boundaries for the generic input. It does not show that the source antecedent's institute qualifier is included by that input, nor determine a real person's status."
+    ],
+    "attempted_repairs": [
+      "Compared the Latin/English source spans with the predicate, its input field, and theorem; confirmed the religious-institute phrase is not explicit in the model and compiled the consequence/boundary checks. No code edit was made because Worker 2 owns Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should represent or explicitly map the source's religious-institute qualifier in the c1088 input. Preserve the currently checked consequence direction; any real-person classification or case application remains for qualified review."
+  },
+  {
+    "worker": 5,
+    "stable_id": "CIC:1089:main@archive-853b93dd0ad7",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "The pinned archive clause says no marriage can exist between a man and a woman abducted or detained with a view to marriage unless, after the woman is separated from the captor and established in a safe and free place, she freely chooses marriage. The model instead defines `womanAbductedOrDetainedForMarriage -> womanChoosesFreelyAfterSafeSeparation`. It captures a free-choice condition for the modeled abduction input, but has no explicit field for establishment in a free place and no marriage-existence/validity output. Its failure theorem proves only that the modeled predicate is false when the choice condition is absent; it does not yield a no-marriage or invalidity consequence. This is a source/model representation and direction gap, not a conclusion about the legal effect in an actual case.",
+    "boundary_case": "The fixture checks the existing conditional and proves the modeled rule fails when abduction/detention and absence of its free-choice-after-safe-separation input are given. It does not prove that no marriage exists or is invalid, and the current model has no separate safe-and-free-place field to test.",
+    "regression": "review/audit/comprehensive-semantic/worker-5/provision-058-check.lean: targeted compile passed current conditional and missing-choice boundary; mapped theorem reports no axioms.",
+    "unresolved": "Category 3: the predicate omits an explicit safe-and-free-place qualifier and does not represent the source's no-marriage/existence consequence; Worker 2 owns Matrimony.lean.",
+    "canon": 1089,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw.Stage4.Matrimony",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.Matrimony.AbductionMarriageByCanon1089",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1089_abduction_without_free_choice_blocks_marriage"
+    ],
+    "latin_evidence": {
+      "status": "pinned_page_clause_reviewed",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 83754,
+        "end": 83986
+      },
+      "clause_text_sha256": "fd66a90e07ae9ae4d7992ee02e3ab16225b727012bea059beaaa0fd227808527",
+      "text": "Inter virum et mulierem abductam vel saltem retentam intuitu matrimonii cum ea contrahendi, nullum matrimonium consistere potest, nisi postea mulier a raptore separata et in loco tuto ac libero constituta, matrimonium sponte eligat."
+    },
+    "english_evidence": {
+      "status": "pinned_page_clause_reviewed_alignment_unverified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html",
+      "source_sha256": "9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0",
+      "coordinate": "normalized_page_text",
+      "span": {
+        "start": 35554,
+        "end": 35828
+      },
+      "clause_text_sha256": "d904658e171d947b1fda73d9720303ade39fc1a41f80e034a096540ee6fa1c02",
+      "text": "No marriage can exist between a man and a woman who has been abducted or at least detained with a view of contracting marriage with her unless the woman chooses marriage of her own accord after she has been separated from the captor and established in a safe and free place."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:19:34Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-5/provision-058-check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-5/provision-058-check.lean",
+    "verified_axiom_dependencies": [],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.Matrimony.AbductionMarriageByCanon1089",
+      "CanonLaw.Stage4.BookIVSubstantive.canon1089_abduction_without_free_choice_blocks_marriage"
+    ],
+    "repair_id": null,
+    "source_link_verification_status": "passed_pinned_inventory_text_hash_review",
+    "batch_proof_verification": "targeted compile and no-axiom inspection passed; conditional and failure boundary checked while missing free-place/existence outcome is triaged",
+    "post_repair_translation_status": "language_unverified_alignment_unreviewed_same_id",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.BookIVSubstantive.canon1089_abduction_without_free_choice_blocks_marriage": []
+    },
+    "specific_reason": "The source expressly conditions the possibility of marriage on safe and free placement and free choice; the model has no free-place predicate and its negative theorem denies only its own conditional predicate, not marriage existence/validity.",
+    "supporting_evidence": [
+      "Pinned Latin source SHA-256 853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27, span 83754-83986, clause SHA-256 fd66a90e07ae9ae4d7992ee02e3ab16225b727012bea059beaaa0fd227808527. It includes `nullum matrimonium consistere potest` and `in loco tuto ac libero constituta` before the woman's free choice.",
+      "Pinned English source SHA-256 9d1504ac3a8d94e9979c8315c0cef9d8a9ed4a28791be35b9c97251b2324cfb0, span 35554-35828, clause SHA-256 d904658e171d947b1fda73d9720303ade39fc1a41f80e034a096540ee6fa1c02; translation language/alignment remain unverified.",
+      "AbductionMarriageByCanon1089 is only `womanAbductedOrDetainedForMarriage -> womanChoosesFreelyAfterSafeSeparation`; the MarriagePreparation fields include no separate safe/free-place input or marriage-existence consequent for this predicate.",
+      "The theorem `canon1089_abduction_without_free_choice_blocks_marriage` concludes `Not (AbductionMarriageByCanon1089 m)`, not `Not m.marriageValid` or a no-marriage proposition.",
+      "The compiled fixture checks only the existing conditional and its failed-rule boundary; it does not decide a canonical effect or actual case."
+    ],
+    "attempted_repairs": [
+      "Compared the full Latin/English source span and all relevant fields/predicate/theorem; compiled the current rule and missing-choice boundary. No code edit was made because Worker 2 owns Matrimony.lean."
+    ],
+    "recommended_resolution": "Worker 2 should explicitly model the source's safe-and-free-place condition and the rule's no-marriage/existence consequence, or document a reviewed abstraction that permits those source conditions and consequence to be verified. Any actual validity/nullity application remains for qualified review."
   },
   {
     "worker": 6,
@@ -40921,5 +41832,293 @@
     "source_link_verification_status": "exact_pinned_source_hash_span_verified",
     "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 72",
     "source_link_checker_result": "passed: 72 provisions, 144 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1602:p2@archive-7eb4bdf06c28",
+    "meaning": "Defense briefs may be printed with prior judicial permission, while the secrecy obligation remains in force.",
+    "comparison": "The mapped `printedDefensePermitted` predicate requires `judgePermission=true` and `secretObligation=false`. The source makes prior judicial permission the print gate and says the secrecy obligation is preserved; it does not say that an existing secrecy obligation categorically prevents printing.",
+    "counterexample": "With judicial permission true and a secrecy obligation true, the source permits printing while the obligation remains binding; the predicate returns false and rejects that case.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested separation between judicial permission to print and the continuing secrecy duty, without allowing disclosure that violates that duty.",
+    "regression": "CIC1602p2Check.lean compiles permission/secrecy boundary cases and confirms permission plus secrecy is rejected by the mapped predicate.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1602p2Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1602 ?2 permits printing with prior judicial permission while preserving the secrecy obligation. `printedDefensePermitted` computes permission AND NOT secretObligation. It therefore treats the existence of a secrecy duty as an absolute bar to printing, rather than allowing printing subject to continued secrecy.",
+    "specific_reason": "c.1602 ?2 permits printing with prior judicial permission while preserving the secrecy obligation. `printedDefensePermitted` computes permission AND NOT secretObligation. It therefore treats the existence of a secrecy duty as an absolute bar to printing, rather than allowing printing subject to continued secrecy.",
+    "supporting_evidence": [
+      "Latin pinned p2 span/hash: data/raw/8074cb56d53601e7.html 63235-63370 9e883196e1415968dbd5e99482bd8cccc070a5f4b9a9cf6af307244ff79cddec.",
+      "English pinned p2 span/hash: data/raw/31eef94cd49c2c7c.html 36219-36392 453cd9866d4ca97b3a6bdadb1e8e086076c5be9665557bf25a3ba40cc6fecbb2.",
+      "Parallel/Agent2.lean `printedDefensePermitted` is `judgePermission && !secretObligation`; the compiled fixture shows an extant secrecy duty makes permitted printing false."
+    ],
+    "attempted_repairs": [
+      "Compared the Latin `salva secreti obligatione` and its pinned English translation with the mapped permission/secrecy condition.",
+      "Compiled positive and negative cases for permission and secrecy obligation.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should model prior judicial permission as the printing condition and retain secrecy as a separate constraint on handling/disclosure, so a secrecy obligation alone is not a blanket printing prohibition.",
+    "canon": 1602,
+    "clause": "p2",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1602p2_printing_requires_judicial_permission_and_observes_secrecy"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "9e883196e1415968dbd5e99482bd8cccc070a5f4b9a9cf6af307244ff79cddec",
+      "span": [
+        63235,
+        63370
+      ],
+      "exact_span": "Si defensiones cum praecipuis documentis typis imprimantur, praevia iudicis licentia requiritur, salva secreti obligatione, si qua sit.",
+      "text": "Si defensiones cum praecipuis documentis typis imprimantur, praevia iudicis licentia requiritur, salva secreti obligatione, si qua sit."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "453cd9866d4ca97b3a6bdadb1e8e086076c5be9665557bf25a3ba40cc6fecbb2",
+      "span": [
+        36219,
+        36392
+      ],
+      "exact_span": "To print the defense briefs along with the principal documents requires the previous permission of the judge, without prejudice to the obligation of secrecy, if such exists.",
+      "text": "To print the defense briefs along with the principal documents requires the previous permission of the judge, without prejudice to the obligation of secrecy, if such exists."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T01:50:29.412940+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1602p2Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1602p2Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1602p2_printing_requires_judicial_permission_and_observes_secrecy": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 74",
+    "source_link_checker_result": "passed: 74 provisions, 148 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1603:p1@archive-7eb4bdf06c28",
+    "meaning": "After the defenses and observations have been reciprocally communicated, either party may present responses within the brief period set by the judge.",
+    "comparison": "The mapped `partyMayReplyToOpposingDefense` is only the within-period Boolean. It captures the time condition but omits the prior reciprocal communication of the defenses/observations that triggers the response opportunity.",
+    "counterexample": "A response falls within the judge-set brief period while the defenses and observations have not been reciprocally communicated; the one-input predicate returns true with no way to reject or flag the missing prerequisite.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested a separate reciprocal-communication gate conjoined with the within-period condition for the response right.",
+    "regression": "CIC1603p1Check.lean compiles both time-boundary cases and inspects theorem dependencies; it exposes no communication state or prerequisite.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1603p1Check.lean (exit 0); mapped theorem has no axioms.",
+    "unresolved_reason": "c.1603 ?1 permits either party to present responses after the defense briefs and observations have been reciprocally communicated, within the brief period set by the judge. `partyMayReplyToOpposingDefense` takes only a within-period Boolean; it has no reciprocal-communication prerequisite or state. Thus the predicate can accept a response-period case without representing that the underlying defenses/observations were communicated to the parties.",
+    "specific_reason": "c.1603 ?1 permits either party to present responses after the defense briefs and observations have been reciprocally communicated, within the brief period set by the judge. `partyMayReplyToOpposingDefense` takes only a within-period Boolean; it has no reciprocal-communication prerequisite or state. Thus the predicate can accept a response-period case without representing that the underlying defenses/observations were communicated to the parties.",
+    "supporting_evidence": [
+      "Latin pinned p1 span/hash: data/raw/8074cb56d53601e7.html 63504-63649 177e5d7f26ca1075a8d4284fda43cfc193c0ade56b5a00748879fac752947ca2.",
+      "English pinned p1 span/hash: data/raw/31eef94cd49c2c7c.html 36560-36740 a945150934f0f7f1044d83d32e3bbcd65a9d355225e694a18f7d0177ac608b78.",
+      "Parallel/Agent2.lean `partyMayReplyToOpposingDefense` accepts only a within-brief-period Boolean and has no communication prerequisite."
+    ],
+    "attempted_repairs": [
+      "Compared the source sequence and triggering condition with the mapped single-input predicate.",
+      "Compiled in-period and outside-period boundary examples; inspected theorem dependencies.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should add a reciprocal communication condition (or reuse the c1602 presentation/publication state) alongside the judge-set brief-period condition; test that an in-period response is not authorized before communication.",
+    "canon": 1603,
+    "clause": "p1",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1603p1_each_party_may_reply_within_short_judicial_period"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "177e5d7f26ca1075a8d4284fda43cfc193c0ade56b5a00748879fac752947ca2",
+      "span": [
+        63504,
+        63649
+      ],
+      "exact_span": "Communicatis vicissim defensionibus atque animadversionibus, utrique parti responsiones exhibere licet, intra breve tempus a iudice praestitutum.",
+      "text": "Communicatis vicissim defensionibus atque animadversionibus, utrique parti responsiones exhibere licet, intra breve tempus a iudice praestitutum."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "a945150934f0f7f1044d83d32e3bbcd65a9d355225e694a18f7d0177ac608b78",
+      "span": [
+        36560,
+        36740
+      ],
+      "exact_span": "When the defense briefs and observations have been communicated to each party, either party is permitted to present responses within the brief time period established by the judge.",
+      "text": "When the defense briefs and observations have been communicated to each party, either party is permitted to present responses within the brief time period established by the judge."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:03:08.084770+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1603p1Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1603p1Check.lean",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 76",
+    "source_link_checker_result": "passed: 76 provisions, 152 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1603:p2@archive-7eb4bdf06c28",
+    "meaning": "Each party receives this response right once; the judge may grant it a second time for grave cause, with a grant to one party deemed granted to the other.",
+    "comparison": "The mapped `secondPartyReplyAllowed` conjoins grave cause with an equal-grant Boolean. It covers the condition and symmetry for a second grant but has no first-versus-second use count or default-once state, despite the source?s express limit.",
+    "counterexample": "The predicate cannot distinguish a first response from an unauthorized third response: grave cause and the equal-grant flag can be true independently of how many times the right was exercised.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested an explicit once-only baseline/right-use count with grave-cause second-grant and equal treatment of the parties.",
+    "regression": "CIC1603p2Check.lean compiles the grave-cause/equal-grant conjunction boundaries and inspects theorem dependencies; no prior-grant or response-count state is present.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1603p2Check.lean (exit 0); mapped theorem depends only on propext.",
+    "unresolved_reason": "c.1603 ?2 grants the response right only once by default; a second grant requires the judge to find grave cause, and a grant to one party is considered granted to the other. `secondPartyReplyAllowed` checks grave cause and equal grant but has no response-count or first-grant state, so it does not encode the default one-time limit.",
+    "specific_reason": "c.1603 ?2 grants the response right only once by default; a second grant requires the judge to find grave cause, and a grant to one party is considered granted to the other. `secondPartyReplyAllowed` checks grave cause and equal grant but has no response-count or first-grant state, so it does not encode the default one-time limit.",
+    "supporting_evidence": [
+      "Latin pinned p2 span/hash: data/raw/8074cb56d53601e7.html 63655-63815 4265788c375ab0b8629e6c7679ded75e3ce9a707984b9a8312959f1f0b2305f4.",
+      "English pinned p2 span/hash: data/raw/31eef94cd49c2c7c.html 36745-36954 e060506424fba7029bd398faeaa7b97468ea19649e2820534adb86204adda41b.",
+      "Parallel/Agent2.lean `secondPartyReplyAllowed` has only grave-cause and equal-grant inputs; neither response count nor prior exercise is represented."
+    ],
+    "attempted_repairs": [
+      "Compared source once-only and grave-cause second-grant conditions with the mapping inputs.",
+      "Compiled grave-cause/equal-grant boundary examples and inspected the theorem dependencies.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should model the right?s once-only baseline and allow a second use only for grave cause, making a grant to either party symmetric; include a regression rejecting a third use.",
+    "canon": 1603,
+    "clause": "p2",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1603p2_second_reply_needs_grave_cause_and_is_equal_for_both_parties"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "4265788c375ab0b8629e6c7679ded75e3ce9a707984b9a8312959f1f0b2305f4",
+      "span": [
+        63655,
+        63815
+      ],
+      "exact_span": "Hoc ius partibus semel tantum esto, nisi iudici gravi ex causa iterum videatur concedendum; tunc autem concessio, uni parti facta, alteri quoque data censeatur.",
+      "text": "Hoc ius partibus semel tantum esto, nisi iudici gravi ex causa iterum videatur concedendum; tunc autem concessio, uni parti facta, alteri quoque data censeatur."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "e060506424fba7029bd398faeaa7b97468ea19649e2820534adb86204adda41b",
+      "span": [
+        36745,
+        36954
+      ],
+      "exact_span": "The parties are given this right only once unless the judge decides that it must be granted a second time for a grave cause; then, however, the grant made to one party is considered as given to the other also.",
+      "text": "The parties are given this right only once unless the judge decides that it must be granted a second time for a grave cause; then, however, the grant made to one party is considered as given to the other also."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:07:51.280709+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1603p2Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1603p2Check.lean",
+    "verified_axiom_dependencies": {
+      "canon1603p2_second_reply_needs_grave_cause_and_is_equal_for_both_parties": [
+        "propext"
+      ]
+    },
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 77",
+    "source_link_checker_result": "passed: 77 provisions, 154 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1604:p2@archive-7eb4bdf06c28",
+    "meaning": "After written discussion of the case, the judge may order a moderate oral debate before the tribunal to clarify some questions.",
+    "comparison": "The mapped `oralDiscussionMayFollowWrittenDiscussion` only tests whether the judge orders for clarification. It omits the source?s prerequisite of written discussion, the moderation limit, and the oral debate before the tribunal.",
+    "counterexample": "The judge-order Boolean can be true even if the case discussion was not written or the ordered oral debate is not moderate/before the tribunal; the model cannot distinguish those cases.",
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production edit because Agent2.lean is Worker 3-owned. Requested written-discussion, moderation, tribunal-session, and clarification conditions in the mapped authorization gate.",
+    "regression": "CIC1604p2Check.lean compiles judge-order boundary cases and checks theorem dependencies; no written-discussion, moderation, or sitting state is provided.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1604p2Check.lean (exit 0); theorem reports no axiom dependencies.",
+    "unresolved_reason": "c.1604 ?2 permits the judge, when the case has been discussed in writing, to order a moderate oral debate before the tribunal to clarify some questions. `oralDiscussionMayFollowWrittenDiscussion` takes only a judge-order/clarification Boolean and does not represent the written-discussion prerequisite, moderation, or the debate before a tribunal session.",
+    "specific_reason": "c.1604 ?2 permits the judge, when the case has been discussed in writing, to order a moderate oral debate before the tribunal to clarify some questions. `oralDiscussionMayFollowWrittenDiscussion` takes only a judge-order/clarification Boolean and does not represent the written-discussion prerequisite, moderation, or the debate before a tribunal session.",
+    "supporting_evidence": [
+      "Latin pinned p2 span/hash: data/raw/8074cb56d53601e7.html 64056-64210 357c74f7d59c935cb194b1dd9cfbb1af792b7950fe882c1b3f23a0a079987946.",
+      "English pinned p2 span/hash: data/raw/31eef94cd49c2c7c.html 37252-37433 64e681ae6fb77818a4f876c96b59ca836b6a60e770821b9f3237523d5810c639.",
+      "Parallel/Agent2.lean `oralDiscussionMayFollowWrittenDiscussion` is a single judge-order Boolean; no written-discussion, moderation, or tribunal-session inputs occur."
+    ],
+    "attempted_repairs": [
+      "Compared all source conditions and purpose with the mapped Boolean and theorem.",
+      "Compiled positive and negative order cases; inspected theorem dependencies.",
+      "Requested Worker 3 owner repair; no shared module edit."
+    ],
+    "recommended_resolution": "Worker 3 should represent the written-discussion prerequisite and the moderate oral debate before the tribunal to clarify questions; add regression cases rejecting an order without the written-discussion prerequisite and one outside the scoped form.",
+    "canon": 1604,
+    "clause": "p2",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/Parallel/Agent2.lean",
+    "mapped_declarations": [
+      "canon1604p2_oral_argument_may_be_ordered_to_clarify_questions"
+    ],
+    "latin_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVII_la.html",
+      "cache": "data/raw/8074cb56d53601e7.html",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "clause_sha256": "357c74f7d59c935cb194b1dd9cfbb1af792b7950fe882c1b3f23a0a079987946",
+      "span": [
+        64056,
+        64210
+      ],
+      "exact_span": "Si causae discussio scripto facta sit, iudex potest statuere ut moderata disputatio fiat ore pro tribunali sedente, ad quaestiones nonnullas illustrandas.",
+      "text": "Si causae discussio scripto facta sit, iudex potest statuere ut moderata disputatio fiat ore pro tribunali sedente, ad quaestiones nonnullas illustrandas."
+    },
+    "english_evidence": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib7-cann1501-1670_en.html",
+      "cache": "data/raw/31eef94cd49c2c7c.html",
+      "raw_sha256": "89ccc194541a6498e247320356cc49e353fe1ac03bd2907ce82ab8745dd5eb3d",
+      "clause_sha256": "64e681ae6fb77818a4f876c96b59ca836b6a60e770821b9f3237523d5810c639",
+      "span": [
+        37252,
+        37433
+      ],
+      "exact_span": "If the discussion of the case has been done in writing, the judge can order a moderate oral debate to be held before a session of the tribunal in order to explain certain questions.",
+      "text": "If the discussion of the case has been done in writing, the judge can order a moderate oral debate to be held before a session of the tribunal in order to explain certain questions."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-21T02:23:33.316896+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/CIC1604p2Check.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/CIC1604p2Check.lean",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "exact_pinned_source_hash_span_verified",
+    "source_link_checker": "review/audit/comprehensive-semantic/worker-6/verify_batch_sources.py --limit 80",
+    "source_link_checker_result": "passed: 80 provisions, 160 Latin/English source spans; pinned raw page SHA, normalized source span text, and clause SHA matched inventory."
   }
 ]

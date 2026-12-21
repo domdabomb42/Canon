@@ -1,0 +1,26 @@
+{
+  "id": "WEB-835-P4",
+  "canon": "835",
+  "provision": "p4",
+  "language": "latin",
+  "observed": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose liturgicas celebrationes, eucharisticam praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+  "editorial_reading": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose in liturgicis celebrationibus, in eucharistica praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p152",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+  "controlling_witness_latin_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose in liturgicis celebrationibus, in eucharistica praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 182,
+    "page_text_sha256": "99cc0884f54b8785f5f24854048c6d3dd25bb6d9368564855012bcd7246a703e",
+    "start": 1032,
+    "end": 1341,
+    "clause_text_sha256": "3ba7eb57546c708a9f58277e5c1149b3bacc25c51547d44e1674be955c5ac70c"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "AAS ablative with prepositions in liturgicis celebrationibus, in eucharistica vs electronic accusatives liturgicas celebrationes, eucharisticam. English aligns with AAS sense. Individual applicability unapproved."
+}

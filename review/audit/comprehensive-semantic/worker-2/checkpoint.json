@@ -84,9 +84,26 @@
       "alternate_source_rows_verified": 7,
       "supplementary_proposal_source_checks": 11,
       "residual_receipts_triaged": 0
+    },
+    {
+      "batch": 8,
+      "count": 50,
+      "start_id": "CIC:816:p1@archive-9184880a33a2",
+      "end_id": "CIC:838:p1@CIC:838:whole:magnum_principium_2017",
+      "report": "batch-008-report.md",
+      "regression_proofs": 1567,
+      "source_link_mappings": 142,
+      "proof_declarations_inspected": 1739,
+      "alternate_source_rows_verified": 6,
+      "supplementary_proposal_source_checks": 20,
+      "residual_receipts_triaged": 0,
+      "full_build_jobs": 1986,
+      "full_proof_declarations_inspected": 20032,
+      "focused_pytest_passed": 51,
+      "provisional_book4_alternate_tests_passed": 3
     }
   ],
-  "updated_at": "2026-12-21T01:27:26.214700+00:00",
+  "updated_at": "2026-12-21T01:55:11.629582+00:00",
   "pending_compile": 0,
   "assignment_generation": "six-worker-v2-20261220"
 }

@@ -5,6 +5,7 @@ import CanonLaw.Stage4.ReligiousDismissal
 import CanonLaw.Stage4.SecularInstitutesAndSocieties
 import CanonLaw.Stage4.TeachingAuthority
 import CanonLaw.Stage4.EducationAndPublication
+import CanonLaw.Stage4.SacramentalFoundations
 
 open CanonLaw.Stage4.ReligiousFormationAndProfession
 
@@ -4061,21 +4062,6 @@ example {Cause Delict Act Response Right Obligation : Type}
     (noAdditionalCauseDutyPerformance : ¬ c.constitutionDeterminesOtherDismissalCauses) :
     ¬ C729AdditionalConstitutionalDuty c := fun h => noAdditionalCauseDutyPerformance (h member)
 
--- Positive affirmative-duty interpretation of c729: the common scheme
--- and the additional constitutional determination are jointly satisfied.
-example {Cause Delict Act Response Right Obligation : Type}
-    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
-    (common : C729SecularDismissalRules c)
-    (determination : c.constitutionDeterminesOtherDismissalCauses) :
-    C729SecularDismissalRules c ∧ C729AdditionalConstitutionalDuty c :=
-  ⟨common, fun _ => determination⟩
-
-example {Cause Delict Act Response Right Obligation : Type}
-    (c : C729SecularDismissalCase Cause Delict Act Response Right Obligation)
-    (affirmative : C729SecularDismissalRules c ∧ C729AdditionalConstitutionalDuty c)
-    (member : c.memberOfSecularInstitute) : c.constitutionDeterminesOtherDismissalCauses :=
-  affirmative.2 member
-
 -- The pinned archive c729 repeats the post-2019 restriction, and a penal
 -- ground without the required process does not establish a legitimate route.
 example {Cause Delict Act Response Right Obligation : Type}
@@ -7932,3 +7918,1130 @@ open CanonLaw.Stage4.EducationAndPublication in
 example (u : EcclesiasticalUniversityPurposeCase) (noUniversity : ¬ u.ecclesiasticalUniversity)
     (noFaculty : ¬ u.ecclesiasticalFaculty) : EcclesiasticalUniversityPurpose u :=
   fun scope => False.elim (scope.elim noUniversity noFaculty)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityConstitutionCase) (approved : u.constitutionApprovedByApostolicSee)
+    (_notErected : ¬ u.erectedByApostolicSee) : EcclesiasticalInstitutionConstitutionSourceGate u :=
+  Or.inr approved
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityConstitutionCase) (erected : u.erectedByApostolicSee) :
+    EcclesiasticalInstitutionConstitutionSourceGate u := Or.inl erected
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityConstitutionCase) (faculty : u.ecclesiasticalFaculty)
+    (constituted : u.actuallyConstituted) (noErection : ¬ u.erectedByApostolicSee)
+    (noApproval : ¬ u.constitutionApprovedByApostolicSee) : ¬ EcclesiasticalInstitutionConstitutionByCanon816p1 u :=
+  fun rule => False.elim (((rule (Or.inr faculty)).2 constituted).elim noErection noApproval)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityConstitutionCase) (direction : u.superiorDirectionBelongsToApostolicSee)
+    (notConstituted : ¬ u.actuallyConstituted) : EcclesiasticalInstitutionConstitutionByCanon816p1 u :=
+  fun _ => ⟨direction, fun constituted => False.elim (notConstituted constituted)⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityFormationPlanCase) (rule : EcclesiasticalUniversityFormationPlan u)
+    (faculty : u.constitution.ecclesiasticalFaculty) :
+    u.institutionBoundToHaveOwnStatutesApprovedByApostolicSee ∧
+    u.institutionBoundToHaveOwnStudyPlanApprovedByApostolicSee := rule (Or.inr faculty)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityFormationPlanCase) (university : u.constitution.ecclesiasticalUniversity)
+    (noPlan : ¬ u.institutionBoundToHaveOwnStudyPlanApprovedByApostolicSee) :
+    ¬ EcclesiasticalUniversityFormationPlan u := fun rule => noPlan (rule (Or.inl university)).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityFormationPlanCase)
+    (noUniversity : ¬ u.constitution.ecclesiasticalUniversity) (noFaculty : ¬ u.constitution.ecclesiasticalFaculty) :
+    EcclesiasticalUniversityFormationPlan u := fun scope => False.elim (scope.elim noUniversity noFaculty)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalDegreeAuthorityCase) (approved : u.institutionApprovedByApostolicSee)
+    (_notErected : ¬ u.institutionErectedByApostolicSee) : EcclesiasticalDegreeAuthority u :=
+  fun _ _ => Or.inr approved
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalDegreeAuthorityCase) (faculty : u.institutionIsFaculty)
+    (capacity : u.canConferAcademicDegreesWithCanonicalEffects)
+    (noErection : ¬ u.institutionErectedByApostolicSee) (noApproval : ¬ u.institutionApprovedByApostolicSee) :
+    ¬ EcclesiasticalDegreeAuthority u :=
+  fun rule => False.elim ((rule (Or.inr faculty) capacity).elim noErection noApproval)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalDegreeAuthorityCase) (noCapacity : ¬ u.canConferAcademicDegreesWithCanonicalEffects) :
+    EcclesiasticalDegreeAuthority u := fun _ capacity => False.elim (noCapacity capacity)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityCatholicNormsCase) (rule : EcclesiasticalUniversityObservesCatholicNorms u)
+    (faculty : u.constitution.ecclesiasticalFaculty) (_notCatholicUniversity : ¬ u.governance.catholicUniversity)
+    (competent : u.governance.authorityCompetentAccordingToStatutes) :
+    u.governance.authorityChargedToProvideQualifiedAppointments :=
+  ((rule (Or.inr faculty)).1 ⟨True.intro, competent⟩).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityCatholicNormsCase) (faculty : u.constitution.ecclesiasticalFaculty)
+    (teaches : u.theologyTeaching.teachesTheologicalDisciplines)
+    (noMandate : ¬ u.theologyTeaching.hasMandateFromCompetentEcclesiasticalAuthority) :
+    ¬ EcclesiasticalUniversityObservesCatholicNorms u :=
+  fun rule => noMandate ((rule (Or.inr faculty)).2.2.1 ⟨True.intro, teaches⟩)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityCatholicNormsCase)
+    (noUniversity : ¬ u.constitution.ecclesiasticalUniversity)
+    (noFaculty : ¬ u.constitution.ecclesiasticalFaculty) :
+    EcclesiasticalUniversityObservesCatholicNorms u :=
+  fun scope => False.elim (scope.elim noUniversity noFaculty)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityCatholicNormsCase) (rule : EcclesiasticalUniversityObservesCatholicNorms u)
+    (faculty : u.constitution.ecclesiasticalFaculty) (a : u.oversight.authority)
+    (conference : u.oversight.concernedConferenceOfBishops a) :
+    u.oversight.authorityHasDutyToWatchForFaithfulCatholicDoctrineObservance a :=
+  ((rule (Or.inr faculty)).2.1 True.intro a (Or.inl conference)).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : EcclesiasticalUniversityCatholicNormsCase) (rule : EcclesiasticalUniversityObservesCatholicNorms u)
+    (faculty : u.constitution.ecclesiasticalFaculty) (bishop : u.pastoralCare.diocesanBishop)
+    (institute : u.pastoralCare.university) (scope : u.pastoralCare.universityWithinDiocesanPastoralScope institute) :
+    u.pastoralCare.bishopChargedToEnsureCatholicUniversityCenter institute :=
+  (((rule (Or.inr faculty)).2.2.2 bishop).2.2 institute scope).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : HigherStudyCandidateByCanon819) (rule : HigherStudyDutyByCanon819 u)
+    (superior : u.competentInstituteSuperior) (need : u.goodOfReligiousInstituteRequiresStudy)
+    (chosen : u.candidateChosenForRequiredStudy) : u.authorityBoundToSendChosenCandidateToEcclesiasticalUniversityOrFaculty :=
+  ((rule (Or.inr superior) (Or.inr (Or.inl need))).2 chosen).2.2.2.2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : HigherStudyCandidateByCanon819) (bishop : u.diocesanBishop)
+    (need : u.goodOfDioceseRequiresStudy) (chosen : u.candidateChosenForRequiredStudy)
+    (notVirtuous : ¬ u.candidateOutstandingInVirtue) : ¬ HigherStudyDutyByCanon819 u :=
+  fun rule => notVirtuous ((rule (Or.inl bishop) (Or.inl need)).2 chosen).2.2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : HigherStudyCandidateByCanon819) (duty : u.authorityBoundToArrangeSendingQualifiedPersonsForRequiredStudy)
+    (notChosen : ¬ u.candidateChosenForRequiredStudy) : HigherStudyDutyByCanon819 u :=
+  fun _ _ => ⟨duty, fun chosen => False.elim (notChosen chosen)⟩
+
+open CanonLaw.Stage4.SecularInstitutesAndSocieties in
+example (e : SocietyOutOfSocietyExtensionCase) (articleApplicable beyondGrantedTerm : Prop)
+    (rule : SocietyReservedExtensionCompetenceByPraedicateEvangeliumArticle124 e articleApplicable beyondGrantedTerm)
+    (original : e.originalIndultWasLegitimatelyGrantedUnderCanon745)
+    (beyondThreeYears : SocietyReservedExtensionExceedsThreeYearLimit e)
+    (applies : articleApplicable) (beyond : beyondGrantedTerm)
+    (_noActualApproval : ¬ e.dicasteryApprovesThisExtension) :
+    e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument :=
+  canon745_article124_competence_for_qualified_reserved_extension e articleApplicable beyondGrantedTerm
+    rule original beyondThreeYears applies beyond
+
+open CanonLaw.Stage4.SecularInstitutesAndSocieties in
+example (e : SocietyOutOfSocietyExtensionCase) (articleApplicable beyondGrantedTerm : Prop)
+    (original : e.originalIndultWasLegitimatelyGrantedUnderCanon745)
+    (beyondThreeYears : SocietyReservedExtensionExceedsThreeYearLimit e)
+    (applies : articleApplicable) (beyond : beyondGrantedTerm)
+    (noAuthority : ¬ e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument) :
+    ¬ SocietyReservedExtensionCompetenceByPraedicateEvangeliumArticle124 e articleApplicable beyondGrantedTerm :=
+  fun rule => noAuthority (rule ⟨original, beyondThreeYears, applies, beyond⟩)
+
+open CanonLaw.Stage4.SecularInstitutesAndSocieties in
+example (e : SocietyOutOfSocietyExtensionCase) (articleApplicable beyondGrantedTerm : Prop)
+    (notApplicable : ¬ articleApplicable) :
+    SocietyReservedExtensionCompetenceByPraedicateEvangeliumArticle124 e articleApplicable beyondGrantedTerm :=
+  fun scope => False.elim (notApplicable scope.2.2.1)
+
+open CanonLaw.Stage4.SecularInstitutesAndSocieties in
+example (e : SocietyOutOfSocietyExtensionCase) (rule : SocietyReservedExtensionConditionalRule e)
+    (_primaryAuthority : e.applicableDicasteryExtensionAuthorityEstablishedFromPrimaryInstrument)
+    (notApproved : ¬ e.dicasteryApprovesThisExtension) : ¬ e.actualReservedExtensionGranted :=
+  fun granted => notApproved (rule granted).2.2.2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (a : AcademicCooperation) (rule : AcademicCooperationNorm a)
+    (actor : a.moderatorOrProfessorOfEcclesiasticalUniversityOrFaculty)
+    (i : a.otherInstitution) (other : a.otherUniversityOrFaculty i)
+    (_nonEcclesiastical : a.otherInstitutionNonEcclesiastical i) :
+    a.cooperationIncludesPromotionOfCoordinatedScientificResearch i :=
+  ((rule actor).2 i other).2.2.2.2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (a : AcademicCooperation) (actor : a.moderatorOrProfessorOfEcclesiasticalUniversityOrFaculty)
+    (f g : a.faculty) (same : a.distinctFacultiesOfSameUniversity f g)
+    (permits : a.subjectMatterPermitsMutualAssistance f g)
+    (noAssistance : ¬ a.responsiblePersonsChargedToEnsureMutualFacultyAssistance f g) :
+    ¬ AcademicCooperationNorm a := fun rule => noAssistance ((rule actor).1 f g same permits)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (a : AcademicCooperation) (noPermits : ∀ f g, ¬ a.subjectMatterPermitsMutualAssistance f g)
+    (none : ∀ i, ¬ a.otherUniversityOrFaculty i) : AcademicCooperationNorm a :=
+  fun _ => ⟨fun f g _ permits => False.elim (noPermits f g permits),
+    fun i other => False.elim (none i other)⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : HigherReligiousSciencesInstituteCase) (rule : HigherInstituteProvisionWhenFeasible u)
+    (conference : u.conferenceOfBishops) (bishop : u.diocesanBishop) (possible : u.establishmentPossible) :
+    u.conferenceChargedToProvideEstablishment ∧ u.bishopChargedToProvideEstablishment :=
+  higher_institute_provision_is_conditioned_by_feasibility u rule conference bishop possible
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : HigherReligiousSciencesInstituteCase) (i : u.institute) (higher : u.higherInstituteOfReligiousSciences i)
+    (noCulture : ¬ u.otherDisciplinesOfChristianCultureToBeTaught i) :
+    ¬ HigherInstituteProvisionWhenFeasible u := fun rule => noCulture (rule.2.2 i higher).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (u : HigherReligiousSciencesInstituteCase) (impossible : ¬ u.establishmentPossible)
+    (none : ∀ i, ¬ u.higherInstituteOfReligiousSciences i) : HigherInstituteProvisionWhenFeasible u :=
+  ⟨fun scope => False.elim (impossible scope.2), fun scope => False.elim (impossible scope.2),
+    fun i higher => False.elim (none i higher)⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PastoralCommunicationsCase) (rule : PastoralUseOfCommunications c)
+    (pastor : c.churchPastor) (ministry : c.fulfillingPastoralFunction) :
+    c.pastorBoundToEndeavorUseSocialCommunicationInMinistry := rule.2 ⟨pastor, ministry⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PastoralCommunicationsCase) (pastor : c.churchPastor) (ministry : c.fulfillingPastoralFunction)
+    (noDuty : ¬ c.pastorBoundToEndeavorUseSocialCommunicationInMinistry) : ¬ PastoralUseOfCommunications c :=
+  fun rule => noDuty (rule.2 ⟨pastor, ministry⟩)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PastoralCommunicationsCase) (right : c.churchHasOwnRightToUseSocialCommunication)
+    (notPastor : ¬ c.churchPastor) : PastoralUseOfCommunications c :=
+  ⟨right, fun h => False.elim (notPastor h.1)⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PastoralMediaTeachingCase) (rule : PastoralMediaTeachingByCanon822p2 c)
+    (pastor : c.pastor.churchPastor) (p : c.faithful) (faithful : c.christianFaithful p) :
+    c.pastorBoundToTeachCooperationDuty p ∧ c.faithfulBoundToCooperateForChristianSpiritInUseOfSocialCommunication p :=
+  ⟨(rule pastor p faithful).1, (rule pastor p faithful).2.2⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PastoralMediaTeachingCase) (pastor : c.pastor.churchPastor) (p : c.faithful)
+    (faithful : c.christianFaithful p) (noHuman : ¬ c.faithfulBoundToCooperateForHumanSpiritInUseOfSocialCommunication p) :
+    ¬ PastoralMediaTeachingByCanon822p2 c := fun rule => noHuman (rule pastor p faithful).2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PastoralMediaTeachingCase) (notPastor : ¬ c.pastor.churchPastor) :
+    PastoralMediaTeachingByCanon822p2 c := fun pastor => False.elim (notPastor pastor)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : FaithfulPastoralMediaSupportCase) (rule : FaithfulPastoralMediaSupportByCanon822p3 c)
+    (p : c.person) (faithful : c.christianFaithful p)
+    (_notUser : ¬ c.hasAnyRoleInUseOfSocialCommunication p) (_notRegulator : ¬ c.hasAnyRoleInRegulationOfSocialCommunication p) :
+    c.faithfulChargedToAssistPastoralAction p := (rule p faithful).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : FaithfulPastoralMediaSupportCase) (p : c.person) (faithful : c.christianFaithful p)
+    (regulator : c.hasAnyRoleInRegulationOfSocialCommunication p) (noPriority : ¬ c.faithfulEspeciallyChargedIfInvolved p) :
+    ¬ FaithfulPastoralMediaSupportByCanon822p3 c :=
+  fun rule => noPriority ((rule p faithful).2.2 (Or.inl regulator))
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : FaithfulPastoralMediaSupportCase) (none : ∀ p, ¬ c.christianFaithful p) :
+    FaithfulPastoralMediaSupportByCanon822p3 c := fun p faithful => False.elim (none p faithful)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : EcclesialMediaOversightCase) (rule : EcclesialMediaOversight c)
+    (actor : c.churchPastoralAuthorityWithinCompetence) (w : c.writing)
+    (publication : c.writingToBePublishedByFaithful w) (touches : c.writingTouchesFaithOrMorals w)
+    (_notHarmful : ¬ c.writingHarmsCorrectFaithOrGoodMorals w) : c.pastorHasRightToDemandSubmissionForJudgment w :=
+  ((rule actor).2.2.1 w publication touches).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : EcclesialMediaOversightCase) (actor : c.churchPastoralAuthorityWithinCompetence)
+    (w : c.writing) (harmful : c.writingHarmsCorrectFaithOrGoodMorals w)
+    (noDuty : ¬ c.pastorHasDutyToCondemnWriting w) : ¬ EcclesialMediaOversight c :=
+  fun rule => noDuty ((rule actor).2.2.2 w harmful).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : EcclesialMediaOversightCase)
+    (watchRight : c.pastorHasRightToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia)
+    (watchDuty : c.pastorHasDutyToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia)
+    (noPublication : ∀ w, ¬ c.writingToBePublishedByFaithful w)
+    (noHarmful : ∀ w, ¬ c.writingHarmsCorrectFaithOrGoodMorals w) : EcclesialMediaOversight c :=
+  fun _ => ⟨watchRight, watchDuty, fun w publication => False.elim (noPublication w publication),
+    fun w harmful => False.elim (noHarmful w harmful)⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : EcclesialMediaOversightJurisdictionCase) (rule : EcclesialMediaOversightJurisdictionByCanon823p2 c)
+    (council : c.bishopsAssembledInParticularCouncil) (entrusted : c.faithfulEntrustedToAuthorityCare) :
+    c.oversightWithinThisRecipientScope.pastorHasRightToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia := by
+  have h := rule (Or.inl ⟨Or.inr (Or.inl council), entrusted⟩)
+  exact (h.2 h.1).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : EcclesialMediaOversightJurisdictionCase) (rule : EcclesialMediaOversightJurisdictionByCanon823p2 c)
+    (supreme : c.supremeChurchAuthority) (people : c.recipientAmongEntirePeopleOfGod)
+    (_notEntrusted : ¬ c.faithfulEntrustedToAuthorityCare) :
+    c.oversightWithinThisRecipientScope.churchPastoralAuthorityWithinCompetence :=
+  (rule (Or.inr ⟨supreme, people⟩)).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : EcclesialMediaOversightJurisdictionCase) (conference : c.bishopsAssembledInEpiscopalConference)
+    (entrusted : c.faithfulEntrustedToAuthorityCare)
+    (noCompetence : ¬ c.oversightWithinThisRecipientScope.churchPastoralAuthorityWithinCompetence) :
+    ¬ EcclesialMediaOversightJurisdictionByCanon823p2 c :=
+  fun rule => noCompetence (rule (Or.inl ⟨Or.inr (Or.inr conference), entrusted⟩)).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : EcclesialMediaOversightJurisdictionCase) (notEntrusted : ¬ c.faithfulEntrustedToAuthorityCare)
+    (notSupreme : ¬ c.supremeChurchAuthority) : EcclesialMediaOversightJurisdictionByCanon823p2 c :=
+  fun scope => False.elim (scope.elim (fun h => notEntrusted h.2) (fun h => notSupreme h.1))
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PublicationOrdinarySelectionCase) (proper : c.candidateIsProperLocalOrdinaryOfAuthor)
+    (_notPlace : ¬ c.candidateIsLocalOrdinaryOfPlaceOfPublication) : DefaultOrdinaryEligibleByCanon824p1 c := Or.inl proper
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PublicationOrdinarySelectionCase) (place : c.candidateIsLocalOrdinaryOfPlaceOfPublication) :
+    DefaultOrdinaryEligibleByCanon824p1 c := Or.inr place
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PublicationOrdinarySelectionCase) (approval : c.localOrdinaryApprovalRequiredUnderThisTitle)
+    (defaultApplies : ¬ c.otherwiseEstablishedByLaw) (sought : c.actuallySeeksRequiredPermissionOrApprovalFromCandidate)
+    (noProper : ¬ c.candidateIsProperLocalOrdinaryOfAuthor) (noPlace : ¬ c.candidateIsLocalOrdinaryOfPlaceOfPublication) :
+    ¬ OrdinaryPublicationLicense c := fun rule => False.elim ((rule (Or.inr approval) defaultApplies sought).elim noProper noPlace)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PublicationOrdinarySelectionCase) (otherwise : c.otherwiseEstablishedByLaw) :
+    OrdinaryPublicationLicense c := fun _ defaultApplies => False.elim (defaultApplies otherwise)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PublicWritingScopeCase) (rule : PublicWritingScope c)
+    (publicIntent : c.writingDestinedForPublicDistribution) (n : c.prescript)
+    (bookRule : c.establishedBookPrescriptOfThisTitle n) (noContrary : ¬ c.otherwiseEvidentForThisWritingAndPrescript n) :
+    c.bookPrescriptAppliesToWriting n := rule publicIntent n bookRule noContrary
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PublicWritingScopeCase) (publicIntent : c.writingDestinedForPublicDistribution)
+    (n : c.prescript) (bookRule : c.establishedBookPrescriptOfThisTitle n)
+    (noContrary : ¬ c.otherwiseEvidentForThisWritingAndPrescript n) (noApplication : ¬ c.bookPrescriptAppliesToWriting n) :
+    ¬ PublicWritingScope c := fun rule => noApplication (rule publicIntent n bookRule noContrary)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PublicWritingScopeCase) (otherwise : ∀ n, c.otherwiseEvidentForThisWritingAndPrescript n) :
+    PublicWritingScope c := fun _ n _ noContrary => False.elim (noContrary (otherwise n))
+
+-- c825 §1: approval by either named authority of the actual work and necessary annotations.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationCase) (approval : p.scriptureApprovedByApostolicSee) :
+    ScripturePublicationGate p := fun _ => Or.inl approval
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationCase) (approval : p.scriptureApprovedByEpiscopalConference) :
+    ScripturePublicationGate p := fun _ => Or.inr approval
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationCase) (scope : p.work = .scripture ∧ p.publishesWork)
+    (noSee : ¬ p.scriptureApprovedByApostolicSee) (noConference : ¬ p.scriptureApprovedByEpiscopalConference) :
+    ¬ ScripturePublicationGate p := fun rule => (rule scope).elim noSee noConference
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationCase) (approval : p.translationApprovedByEpiscopalConference)
+    (annotations : p.translationHasNecessaryAndSufficientAnnotations)
+    (_noOriginalApproval : ¬ p.scriptureApprovedByEpiscopalConference) :
+    ScriptureTranslationSameAuthorityByCanon825p1 p := fun _ => ⟨Or.inr approval, annotations⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationCase) (approval : p.translationApprovedByApostolicSee)
+    (annotations : p.translationHasNecessaryAndSufficientAnnotations) :
+    ScriptureTranslationSameAuthorityByCanon825p1 p := fun _ => ⟨Or.inl approval, annotations⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationCase)
+    (scope : p.work = .scriptureTranslation ∧ p.vernacularLanguageTranslation ∧ p.publishesWork)
+    (_originalApproval : p.scriptureApprovedByApostolicSee)
+    (noSee : ¬ p.translationApprovedByApostolicSee) (noConference : ¬ p.translationApprovedByEpiscopalConference) :
+    ¬ ScriptureTranslationSameAuthorityByCanon825p1 p := fun rule => (rule scope).1.elim noSee noConference
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationCase)
+    (scope : p.work = .scriptureTranslation ∧ p.vernacularLanguageTranslation ∧ p.publishesWork)
+    (noAnnotations : ¬ p.translationHasNecessaryAndSufficientAnnotations) :
+    ¬ ScriptureTranslationGate p := fun rule => noAnnotations (rule scope).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationCase) (nonVernacular : ¬ p.vernacularLanguageTranslation) :
+    ScriptureTranslationSameAuthorityByCanon825p1 p := fun scope => False.elim (nonVernacular scope.2.1)
+
+-- c825 p2: specific collaborative faculty; no universal collaboration obligation.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EcumenicalScriptureTranslationCase) (rule : CatholicFaithfulScriptureTranslationByCanon825p2 p)
+    (faithful : p.catholicFaithful) (collaborates : p.collaborationWithSeparatedBrethren)
+    (annotated : p.translationToBePreparedAndPublishedWithAppropriateAnnotations)
+    (permission : p.priorEpiscopalConferencePermissionForCollaborativeTranslation) :
+    p.mayPrepareAndPublishUnderCanon825p2 := rule.mpr ⟨faithful, collaborates, annotated, permission⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EcumenicalScriptureTranslationCase) (rule : CatholicFaithfulScriptureTranslationByCanon825p2 p)
+    (noPermission : ¬ p.priorEpiscopalConferencePermissionForCollaborativeTranslation) :
+    ¬ p.mayPrepareAndPublishUnderCanon825p2 := fun faculty => noPermission (rule.mp faculty).2.2.2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EcumenicalScriptureTranslationCase) (rule : CatholicFaithfulScriptureTranslationByCanon825p2 p)
+    (noCollaboration : ¬ p.collaborationWithSeparatedBrethren) :
+    ¬ p.mayPrepareAndPublishUnderCanon825p2 := fun faculty => noCollaboration (rule.mp faculty).2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EcumenicalScriptureTranslationCase) (rule : CatholicFaithfulScriptureTranslationByCanon825p2 p)
+    (missingAnnotations : ¬ p.translationToBePreparedAndPublishedWithAppropriateAnnotations) :
+    ¬ p.mayPrepareAndPublishUnderCanon825p2 := fun faculty => missingAnnotations (rule.mp faculty).2.2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example : CatholicFaithfulScriptureTranslationByCanon825p2 ⟨True, False, True, False, False⟩ := by
+  simp [CatholicFaithfulScriptureTranslationByCanon825p2]
+
+-- c825 p2 auxiliary helper: absent collaboration does not imply its existence.
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : CommunicationsCase) (notCollaborating : ¬ c.translationPreparedEcumenically) :
+    ScriptureTranslationPreparation c := fun scope => False.elim (notCollaborating scope.2)
+
+-- c826 p1: every applicable c838 prescript, not only one selected example.
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : LiturgicalBookComplianceCase) (rule : Canon826p1Compliance c)
+    (matter : c.liturgicalBookMatter) (n : c.canon838Prescription)
+    (applies : c.canon838PrescriptionApplies n) : c.canon838PrescriptionObserved n :=
+  rule matter n applies
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : LiturgicalBookComplianceCase) (matter : c.liturgicalBookMatter) (n : c.canon838Prescription)
+    (applies : c.canon838PrescriptionApplies n) (notObserved : ¬ c.canon838PrescriptionObserved n) :
+    ¬ Canon826p1Compliance c := fun rule => notObserved (rule matter n applies)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example : ¬ Canon826p1Compliance ⟨True, Bool, fun _ => True, fun n => n = false⟩ := by
+  intro rule
+  have h : true = false := rule True.intro true True.intro
+  cases h
+
+open CanonLaw.Stage4.EducationAndPublication in
+example : Canon826p1Compliance ⟨True, Bool, fun n => n = false, fun n => n = false⟩ :=
+  fun _ _ applies => applies
+
+-- c826 p2: reprint of a book, its vernacular translation, or its part.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : LiturgicalReeditionCase) (rule : LiturgicalReeditionGate p)
+    (part : p.partOfLiturgicalBookOrVernacularTranslation) (reprint : p.reprintsWork) :
+    p.agreementEstablishedByAttestationOfOrdinaryOfPlaceOfPublication :=
+  (rule ⟨Or.inr (Or.inr part), reprint⟩).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : LiturgicalReeditionCase) (book : p.liturgicalBook) (reprint : p.reprintsWork)
+    (noAttestation : ¬ p.agreementEstablishedByAttestationOfOrdinaryOfPlaceOfPublication) :
+    ¬ LiturgicalReeditionGate p := fun rule => noAttestation (rule ⟨Or.inl book, reprint⟩).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : LiturgicalReeditionCase) (translation : p.vernacularTranslationOfLiturgicalBook)
+    (reprint : p.reprintsWork) (disagrees : ¬ p.agreesWithApprovedEdition) :
+    ¬ LiturgicalReeditionGate p := fun rule => disagrees (rule ⟨Or.inr (Or.inl translation), reprint⟩).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : LiturgicalReeditionCase) (notReprint : ¬ p.reprintsWork) :
+    LiturgicalReeditionGate p := fun scope => False.elim (notReprint scope.2)
+
+-- c826 p3: both public and private faithful-use scope; prior permission to publish.
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PrayerBookPublicationCase) (rule : PrayerBookPublicationGate c)
+    (book : c.prayerBook) (privateUse : c.intendedForPrivateUseOfFaithful)
+    (published : c.publishesPrayerBook) : c.priorPermissionOfLocalOrdinary :=
+  rule ⟨book, Or.inr privateUse, published⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PrayerBookPublicationCase) (book : c.prayerBook)
+    (publicUse : c.intendedForPublicUseOfFaithful) (published : c.publishesPrayerBook)
+    (noPermission : ¬ c.priorPermissionOfLocalOrdinary) :
+    ¬ PrayerBookPublicationGate c := fun rule => noPermission (rule ⟨book, Or.inl publicUse, published⟩)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PrayerBookPublicationCase) (unpublished : ¬ c.publishesPrayerBook) :
+    PrayerBookPublicationGate c := fun scope => False.elim (unpublished scope.2.2)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (c : PrayerBookPublicationCase) (noPublic : ¬ c.intendedForPublicUseOfFaithful)
+    (noPrivate : ¬ c.intendedForPrivateUseOfFaithful) :
+    PrayerBookPublicationGate c := fun scope => False.elim (scope.2.1.elim noPublic noPrivate)
+
+-- c827 p1: specific approval for ordinary publication, retaining c775 p2 special routes.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CatecheticalPublicationCase) (rule : CatecheticalPublicUseGate p)
+    (translation : p.translationOfCatechismOrCatecheticalWriting) (published : p.actuallyPublishes)
+    (ordinary : p.applicableRoute = .ordinary) : p.priorApprovalByLocalOrdinary :=
+  catechetical_publication_requires_ecclesiastical_approval p rule ⟨Or.inr (Or.inr translation), published⟩ ordinary
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CatecheticalPublicationCase) (writing : p.writingPertainingToCatecheticalInstruction)
+    (published : p.actuallyPublishes) (ordinary : p.applicableRoute = .ordinary) (noApproval : ¬ p.priorApprovalByLocalOrdinary) :
+    ¬ CatecheticalPublicUseGate p := fun rule =>
+  noApproval (catechetical_publication_requires_ecclesiastical_approval p rule ⟨Or.inr (Or.inl writing), published⟩ ordinary)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CatecheticalPublicationCase) (catechism : p.catechism) (published : p.actuallyPublishes)
+    (route : p.applicableRoute = .canon775p2Archive) (noSee : ¬ p.conferenceArchive.apostolicSeeApprovalObtainedBeforeThisIssuance) :
+    ¬ CatecheticalPublicUseGate p := fun rule =>
+  noSee (canon827p1_archive_conference_catechism_preserves_prior_see_approval p rule ⟨catechism, published⟩ route)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CatecheticalPublicationCase) (rule : CatecheticalPublicUseGate p)
+    (catechism : p.catechism) (published : p.actuallyPublishes)
+    (route : p.applicableRoute = .canon775p2Revised2022) :
+    p.conferenceRevised2022.apostolicSeeConfirmationObtainedBeforeThisIssuance :=
+  canon827p1_revised_conference_catechism_preserves_prior_see_confirmation p rule ⟨catechism, published⟩ route
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CatecheticalPublicationCase) (unpublished : ¬ p.actuallyPublishes) :
+    CatecheticalPublicUseGate p := fun scope => False.elim (unpublished scope.2)
+
+-- c827 p2: listed subject, school level and foundational text use.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousTextbookCase) (approved : p.subsequentlyApprovedByCompetentEcclesiasticalAuthorityBeforeInstructionalUse) :
+    ReligiousTextbookUseGate p := fun _ => Or.inr approved
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousTextbookCase) (approved : p.publishedWithApprovalOfCompetentEcclesiasticalAuthority) :
+    ReligiousTextbookUseGate p := fun _ => Or.inl approved
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousTextbookCase) (book : p.book) (law : p.subjects.concernsCanonLaw)
+    (middle : p.middleSchool) (text : p.usedAsTextOnWhichInstructionBased)
+    (noPrior : ¬ p.publishedWithApprovalOfCompetentEcclesiasticalAuthority)
+    (noLater : ¬ p.subsequentlyApprovedByCompetentEcclesiasticalAuthorityBeforeInstructionalUse) :
+    ¬ ReligiousTextbookUseGate p := fun rule =>
+  (rule ⟨book, Or.inr (Or.inr (Or.inl law)), Or.inr (Or.inl middle), text⟩).elim noPrior noLater
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousTextbookCase) (notFoundational : ¬ p.usedAsTextOnWhichInstructionBased) :
+    ReligiousTextbookUseGate p := fun scope => False.elim (notFoundational scope.2.2.2)
+
+-- c827 p3: recommendation to submit, regardless of textbook status.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : OrdinaryJudgmentRecommendationCase) (rule : OrdinaryJudgmentRecommendationByCanon827p3 p)
+    (book : p.book) (scripture : p.subjects.concernsSacredScripture) :
+    p.recommendedToSubmitToJudgmentOfLocalOrdinary := rule (Or.inl ⟨book, Or.inl scripture⟩)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : OrdinaryJudgmentRecommendationCase) (rule : OrdinaryJudgmentRecommendationByCanon827p3 p)
+    (writing : p.writing) (special : p.speciallyConcernsReligionOrGoodMorals) :
+    p.recommendedToSubmitToJudgmentOfLocalOrdinary := rule (Or.inr ⟨writing, special⟩)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : OrdinaryJudgmentRecommendationCase) (book : p.book) (theology : p.subjects.concernsTheology)
+    (noRecommendation : ¬ p.recommendedToSubmitToJudgmentOfLocalOrdinary) :
+    ¬ OrdinaryJudgmentRecommendationByCanon827p3 p :=
+  fun rule => noRecommendation (rule (Or.inl ⟨book, Or.inr (Or.inl theology)⟩))
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : OrdinaryJudgmentRecommendationCase) (notSubject : ¬ SubjectCoveredByCanon827p2 p.subjects)
+    (notSpecial : ¬ p.speciallyConcernsReligionOrGoodMorals) :
+    OrdinaryJudgmentRecommendationByCanon827p3 p :=
+  fun scope => False.elim (scope.elim (fun s => notSubject s.2) (fun s => notSpecial s.2))
+
+-- c827 p4: an oratory, gift, and subsequent approval each included.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousWorkInChurchCase) (prior : p.publishedWithCompetentEcclesiasticalPermission) :
+    ReligiousWorkInChurchGate p := fun _ => Or.inl prior
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousWorkInChurchCase) (later : p.subsequentlyApprovedByCompetentAuthorityBeforeExhibitionSaleOrGift) :
+    ReligiousWorkInChurchGate p := fun _ => Or.inr later
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousWorkInChurchCase) (writing : p.bookOrOtherWriting)
+    (religion : p.treatsQuestionsOfReligionOrMorals) (oratory : p.oratory) (gift : p.given)
+    (noPermission : ¬ p.publishedWithCompetentEcclesiasticalPermission)
+    (noApproval : ¬ p.subsequentlyApprovedByCompetentAuthorityBeforeExhibitionSaleOrGift) :
+    ¬ ReligiousWorkInChurchGate p := fun rule =>
+  (rule ⟨⟨writing, religion⟩, ⟨Or.inr oratory, Or.inr (Or.inr gift)⟩⟩).elim noPermission noApproval
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousWorkInChurchCase) (noChurch : ¬ p.church) (noOratory : ¬ p.oratory) :
+    ReligiousWorkInChurchGate p :=
+  fun scope => False.elim (scope.2.1.elim noChurch noOratory)
+
+-- c828: permission of the same issuing authority plus all of its conditions.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EcclesiasticalActsCollectionReprintCase) (permission : p.obtainedPriorPermissionFrom p.issuer)
+    (conditions : ∀ c, p.conditionPrescribedBy p.issuer c → p.conditionObserved c) :
+    EcclesiasticalActsCollectionReprint p := fun _ => ⟨permission, conditions⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EcclesiasticalActsCollectionReprintCase)
+    (scope : p.collectionOfDecreesOrActs ∧ p.issuerIsEcclesiasticalAuthorityAndPublishedCollection ∧ p.reprintsCollection)
+    (_otherAuthority : p.authority) (_otherPermission : p.obtainedPriorPermissionFrom _otherAuthority)
+    (noIssuerPermission : ¬ p.obtainedPriorPermissionFrom p.issuer) :
+    ¬ EcclesiasticalActsCollectionReprint p := fun rule => noIssuerPermission (rule scope).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EcclesiasticalActsCollectionReprintCase)
+    (scope : p.collectionOfDecreesOrActs ∧ p.issuerIsEcclesiasticalAuthorityAndPublishedCollection ∧ p.reprintsCollection)
+    (n : p.condition) (prescribed : p.conditionPrescribedBy p.issuer n) (notObserved : ¬ p.conditionObserved n) :
+    ¬ EcclesiasticalActsCollectionReprint p := fun rule => notObserved ((rule scope).2 n prescribed)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EcclesiasticalActsCollectionReprintCase) (initialPublication : ¬ p.reprintsCollection) :
+    EcclesiasticalActsCollectionReprint p := fun scope => False.elim (initialPublication scope.2.2)
+
+-- c829: valid original grant, no extension to new editions or translations.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationGrantScopeCase) (rule : NewEditionSeparatePermission p)
+    (approval : p.grantOfApprovalForPublicationOf p.original) :
+    p.originalGrantValidFor p.original := (rule (Or.inl approval)).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationGrantScopeCase) (rule : NewEditionSeparatePermission p)
+    (permission : p.grantOfPermissionForPublicationOf p.original)
+    (text : p.originalText) (translated : p.translationOfOriginal text) :
+    ¬ p.originalGrantValidFor text := (rule (Or.inr permission)).2 text (Or.inr translated)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PublicationGrantScopeCase) (approval : p.grantOfApprovalForPublicationOf p.original)
+    (text : p.originalText) (newEdition : p.newEditionOfOriginal text) (extended : p.originalGrantValidFor text) :
+    ¬ NewEditionSeparatePermission p := fun rule => (rule (Or.inl approval)).2 text (Or.inl newEdition) extended
+
+open CanonLaw.Stage4.EducationAndPublication in
+example : NewEditionSeparatePermission ⟨Bool, false, (fun n => n = false), (fun _ => False),
+    (fun n => n = true), (fun _ => False), (fun n => n = false)⟩ := by
+  intro _
+  refine ⟨rfl, ?_⟩
+  intro n newText
+  intro h
+  subst n
+  rcases newText with imposs | imposs
+  cases imposs
+  exact imposs
+
+-- c830 p1: ordinary's preserved right, conference faculties and actual list criteria.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorAppointmentCase) (rule : CensorAppointmentRoute p) (o : p.localOrdinary)
+    (c : p.censor) (ordinary : p.isLocalOrdinary o) (approved : p.ordinaryApprovesPerson o c)
+    (_noConferenceList : ¬ p.conferenceActuallyCompiledList) :
+    p.ordinaryMayEntrustBookJudgmentToPerson o c := rule.1 o c ordinary approved
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorAppointmentCase) (rule : CensorAppointmentRoute p) (conference : p.conferenceOfBishops) :
+    p.conferenceMayCompileCensorList ∧ p.conferenceMayEstablishCensorCommission := rule.2.1 conference
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorAppointmentCase) (listed : p.conferenceActuallyCompiledList)
+    (c : p.censor) (member : p.personOnConferenceCensorList c) (notPrudent : ¬ p.censorOutstandingInPrudence c) :
+    ¬ CensorAppointmentRoute p := fun rule => notPrudent ((rule.2.2.1 listed).2 c member).2.2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorAppointmentCase) (rule : CensorAppointmentRoute p)
+    (established : p.conferenceActuallyEstablishedCommission) (o : p.localOrdinary)
+    (ordinary : p.isLocalOrdinary o) : p.ordinaryMayConsultEstablishedCommission o :=
+  (rule.2.2.2 established).2 o ordinary
+
+-- c830 p2: impartial, exclusively magisterial faith/moral criteria in censor office.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorReviewStandardsCase) (impartial : p.laysAsideAllFavoritism)
+    (doctrine : p.considersOnlyChurchDoctrineOnFaithAndMoralsAsProposedByEcclesiasticalMagisterium) :
+    CensorReviewStandardsByCanon830p2 p := fun _ => ⟨impartial, doctrine⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorReviewStandardsCase) (scope : p.isCensor ∧ p.fulfillingCensorOffice)
+    (favoritism : ¬ p.laysAsideAllFavoritism) :
+    ¬ CensorReviewStandardsByCanon830p2 p := fun rule => favoritism (rule scope).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorReviewStandardsCase) (scope : p.isCensor ∧ p.fulfillingCensorOffice)
+    (otherCriteria : ¬ p.considersOnlyChurchDoctrineOnFaithAndMoralsAsProposedByEcclesiasticalMagisterium) :
+    ¬ CensorReviewStandardsByCanon830p2 p := fun rule => otherCriteria (rule scope).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorReviewStandardsCase) (notOffice : ¬ p.fulfillingCensorOffice) :
+    CensorReviewStandardsByCanon830p2 p := fun scope => False.elim (notOffice scope.2)
+
+-- c830 p3: written opinion, retained prudential decision, grant metadata, refusal reasons.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorLicenseDecisionCase) (rule : WrittenCensorReview p) (assigned : p.censorAssignedToGiveJudgment) :
+    p.censorBoundToGiveOpinionInWriting := rule.1 assigned
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorLicenseDecisionCase) (rule : WrittenCensorReview p)
+    (favorable : p.favorableWrittenCensorOpinion) (ordinary : p.ordinaryResponsibleForLicenseDecision)
+    (prudent : p.ordinaryJudgesPermissionOpportune) : p.ordinaryBoundToGrantPermissionForPublication :=
+  rule.2.1 ⟨favorable, ordinary, prudent⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorLicenseDecisionCase) (rule : WrittenCensorReview p)
+    (denied : p.ordinaryActuallyDeniesPermission) (_favorable : p.favorableWrittenCensorOpinion) :
+    p.ordinaryBoundToCommunicateReasonsForDenialToAuthor := rule.2.2.2 denied
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorLicenseDecisionCase) (granted : p.ordinaryActuallyGrantsPermission)
+    (noPlace : ¬ p.placeOfGrantExpressedInPermission) :
+    ¬ WrittenCensorReview p := fun rule => noPlace (rule.2.2.1 granted).2.2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CensorLicenseDecisionCase) (_favorable : p.favorableWrittenCensorOpinion)
+    (notOpportune : ¬ p.ordinaryJudgesPermissionOpportune) :
+    ¬ ReviewToLicenseRoute p := fun route => notOpportune route.2.2
+
+-- c830 p3 authentic interpretation in AAS 79 (1987) p1249.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PrintedBookPermissionInterpretationCase) (rule : PrintedBookPermissionBy1987Interpretation p)
+    (license : p.licenseGrantedUnderCanon830p3) (printed : p.bookPublishedInPrint)
+    (applies : p.authenticInterpretation1987Applies) :
+    p.dayOfConcessionPrinted := (rule ⟨license, printed, applies⟩).2.2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PrintedBookPermissionInterpretationCase)
+    (scope : p.licenseGrantedUnderCanon830p3 ∧ p.bookPublishedInPrint ∧ p.authenticInterpretation1987Applies)
+    (noName : ¬ p.grantorNamePrinted) :
+    ¬ PrintedBookPermissionBy1987Interpretation p := fun rule => noName (rule scope).2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PrintedBookPermissionInterpretationCase) (notPrint : ¬ p.bookPublishedInPrint) :
+    PrintedBookPermissionBy1987Interpretation p := fun scope => False.elim (notPrint scope.2.1)
+
+-- c831 p1: habitual open attacks, actual writing, just and reasonable cause, added prior permission.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : HostilePeriodicalWritingCase) (just : p.justCauseForWriting) (reasonable : p.reasonableCauseForWriting) :
+    FaithfulHostilePeriodicalRestriction p := fun _ => ⟨just, reasonable⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : HostilePeriodicalWritingCase) (just : p.justCauseForWriting) (reasonable : p.reasonableCauseForWriting)
+    (permission : p.priorPermissionOfLocalOrdinary) : HostilePeriodicalWritingGate p :=
+  fun _ => ⟨just, reasonable, permission⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : HostilePeriodicalWritingCase)
+    (scope : p.newspaperMagazineOrPeriodical ∧ p.accustomedToOpenAttackOnCatholicReligionOrGoodMorals ∧
+      p.actuallyWritesForPublication ∧ p.christianFaithfulWriter)
+    (notReasonable : ¬ p.reasonableCauseForWriting) :
+    ¬ FaithfulHostilePeriodicalRestriction p := fun rule => notReasonable (rule scope).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : HostilePeriodicalWritingCase)
+    (scope : p.newspaperMagazineOrPeriodical ∧ p.accustomedToOpenAttackOnCatholicReligionOrGoodMorals ∧
+      p.actuallyWritesForPublication ∧ (p.clericWriter ∨ p.memberOfReligiousInstituteWriter))
+    (noPermission : ¬ p.priorPermissionOfLocalOrdinary) : ¬ HostilePeriodicalWritingGate p :=
+  fun rule => noPermission (rule scope).2.2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : HostilePeriodicalWritingCase) (notHabitual : ¬ p.accustomedToOpenAttackOnCatholicReligionOrGoodMorals) :
+    FaithfulHostilePeriodicalRestriction p ∧ HostilePeriodicalWritingGate p :=
+  ⟨fun scope => False.elim (notHabitual scope.2.1), fun scope => False.elim (notHabitual scope.2.1)⟩
+
+-- c831 p2: legislative duty independent of actual participation; applicable requirements.
+open CanonLaw.Stage4.TeachingAuthority in
+example (b : BroadcastDoctrinalParticipationCase) (rule : BroadcastDoctrinalParticipation b)
+    (conference : b.conferenceOfBishops) (_noParticipation : ¬ b.actuallyParticipates) :
+    b.conferenceChargedToEstablishRequirements := rule.1 conference
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (b : BroadcastDoctrinalParticipationCase) (rule : BroadcastDoctrinalParticipation b)
+    (scope : b.clericOrMemberOfReligiousInstitute ∧ b.radioOrTelevisionProgram ∧ b.treatsCatholicDoctrineOrMorals ∧ b.actuallyParticipates)
+    (r : b.requirement) (applies : b.conferenceNormAppliesToParticipation r) : b.participantMeetsRequirement r :=
+  rule.2 scope r applies
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (b : BroadcastDoctrinalParticipationCase)
+    (scope : b.clericOrMemberOfReligiousInstitute ∧ b.radioOrTelevisionProgram ∧ b.treatsCatholicDoctrineOrMorals ∧ b.actuallyParticipates)
+    (r : b.requirement) (applies : b.conferenceNormAppliesToParticipation r)
+    (notMet : ¬ b.participantMeetsRequirement r) : ¬ BroadcastDoctrinalParticipation b :=
+  fun rule => notMet (rule.2 scope r applies)
+
+open CanonLaw.Stage4.TeachingAuthority in
+example (b : BroadcastDoctrinalParticipationCase) (conference : b.conferenceChargedToEstablishRequirements)
+    (notRelevantMedia : ¬ b.radioOrTelevisionProgram) : BroadcastDoctrinalParticipation b :=
+  ⟨fun _ => conference, fun scope => False.elim (notRelevantMedia scope.2.1)⟩
+
+-- c832: members of religious institutes publishing religious/moral writing, own major superior.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousMemberPublicationCase) (permission : p.priorPermissionOfOwnMajorSuperiorAccordingToConstitutions) :
+    ReligiousMemberPublicationGate p := fun _ => permission
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousMemberPublicationCase) (scope : p.memberOfReligiousInstitute ∧
+    p.writingDealsWithQuestionsOfReligionOrMorals ∧ p.actuallyPublishesWriting)
+    (noPermission : ¬ p.priorPermissionOfOwnMajorSuperiorAccordingToConstitutions) :
+    ¬ ReligiousMemberPublicationGate p := fun rule => noPermission (rule scope)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousMemberPublicationCase) (notMember : ¬ p.memberOfReligiousInstitute) :
+    ReligiousMemberPublicationGate p := fun scope => False.elim (notMember scope.1)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ReligiousMemberPublicationCase) (unpublished : ¬ p.actuallyPublishesWriting) :
+    ReligiousMemberPublicationGate p := fun scope => False.elim (unpublished scope.2.2)
+
+-- c833 opening: duty is not proof of a completed profession.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ProfessionCase) (rule : ProfessionRequired p) (scope : p.numberedCategoryApplies) :
+    p.boundToMakePersonalProfessionOfFaith ∧ p.boundToUseApostolicSeeApprovedFormula := rule scope
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ProfessionCase) (scope : p.numberedCategoryApplies)
+    (noForm : ¬ p.boundToUseApostolicSeeApprovedFormula) :
+    ¬ ProfessionRequired p := fun rule => noForm (rule scope).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ProfessionCase) (scope : p.numberedCategoryApplies)
+    (rule : ProfessionRequired p) : p.boundToMakePersonalProfessionOfFaith := (rule scope).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ProfessionCase) (outsideScope : ¬ p.numberedCategoryApplies) :
+    ProfessionDutyByCanon833 p :=
+  ⟨fun scope => False.elim (outsideScope scope), fun scope => False.elim (outsideScope scope)⟩
+
+-- c833 i1: deliberative/consultative participation in named gatherings; president exception.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CouncilAndSynodProfessionCase) (rule : CouncilAndSynodProfessionByCanon833i1 p)
+    (synod : p.diocesanSynod) (attends : p.attendsAssembly) (consultative : p.consultativeVote)
+    (notPresident : ¬ p.presidentOfAssembly) : p.boundToProfessBeforePresidentOrHisDelegate :=
+  (council_consultative_vote_is_within_profession_rule p rule ⟨Or.inr (Or.inr (Or.inr synod)), attends, Or.inr consultative, notPresident⟩).2.2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CouncilAndSynodProfessionCase) (rule : CouncilAndSynodProfessionByCanon833i1 p)
+    (synod : p.synodOfBishops) (presiding : p.presidentOfAssembly) :
+    p.boundToProfessBeforeCouncilOrSynod :=
+  (canon833i1_president_professes_before_council_or_synod p rule ⟨Or.inr (Or.inr (Or.inl synod)), presiding⟩).2.2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CouncilAndSynodProfessionCase) (scope : CoveredCouncilOrSynod p ∧ p.attendsAssembly ∧
+    (p.deliberativeVote ∨ p.consultativeVote) ∧ ¬ p.presidentOfAssembly)
+    (notBeforePresident : ¬ p.boundToProfessBeforePresidentOrHisDelegate) :
+    ¬ CouncilAndSynodProfessionByCanon833i1 p := fun rule => notBeforePresident (rule.2.1 scope).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CouncilAndSynodProfessionCase) (genericRule : ProfessionDutyByCanon833 p.profession)
+    (notCovered : ¬ CoveredCouncilOrSynod p) : CouncilAndSynodProfessionByCanon833i1 p :=
+  ⟨genericRule, fun scope => False.elim (notCovered scope.1), fun scope => False.elim (notCovered scope.1)⟩
+
+-- c833 i2: promotion to cardinalatial dignity and all relevant sacred college statutes.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CardinalPromotionProfessionCase) (rule : CardinalProfessionByCanon833i2 p)
+    (promoted : p.promotedToCardinalatialDignity) :
+    p.profession.boundToMakePersonalProfessionOfFaith :=
+  (canon833i2_cardinal_promotion_requires_profession_under_college_statutes p rule promoted).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CardinalPromotionProfessionCase) (promoted : p.promotedToCardinalatialDignity)
+    (n : p.statute) (applies : p.sacredCollegeStatuteAppliesToProfession n)
+    (notBound : ¬ p.boundToObserveStatuteInMakingProfession n) :
+    ¬ CardinalProfessionByCanon833i2 p := fun rule => notBound ((rule.2 promoted).2 n applies)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : CardinalPromotionProfessionCase) (parent : ProfessionDutyByCanon833 p.profession)
+    (notPromoted : ¬ p.promotedToCardinalatialDignity) :
+    CardinalProfessionByCanon833i2 p := ⟨parent, fun promoted => False.elim (notPromoted promoted)⟩
+
+-- c833 i3: promoted to episcopate OR equivalent to diocesan bishop.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EpiscopalProfessionCase) (rule : EpiscopalProfessionByCanon833i3 p)
+    (promoted : p.promotedToEpiscopate) : p.boundToProfessBeforeApostolicSeeDelegate := (rule.2 (Or.inl promoted)).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EpiscopalProfessionCase) (rule : EpiscopalProfessionByCanon833i3 p)
+    (equivalent : p.legallyEquivalentToDiocesanBishop) (_notPromoted : ¬ p.promotedToEpiscopate) :
+    p.profession.boundToMakePersonalProfessionOfFaith :=
+  (canon833i3_episcopal_promotion_or_equivalence_requires_profession_before_see_delegate p rule (Or.inr equivalent)).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EpiscopalProfessionCase) (equivalent : p.legallyEquivalentToDiocesanBishop)
+    (noForum : ¬ p.boundToProfessBeforeApostolicSeeDelegate) :
+    ¬ EpiscopalProfessionByCanon833i3 p := fun rule => noForum (rule.2 (Or.inr equivalent)).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : EpiscopalProfessionCase) (parent : ProfessionDutyByCanon833 p.profession)
+    (notPromoted : ¬ p.promotedToEpiscopate) (notEquivalent : ¬ p.legallyEquivalentToDiocesanBishop) :
+    EpiscopalProfessionByCanon833i3 p :=
+  ⟨parent, fun scope => False.elim (scope.elim notPromoted notEquivalent)⟩
+
+-- c833 i4: diocesan administrator duty and specified college forum.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : DiocesanAdministratorProfessionCase) (rule : DiocesanAdministratorProfessionByCanon833i4 p)
+    (administrator : p.diocesanAdministrator) : p.boundToProfessBeforeCollegeOfConsultors := (rule.2 administrator).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : DiocesanAdministratorProfessionCase) (administrator : p.diocesanAdministrator)
+    (noForum : ¬ p.boundToProfessBeforeCollegeOfConsultors) :
+    ¬ DiocesanAdministratorProfessionByCanon833i4 p := fun rule => noForum (rule.2 administrator).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : DiocesanAdministratorProfessionCase) (parent : ProfessionDutyByCanon833 p.profession)
+    (notAdministrator : ¬ p.diocesanAdministrator) :
+    DiocesanAdministratorProfessionByCanon833i4 p :=
+  ⟨parent, fun scope => False.elim (notAdministrator scope)⟩
+
+-- c833 i5: all three vicars, bishop or his delegate.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : VicarProfessionCase) (rule : VicarProfessionByCanon833i5 p)
+    (vicar : p.vicarGeneral) : p.boundToProfessBeforeDiocesanBishopOrHisDelegate := (rule.2 (Or.inl vicar)).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : VicarProfessionCase) (rule : VicarProfessionByCanon833i5 p)
+    (vicar : p.judicialVicar) : p.boundToProfessBeforeDiocesanBishopOrHisDelegate :=
+  (rule.2 (Or.inr (Or.inr vicar))).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : VicarProfessionCase) (vicar : p.episcopalVicar)
+    (noForum : ¬ p.boundToProfessBeforeDiocesanBishopOrHisDelegate) :
+    ¬ VicarProfessionByCanon833i5 p := fun rule => noForum (rule.2 (Or.inr (Or.inl vicar))).2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : VicarProfessionCase) (parent : ProfessionDutyByCanon833 p.profession)
+    (noGeneral : ¬ p.vicarGeneral) (noEpiscopal : ¬ p.episcopalVicar) (noJudicial : ¬ p.judicialVicar) :
+    VicarProfessionByCanon833i5 p :=
+  ⟨parent, fun scope => False.elim (scope.elim noGeneral (fun rest => rest.elim noEpiscopal noJudicial))⟩
+
+-- c833 i6: seminary and pastoral office at commencement, prospective diaconate separately.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PastoralSeminaryAndDiaconateProfessionCase) (rule : PastoralSeminaryAndDiaconateProfessionByCanon833i6 p)
+    (teacher : p.seminaryPhilosophyTeacher) : p.boundToProfessAtBeginningOfUndertakenOffice :=
+  rule.2.2 (Or.inr (Or.inr (Or.inr teacher)))
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PastoralSeminaryAndDiaconateProfessionCase) (rule : PastoralSeminaryAndDiaconateProfessionByCanon833i6 p)
+    (candidate : p.toBePromotedToDiaconate) (_notOffice : ¬ PastoralSeminaryOfficeByCanon833i6 p) :
+    p.boundToProfessBeforeLocalOrdinaryOrHisDelegate :=
+  (canon833i6_diaconate_candidate_professes_before_ordinary_or_delegate p rule candidate).2.2
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PastoralSeminaryAndDiaconateProfessionCase) (pastor : p.pastor)
+    (noTiming : ¬ p.boundToProfessAtBeginningOfUndertakenOffice) :
+    ¬ PastoralSeminaryAndDiaconateProfessionByCanon833i6 p := fun rule => noTiming (rule.2.2 (Or.inl pastor))
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : PastoralSeminaryAndDiaconateProfessionCase) (parent : ProfessionDutyByCanon833 p.profession)
+    (notOffice : ¬ PastoralSeminaryOfficeByCanon833i6 p) (notCandidate : ¬ p.toBePromotedToDiaconate) :
+    PastoralSeminaryAndDiaconateProfessionByCanon833i6 p :=
+  ⟨parent, fun scope => False.elim (scope.elim notOffice notCandidate), fun scope => False.elim (notOffice scope)⟩
+
+-- c833 i7: university rector and any-university faith/morals teacher distinct fora.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : UniversityProfessionCase) (rule : UniversityProfessionByCanon833i7 p)
+    (teacher : p.teachesFaithOrMoralsDisciplineInAnyUniversity) :
+    p.boundToProfessAtBeginningOfFunction := (rule.2.1 (Or.inr teacher)).2.1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : UniversityProfessionCase) (lacking : p.grandChancellorLacking)
+    (ordinary : p.candidateForumIsLocalOrdinaryOrDelegate) : UniversityRectorProfessionForumEligible p :=
+  Or.inr ⟨lacking, ordinary⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : UniversityProfessionCase) (available : ¬ p.grandChancellorLacking)
+    (notChancellor : ¬ p.candidateForumIsGrandChancellorOrDelegate) :
+    ¬ UniversityRectorProfessionForumEligible p := fun route =>
+  route.elim (fun r => notChancellor r.2) (fun r => available r.1)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : UniversityProfessionCase) (priest : p.universityRectorIsPriest)
+    (rector : p.candidateForumIsUniversityRectorOrDelegate) : UniversityTeacherProfessionForumEligible p :=
+  Or.inl ⟨priest, rector⟩
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : UniversityProfessionCase) (_nonPriest : ¬ p.universityRectorIsPriest)
+    (ordinary : p.candidateForumIsLocalOrdinaryOrDelegate) : UniversityTeacherProfessionForumEligible p :=
+  Or.inr ordinary
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : UniversityProfessionCase) (nonPriest : ¬ p.universityRectorIsPriest)
+    (notOrdinary : ¬ p.candidateForumIsLocalOrdinaryOrDelegate) : ¬ UniversityTeacherProfessionForumEligible p :=
+  fun route => route.elim (fun r => nonPriest r.1) notOrdinary
+
+-- c833 i8: superiors of both clerical forms, constitutions.
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ClericalInstituteOrSocietySuperiorProfessionCase) (rule : SuperiorProfessionByCanon833i8 p)
+    (superior : p.superiorInClericalReligiousInstitute) :
+    p.profession.boundToMakePersonalProfessionOfFaith :=
+  (canon833i8_clerical_institute_or_society_superiors_profess_under_constitutions p rule (Or.inl superior)).1
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ClericalInstituteOrSocietySuperiorProfessionCase) (rule : SuperiorProfessionByCanon833i8 p)
+    (superior : p.superiorInClericalSocietyOfApostolicLife) (n : p.constitutionalNorm)
+    (applies : p.constitutionalNormAppliesToProfession n) : p.boundToObserveConstitutionalNormInMakingProfession n :=
+  (rule.2 (Or.inr superior)).2 n applies
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ClericalInstituteOrSocietySuperiorProfessionCase) (superior : p.superiorInClericalSocietyOfApostolicLife)
+    (n : p.constitutionalNorm) (applies : p.constitutionalNormAppliesToProfession n)
+    (notBound : ¬ p.boundToObserveConstitutionalNormInMakingProfession n) :
+    ¬ SuperiorProfessionByCanon833i8 p := fun rule => notBound ((rule.2 (Or.inr superior)).2 n applies)
+
+open CanonLaw.Stage4.EducationAndPublication in
+example (p : ClericalInstituteOrSocietySuperiorProfessionCase) (parent : ProfessionDutyByCanon833 p.profession)
+    (notInstitute : ¬ p.superiorInClericalReligiousInstitute) (notSociety : ¬ p.superiorInClericalSocietyOfApostolicLife) :
+    SuperiorProfessionByCanon833i8 p :=
+  ⟨parent, fun scope => False.elim (scope.elim notInstitute notSociety)⟩
+
+-- c834 p1: source-description conjunction, no independent theological validity certification.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : SanctifyingLiturgy ⟨True, True, True, True, True⟩ := by simp [SanctifyingLiturgy]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (l : SanctifyingLiturgyByCanon834p1)
+    (missing : ¬ l.churchFulfillsSanctifyingFunctionInParticularWayThroughSacredLiturgy) :
+    ¬ SanctifyingLiturgy l := fun h => missing h.2.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ SanctifyingLiturgy ⟨True, False, True, True, True⟩ := by simp [SanctifyingLiturgy]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ SanctifyingLiturgy ⟨True, True, False, True, True⟩ := by simp [SanctifyingLiturgy]
+
+-- c834 p2: all three constitutive public-worship conditions.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : PublicWorshipByCanon834p2 ⟨True, True, True⟩ := by simp [PublicWorshipByCanon834p2]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ PublicWorshipByCanon834p2 ⟨False, True, True⟩ := by simp [PublicWorshipByCanon834p2]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ PublicWorshipByCanon834p2 ⟨True, False, True⟩ := by simp [PublicWorshipByCanon834p2]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ PublicWorshipByCanon834p2 ⟨True, True, False⟩ := by simp [PublicWorshipByCanon834p2]
+
+-- c835 p1: episcopal theological role and whole entrusted Church liturgy.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835)
+    (moderation : m.bishopModeratesPromotesAndGuardsEntireLiturgicalLifeInEntrustedChurch)
+    (first : m.bishopsExerciseSanctifyingFunctionInFirstPlace) (highPriest : m.bishopsAreHighPriests)
+    (dispenser : m.bishopsPrincipalDispensersOfMysteriesOfGod) :
+    BishopLiturgicalModerationByCanon835p1 m := ⟨moderation, first, highPriest, dispenser⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835) (missing : ¬ m.bishopsExerciseSanctifyingFunctionInFirstPlace) :
+    ¬ BishopLiturgicalModerationByCanon835p1 m := fun rule => missing rule.2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835) (missing : ¬ m.bishopModeratesPromotesAndGuardsEntireLiturgicalLifeInEntrustedChurch) :
+    ¬ BishopLiturgicalModerationByCanon835p1 m := fun rule => missing rule.1
+
+-- c835 p2: source-described presbyteral role and both consecration purposes.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835)
+    (authority : m.presbyterServesUnderBishopAuthority) (sanctifying : m.presbytersExerciseSanctifyingFunction)
+    (shares : m.presbytersShareInChristsPriesthood) (minister : m.presbytersAreChristsMinisters)
+    (worship : m.presbytersConsecratedToCelebrateDivineWorship)
+    (people : m.presbytersConsecratedToSanctifyPeople) :
+    PresbyterSanctifyingMinistryByCanon835p2 m := ⟨authority, sanctifying, shares, minister, worship, people⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835) (missing : ¬ m.presbyterServesUnderBishopAuthority) :
+    ¬ PresbyterSanctifyingMinistryByCanon835p2 m := fun rule => missing rule.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835) (missing : ¬ m.presbytersConsecratedToSanctifyPeople) :
+    ¬ PresbyterSanctifyingMinistryByCanon835p2 m := fun rule => missing rule.2.2.2.2.2
+
+-- c835 p3: deacons' prescript-qualified part in divine worship, not proof of a concrete act.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835)
+    (part : m.deaconsHavePartInCelebrationOfDivineWorshipAccordingToLegalPrescripts) :
+    DeaconSanctifyingParticipationByCanon835p3 m := part
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835)
+    (missing : ¬ m.deaconsHavePartInCelebrationOfDivineWorshipAccordingToLegalPrescripts) :
+    ¬ DeaconSanctifyingParticipationByCanon835p3 m := missing
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835)
+    (part : m.deaconsHavePartInCelebrationOfDivineWorshipAccordingToLegalPrescripts)
+    (_presbyteralRelationAbsent : ¬ m.presbyterServesUnderBishopAuthority) :
+    DeaconSanctifyingParticipationByCanon835p3 m := part
+
+-- c835 p4: faithful's particular liturgical participation and parents' distinct contribution.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835)
+    (ownPart : m.otherFaithfulHaveOwnPartInSanctifyingFunction)
+    (liturgy : m.otherFaithfulActivelyParticipateInLiturgyInOwnWay)
+    (eucharist : m.otherFaithfulParticipationEspeciallyEucharistic) :
+    OtherFaithfulSanctifyingRoleByCanon835p4 m := ⟨ownPart, liturgy, eucharist⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835)
+    (ownPart : m.parentsShareInSanctifyingFunctionInParticularWay)
+    (conjugal : m.parentsLeadConjugalLifeInChristianSpirit) (education : m.parentsProvideChristianEducationOfChildren) :
+    ParentSanctifyingRoleByCanon835p4 m := ⟨ownPart, conjugal, education⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835) (missing : ¬ m.otherFaithfulParticipationEspeciallyEucharistic) :
+    ¬ OtherFaithfulSanctifyingRoleByCanon835p4 m := fun h => missing h.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835) (missing : ¬ m.parentsProvideChristianEducationOfChildren) :
+    ¬ FaithfulSanctifyingParticipationByCanon835p4 m := fun h => missing h.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : SanctifyingMinistryByCanon835) (faithful : OtherFaithfulSanctifyingRoleByCanon835p4 m)
+    (_parents : ¬ ParentSanctifyingRoleByCanon835p4 m) : OtherFaithfulSanctifyingRoleByCanon835p4 m := faithful
+
+-- c836: descriptive grounds and diligent pastoral charge, especially through the word.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : FaithGroundedWorship ⟨True, True, True, True, True, True⟩ := by simp [FaithGroundedWorship]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (w : FaithGroundedWorshipByCanon836) (missing : ¬ w.christianWorshipExercisesCommonPriesthoodOfFaithful) :
+    ¬ FaithGroundedWorship w := fun h => missing h.2.2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (w : FaithGroundedWorshipByCanon836)
+    (missing : ¬ w.sacredMinistersChargedDiligentlyToArouseAndEnlightenFaith) :
+    ¬ FaithGroundedWorship w := fun h => missing h.2.2.2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ FaithGroundedWorship ⟨True, True, True, True, False, True⟩ := by simp [FaithGroundedWorship]
+
+-- c837 p1: whole-Church action and its differentiated effect on individual members.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAssemblyByCanon837) (ecclesial : a.celebrationIsEcclesialNotPrivate)
+    (unity : a.churchIsSacramentOfUnityHolyPeopleGatheredAndOrderedUnderBishops)
+    (belongs : a.belongsToWholeChurchBody) (manifests : a.manifestsAndAffectsWholeChurchBody)
+    (touches : a.touchesIndividualMembersDifferentlyAccordingToOrderFunctionAndActualParticipation) :
+    EcclesialNatureByCanon837p1 a := ⟨ecclesial, unity, belongs, manifests, touches⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAssemblyByCanon837) (missing : ¬ a.belongsToWholeChurchBody) :
+    ¬ EcclesialNatureByCanon837p1 a := fun h => missing h.2.2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAssemblyByCanon837)
+    (missing : ¬ a.touchesIndividualMembersDifferentlyAccordingToOrderFunctionAndActualParticipation) :
+    ¬ EcclesialNatureByCanon837p1 a := fun h => missing h.2.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAssemblyByCanon837) (ecclesial : EcclesialNatureByCanon837p1 a)
+    (_noCommon : ¬ a.commonCelebrationPossible) :
+    EcclesialNatureByCanon837p1 a := ecclesial
+
+-- c837 p2: natural common celebration and possibility, presence and active participation.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAssemblyByCanon837) (rule : CommonParticipationByCanon837p2 a)
+    (nature : a.liturgicalActionByNatureEntailsCommonCelebration) (possible : a.commonCelebrationPossible) :
+    a.boundToCelebrateWithPresenceOfFaithful ∧ a.boundToCelebrateWithActiveParticipationOfFaithful :=
+  rule ⟨nature, possible⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAssemblyByCanon837) (scope : a.liturgicalActionByNatureEntailsCommonCelebration ∧ a.commonCelebrationPossible)
+    (missing : ¬ a.boundToCelebrateWithActiveParticipationOfFaithful) :
+    ¬ CommonParticipationByCanon837p2 a := fun rule => missing (rule scope).2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAssemblyByCanon837) (impossible : ¬ a.commonCelebrationPossible) :
+    CommonParticipationByCanon837p2 a := fun scope => False.elim (impossible scope.2)
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAssemblyByCanon837) (notEntailed : ¬ a.liturgicalActionByNatureEntailsCommonCelebration) :
+    CommonParticipationByCanon837p2 a := fun scope => False.elim (notEntailed scope.1)
+
+-- c838 p1 Magnum principium 2017: exclusive Church authority and both named authority allocations.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAuthorityByCanon838) (sole : a.liturgicalModerationDependsSolelyOnChurchAuthority)
+    (see : a.apostolicSeeHasAuthorityForLiturgicalModeration)
+    (bishop : a.diocesanBishopHasAuthorityForLiturgicalModerationAsProvidedByLaw) :
+    LiturgicalModerationByCanon838p1 a := ⟨sole, see, bishop⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAuthorityByCanon838) (notSole : ¬ a.liturgicalModerationDependsSolelyOnChurchAuthority) :
+    ¬ LiturgicalModerationByCanon838p1 a := fun rule => notSole rule.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAuthorityByCanon838) (missing : ¬ a.apostolicSeeHasAuthorityForLiturgicalModeration) :
+    ¬ LiturgicalModerationByCanon838p1 a := fun rule => missing rule.2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAuthorityByCanon838) (missing : ¬ a.diocesanBishopHasAuthorityForLiturgicalModerationAsProvidedByLaw) :
+    ¬ LiturgicalModerationByCanon838p1 a := fun rule => missing rule.2.2

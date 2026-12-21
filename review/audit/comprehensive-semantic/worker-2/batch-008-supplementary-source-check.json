@@ -1,0 +1,152 @@
+[
+  {
+    "proposal_id": "WEB-816-P2",
+    "registered_central_id": null,
+    "stable_id": "CIC:816:p2@archive-9184880a33a2",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "a70d1f2bccd48730181747f456059199ece422fbc0a4f6c7b9a8dc30a08cea6c",
+    "private_coverage_alternate": "WEB-816-P2",
+    "status": "passed",
+    "central_registration": "pending"
+  },
+  {
+    "proposal_id": "WEB-823-P1",
+    "registered_central_id": null,
+    "stable_id": "CIC:823:p1@archive-9184880a33a2",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "210431f2ac5a9fc36e37a1c653617e9c080ff7647893fe528c5b5c547490395d",
+    "private_coverage_alternate": "WEB-823-P1",
+    "status": "passed",
+    "central_registration": "pending"
+  },
+  {
+    "proposal_id": "WEB-827-P2",
+    "registered_central_id": "WEB-827-P2",
+    "stable_id": "CIC:827:p2@archive-9184880a33a2",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "29c4d8dd283ae7c5959c08c809d1737d7a72422804798253c3ab4904d1bffb17",
+    "private_coverage_alternate": "WEB-827-P2",
+    "status": "passed",
+    "central_registration": "registered"
+  },
+  {
+    "proposal_id": "WEB-833-MAIN",
+    "registered_central_id": "WEB-833-MAIN",
+    "stable_id": "CIC:833:main@archive-9184880a33a2",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "bb0734558f6b03b02bda73a2e1e883ce444e2835dab10948ec4772780bad853f",
+    "private_coverage_alternate": "WEB-833-MAIN",
+    "status": "passed",
+    "central_registration": "registered"
+  },
+  {
+    "proposal_id": "WEB-833-I1",
+    "registered_central_id": "WEB-833-MAINI1",
+    "stable_id": "CIC:833:maini1@archive-9184880a33a2",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "c634f3d2740baf69606cd5cf9d87e80408552b5273d9c6a111983d902606d700",
+    "private_coverage_alternate": "WEB-833-I1",
+    "status": "passed",
+    "central_registration": "registered"
+  },
+  {
+    "proposal_id": "WEB-833-MAINI6",
+    "registered_central_id": null,
+    "stable_id": "CIC:833:maini6@archive-9184880a33a2",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "fefd83bf882f189e1a76371d09e12e1a4ced6de06e2dc9182a241c969ff4679f",
+    "private_coverage_alternate": "WEB-833-MAINI6",
+    "status": "passed",
+    "central_registration": "pending"
+  },
+  {
+    "proposal_id": "WEB-835-P4",
+    "registered_central_id": null,
+    "stable_id": "CIC:835:p4@archive-853b93dd0ad7",
+    "role": "direct_AAS_controlling_witness",
+    "sha256": "3ba7eb57546c708a9f58277e5c1149b3bacc25c51547d44e1674be955c5ac70c",
+    "private_coverage_alternate": null,
+    "status": "passed",
+    "central_registration": "pending"
+  },
+  {
+    "role": "official_original",
+    "sha256": "a475357206f0c6afb92214b268bfeba758a5352c7bbf142c6fa4f03bbfce838b",
+    "canon": 822,
+    "clause": "p3",
+    "status": "passed"
+  },
+  {
+    "role": "official_erratum",
+    "sha256": "72bce8dde902e7e662545af95a2f543916bc7dc4764dc844a7da687575e70d8d",
+    "canon": 822,
+    "clause": "p3",
+    "status": "passed"
+  },
+  {
+    "id": "authentic_interpretation_830p3_1987",
+    "role": "Dicastery_HTML",
+    "sha256": "31c162472aab2a018e209b2012ffe93106dbf4ea1020580e7ce13ddd165ecf22",
+    "status": "passed"
+  },
+  {
+    "id": "authentic_interpretation_830p3_1987",
+    "role": "AAS_interpretation_slice",
+    "sha256": "a568d4055703becffd76d85ba5f7d801af796d6c52f1213d79c10f48a12dc70f",
+    "status": "passed"
+  },
+  {
+    "id": "authentic_interpretation_830p3_1987",
+    "role": "AAS_interpretation_slice",
+    "sha256": "c0cb2766302568177ab70107cb7d9b5b3e3e90a2c913552b139ab27b573deccb",
+    "status": "passed"
+  },
+  {
+    "id": "authentic_interpretation_830p3_1987",
+    "role": "AAS_interpretation_slice",
+    "sha256": "69c31a8bd4fe45e90391b9abc265a7762784c3534a036f0af056243ea88d2a4a",
+    "status": "passed"
+  },
+  {
+    "id": "authentic_interpretation_830p3_1987",
+    "role": "AAS_issue_context",
+    "sha256": "62561ae54c8b4973251f3cc7afb79c6ed08b8d86f38b5afeed60c77c305614df",
+    "status": "passed"
+  },
+  {
+    "id": "praedicate_evangelium_2022_art124_c745_competence",
+    "role": "article",
+    "sha256": "2164968a277d009ef52ad4c0bd6587ac53272bd3e8bec11c4192be4b7bcca6e9",
+    "status": "passed"
+  },
+  {
+    "id": "praedicate_evangelium_2022_art124_c745_competence",
+    "role": "relevant",
+    "sha256": "0201bf617811f59d731d8feb2ab69f885c87361ce7424633ca87060b933ab508",
+    "status": "passed"
+  },
+  {
+    "id": "c825p1",
+    "role": "c825p1-cdf-1992.html",
+    "sha256": "602214ee696f8a3f0941b5f5bc76f802ce328cfe4a2dc323a1d155ea8c2c2edb",
+    "status": "passed"
+  },
+  {
+    "id": "c825p1",
+    "role": "c825p1-cdf-1992.html",
+    "sha256": "ed9972475b54c075348edcad56f7d0bf8011b6c270487bdf41446b5f633740d8",
+    "status": "passed"
+  },
+  {
+    "id": "c825p1",
+    "role": "c825p1-usccb-scripture.html",
+    "sha256": "235ccbbfbf28d32f370f1df6de063f087306e02a99193ced0ea0c3976ec9d00d",
+    "status": "passed"
+  },
+  {
+    "id": "c825p1",
+    "role": "c825p1-usccb-scripture.html",
+    "sha256": "3b9bbaf59cdefa4f30b44cd874b3e7113ca55ef5c92c6dc481a6a1b2a43bc1ee",
+    "status": "passed"
+  }
+]

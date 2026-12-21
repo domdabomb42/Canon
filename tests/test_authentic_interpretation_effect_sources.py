@@ -12,7 +12,7 @@ from verify_authentic_interpretation_sources import verify_effect_registry  # no
 
 def test_collated_interpretation_sources_reconstruct_exact_locked_spans():
     result = verify_effect_registry()
-    assert result == {"effects": 4, "source_witnesses_verified": 8}
+    assert result == {"effects": 5, "source_witnesses_verified": 10}
 
 
 def test_canon705_audience_date_conflict_is_preserved_without_effective_date_claim():
@@ -58,6 +58,12 @@ def test_stage4_mappings_keep_interpretations_separate_from_statute():
         assert set(entry["declarations"]).isdisjoint(c705["lean_declarations"])
     for entry in c684["supplementary_authentic_interpretations"] + c705["supplementary_authentic_interpretations"]:
         assert entry["law_in_force_certified"] is False
+    book3 = json.loads((ROOT / "review/stage4/book3-coverage.json").read_text(encoding="utf-8"))
+    c830 = next(row for row in book3["provisions"] if row["stable_id"] == "CIC:830:p3@archive-9184880a33a2")
+    c830_effect = c830["supplementary_authentic_interpretations"][0]
+    assert c830_effect["effect_id"] == "authentic_interpretation_830p3_1987"
+    assert c830_effect["applicability"] == "qualified_review_pending"
+    assert c830_effect["law_in_force_certified"] is False
 
 
 def test_changed_authentic_interpretation_span_is_rejected(tmp_path):

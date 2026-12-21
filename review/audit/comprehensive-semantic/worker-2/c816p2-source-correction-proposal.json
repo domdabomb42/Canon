@@ -1,0 +1,26 @@
+{
+  "id": "WEB-816-P2",
+  "canon": "816",
+  "provision": "p2",
+  "language": "latin",
+  "observed": "Singulae universitates et facultates ecclesiae sua habere debent statuta et studiorum rationem ab Apostolica Sede approbata.",
+  "editorial_reading": "Singulae universitates et facultates ecclesiasticae sua habere debent statuta et studiorum rationem ab Apostolica Sede approbata.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p148",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann793-821_en.html",
+  "controlling_witness_latin_text": "Singulae universitates et facultates ecclesiasticae sua habere debent statuta et studiorum rationem ab Apostolica Sede approbata.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 178,
+    "page_text_sha256": "7aece99c8aa9d8f2b3e368a1e400334363299bc23ace10188b6851673a756b5d",
+    "start": 505,
+    "end": 634,
+    "clause_text_sha256": "a70d1f2bccd48730181747f456059199ece422fbc0a4f6c7b9a8dc30a08cea6c"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Original AAS ecclesiasticae; electronic archive ecclesiae. EN confirms ecclesiastical university or faculty. Individual applicability unapproved."
+}

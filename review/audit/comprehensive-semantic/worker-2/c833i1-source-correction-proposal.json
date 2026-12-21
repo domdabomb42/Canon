@@ -1,0 +1,26 @@
+{
+  "id": "WEB-833-I1",
+  "canon": "833",
+  "provision": "maini1",
+  "language": "latin",
+  "observed": "coram praeside eiusve delegato, omnes qui Concilio Oecumenico vel particulari, synodo Episcoporum atque synodo dioecesana intersunt cum voto sive deliberativo sive consultivo; praeses autem coram Concilio aut synodo;",
+  "editorial_reading": "coram praeside eiusve delegato, omnes qui Concilio Oecumenico vel particulari, synodo Episcoporum atque synodo dioecesanae intersunt cum voto sive deliberativo sive consultivo; praeses autem coram Concilio aut synodo ;",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p151",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+  "controlling_witness_latin_text": "coram praeside eiusve delegato, omnes qui Concilio Oecumenico vel particulari, synodo Episcoporum atque synodo dioecesanae intersunt cum voto sive deliberativo sive consultivo; praeses autem coram Concilio aut synodo ;",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 181,
+    "page_text_sha256": "ba60c25b52d8fb7ab7fa4c3207a2d16d7052fe01108fd830d46dcabf9a22289d",
+    "start": 1049,
+    "end": 1267,
+    "clause_text_sha256": "c634f3d2740baf69606cd5cf9d87e80408552b5273d9c6a111983d902606d700"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "AAS synodo dioecesanae versus archive synodo dioecesana and spaces before final semicolon. EN diocesan synod corroborates same legal sense; exact dative AAS witness retained. Individual applicability unapproved."
+}

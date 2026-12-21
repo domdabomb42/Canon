@@ -1,0 +1,20 @@
+{
+  "worker": 2,
+  "batch": 8,
+  "count": 50,
+  "modules": [
+    "CanonLaw/Stage4/BookIVSubstantive.lean",
+    "CanonLaw/Stage4/EducationAndPublication.lean",
+    "CanonLaw/Stage4/SacramentalFoundations.lean",
+    "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
+    "CanonLaw/Stage4/TeachingAuthority.lean"
+  ],
+  "source_token_violations": [],
+  "unresolved_mappings": [],
+  "generated_declarations_checked_directly": [],
+  "declarations_inspected": 1739,
+  "missing_axiom_inspections": [],
+  "unapproved_axiom_dependencies": {},
+  "lean_exit_code": 0,
+  "limits": "Source-to-declaration identity and proof dependency check; semantic grading is separate."
+}

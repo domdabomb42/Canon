@@ -1,0 +1,26 @@
+{
+  "id": "WEB-827-P2",
+  "canon": "827",
+  "provision": "p2",
+  "language": "latin",
+  "observed": "Nisi cum approbatione competentis auctoritatis ecclesiasticae editi sint aut ab ea postea approbati, in scholis, sive elementariis sive mediis sive superioribus, uti textus, quibus institutio nititur, adhiberi non possunt libri qui quaestiones recipiunt ad sacram Scripturam, ad theologiam, ius canonicum, historiam ecclesiasticam, et ad religiosas aut morales disciplinas pertinentes.",
+  "editorial_reading": "Nisi cum approbatione competentis auctoritatis ecclesiasticae editi sint aut ab ea postea approbati, in scholis, sive elementariis sive mediis sive superioribus, uti textus, quibus institutio nititur, adhiberi non possunt libri qui quaestiones respiciunt ad sacram Scripturam, ad theologiam, ius canonicum, historiam ecclesiasticam, et ad religiosas aut morales disciplinas pertinentes.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p150",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+  "controlling_witness_latin_text": "Nisi cum approbatione competentis auctoritatis ecclesiasticae editi sint aut ab ea postea approbati, in scholis, sive elementariis sive mediis sive superioribus, uti textus, quibus institutio nititur, adhiberi non possunt libri qui quaestiones respiciunt ad sacram Scripturam, ad theologiam, ius canonicum, historiam ecclesiasticam, et ad religiosas aut morales disciplinas pertinentes.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 180,
+    "page_text_sha256": "aac631d0fad4187fb62948e6d9fdb0218d7197682ba54d1f6fd22e2796fb9d21",
+    "start": 632,
+    "end": 1018,
+    "clause_text_sha256": "29c4d8dd283ae7c5959c08c809d1737d7a72422804798253c3ab4904d1bffb17"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Original AAS respiciunt (regard/pertain to) versus archive recipiunt (receive); English regards questions corroborates. Individual applicability unapproved."
+}

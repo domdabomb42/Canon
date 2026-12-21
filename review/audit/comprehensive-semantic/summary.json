@@ -1,32 +1,32 @@
 {
-  "updated_at_utc": "2026-12-21T01:41:42.090325+00:00",
+  "updated_at_utc": "2026-12-21T02:24:31.384793+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1271,
-  "individually_compile_verified_receipts": 1271,
+  "primary_receipts_recorded": 1327,
+  "individually_compile_verified_receipts": 1327,
   "pending_receipts": 0,
-  "remaining": 2499,
+  "remaining": 2443,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 350,
-      "individually_compile_verified": 350,
-      "remaining": 442,
-      "next_id": "CIC:193:p2@reconciled",
+      "recorded": 370,
+      "individually_compile_verified": 370,
+      "remaining": 422,
+      "next_id": "CIC:199:maini7@reconciled",
       "initial_severities": {
         "MINOR": 11,
-        "PASS": 19,
-        "MAJOR": 276,
+        "PASS": 20,
+        "MAJOR": 287,
         "UNRESOLVED": 24,
-        "CRITICAL": 20
+        "CRITICAL": 28
       },
       "final_severities": {
-        "PASS": 95,
+        "PASS": 115,
         "UNRESOLVED": 214,
         "MINOR": 41
       },
-      "corrections_reported": 307,
+      "corrections_reported": 326,
       "unresolved": 214,
       "verified_batches": [
         {
@@ -100,8 +100,8 @@
           "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 28.18,
-      "estimated_remaining_hours": 15.69
+      "provisional_rate_per_hour": 28.17,
+      "estimated_remaining_hours": 14.98
     },
     {
       "worker": 2,
@@ -204,31 +204,48 @@
           "alternate_source_rows_verified": 7,
           "supplementary_proposal_source_checks": 11,
           "residual_receipts_triaged": 0
+        },
+        {
+          "batch": 8,
+          "count": 50,
+          "start_id": "CIC:816:p1@archive-9184880a33a2",
+          "end_id": "CIC:838:p1@CIC:838:whole:magnum_principium_2017",
+          "report": "batch-008-report.md",
+          "regression_proofs": 1567,
+          "source_link_mappings": 142,
+          "proof_declarations_inspected": 1739,
+          "alternate_source_rows_verified": 6,
+          "supplementary_proposal_source_checks": 20,
+          "residual_receipts_triaged": 0,
+          "full_build_jobs": 1986,
+          "full_proof_declarations_inspected": 20032,
+          "focused_pytest_passed": 51,
+          "provisional_book4_alternate_tests_passed": 3
         }
       ],
-      "provisional_rate_per_hour": 32.2,
-      "estimated_remaining_hours": 12.3
+      "provisional_rate_per_hour": 30.45,
+      "estimated_remaining_hours": 13.0
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 336,
-      "individually_compile_verified": 336,
-      "remaining": 426,
-      "next_id": "CIC:1367:main@1983-aas-85cd71a9fcf1",
+      "recorded": 349,
+      "individually_compile_verified": 349,
+      "remaining": 413,
+      "next_id": "CIC:1371:maini1@1983-aas-85cd71a9fcf1",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 269,
-        "CRITICAL": 12
+        "MAJOR": 277,
+        "CRITICAL": 17
       },
       "final_severities": {
-        "PASS": 283,
+        "PASS": 296,
         "UNRESOLVED": 49,
         "MINOR": 4
       },
-      "corrections_reported": 298,
+      "corrections_reported": 311,
       "unresolved": 49,
       "verified_batches": [
         1,
@@ -238,107 +255,107 @@
         5,
         6
       ],
-      "provisional_rate_per_hour": 27.05,
-      "estimated_remaining_hours": 15.75
+      "provisional_rate_per_hour": 26.57,
+      "estimated_remaining_hours": 15.54
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 63,
-      "individually_compile_verified": 63,
-      "remaining": 410,
-      "next_id": "CIC:441:maini4@archive-be259afe3e25",
+      "recorded": 70,
+      "individually_compile_verified": 70,
+      "remaining": 403,
+      "next_id": "CIC:443:p1i1@archive-be259afe3e25",
       "initial_severities": {
         "PASS": 14,
         "MAJOR": 45,
         "MINOR": 1,
-        "UNRESOLVED": 3
+        "UNRESOLVED": 10
       },
       "final_severities": {
         "PASS": 15,
-        "UNRESOLVED": 48
+        "UNRESOLVED": 55
       },
       "corrections_reported": 1,
-      "unresolved": 48,
+      "unresolved": 55,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.07,
-      "estimated_remaining_hours": 80.83
+      "provisional_rate_per_hour": 5.33,
+      "estimated_remaining_hours": 75.62
     },
     {
       "worker": 5,
       "assigned": 473,
-      "recorded": 50,
-      "individually_compile_verified": 50,
-      "remaining": 423,
-      "next_id": "CIC:1085:p2@archive-853b93dd0ad7",
+      "recorded": 58,
+      "individually_compile_verified": 58,
+      "remaining": 415,
+      "next_id": "CIC:1090:p1@archive-853b93dd0ad7",
       "initial_severities": {
-        "PASS": 23,
-        "MAJOR": 24,
+        "PASS": 26,
+        "MAJOR": 29,
         "UNRESOLVED": 3
       },
       "final_severities": {
-        "UNRESOLVED": 36,
-        "PASS": 14
+        "UNRESOLVED": 41,
+        "PASS": 17
       },
       "corrections_reported": 0,
-      "unresolved": 36,
+      "unresolved": 41,
       "verified_batches": [],
-      "provisional_rate_per_hour": 4.03,
-      "estimated_remaining_hours": 105.08
+      "provisional_rate_per_hour": 4.42,
+      "estimated_remaining_hours": 93.98
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 72,
-      "individually_compile_verified": 72,
-      "remaining": 402,
-      "next_id": "CIC:1602:p1@archive-7eb4bdf06c28",
+      "recorded": 80,
+      "individually_compile_verified": 80,
+      "remaining": 394,
+      "next_id": "CIC:1605:main@archive-7eb4bdf06c28",
       "initial_severities": {
-        "MAJOR": 46,
-        "PASS": 21,
+        "MAJOR": 50,
+        "PASS": 25,
         "CRITICAL": 5
       },
       "final_severities": {
-        "UNRESOLVED": 51,
-        "PASS": 21
+        "UNRESOLVED": 55,
+        "PASS": 25
       },
       "corrections_reported": 0,
-      "unresolved": 51,
+      "unresolved": 55,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.8,
-      "estimated_remaining_hours": 69.35
+      "provisional_rate_per_hour": 6.09,
+      "estimated_remaining_hours": 64.69
     }
   ],
   "initial_severities": {
     "MINOR": 41,
-    "PASS": 116,
-    "MAJOR": 970,
-    "UNRESOLVED": 40,
-    "CRITICAL": 104
+    "PASS": 124,
+    "MAJOR": 998,
+    "UNRESOLVED": 47,
+    "CRITICAL": 117
   },
   "final_severities": {
-    "PASS": 759,
-    "UNRESOLVED": 467,
+    "PASS": 799,
+    "UNRESOLVED": 483,
     "MINOR": 45
   },
-  "corrections_reported_by_workers": 995,
-  "distinct_reported_repair_ids": 875,
+  "corrections_reported_by_workers": 1027,
+  "distinct_reported_repair_ids": 905,
   "reported_repair_kind_receipts": {
     "pending_classification": 77,
-    "combined": 565,
-    "substantive_model": 331,
+    "combined": 568,
+    "substantive_model": 360,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 459,
-    "substantive_model": 304,
-    "source_provenance": 23,
+    "combined": 462,
+    "substantive_model": 330,
+    "source_provenance": 24,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 766,
+  "distinct_reported_substantive_model_repair_ids": 795,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -671,10 +688,10 @@
     }
   ],
   "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 467,
-  "residual_nonpass_receipts": 512,
+  "unresolved_receipts": 483,
+  "residual_nonpass_receipts": 528,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 467,
+    "UNRESOLVED": 483,
     "MINOR": 45
   },
   "integrated_batches": [
@@ -3246,21 +3263,167 @@
         "tests/test_comprehensive_semantic_worker1_batch007_sources.py",
         "tools/stage4_coverage.py"
       ]
+    },
+    {
+      "worker": 2,
+      "worker_commit": "ffec64d71ba5c037f3251c077d2e34fba7c6c61a",
+      "parent": "c190e5bbd7771e708b18f63a18c45f62e61617e3",
+      "start_inclusive": 350,
+      "end_exclusive": 400,
+      "count": 50,
+      "paths_changed": [
+        "CanonLaw/Stage4/BookIVSubstantive.lean",
+        "CanonLaw/Stage4/EducationAndPublication.lean",
+        "CanonLaw/Stage4/SacramentalFoundations.lean",
+        "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
+        "CanonLaw/Stage4/TeachingAuthority.lean",
+        "review/audit/comprehensive-semantic/worker-2/.gitattributes",
+        "review/audit/comprehensive-semantic/worker-2/Regression.lean",
+        "review/audit/comprehensive-semantic/worker-2/assessments.jsonl",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-build.log",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-evidence-manifest.json",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-full-build.log",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-full-proof-audit.log",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-proof-inspection.json",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-proof-inspection.lean",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-proof-inspection.log",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-pytest.log",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-regression.log",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-report.md",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-source-correction-proposals.json",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-source-link-check.json",
+        "review/audit/comprehensive-semantic/worker-2/batch-008-supplementary-source-check.json",
+        "review/audit/comprehensive-semantic/worker-2/c745-praedicate-evangelium-art124-evidence.json",
+        "review/audit/comprehensive-semantic/worker-2/c745-praedicate-evangelium-supplementary-mapping-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/c816-aas-page148.png",
+        "review/audit/comprehensive-semantic/worker-2/c816p2-source-correction-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/c822p3-erratum-evidence.json",
+        "review/audit/comprehensive-semantic/worker-2/c823-aas-page149.png",
+        "review/audit/comprehensive-semantic/worker-2/c823p1-source-correction-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/c825p1-authority-evidence.json",
+        "review/audit/comprehensive-semantic/worker-2/c825p1-cdf-1992.html",
+        "review/audit/comprehensive-semantic/worker-2/c825p1-usccb-scripture.html",
+        "review/audit/comprehensive-semantic/worker-2/c827-aas-page150.png",
+        "review/audit/comprehensive-semantic/worker-2/c827p2-source-correction-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/c830p3-authentic-interpretation-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/c830p3-dicastery-interpretation.html",
+        "review/audit/comprehensive-semantic/worker-2/c833-aas-page151.png",
+        "review/audit/comprehensive-semantic/worker-2/c833-main-source-correction-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/c833i1-source-correction-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/c833i6-source-correction-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/c835-aas-page152.png",
+        "review/audit/comprehensive-semantic/worker-2/c835p4-source-correction-proposal.json",
+        "review/audit/comprehensive-semantic/worker-2/checkpoint.json",
+        "review/audit/comprehensive-semantic/worker-2/progress.md",
+        "review/audit/comprehensive-semantic/worker-2/unresolved_triage.jsonl",
+        "tests/fixtures/stage4_source_omission_cases.lean",
+        "tests/test_worker2_book4_aas_alternate.py",
+        "tools/stage4_book3_coverage.py",
+        "tools/stage4_book4_coverage.py"
+      ],
+      "code_and_regression_paths": [
+        "CanonLaw/Stage4/BookIVSubstantive.lean",
+        "CanonLaw/Stage4/EducationAndPublication.lean",
+        "CanonLaw/Stage4/SacramentalFoundations.lean",
+        "CanonLaw/Stage4/SecularInstitutesAndSocieties.lean",
+        "CanonLaw/Stage4/TeachingAuthority.lean",
+        "review/audit/comprehensive-semantic/worker-2/Regression.lean",
+        "tests/fixtures/stage4_source_omission_cases.lean",
+        "tests/test_worker2_book4_aas_alternate.py",
+        "tools/stage4_book3_coverage.py",
+        "tools/stage4_book4_coverage.py"
+      ],
+      "status": "integrated_and_verified",
+      "batch_receipt_ids": [
+        "CIC:816:p1@archive-9184880a33a2",
+        "CIC:816:p2@archive-9184880a33a2",
+        "CIC:817:main@archive-9184880a33a2",
+        "CIC:818:main@archive-9184880a33a2",
+        "CIC:819:main@archive-9184880a33a2",
+        "CIC:820:main@archive-9184880a33a2",
+        "CIC:821:main@archive-9184880a33a2",
+        "CIC:822:p1@archive-9184880a33a2",
+        "CIC:822:p2@archive-9184880a33a2",
+        "CIC:822:p3@archive-9184880a33a2",
+        "CIC:823:p1@archive-9184880a33a2",
+        "CIC:823:p2@archive-9184880a33a2",
+        "CIC:824:p1@archive-9184880a33a2",
+        "CIC:824:p2@archive-9184880a33a2",
+        "CIC:825:p1@archive-9184880a33a2",
+        "CIC:825:p2@archive-9184880a33a2",
+        "CIC:826:p1@archive-9184880a33a2",
+        "CIC:826:p2@archive-9184880a33a2",
+        "CIC:826:p3@archive-9184880a33a2",
+        "CIC:827:p1@archive-9184880a33a2",
+        "CIC:827:p2@archive-9184880a33a2",
+        "CIC:827:p3@archive-9184880a33a2",
+        "CIC:827:p4@archive-9184880a33a2",
+        "CIC:828:main@archive-9184880a33a2",
+        "CIC:829:main@archive-9184880a33a2",
+        "CIC:830:p1@archive-9184880a33a2",
+        "CIC:830:p2@archive-9184880a33a2",
+        "CIC:830:p3@archive-9184880a33a2",
+        "CIC:831:p1@archive-9184880a33a2",
+        "CIC:831:p2@archive-9184880a33a2",
+        "CIC:832:main@archive-9184880a33a2",
+        "CIC:833:main@archive-9184880a33a2",
+        "CIC:833:maini1@archive-9184880a33a2",
+        "CIC:833:maini2@archive-9184880a33a2",
+        "CIC:833:maini3@archive-9184880a33a2",
+        "CIC:833:maini4@archive-9184880a33a2",
+        "CIC:833:maini5@archive-9184880a33a2",
+        "CIC:833:maini6@archive-9184880a33a2",
+        "CIC:833:maini7@archive-9184880a33a2",
+        "CIC:833:maini8@archive-9184880a33a2",
+        "CIC:834:p1@archive-853b93dd0ad7",
+        "CIC:834:p2@archive-853b93dd0ad7",
+        "CIC:835:p1@archive-853b93dd0ad7",
+        "CIC:835:p2@archive-853b93dd0ad7",
+        "CIC:835:p3@archive-853b93dd0ad7",
+        "CIC:835:p4@archive-853b93dd0ad7",
+        "CIC:836:main@archive-853b93dd0ad7",
+        "CIC:837:p1@archive-853b93dd0ad7",
+        "CIC:837:p2@archive-853b93dd0ad7",
+        "CIC:838:p1@CIC:838:whole:magnum_principium_2017"
+      ],
+      "central_review_record": "review/audit/comprehensive-semantic/integration/worker-2-batch-008/coordinator-review.json",
+      "main_commit": "pending-central-commit",
+      "main_lake_build_exit": 0,
+      "main_regression_exit": 0,
+      "main_proof_audit_exit": 0,
+      "main_proof_declarations": 21244,
+      "main_proof_theorems": 9820,
+      "main_proof_violations": 0,
+      "main_focused_python_tests": 8,
+      "stage4_coverage_regenerated": true,
+      "stage5_refreshed": false,
+      "reviewed_policy_counts": {
+        "CATEGORY_2_resolved": 8
+      },
+      "open_category_1_uncertainties": [],
+      "open_category_2_blockers": [
+        "CIC:705:main@archive-be259afe3e25 audience-date source conflict remains BLOCKED_SOURCE",
+        "CIC:745:main@archive-9184880a33a2 private reported 2025 reply source remains BLOCKED_SOURCE"
+      ],
+      "open_category_3_blockers": [],
+      "completion_gates_satisfied": false,
+      "downstream_stage_artifacts_pending_final_rebuild": true,
+      "independent_390_item_validation_completed": false
     }
   ],
-  "integrated_provisions": 1000,
+  "integrated_provisions": 1050,
   "unresolved_policy_counts": {
-    "integrated_semantically_verified_provisions": 685,
-    "integrated_corrected_reverified_provisions": 631,
+    "integrated_semantically_verified_provisions": 735,
+    "integrated_corrected_reverified_provisions": 679,
     "CATEGORY_3_resolved_issues": 82,
     "CATEGORY_1_accepted_uncertainty_issues": 18,
-    "CATEGORY_3_review_pending_issues": 88,
+    "CATEGORY_3_review_pending_issues": 89,
     "unclassified_residual_provisions": 192,
-    "CATEGORY_2_review_pending_issues": 32,
-    "CATEGORY_1_review_pending_issues": 26,
-    "CATEGORY_2_resolved_issues": 50,
+    "CATEGORY_2_review_pending_issues": 33,
+    "CATEGORY_1_review_pending_issues": 27,
+    "CATEGORY_2_resolved_issues": 58,
     "CATEGORY_2_blocked_source_issues": 4,
-    "CATEGORY_3_blocked_external_issues": 131
+    "CATEGORY_3_blocked_external_issues": 147
   },
   "unresolved_policy_failures": [
     {
@@ -5336,6 +5499,22 @@
       "reason": "resolution lacks central verification"
     },
     {
+      "worker": 3,
+      "stable_id": "CIC:1367:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1367-1999-authentic-interpretation-source-registration",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1367:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1367-1983-abicere-authentic-interpretation-and-penalty-scope",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
       "worker": 4,
       "stable_id": "CIC:409:p2@archive-be259afe3e25",
       "issue_id": "W4-c409p2-retention-scope",
@@ -5768,6 +5947,62 @@
       "reason": "The source item requires the conference, under c. 441?s heading, to select a plenary-council president from among diocesan bishops, with the Apostolic See to approve that president. The mapped predicate records candidate eligibility (`presidentChosenFromDiocesanBishops`) and Apostolic See approval (`apostolicSeeApprovesPresident`) but no conference-selection action or actor relation. The gap is limited to the conference as selector; the eligibility and separate approval components are present."
     },
     {
+      "worker": 4,
+      "stable_id": "CIC:441:maini4@archive-be259afe3e25",
+      "issue_id": "W4-c441-maini4-missing-agenda-questions-and-council-control-actions",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source item assigns the conference several acts: determine the agenda and questions to be treated; set the plenary council?s opening and duration; transfer it; extend it; and dissolve it. The mapped predicate contributes only `conferenceSetsAgendaAndDuration`. That field partially reflects agenda/duration but does not represent the separate determination of questions, setting the opening, or the transfer, extension, and dissolution acts. The finding is limited to these omitted outputs; no legal conclusion about the exercise of those powers is made."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:442:p1@archive-be259afe3e25",
+      "issue_id": "W4-c442p1-missing-majority-suffragan-consent-gate",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The c. 442 p1 heading assigns the listed provincial-council acts to the metropolitan only with the consent of the majority of suffragan bishops. The mapped `ProvincialCompetenceByCanon442p1` predicate contains provincial-council convocation, place within the province, and metropolitan agenda/duration outputs, but no majority-suffragan-consent condition. The mapped rule can therefore expose the listed outputs without that source condition. This finding concerns the heading-level consent gate on the mapped aggregate; it does not certify exercise of any power."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:442:p1i1@archive-be259afe3e25",
+      "issue_id": "W4-c442p1i1-missing-majority-suffragan-consent-gate",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source item is the metropolitan?s act of convoking a provincial council, under c. 442 p1?s heading requiring consent of a majority of suffragan bishops. The mapped `ProvincialCompetenceByCanon442p1` gives `metropolitanConvokes` as an output with no consent input; the p1i1 regression derives that output while an independent majority-consent proposition is false. The actor is present, but the source condition is not. The inventory maps this newer predicate and theorem; an older unmapped declaration elsewhere is not used as evidence of this mapped relation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:442:p1i2@archive-be259afe3e25",
+      "issue_id": "W4-c442p1i2-missing-metropolitan-selector-and-majority-consent",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source item assigns the metropolitan the selection of a provincial-council place within the province, under the p1 heading?s majority-suffragan-consent condition. The mapped component is only `provincialPlaceWithinProvince`: it records the territorial bound but neither the metropolitan as selector nor the heading-level consent gate. The place output therefore preserves the geographic scope but omits the actor and consent conditions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:442:p1i3@archive-be259afe3e25",
+      "issue_id": "W4-c442p1i3-missing-actions-and-majority-consent",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source item assigns the metropolitan, under the p1 heading?s majority-suffragan-consent condition, to determine both agenda and questions, set the provincial council?s opening and duration, transfer it, extend it, and dissolve it. The mapped component `metropolitanSetsAgendaAndDuration` partially represents agenda/duration and names the metropolitan, but omits determination of questions, setting the opening, transfer, extension, dissolution, and the heading?s consent gate."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:442:p2@archive-be259afe3e25",
+      "issue_id": "W4-c442p2-missing-election-provenance-and-default-metropolitan-presidency",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source gives the metropolitan the presidency and, when the metropolitan is legitimately impeded, gives it to a suffragan bishop elected by the other suffragan bishops. The mapped predicate encodes only `metropolitanLegitimatelyImpeded ? electedSuffraganPresides`. Although the structure has `suffraganElectedByOtherSuffragans`, the mapped predicate does not use it; and the predicate has no nonimpeded branch requiring the metropolitan to preside. Thus the impediment-triggered replacement direction is present, but election provenance and the default metropolitan-presidency relation are absent."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:443:p1@archive-be259afe3e25",
+      "issue_id": "W4-c443p1-call-duty-collapsed-to-called-state",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The heading states that the enumerated persons must be called to particular councils and have deliberative voting rights (`convocandi sunt ... ius habent suffragii deliberativi`). The mapped predicate contains call-status Props for the enumerated classes and a `deliberativeVotesGrantedToListedBishops` Prop; the aggregate theorem simply returns those assumed fields. It does not distinguish a duty to call from the actual state that a person is called, or connect a council?s failure to call with breach of the stated duty. The voting-right state is present, but the required calling obligation is not separately represented."
+    },
+    {
       "worker": 5,
       "stable_id": "CIC:639:p1@archive-be259afe3e25",
       "issue_id": "w5-c639p1-aggregate-scope",
@@ -6062,6 +6297,54 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "SterilityByCanon1084p3 unconditionally maps sterility to no prohibition and no invalidity. It does not preserve the source’s express c1098 reservation, and a cross-input fixture shows that the current p3 predicate can conflict with the separately modeled c1098 invalidity rule under overlapping assumptions."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1085:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1085p2-legitimate-certainty-condition",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source conditions another marriage on prior nullity or dissolution being established both legitimately and certainly. The mapped condition only names certainty (`priorMarriageNullityOrDissolutionCertain`); it has no distinct legitimate-establishment predicate or explicit mapping that includes this source qualifier."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1085:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1085p2-non-licet-force-of-prohibition",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1086:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1086p2-c1125-c1126-condition-linkage",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source explicitly conditions dispensation on conditions in cc.1125 and 1126. c1086 p2 has only an opaque generic conditions Prop; no explicit typed mapping links it to the separately modeled c1125/c1126 declarations. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1086:p3@archive-853b93dd0ad7",
+      "issue_id": "w5-c1086p3-time-and-c1060-presumption-linkage",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source scopes the rule to the time of contracting and expressly directs presumption of validity under c1060. The c1086 p3 model only excludes certain disparity under a generic doubt/common-holding input and is not linked to the separate c1060 favor predicate. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1088:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1088-religious-institute-qualifier",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source includes a public perpetual vow of chastity in a religious institute. The c1088 input is a bare Prop named `publicPerpetualVowChastityImpediment` and the model has no explicit religious-institute qualifier or mapping. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1089:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1089-safe-free-place-and-no-marriage-consequence",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires separation and establishment in a safe and free place followed by free choice, and states that no marriage can exist unless those conditions hold. The current model has no explicit free-place condition and its theorem only negates the rule predicate, with no marriage-existence/validity output. Worker 2 owns Matrimony.lean."
     },
     {
       "worker": 6,
@@ -6470,6 +6753,38 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "c.1601 requires a suitable period after conclusion of the cause for presenting defenses or observations. `judgeSetsDefensePeriod` accepts only causeConcluded and a periodSet Boolean; it encodes existence of a set period, but no duration or suitability criterion, so an unsuitable period is indistinguishable from a suitable one."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1602:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1602-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1602 ?2 permits printing with prior judicial permission while preserving the secrecy obligation. `printedDefensePermitted` computes permission AND NOT secretObligation. It therefore treats the existence of a secrecy duty as an absolute bar to printing, rather than allowing printing subject to continued secrecy."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1603:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1603-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1603 ?1 permits either party to present responses after the defense briefs and observations have been reciprocally communicated, within the brief period set by the judge. `partyMayReplyToOpposingDefense` takes only a within-period Boolean; it has no reciprocal-communication prerequisite or state. Thus the predicate can accept a response-period case without representing that the underlying defenses/observations were communicated to the parties."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1603:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1603-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1603 ?2 grants the response right only once by default; a second grant requires the judge to find grave cause, and a grant to one party is considered granted to the other. `secondPartyReplyAllowed` checks grave cause and equal grant but has no response-count or first-grant state, so it does not encode the default one-time limit."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1604:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1604-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1604 ?2 permits the judge, when the case has been discussed in writing, to order a moderate oral debate before the tribunal to clarify some questions. `oralDiscussionMayFollowWrittenDiscussion` takes only a judge-order/clarification Boolean and does not represent the written-discussion prerequisite, moderation, or the debate before a tribunal session."
     }
   ],
   "unresolved_policy_errors": [],

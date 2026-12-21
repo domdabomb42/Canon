@@ -43,7 +43,7 @@ DECLARATIONS: dict[tuple[int, str], list[str]] = {
     (835, "p4"): ["FaithfulSanctifyingParticipationByCanon835p4", "canon835p4_faithful_and_parents_participate_in_sanctifying_mission"],
     (836, "main"): ["FaithGroundedWorship", "canon836_ministers_nourish_faith_that_underlies_worship"],
     (837, "p1"): ["EcclesialNatureByCanon837p1", "canon837p1_liturgy_is_the_action_of_the_whole_church"],
-    (837, "p2"): ["CommonParticipationByCanon837p2", "canon837p2_common_celebration_promotes_frequent_active_participation"],
+    (837, "p2"): ["CommonParticipationByCanon837p2", "canon837p2_common_celebration_requires_presence_and_active_participation"],
     (838, "p1"): ["LiturgicalModerationByCanon838p1", "canon838p1_missing_liturgical_authority_blocks_moderation"],
     (838, "p2"): ["UniversalLiturgicalAuthorityByCanon838p2", "canon838p2_missing_universal_see_authority_blocks_rule"],
     (838, "p3"): ["ConferenceLiturgicalAuthorityByCanon838p3", "canon838p3_missing_confirmation_blocks_regional_publication"],
@@ -2126,7 +2126,7 @@ SUBSTANTIVE_EXTRA = {
 }
 VERSIONED_AMENDMENT_DECLARATIONS: dict[tuple[str, str], list[str]] = {
     ("CIC:838:whole:magnum_principium_2017", "p1"):
-        ["canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation"],
+        ["canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation", "canon838p1_magnum_principium_2017_allocates_liturgical_moderation_authority"],
     ("CIC:838:whole:magnum_principium_2017", "p2"):
         ["canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule"],
     ("CIC:838:whole:magnum_principium_2017", "p3"):
@@ -2355,6 +2355,15 @@ def build() -> dict:
     versions = [x for x in read("data/processed/provision_versions.json")
                 if 834 <= int(x["target"]["canon"]) <= 1253]
     registry = read("data/editions/registry.json")
+    aas_corrections = {
+        (int(entry["canon"]), entry["provision"]): entry
+        for entry in read("data/source_corrections.json")["corrections"]
+        if entry.get("language") == "latin" and entry.get("provision")
+        and entry.get("controlling_witness_coordinates")
+        and entry.get("controlling_witness_latin_text")
+        and entry.get("controlling_witness", "").endswith("AAS-75-1983-II-ocr.pdf")
+        and 834 <= int(entry["canon"]) <= 1253
+    }
     cb = {int(c["id"]): c for c in corpus["canons"] if 834 <= int(c["id"]) <= 1253}
     rb = {int(c["id"]): c for c in reconciled["canons"] if 834 <= int(c["id"]) <= 1253}
     declarations = {}
@@ -2372,6 +2381,14 @@ def build() -> dict:
             if cid not in rc: raise ValueError(f"Reconciled witness missing {n}:{cid}")
             selected = rc[cid]
             selected, split_recovery = recover_known_split(n, cid, selected, canon)
+            correction = aas_corrections.get((n, cid))
+            if correction:
+                # An editorial correction does not replace the frozen archive witness.
+                selected = dict(selected)
+                selected["latin_text"] = (
+                    selected.get("raw_latin_text") or clause.get("raw_latin_text")
+                    or selected["latin_text"]
+                )
             parent_spans = {}
             errors = []
             for lang, field in (("la", "latin_text"), ("en", "english_text")):
@@ -2435,6 +2452,34 @@ def build() -> dict:
                 (["Mapped theorem only restates its supplied rule hypothesis; substantive derivation remains incomplete."]
                  if source_linked and not substantive_decls else []))
             if (n, cid) in KNOWN_BLOCKERS: blocker = KNOWN_BLOCKERS[(n, cid)]
+            controlling_metadata = {}
+            if correction:
+                coordinates = correction["controlling_witness_coordinates"]
+                corrected = correction["controlling_witness_latin_text"]
+                aas_path = ROOT / "data/editions/book6_1983_aas.pdf"
+                if digest(aas_path.read_bytes()) != coordinates["source_sha256"]:
+                    raise ValueError(f"{correction['id']}: controlling AAS document hash mismatch")
+                if coordinates["coordinate"] == "official_erratum_composite":
+                    from aas_erratum_witness import verify_composite_aas_witness
+                    verified = verify_composite_aas_witness(coordinates, corrected, aas_path)
+                else:
+                    with pymupdf.open(aas_path) as document:
+                        page = normalize_fragment(document[coordinates["page_zero_based"]].get_text())
+                    verified = (
+                        digest(page) == coordinates["page_text_sha256"]
+                        and page[coordinates["start"]:coordinates["end"]] == corrected
+                        and digest(corrected) == coordinates["clause_text_sha256"]
+                    )
+                raw_latin = selected["latin_text"]
+                if (not parent_spans.get("la") or not verified or
+                    raw_latin.replace(correction["observed"], correction["editorial_reading"]) != corrected):
+                    raise ValueError(f"{correction['id']}: controlling AAS clause span mismatch")
+                controlling_metadata = {
+                    "source_correction_id": correction["id"],
+                    "controlling_latin_text": corrected,
+                    "controlling_source_witness": coordinates,
+                    "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
+                }
             rows.append({"stable_id": f"CIC:{n}:{cid}@archive-{sh}", "canon": n, "clause": cid,
                 "version_track": "pinned_archive_page_witness", "latin_text": selected.get("latin_text"),
                 "english_text": selected.get("english_text"), "source_witness": parent_spans.get("la"),
@@ -2453,6 +2498,7 @@ def build() -> dict:
                 "proved_theorem_declarations": theorem_decls,
                 "assumed_rule_theorem_declarations": assumed_rule_decls,
                 "substantive_theorem_declarations": substantive_decls,
+                **controlling_metadata,
                 "blocker": blocker, "source_anomaly": source_anomaly,
                 "agent_visual_collation": (source_anomaly or {}).get("agent_visual_collation")})
             if split_recovery:

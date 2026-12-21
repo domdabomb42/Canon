@@ -1,0 +1,29 @@
+{
+  "worker": 2,
+  "batch": 8,
+  "worker_commit": "ffec64d71ba5c037f3251c077d2e34fba7c6c61a",
+  "worker_patch_sha256": "ff5af0c2b1a2ce492ec778f7c0ab56dac241025b997f13d6c3f667a0a9aa1d16",
+  "assignment_generation": "six-worker-v2-20261220",
+  "assignment_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "primary_ordinals": [
+    350,
+    400
+  ],
+  "primary_receipts": 50,
+  "distinct_defect_repairs": 48,
+  "source_relative_grades_all_pass": true,
+  "source_correction_issues_accepted": 8,
+  "category_1_uncertainties_new": 0,
+  "category_3_open_new": 0,
+  "source_review": "Independently checked all seven AAS alternate spans against locked AAS 75 (1983) II source (SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3) and verified registry spans. Independently verified the c.830 ?3 interpretation AAS 79 (1987) p.1249 and separate Dicastery witness; retained its source-specific theorem and applicability qualification. c.822 ?3 erratum and c.830 interpretation are separately registered and do not replace statutory text.",
+  "semantic_review": "Worker?s 50 individual assessments, negative/positive/boundary examples, exact source mapping records, declared theorem links and existing source-relative limits reviewed. No new Category 1 or Category 3 finding was proposed. The changed model declarations compile under the complete build, and the dedicated regression fixture is retained.",
+  "verification": "Full main lake build passed (1991 jobs); tools/audit.py passed; scoped worker batch proof audit had zero violations; Regression.lean and shared source-omission fixture compiled; Book III 156/156 and Book IV 741/741 source witnesses regenerated; reconciliation and seven-book assessment passed; focused pytest passed.",
+  "main_verification_path": "review/audit/comprehensive-semantic/integration/worker-2-batch-008/main-verification.json",
+  "open_preexisting_blockers": [
+    "CIC:705:main@archive-be259afe3e25 audience-date source conflict remains BLOCKED_SOURCE",
+    "CIC:745:main@archive-9184880a33a2 private reported 2025 reply source remains BLOCKED_SOURCE"
+  ],
+  "completion_gates_satisfied": false,
+  "independent_390_item_validation_completed": false,
+  "reviewed_at_utc": "2026-12-21T02:23:04.819576+00:00"
+}

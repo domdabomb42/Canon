@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 156,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 243,
-    "distinct_theorems_mapped_to_source_witnesses": 225
+    "stage4_module_theorem_declarations": 271,
+    "distinct_theorems_mapped_to_source_witnesses": 254
   },
   "provisions": [
     {
@@ -471,39 +471,6 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
-      "official_erratum_witness": {
-        "id": "AAS-1983-ERRATUM-749-P3",
-        "canon": 749,
-        "provision": "p3",
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
-        "original_text": {
-          "coordinate": "normalized_pdf_page_text",
-          "page_zero_based": 167,
-          "page_text_sha256": "341559f77a7ee94fd908da3b763fd0e2f6609b183aa98f9ee8eba45b82367500",
-          "start": 1700,
-          "end": 1782,
-          "clause_text_sha256": "8fe5a6d451a641a8a339e0374163d20f3e92f89eef3fac41c2ceafe3db79de08",
-          "text": "Infallibiliter definita nulla intellegitur doctrina nisi id manifeste constiterit."
-        },
-        "erratum": {
-          "coordinate": "raw_sorted_PyMuPDF_page_text",
-          "page_zero_based": 353,
-          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
-          "start": 849,
-          "end": 902,
-          "clause_text_sha256": "4c76f861ac676fecfce57974a9fac8c61f0aefde6f2daf4e1caa3fccc72399ff",
-          "text": " »       § 3        »     doctrina, nisi id manifesto"
-        },
-        "original_reading": "doctrina nisi id manifeste",
-        "corrected_reading": "doctrina, nisi id manifesto",
-        "composed_latin_text": "Infallibiliter definita nulla intellegitur doctrina, nisi id manifesto constiterit.",
-        "composed_sha256": "cb37075ccd528900d090ccd0ad8379d7b7c9d826313f3eac7ed6fed7a1769096",
-        "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
-        "current_law_certified": false,
-        "review_limit": "Pinned archived Latin already agrees with the amended passage; no discrepancy between corrected AAS and web wording. Individual applicability and effective date remain unapproved."
-      },
       "proved_theorem_declarations": [
         "infallibility_not_established_without_manifest_definition"
       ]
@@ -959,39 +926,6 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
-      "official_erratum_witness": {
-        "id": "AAS-1983-ERRATUM-755-P1",
-        "canon": 755,
-        "provision": "p1",
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
-        "original_text": {
-          "coordinate": "normalized_pdf_page_text",
-          "page_zero_based": 168,
-          "page_text_sha256": "77965b1c75411f2ac25870363850cb9e74d842d7c1c7acdf54f8384ec5cbae35",
-          "start": 1726,
-          "end": 1967,
-          "clause_text_sha256": "1e9ff0e2186da58763c13c058acd789e354309dca14fa5a613eccbfa5f14122e",
-          "text": "Totius Collegii Episcoporum et Sedis Apostolicae imprimis est fovere et dirigere motum oecumenicum apud catholicos, cuius finis est unitatis redintegratio inter universos christianos ad quam promovendam Ecclesia ex voluntate Christi tenetur."
-        },
-        "erratum": {
-          "coordinate": "raw_sorted_PyMuPDF_page_text",
-          "page_zero_based": 353,
-          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
-          "start": 1019,
-          "end": 1061,
-          "clause_text_sha256": "db2dd6e2a58b443e872bb49e7394605d2e33e649ac17bdb4db25ac3d6d0d8d2f",
-          "text": "755, § 1        »     christianos, ad quam"
-        },
-        "original_reading": "christianos ad quam",
-        "corrected_reading": "christianos, ad quam",
-        "composed_latin_text": "Totius Collegii Episcoporum et Sedis Apostolicae imprimis est fovere et dirigere motum oecumenicum apud catholicos, cuius finis est unitatis redintegratio inter universos christianos, ad quam promovendam Ecclesia ex voluntate Christi tenetur.",
-        "composed_sha256": "19a3fb5dbfc4ca4c07253420866872b8fb90002cfdd1dc7272c0c1b58c3fdf56",
-        "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated",
-        "current_law_certified": false,
-        "review_limit": "Pinned archived Latin already agrees with the amended passage; no discrepancy between corrected AAS and web wording. Individual applicability and effective date remain unapproved."
-      },
       "proved_theorem_declarations": [
         "canon755p1_primary_direction_is_charged_to_college_and_apostolic_see",
         "canon755p1_church_bound_by_will_of_christ_to_promote_christian_unity"
@@ -1482,70 +1416,6 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
-      "official_erratum_witness": {
-        "id": "AAS-1983-ERRATUM-761-MAIN",
-        "canon": 761,
-        "provision": "main",
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
-        "original_text": {
-          "coordinate": "normalized_pdf_page_text",
-          "page_zero_based": 169,
-          "page_text_sha256": "dcbdacfa294e262bce196deb6f313a5532577c2be36aba966e3796663e333f89",
-          "start": 1392,
-          "end": 1833,
-          "clause_text_sha256": "00326610c903c1a45e7449cf556bfabc4b8f3b7ec66693865c10a93802419bf1",
-          "text": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et pro positio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas, prelo aliisque instrumentis communicationis socialis."
-        },
-        "erratum": {
-          "coordinate": "raw_sorted_PyMuPDF_page_text",
-          "page_zero_based": 353,
-          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
-          "start": 1067,
-          "end": 1107,
-          "clause_text_sha256": "26279ae9ec8fb174f3cf0a06b1000f10cc46f1236c7afdc2097b5b773bfa9cd4",
-          "text": "761                  ))     factas prelo"
-        },
-        "original_reading": "factas, prelo",
-        "corrected_reading": "factas prelo",
-        "composed_latin_text": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et propositio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas prelo aliisque instrumentis communicationis socialis.",
-        "composed_sha256": "720d975feae3909061c34867f02277d625899e2c434cdfd7c6dbcf89d4702a9a",
-        "pinned_archive_source": {
-          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
-          "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "coordinate": "normalized_page_text",
-          "start": 5941,
-          "end": 6380,
-          "clause_text_sha256": "720d975feae3909061c34867f02277d625899e2c434cdfd7c6dbcf89d4702a9a",
-          "containing_canon_span": {
-            "start": 5930,
-            "end": 6381
-          }
-        },
-        "pinned_archive_latin": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et propositio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas prelo aliisque instrumentis communicationis socialis.",
-        "direct_composite_verified": false,
-        "composition_note": "Official erratum removes comma after factas; original OCR pro positio joined as propositio based on printed linebreak. Exact two source slices retained; independent normalization review pending. Independent visual review confirms the line-wrapped original word ?propositio?; the normalized composition is checked by a narrowly scoped, explicit line-break join. Exact source slices remain unchanged.",
-        "status": "official_erratum_source_proposal",
-        "current_law_certified": false,
-        "review_limit": "Official erratum removes comma after factas; original OCR pro positio joined as propositio based on printed linebreak. Exact two source slices retained; independent normalization review pending. Individual historical applicability remains unapproved.",
-        "coordinator_review": {
-          "reviewer": "coordinator",
-          "decision": "accepted",
-          "evidence": "Independent locked-PDF source-page hash, exact original/erratum slice text and clause hashes verified; corrected archive wording and applicability remain separately identified."
-        },
-        "composition_normalizations": [
-          {
-            "operation": "join_split_word_at_printed_linebreak",
-            "from": "pro positio",
-            "to": "propositio",
-            "visual_review_evidence": "The AAS LXXV (1983), Pars II Appendix p.323 erratum page and original Book III p.139 render were visually inspected. The original prints ?pro? at the end of a line and ?positio? at the start of the next; the joined word is ?propositio?. Exact extracted text slices remain unchanged."
-          }
-        ],
-        "printed_composed_latin_text": "Varia media ad doctrinam christianam annuntiandam adhibeantur quae praesto sunt, imprimis praedicatio atque catechetica institutio, quae quidem semper principem locum tenent, sed et propositio doctrinae in scholis, in academiis, conferentiis et coadunationibus omnis generis, necnon eiusdem diffusio per declarationes publicas a legitima auctoritate occasione quorundam eventuum factas prelo aliisque instrumentis communicationis socialis.",
-        "printed_composed_sha256": "720d975feae3909061c34867f02277d625899e2c434cdfd7c6dbcf89d4702a9a"
-      },
       "proved_theorem_declarations": [
         "word_ministry_uses_available_means_and_prioritizes_preaching",
         "canon761_available_doctrine_medium_is_to_be_used",
@@ -1639,50 +1509,6 @@
         "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing"
       },
       "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
-      "official_erratum_witness": {
-        "id": "AAS-1983-ERRATUM-762-MAIN",
-        "canon": 762,
-        "provision": "main",
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
-        "original_text": {
-          "role": "original_clause",
-          "coordinate": "normalized_pdf_page_text",
-          "page_zero_based": 169,
-          "page_text_sha256": "dcbdacfa294e262bce196deb6f313a5532577c2be36aba966e3796663e333f89",
-          "start": 1845,
-          "end": 2069,
-          "clause_text_sha256": "ad3e640c9bc351b0e949abbbd626e1c73f1ee867f75c848f01e9666ae773bfc9",
-          "text": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est requirere, munus praedicationis magni habeant sacri ministri, cum inter praecipua ipsorum officia sit Evangelium Dei omnibus annuntiare."
-        },
-        "erratum": {
-          "role": "published_erratum",
-          "coordinate": "raw_sorted_PyMuPDF_page_text",
-          "page_zero_based": 353,
-          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
-          "start": 1108,
-          "end": 1229,
-          "clause_text_sha256": "b27c244b1750b541d5e71e85eecd33748e30174c9b5c268bb0a6ac8a8a98d357",
-          "text": " »   762            »     sacri  ministri,  inter quorum praecipua\n                                          officia  sit"
-        },
-        "original_reading": "sacri ministri, cum inter praecipua ipsorum officia sit",
-        "corrected_reading": "sacri ministri, inter quorum praecipua officia sit",
-        "printed_composed_latin_text": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est requirere, munus praedicationis magni habeant sacri ministri, inter quorum praecipua officia sit Evangelium Dei omnibus annuntiare.",
-        "printed_composed_sha256": "6baa4f8215a14e23c449694c6e2749f2e6d941ca5f46a0629367c8813c88ceeb",
-        "composed_latin_text": "Cum Dei populus primum coadunetur verbo Dei vivi, quod ex ore sacerdotum omnino fas est requirere, munus praedicationis magni habeant sacri ministri, inter quorum praecipua officia sit Evangelium Dei omnibus annuntiare.",
-        "composed_sha256": "6baa4f8215a14e23c449694c6e2749f2e6d941ca5f46a0629367c8813c88ceeb",
-        "direct_composite_verified": true,
-        "composition_note": "Exact AAS original-clause and published-erratum slices are preserved. The raw appendix component includes line spacing and a newline; only the explicitly named replacement is checked with whitespace normalization. The corrected full reading agrees with the pinned archive clause text; source version and legal effect remain separate.",
-        "status": "official_erratum_exact_locked_ocr_and_rendered_page_collated_coordinator_reviewed",
-        "current_law_certified": false,
-        "review_limit": "Original AAS and official appendix witnesses are exact in the locked OCR-retypeset PDF and visually collated; physical-print certification and individual applicability/effective date are not asserted.",
-        "coordinator_review": {
-          "reviewer": "coordinator",
-          "decision": "accepted",
-          "evidence": "Independently verified both exact locked-PDF component slices and hashes, visual appendix p.323, whitespace-normalized replacement, and full corrected Latin against the registered source correction."
-        }
-      },
       "proved_theorem_declarations": [
         "word_assembly_obligation_is_explicit",
         "canon762_people_of_god_may_request_word_of_living_god_from_priests"
@@ -2245,62 +2071,6 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
-      "official_erratum_witness": {
-        "id": "AAS-1983-ERRATUM-768-P1",
-        "canon": 768,
-        "provision": "p1",
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
-        "original_text": {
-          "coordinate": "normalized_pdf_page_text",
-          "page_zero_based": 170,
-          "page_text_sha256": "121b29cfe40dd093b93c54fd73f8deb77f86bae7bf57f3666cc7b5d1438f82b7",
-          "start": 1639,
-          "end": 1763,
-          "clause_text_sha256": "dc1863c6002e923fb848671e3f97ad0735086fcfaec8f6097667ae38cd39efb9",
-          "text": "Divini verbi praecones christifidelibus imprimis proponant quae ad Dei gloriam hominumque salutem credere et facere oportet."
-        },
-        "erratum": {
-          "coordinate": "raw_sorted_PyMuPDF_page_text",
-          "page_zero_based": 353,
-          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
-          "start": 1236,
-          "end": 1272,
-          "clause_text_sha256": "5601417b4b1c9a33a6f4a521fb6834d64cfea77bdc325d7dce433753310483cf",
-          "text": "768, § 1       »     proponant, quae"
-        },
-        "original_reading": "proponant quae",
-        "corrected_reading": "proponant, quae",
-        "composed_latin_text": "Divini verbi praecones christifidelibus imprimis proponant, quae ad Dei gloriam hominumque salutem credere et facere oportet.",
-        "composed_sha256": "460a7bac53077d75987f6b0c5cb523d2b4e3f01386c00df7112fb5d34d4678fe",
-        "pinned_archive_source": {
-          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
-          "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "coordinate": "normalized_page_text",
-          "start": 8242,
-          "end": 8367,
-          "clause_text_sha256": "460a7bac53077d75987f6b0c5cb523d2b4e3f01386c00df7112fb5d34d4678fe",
-          "containing_canon_span": {
-            "start": 8226,
-            "end": 8682
-          }
-        },
-        "pinned_archive_latin": "Divini verbi praecones christifidelibus imprimis proponant, quae ad Dei gloriam hominumque salutem credere et facere oportet.",
-        "direct_composite_verified": true,
-        "composition_note": "Archive agrees with official correction; no substantive discrepancy.",
-        "status": "official_erratum_source_proposal",
-        "current_law_certified": false,
-        "review_limit": "Archive agrees with official correction; no substantive discrepancy. Individual historical applicability remains unapproved.",
-        "coordinator_review": {
-          "reviewer": "coordinator",
-          "decision": "accepted",
-          "evidence": "Independent locked-PDF source-page hash, exact original/erratum slice text and clause hashes verified; corrected archive wording and applicability remain separately identified."
-        },
-        "printed_composed_latin_text": "Divini verbi praecones christifidelibus imprimis proponant, quae ad Dei gloriam hominumque salutem credere et facere oportet.",
-        "printed_composed_sha256": "460a7bac53077d75987f6b0c5cb523d2b4e3f01386c00df7112fb5d34d4678fe"
-      },
       "proved_theorem_declarations": [
         "canon768p1_preaching_principally_proposes_required_belief_and_action"
       ]
@@ -3606,69 +3376,6 @@
         "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing"
       },
       "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
-      "official_erratum_witness": {
-        "id": "AAS-1983-ERRATUM-779-MAIN",
-        "canon": 779,
-        "provision": "main",
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
-        "original_text": {
-          "coordinate": "normalized_pdf_page_text",
-          "page_zero_based": 172,
-          "page_text_sha256": "343c55de562944e6b6a42cc25a61cd33a4b107774d293a335c5523741711b504",
-          "start": 1468,
-          "end": 1780,
-          "clause_text_sha256": "370efa7e14593e41207e81640e41e9cfdd323e635900127fecbc5d36c7f3d055",
-          "text": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli, facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant."
-        },
-        "erratum": {
-          "coordinate": "raw_sorted_PyMuPDF_page_text",
-          "page_zero_based": 353,
-          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
-          "start": 1273,
-          "end": 1335,
-          "clause_text_sha256": "2ed0c1a6ba3468366f9d7e42f724df66555d643387e70754cba8b22554343a90",
-          "text": " »   779            »    communicationis socialis instrumentis"
-        },
-        "original_reading": "communicationis instrumentis",
-        "corrected_reading": "communicationis socialis instrumentis",
-        "composed_latin_text": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis socialis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant.",
-        "composed_sha256": "c76c5084154f69c7f665e1407ae5cc4b3f2147c0081074aaef8d16894d85d59d",
-        "pinned_archive_source": {
-          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
-          "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "coordinate": "normalized_page_text",
-          "start": 12301,
-          "end": 12621,
-          "clause_text_sha256": "c76c5084154f69c7f665e1407ae5cc4b3f2147c0081074aaef8d16894d85d59d",
-          "containing_canon_span": {
-            "start": 12290,
-            "end": 12622
-          }
-        },
-        "pinned_archive_latin": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis socialis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant.",
-        "direct_composite_verified": true,
-        "composition_note": "Archive includes socialis (official correction) but omits comma after indoli present in AAS original.",
-        "status": "official_erratum_source_proposal",
-        "current_law_certified": false,
-        "review_limit": "Archive includes socialis (official correction) but omits comma after indoli present in AAS original. Individual historical applicability remains unapproved.",
-        "coordinator_review": {
-          "reviewer": "coordinator",
-          "decision": "accepted",
-          "evidence": "Independent locked-PDF source-page hash, exact original/erratum slice text and clause hashes verified; corrected archive wording and applicability remain separately identified."
-        },
-        "archive_only_punctuation_changes": [
-          {
-            "from": "indoli, facultatibus",
-            "to": "indoli facultatibus",
-            "note": "Pinned archive omits the comma after indoli retained in the original AAS source; no lexical or legal consequence is inferred."
-          }
-        ],
-        "printed_composed_latin_text": "Institutio catechetica tradatur omnibus adhibitis auxiliis, subsidiis didacticis et communicationis socialis instrumentis, quae efficaciora videantur ut fideles, ratione eorum indoli, facultatibus et aetati necnon vitae condicionibus aptata, plenius catholicam doctrinam ediscere eamque aptius in praxim deducere valeant.",
-        "printed_composed_sha256": "562ee4adb7ac7cc6f08f901c0ed1e9581278160d68a98702467e59900875f2ed"
-      },
       "proved_theorem_declarations": [
         "canon779_each_apparently_more_effective_aid_is_to_be_used",
         "canon779_instruction_adapts_to_each_faithful_and_aims_at_learning_and_practice"
@@ -3726,62 +3433,6 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
-      "official_erratum_witness": {
-        "id": "AAS-1983-ERRATUM-780-MAIN",
-        "canon": 780,
-        "provision": "main",
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
-        "original_text": {
-          "coordinate": "normalized_pdf_page_text",
-          "page_zero_based": 172,
-          "page_text_sha256": "343c55de562944e6b6a42cc25a61cd33a4b107774d293a335c5523741711b504",
-          "start": 1792,
-          "end": 2050,
-          "clause_text_sha256": "cc6a7a025d7829c944b17510c1936deaf60bb5c4447d085eb8da3c7bdf7b59ea",
-          "text": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio eisdem praebeatur, utque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant."
-        },
-        "erratum": {
-          "coordinate": "raw_sorted_PyMuPDF_page_text",
-          "page_zero_based": 353,
-          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
-          "start": 1336,
-          "end": 1446,
-          "clause_text_sha256": "2177d08433a8afd371568cc8b11600fd35a94bb11cccc1885cd6980a81995ed0",
-          "text": "  ))   780            »    formatio ipsis praebeatur, iidemque Ec-\n                                    clesiae"
-        },
-        "original_reading": "formatio eisdem praebeatur, utque",
-        "corrected_reading": "formatio ipsis praebeatur, iidemque",
-        "composed_latin_text": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio ipsis praebeatur, iidemque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant.",
-        "composed_sha256": "6a19c581bfa37ac41c8077661fb4f47b4d0c78dba7625f68cb2eec315434925f",
-        "pinned_archive_source": {
-          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
-          "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "coordinate": "normalized_page_text",
-          "start": 12633,
-          "end": 12893,
-          "clause_text_sha256": "6a19c581bfa37ac41c8077661fb4f47b4d0c78dba7625f68cb2eec315434925f",
-          "containing_canon_span": {
-            "start": 12622,
-            "end": 12894
-          }
-        },
-        "pinned_archive_latin": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio ipsis praebeatur, iidemque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant.",
-        "direct_composite_verified": true,
-        "composition_note": "Archive agrees with official correction; no substantive discrepancy.",
-        "status": "official_erratum_source_proposal",
-        "current_law_certified": false,
-        "review_limit": "Archive agrees with official correction; no substantive discrepancy. Individual historical applicability remains unapproved.",
-        "coordinator_review": {
-          "reviewer": "coordinator",
-          "decision": "accepted",
-          "evidence": "Independent locked-PDF source-page hash, exact original/erratum slice text and clause hashes verified; corrected archive wording and applicability remain separately identified."
-        },
-        "printed_composed_latin_text": "Curent locorum Ordinarii ut catechistae ad munus suum rite explendum debite praeparentur, ut nempe continua formatio ipsis praebeatur, iidemque Ecclesiae doctrinam apte cognoscant atque normas disciplinis paedagogicis proprias theoretice ac practice addiscant.",
-        "printed_composed_sha256": "6a19c581bfa37ac41c8077661fb4f47b4d0c78dba7625f68cb2eec315434925f"
-      },
       "proved_theorem_declarations": [
         "canon780_local_ordinary_ensures_continuing_doctrinal_and_pedagogical_formation"
       ]
@@ -4273,69 +3924,6 @@
         "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing"
       },
       "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
-      "official_erratum_witness": {
-        "id": "AAS-1983-ERRATUM-786-MAIN",
-        "canon": 786,
-        "provision": "main",
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
-        "original_text": {
-          "coordinate": "normalized_pdf_page_text",
-          "page_zero_based": 173,
-          "page_text_sha256": "95d7e2f09e955cf5fdcdfbc65fbced784d37003b54d75e4377538bc97212be60",
-          "start": 1389,
-          "end": 1719,
-          "clause_text_sha256": "c1e24cbc08e8d20e4a9df33329c430871b44fad379e243dc3070b273628cf70f",
-          "text": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, instructae scilicet propriis viribus et sufficientibus mediis, quibus, opus evangelizandi per se ipsae peragere valeant."
-        },
-        "erratum": {
-          "coordinate": "raw_sorted_PyMuPDF_page_text",
-          "page_zero_based": 353,
-          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
-          "start": 1447,
-          "end": 1558,
-          "clause_text_sha256": "efbf9d5e2bad3b08f5ce47d42f916df9b9afe9ec35df025110666e19d8954b15",
-          "text": " »   786            »     constituantur, cum scilicet instructae sint\n                                 propriis"
-        },
-        "original_reading": "constituantur, instructae scilicet propriis",
-        "corrected_reading": "constituantur, cum scilicet instructae sint propriis",
-        "composed_latin_text": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, cum scilicet instructae sint propriis viribus et sufficientibus mediis, quibus opus evangelizandi per se ipsae peragere valeant.",
-        "composed_sha256": "40768f2a487d5292888fe9561f512c1382200eb808840aa3451cb39c45bfeaf3",
-        "pinned_archive_source": {
-          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
-          "source_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "source_lock_sha256": "9184880a33a2066e1b7e0ce5c0972c04293fb8f2018ff5434e705578c67b3316",
-          "coordinate": "normalized_page_text",
-          "start": 14507,
-          "end": 14845,
-          "clause_text_sha256": "40768f2a487d5292888fe9561f512c1382200eb808840aa3451cb39c45bfeaf3",
-          "containing_canon_span": {
-            "start": 14496,
-            "end": 14846
-          }
-        },
-        "pinned_archive_latin": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, cum scilicet instructae sint propriis viribus et sufficientibus mediis, quibus opus evangelizandi per se ipsae peragere valeant.",
-        "direct_composite_verified": true,
-        "composition_note": "Archive includes cum scilicet instructae sint (official correction), but omits comma after quibus printed in original AAS.",
-        "status": "official_erratum_source_proposal",
-        "current_law_certified": false,
-        "review_limit": "Archive includes cum scilicet instructae sint (official correction), but omits comma after quibus printed in original AAS. Individual historical applicability remains unapproved.",
-        "coordinator_review": {
-          "reviewer": "coordinator",
-          "decision": "accepted",
-          "evidence": "Independent locked-PDF source-page hash, exact original/erratum slice text and clause hashes verified; corrected archive wording and applicability remain separately identified."
-        },
-        "archive_only_punctuation_changes": [
-          {
-            "from": "quibus, opus",
-            "to": "quibus opus",
-            "note": "Pinned archive omits the comma after quibus retained in the original AAS source; no lexical or legal consequence is inferred."
-          }
-        ],
-        "printed_composed_latin_text": "Actio proprie missionalis, qua Ecclesia implantatur in populis vel coetibus ubi nondum radicata est, ab Ecclesia absolvitur praesertim mittendo Evangelii praecones donec novellae Ecclesiae plene constituantur, cum scilicet instructae sint propriis viribus et sufficientibus mediis, quibus, opus evangelizandi per se ipsae peragere valeant.",
-        "printed_composed_sha256": "8d816352fa1b3d0c3dfd7ead4d9946045275b63e08879de8b7341741bef9d759"
-      },
       "proved_theorem_declarations": [
         "mission_action_requires_unrooted_context_and_planting",
         "canon786_gospel_heralds_principal_until_young_church_self_evangelizes"
@@ -7327,13 +6915,16 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "EcclesiasticalUniversityValidlyErected",
-        "unerected_institution_cannot_satisfy_ecclesiastical_university_model"
+        "EcclesiasticalInstitutionConstitutionSourceGate",
+        "EcclesiasticalInstitutionConstitutionByCanon816p1",
+        "canon816p1_constituted_ecclesiastical_university_or_faculty_requires_see_erection_or_approval",
+        "canon816p1_superior_direction_belongs_to_apostolic_see"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "unerected_institution_cannot_satisfy_ecclesiastical_university_model"
+        "canon816p1_constituted_ecclesiastical_university_or_faculty_requires_see_erection_or_approval",
+        "canon816p1_superior_direction_belongs_to_apostolic_see"
       ]
     },
     {
@@ -7388,6 +6979,19 @@
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-816-P2",
+      "controlling_latin_text": "Singulae universitates et facultates ecclesiasticae sua habere debent statuta et studiorum rationem ab Apostolica Sede approbata.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 178,
+        "page_text_sha256": "7aece99c8aa9d8f2b3e368a1e400334363299bc23ace10188b6851673a756b5d",
+        "start": 505,
+        "end": 634,
+        "clause_text_sha256": "a70d1f2bccd48730181747f456059199ece422fbc0a4f6c7b9a8dc30a08cea6c"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
         "ecclesiastical_university_statutes_and_program_need_see_approval"
       ]
@@ -7609,12 +7213,14 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "AcademicCooperationNorm",
-        "interuniversity_norm_includes_exchange_and_common_research"
+        "canon820_mutual_assistance_of_faculties_as_subject_permits",
+        "canon820_mutual_interinstitution_cooperation_advances_sciences_through_named_means"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "interuniversity_norm_includes_exchange_and_common_research"
+        "canon820_mutual_assistance_of_faculties_as_subject_permits",
+        "canon820_mutual_interinstitution_cooperation_advances_sciences_through_named_means"
       ]
     },
     {
@@ -7665,12 +7271,14 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "HigherInstituteProvisionWhenFeasible",
-        "higher_institute_provision_is_conditioned_by_feasibility"
+        "higher_institute_provision_is_conditioned_by_feasibility",
+        "canon821_religious_sciences_institutes_teach_theology_and_christian_culture"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "higher_institute_provision_is_conditioned_by_feasibility"
+        "higher_institute_provision_is_conditioned_by_feasibility",
+        "canon821_religious_sciences_institutes_teach_theology_and_christian_culture"
       ]
     },
     {
@@ -7721,12 +7329,12 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "PastoralUseOfCommunications",
-        "pastoral_media_ministry_includes_faithful_cooperation"
+        "canon822p1_pastor_endeavors_to_use_communication_under_church_right"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "pastoral_media_ministry_includes_faithful_cooperation"
+        "canon822p1_pastor_endeavors_to_use_communication_under_church_right"
       ]
     },
     {
@@ -7776,13 +7384,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "MediaUserResponsibility",
-        "media_user_duty_is_conditional_on_faithful_user_status"
+        "PastoralMediaTeachingByCanon822p2",
+        "canon822p2_pastors_teach_faithful_cooperation_for_human_and_christian_spirit"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "media_user_duty_is_conditional_on_faithful_user_status"
+        "canon822p2_pastors_teach_faithful_cooperation_for_human_and_christian_spirit"
       ]
     },
     {
@@ -7832,13 +7440,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "MediaUserResponsibility",
-        "media_user_duty_is_conditional_on_faithful_user_status"
+        "FaithfulPastoralMediaSupportByCanon822p3",
+        "canon822p3_all_faithful_assist_pastoral_action_with_media_involved_priority"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "media_user_duty_is_conditional_on_faithful_user_status"
+        "canon822p3_all_faithful_assist_pastoral_action_with_media_involved_priority"
       ]
     },
     {
@@ -7889,13 +7497,29 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "EcclesialMediaOversight",
-        "PastoralUseOfCommunications",
-        "threatened_faith_or_morals_requires_pastoral_oversight"
+        "canon823p1_pastors_have_right_and_duty_of_ongoing_watchfulness",
+        "canon823p1_faithful_writings_for_publication_touching_faith_or_morals_submission",
+        "canon823p1_harmful_writings_condemnation_right_and_duty"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-823-P1",
+      "controlling_latin_text": "Ut veritatum fidei morumque integritas servetur, officium et ius est Ecclesiae pastoribus invigilandi, ne scriptis aut usu instrumentorum communicationis socialis christifidelium fidei aut moribus detrimentum afferatur; item exigendi, ut quae scripta fidem moresve tangant a christifidelibus edenda suo iudicio subiciantur; necnon reprobandi scripta quae rectae fidei aut bonis moribus noceant.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 179,
+        "page_text_sha256": "e301afad7340380160f04f95a22cb885d9ab8294592fb8dcac80db2e40e1f7cb",
+        "start": 666,
+        "end": 1060,
+        "clause_text_sha256": "210431f2ac5a9fc36e37a1c653617e9c080ff7647893fe528c5b5c547490395d"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "threatened_faith_or_morals_requires_pastoral_oversight"
+        "canon823p1_pastors_have_right_and_duty_of_ongoing_watchfulness",
+        "canon823p1_faithful_writings_for_publication_touching_faith_or_morals_submission",
+        "canon823p1_harmful_writings_condemnation_right_and_duty"
       ]
     },
     {
@@ -7945,13 +7569,14 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "EcclesialMediaOversight",
-        "threatened_faith_or_morals_requires_pastoral_oversight"
+        "Canon823p2AssignedScope",
+        "EcclesialMediaOversightJurisdictionByCanon823p2",
+        "canon823p2_each_entrusted_or_universal_authority_has_canon823p1_rights_and_duties"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "threatened_faith_or_morals_requires_pastoral_oversight"
+        "canon823p2_each_entrusted_or_universal_authority_has_canon823p1_rights_and_duties"
       ]
     },
     {
@@ -8001,6 +7626,7 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
+        "DefaultOrdinaryEligibleByCanon824p1",
         "OrdinaryPublicationLicense",
         "ordinary_controls_required_book_license"
       ],
@@ -8114,14 +7740,14 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "ScripturePublicationGate",
-        "scripture_republication_requires_one_named_approval",
+        "scripture_publication_requires_one_named_approval",
         "ScriptureTranslationSameAuthorityByCanon825p1",
         "canon825p1_translation_uses_same_approving_authority_and_annotations"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "scripture_republication_requires_one_named_approval",
+        "scripture_publication_requires_one_named_approval",
         "canon825p1_translation_uses_same_approving_authority_and_annotations"
       ]
     },
@@ -8173,12 +7799,14 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "CatholicFaithfulScriptureTranslationByCanon825p2",
-        "canon825p2_translation_has_collaboration_annotations_and_conference_permission"
+        "canon825p2_translation_has_collaboration_annotations_and_conference_permission",
+        "canon825p2_grants_annotated_collaborative_translation_route"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "canon825p2_translation_has_collaboration_annotations_and_conference_permission"
+        "canon825p2_translation_has_collaboration_annotations_and_conference_permission",
+        "canon825p2_grants_annotated_collaborative_translation_route"
       ]
     },
     {
@@ -8285,12 +7913,12 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "LiturgicalReeditionGate",
-        "new_liturgical_edition_needs_both_approval_levels"
+        "canon826p2_reprint_requires_attested_agreement_with_approved_edition"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "new_liturgical_edition_needs_both_approval_levels"
+        "canon826p2_reprint_requires_attested_agreement_with_approved_edition"
       ]
     },
     {
@@ -8397,12 +8025,16 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "CatecheticalPublicUseGate",
-        "catechetical_publication_requires_ecclesiastical_approval"
+        "catechetical_publication_requires_ecclesiastical_approval",
+        "canon827p1_archive_conference_catechism_preserves_prior_see_approval",
+        "canon827p1_revised_conference_catechism_preserves_prior_see_confirmation"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "catechetical_publication_requires_ecclesiastical_approval"
+        "catechetical_publication_requires_ecclesiastical_approval",
+        "canon827p1_archive_conference_catechism_preserves_prior_see_approval",
+        "canon827p1_revised_conference_catechism_preserves_prior_see_confirmation"
       ]
     },
     {
@@ -8635,12 +8267,14 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "EcclesiasticalActsCollectionReprint",
-        "unpermitted_acts_collection_reprint_fails_gate"
+        "unpermitted_acts_collection_reprint_fails_gate",
+        "canon828_reprint_observes_every_condition_prescribed_by_issuer"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "unpermitted_acts_collection_reprint_fails_gate"
+        "unpermitted_acts_collection_reprint_fails_gate",
+        "canon828_reprint_observes_every_condition_prescribed_by_issuer"
       ]
     },
     {
@@ -8691,12 +8325,14 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "NewEditionSeparatePermission",
-        "prior_edition_license_does_not_cover_new_edition"
+        "prior_edition_license_does_not_cover_new_edition",
+        "canon829_original_approval_or_permission_valid_for_original_text"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "prior_edition_license_does_not_cover_new_edition"
+        "prior_edition_license_does_not_cover_new_edition",
+        "canon829_original_approval_or_permission_valid_for_original_text"
       ]
     },
     {
@@ -8747,12 +8383,18 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "CensorAppointmentRoute",
-        "censor_route_requires_ordinary_commission_or_approval"
+        "canon830p1_ordinary_retains_right_to_entrust_approved_person",
+        "canon830p1_conference_has_faculties_to_list_or_establish_commission",
+        "canon830p1_listed_censors_have_qualifications_and_availability",
+        "canon830p1_local_ordinary_may_consult_established_commission"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "censor_route_requires_ordinary_commission_or_approval"
+        "canon830p1_ordinary_retains_right_to_entrust_approved_person",
+        "canon830p1_conference_has_faculties_to_list_or_establish_commission",
+        "canon830p1_listed_censors_have_qualifications_and_availability",
+        "canon830p1_local_ordinary_may_consult_established_commission"
       ]
     },
     {
@@ -8802,13 +8444,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ReviewToLicenseRoute",
-        "negative_censor_report_does_not_satisfy_review_to_license"
+        "CensorReviewStandardsByCanon830p2",
+        "canon830p2_censor_judges_impartially_according_to_magisterial_doctrine"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "negative_censor_report_does_not_satisfy_review_to_license"
+        "canon830p2_censor_judges_impartially_according_to_magisterial_doctrine"
       ]
     },
     {
@@ -8859,12 +8501,30 @@
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
         "WrittenCensorReview",
-        "review_requires_written_impartial_censor_judgment"
+        "canon830p3_censor_bound_to_give_written_opinion",
+        "canon830p3_favorable_opinion_and_prudent_judgment_prescribe_grant",
+        "canon830p3_granted_license_expresses_name_time_and_place",
+        "canon830p3_denial_requires_reasons_communicated_to_author"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "review_requires_written_impartial_censor_judgment"
+        "canon830p3_censor_bound_to_give_written_opinion",
+        "canon830p3_favorable_opinion_and_prudent_judgment_prescribe_grant",
+        "canon830p3_granted_license_expresses_name_time_and_place",
+        "canon830p3_denial_requires_reasons_communicated_to_author"
+      ],
+      "supplementary_authentic_interpretations": [
+        {
+          "effect_id": "authentic_interpretation_830p3_1987",
+          "declarations": [
+            "PrintedBookPermissionBy1987Interpretation",
+            "canon830p3_printed_books_show_permission_grantor_day_and_place"
+          ],
+          "source_verified": true,
+          "applicability": "qualified_review_pending",
+          "law_in_force_certified": false
+        }
       ]
     },
     {
@@ -8974,12 +8634,14 @@
       "lean_module": "CanonLaw/Stage4/TeachingAuthority.lean",
       "lean_declarations": [
         "BroadcastDoctrinalParticipation",
-        "broadcast_doctrinal_participation_requires_conference_norm"
+        "broadcast_doctrinal_participation_requires_conference_norm",
+        "canon831p2_conference_charged_to_establish_broadcast_requirements"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "broadcast_doctrinal_participation_requires_conference_norm"
+        "broadcast_doctrinal_participation_requires_conference_norm",
+        "canon831p2_conference_charged_to_establish_broadcast_requirements"
       ]
     },
     {
@@ -9165,12 +8827,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ProfessionVenueMatchesOffice",
-        "council_consultative_vote_is_within_profession_rule"
+        "CouncilAndSynodProfessionByCanon833i1",
+        "council_consultative_vote_is_within_profession_rule",
+        "canon833i1_president_professes_before_council_or_synod"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
-      "source_correction_id": "WEB-833-MAINI1",
+      "source_correction_id": "WEB-833-I1",
       "controlling_latin_text": "coram praeside eiusve delegato, omnes qui Concilio Oecumenico vel particulari, synodo Episcoporum atque synodo dioecesanae intersunt cum voto sive deliberativo sive consultivo; praeses autem coram Concilio aut synodo ;",
       "controlling_source_witness": {
         "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
@@ -9184,7 +8847,8 @@
       },
       "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "council_consultative_vote_is_within_profession_rule"
+        "council_consultative_vote_is_within_profession_rule",
+        "canon833i1_president_professes_before_council_or_synod"
       ]
     },
     {
@@ -9234,13 +8898,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ProfessionVenueMatchesOffice",
-        "cardinal_profession_requires_statutory_venue"
+        "CardinalProfessionByCanon833i2",
+        "canon833i2_cardinal_promotion_requires_profession_under_college_statutes"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "cardinal_profession_requires_statutory_venue"
+        "canon833i2_cardinal_promotion_requires_profession_under_college_statutes"
       ]
     },
     {
@@ -9290,13 +8954,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ProfessionDutyByCanon833",
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "EpiscopalProfessionByCanon833i3",
+        "canon833i3_episcopal_promotion_or_equivalence_requires_profession_before_see_delegate"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "canon833i3_episcopal_promotion_or_equivalence_requires_profession_before_see_delegate"
       ]
     },
     {
@@ -9346,13 +9010,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ProfessionDutyByCanon833",
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "DiocesanAdministratorProfessionByCanon833i4",
+        "canon833i4_diocesan_administrator_professes_before_college_of_consultors"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "canon833i4_diocesan_administrator_professes_before_college_of_consultors"
       ]
     },
     {
@@ -9402,13 +9066,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ProfessionDutyByCanon833",
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "VicarProfessionByCanon833i5",
+        "canon833i5_vicars_profess_before_diocesan_bishop_or_delegate"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "canon833i5_vicars_profess_before_diocesan_bishop_or_delegate"
       ]
     },
     {
@@ -9458,13 +9122,28 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ProfessionDutyByCanon833",
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "PastoralSeminaryAndDiaconateProfessionByCanon833i6",
+        "canon833i6_named_offices_profess_at_beginning_before_ordinary_or_delegate",
+        "canon833i6_diaconate_candidate_professes_before_ordinary_or_delegate"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
+      "source_correction_id": "WEB-833-MAINI6",
+      "controlling_latin_text": "coram loci Ordinario eiusve delegato, parochi, rector, magistri theologiae et philosophiae in seminariis, initio suscepti muneris ; promovendi ad ordinem diaconatus;",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 181,
+        "page_text_sha256": "ba60c25b52d8fb7ab7fa4c3207a2d16d7052fe01108fd830d46dcabf9a22289d",
+        "start": 1628,
+        "end": 1793,
+        "clause_text_sha256": "fefd83bf882f189e1a76371d09e12e1a4ced6de06e2dc9182a241c969ff4679f"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The archive remains pinned to its exact raw HTML witness.",
       "proved_theorem_declarations": [
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "canon833i6_named_offices_profess_at_beginning_before_ordinary_or_delegate",
+        "canon833i6_diaconate_candidate_professes_before_ordinary_or_delegate"
       ]
     },
     {
@@ -9514,13 +9193,17 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ProfessionDutyByCanon833",
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "UniversityProfessionByCanon833i7",
+        "canon833i7_university_rectors_and_relevant_teachers_profess_at_commencement",
+        "canon833i7_rector_profession_uses_chancellor_or_fallback_ordinary",
+        "canon833i7_teacher_profession_uses_priest_rector_or_ordinary"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "canon833i7_university_rectors_and_relevant_teachers_profess_at_commencement",
+        "canon833i7_rector_profession_uses_chancellor_or_fallback_ordinary",
+        "canon833i7_teacher_profession_uses_priest_rector_or_ordinary"
       ]
     },
     {
@@ -9570,13 +9253,13 @@
       "independent_legal_interpretation": "not_approved",
       "lean_module": "CanonLaw/Stage4/EducationAndPublication.lean",
       "lean_declarations": [
-        "ProfessionDutyByCanon833",
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "SuperiorProfessionByCanon833i8",
+        "canon833i8_clerical_institute_or_society_superiors_profess_under_constitutions"
       ],
       "blocker": null,
       "reconciliation_status": "retained_as_archive_page_witness",
       "proved_theorem_declarations": [
-        "canon833_profession_preserves_formula_and_forum_requirement"
+        "canon833i8_clerical_institute_or_society_superiors_profess_under_constitutions"
       ]
     },
     {

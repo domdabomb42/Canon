@@ -20,7 +20,7 @@ open CanonLaw.Stage4.WorshipAndSacredPlaces
 
 theorem canon838p1_missing_liturgical_authority_blocks_moderation
     (a : LiturgicalAuthorityByCanon838)
-    (missing : Not a.liturgicalModerationDependsOnChurchAuthority) :
+    (missing : Not a.liturgicalModerationDependsSolelyOnChurchAuthority) :
     Not (LiturgicalModerationByCanon838p1 a) := by
   intro h
   exact missing h.1
@@ -48,7 +48,7 @@ theorem canon838p4_missing_diocesan_norms_blocks_local_rule
 
 theorem canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation
     (a : LiturgicalAuthorityByCanon838)
-    (missing : Not a.liturgicalModerationDependsOnChurchAuthority) :
+    (missing : Not a.liturgicalModerationDependsSolelyOnChurchAuthority) :
     Not (LiturgicalModerationByCanon838p1 a) := by
   intro h
   exact missing h.1
@@ -184,25 +184,24 @@ theorem canon834p2_missing_deputation_blocks_public_worship
 
 theorem canon835p1_missing_episcopal_moderation_blocks_role
     (m : SanctifyingMinistryByCanon835)
-    (missing : Not m.bishopModeratesPromotesAndGuardsLiturgy) :
-    Not (BishopLiturgicalModerationByCanon835p1 m) := missing
+    (missing : Not m.bishopModeratesPromotesAndGuardsEntireLiturgicalLifeInEntrustedChurch) :
+    Not (BishopLiturgicalModerationByCanon835p1 m) := fun rule => missing rule.1
 
 theorem canon835p2_missing_bishop_relation_blocks_presbyteral_role
     (m : SanctifyingMinistryByCanon835)
     (missing : Not m.presbyterServesUnderBishopAuthority) :
-    Not (PresbyterSanctifyingMinistryByCanon835p2 m) := missing
+    Not (PresbyterSanctifyingMinistryByCanon835p2 m) := fun rule => missing rule.1
 
 theorem canon835p3_missing_legal_participation_blocks_deacon_route
     (m : SanctifyingMinistryByCanon835)
-    (missing : Not m.deaconParticipatesAccordingToLaw) :
+    (missing : Not m.deaconsHavePartInCelebrationOfDivineWorshipAccordingToLegalPrescripts) :
     Not (DeaconSanctifyingParticipationByCanon835p3 m) := missing
 
 theorem canon835p4_missing_parental_formation_blocks_joint_route
     (m : SanctifyingMinistryByCanon835)
-    (missing : Not m.parentsProvideChristianFamilyAndChildFormation) :
-    Not (FaithfulSanctifyingParticipationByCanon835p4 m) := by
-  intro h
-  exact missing h.2
+    (missing : Not m.parentsProvideChristianEducationOfChildren) :
+    Not (FaithfulSanctifyingParticipationByCanon835p4 m) :=
+  fun h => missing h.2.2.2
 
 theorem canon836_missing_faith_basis_blocks_worship_model
     (w : FaithGroundedWorshipByCanon836)
@@ -220,10 +219,9 @@ theorem canon837p1_private_only_celebration_blocks_ecclesial_nature
 
 theorem canon837p2_missing_common_celebration_blocks_participation
     (a : LiturgicalAssemblyByCanon837)
-    (missing : Not a.commonCelebrationObservedWherePossible) :
-    Not (CommonParticipationByCanon837p2 a) := by
-  intro h
-  exact missing h.1
+    (scope : a.liturgicalActionByNatureEntailsCommonCelebration ∧ a.commonCelebrationPossible)
+    (missing : Not a.boundToCelebrateWithPresenceOfFaithful) :
+    Not (CommonParticipationByCanon837p2 a) := fun rule => missing (rule scope).1
 
 theorem canon839p1_missing_ecclesial_prayer_blocks_sanctifying_means
     (m : OtherSanctifyingMeansByCanon839)

@@ -125,16 +125,20 @@ example : GospelMissionToFaithfulWithPastoralCareDeficitByCanon771p1
     c771UnfulfilledPastoralCareDeficitDuty, c771AdequateOrdinaryCare]
 
 def c819QualifiedCandidate : HigherStudyCandidateByCanon819 :=
-  { goodOfDioceseRequiresStudy := True
-    goodOfInstituteRequiresStudy := False
+  { diocesanBishop := True
+    competentInstituteSuperior := False
+    goodOfDioceseRequiresStudy := True
+    goodOfReligiousInstituteRequiresStudy := False
     goodOfUniversalChurchRequiresStudy := False
+    authorityBoundToArrangeSendingQualifiedPersonsForRequiredStudy := True
+    candidateChosenForRequiredStudy := True
     candidateIsYoungPerson := True
     candidateIsCleric := False
     candidateIsInstituteMember := False
     candidateOutstandingInCharacter := True
     candidateOutstandingInVirtue := True
     candidateOutstandingInTalent := True
-    sentToEcclesiasticalUniversityOrFaculty := False }
+    authorityBoundToSendChosenCandidateToEcclesiasticalUniversityOrFaculty := False }
 
 example : Not (HigherStudyDutyByCanon819 c819QualifiedCandidate) := by
   simp [HigherStudyDutyByCanon819, c819QualifiedCandidate]
@@ -148,9 +152,15 @@ example : HigherStudyDutyByCanon819 c819NoEcclesialGood := by
 def c819InsufficientlyQualifiedCandidate : HigherStudyCandidateByCanon819 :=
   { c819QualifiedCandidate with candidateOutstandingInCharacter := False }
 
-example : HigherStudyDutyByCanon819 c819InsufficientlyQualifiedCandidate := by
+example : Not (HigherStudyDutyByCanon819 c819InsufficientlyQualifiedCandidate) := by
   simp [HigherStudyDutyByCanon819, c819InsufficientlyQualifiedCandidate,
     c819QualifiedCandidate]
+
+def c819CandidateNotChosen : HigherStudyCandidateByCanon819 :=
+  { c819QualifiedCandidate with candidateChosenForRequiredStudy := False }
+
+example : HigherStudyDutyByCanon819 c819CandidateNotChosen := by
+  simp [HigherStudyDutyByCanon819, c819CandidateNotChosen, c819QualifiedCandidate]
 
 example : ReligiousWorkInChurchGateFromFacts True True True := by
   simp [ReligiousWorkInChurchGateFromFacts]

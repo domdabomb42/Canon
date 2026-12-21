@@ -1,0 +1,47 @@
+{
+  "witnesses": [
+    {
+      "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19920330_istruzione-pccs_en.html",
+      "file": "c825p1-cdf-1992.html",
+      "sha256": "b9fff1980d511fc7202e84b6972fd0a3d6c9221c9bd2e8de0798dfcf2c3e6f56",
+      "normalized_sha256": "d1d05fb1f4fd1bbb81228e3ff4be3a4b2ada49413a86d11fec455986726b72b6",
+      "normalization": "BeautifulSoup(raw, html.parser).get_text(\" \", strip=True), whitespace split/join",
+      "spans": [
+        {
+          "start": 10551,
+          "end": 10684,
+          "text": "prior approval is needed for the publication of books of the Sacred Scriptures and translations of them into the vernacular languages",
+          "sha256": "602214ee696f8a3f0941b5f5bc76f802ce328cfe4a2dc323a1d155ea8c2c2edb"
+        },
+        {
+          "start": 14192,
+          "end": 14364,
+          "text": "The approval or permission to publish some work applies only to the original text; this cannot be extended to new editions or translations of the same work (cf. can. 829) .",
+          "sha256": "ed9972475b54c075348edcad56f7d0bf8011b6c270487bdf41446b5f633740d8"
+        }
+      ]
+    },
+    {
+      "url": "https://www.usccb.org/committees/doctrine/resources-0",
+      "file": "c825p1-usccb-scripture.html",
+      "sha256": "8c89e57e863fbf0242c8363fa966cd5e276f18b397f8a7516d1c16cf8e854268",
+      "normalized_sha256": "7fd2fe5bc9a19eb39f0bb89bb6cc1cd91f82dda408d98ab2298ed87a75cccb43",
+      "normalization": "BeautifulSoup(raw, html.parser).get_text(\" \", strip=True), whitespace split/join",
+      "spans": [
+        {
+          "start": 1309,
+          "end": 1501,
+          "text": "The 1983 Code of Canon Law entrusts to the Apostolic See and the episcopal conferences the authority to approve translations of the Sacred Scriptures in the Latin Catholic Church (c. 825, §1).",
+          "sha256": "235ccbbfbf28d32f370f1df6de063f087306e02a99193ced0ea0c3976ec9d00d"
+        },
+        {
+          "start": 1794,
+          "end": 2130,
+          "text": "In addition to the translations listed below, any translation of the Sacred Scriptures that has received proper ecclesiastical approval ‒ namely, by the Apostolic See or a local ordinary prior to 1983, or by the Apostolic See or an episcopal conference following 1983 ‒ may be used by the Catholic faithful for private prayer and study.",
+          "sha256": "3b9bbaf59cdefa4f30b44cd874b3e7113ca55ef5c92c6dc481a6a1b2a43bc1ee"
+        }
+      ]
+    }
+  ],
+  "scope": "CDF Instruction 30 March 1992 sections 7 and 9 explains distinct necessary prior approval, including vernacular translations and non-extension of original approval. USCCB doctrine resources describes statutory authority categories for translation approval and private use/study. No claim of original edition approval by a matching specific authority or actual permission, liturgical approval, or current legal applicability."
+}

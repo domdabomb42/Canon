@@ -12,10 +12,10 @@
     "complete_clause_witnesses": 741,
     "partial_clause_witnesses": 0,
     "source_linked_clause_models": 729,
-    "substantive_mapped_theorems": 754,
+    "substantive_mapped_theorems": 755,
     "coverage_rate": 1.0,
-    "stage4_theorem_declarations": 1268,
-    "distinct_mapped_theorems": 1234
+    "stage4_theorem_declarations": 1269,
+    "distinct_mapped_theorems": 1235
   },
   "source_certification": {
     "pinned_hashes_and_spans_verified": true,
@@ -488,6 +488,19 @@
       "substantive_theorem_declarations": [
         "canon835p4_missing_parental_formation_blocks_joint_route"
       ],
+      "source_correction_id": "WEB-835-P4",
+      "controlling_latin_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose in liturgicis celebrationibus, in eucharistica praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 182,
+        "page_text_sha256": "99cc0884f54b8785f5f24854048c6d3dd25bb6d9368564855012bcd7246a703e",
+        "start": 1032,
+        "end": 1341,
+        "clause_text_sha256": "3ba7eb57546c708a9f58277e5c1149b3bacc25c51547d44e1674be955c5ac70c"
+      },
+      "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
       "blocker": null,
       "source_anomaly": null,
       "agent_visual_collation": null
@@ -694,7 +707,7 @@
       ],
       "lean_declarations": [
         "CommonParticipationByCanon837p2",
-        "canon837p2_common_celebration_promotes_frequent_active_participation",
+        "canon837p2_common_celebration_requires_presence_and_active_participation",
         "canon837p2_missing_common_celebration_blocks_participation"
       ],
       "declaration_locations": [
@@ -704,7 +717,7 @@
           "kind": "def"
         },
         {
-          "name": "canon837p2_common_celebration_promotes_frequent_active_participation",
+          "name": "canon837p2_common_celebration_requires_presence_and_active_participation",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
           "kind": "theorem"
         },
@@ -715,7 +728,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon837p2_common_celebration_promotes_frequent_active_participation",
+        "canon837p2_common_celebration_requires_presence_and_active_participation",
         "canon837p2_missing_common_celebration_blocks_participation"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -54472,7 +54485,8 @@
       "lean_declarations": [
         "LiturgicalModerationByCanon838p1",
         "canon838p1_missing_liturgical_authority_blocks_moderation",
-        "canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation"
+        "canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_magnum_principium_2017_allocates_liturgical_moderation_authority"
       ],
       "declaration_locations": [
         {
@@ -54489,14 +54503,21 @@
           "name": "canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon838p1_magnum_principium_2017_allocates_liturgical_moderation_authority",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation"
+        "canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_magnum_principium_2017_allocates_liturgical_moderation_authority"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation"
+        "canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_magnum_principium_2017_allocates_liturgical_moderation_authority"
       ],
       "blocker": null
     },

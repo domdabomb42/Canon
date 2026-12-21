@@ -646,28 +646,50 @@ theorem canon805_local_ordinary_has_appointment_and_removal_competence
 
 
 structure AcademicCooperation where
-  university : Prop
-  ecclesiasticalAuthorityEncouragesCooperation : Prop
-  exchangeOfResearchersAndStudents : Prop
-  commonResearch : Prop
-  academicFreedomWithinDoctrine : Prop
-  conferenceOrBishopProvidesInstitutesWhenFeasible : Prop
+  moderatorOrProfessorOfEcclesiasticalUniversityOrFaculty : Prop
+  faculty : Type
+  distinctFacultiesOfSameUniversity : faculty → faculty → Prop
+  subjectMatterPermitsMutualAssistance : faculty → faculty → Prop
+  responsiblePersonsChargedToEnsureMutualFacultyAssistance : faculty → faculty → Prop
+  otherInstitution : Type
+  otherUniversityOrFaculty : otherInstitution → Prop
+  otherInstitutionNonEcclesiastical : otherInstitution → Prop
+  chargedToEnsureMutualCooperationWithOtherInstitution : otherInstitution → Prop
+  cooperationAimsAtGreaterAdvancementOfSciences : otherInstitution → Prop
+  cooperationIncludesPromotionOfCommonEndeavors : otherInstitution → Prop
+  cooperationIncludesPromotionOfMeetings : otherInstitution → Prop
+  cooperationIncludesPromotionOfCoordinatedScientificResearch : otherInstitution → Prop
+  cooperationIncludesPromotionOfOtherSuitableMeans : otherInstitution → Prop
 
 def AcademicCooperationNorm (a : AcademicCooperation) : Prop :=
-  a.university →
-    (a.ecclesiasticalAuthorityEncouragesCooperation ∧
-      a.exchangeOfResearchersAndStudents ∧ a.commonResearch ∧
-      a.academicFreedomWithinDoctrine)
+  a.moderatorOrProfessorOfEcclesiasticalUniversityOrFaculty →
+    (∀ first second, a.distinctFacultiesOfSameUniversity first second →
+      a.subjectMatterPermitsMutualAssistance first second →
+      a.responsiblePersonsChargedToEnsureMutualFacultyAssistance first second) ∧
+    (∀ i, a.otherUniversityOrFaculty i →
+      a.chargedToEnsureMutualCooperationWithOtherInstitution i ∧
+      a.cooperationAimsAtGreaterAdvancementOfSciences i ∧
+      a.cooperationIncludesPromotionOfCommonEndeavors i ∧ a.cooperationIncludesPromotionOfMeetings i ∧
+      a.cooperationIncludesPromotionOfCoordinatedScientificResearch i ∧
+      a.cooperationIncludesPromotionOfOtherSuitableMeans i)
 
-theorem academic_cooperation_does_not_imply_unrestricted_doctrine
+theorem canon820_mutual_assistance_of_faculties_as_subject_permits
     (a : AcademicCooperation) (rule : AcademicCooperationNorm a)
-    (university : a.university) : a.academicFreedomWithinDoctrine :=
-  (rule university).2.2.2
+    (actor : a.moderatorOrProfessorOfEcclesiasticalUniversityOrFaculty) (first second : a.faculty)
+    (sameUniversity : a.distinctFacultiesOfSameUniversity first second)
+    (permits : a.subjectMatterPermitsMutualAssistance first second) :
+    a.responsiblePersonsChargedToEnsureMutualFacultyAssistance first second :=
+  (rule actor).1 first second sameUniversity permits
 
-theorem interuniversity_norm_includes_exchange_and_common_research
+theorem canon820_mutual_interinstitution_cooperation_advances_sciences_through_named_means
     (a : AcademicCooperation) (rule : AcademicCooperationNorm a)
-    (university : a.university) :
-    a.exchangeOfResearchersAndStudents ∧ a.commonResearch := ⟨(rule university).2.1, (rule university).2.2.1⟩
+    (actor : a.moderatorOrProfessorOfEcclesiasticalUniversityOrFaculty)
+    (i : a.otherInstitution) (other : a.otherUniversityOrFaculty i) :
+    a.chargedToEnsureMutualCooperationWithOtherInstitution i ∧
+    a.cooperationAimsAtGreaterAdvancementOfSciences i ∧
+    a.cooperationIncludesPromotionOfCommonEndeavors i ∧ a.cooperationIncludesPromotionOfMeetings i ∧
+    a.cooperationIncludesPromotionOfCoordinatedScientificResearch i ∧
+    a.cooperationIncludesPromotionOfOtherSuitableMeans i := (rule actor).2 i other
 
 inductive PrintedWork where
   | scripture | scriptureTranslation | liturgicalBook | prayerBook
@@ -698,85 +720,239 @@ structure CommunicationsCase where
   translationPreparedEcumenically : Prop
   prayerBookHasOrdinaryLicense : Prop
 
-def PastoralUseOfCommunications (c : CommunicationsCase) : Prop :=
-  c.pastorUsesCommunicationForMinistry ∧ c.faithfulInstructedOnDutyToSupport ∧
-  c.faithfulSupportsHumanDignityAndTruth
+structure PastoralCommunicationsCase where
+  churchPastor : Prop
+  fulfillingPastoralFunction : Prop
+  churchHasOwnRightToUseSocialCommunication : Prop
+  pastorBoundToEndeavorUseSocialCommunicationInMinistry : Prop
 
-def EcclesialMediaOversight (c : CommunicationsCase) : Prop :=
-  c.integrityOfFaithOrMoralsAtStake →
-    (c.bishopOrConferenceExercisesOversight ∧ c.ordinaryHasCompetenceByLaw)
+def PastoralUseOfCommunications (c : PastoralCommunicationsCase) : Prop :=
+  c.churchHasOwnRightToUseSocialCommunication ∧
+    ((c.churchPastor ∧ c.fulfillingPastoralFunction) →
+      c.pastorBoundToEndeavorUseSocialCommunicationInMinistry)
 
-theorem threatened_faith_or_morals_requires_pastoral_oversight
-    (c : CommunicationsCase) (rule : EcclesialMediaOversight c)
-    (threat : c.integrityOfFaithOrMoralsAtStake) :
-    c.bishopOrConferenceExercisesOversight ∧ c.ordinaryHasCompetenceByLaw := rule threat
+structure EcclesialMediaOversightCase where
+  churchPastoralAuthorityWithinCompetence : Prop
+  pastorHasRightToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia : Prop
+  pastorHasDutyToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia : Prop
+  writing : Type
+  writingToBePublishedByFaithful : writing → Prop
+  writingTouchesFaithOrMorals : writing → Prop
+  pastorHasRightToDemandSubmissionForJudgment : writing → Prop
+  pastorHasDutyToDemandSubmissionForJudgment : writing → Prop
+  writingHarmsCorrectFaithOrGoodMorals : writing → Prop
+  pastorHasRightToCondemnWriting : writing → Prop
+  pastorHasDutyToCondemnWriting : writing → Prop
 
-def OrdinaryPublicationLicense (c : CommunicationsCase) : Prop :=
-  c.bookLicenseNeededUnderCanon → c.ordinaryGrantsOrWithholdsLicense
+def EcclesialMediaOversight (c : EcclesialMediaOversightCase) : Prop :=
+  c.churchPastoralAuthorityWithinCompetence →
+    c.pastorHasRightToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia ∧
+    c.pastorHasDutyToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia ∧
+    (∀ w, c.writingToBePublishedByFaithful w → c.writingTouchesFaithOrMorals w →
+      c.pastorHasRightToDemandSubmissionForJudgment w ∧ c.pastorHasDutyToDemandSubmissionForJudgment w) ∧
+    (∀ w, c.writingHarmsCorrectFaithOrGoodMorals w →
+      c.pastorHasRightToCondemnWriting w ∧ c.pastorHasDutyToCondemnWriting w)
+
+theorem canon823p1_pastors_have_right_and_duty_of_ongoing_watchfulness
+    (c : EcclesialMediaOversightCase) (rule : EcclesialMediaOversight c)
+    (actor : c.churchPastoralAuthorityWithinCompetence) :
+    c.pastorHasRightToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia ∧
+      c.pastorHasDutyToWatchAgainstHarmToFaithOrMoralsFromWritingsAndMedia :=
+  ⟨(rule actor).1, (rule actor).2.1⟩
+
+theorem canon823p1_faithful_writings_for_publication_touching_faith_or_morals_submission
+    (c : EcclesialMediaOversightCase) (rule : EcclesialMediaOversight c)
+    (actor : c.churchPastoralAuthorityWithinCompetence) (w : c.writing)
+    (publication : c.writingToBePublishedByFaithful w) (touches : c.writingTouchesFaithOrMorals w) :
+    c.pastorHasRightToDemandSubmissionForJudgment w ∧ c.pastorHasDutyToDemandSubmissionForJudgment w :=
+  (rule actor).2.2.1 w publication touches
+
+theorem canon823p1_harmful_writings_condemnation_right_and_duty
+    (c : EcclesialMediaOversightCase) (rule : EcclesialMediaOversight c)
+    (actor : c.churchPastoralAuthorityWithinCompetence) (w : c.writing)
+    (harmful : c.writingHarmsCorrectFaithOrGoodMorals w) :
+    c.pastorHasRightToCondemnWriting w ∧ c.pastorHasDutyToCondemnWriting w := (rule actor).2.2.2 w harmful
+
+structure EcclesialMediaOversightJurisdictionCase where
+  oversightWithinThisRecipientScope : EcclesialMediaOversightCase
+  individualBishop : Prop
+  bishopsAssembledInParticularCouncil : Prop
+  bishopsAssembledInEpiscopalConference : Prop
+  faithfulEntrustedToAuthorityCare : Prop
+  supremeChurchAuthority : Prop
+  recipientAmongEntirePeopleOfGod : Prop
+
+def Canon823p2AssignedScope (c : EcclesialMediaOversightJurisdictionCase) : Prop :=
+  ((c.individualBishop ∨ c.bishopsAssembledInParticularCouncil ∨ c.bishopsAssembledInEpiscopalConference) ∧
+    c.faithfulEntrustedToAuthorityCare) ∨ (c.supremeChurchAuthority ∧ c.recipientAmongEntirePeopleOfGod)
+
+def EcclesialMediaOversightJurisdictionByCanon823p2 (c : EcclesialMediaOversightJurisdictionCase) : Prop :=
+  Canon823p2AssignedScope c →
+    c.oversightWithinThisRecipientScope.churchPastoralAuthorityWithinCompetence ∧
+    EcclesialMediaOversight c.oversightWithinThisRecipientScope
+
+theorem canon823p2_each_entrusted_or_universal_authority_has_canon823p1_rights_and_duties
+    (c : EcclesialMediaOversightJurisdictionCase) (rule : EcclesialMediaOversightJurisdictionByCanon823p2 c)
+    (scope : Canon823p2AssignedScope c) :
+    c.oversightWithinThisRecipientScope.churchPastoralAuthorityWithinCompetence ∧
+      EcclesialMediaOversight c.oversightWithinThisRecipientScope := rule scope
+
+structure PublicationOrdinarySelectionCase where
+  localOrdinaryPermissionRequiredUnderThisTitle : Prop
+  localOrdinaryApprovalRequiredUnderThisTitle : Prop
+  otherwiseEstablishedByLaw : Prop
+  candidateIsProperLocalOrdinaryOfAuthor : Prop
+  candidateIsLocalOrdinaryOfPlaceOfPublication : Prop
+  actuallySeeksRequiredPermissionOrApprovalFromCandidate : Prop
+
+def DefaultOrdinaryEligibleByCanon824p1 (c : PublicationOrdinarySelectionCase) : Prop :=
+  c.candidateIsProperLocalOrdinaryOfAuthor ∨ c.candidateIsLocalOrdinaryOfPlaceOfPublication
+
+def OrdinaryPublicationLicense (c : PublicationOrdinarySelectionCase) : Prop :=
+  (c.localOrdinaryPermissionRequiredUnderThisTitle ∨ c.localOrdinaryApprovalRequiredUnderThisTitle) →
+    ¬ c.otherwiseEstablishedByLaw →
+    c.actuallySeeksRequiredPermissionOrApprovalFromCandidate → DefaultOrdinaryEligibleByCanon824p1 c
 
 theorem ordinary_controls_required_book_license
-    (c : CommunicationsCase) (rule : OrdinaryPublicationLicense c)
-    (required : c.bookLicenseNeededUnderCanon) : c.ordinaryGrantsOrWithholdsLicense := rule required
+    (c : PublicationOrdinarySelectionCase) (rule : OrdinaryPublicationLicense c)
+    (required : c.localOrdinaryPermissionRequiredUnderThisTitle ∨ c.localOrdinaryApprovalRequiredUnderThisTitle)
+    (defaultApplies : ¬ c.otherwiseEstablishedByLaw)
+    (sought : c.actuallySeeksRequiredPermissionOrApprovalFromCandidate) :
+    DefaultOrdinaryEligibleByCanon824p1 c := rule required defaultApplies sought
 
-def ClericPeriodicalPermission (c : CommunicationsCase) : Prop :=
-  c.periodicPublicationAttacksFaithOrMorals ∧ c.clericOrReligiousWrites →
-    (c.graveOrJustReason ∧ c.localOrdinaryPermission)
+structure HostilePeriodicalWritingCase where
+  newspaperMagazineOrPeriodical : Prop
+  accustomedToOpenAttackOnCatholicReligionOrGoodMorals : Prop
+  actuallyWritesForPublication : Prop
+  christianFaithfulWriter : Prop
+  clericWriter : Prop
+  memberOfReligiousInstituteWriter : Prop
+  justCauseForWriting : Prop
+  reasonableCauseForWriting : Prop
+  priorPermissionOfLocalOrdinary : Prop
 
-def MediaUserResponsibility (c : CommunicationsCase) : Prop :=
-  c.faithful → c.usersSupportTruthJusticeAndCharity
+def ClericPeriodicalPermission (c : HostilePeriodicalWritingCase) : Prop :=
+  c.newspaperMagazineOrPeriodical ∧ c.accustomedToOpenAttackOnCatholicReligionOrGoodMorals ∧
+    c.actuallyWritesForPublication ∧ (c.clericWriter ∨ c.memberOfReligiousInstituteWriter) →
+      c.justCauseForWriting ∧ c.reasonableCauseForWriting ∧ c.priorPermissionOfLocalOrdinary
 
-def PublicWritingScope (c : CommunicationsCase) : Prop :=
-  c.publicDissemination → c.bookLicenseNeededUnderCanon
+structure PastoralMediaTeachingCase where
+  pastor : PastoralCommunicationsCase
+  faithful : Type
+  christianFaithful : faithful → Prop
+  pastorBoundToTeachCooperationDuty : faithful → Prop
+  faithfulBoundToCooperateForHumanSpiritInUseOfSocialCommunication : faithful → Prop
+  faithfulBoundToCooperateForChristianSpiritInUseOfSocialCommunication : faithful → Prop
+
+def PastoralMediaTeachingByCanon822p2 (c : PastoralMediaTeachingCase) : Prop :=
+  c.pastor.churchPastor → ∀ person, c.christianFaithful person →
+    c.pastorBoundToTeachCooperationDuty person ∧
+    c.faithfulBoundToCooperateForHumanSpiritInUseOfSocialCommunication person ∧
+    c.faithfulBoundToCooperateForChristianSpiritInUseOfSocialCommunication person
+
+theorem canon822p2_pastors_teach_faithful_cooperation_for_human_and_christian_spirit
+    (c : PastoralMediaTeachingCase) (rule : PastoralMediaTeachingByCanon822p2 c)
+    (pastor : c.pastor.churchPastor) (p : c.faithful) (faithful : c.christianFaithful p) :
+    c.pastorBoundToTeachCooperationDuty p ∧ c.faithfulBoundToCooperateForHumanSpiritInUseOfSocialCommunication p ∧
+      c.faithfulBoundToCooperateForChristianSpiritInUseOfSocialCommunication p := rule pastor p faithful
+
+structure FaithfulPastoralMediaSupportCase where
+  person : Type
+  christianFaithful : person → Prop
+  hasAnyRoleInRegulationOfSocialCommunication : person → Prop
+  hasAnyRoleInUseOfSocialCommunication : person → Prop
+  faithfulChargedToAssistPastoralAction : person → Prop
+  assistanceAimsAtChurchEffectiveFunctionThroughMedia : person → Prop
+  faithfulEspeciallyChargedIfInvolved : person → Prop
+
+def FaithfulPastoralMediaSupportByCanon822p3 (c : FaithfulPastoralMediaSupportCase) : Prop :=
+  ∀ p, c.christianFaithful p →
+    c.faithfulChargedToAssistPastoralAction p ∧ c.assistanceAimsAtChurchEffectiveFunctionThroughMedia p ∧
+    ((c.hasAnyRoleInRegulationOfSocialCommunication p ∨ c.hasAnyRoleInUseOfSocialCommunication p) →
+      c.faithfulEspeciallyChargedIfInvolved p)
+
+structure PublicWritingScopeCase where
+  writingDestinedForPublicDistribution : Prop
+  prescript : Type
+  establishedBookPrescriptOfThisTitle : prescript → Prop
+  otherwiseEvidentForThisWritingAndPrescript : prescript → Prop
+  bookPrescriptAppliesToWriting : prescript → Prop
+
+def PublicWritingScope (c : PublicWritingScopeCase) : Prop :=
+  c.writingDestinedForPublicDistribution →
+    ∀ n, c.establishedBookPrescriptOfThisTitle n → ¬ c.otherwiseEvidentForThisWritingAndPrescript n →
+      c.bookPrescriptAppliesToWriting n
 
 theorem public_writings_are_within_publication_rules
-    (c : CommunicationsCase) (rule : PublicWritingScope c)
-    (isPublic : c.publicDissemination) : c.bookLicenseNeededUnderCanon := rule isPublic
+    (c : PublicWritingScopeCase) (rule : PublicWritingScope c)
+    (publicIntent : c.writingDestinedForPublicDistribution)
+    (n : c.prescript) (bookRule : c.establishedBookPrescriptOfThisTitle n)
+    (noContrary : ¬ c.otherwiseEvidentForThisWritingAndPrescript n) : c.bookPrescriptAppliesToWriting n :=
+  rule publicIntent n bookRule noContrary
 
 def ScriptureTranslationPreparation (c : CommunicationsCase) : Prop :=
-  c.work = .scriptureTranslation →
-    (c.translationHasSoundExplanations ∧ c.translationPreparedEcumenically)
+  c.work = .scriptureTranslation ∧ c.translationPreparedEcumenically →
+    c.translationHasSoundExplanations
 
-def PrayerBookPublicationGate (c : CommunicationsCase) : Prop :=
-  c.work = .prayerBook → c.prayerBookHasOrdinaryLicense
+structure PrayerBookPublicationCase where
+  prayerBook : Prop
+  intendedForPublicUseOfFaithful : Prop
+  intendedForPrivateUseOfFaithful : Prop
+  publishesPrayerBook : Prop
+  priorPermissionOfLocalOrdinary : Prop
 
+def PrayerBookPublicationGate (c : PrayerBookPublicationCase) : Prop :=
+  c.prayerBook ∧ (c.intendedForPublicUseOfFaithful ∨ c.intendedForPrivateUseOfFaithful) ∧
+    c.publishesPrayerBook → c.priorPermissionOfLocalOrdinary
+
+/-- The applicability of concrete c.838 prescripts depends on the relevant
+source version and legal circumstances. Preserve all applicable prescripts. -/
 structure LiturgicalBookComplianceCase where
   liturgicalBookMatter : Prop
-  canon838PrescriptionApplies : Prop
-  canon838PrescriptionObserved : Prop
+  canon838Prescription : Type
+  canon838PrescriptionApplies : canon838Prescription → Prop
+  canon838PrescriptionObserved : canon838Prescription → Prop
 
 def Canon826p1Compliance (x : LiturgicalBookComplianceCase) : Prop :=
   x.liturgicalBookMatter →
-    (x.canon838PrescriptionApplies → x.canon838PrescriptionObserved)
+    ∀ n, x.canon838PrescriptionApplies n → x.canon838PrescriptionObserved n
 
 theorem liturgical_book_matter_observes_applicable_canon838_prescription
     (x : LiturgicalBookComplianceCase) (rule : Canon826p1Compliance x)
-    (matter : x.liturgicalBookMatter) (applies : x.canon838PrescriptionApplies) :
-    x.canon838PrescriptionObserved := rule matter applies
+    (matter : x.liturgicalBookMatter) (n : x.canon838Prescription)
+    (applies : x.canon838PrescriptionApplies n) :
+    x.canon838PrescriptionObserved n := rule matter n applies
 
-theorem pastoral_media_ministry_includes_faithful_cooperation
-    (c : CommunicationsCase) (h : PastoralUseOfCommunications c) :
-    c.faithfulInstructedOnDutyToSupport ∧ c.faithfulSupportsHumanDignityAndTruth :=
-  ⟨h.2.1, h.2.2⟩
+theorem canon822p1_pastor_endeavors_to_use_communication_under_church_right
+    (c : PastoralCommunicationsCase) (rule : PastoralUseOfCommunications c)
+    (pastor : c.churchPastor) (ministry : c.fulfillingPastoralFunction) :
+    c.churchHasOwnRightToUseSocialCommunication ∧
+      c.pastorBoundToEndeavorUseSocialCommunicationInMinistry := ⟨rule.1, rule.2 ⟨pastor, ministry⟩⟩
 
 theorem hostile_periodical_permission_is_conditioned_by_reason_and_authority
-    (c : CommunicationsCase) (rule : ClericPeriodicalPermission c)
-    (attack : c.periodicPublicationAttacksFaithOrMorals)
-    (author : c.clericOrReligiousWrites) :
-    c.graveOrJustReason ∧ c.localOrdinaryPermission := rule ⟨attack, author⟩
+    (c : HostilePeriodicalWritingCase) (rule : ClericPeriodicalPermission c)
+    (scope : c.newspaperMagazineOrPeriodical ∧ c.accustomedToOpenAttackOnCatholicReligionOrGoodMorals ∧
+      c.actuallyWritesForPublication ∧ (c.clericWriter ∨ c.memberOfReligiousInstituteWriter)) :
+    c.justCauseForWriting ∧ c.reasonableCauseForWriting ∧ c.priorPermissionOfLocalOrdinary :=
+  rule scope
 
-theorem media_user_duty_is_conditional_on_faithful_user_status
-    (c : CommunicationsCase) (rule : MediaUserResponsibility c)
-    (faithful : c.faithful) : c.usersSupportTruthJusticeAndCharity := rule faithful
+theorem canon822p3_all_faithful_assist_pastoral_action_with_media_involved_priority
+    (c : FaithfulPastoralMediaSupportCase) (rule : FaithfulPastoralMediaSupportByCanon822p3 c)
+    (p : c.person) (faithful : c.christianFaithful p) :
+    c.faithfulChargedToAssistPastoralAction p ∧ c.assistanceAimsAtChurchEffectiveFunctionThroughMedia p ∧
+    ((c.hasAnyRoleInRegulationOfSocialCommunication p ∨ c.hasAnyRoleInUseOfSocialCommunication p) →
+      c.faithfulEspeciallyChargedIfInvolved p) := rule p faithful
 
-theorem scripture_translation_model_requires_both_quality_conditions
+theorem collaborative_scripture_translation_requires_sound_explanations
     (c : CommunicationsCase) (rule : ScriptureTranslationPreparation c)
-    (translation : c.work = .scriptureTranslation) :
-    c.translationHasSoundExplanations ∧ c.translationPreparedEcumenically :=
-  rule translation
+    (translation : c.work = .scriptureTranslation) (collaborative : c.translationPreparedEcumenically) :
+    c.translationHasSoundExplanations :=
+  rule ⟨translation, collaborative⟩
 
 theorem prayer_book_publication_requires_local_ordinary_license
-    (c : CommunicationsCase) (rule : PrayerBookPublicationGate c)
-    (prayerBook : c.work = .prayerBook) : c.prayerBookHasOrdinaryLicense := rule prayerBook
+    (c : PrayerBookPublicationCase) (rule : PrayerBookPublicationGate c)
+    (scope : c.prayerBook ∧ (c.intendedForPublicUseOfFaithful ∨ c.intendedForPrivateUseOfFaithful) ∧
+      c.publishesPrayerBook) : c.priorPermissionOfLocalOrdinary := rule scope
 
 theorem catholic_title_requires_competent_consent
     (x : CatholicSchoolNamingCase) (rule : CatholicSchoolTitleByCanon803p3 x)
@@ -872,16 +1048,43 @@ def CatholicUniversityTitle (u : CatholicUniversityNamingCase) : Prop :=
   (u.actuallyBearsTitleCatholicUniversity ∨ u.actuallyBearsNameCatholicUniversity) →
     u.competentEcclesiasticalAuthorityConsentsToTitleOrName
 
-def EcclesiasticalUniversityValidlyErected (u : UniversityCase) : Prop :=
-  u.provider = .ecclesiasticalUniversity ∧ u.ecclesiasticalErectionByApostolicSee ∧
-  u.statutesApprovedByApostolicSee ∧ u.studyProgramApprovedByApostolicSee
+structure EcclesiasticalUniversityConstitutionCase where
+  ecclesiasticalUniversity : Prop
+  ecclesiasticalFaculty : Prop
+  actuallyConstituted : Prop
+  erectedByApostolicSee : Prop
+  constitutionApprovedByApostolicSee : Prop
+  superiorDirectionBelongsToApostolicSee : Prop
 
-def EcclesiasticalUniversityFormationPlan (u : UniversityCase) : Prop :=
-  u.provider = .ecclesiasticalUniversity ∧ u.statutesApprovedByApostolicSee ∧
-  u.studyProgramApprovedByApostolicSee
+def EcclesiasticalInstitutionConstitutionSourceGate (u : EcclesiasticalUniversityConstitutionCase) : Prop :=
+  u.erectedByApostolicSee ∨ u.constitutionApprovedByApostolicSee
 
-def EcclesiasticalDegreeAuthority (u : UniversityCase) : Prop :=
-  u.ecclesiasticalDegrees ∧ u.degreeAuthorityByApostolicSee
+def EcclesiasticalInstitutionConstitutionByCanon816p1 (u : EcclesiasticalUniversityConstitutionCase) : Prop :=
+  (u.ecclesiasticalUniversity ∨ u.ecclesiasticalFaculty) →
+    u.superiorDirectionBelongsToApostolicSee ∧
+    (u.actuallyConstituted → EcclesiasticalInstitutionConstitutionSourceGate u)
+
+structure EcclesiasticalUniversityFormationPlanCase where
+  constitution : EcclesiasticalUniversityConstitutionCase
+  institutionBoundToHaveOwnStatutesApprovedByApostolicSee : Prop
+  institutionBoundToHaveOwnStudyPlanApprovedByApostolicSee : Prop
+
+def EcclesiasticalUniversityFormationPlan (u : EcclesiasticalUniversityFormationPlanCase) : Prop :=
+  (u.constitution.ecclesiasticalUniversity ∨ u.constitution.ecclesiasticalFaculty) →
+    u.institutionBoundToHaveOwnStatutesApprovedByApostolicSee ∧
+    u.institutionBoundToHaveOwnStudyPlanApprovedByApostolicSee
+
+structure EcclesiasticalDegreeAuthorityCase where
+  institutionIsUniversity : Prop
+  institutionIsFaculty : Prop
+  institutionErectedByApostolicSee : Prop
+  institutionApprovedByApostolicSee : Prop
+  canConferAcademicDegreesWithCanonicalEffects : Prop
+
+def EcclesiasticalDegreeAuthority (u : EcclesiasticalDegreeAuthorityCase) : Prop :=
+  (u.institutionIsUniversity ∨ u.institutionIsFaculty) →
+    u.canConferAcademicDegreesWithCanonicalEffects →
+      u.institutionErectedByApostolicSee ∨ u.institutionApprovedByApostolicSee
 
 structure TheologyTeacherMandateCase where
   instituteOfHigherStudies : Prop
@@ -939,9 +1142,6 @@ def HigherTheologicalFormation (u : CatholicUniversityTheologyProvisionCase) : P
     (∀ unit, u.theologyUnitEstablishedAtUniversity unit → u.classesForLayStudentsAlsoToBeProvided unit)
 
 
-def InteruniversityCooperation (u : UniversityCase) : Prop :=
-  u.ecclesiasticalAuthorityCooperation
-
 structure StudentPastoralCareCase where
   diocesanBishop : Prop
   bishopChargedWithEarnestPastoralCareOfStudents : Prop
@@ -962,8 +1162,22 @@ def StudentPastoralCare (x : StudentPastoralCareCase) : Prop :=
       x.bishopChargedToEnsureCatholicUniversityCenter u ∧
       x.centerPurposeToAssistYouth u ∧ x.centerPurposeToAssistYouthEspeciallySpiritually u)
 
-def HigherInstituteProvisionWhenFeasible (u : UniversityCase) : Prop :=
-  u.conferenceProvidesHigherInstitutesWhenFeasible ∧ u.bishopProvidesHigherInstitutesWhenFeasible
+structure HigherReligiousSciencesInstituteCase where
+  conferenceOfBishops : Prop
+  diocesanBishop : Prop
+  establishmentPossible : Prop
+  conferenceChargedToProvideEstablishment : Prop
+  bishopChargedToProvideEstablishment : Prop
+  institute : Type
+  higherInstituteOfReligiousSciences : institute → Prop
+  theologicalDisciplinesToBeTaught : institute → Prop
+  otherDisciplinesOfChristianCultureToBeTaught : institute → Prop
+
+def HigherInstituteProvisionWhenFeasible (u : HigherReligiousSciencesInstituteCase) : Prop :=
+  ((u.conferenceOfBishops ∧ u.establishmentPossible) → u.conferenceChargedToProvideEstablishment) ∧
+  ((u.diocesanBishop ∧ u.establishmentPossible) → u.bishopChargedToProvideEstablishment) ∧
+  (∀ i, u.higherInstituteOfReligiousSciences i →
+    u.theologicalDisciplinesToBeTaught i ∧ u.otherDisciplinesOfChristianCultureToBeTaught i)
 
 structure OtherHigherInstituteUniversityPrescriptCase where
   institute : Type
@@ -1004,48 +1218,72 @@ def TheologyLecturesInCatholicUniversity (x : CatholicUniversityTheologyLectures
     x.lecturesToBeProvided u ∧
     (∀ q, x.questionConnectedWithDisciplineOfUniversityFaculty u q → x.lecturesToTreatQuestionWithPriority u q)
 
-def EcclesiasticalUniversityObservesCatholicNorms (u : UniversityCase) : Prop :=
-  u.ecclesiasticalUniversityAppliesCanons810812813
+-- The four supplied contexts concern this same ecclesiastical institution.
+-- Adapt the institutional scope of the named canons without asserting Catholic
+-- university classification or dispensing with their remaining actor/role conditions.
+structure EcclesiasticalUniversityCatholicNormsCase where
+  constitution : EcclesiasticalUniversityConstitutionCase
+  governance : CatholicUniversityGovernanceCase
+  oversight : CatholicUniversityDoctrinalOversightCase
+  theologyTeaching : TheologyTeacherMandateCase
+  pastoralCare : StudentPastoralCareCase
+
+def EcclesiasticalUniversityObservesCatholicNorms (u : EcclesiasticalUniversityCatholicNormsCase) : Prop :=
+  (u.constitution.ecclesiasticalUniversity ∨ u.constitution.ecclesiasticalFaculty) →
+    CatholicUniversityGovernance {u.governance with catholicUniversity := True} ∧
+    BishopSupervisesCatholicUniversity {u.oversight with catholicUniversity := True} ∧
+    TheologyTeacherMandate {u.theologyTeaching with instituteOfHigherStudies := True} ∧
+    StudentPastoralCare u.pastoralCare
 
 def SuitableStudentsForHigherStudy (u : UniversityCase) : Prop :=
   u.studentsHaveRequiredAptitude
 
 structure HigherStudyCandidateByCanon819 where
+  diocesanBishop : Prop
+  competentInstituteSuperior : Prop
   goodOfDioceseRequiresStudy : Prop
-  goodOfInstituteRequiresStudy : Prop
+  goodOfReligiousInstituteRequiresStudy : Prop
   goodOfUniversalChurchRequiresStudy : Prop
+  authorityBoundToArrangeSendingQualifiedPersonsForRequiredStudy : Prop
+  candidateChosenForRequiredStudy : Prop
   candidateIsYoungPerson : Prop
   candidateIsCleric : Prop
   candidateIsInstituteMember : Prop
   candidateOutstandingInCharacter : Prop
   candidateOutstandingInVirtue : Prop
   candidateOutstandingInTalent : Prop
-  sentToEcclesiasticalUniversityOrFaculty : Prop
+  authorityBoundToSendChosenCandidateToEcclesiasticalUniversityOrFaculty : Prop
 
 def HigherStudyDutyByCanon819 (u : HigherStudyCandidateByCanon819) : Prop :=
-  (u.goodOfDioceseRequiresStudy \/ u.goodOfInstituteRequiresStudy \/
-    u.goodOfUniversalChurchRequiresStudy) ->
-    ((u.candidateIsYoungPerson \/ u.candidateIsCleric \/ u.candidateIsInstituteMember) /\
-      u.candidateOutstandingInCharacter /\ u.candidateOutstandingInVirtue /\
-      u.candidateOutstandingInTalent) ->
-    u.sentToEcclesiasticalUniversityOrFaculty
+  (u.diocesanBishop ∨ u.competentInstituteSuperior) →
+  (u.goodOfDioceseRequiresStudy ∨ u.goodOfReligiousInstituteRequiresStudy ∨
+    u.goodOfUniversalChurchRequiresStudy) →
+    u.authorityBoundToArrangeSendingQualifiedPersonsForRequiredStudy ∧
+    (u.candidateChosenForRequiredStudy →
+      (u.candidateIsYoungPerson ∨ u.candidateIsCleric ∨ u.candidateIsInstituteMember) ∧
+      u.candidateOutstandingInCharacter ∧ u.candidateOutstandingInVirtue ∧
+      u.candidateOutstandingInTalent ∧ u.authorityBoundToSendChosenCandidateToEcclesiasticalUniversityOrFaculty)
 
 theorem canon819_required_study_is_conditioned_on_church_good_and_listed_qualities
-    (u : HigherStudyCandidateByCanon819) (h : HigherStudyDutyByCanon819 u)
-    (good : u.goodOfDioceseRequiresStudy \/ u.goodOfInstituteRequiresStudy \/
-      u.goodOfUniversalChurchRequiresStudy)
-    (candidate : (u.candidateIsYoungPerson \/ u.candidateIsCleric \/
-      u.candidateIsInstituteMember) /\ u.candidateOutstandingInCharacter /\
-      u.candidateOutstandingInVirtue /\ u.candidateOutstandingInTalent) :
-    u.sentToEcclesiasticalUniversityOrFaculty := h good candidate
+    (u : HigherStudyCandidateByCanon819) (rule : HigherStudyDutyByCanon819 u)
+    (actor : u.diocesanBishop ∨ u.competentInstituteSuperior)
+    (good : u.goodOfDioceseRequiresStudy ∨ u.goodOfReligiousInstituteRequiresStudy ∨
+      u.goodOfUniversalChurchRequiresStudy) (chosen : u.candidateChosenForRequiredStudy) :
+    (u.candidateIsYoungPerson ∨ u.candidateIsCleric ∨ u.candidateIsInstituteMember) ∧
+    u.candidateOutstandingInCharacter ∧ u.candidateOutstandingInVirtue ∧
+    u.candidateOutstandingInTalent ∧ u.authorityBoundToSendChosenCandidateToEcclesiasticalUniversityOrFaculty :=
+  (rule actor good).2 chosen
 
 theorem higher_institute_provision_is_conditioned_by_feasibility
-    (u : UniversityCase) (h : HigherInstituteProvisionWhenFeasible u) :
-    u.conferenceProvidesHigherInstitutesWhenFeasible ∧ u.bishopProvidesHigherInstitutesWhenFeasible := h
+    (u : HigherReligiousSciencesInstituteCase) (rule : HigherInstituteProvisionWhenFeasible u)
+    (conference : u.conferenceOfBishops) (bishop : u.diocesanBishop) (possible : u.establishmentPossible) :
+    u.conferenceChargedToProvideEstablishment ∧ u.bishopChargedToProvideEstablishment :=
+  ⟨rule.1 ⟨conference, possible⟩, rule.2.1 ⟨bishop, possible⟩⟩
 
-theorem interuniversity_cooperation_requires_ecclesiastical_support
-    (u : UniversityCase) (h : InteruniversityCooperation u) :
-    u.ecclesiasticalAuthorityCooperation := h
+theorem canon821_religious_sciences_institutes_teach_theology_and_christian_culture
+    (u : HigherReligiousSciencesInstituteCase) (rule : HigherInstituteProvisionWhenFeasible u)
+    (i : u.institute) (inScope : u.higherInstituteOfReligiousSciences i) :
+    u.theologicalDisciplinesToBeTaught i ∧ u.otherDisciplinesOfChristianCultureToBeTaught i := rule.2.2 i inScope
 
 theorem canon814_each_university_prescript_applies_by_equal_reason_to_other_higher_institutes
     (x : OtherHigherInstituteUniversityPrescriptCase) (rule : OtherHigherInstituteUniversityPrescriptsByCanon814 x)
@@ -1068,8 +1306,12 @@ theorem theology_lectures_are_provided_in_catholic_universities
   rule u catholic
 
 theorem ecclesiastical_university_observes_catholic_university_rules
-    (u : UniversityCase) (h : EcclesiasticalUniversityObservesCatholicNorms u) :
-    u.ecclesiasticalUniversityAppliesCanons810812813 := h
+    (u : EcclesiasticalUniversityCatholicNormsCase) (rule : EcclesiasticalUniversityObservesCatholicNorms u)
+    (scope : u.constitution.ecclesiasticalUniversity ∨ u.constitution.ecclesiasticalFaculty) :
+    CatholicUniversityGovernance {u.governance with catholicUniversity := True} ∧
+    BishopSupervisesCatholicUniversity {u.oversight with catholicUniversity := True} ∧
+    TheologyTeacherMandate {u.theologyTeaching with instituteOfHigherStudies := True} ∧
+    StudentPastoralCare u.pastoralCare := rule scope
 
 theorem higher_study_candidates_must_have_aptitude
     (u : UniversityCase) (h : SuitableStudentsForHigherStudy u) :
@@ -1118,20 +1360,28 @@ theorem catholic_university_name_needs_consent
     (named : u.actuallyBearsTitleCatholicUniversity ∨ u.actuallyBearsNameCatholicUniversity) :
     u.competentEcclesiasticalAuthorityConsentsToTitleOrName := rule named
 
-theorem unerected_institution_cannot_satisfy_ecclesiastical_university_model
-    (u : UniversityCase) (notErected : ¬ u.ecclesiasticalErectionByApostolicSee) :
-    ¬ EcclesiasticalUniversityValidlyErected u := by
-  intro h
-  exact notErected h.2.1
+theorem canon816p1_constituted_ecclesiastical_university_or_faculty_requires_see_erection_or_approval
+    (u : EcclesiasticalUniversityConstitutionCase) (rule : EcclesiasticalInstitutionConstitutionByCanon816p1 u)
+    (scope : u.ecclesiasticalUniversity ∨ u.ecclesiasticalFaculty) (constituted : u.actuallyConstituted) :
+    EcclesiasticalInstitutionConstitutionSourceGate u := (rule scope).2 constituted
+
+theorem canon816p1_superior_direction_belongs_to_apostolic_see
+    (u : EcclesiasticalUniversityConstitutionCase) (rule : EcclesiasticalInstitutionConstitutionByCanon816p1 u)
+    (scope : u.ecclesiasticalUniversity ∨ u.ecclesiasticalFaculty) :
+    u.superiorDirectionBelongsToApostolicSee := (rule scope).1
 
 theorem ecclesiastical_university_statutes_and_program_need_see_approval
-    (u : UniversityCase) (h : EcclesiasticalUniversityFormationPlan u) :
-    u.statutesApprovedByApostolicSee ∧ u.studyProgramApprovedByApostolicSee :=
-  ⟨h.2.1, h.2.2⟩
+    (u : EcclesiasticalUniversityFormationPlanCase) (rule : EcclesiasticalUniversityFormationPlan u)
+    (scope : u.constitution.ecclesiasticalUniversity ∨ u.constitution.ecclesiasticalFaculty) :
+    u.institutionBoundToHaveOwnStatutesApprovedByApostolicSee ∧
+      u.institutionBoundToHaveOwnStudyPlanApprovedByApostolicSee := rule scope
 
 theorem ecclesiastical_degrees_need_see_authority
-    (u : UniversityCase) (h : EcclesiasticalDegreeAuthority u) :
-    u.degreeAuthorityByApostolicSee := h.2
+    (u : EcclesiasticalDegreeAuthorityCase) (rule : EcclesiasticalDegreeAuthority u)
+    (scope : u.institutionIsUniversity ∨ u.institutionIsFaculty)
+    (capacity : u.canConferAcademicDegreesWithCanonicalEffects) :
+    u.institutionErectedByApostolicSee ∨ u.institutionApprovedByApostolicSee :=
+  rule scope capacity
 
 theorem theology_teaching_without_mandate_fails
     (u : TheologyTeacherMandateCase) (scope : u.instituteOfHigherStudies ∧ u.teachesTheologicalDisciplines)
@@ -1140,6 +1390,8 @@ theorem theology_teaching_without_mandate_fails
 
 structure PublicationCase where
   work : PrintedWork
+  publishesWork : Prop
+  vernacularLanguageTranslation : Prop
   originalEdition : Prop
   newEditionOrTranslation : Prop
   publicDissemination : Prop
@@ -1184,51 +1436,110 @@ structure PublicationCase where
   recommendedApprovalForReligiousOrMoralWork : Prop
   subsequentlyApprovedByCompetentEcclesiasticalAuthority : Prop
 
+/-- Prior approval of the very Scripture book to be published by either authority
+named in c.825 §1; this is a necessary condition of publication. -/
 def ScripturePublicationGate (p : PublicationCase) : Prop :=
-  p.work = .scripture ∧ (p.apostolicSeeApproval ∨ p.episcopalConferenceApproval)
+  p.work = .scripture ∧ p.publishesWork →
+    p.scriptureApprovedByApostolicSee ∨ p.scriptureApprovedByEpiscopalConference
+
+/-- The vernacular translation itself must have approval from one of those same
+named authorities, together with necessary and sufficient annotations.
+The approval of an original edition cannot substitute for the translation's approval. -/
+def ScriptureTranslationSameAuthorityByCanon825p1 (p : PublicationCase) : Prop :=
+  p.work = .scriptureTranslation ∧ p.vernacularLanguageTranslation ∧ p.publishesWork →
+    (p.translationApprovedByApostolicSee ∨ p.translationApprovedByEpiscopalConference) ∧
+      p.translationHasNecessaryAndSufficientAnnotations
 
 def ScriptureTranslationGate (p : PublicationCase) : Prop :=
-  p.work = .scriptureTranslation ∧
-  (p.apostolicSeeApproval ∨ p.episcopalConferenceApproval)
+  ScriptureTranslationSameAuthorityByCanon825p1 p
 
 theorem scripture_translation_requires_named_approval
-    (p : PublicationCase) (h : ScriptureTranslationGate p) :
-    p.apostolicSeeApproval ∨ p.episcopalConferenceApproval := h.2
-
-def ScriptureTranslationSameAuthorityByCanon825p1 (p : PublicationCase) : Prop :=
-  p.work = .scriptureTranslation →
-    ((p.scriptureApprovedByApostolicSee ∧ p.translationApprovedByApostolicSee) ∨
-      (p.scriptureApprovedByEpiscopalConference ∧
-        p.translationApprovedByEpiscopalConference)) ∧
-      p.translationHasNecessaryAndSufficientAnnotations
+    (p : PublicationCase) (rule : ScriptureTranslationGate p)
+    (scope : p.work = .scriptureTranslation ∧ p.vernacularLanguageTranslation ∧ p.publishesWork) :
+    p.translationApprovedByApostolicSee ∨ p.translationApprovedByEpiscopalConference :=
+  (rule scope).1
 
 theorem canon825p1_translation_uses_same_approving_authority_and_annotations
     (p : PublicationCase) (rule : ScriptureTranslationSameAuthorityByCanon825p1 p)
-    (translation : p.work = .scriptureTranslation) :
-    ((p.scriptureApprovedByApostolicSee ∧ p.translationApprovedByApostolicSee) ∨
-      (p.scriptureApprovedByEpiscopalConference ∧
-        p.translationApprovedByEpiscopalConference)) ∧
-      p.translationHasNecessaryAndSufficientAnnotations := rule translation
+    (scope : p.work = .scriptureTranslation ∧ p.vernacularLanguageTranslation ∧ p.publishesWork) :
+    (p.translationApprovedByApostolicSee ∨ p.translationApprovedByEpiscopalConference) ∧
+      p.translationHasNecessaryAndSufficientAnnotations := rule scope
 
-def CatholicFaithfulScriptureTranslationByCanon825p2 (p : PublicationCase) : Prop :=
-  p.work = .scriptureTranslation →
-    (p.catholicFaithfulPublisher ∧ p.preparedWithSeparatedBrethren ∧
-      p.translationHasAppropriateAnnotations ∧ p.episcopalConferencePermission)
+structure EcumenicalScriptureTranslationCase where
+  catholicFaithful : Prop
+  collaborationWithSeparatedBrethren : Prop
+  translationToBePreparedAndPublishedWithAppropriateAnnotations : Prop
+  priorEpiscopalConferencePermissionForCollaborativeTranslation : Prop
+  mayPrepareAndPublishUnderCanon825p2 : Prop
+
+/-- The specifically granted collaborative route to prepare and publish an
+annotated translation. This does not assert that every translation is collaborative,
+nor replace the distinct approval prescript of c.825 p1. -/
+def CatholicFaithfulScriptureTranslationByCanon825p2 (p : EcumenicalScriptureTranslationCase) : Prop :=
+  p.mayPrepareAndPublishUnderCanon825p2 ↔
+    p.catholicFaithful ∧ p.collaborationWithSeparatedBrethren ∧
+      p.translationToBePreparedAndPublishedWithAppropriateAnnotations ∧
+      p.priorEpiscopalConferencePermissionForCollaborativeTranslation
 
 theorem canon825p2_translation_has_collaboration_annotations_and_conference_permission
-    (p : PublicationCase) (rule : CatholicFaithfulScriptureTranslationByCanon825p2 p)
-    (translation : p.work = .scriptureTranslation) :
-    p.catholicFaithfulPublisher ∧ p.preparedWithSeparatedBrethren ∧
-      p.translationHasAppropriateAnnotations ∧ p.episcopalConferencePermission :=
-  rule translation
+    (p : EcumenicalScriptureTranslationCase) (rule : CatholicFaithfulScriptureTranslationByCanon825p2 p)
+    (faculty : p.mayPrepareAndPublishUnderCanon825p2) :
+    p.catholicFaithful ∧ p.collaborationWithSeparatedBrethren ∧
+      p.translationToBePreparedAndPublishedWithAppropriateAnnotations ∧
+      p.priorEpiscopalConferencePermissionForCollaborativeTranslation :=
+  rule.mp faculty
 
-def LiturgicalReeditionGate (p : PublicationCase) : Prop :=
-  p.work = .liturgicalBook ∧ p.newEditionOrTranslation ∧
-  p.apostolicSeeApproval ∧ p.episcopalConferenceApproval
+theorem canon825p2_grants_annotated_collaborative_translation_route
+    (p : EcumenicalScriptureTranslationCase) (rule : CatholicFaithfulScriptureTranslationByCanon825p2 p)
+    (conditions : p.catholicFaithful ∧ p.collaborationWithSeparatedBrethren ∧
+      p.translationToBePreparedAndPublishedWithAppropriateAnnotations ∧
+      p.priorEpiscopalConferencePermissionForCollaborativeTranslation) :
+    p.mayPrepareAndPublishUnderCanon825p2 :=
+  rule.mpr conditions
 
-def CatecheticalPublicationGate (p : PublicationCase) : Prop :=
-  (p.work = .catechism ∨ p.work = .catecheticalText) ∧
-  (p.competentEcclesiasticalApproval ∨ p.localOrdinaryLicense)
+structure LiturgicalReeditionCase where
+  liturgicalBook : Prop
+  vernacularTranslationOfLiturgicalBook : Prop
+  partOfLiturgicalBookOrVernacularTranslation : Prop
+  reprintsWork : Prop
+  agreesWithApprovedEdition : Prop
+  agreementEstablishedByAttestationOfOrdinaryOfPlaceOfPublication : Prop
+
+def LiturgicalReeditionGate (p : LiturgicalReeditionCase) : Prop :=
+  (p.liturgicalBook ∨ p.vernacularTranslationOfLiturgicalBook ∨
+    p.partOfLiturgicalBookOrVernacularTranslation) ∧ p.reprintsWork →
+      p.agreesWithApprovedEdition ∧
+        p.agreementEstablishedByAttestationOfOrdinaryOfPlaceOfPublication
+
+inductive CatecheticalPublicationRoute where
+  | ordinary
+  | canon775p2Archive
+  | canon775p2Revised2022
+  deriving DecidableEq, Repr
+
+structure CatecheticalPublicationCase where
+  catechism : Prop
+  writingPertainingToCatecheticalInstruction : Prop
+  translationOfCatechismOrCatecheticalWriting : Prop
+  actuallyPublishes : Prop
+  applicableRoute : CatecheticalPublicationRoute
+  priorApprovalByLocalOrdinary : Prop
+  conferenceArchive : CanonLaw.Stage4.TeachingAuthority.ConferenceCatechismCaseArchive
+  conferenceRevised2022 : CanonLaw.Stage4.TeachingAuthority.ConferenceCatechismCaseRevised2022
+
+/-- Approval of the concrete writing, preserving the special conference catechism
+prescript of c.775 p2. Applicable source and route are qualified inputs. -/
+def CatecheticalPublicationGate (p : CatecheticalPublicationCase) : Prop :=
+  (p.catechism ∨ p.writingPertainingToCatecheticalInstruction ∨
+    p.translationOfCatechismOrCatecheticalWriting) ∧ p.actuallyPublishes →
+      match p.applicableRoute with
+      | .ordinary => p.priorApprovalByLocalOrdinary
+      | .canon775p2Archive =>
+        p.catechism ∧ p.conferenceArchive.catechismActuallyIssuedUnderArchiveRoute ∧
+          CanonLaw.Stage4.TeachingAuthority.ConferenceCatechismProvisionArchive p.conferenceArchive
+      | .canon775p2Revised2022 =>
+        p.catechism ∧ p.conferenceRevised2022.catechismActuallyIssuedUnder2022Route ∧
+          CanonLaw.Stage4.TeachingAuthority.ConferenceCatechismProvisionRevised2022 p.conferenceRevised2022
 
 def PublicReligiousBookGate (p : PublicationCase) : Prop :=
   p.publicDissemination ∧ (p.work = .theologyOrReligion) →
@@ -1239,234 +1550,644 @@ theorem public_theology_book_requires_license_or_approval
     (isPublic : p.publicDissemination) (work : p.work = .theologyOrReligion) :
     p.localOrdinaryLicense ∨ p.competentEcclesiasticalApproval := rule ⟨isPublic, work⟩
 
-def ReligiousTextbookUseGate (p : PublicationCase) : Prop :=
-  ((p.work = .scriptureTreatise ∨ p.work = .theology ∨ p.work = .canonLaw ∨
-    p.work = .ecclesiasticalHistory ∨ p.work = .religiousOrMoralDiscipline) ∧
-    p.usedAsReligiousTextbook) →
-    (p.competentEcclesiasticalApproval ∨
-      p.subsequentlyApprovedByCompetentEcclesiasticalAuthority)
+structure ReligiousBookSubjectCase where
+  concernsSacredScripture : Prop
+  concernsTheology : Prop
+  concernsCanonLaw : Prop
+  concernsEcclesiasticalHistory : Prop
+  concernsReligiousOrMoralDisciplines : Prop
+
+def SubjectCoveredByCanon827p2 (s : ReligiousBookSubjectCase) : Prop :=
+  s.concernsSacredScripture ∨ s.concernsTheology ∨ s.concernsCanonLaw ∨
+    s.concernsEcclesiasticalHistory ∨ s.concernsReligiousOrMoralDisciplines
+
+structure ReligiousTextbookCase where
+  book : Prop
+  subjects : ReligiousBookSubjectCase
+  elementarySchool : Prop
+  middleSchool : Prop
+  higherSchool : Prop
+  usedAsTextOnWhichInstructionBased : Prop
+  publishedWithApprovalOfCompetentEcclesiasticalAuthority : Prop
+  subsequentlyApprovedByCompetentEcclesiasticalAuthorityBeforeInstructionalUse : Prop
+
+def ReligiousTextbookUseGate (p : ReligiousTextbookCase) : Prop :=
+  p.book ∧ SubjectCoveredByCanon827p2 p.subjects ∧
+    (p.elementarySchool ∨ p.middleSchool ∨ p.higherSchool) ∧
+    p.usedAsTextOnWhichInstructionBased →
+      p.publishedWithApprovalOfCompetentEcclesiasticalAuthority ∨
+        p.subsequentlyApprovedByCompetentEcclesiasticalAuthorityBeforeInstructionalUse
 
 theorem religious_textbook_use_requires_competent_ecclesiastical_approval
-    (p : PublicationCase) (rule : ReligiousTextbookUseGate p)
-    (religiousWork : p.work = .scriptureTreatise ∨ p.work = .theology ∨
-      p.work = .canonLaw ∨ p.work = .ecclesiasticalHistory ∨
-      p.work = .religiousOrMoralDiscipline)
-    (usedAsTextbook : p.usedAsReligiousTextbook) :
-    p.competentEcclesiasticalApproval ∨
-      p.subsequentlyApprovedByCompetentEcclesiasticalAuthority :=
-  rule ⟨religiousWork, usedAsTextbook⟩
+    (p : ReligiousTextbookCase) (rule : ReligiousTextbookUseGate p)
+    (scope : p.book ∧ SubjectCoveredByCanon827p2 p.subjects ∧
+      (p.elementarySchool ∨ p.middleSchool ∨ p.higherSchool) ∧
+      p.usedAsTextOnWhichInstructionBased) :
+    p.publishedWithApprovalOfCompetentEcclesiasticalAuthority ∨
+      p.subsequentlyApprovedByCompetentEcclesiasticalAuthorityBeforeInstructionalUse :=
+  rule scope
 
-def OrdinaryJudgmentRecommendationByCanon827p3 (p : PublicationCase) : Prop :=
-  (((p.work = .scriptureTreatise ∨ p.work = .theology ∨ p.work = .canonLaw ∨
-    p.work = .ecclesiasticalHistory ∨ p.work = .religiousOrMoralDiscipline) ∧
-      ¬ p.usedAsReligiousTextbook) ∨ p.publicationTreatsReligionOrMorals) →
-    p.recommendedApprovalForReligiousOrMoralWork
+structure OrdinaryJudgmentRecommendationCase where
+  book : Prop
+  subjects : ReligiousBookSubjectCase
+  writing : Prop
+  speciallyConcernsReligionOrGoodMorals : Prop
+  recommendedToSubmitToJudgmentOfLocalOrdinary : Prop
+
+def OrdinaryJudgmentRecommendationByCanon827p3 (p : OrdinaryJudgmentRecommendationCase) : Prop :=
+  (p.book ∧ SubjectCoveredByCanon827p2 p.subjects) ∨
+    (p.writing ∧ p.speciallyConcernsReligionOrGoodMorals) →
+      p.recommendedToSubmitToJudgmentOfLocalOrdinary
 
 theorem nontext_religious_or_moral_writings_are_recommended_for_ordinary_judgment
-    (p : PublicationCase) (rule : OrdinaryJudgmentRecommendationByCanon827p3 p)
-    (work : (p.work = .scriptureTreatise ∨ p.work = .theology ∨ p.work = .canonLaw ∨
-      p.work = .ecclesiasticalHistory ∨ p.work = .religiousOrMoralDiscipline) ∧
-      ¬ p.usedAsReligiousTextbook ∨ p.publicationTreatsReligionOrMorals) :
-    p.recommendedApprovalForReligiousOrMoralWork := rule work
+    (p : OrdinaryJudgmentRecommendationCase) (rule : OrdinaryJudgmentRecommendationByCanon827p3 p)
+    (work : (p.book ∧ SubjectCoveredByCanon827p2 p.subjects) ∨
+      (p.writing ∧ p.speciallyConcernsReligionOrGoodMorals)) :
+    p.recommendedToSubmitToJudgmentOfLocalOrdinary := rule work
 
-def ReviewToLicenseRoute (p : PublicationCase) : Prop :=
-  p.censorAppointed ∧ p.writtenCensorOpinion ∧ p.censorImpartial ∧
-  p.positiveCensorOpinion ∧ p.ordinaryGrantsLicense
+structure CensorReviewStandardsCase where
+  isCensor : Prop
+  fulfillingCensorOffice : Prop
+  laysAsideAllFavoritism : Prop
+  considersOnlyChurchDoctrineOnFaithAndMoralsAsProposedByEcclesiasticalMagisterium : Prop
 
-def ReprintEcclesiasticalActsGate (p : PublicationCase) : Prop :=
-  p.work = .ecclesiasticalActs ∧ p.diocesanBookReuse →
-    p.competentAuthorityPermissionForReuse
+def CensorReviewStandardsByCanon830p2 (p : CensorReviewStandardsCase) : Prop :=
+  p.isCensor ∧ p.fulfillingCensorOffice →
+    p.laysAsideAllFavoritism ∧
+      p.considersOnlyChurchDoctrineOnFaithAndMoralsAsProposedByEcclesiasticalMagisterium
 
-def HostilePeriodicalWritingGate (p : PublicationCase) : Prop :=
-  p.periodicPublicationAttacksFaithOrMorals ∧ p.clergyOrReligiousAuthor →
-    p.clericPermissionForHostilePeriodical
+theorem canon830p2_censor_judges_impartially_according_to_magisterial_doctrine
+    (p : CensorReviewStandardsCase) (rule : CensorReviewStandardsByCanon830p2 p)
+    (scope : p.isCensor ∧ p.fulfillingCensorOffice) :
+    p.laysAsideAllFavoritism ∧
+      p.considersOnlyChurchDoctrineOnFaithAndMoralsAsProposedByEcclesiasticalMagisterium :=
+  rule scope
 
-def FaithfulHostilePeriodicalRestriction (p : PublicationCase) : Prop :=
-  p.periodicPublicationAttacksFaithOrMorals ∧ p.faithfulWriter →
-    p.justReasonForHostilePeriodical
+structure CensorLicenseDecisionCase where
+  censorAssignedToGiveJudgment : Prop
+  censorBoundToGiveOpinionInWriting : Prop
+  favorableWrittenCensorOpinion : Prop
+  ordinaryResponsibleForLicenseDecision : Prop
+  ordinaryJudgesPermissionOpportune : Prop
+  ordinaryBoundToGrantPermissionForPublication : Prop
+  ordinaryActuallyGrantsPermission : Prop
+  grantorNameExpressedInPermission : Prop
+  timeOfGrantExpressedInPermission : Prop
+  placeOfGrantExpressedInPermission : Prop
+  ordinaryActuallyDeniesPermission : Prop
+  ordinaryBoundToCommunicateReasonsForDenialToAuthor : Prop
 
-def ReligiousMemberPublicationGate (p : PublicationCase) : Prop :=
-  p.clergyOrReligiousAuthor ∧ p.publicationTreatsReligionOrMorals →
-    p.religiousMajorSuperiorPermission
+/-- The favorable report and the ordinary's prudent judgment constitute the
+positive route to the prescribed grant, without asserting a grant has occurred. -/
+def ReviewToLicenseRoute (p : CensorLicenseDecisionCase) : Prop :=
+  p.favorableWrittenCensorOpinion ∧ p.ordinaryResponsibleForLicenseDecision ∧
+    p.ordinaryJudgesPermissionOpportune
 
-def CatecheticalPublicUseGate (p : PublicationCase) : Prop :=
-  (p.work = .catechism ∨ p.work = .catecheticalText) →
-    (p.competentEcclesiasticalApproval ∨ p.localOrdinaryLicense)
+structure EcclesiasticalActsCollectionReprintCase where
+  collectionOfDecreesOrActs : Prop
+  authority : Type
+  issuer : authority
+  issuerIsEcclesiasticalAuthorityAndPublishedCollection : Prop
+  reprintsCollection : Prop
+  obtainedPriorPermissionFrom : authority → Prop
+  condition : Type
+  conditionPrescribedBy : authority → condition → Prop
+  conditionObserved : condition → Prop
+
+def ReprintEcclesiasticalActsGate (p : EcclesiasticalActsCollectionReprintCase) : Prop :=
+  p.collectionOfDecreesOrActs ∧ p.issuerIsEcclesiasticalAuthorityAndPublishedCollection ∧
+    p.reprintsCollection →
+      p.obtainedPriorPermissionFrom p.issuer ∧
+        (∀ c, p.conditionPrescribedBy p.issuer c → p.conditionObserved c)
+
+def HostilePeriodicalWritingGate (p : HostilePeriodicalWritingCase) : Prop :=
+  ClericPeriodicalPermission p
+
+def FaithfulHostilePeriodicalRestriction (p : HostilePeriodicalWritingCase) : Prop :=
+  p.newspaperMagazineOrPeriodical ∧ p.accustomedToOpenAttackOnCatholicReligionOrGoodMorals ∧
+    p.actuallyWritesForPublication ∧ p.christianFaithfulWriter →
+      p.justCauseForWriting ∧ p.reasonableCauseForWriting
+
+structure ReligiousMemberPublicationCase where
+  memberOfReligiousInstitute : Prop
+  writingDealsWithQuestionsOfReligionOrMorals : Prop
+  actuallyPublishesWriting : Prop
+  priorPermissionOfOwnMajorSuperiorAccordingToConstitutions : Prop
+
+def ReligiousMemberPublicationGate (p : ReligiousMemberPublicationCase) : Prop :=
+  p.memberOfReligiousInstitute ∧ p.writingDealsWithQuestionsOfReligionOrMorals ∧
+    p.actuallyPublishesWriting → p.priorPermissionOfOwnMajorSuperiorAccordingToConstitutions
+
+def CatecheticalPublicUseGate (p : CatecheticalPublicationCase) : Prop :=
+  CatecheticalPublicationGate p
 
 theorem catechetical_publication_requires_ecclesiastical_approval
-    (p : PublicationCase) (rule : CatecheticalPublicUseGate p)
-    (catechetical : p.work = .catechism ∨ p.work = .catecheticalText) :
-    p.competentEcclesiasticalApproval ∨ p.localOrdinaryLicense := rule catechetical
+    (p : CatecheticalPublicationCase) (rule : CatecheticalPublicUseGate p)
+    (scope : (p.catechism ∨ p.writingPertainingToCatecheticalInstruction ∨
+      p.translationOfCatechismOrCatecheticalWriting) ∧ p.actuallyPublishes)
+    (ordinary : p.applicableRoute = .ordinary) : p.priorApprovalByLocalOrdinary := by
+  have conditions := rule scope
+  rw [ordinary] at conditions
+  exact conditions
 
-def RecommendApprovalForReligiousWork (p : PublicationCase) : Prop :=
-  p.work = .theologyOrReligion → p.recommendedApprovalForReligiousOrMoralWork
+theorem canon827p1_archive_conference_catechism_preserves_prior_see_approval
+    (p : CatecheticalPublicationCase) (rule : CatecheticalPublicUseGate p)
+    (scope : p.catechism ∧ p.actuallyPublishes)
+    (archive : p.applicableRoute = .canon775p2Archive) :
+    p.conferenceArchive.apostolicSeeApprovalObtainedBeforeThisIssuance := by
+  have conditions := rule ⟨Or.inl scope.1, scope.2⟩
+  rw [archive] at conditions
+  exact (conditions.2.2.2 conditions.2.1).2.2.2
+
+theorem canon827p1_revised_conference_catechism_preserves_prior_see_confirmation
+    (p : CatecheticalPublicationCase) (rule : CatecheticalPublicUseGate p)
+    (scope : p.catechism ∧ p.actuallyPublishes)
+    (revised : p.applicableRoute = .canon775p2Revised2022) :
+    p.conferenceRevised2022.apostolicSeeConfirmationObtainedBeforeThisIssuance := by
+  have conditions := rule ⟨Or.inl scope.1, scope.2⟩
+  rw [revised] at conditions
+  exact (conditions.2.2.2 conditions.2.1).2.2.2
+
+def RecommendApprovalForReligiousWork (p : OrdinaryJudgmentRecommendationCase) : Prop :=
+  OrdinaryJudgmentRecommendationByCanon827p3 p
 
 def ReligiousWorkInChurchGateFromFacts
-    (publicationTreatsReligionOrMorals : Prop)
-    (bookShownSoldOrDistributedInChurch : Prop)
-    (bookHasRequiredApprovalOrLicense : Prop) : Prop :=
-  (publicationTreatsReligionOrMorals /\ bookShownSoldOrDistributedInChurch) ->
-    bookHasRequiredApprovalOrLicense
+    (bookOrWritingTreatsReligionOrMorals : Prop)
+    (exhibitedSoldOrGivenInChurchOrOratory : Prop)
+    (publishedWithCompetentPermissionOrSubsequentlyApprovedBeforeDistribution : Prop) : Prop :=
+  (bookOrWritingTreatsReligionOrMorals ∧ exhibitedSoldOrGivenInChurchOrOratory) →
+    publishedWithCompetentPermissionOrSubsequentlyApprovedBeforeDistribution
 
-def ReligiousWorkInChurchGate (p : PublicationCase) : Prop :=
-  ReligiousWorkInChurchGateFromFacts p.publicationTreatsReligionOrMorals
-    p.bookShownSoldOrDistributedInChurch p.bookHasRequiredApprovalOrLicense
+structure ReligiousWorkInChurchCase where
+  bookOrOtherWriting : Prop
+  treatsQuestionsOfReligionOrMorals : Prop
+  church : Prop
+  oratory : Prop
+  exhibited : Prop
+  sold : Prop
+  given : Prop
+  publishedWithCompetentEcclesiasticalPermission : Prop
+  subsequentlyApprovedByCompetentAuthorityBeforeExhibitionSaleOrGift : Prop
 
-def NewEditionSeparatePermission (p : PublicationCase) : Prop :=
-  p.originalEdition ∧ p.originalLicenseGranted ∧ p.newEditionOrTranslation →
-    p.newEditionHasSeparateApproval
+def ReligiousWorkInChurchGate (p : ReligiousWorkInChurchCase) : Prop :=
+  ReligiousWorkInChurchGateFromFacts
+    (p.bookOrOtherWriting ∧ p.treatsQuestionsOfReligionOrMorals)
+    ((p.church ∨ p.oratory) ∧ (p.exhibited ∨ p.sold ∨ p.given))
+    (p.publishedWithCompetentEcclesiasticalPermission ∨
+      p.subsequentlyApprovedByCompetentAuthorityBeforeExhibitionSaleOrGift)
 
-def EcclesiasticalActsCollectionReprint (p : PublicationCase) : Prop :=
-  p.collectionOfEcclesiasticalActs → p.actsCollectionHasIssuingAuthorityPermission
+structure PublicationGrantScopeCase where
+  originalText : Type
+  original : originalText
+  grantOfApprovalForPublicationOf : originalText → Prop
+  grantOfPermissionForPublicationOf : originalText → Prop
+  newEditionOfOriginal : originalText → Prop
+  translationOfOriginal : originalText → Prop
+  originalGrantValidFor : originalText → Prop
 
-def CensorAppointmentRoute (p : PublicationCase) : Prop :=
-  p.censorCommissionedByOrdinary ∨ p.censorApprovedPerson
+def NewEditionSeparatePermission (p : PublicationGrantScopeCase) : Prop :=
+  (p.grantOfApprovalForPublicationOf p.original ∨ p.grantOfPermissionForPublicationOf p.original) →
+    p.originalGrantValidFor p.original ∧
+      (∀ text, p.newEditionOfOriginal text ∨ p.translationOfOriginal text →
+        ¬ p.originalGrantValidFor text)
 
-def WrittenCensorReview (p : PublicationCase) : Prop :=
-  p.censorAppointed ∧ p.censorWrittenJudgment ∧ p.censorImpartial
+def EcclesiasticalActsCollectionReprint (p : EcclesiasticalActsCollectionReprintCase) : Prop :=
+  ReprintEcclesiasticalActsGate p
+
+structure CensorAppointmentCase where
+  conferenceOfBishops : Prop
+  localOrdinary : Type
+  isLocalOrdinary : localOrdinary → Prop
+  censor : Type
+  ordinaryApprovesPerson : localOrdinary → censor → Prop
+  ordinaryMayEntrustBookJudgmentToPerson : localOrdinary → censor → Prop
+  conferenceMayCompileCensorList : Prop
+  conferenceMayEstablishCensorCommission : Prop
+  conferenceActuallyCompiledList : Prop
+  personOnConferenceCensorList : censor → Prop
+  censorOutstandingInKnowledge : censor → Prop
+  censorOutstandingInCorrectDoctrine : censor → Prop
+  censorOutstandingInPrudence : censor → Prop
+  listedCensorAvailableToDiocesanCurias : censor → Prop
+  conferenceActuallyEstablishedCommission : Prop
+  ordinaryMayConsultEstablishedCommission : localOrdinary → Prop
+
+def CensorAppointmentRoute (p : CensorAppointmentCase) : Prop :=
+  (∀ o c, p.isLocalOrdinary o → p.ordinaryApprovesPerson o c →
+    p.ordinaryMayEntrustBookJudgmentToPerson o c) ∧
+  (p.conferenceOfBishops →
+    p.conferenceMayCompileCensorList ∧ p.conferenceMayEstablishCensorCommission) ∧
+  (p.conferenceActuallyCompiledList →
+    p.conferenceOfBishops ∧ (∀ c, p.personOnConferenceCensorList c →
+      p.censorOutstandingInKnowledge c ∧ p.censorOutstandingInCorrectDoctrine c ∧
+      p.censorOutstandingInPrudence c ∧ p.listedCensorAvailableToDiocesanCurias c)) ∧
+  (p.conferenceActuallyEstablishedCommission →
+    p.conferenceOfBishops ∧ (∀ o, p.isLocalOrdinary o →
+      p.ordinaryMayConsultEstablishedCommission o))
+
+def WrittenCensorReview (p : CensorLicenseDecisionCase) : Prop :=
+  (p.censorAssignedToGiveJudgment → p.censorBoundToGiveOpinionInWriting) ∧
+  (ReviewToLicenseRoute p → p.ordinaryBoundToGrantPermissionForPublication) ∧
+  (p.ordinaryActuallyGrantsPermission →
+    p.grantorNameExpressedInPermission ∧ p.timeOfGrantExpressedInPermission ∧
+      p.placeOfGrantExpressedInPermission) ∧
+  (p.ordinaryActuallyDeniesPermission → p.ordinaryBoundToCommunicateReasonsForDenialToAuthor)
+
+structure PrintedBookPermissionInterpretationCase where
+  licenseGrantedUnderCanon830p3 : Prop
+  bookPublishedInPrint : Prop
+  authenticInterpretation1987Applies : Prop
+  licensePrintedInPublishedBook : Prop
+  grantorNamePrinted : Prop
+  dayOfConcessionPrinted : Prop
+  placeOfConcessionPrinted : Prop
+
+def PrintedBookPermissionBy1987Interpretation (p : PrintedBookPermissionInterpretationCase) : Prop :=
+  p.licenseGrantedUnderCanon830p3 ∧ p.bookPublishedInPrint ∧ p.authenticInterpretation1987Applies →
+    p.licensePrintedInPublishedBook ∧ p.grantorNamePrinted ∧
+      p.dayOfConcessionPrinted ∧ p.placeOfConcessionPrinted
+
+theorem canon830p3_printed_books_show_permission_grantor_day_and_place
+    (p : PrintedBookPermissionInterpretationCase) (rule : PrintedBookPermissionBy1987Interpretation p)
+    (scope : p.licenseGrantedUnderCanon830p3 ∧ p.bookPublishedInPrint ∧ p.authenticInterpretation1987Applies) :
+    p.licensePrintedInPublishedBook ∧ p.grantorNamePrinted ∧
+      p.dayOfConcessionPrinted ∧ p.placeOfConcessionPrinted := rule scope
 
 theorem canon827p4_religion_or_moral_publication_in_church_needs_approval
-    (p : PublicationCase) (rule : ReligiousWorkInChurchGate p)
-    (religiousOrMoral : p.publicationTreatsReligionOrMorals)
-    (shown : p.bookShownSoldOrDistributedInChurch) : p.bookHasRequiredApprovalOrLicense :=
-  rule (And.intro religiousOrMoral shown)
+    (p : ReligiousWorkInChurchCase) (rule : ReligiousWorkInChurchGate p)
+    (writing : p.bookOrOtherWriting ∧ p.treatsQuestionsOfReligionOrMorals)
+    (activity : (p.church ∨ p.oratory) ∧ (p.exhibited ∨ p.sold ∨ p.given)) :
+    p.publishedWithCompetentEcclesiasticalPermission ∨
+      p.subsequentlyApprovedByCompetentAuthorityBeforeExhibitionSaleOrGift :=
+  rule ⟨writing, activity⟩
 
 theorem prior_edition_license_does_not_cover_new_edition
-    (p : PublicationCase) (rule : NewEditionSeparatePermission p)
-    (original : p.originalEdition) (licensed : p.originalLicenseGranted)
-    (newEdition : p.newEditionOrTranslation) : p.newEditionHasSeparateApproval :=
-  rule ⟨original, licensed, newEdition⟩
+    (p : PublicationGrantScopeCase) (rule : NewEditionSeparatePermission p)
+    (grant : p.grantOfApprovalForPublicationOf p.original ∨ p.grantOfPermissionForPublicationOf p.original)
+    (text : p.originalText) (newText : p.newEditionOfOriginal text ∨ p.translationOfOriginal text) :
+    ¬ p.originalGrantValidFor text :=
+  (rule grant).2 text newText
+
+theorem canon829_original_approval_or_permission_valid_for_original_text
+    (p : PublicationGrantScopeCase) (rule : NewEditionSeparatePermission p)
+    (grant : p.grantOfApprovalForPublicationOf p.original ∨ p.grantOfPermissionForPublicationOf p.original) :
+    p.originalGrantValidFor p.original := (rule grant).1
 
 theorem unpermitted_acts_collection_reprint_fails_gate
-    (p : PublicationCase) (rule : EcclesiasticalActsCollectionReprint p)
-    (collection : p.collectionOfEcclesiasticalActs)
-    (noPermission : ¬ p.actsCollectionHasIssuingAuthorityPermission) :
-    False := noPermission (rule collection)
+    (p : EcclesiasticalActsCollectionReprintCase) (rule : EcclesiasticalActsCollectionReprint p)
+    (scope : p.collectionOfDecreesOrActs ∧ p.issuerIsEcclesiasticalAuthorityAndPublishedCollection ∧
+      p.reprintsCollection)
+    (noPermission : ¬ p.obtainedPriorPermissionFrom p.issuer) : False :=
+  noPermission (rule scope).1
 
-theorem review_requires_written_impartial_censor_judgment
-    (p : PublicationCase) (h : WrittenCensorReview p) :
-    p.censorWrittenJudgment ∧ p.censorImpartial := ⟨h.2.1, h.2.2⟩
+theorem canon828_reprint_observes_every_condition_prescribed_by_issuer
+    (p : EcclesiasticalActsCollectionReprintCase) (rule : EcclesiasticalActsCollectionReprint p)
+    (scope : p.collectionOfDecreesOrActs ∧ p.issuerIsEcclesiasticalAuthorityAndPublishedCollection ∧
+      p.reprintsCollection) (c : p.condition) (prescribed : p.conditionPrescribedBy p.issuer c) :
+    p.conditionObserved c := (rule scope).2 c prescribed
 
-theorem censor_route_requires_ordinary_commission_or_approval
-    (p : PublicationCase) (h : CensorAppointmentRoute p) :
-    p.censorCommissionedByOrdinary ∨ p.censorApprovedPerson := h
+theorem canon830p3_censor_bound_to_give_written_opinion
+    (p : CensorLicenseDecisionCase) (rule : WrittenCensorReview p)
+    (assigned : p.censorAssignedToGiveJudgment) :
+    p.censorBoundToGiveOpinionInWriting := rule.1 assigned
+
+theorem canon830p3_favorable_opinion_and_prudent_judgment_prescribe_grant
+    (p : CensorLicenseDecisionCase) (rule : WrittenCensorReview p)
+    (route : ReviewToLicenseRoute p) : p.ordinaryBoundToGrantPermissionForPublication :=
+  rule.2.1 route
+
+theorem canon830p3_granted_license_expresses_name_time_and_place
+    (p : CensorLicenseDecisionCase) (rule : WrittenCensorReview p)
+    (granted : p.ordinaryActuallyGrantsPermission) :
+    p.grantorNameExpressedInPermission ∧ p.timeOfGrantExpressedInPermission ∧
+      p.placeOfGrantExpressedInPermission := rule.2.2.1 granted
+
+theorem canon830p3_denial_requires_reasons_communicated_to_author
+    (p : CensorLicenseDecisionCase) (rule : WrittenCensorReview p)
+    (denied : p.ordinaryActuallyDeniesPermission) :
+    p.ordinaryBoundToCommunicateReasonsForDenialToAuthor := rule.2.2.2 denied
+
+theorem canon830p1_ordinary_retains_right_to_entrust_approved_person
+    (p : CensorAppointmentCase) (rule : CensorAppointmentRoute p)
+    (o : p.localOrdinary) (c : p.censor) (ordinary : p.isLocalOrdinary o)
+    (approved : p.ordinaryApprovesPerson o c) :
+    p.ordinaryMayEntrustBookJudgmentToPerson o c := rule.1 o c ordinary approved
+
+theorem canon830p1_conference_has_faculties_to_list_or_establish_commission
+    (p : CensorAppointmentCase) (rule : CensorAppointmentRoute p) (conference : p.conferenceOfBishops) :
+    p.conferenceMayCompileCensorList ∧ p.conferenceMayEstablishCensorCommission :=
+  rule.2.1 conference
+
+theorem canon830p1_listed_censors_have_qualifications_and_availability
+    (p : CensorAppointmentCase) (rule : CensorAppointmentRoute p)
+    (listed : p.conferenceActuallyCompiledList) (c : p.censor) (member : p.personOnConferenceCensorList c) :
+    p.censorOutstandingInKnowledge c ∧ p.censorOutstandingInCorrectDoctrine c ∧
+      p.censorOutstandingInPrudence c ∧ p.listedCensorAvailableToDiocesanCurias c :=
+  (rule.2.2.1 listed).2 c member
+
+theorem canon830p1_local_ordinary_may_consult_established_commission
+    (p : CensorAppointmentCase) (rule : CensorAppointmentRoute p)
+    (established : p.conferenceActuallyEstablishedCommission) (o : p.localOrdinary)
+    (ordinary : p.isLocalOrdinary o) : p.ordinaryMayConsultEstablishedCommission o :=
+  (rule.2.2.2 established).2 o ordinary
 
 theorem religious_member_needs_major_superior_permission
-    (p : PublicationCase) (rule : ReligiousMemberPublicationGate p)
-    (member : p.clergyOrReligiousAuthor) (subject : p.publicationTreatsReligionOrMorals) :
-    p.religiousMajorSuperiorPermission := rule ⟨member, subject⟩
+    (p : ReligiousMemberPublicationCase) (rule : ReligiousMemberPublicationGate p)
+    (scope : p.memberOfReligiousInstitute ∧ p.writingDealsWithQuestionsOfReligionOrMorals ∧
+      p.actuallyPublishesWriting) : p.priorPermissionOfOwnMajorSuperiorAccordingToConstitutions :=
+  rule scope
 
 theorem faithful_writer_needs_just_reason_for_hostile_periodical
-    (p : PublicationCase) (rule : FaithfulHostilePeriodicalRestriction p)
-    (attacks : p.periodicPublicationAttacksFaithOrMorals) (writer : p.faithfulWriter) :
-    p.justReasonForHostilePeriodical := rule ⟨attacks, writer⟩
+    (p : HostilePeriodicalWritingCase) (rule : FaithfulHostilePeriodicalRestriction p)
+    (scope : p.newspaperMagazineOrPeriodical ∧ p.accustomedToOpenAttackOnCatholicReligionOrGoodMorals ∧
+      p.actuallyWritesForPublication ∧ p.christianFaithfulWriter) :
+    p.justCauseForWriting ∧ p.reasonableCauseForWriting := rule scope
 
-theorem recommended_religious_publication_has_approval_recommendation
-    (p : PublicationCase) (rule : RecommendApprovalForReligiousWork p)
-    (religionOrMorals : p.work = .theologyOrReligion) :
-    p.recommendedApprovalForReligiousOrMoralWork := rule religionOrMorals
+theorem recommended_religious_publication_has_ordinary_judgment_recommendation
+    (p : OrdinaryJudgmentRecommendationCase) (rule : RecommendApprovalForReligiousWork p)
+    (scope : (p.book ∧ SubjectCoveredByCanon827p2 p.subjects) ∨
+      (p.writing ∧ p.speciallyConcernsReligionOrGoodMorals)) :
+    p.recommendedToSubmitToJudgmentOfLocalOrdinary := rule scope
 
-theorem scripture_republication_requires_one_named_approval
-    (p : PublicationCase) (h : ScripturePublicationGate p) :
-    p.apostolicSeeApproval ∨ p.episcopalConferenceApproval := h.2
+theorem scripture_publication_requires_one_named_approval
+    (p : PublicationCase) (rule : ScripturePublicationGate p)
+    (scope : p.work = .scripture ∧ p.publishesWork) :
+    p.scriptureApprovedByApostolicSee ∨ p.scriptureApprovedByEpiscopalConference :=
+  rule scope
 
-theorem new_liturgical_edition_needs_both_approval_levels
-    (p : PublicationCase) (h : LiturgicalReeditionGate p) :
-    p.apostolicSeeApproval ∧ p.episcopalConferenceApproval := ⟨h.2.2.1, h.2.2.2⟩
+theorem canon826p2_reprint_requires_attested_agreement_with_approved_edition
+    (p : LiturgicalReeditionCase) (rule : LiturgicalReeditionGate p)
+    (scope : (p.liturgicalBook ∨ p.vernacularTranslationOfLiturgicalBook ∨
+      p.partOfLiturgicalBookOrVernacularTranslation) ∧ p.reprintsWork) :
+    p.agreesWithApprovedEdition ∧
+      p.agreementEstablishedByAttestationOfOrdinaryOfPlaceOfPublication :=
+  rule scope
 
 theorem negative_censor_report_does_not_satisfy_review_to_license
-    (p : PublicationCase) (negative : ¬ p.positiveCensorOpinion) :
-    ¬ ReviewToLicenseRoute p := by
-  rintro ⟨_, _, _, positive, _⟩
-  exact negative positive
+    (p : CensorLicenseDecisionCase) (negative : ¬ p.favorableWrittenCensorOpinion) :
+    ¬ ReviewToLicenseRoute p := fun route => negative route.1
 
 theorem reprint_requires_permission_in_modeled_scope
-    (p : PublicationCase) (h : ReprintEcclesiasticalActsGate p)
-    (acts : p.work = .ecclesiasticalActs) (reuse : p.diocesanBookReuse) :
-    p.competentAuthorityPermissionForReuse := h ⟨acts, reuse⟩
+    (p : EcclesiasticalActsCollectionReprintCase) (rule : ReprintEcclesiasticalActsGate p)
+    (scope : p.collectionOfDecreesOrActs ∧ p.issuerIsEcclesiasticalAuthorityAndPublishedCollection ∧
+      p.reprintsCollection) : p.obtainedPriorPermissionFrom p.issuer :=
+  (rule scope).1
 
 theorem cleric_periodical_permission_is_not_replaced_by_just_reason
-    (p : PublicationCase) (h : HostilePeriodicalWritingGate p)
-    (attacks : p.periodicPublicationAttacksFaithOrMorals)
-    (author : p.clergyOrReligiousAuthor) : p.clericPermissionForHostilePeriodical :=
-  h ⟨attacks, author⟩
-
-inductive ProfessionOffice where
-  | councilVoter | councilPresident | cardinal | bishop | bishopEquivalent
-  | diocesanAdministrator | vicarGeneral | vicarEpiscopal | judicialVicar
-  | pastor | seminaryRector | theologyTeacher | philosophyTeacher
-  | catholicUniversityRector | catholicUniversityProfessor | religiousSuperior
-  deriving DecidableEq, Repr
-
-inductive ProfessionVenue where
-  | councilPresident | councilPresidentOrDelegate | beforeCouncil | apostolicDelegate | collegeOfConsultors
-  | diocesanBishop | localOrdinary | grandChancellor
-  | majorSuperior | statuteSpecified
-  deriving DecidableEq, Repr
+    (p : HostilePeriodicalWritingCase) (rule : HostilePeriodicalWritingGate p)
+    (scope : p.newspaperMagazineOrPeriodical ∧ p.accustomedToOpenAttackOnCatholicReligionOrGoodMorals ∧
+      p.actuallyWritesForPublication ∧ (p.clericWriter ∨ p.memberOfReligiousInstituteWriter)) :
+    p.justCauseForWriting ∧ p.reasonableCauseForWriting ∧ p.priorPermissionOfLocalOrdinary := rule scope
 
 structure ProfessionCase where
-  office : ProfessionOffice
-  venue : ProfessionVenue
-  officeHeld : Prop
-  personalAct : Prop
-  approvedFormula : Prop
-  deliberativeOrConsultativeVote : Prop
-  promotedToCardinalOrBishop : Prop
-  statutesObserved : Prop
+  numberedCategoryApplies : Prop
+  boundToMakePersonalProfessionOfFaith : Prop
+  boundToUseApostolicSeeApprovedFormula : Prop
+  boundToObserveForumPrescribedForApplicableCategory : Prop
 
 def ProfessionRequired (p : ProfessionCase) : Prop :=
-  p.officeHeld ∧ p.personalAct ∧ p.approvedFormula
-
-def ProfessionVenueMatchesOffice (p : ProfessionCase) : Prop :=
-  match p.office, p.venue with
-  | .councilVoter, .councilPresident => p.deliberativeOrConsultativeVote
-  | .councilVoter, .councilPresidentOrDelegate => p.deliberativeOrConsultativeVote
-  | .councilPresident, .beforeCouncil => True
-  | .cardinal, .statuteSpecified => p.statutesObserved
-  | .bishop, .apostolicDelegate => p.promotedToCardinalOrBishop
-  | .bishopEquivalent, .apostolicDelegate => True
-  | .diocesanAdministrator, .collegeOfConsultors => True
-  | .vicarGeneral, .diocesanBishop => True
-  | .vicarEpiscopal, .diocesanBishop => True
-  | .judicialVicar, .diocesanBishop => True
-  | .pastor, .localOrdinary => True
-  | .seminaryRector, .localOrdinary => True
-  | .theologyTeacher, .localOrdinary => True
-  | .philosophyTeacher, .localOrdinary => True
-  | .catholicUniversityRector, .grandChancellor => True
-  | .catholicUniversityRector, .localOrdinary => True
-  | .catholicUniversityProfessor, .grandChancellor => True
-  | .catholicUniversityProfessor, .localOrdinary => True
-  | .religiousSuperior, .majorSuperior => p.statutesObserved
-  | _, _ => False
+  p.numberedCategoryApplies →
+    p.boundToMakePersonalProfessionOfFaith ∧ p.boundToUseApostolicSeeApprovedFormula
 
 def ProfessionDutyByCanon833 (p : ProfessionCase) : Prop :=
-  ProfessionRequired p ∧ ProfessionVenueMatchesOffice p
+  ProfessionRequired p ∧
+    (p.numberedCategoryApplies → p.boundToObserveForumPrescribedForApplicableCategory)
 
 theorem profession_is_personal_and_uses_approved_formula
-    (p : ProfessionCase) (h : ProfessionRequired p) : p.personalAct ∧ p.approvedFormula :=
-  ⟨h.2.1, h.2.2⟩
+    (p : ProfessionCase) (rule : ProfessionRequired p) (scope : p.numberedCategoryApplies) :
+    p.boundToMakePersonalProfessionOfFaith ∧ p.boundToUseApostolicSeeApprovedFormula :=
+  rule scope
 
 theorem canon833_profession_preserves_formula_and_forum_requirement
-    (p : ProfessionCase) (h : ProfessionDutyByCanon833 p) :
-    p.personalAct ∧ p.approvedFormula ∧ ProfessionVenueMatchesOffice p :=
-  ⟨h.1.2.1, h.1.2.2, h.2⟩
+    (p : ProfessionCase) (rule : ProfessionDutyByCanon833 p) (scope : p.numberedCategoryApplies) :
+    p.boundToMakePersonalProfessionOfFaith ∧ p.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToObserveForumPrescribedForApplicableCategory :=
+  ⟨(rule.1 scope).1, (rule.1 scope).2, rule.2 scope⟩
+
+structure CouncilAndSynodProfessionCase where
+  profession : ProfessionCase
+  ecumenicalCouncil : Prop
+  particularCouncil : Prop
+  synodOfBishops : Prop
+  diocesanSynod : Prop
+  attendsAssembly : Prop
+  deliberativeVote : Prop
+  consultativeVote : Prop
+  presidentOfAssembly : Prop
+  boundToProfessBeforePresidentOrHisDelegate : Prop
+  boundToProfessBeforeCouncilOrSynod : Prop
+
+def CoveredCouncilOrSynod (p : CouncilAndSynodProfessionCase) : Prop :=
+  p.ecumenicalCouncil ∨ p.particularCouncil ∨ p.synodOfBishops ∨ p.diocesanSynod
+
+def CouncilAndSynodProfessionByCanon833i1 (p : CouncilAndSynodProfessionCase) : Prop :=
+  ProfessionDutyByCanon833 p.profession ∧
+  (CoveredCouncilOrSynod p ∧ p.attendsAssembly ∧
+    (p.deliberativeVote ∨ p.consultativeVote) ∧ ¬ p.presidentOfAssembly →
+      p.profession.numberedCategoryApplies ∧ p.boundToProfessBeforePresidentOrHisDelegate) ∧
+  (CoveredCouncilOrSynod p ∧ p.presidentOfAssembly →
+    p.profession.numberedCategoryApplies ∧ p.boundToProfessBeforeCouncilOrSynod)
 
 theorem council_consultative_vote_is_within_profession_rule
-    (p : ProfessionCase) (office : p.office = .councilVoter)
-    (venue : p.venue = .councilPresident) (rule : ProfessionVenueMatchesOffice p) :
-    p.deliberativeOrConsultativeVote := by
-  simpa [ProfessionVenueMatchesOffice, office, venue] using rule
+    (p : CouncilAndSynodProfessionCase) (rule : CouncilAndSynodProfessionByCanon833i1 p)
+    (scope : CoveredCouncilOrSynod p ∧ p.attendsAssembly ∧
+      (p.deliberativeVote ∨ p.consultativeVote) ∧ ¬ p.presidentOfAssembly) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToProfessBeforePresidentOrHisDelegate :=
+  let duty := rule.2.1 scope
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2⟩
 
-theorem cardinal_profession_requires_statutory_venue
-    (p : ProfessionCase) (office : p.office = .cardinal)
-    (venue : p.venue = .statuteSpecified) (rule : ProfessionVenueMatchesOffice p) :
-    p.statutesObserved := by
-  simpa [ProfessionVenueMatchesOffice, office, venue] using rule
+theorem canon833i1_president_professes_before_council_or_synod
+    (p : CouncilAndSynodProfessionCase) (rule : CouncilAndSynodProfessionByCanon833i1 p)
+    (scope : CoveredCouncilOrSynod p ∧ p.presidentOfAssembly) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToProfessBeforeCouncilOrSynod :=
+  let duty := rule.2.2 scope
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2⟩
 
-theorem cardinal_at_local_ordinary_does_not_match_canon833_forum
-    (p : ProfessionCase) (office : p.office = .cardinal)
-    (venue : p.venue = .localOrdinary) : ¬ ProfessionVenueMatchesOffice p := by
-  simp [ProfessionVenueMatchesOffice, office, venue]
+structure CardinalPromotionProfessionCase where
+  profession : ProfessionCase
+  promotedToCardinalatialDignity : Prop
+  statute : Type
+  sacredCollegeStatuteAppliesToProfession : statute → Prop
+  boundToObserveStatuteInMakingProfession : statute → Prop
+
+def CardinalProfessionByCanon833i2 (p : CardinalPromotionProfessionCase) : Prop :=
+  ProfessionDutyByCanon833 p.profession ∧
+    (p.promotedToCardinalatialDignity →
+      p.profession.numberedCategoryApplies ∧
+        (∀ n, p.sacredCollegeStatuteAppliesToProfession n → p.boundToObserveStatuteInMakingProfession n))
+
+theorem canon833i2_cardinal_promotion_requires_profession_under_college_statutes
+    (p : CardinalPromotionProfessionCase) (rule : CardinalProfessionByCanon833i2 p)
+    (promoted : p.promotedToCardinalatialDignity) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      (∀ n, p.sacredCollegeStatuteAppliesToProfession n → p.boundToObserveStatuteInMakingProfession n) :=
+  let duty := rule.2 promoted
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2⟩
+
+structure EpiscopalProfessionCase where
+  profession : ProfessionCase
+  promotedToEpiscopate : Prop
+  legallyEquivalentToDiocesanBishop : Prop
+  boundToProfessBeforeApostolicSeeDelegate : Prop
+
+def EpiscopalProfessionByCanon833i3 (p : EpiscopalProfessionCase) : Prop :=
+  ProfessionDutyByCanon833 p.profession ∧
+    (p.promotedToEpiscopate ∨ p.legallyEquivalentToDiocesanBishop →
+      p.profession.numberedCategoryApplies ∧ p.boundToProfessBeforeApostolicSeeDelegate)
+
+theorem canon833i3_episcopal_promotion_or_equivalence_requires_profession_before_see_delegate
+    (p : EpiscopalProfessionCase) (rule : EpiscopalProfessionByCanon833i3 p)
+    (scope : p.promotedToEpiscopate ∨ p.legallyEquivalentToDiocesanBishop) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToProfessBeforeApostolicSeeDelegate :=
+  let duty := rule.2 scope
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2⟩
+
+structure DiocesanAdministratorProfessionCase where
+  profession : ProfessionCase
+  diocesanAdministrator : Prop
+  boundToProfessBeforeCollegeOfConsultors : Prop
+
+def DiocesanAdministratorProfessionByCanon833i4 (p : DiocesanAdministratorProfessionCase) : Prop :=
+  ProfessionDutyByCanon833 p.profession ∧
+    (p.diocesanAdministrator →
+      p.profession.numberedCategoryApplies ∧ p.boundToProfessBeforeCollegeOfConsultors)
+
+theorem canon833i4_diocesan_administrator_professes_before_college_of_consultors
+    (p : DiocesanAdministratorProfessionCase) (rule : DiocesanAdministratorProfessionByCanon833i4 p)
+    (administrator : p.diocesanAdministrator) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToProfessBeforeCollegeOfConsultors :=
+  let duty := rule.2 administrator
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2⟩
+
+structure VicarProfessionCase where
+  profession : ProfessionCase
+  vicarGeneral : Prop
+  episcopalVicar : Prop
+  judicialVicar : Prop
+  boundToProfessBeforeDiocesanBishopOrHisDelegate : Prop
+
+def VicarProfessionByCanon833i5 (p : VicarProfessionCase) : Prop :=
+  ProfessionDutyByCanon833 p.profession ∧
+    (p.vicarGeneral ∨ p.episcopalVicar ∨ p.judicialVicar →
+      p.profession.numberedCategoryApplies ∧ p.boundToProfessBeforeDiocesanBishopOrHisDelegate)
+
+theorem canon833i5_vicars_profess_before_diocesan_bishop_or_delegate
+    (p : VicarProfessionCase) (rule : VicarProfessionByCanon833i5 p)
+    (scope : p.vicarGeneral ∨ p.episcopalVicar ∨ p.judicialVicar) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToProfessBeforeDiocesanBishopOrHisDelegate :=
+  let duty := rule.2 scope
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2⟩
+
+structure PastoralSeminaryAndDiaconateProfessionCase where
+  profession : ProfessionCase
+  pastor : Prop
+  seminaryRector : Prop
+  seminaryTheologyTeacher : Prop
+  seminaryPhilosophyTeacher : Prop
+  toBePromotedToDiaconate : Prop
+  boundToProfessAtBeginningOfUndertakenOffice : Prop
+  boundToProfessBeforeLocalOrdinaryOrHisDelegate : Prop
+
+def PastoralSeminaryOfficeByCanon833i6 (p : PastoralSeminaryAndDiaconateProfessionCase) : Prop :=
+  p.pastor ∨ p.seminaryRector ∨ p.seminaryTheologyTeacher ∨ p.seminaryPhilosophyTeacher
+
+def PastoralSeminaryAndDiaconateProfessionByCanon833i6 (p : PastoralSeminaryAndDiaconateProfessionCase) : Prop :=
+  ProfessionDutyByCanon833 p.profession ∧
+    ((PastoralSeminaryOfficeByCanon833i6 p ∨ p.toBePromotedToDiaconate) →
+      p.profession.numberedCategoryApplies ∧ p.boundToProfessBeforeLocalOrdinaryOrHisDelegate) ∧
+    (PastoralSeminaryOfficeByCanon833i6 p → p.boundToProfessAtBeginningOfUndertakenOffice)
+
+theorem canon833i6_named_offices_profess_at_beginning_before_ordinary_or_delegate
+    (p : PastoralSeminaryAndDiaconateProfessionCase) (rule : PastoralSeminaryAndDiaconateProfessionByCanon833i6 p)
+    (office : PastoralSeminaryOfficeByCanon833i6 p) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToProfessBeforeLocalOrdinaryOrHisDelegate ∧ p.boundToProfessAtBeginningOfUndertakenOffice :=
+  let duty := rule.2.1 (Or.inl office)
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2, rule.2.2 office⟩
+
+theorem canon833i6_diaconate_candidate_professes_before_ordinary_or_delegate
+    (p : PastoralSeminaryAndDiaconateProfessionCase) (rule : PastoralSeminaryAndDiaconateProfessionByCanon833i6 p)
+    (candidate : p.toBePromotedToDiaconate) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToProfessBeforeLocalOrdinaryOrHisDelegate :=
+  let duty := rule.2.1 (Or.inr candidate)
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2⟩
+
+structure UniversityProfessionCase where
+  profession : ProfessionCase
+  rectorOfEcclesiasticalOrCatholicUniversity : Prop
+  teachesFaithOrMoralsDisciplineInAnyUniversity : Prop
+  grandChancellorLacking : Prop
+  universityRectorIsPriest : Prop
+  candidateForumIsGrandChancellorOrDelegate : Prop
+  candidateForumIsLocalOrdinaryOrDelegate : Prop
+  candidateForumIsUniversityRectorOrDelegate : Prop
+  boundToProfessAtBeginningOfFunction : Prop
+  boundToProfessBeforeAuthorizedForum : Prop
+  actuallyMakesRectorProfessionBeforeCandidate : Prop
+  actuallyMakesTeacherProfessionBeforeCandidate : Prop
+
+def UniversityRectorProfessionForumEligible (p : UniversityProfessionCase) : Prop :=
+  (¬ p.grandChancellorLacking ∧ p.candidateForumIsGrandChancellorOrDelegate) ∨
+    (p.grandChancellorLacking ∧ p.candidateForumIsLocalOrdinaryOrDelegate)
+
+def UniversityTeacherProfessionForumEligible (p : UniversityProfessionCase) : Prop :=
+  (p.universityRectorIsPriest ∧ p.candidateForumIsUniversityRectorOrDelegate) ∨
+    p.candidateForumIsLocalOrdinaryOrDelegate
+
+def UniversityProfessionByCanon833i7 (p : UniversityProfessionCase) : Prop :=
+  ProfessionDutyByCanon833 p.profession ∧
+    ((p.rectorOfEcclesiasticalOrCatholicUniversity ∨ p.teachesFaithOrMoralsDisciplineInAnyUniversity) →
+      p.profession.numberedCategoryApplies ∧ p.boundToProfessAtBeginningOfFunction ∧
+        p.boundToProfessBeforeAuthorizedForum) ∧
+    (p.rectorOfEcclesiasticalOrCatholicUniversity ∧ p.actuallyMakesRectorProfessionBeforeCandidate →
+      UniversityRectorProfessionForumEligible p) ∧
+    (p.teachesFaithOrMoralsDisciplineInAnyUniversity ∧ p.actuallyMakesTeacherProfessionBeforeCandidate →
+      UniversityTeacherProfessionForumEligible p)
+
+theorem canon833i7_university_rectors_and_relevant_teachers_profess_at_commencement
+    (p : UniversityProfessionCase) (rule : UniversityProfessionByCanon833i7 p)
+    (scope : p.rectorOfEcclesiasticalOrCatholicUniversity ∨ p.teachesFaithOrMoralsDisciplineInAnyUniversity) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      p.boundToProfessAtBeginningOfFunction ∧ p.boundToProfessBeforeAuthorizedForum :=
+  let duty := rule.2.1 scope
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2.1, duty.2.2⟩
+
+theorem canon833i7_rector_profession_uses_chancellor_or_fallback_ordinary
+    (p : UniversityProfessionCase) (rule : UniversityProfessionByCanon833i7 p)
+    (scope : p.rectorOfEcclesiasticalOrCatholicUniversity ∧ p.actuallyMakesRectorProfessionBeforeCandidate) :
+    UniversityRectorProfessionForumEligible p := rule.2.2.1 scope
+
+theorem canon833i7_teacher_profession_uses_priest_rector_or_ordinary
+    (p : UniversityProfessionCase) (rule : UniversityProfessionByCanon833i7 p)
+    (scope : p.teachesFaithOrMoralsDisciplineInAnyUniversity ∧ p.actuallyMakesTeacherProfessionBeforeCandidate) :
+    UniversityTeacherProfessionForumEligible p := rule.2.2.2 scope
+
+structure ClericalInstituteOrSocietySuperiorProfessionCase where
+  profession : ProfessionCase
+  superiorInClericalReligiousInstitute : Prop
+  superiorInClericalSocietyOfApostolicLife : Prop
+  constitutionalNorm : Type
+  constitutionalNormAppliesToProfession : constitutionalNorm → Prop
+  boundToObserveConstitutionalNormInMakingProfession : constitutionalNorm → Prop
+
+def SuperiorProfessionByCanon833i8 (p : ClericalInstituteOrSocietySuperiorProfessionCase) : Prop :=
+  ProfessionDutyByCanon833 p.profession ∧
+    (p.superiorInClericalReligiousInstitute ∨ p.superiorInClericalSocietyOfApostolicLife →
+      p.profession.numberedCategoryApplies ∧
+        (∀ n, p.constitutionalNormAppliesToProfession n → p.boundToObserveConstitutionalNormInMakingProfession n))
+
+theorem canon833i8_clerical_institute_or_society_superiors_profess_under_constitutions
+    (p : ClericalInstituteOrSocietySuperiorProfessionCase) (rule : SuperiorProfessionByCanon833i8 p)
+    (scope : p.superiorInClericalReligiousInstitute ∨ p.superiorInClericalSocietyOfApostolicLife) :
+    p.profession.boundToMakePersonalProfessionOfFaith ∧ p.profession.boundToUseApostolicSeeApprovedFormula ∧
+      (∀ n, p.constitutionalNormAppliesToProfession n → p.boundToObserveConstitutionalNormInMakingProfession n) :=
+  let duty := rule.2 scope
+  ⟨(rule.1.1 duty.1).1, (rule.1.1 duty.1).2, duty.2⟩
 
 end CanonLaw.Stage4.EducationAndPublication

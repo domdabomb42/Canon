@@ -829,25 +829,34 @@ theorem canon772p1_all_exercising_preaching_bound_to_observe_diocesan_prescripts
     x.preacherBoundToObserveNorm preacher norm := rule preacher norm exercise applicable
 
 structure BroadcastDoctrinalParticipationCase where
-  clericOrReligiousParticipant : Prop
+  conferenceOfBishops : Prop
+  conferenceChargedToEstablishRequirements : Prop
+  clericOrMemberOfReligiousInstitute : Prop
   radioOrTelevisionProgram : Prop
   treatsCatholicDoctrineOrMorals : Prop
-  conferenceHasEstablishedRequirements : Prop
-  participantMeetsConferenceRequirements : Prop
+  actuallyParticipates : Prop
+  requirement : Type
+  conferenceNormAppliesToParticipation : requirement → Prop
+  participantMeetsRequirement : requirement → Prop
 
 def BroadcastDoctrinalParticipation (b : BroadcastDoctrinalParticipationCase) : Prop :=
-  (b.clericOrReligiousParticipant ∧ b.radioOrTelevisionProgram ∧
-    b.treatsCatholicDoctrineOrMorals) →
-      (b.conferenceHasEstablishedRequirements ∧ b.participantMeetsConferenceRequirements)
+  (b.conferenceOfBishops → b.conferenceChargedToEstablishRequirements) ∧
+  (b.clericOrMemberOfReligiousInstitute ∧ b.radioOrTelevisionProgram ∧
+    b.treatsCatholicDoctrineOrMorals ∧ b.actuallyParticipates →
+      ∀ r, b.conferenceNormAppliesToParticipation r → b.participantMeetsRequirement r)
+
+theorem canon831p2_conference_charged_to_establish_broadcast_requirements
+    (b : BroadcastDoctrinalParticipationCase) (rule : BroadcastDoctrinalParticipation b)
+    (conference : b.conferenceOfBishops) : b.conferenceChargedToEstablishRequirements :=
+  rule.1 conference
 
 theorem broadcast_doctrinal_participation_requires_conference_norm
-    (b : BroadcastDoctrinalParticipationCase)
-    (h : BroadcastDoctrinalParticipation b)
-    (participant : b.clericOrReligiousParticipant)
-    (program : b.radioOrTelevisionProgram)
-    (subject : b.treatsCatholicDoctrineOrMorals) :
-    b.conferenceHasEstablishedRequirements ∧ b.participantMeetsConferenceRequirements :=
-  h ⟨participant, program, subject⟩
+    (b : BroadcastDoctrinalParticipationCase) (rule : BroadcastDoctrinalParticipation b)
+    (scope : b.clericOrMemberOfReligiousInstitute ∧ b.radioOrTelevisionProgram ∧
+      b.treatsCatholicDoctrineOrMorals ∧ b.actuallyParticipates)
+    (r : b.requirement) (applies : b.conferenceNormAppliesToParticipation r) :
+    b.participantMeetsRequirement r :=
+  rule.2 scope r applies
 
 structure DiocesanMissionJurisdictionCase where
   diocesanBishop : Prop

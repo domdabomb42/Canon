@@ -1646,6 +1646,136 @@
         "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
         "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
       }
+    },
+    {
+      "id": "WEB-816-P2",
+      "canon": "816",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "Singulae universitates et facultates ecclesiae sua habere debent statuta et studiorum rationem ab Apostolica Sede approbata.",
+      "editorial_reading": "Singulae universitates et facultates ecclesiasticae sua habere debent statuta et studiorum rationem ab Apostolica Sede approbata.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "AAS LXXV Pars II p148",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann793-821_en.html",
+      "controlling_witness_latin_text": "Singulae universitates et facultates ecclesiasticae sua habere debent statuta et studiorum rationem ab Apostolica Sede approbata.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 178,
+        "page_text_sha256": "7aece99c8aa9d8f2b3e368a1e400334363299bc23ace10188b6851673a756b5d",
+        "start": 505,
+        "end": 634,
+        "clause_text_sha256": "a70d1f2bccd48730181747f456059199ece422fbc0a4f6c7b9a8dc30a08cea6c"
+      },
+      "status": "direct_aas_source_correction_proposal",
+      "review_limit": "Original AAS ecclesiasticae; electronic archive ecclesiae. EN confirms ecclesiastical university or faculty. Individual applicability unapproved."
+    },
+    {
+      "id": "WEB-823-P1",
+      "canon": "823",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "Ut veritatum fidei morumque integritas servetur, officum et ius est Ecclesiae pastoribus invigilandi, ne scriptis aut usu instrumentorum communicationis socialis christifidelium fidei aut moribus detrimentum afferatur; item exigendi, ut quae fidem moresve tangant a christifidelibus edenda suo iudicio subiciantur; necnon reprobandi scripta quae rectae fidei aut bonis moribus noceant.",
+      "editorial_reading": "Ut veritatum fidei morumque integritas servetur, officium et ius est Ecclesiae pastoribus invigilandi, ne scriptis aut usu instrumentorum communicationis socialis christifidelium fidei aut moribus detrimentum afferatur; item exigendi, ut quae scripta fidem moresve tangant a christifidelibus edenda suo iudicio subiciantur; necnon reprobandi scripta quae rectae fidei aut bonis moribus noceant.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "AAS LXXV Pars II p149",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+      "controlling_witness_latin_text": "Ut veritatum fidei morumque integritas servetur, officium et ius est Ecclesiae pastoribus invigilandi, ne scriptis aut usu instrumentorum communicationis socialis christifidelium fidei aut moribus detrimentum afferatur; item exigendi, ut quae scripta fidem moresve tangant a christifidelibus edenda suo iudicio subiciantur; necnon reprobandi scripta quae rectae fidei aut bonis moribus noceant.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 179,
+        "page_text_sha256": "e301afad7340380160f04f95a22cb885d9ab8294592fb8dcac80db2e40e1f7cb",
+        "start": 666,
+        "end": 1060,
+        "clause_text_sha256": "210431f2ac5a9fc36e37a1c653617e9c080ff7647893fe528c5b5c547490395d"
+      },
+      "status": "direct_aas_source_correction_proposal",
+      "review_limit": "Original AAS officium and quae scripta fidem; electronic archive officum and omission of scripta. English duty and right, writings to be published corroborate. The latter restores the review-demand object as writings. Individual applicability unapproved."
+    },
+    {
+      "id": "WEB-833-I1",
+      "canon": "833",
+      "provision": "maini1",
+      "language": "latin",
+      "observed": "coram praeside eiusve delegato, omnes qui Concilio Oecumenico vel particulari, synodo Episcoporum atque synodo dioecesana intersunt cum voto sive deliberativo sive consultivo; praeses autem coram Concilio aut synodo;",
+      "editorial_reading": "coram praeside eiusve delegato, omnes qui Concilio Oecumenico vel particulari, synodo Episcoporum atque synodo dioecesanae intersunt cum voto sive deliberativo sive consultivo; praeses autem coram Concilio aut synodo ;",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "AAS LXXV Pars II p151",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+      "controlling_witness_latin_text": "coram praeside eiusve delegato, omnes qui Concilio Oecumenico vel particulari, synodo Episcoporum atque synodo dioecesanae intersunt cum voto sive deliberativo sive consultivo; praeses autem coram Concilio aut synodo ;",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 181,
+        "page_text_sha256": "ba60c25b52d8fb7ab7fa4c3207a2d16d7052fe01108fd830d46dcabf9a22289d",
+        "start": 1049,
+        "end": 1267,
+        "clause_text_sha256": "c634f3d2740baf69606cd5cf9d87e80408552b5273d9c6a111983d902606d700"
+      },
+      "status": "direct_aas_source_correction_proposal",
+      "review_limit": "AAS synodo dioecesanae versus archive synodo dioecesana and spaces before final semicolon. EN diocesan synod corroborates same legal sense; exact dative AAS witness retained. Individual applicability unapproved."
+    },
+    {
+      "id": "WEB-833-MAINI6",
+      "canon": "833",
+      "provision": "maini6",
+      "language": "latin",
+      "observed": "coram loci Ordinario eiusve delegato, parochi, rector, magistri theologiae et phiosophiae in seminariis, initio suscepti muneris; promovendi ad ordinem diaconatus;",
+      "editorial_reading": "coram loci Ordinario eiusve delegato, parochi, rector, magistri theologiae et philosophiae in seminariis, initio suscepti muneris ; promovendi ad ordinem diaconatus;",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "AAS LXXV Pars II p151",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib3-cann822-833_en.html",
+      "controlling_witness_latin_text": "coram loci Ordinario eiusve delegato, parochi, rector, magistri theologiae et philosophiae in seminariis, initio suscepti muneris ; promovendi ad ordinem diaconatus;",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 181,
+        "page_text_sha256": "ba60c25b52d8fb7ab7fa4c3207a2d16d7052fe01108fd830d46dcabf9a22289d",
+        "start": 1628,
+        "end": 1793,
+        "clause_text_sha256": "fefd83bf882f189e1a76371d09e12e1a4ced6de06e2dc9182a241c969ff4679f"
+      },
+      "status": "direct_aas_source_correction_proposal",
+      "review_limit": "AAS philosophiae vs electronic phiosophiae. EN teachers of philosophy corroborates; no semantic dispute. Printed spaces before punctuation preserved. Individual applicability unapproved."
+    },
+    {
+      "id": "WEB-835-P4",
+      "canon": "835",
+      "provision": "p4",
+      "language": "latin",
+      "observed": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose liturgicas celebrationes, eucharisticam praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+      "editorial_reading": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose in liturgicis celebrationibus, in eucharistica praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "AAS LXXV Pars II p152",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+      "controlling_witness_latin_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose in liturgicis celebrationibus, in eucharistica praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+      "controlling_witness_coordinates": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 182,
+        "page_text_sha256": "99cc0884f54b8785f5f24854048c6d3dd25bb6d9368564855012bcd7246a703e",
+        "start": 1032,
+        "end": 1341,
+        "clause_text_sha256": "3ba7eb57546c708a9f58277e5c1149b3bacc25c51547d44e1674be955c5ac70c"
+      },
+      "status": "direct_aas_source_correction_proposal",
+      "review_limit": "AAS ablative with prepositions in liturgicis celebrationibus, in eucharistica vs electronic accusatives liturgicas celebrationes, eucharisticam. English aligns with AAS sense. Individual applicability unapproved."
     }
   ],
   "official_errata_witnesses": [
@@ -2327,6 +2457,37 @@
       "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
       "current_law_certified": false,
       "review_limit": "Original and errata pages independently visually collated. Archive Vatican HTML already matches corrected wording. Exact printed OCR provenance maintained; physical printing, applicability and qualified interpretation remain pending."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-822-P3",
+      "canon": 822,
+      "provision": "p3",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 179,
+        "page_text_sha256": "e301afad7340380160f04f95a22cb885d9ab8294592fb8dcac80db2e40e1f7cb",
+        "start": 397,
+        "end": 649,
+        "clause_text_sha256": "a475357206f0c6afb92214b268bfeba758a5352c7bbf142c6fa4f03bbfce838b",
+        "text": "Omnes christifideles, ii praesertim qui quoquo modo in eorundem instrumentorum ordinatione aut usu partem habent, solliciti sint operam adiutricem actioni pastorali praestare, ita ut Ecclesia eti.?.m iisdem instrumentis munus suum efficaciter exerceat."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1709,
+        "end": 1758,
+        "clause_text_sha256": "72bce8dde902e7e662545af95a2f543916bc7dc4764dc844a7da687575e70d8d",
+        "text": " »    822, § 3       »     etiam his instrumentis"
+      },
+      "original_reading": "eti.?.m iisdem instrumentis",
+      "corrected_reading": "etiam his instrumentis",
+      "status": "official_erratum_exact_locked_ocr_and_rendered_page_witnesses_collated",
+      "current_law_certified": false,
+      "review_limit": "The original AAS OCR-retypeset text and official appendix erratum are preserved as separate exact witnesses. The archive already matches the erratum. The OCR rendering is not a physical-print certification; individual applicability and legal interpretation remain separate."
     }
   ]
 }
