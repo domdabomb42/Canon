@@ -1,0 +1,134 @@
+{
+  "worker": 3,
+  "stable_id": "CIC:1371:maini1@CIC:1371:whole:ad_tuendam_fidem_1998",
+  "primary_assessment_status": "not_assessed_pending_coordinator_assignment",
+  "assignment_scope_change": false,
+  "frozen_primary_denominator": 3770,
+  "issues": [
+    {
+      "issue_id": "c1371n1-1998-immediate-by-nature-penal-effective-date",
+      "category": "CATEGORY_1",
+      "status": "open",
+      "specific_reason": "Source dates and absence of an express different vacatio are established. The additional positive penal consequence for definitive doctrine rejection requires qualified classification under the c8(1) immediate-by-nature exception, and the exact default final-day computation needs canonical confirmation.",
+      "supporting_evidence": [
+        {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-90-1998-ocr.pdf",
+          "source_sha256": "c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415",
+          "printed_volume": "90 (1998), no. 7, pp.457-461",
+          "pdf_page_indices_zero_based": [
+            456,
+            457,
+            458,
+            459,
+            460
+          ],
+          "pymupdf_page_text_sha256": [
+            "21dd7b515a4050fd1c00038a41f2e82ee73ccc73cc2fc88b3ebfbae6db823b51",
+            "148fbcd3f05755f32ee46411d4e9bea7ee4f9ac71599545bab2ed60d5b21be8a",
+            "4ec6993af84db4f43872d68b7bebb981888b16ee44ae01c3ccf6e4f0eca3138f",
+            "a9fa365de6ba6c73c8908a008be5f79a00689385ede1d94deeace629885814b9",
+            "41b6bf9737bfba602b1d123dd863c042671f8efab3a7ca51b75f96a50c5940ba"
+          ],
+          "issue_header_coordinate": {
+            "pdf_page_zero_based": 456,
+            "start": 0,
+            "end": 36,
+            "text_sha256": "4577029af23ae6932f9b436c1c1d865836ae9e144e7c445b441d65b969372612"
+          },
+          "closing_clause_and_signature_coordinate": {
+            "pdf_page_zero_based": 460,
+            "start": 174,
+            "end": 666,
+            "text_sha256": "06cd15913ff7d7c48eeac689e8d5d69f5ae87f87d21af617c9e33bf833496668"
+          },
+          "visual_collation": "Issue front page and final p461 rendered and inspected by worker. Header is 1 Iulii 1998, N. 7. Section 5 orders what was decreed to be firm and ratified and inserted into both Codes despite contrary matters, followed by Roman signature dated 18 May 1998. Neither that closing decree nor the remainder of the instrument specifies a shorter or longer vacatio, or another mode of promulgation. The signature date is not an effective-date clause."
+        },
+        {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+          "raw_cache_path": "data/raw/2c8c22997ae76945.html",
+          "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+          "provisions": [
+            {
+              "stable_id": "CIC:8:p1@reconciled",
+              "html_paragraph_zero_based": 20,
+              "coordinate": "BeautifulSoup all p elements; get_text(space,strip=True), whitespace collapse",
+              "text_sha256": "a65d5267e8e4bef49341aa76353a63aa9b6030342f47e21786d080b24a028fe8"
+            },
+            {
+              "stable_id": "CIC:202:p2@reconciled",
+              "html_paragraph_zero_based": 414,
+              "coordinate": "BeautifulSoup all p elements; get_text(space,strip=True), whitespace collapse",
+              "text_sha256": "7a6b00dc8cd70fede7ad69a3b909bd80605553ec64982c2b104b84f607b29a79"
+            },
+            {
+              "stable_id": "CIC:203:p1@reconciled",
+              "html_paragraph_zero_based": 415,
+              "coordinate": "BeautifulSoup all p elements; get_text(space,strip=True), whitespace collapse",
+              "text_sha256": "0063e241e835ed2a8dc94ec380200b2d485f68dad40747bc706b89229f58fa18"
+            },
+            {
+              "stable_id": "CIC:203:p2@reconciled",
+              "html_paragraph_zero_based": 416,
+              "coordinate": "BeautifulSoup all p elements; get_text(space,strip=True), whitespace collapse",
+              "text_sha256": "c963758da715aceed9e032697ab4735c05316f1076179d3591000149c61bded4"
+            }
+          ]
+        },
+        {
+          "bibliography": "Tomasz Galkowski CP, Promulgacja w praktyce ustawodawczej papieza Franciszka, Prawo Kanoniczne 66 (2023) no. 3, printed p.6, footnote 10, DOI 10.21697/pk.2023.66.3.01",
+          "source_url": "https://czasopisma.uksw.edu.pl/index.php/pk/article/download/16372/14166/38244",
+          "source_sha256": "fb71d20843c68b50547790fd8af0a61371ce7edaa915d192b03e5116988fd15f",
+          "pdf_page_zero_based": 3,
+          "page_text_sha256": "dfe45ef9b87767dbdf9cdb346a6a0584cb69886de63c4026ff440d63f7ffbbbc",
+          "start": 1019,
+          "end": 1459,
+          "fragment_sha256": "6a7d2a44ca7c8dd89f00606d5221b31cd2ecef854eff45132867cef89ef29a09",
+          "source_reading": "The canon-law scholar specifically treats Ad tuendam fidem as an example of c8(1), promulgated 1 July 1998 with statutory three-month vacatio. This supports the ordinary default route strongly, but is a scholarly interpretation, not a promulgated authentic interpretation or specific binding determination of the penal clause boundary."
+        },
+        {
+          "source_url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_1998_professio-fidei_it.html",
+          "source_sha256": "57f254760152a79f6a0adb8c8a491f2a93a9fa3bc2855d2b54152c6fcbfe84f0",
+          "html_paragraph_zero_based": 6,
+          "text_sha256": "7dc76e7dabf0cb00f51070968263431e1e4488c1e70f973d7371b44022fae93b",
+          "source_reading": "CDF preface records L Osservatore Romano publication 30 June-1 July 1998 and the insertion of canonical norms and sanctions adapting them to the preexisting Profession of Faith, especially duty to accept definitive teachings. Publication alone does not establish that the legislator prescribed an alternate mode of promulgation. This context distinguishes preexisting doctrinal obligation and newly enacted positive penal consequence."
+        }
+      ],
+      "attempted_resolutions": [
+        "Read complete AAS pp457-461 and collated issue date and final decree; no express special vacatio or alternate promulgation found.",
+        "Reviewed official CIC c8(1) and cc202(2),203(1)-(2); distinguish nominal calendar anniversary and completion of the operative end day.",
+        "Searched Vatican sources for Ad tuendam fidem effective date and vacatio; no binding clause-specific determination retrieved.",
+        "Read the identified scholarly treatment explicitly supporting three-month ordinary vacatio; it does not determine the exact start/end-of-day question or separately adjudicate immediate-by-nature classification of the positive penal provision.",
+        "Checked authoritative CDF preface, which establishes contemporaneous newspaper publication and doctrinal continuity but supplies neither binding penal effective-date classification nor an express prescription of alternative promulgation.",
+        "Cross-canon conditional proof fixture checks divergent force routes and exact instant boundaries; source-selection remains abstaining."
+      ],
+      "competing_interpretations": [
+        {
+          "reading": "Ordinary universal positive penal law, no c8 immediate-by-nature exception.",
+          "evidence": "c8(1) three completed months; ordinary c202(2)/203 calendar computation; no different express term in AAS p461; Galkowski explicit scholarly account of statutory three-month vacatio.",
+          "conditional_outcome": "No force during interval after actual promulgation and before completion of three calendar months from 1 July. Anniversary 1 October, on default endpoint-day inclusion completion of that day; operative instant requires confirmation."
+        },
+        {
+          "reading": "Immediate-by-nature route only if the competent qualified classification finds the new positive penal norm itself binds immediately by nature (not merely the underlying definitive truth).",
+          "evidence": "c8(1) expressly permits that exception; instrument adds canonical sanctions in defense of preexisting obligation as explained by CDF preface. Context supports asking whether immediate classification applies, but no source authoritatively applies exception to penal amendment.",
+          "conditional_outcome": "Force at actual valid promulgation, without three-month wait. At an intervening date after promulgation but before ordinary vacatio expiry, the conditional outcomes differ."
+        }
+      ],
+      "reason_resolution_unjustified": "Qualified canonical or authoritative interpretation determining whether the new positive penal consequence for rejection of c750(2) in amended c1371 n1 falls within c8(1) ex natura rei illico ligent, distinct from the doctrinal truth itself; if ordinary rule controls, authoritative application of cc202(2),203 and the issue-date start boundary to confirm the first operative calendar date. The record therefore retains effective_date null and does not infer immediate force from the doctrinal subject or the signed date. This is an identified legal-date classification required for applicability, separate from the resolved missing-source registration. The scholarly source favors ordinary vacatio, and the immediate branch is a statutory conditional, not an assertion that a recognized canonist endorses immediate effectiveness of the penalty. The new penalty cannot acquire preexisting legal force merely because doctrine preexists. No authority found establishing the alternate publication mode or confirming the first operative instant.",
+      "coordinator_review": "pending",
+      "cross_canon_model": {
+        "model_paths": [
+          "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.universalImmediate",
+          "CanonLaw.Stage4.LawPromulgationAndForce.ForceBeginsByCanon8.universalDefault",
+          "CanonLaw.Stage4.TimeComputation.countInitialDay",
+          "CanonLaw.Stage4.TimeComputation.countFinalDay",
+          "CanonLaw.Versions.unknown_date_abstains"
+        ],
+        "fixture": "Supplemental008EffectiveDate.lean",
+        "fixture_sha256": "b63ecd0026f30010b34c7633567b5faad16b9342eebbb0b145f7155228f3d6df",
+        "verification": "lean -j 1 Supplemental008EffectiveDate.lean passed in isolated cache. Positive immediate branch at promulgation/intervening instant, negative ordinary branch before endpoint, positive exact default boundary, initial-day exception and final-day inclusion, registry unknown-date abstention for all queries. No case-specific promulgation or classified immediate-by-nature proof asserted."
+      }
+    }
+  ],
+  "assessment_effect": "category1_effective_date_qualification_proposed_for_separately_registered_candidate; source registration resolved separately; candidate primary assessment not counted",
+  "source_registration_resolution_sha256": "daa42b7472c2442b8d94196948fffd225573e4ee3de82a57dc14757e3df7f5b2"
+}
