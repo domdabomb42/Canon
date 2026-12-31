@@ -1,0 +1,1334 @@
+{
+  "worker": 1,
+  "batch": 1,
+  "batch_worker_commit": "007c1dc47dd9d210a2a23a99adad46232738897c",
+  "primary_receipt_count": 50,
+  "finding_count": 43,
+  "findings": [
+    {
+      "stable_id": "CIC:4:main@reconciled",
+      "issue_id": "worker1-c4-main",
+      "category": "CATEGORY_3",
+      "current_policy_state": "resolved",
+      "current_policy_reason": "",
+      "proposal_sha256": "ace079329589eea05487c532c3df5a7198f3ffdab41ead39ada0475192add819",
+      "source_reason": "Original relative-clause issue was made conditional in RightRoute with same-title, prior validity and express-revocation safeguards.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon4_express_revocation_boundary",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_006.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-006-legacy-c4-c8-supplemental.log",
+        "worker1_legacy_c4_independent_right_without_grant_or_use",
+        "worker1_legacy_c4_shared_right_with_grant_and_use",
+        "worker1_legacy_c4_shared_reading_missing_use_blocks_both_routes",
+        "worker1_legacy_c4_privilege_route_preserved_under_either_reading",
+        "worker1_legacy_c4_missing_prior_validity_blocks_both_readings",
+        "worker1_legacy_c4_unselected_express_revocation_blocks_every_branch",
+        "worker1_legacy_c4_no_protection_does_not_select_an_outcome"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon4_express_revocation_boundary",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon4_express_revocation_boundary' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c4_independent_right_without_grant_or_use",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c4_independent_right_without_grant_or_use' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c4_missing_prior_validity_blocks_both_readings",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c4_missing_prior_validity_blocks_both_readings' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c4_no_protection_does_not_select_an_outcome",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c4_no_protection_does_not_select_an_outcome' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c4_privilege_route_preserved_under_either_reading",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c4_privilege_route_preserved_under_either_reading' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c4_shared_reading_missing_use_blocks_both_routes",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c4_shared_reading_missing_use_blocks_both_routes' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c4_shared_right_with_grant_and_use",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c4_shared_right_with_grant_and_use' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c4_unselected_express_revocation_blocks_every_branch",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c4_unselected_express_revocation_blocks_every_branch' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": true
+    },
+    {
+      "stable_id": "CIC:4:main@reconciled",
+      "issue_id": "interpretation-CIC:4:main@reconciled",
+      "category": "CATEGORY_1",
+      "current_policy_state": "accepted_uncertainty",
+      "current_policy_reason": "",
+      "proposal_sha256": "17e9da708caf60697289001a65dc20eb8da365353cada148b68fee883e855d5e",
+      "source_reason": "The scope of relative quae determines whether acquired rights also require grant by Apostolic See, use and absence of prior revocation.",
+      "resolution_evidence": [],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [],
+      "independent_review_complete": true
+    },
+    {
+      "stable_id": "CIC:5:p1@reconciled",
+      "issue_id": "worker1-c5-p1",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "e99a3df1f8d8b2dfda758bab4fc656005b7976c2fc3e04425bfcfcd91f5d3892",
+      "source_reason": "Reprobated custom cannot receive tolerance; explicit Code exception independently blocks residual suppression. Supplemental c5 removes narrower Ordinary-of-place limitation in light of c134 distinguishing Ordinarius and loci Ordinarius.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon5p1_reprobated_boundary",
+        "worker1_canon5p1_exception_boundary",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c5_competent_ordinary_tolerance"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon5p1_exception_boundary",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon5p1_exception_boundary' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon5p1_reprobated_boundary",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon5p1_reprobated_boundary' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c5_competent_ordinary_tolerance",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c5_competent_ordinary_tolerance' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:6:p1i2@reconciled",
+      "issue_id": "worker1-c6-p1i2",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "ba5b788efd3ed02e687e37fd8055b9ec6d5a69c9e1b08db21ed33fc5d295e2c9",
+      "source_reason": "Particular-law express exemption is universally checked without optional selection; qualified contrariety of a concrete old-law witness remains case evidence.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon6p1i2_unselected_exception"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon6p1i2_unselected_exception",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon6p1i2_unselected_exception' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:6:p1i3@reconciled",
+      "issue_id": "legacy-CIC:6:p1i3@reconciled-category_3",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "87bee7fdbf2c9da7576cbf2a0f6c2fff5bf091b619e679e9b9a2f4fb9178f634",
+      "source_reason": "Receipt identified literal containment terminology as too narrow. Supplemental receivedInCode names the legally relevant incorporation classification; verifies received penal law cannot be abrogated by this specific route.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon6p1i3_authority_and_containment",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c6_penal_received_not_abrogated_by_n3"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon6p1i3_authority_and_containment",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon6p1i3_authority_and_containment' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c6_penal_received_not_abrogated_by_n3",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c6_penal_received_not_abrogated_by_n3' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:8:p1@reconciled",
+      "issue_id": "worker1-c8-p1",
+      "category": "CATEGORY_3",
+      "current_policy_state": "resolved",
+      "current_policy_reason": "",
+      "proposal_sha256": "643321fedaaf1ac82e933c6d447074d65697b7fb4ce1ca3d761bd11fa25418a1",
+      "source_reason": "Supplement guards against pre-promulgation commencement, known unselected term, and uncomputed dates. Default three calendar months use c203 endpoint plus one calendar day and first instant of that day.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon8p1_no_early_force",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c8_known_term_not_none",
+        "worker1_legacy_c8_universal_date_and_first_instant",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_006.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-006-legacy-c4-c8-supplemental.log",
+        "worker1_legacy_c8_nature_priority_at_same_promulgation",
+        "worker1_legacy_c8_nature_priority_excludes_later_competing_start",
+        "worker1_legacy_c8_no_universal_force_before_same_promulgation",
+        "worker1_legacy_c8_express_priority_no_earlier_force_despite_nature"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon8p1_no_early_force",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon8p1_no_early_force' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_express_priority_no_earlier_force_despite_nature",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_express_priority_no_earlier_force_despite_nature' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_known_term_not_none",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_known_term_not_none' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_nature_priority_at_same_promulgation",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_nature_priority_at_same_promulgation' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_nature_priority_excludes_later_competing_start",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_nature_priority_excludes_later_competing_start' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_no_universal_force_before_same_promulgation",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_no_universal_force_before_same_promulgation' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_universal_date_and_first_instant",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_universal_date_and_first_instant' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": true
+    },
+    {
+      "stable_id": "CIC:8:p1@reconciled",
+      "issue_id": "interpretation-CIC:8:p1@reconciled",
+      "category": "CATEGORY_1",
+      "current_policy_state": "accepted_uncertainty",
+      "current_policy_reason": "",
+      "proposal_sha256": "e94f26e0026e8a470eadeb9fce76386be014effb99b0896571ba9f225db9bcf0",
+      "source_reason": "Both an immediate-binding nature and expressly longer special term may be present; c8p1 does not explicitly provide priority.",
+      "resolution_evidence": [],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [],
+      "independent_review_complete": true
+    },
+    {
+      "stable_id": "CIC:8:p2@reconciled",
+      "issue_id": "worker1-c8-p2",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "b5cb70cb56ec14e838336b54ed576d434a34f0b5176e604ea608e7445b968b8a",
+      "source_reason": "Legislator-determined AAS route admitted, special term cannot precede promulgation and supplied actual terms must match known express term. Default one calendar month now tied to c203 endpoint plus one day and first instant of that date.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon8p2_aas_determined",
+        "worker1_canon8p2_no_early_force",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c8_particular_date_and_first_instant"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon8p2_aas_determined",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon8p2_aas_determined' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon8p2_no_early_force",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon8p2_no_early_force' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_particular_date_and_first_instant",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_particular_date_and_first_instant' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:9:main@reconciled",
+      "issue_id": "legacy-CIC:9:main@reconciled-category_3",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "0cc6b90da35662a2a5d05b647c905fbbf67acb8c216f26265373ee372c49b87f",
+      "source_reason": "Historical retroactivity can target different substantive matters at same instant. Supplemental TemporalScope carries matter identity and checks version/matter/time separately; regression modifies only matter and proves differing scope.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon9_exact_threshold",
+        "worker1_canon9_express_but_outside",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c9_matter_specific_scope"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon9_exact_threshold",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon9_exact_threshold' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon9_express_but_outside",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon9_express_but_outside' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c9_matter_specific_scope",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c9_matter_specific_scope' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:10:main@reconciled",
+      "issue_id": "worker1-c10-main",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "b704599d774c0ccbf9bfc284bf3b4e909bcfbe65d15ffe0d5b7c894f4db6fea9",
+      "source_reason": "Physical-only disqualification omitted juridic persons. Supplemental ExpressInvalidity uses SubjectId and proves express disqualification for identified juridic subject.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon10_express_boundary",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c10_juridic_person_disqualification"
+      ],
+      "alternate_english_exact_cache_check": [
+        true,
+        "alternate_english_exact_pinned_pdf_slice_verified"
+      ],
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon10_express_boundary",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon10_express_boundary' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c10_juridic_person_disqualification",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c10_juridic_person_disqualification' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:10:main@reconciled",
+      "issue_id": "source-CIC:10:main@reconciled",
+      "category": "CATEGORY_2",
+      "current_policy_state": "resolved",
+      "current_policy_reason": "",
+      "proposal_sha256": "0cf188b0f8a6212b808063813976c390b1820317bdf45768353b893701c632d4",
+      "source_reason": "Pinned English effected is semantic defect for inhabilem; independent professional edition gives disqualification but alternative witness metadata needs source-to-coverage propagation.",
+      "resolution_evidence": [
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/canon-law-society-english-edition.json",
+        "tools/stage4_coverage.py",
+        "Generated coverage discrepancy verified; exact PDF byte/hash/33 slices across 26 stable IDs tested. Coordinator alternate witness integration/review pending."
+      ],
+      "alternate_english_exact_cache_check": [
+        true,
+        "alternate_english_exact_pinned_pdf_slice_verified"
+      ],
+      "referenced_regression_proofs": [],
+      "independent_review_complete": true
+    },
+    {
+      "stable_id": "CIC:11:main@reconciled",
+      "issue_id": "legacy-CIC:11:main@reconciled-category_3",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "302414d4c8bf4a7acfa93922368c40285b26bb227b4a24e9d799ef2490aaecb9",
+      "source_reason": "Actual expressly set age condition previously could be omitted via summary; supplemental coherence and survey gate prevent default seven where review incomplete or actual exception known.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon11_default_age_boundary",
+        "worker1_canon11_reason_even_with_exception",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c11_known_exception_no_default",
+        "worker1_legacy_c11_unreviewed_default_no_age"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon11_default_age_boundary",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon11_default_age_boundary' depends on axioms: [propext, Quot.sound]",
+          "axiom_status": "allowed_foundations_only"
+        },
+        {
+          "name": "worker1_canon11_reason_even_with_exception",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon11_reason_even_with_exception' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c11_known_exception_no_default",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c11_known_exception_no_default' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c11_unreviewed_default_no_age",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c11_unreviewed_default_no_age' depends on axioms: [propext, Quot.sound]",
+          "axiom_status": "allowed_foundations_only"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:12:p3@reconciled",
+      "issue_id": "source-CIC:12:p3@reconciled",
+      "category": "CATEGORY_2",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "9dc6fb5f4142ee96993c4587cdd19540989c28e70ba4419da3b7f563b8375861",
+      "source_reason": "Vatican English as well as may misleadingly permit union instead of intersection. Latin establishes conjunctive issued-for, domicile/quasi-domicile, actual residence. Alternative CLSGBI witness checked and locked; propagation needed.",
+      "resolution_evidence": [
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/canon-law-society-english-edition.json",
+        "tools/stage4_coverage.py",
+        "Generated coverage discrepancy verified; exact PDF byte/hash/33 slices across 26 stable IDs tested. Coordinator alternate witness integration/review pending."
+      ],
+      "alternate_english_exact_cache_check": [
+        true,
+        "alternate_english_exact_pinned_pdf_slice_verified"
+      ],
+      "referenced_regression_proofs": [],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:13:p1@reconciled",
+      "issue_id": "worker1-c13-p1",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "a7ca40cac37ccc6225bca2b151ab56a7f6f426ee3a2e2b385fe575560f317f73",
+      "source_reason": "Known personal exception blocks presumption irrespective of optional selection. Supplement joins actual evidence to personal legal classification.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon13p1_unselected_evidence",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c13_nonselected_personal_witness"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon13p1_unselected_evidence",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon13p1_unselected_evidence' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c13_nonselected_personal_witness",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c13_nonselected_personal_witness' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:13:p2i1@reconciled",
+      "issue_id": "worker1-c13-p2i1",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "bcd1306e776a2ee9cb970b73791730e784ec71f0b7034ff470ac4a0b3bfa2664",
+      "source_reason": "Own territory had been incorrectly replaced by arbitrary third territory. Specific domicile/quasi-domicile and supplemental actual transgression-harm relation now enforce exact law/person/territory/time.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon13p2i1_third_territory",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c13_harm_from_transgression"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon13p2i1_third_territory",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon13p2i1_third_territory' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c13_harm_from_transgression",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c13_harm_from_transgression' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:14:main@reconciled",
+      "issue_id": "legacy-CIC:14:main@reconciled-category_3",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "4fbb8a81f7a35db7032f6682e34f222e29fd6918656af855c548a7ca4ac436be",
+      "source_reason": "Reservation summary may not hide actual reserved authority and incomplete survey cannot establish permission. Supplemental reservation-summary coherence and survey confirmed.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon14_reserved_no_usual_grant",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c14_no_reservation_summary_loophole",
+        "worker1_legacy_c14_incomplete_reservation_survey"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon14_reserved_no_usual_grant",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon14_reserved_no_usual_grant' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c14_incomplete_reservation_survey",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c14_incomplete_reservation_survey' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c14_no_reservation_summary_loophole",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c14_no_reservation_summary_loophole' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:14:main@reconciled",
+      "issue_id": "interpretation-CIC:14:main@reconciled",
+      "category": "CATEGORY_1",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "independent canonical review not accepted",
+      "proposal_sha256": "e93bb7d5a9ea6c5b12b4581d459df0b997b473f804d415c38ffe1eb8ff2437dd",
+      "source_reason": "Non urgent in c14 expressly includes invalidating/disqualifying laws and may reach effect on validity in addition to non-obligation.",
+      "resolution_evidence": [],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:15:p1@reconciled",
+      "issue_id": "worker1-c15-p1",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "83895753b21421f20ae28cc36d7ded77de60403cf7ccb74112721be2ea2013fa",
+      "source_reason": "Express exception cannot be suppressed by selected Option; law-object and independent actual underlying effect now essential; ignorance and error routes equal.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon15p1_unselected_exception",
+        "worker1_canon15p1_factual_object"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon15p1_factual_object",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon15p1_factual_object' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon15p1_unselected_exception",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon15p1_unselected_exception' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:15:p2@reconciled",
+      "issue_id": "worker1-c15-p2",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "91111c9f5e22fce28b7b6f0b482abbd3f39ca1077008209793f1d44d8de3fd93",
+      "source_reason": "Combined ignorance-or-error evidentiary presumption corrected in naming and documentation. No actual knowledge inferred from nonpresumption before rebuttal.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon15p2_nonnotorious",
+        "worker1_canon15p2_notorious"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon15p2_nonnotorious",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon15p2_nonnotorious' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon15p2_notorious",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon15p2_notorious' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:16:p2@reconciled",
+      "issue_id": "worker1-c16-p2",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "c38214784e36f6c63db9170f5be6ce379eb57bb412695aa902d2e888ce815887",
+      "source_reason": "Promulgation duty now independent of performance; law-form authentic interpretation needs effective commencement under c8 at decision. Retroactivity reserved to declaration of intrinsically certain words, while other interpretations cannot apply during vacatio.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon16p2_duty_before_performance",
+        "worker1_canon16p2_extension_not_retroactive",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c16_no_mature_interpretation",
+        "worker1_legacy_c16_not_retroactive_during_vacatio"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon16p2_duty_before_performance",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon16p2_duty_before_performance' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon16p2_extension_not_retroactive",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon16p2_extension_not_retroactive' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c16_no_mature_interpretation",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c16_no_mature_interpretation' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c16_not_retroactive_during_vacatio",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c16_not_retroactive_during_vacatio' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:16:p3@reconciled",
+      "issue_id": "worker1-c16p3-competence-and-multiparty",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "79342a5104e921773f24b4ce22d9fff4688b1c222cc79e93663b43111d79fb59",
+      "source_reason": "Particular judicial/administrative interpretation scope now supports multiple actual affected persons and matters, separate particular competence, no generic authentic-legislator grant required.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon16p3_multiple_parties",
+        "worker1_canon16p3_unrelated_matter"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon16p3_multiple_parties",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon16p3_multiple_parties' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon16p3_unrelated_matter",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon16p3_unrelated_matter' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:17:main@reconciled",
+      "issue_id": "legacy-CIC:17:main@reconciled-category_3",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "99ce7509b16599e466074c91e29bcd47a990f2b70708df4720d7bbe8ec7ab6a5",
+      "source_reason": "The earlier opaque threshold could not independently show both doubt and obscurity. Source-relative model now explicitly uses conjunction for residual doubt and obscurity; professional translation disagreement does not establish a legally defensible alternative threshold.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "worker1_legacy_c17_doubt_and_obscurity",
+        "worker1_legacy_c17_doubt_without_obscurity",
+        "worker1_legacy_c17_obscurity_without_doubt",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log"
+      ],
+      "alternate_english_exact_cache_check": [
+        true,
+        "alternate_english_exact_pinned_pdf_slice_verified"
+      ],
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_legacy_c17_doubt_and_obscurity",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c17_doubt_and_obscurity' depends on axioms: [propext]",
+          "axiom_status": "allowed_foundations_only"
+        },
+        {
+          "name": "worker1_legacy_c17_doubt_without_obscurity",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c17_doubt_without_obscurity' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c17_obscurity_without_doubt",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c17_obscurity_without_doubt' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:17:main@reconciled",
+      "issue_id": "source-CIC:17:main@reconciled",
+      "category": "CATEGORY_2",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "1442197472104329c462e6a4980a9ec73613e1c79eef6b8f5fbdda73cd50fe9e",
+      "source_reason": "Professional alternative English witness not yet propagated to coverage; archive English must remain separate.",
+      "resolution_evidence": [
+        "review/audit/comprehensive-semantic/worker-1/supplemental-sources/canon-law-society-english-edition.json",
+        "tools/stage4_coverage.py",
+        "Generated coverage discrepancy verified; exact PDF byte/hash/33 slices across 26 stable IDs tested. Coordinator alternate witness integration/review pending."
+      ],
+      "alternate_english_exact_cache_check": [
+        true,
+        "alternate_english_exact_pinned_pdf_slice_verified"
+      ],
+      "referenced_regression_proofs": [],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:18:main@reconciled",
+      "issue_id": "legacy-CIC:18:main@reconciled-category_3",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "51604ee32578ee5b4214e8b62a6562f51d75364e2cf4eca74843f410e24173af",
+      "source_reason": "Penal law is not necessarily law establishing a penalty. Supplemental establishesPenalty relation targets source’s poenam statuunt, with no strict route for unrelated penal subject when other categories absent.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon18_exception_alone",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c18_no_penalty_or_right_restriction_or_exception"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon18_exception_alone",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon18_exception_alone' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c18_no_penalty_or_right_restriction_or_exception",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c18_no_penalty_or_right_restriction_or_exception' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:19:main@reconciled",
+      "issue_id": "worker1-c19-similar-law-coverage",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "643c97bcc3829def18fe21d7b183fd40dd2a1fec9abb26099cc2234ab028741c",
+      "source_reason": "A merely empty listed similar-law collection could incorrectly imply complete resolution resources. Independent relevance and complete list now prevent omission of actual similar law.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon19_relevant_omission",
+        "worker1_canon19_empty_similar_list"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon19_empty_similar_list",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon19_empty_similar_list' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon19_relevant_omission",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon19_relevant_omission' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:20:main@reconciled",
+      "issue_id": "worker1-c20-explicit-displacement-protection",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "163841139948f412a748f14d4b8f436c56f9865894b2bf1597f671522787f4df",
+      "source_reason": "Explicit displacement defeats protection; supplemental actual operative later law and ordered commencement prevents promulgated but ineffective law displacing earlier.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon20_express_even_summary_absent",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c20_uncommenced_law_no_displacement"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon20_express_even_summary_absent",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon20_express_even_summary_absent' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c20_uncommenced_law_no_displacement",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c20_uncommenced_law_no_displacement' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:20:main@reconciled",
+      "issue_id": "source-WEB-20-MAIN",
+      "category": "CATEGORY_2",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "147d0dc46a835fdb91a28bcb7cc495704316aae0a02aecb3a7d2ba6e18185cca",
+      "source_reason": "Raw Latin Vatican archive ili is misspelling; locked AAS OCR alternate illi confirmed, preserving exact two-page source span and archived witness.",
+      "resolution_evidence": [
+        "Coordinator c333c6b, exact two hashed slices AAS OCR pp33–34; offline ingest, Book I coverage, Stage5 3770 sync, 38 tests and build confirmed."
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:20:main@reconciled",
+      "issue_id": "interpretation-CIC:20:main@reconciled",
+      "category": "CATEGORY_1",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "independent canonical review not accepted",
+      "proposal_sha256": "79e770ea48bdf17f8bfecc062d1cff58b3c67b6fda55c0c62432c5491da8fc54",
+      "source_reason": "C20 first sentence explicitly names abrogation and derogation; second says minime derogat, leaving a scope question when a later universal law wholly reorders earlier special or particular law.",
+      "resolution_evidence": [],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:21:main@reconciled",
+      "issue_id": "worker1-c21-evidentiary-disposition",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "ca19afc6717fcf7c15ef611b537547cd5f4774fa8a1e598d718aba843c3b9f15",
+      "source_reason": "Revocation-doubt outcome no longer implies positive existing force; separate evidence disposition and harmonization duty on actual later/earlier law.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon21_nonpresumption_in_doubt",
+        "worker1_canon21_nondoubt_no_constraint"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon21_nondoubt_no_constraint",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon21_nondoubt_no_constraint' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon21_nonpresumption_in_doubt",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon21_nonpresumption_in_doubt' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:22:main@reconciled",
+      "issue_id": "worker1-c22-effect-scope-and-exception",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "23f32121861ed4e28b13bb0cd9435a594ea1679afdd584d344adfd69a4bbd7e5",
+      "source_reason": "Same civil-law effect now requires identical referred matter, effect identity, no divine conflict in that effect, and review-complete absence of actual applicable canonical override.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon22_unselected_exception",
+        "worker1_canon22_wrong_matter"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon22_unselected_exception",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon22_unselected_exception' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon22_wrong_matter",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon22_wrong_matter' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:23:main@reconciled",
+      "issue_id": "worker1-c26-legitimacy-and-prohibition-scope",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "aea5327fc968700c218bc82ed30db65ac766fe80ee2a4de907839cdf167634d6",
+      "source_reason": "Supplement explicitly identifies competent legislator and approved according to canons, distinguishes specific c26 approval. Qualified custom still requires faithful introduction and relevant conditions.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon23_approved_but_not_introduced",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c23_approval_from_identified_legislator"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon23_approved_but_not_introduced",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon23_approved_but_not_introduced' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c23_approval_from_identified_legislator",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c23_approval_from_identified_legislator' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:24:p2@reconciled",
+      "issue_id": "worker1-c24p2-applicable-reprobation",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "ce8cc66e3e74b1b7d10fcb5cee8002681534689999bfcb540d8ec5c18b5c886c",
+      "source_reason": "Reasonableness of contrary/beyond custom now excludes any actual applicable express reprobation instead of only selected law.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon24p2_other_applicable_law"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon24p2_other_applicable_law",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon24p2_other_applicable_law' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:25:main@reconciled",
+      "issue_id": "worker1-c25-observation-intent-identity",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "512c0605347231810a861614b59401d1ef566483f4c28e8c888bd162f8594613",
+      "source_reason": "Intent to introduce law must concern the same observation interval, community and custom, preventing retrospective independent intent satisfying this gate.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon25_intent_wrong_period"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon25_intent_wrong_period",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon25_intent_wrong_period' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:26:main@reconciled",
+      "issue_id": "worker1-c26-legitimacy-and-prohibition-scope",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "ebc343d5294c8de900d5171ee5cebffbc8e700f5d50fafa945eccd10f2bd7727",
+      "source_reason": "Legitimately observed continuous thirty years and prohibition scope corrected, supplemental specific approval can be by any identified competent legislator.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon26_duration_without_legitimacy",
+        "worker1_canon26_beyond_not_ancient",
+        "worker1_canon26_contrary_prohibition",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c26_any_competent_specific_approval"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon26_beyond_not_ancient",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon26_beyond_not_ancient' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon26_contrary_prohibition",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon26_contrary_prohibition' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon26_duration_without_legitimacy",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon26_duration_without_legitimacy' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c26_any_competent_specific_approval",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c26_any_competent_specific_approval' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:26:main@reconciled",
+      "issue_id": "source-WEB-26-MAIN",
+      "category": "CATEGORY_2",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "2b884f713304b4847dd4f8a8dc3ad4488792ba1a0cc3eed7fefeea0123b456ac",
+      "source_reason": "Raw archive competendi is source transcription defect; confirmed competenti in AAS OCR page34 exact span, preserving raw archive metadata.",
+      "resolution_evidence": [
+        "Coordinator c333c6b locked source correction; offline ingest, Book I coverage, Stage5 3770 sync, 38 tests and full build."
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:27:main@reconciled",
+      "issue_id": "legacy-CIC:27:main@reconciled-category_3",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "3ecbeb1eb0739bfd7adbe3cc5a0d31ffb0f9191a5c7276989809f014df1db960",
+      "source_reason": "Technical gap addressed by explicit conditional legitimate interpretive practice and binding custom routes.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon27_evidentiary_boundary",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c27_legitimate_practice_reading",
+        "worker1_legacy_c27_force_only_scope"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon27_evidentiary_boundary",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon27_evidentiary_boundary' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c27_force_only_scope",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c27_force_only_scope' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c27_legitimate_practice_reading",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c27_legitimate_practice_reading' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:27:main@reconciled",
+      "issue_id": "interpretation-CIC:27:main@reconciled",
+      "category": "CATEGORY_1",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "independent canonical review not accepted",
+      "proposal_sha256": "799a030413c323bbbcac60f5495687e7aa7b836c99312045a7ba3b98d11a74d7",
+      "source_reason": "Optima interpres and consuetudo do not specify whether juridically binding custom is a prerequisite or whether best interpreter creates mandatory preference.",
+      "resolution_evidence": [],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:28:main@reconciled",
+      "issue_id": "worker1-c28-operative-revoker",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "371ff4a2935a36c59957a44aa3cabe2e31c3ce4e0fa39ebb637035285a3ba8f4",
+      "source_reason": "Later contrary custom/law must actually be in legal force at revocation time; c5 transition caveat and express-mention protections remain.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon28_unoperative_revokers"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon28_unoperative_revokers",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon28_unoperative_revokers' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:29:main@reconciled",
+      "issue_id": "worker1-c29-specific-legislator-competence",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "be5e94dc0202d1dcf96e2492a4b52dd0585607d8d62683057d720b49248fec23",
+      "source_reason": "Competence is tied to identified decree ActId, not generic competent role for community on unrelated matter.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon29_other_act_competence"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon29_other_act_competence",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon29_other_act_competence' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:30:main@reconciled",
+      "issue_id": "worker1-c30-grant-authority-and-lawfulness",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "5254d1afdce4e8712761dde630142b9e1d16fdf9ed1ff394efe628254d57ba7d",
+      "source_reason": "Identified grant issuer’s competence by c29 and lawful recipient/decree-specific grant and conditions required; actual grant not optional summary. Executive-only cannot bypass grant.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon30_valid_unselected_grant",
+        "worker1_canon30_incompetent_grantor"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon30_incompetent_grantor",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon30_incompetent_grantor' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon30_valid_unselected_grant",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon30_valid_unselected_grant' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:31:p1@reconciled",
+      "issue_id": "worker1-c31p1-proposed-executory-decree",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "940463cc50268daff6bc78e42740c90d43aa906d417e2a55bc3beeb1e8fc13aa",
+      "source_reason": "Prospective competent authorization separated from actual issued/published executive decree. Law-application and urging observance remain alternative purposes.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon31p1_proposal_no_performance_required",
+        "worker1_canon31p1_proposal_outside"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon31p1_proposal_no_performance_required",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon31p1_proposal_no_performance_required' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon31p1_proposal_outside",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon31p1_proposal_outside' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:31:p2@reconciled",
+      "issue_id": "worker1-c31p2-promulgation-duty",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "bf1c75f9395d0801830bd5c71d4fb869f00225aa57a190c5c8cba0e6201e15e2",
+      "source_reason": "Independent duty to observe c8 before publication; actual force route follows same version and corrected c8 timing. Supplemental c8 calendar computation supports cross-canon link.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon31p2_duty_before_publication",
+        "tests/fixtures/comprehensive_semantic_worker_1_legacy_supplemental_005.lean",
+        "review/audit/comprehensive-semantic/worker-1/batch-005-legacy-supplemental-regression.log",
+        "worker1_legacy_c8_universal_date_and_first_instant",
+        "worker1_legacy_c8_particular_date_and_first_instant"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon31p2_duty_before_publication",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon31p2_duty_before_publication' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_particular_date_and_first_instant",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_particular_date_and_first_instant' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_legacy_c8_universal_date_and_first_instant",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_legacy_c8_universal_date_and_first_instant' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    },
+    {
+      "stable_id": "CIC:32:main@reconciled",
+      "issue_id": "worker1-c32-binding-time-and-force",
+      "category": "CATEGORY_3",
+      "current_policy_state": "review_pending",
+      "current_policy_reason": "resolution lacks central verification",
+      "proposal_sha256": "537d92d35b31be6704212a7c9750577b102a97c9ee347c2f9e3a0213ea4e18a3",
+      "source_reason": "Parent law binds same person at query instant and decree remains operative at that instant, preventing historical obsolete obligation from binding.",
+      "resolution_evidence": [
+        "tests/fixtures/comprehensive_semantic_worker_1_batch_001.lean",
+        "worker1_canon32_prior_subject_scope",
+        "worker1_canon32_nonoperative"
+      ],
+      "alternate_english_exact_cache_check": null,
+      "referenced_regression_proofs": [
+        {
+          "name": "worker1_canon32_nonoperative",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon32_nonoperative' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        },
+        {
+          "name": "worker1_canon32_prior_subject_scope",
+          "fixture_name_present": true,
+          "historical_proof_line": "'worker1_canon32_prior_subject_scope' does not depend on any axioms",
+          "axiom_status": "no_axioms"
+        }
+      ],
+      "independent_review_complete": false
+    }
+  ],
+  "status": "preflight_only_no_new_policy_acceptance",
+  "limits": "Historical proof lines and file presence are mechanical checks. They do not establish source correctness, semantic completeness or a legal interpretation. Review each finding independently before accepting it."
+}
