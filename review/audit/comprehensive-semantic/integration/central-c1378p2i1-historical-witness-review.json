@@ -1,0 +1,40 @@
+{
+  "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+  "disposition": "historical_translation_witness_independently_verified_pending_batch_integration",
+  "primary_credit_delta": 0,
+  "source_scope": "1983 comparative English only; does not certify sacramental validity or current applicability.",
+  "latin_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+    "sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+    "page_zero_based": 23,
+    "clip": [306, 583, 556, 627],
+    "raw_sha256": "85757cfc3742b358e1227dea909699648f2ea5094f964a23e25e76ac453d88a2",
+    "item_marker_codepoints": ["U+0031", "U+00B0", "U+0020"],
+    "normalized_clause_sha256_after_marker_removal": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+    "text": "qui ad ordinem sacerdotalem non promotus liturgicam eucharistici Sacrificii actionem attentat;"
+  },
+  "english_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+    "sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+    "page_zero_based": 27,
+    "clip": [326, 529, 540, 574],
+    "raw_sha256": "9ad1a11c591ad51c80561c886304460c31e2f3c2cc74c57cbf3fb23106d2b6ec",
+    "normalized_clause_sha256_after_marker_removal": "861f9810ae819744262918cb15bb929c0321cfa60e2f505287e2f468d3fc6325",
+    "text": "a person who attempts the liturgical action of the Eucharistic sacrifice though not promoted to the sacerdotal order;"
+  },
+  "visual_evidence": [
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p2i1-synopsis-la.png",
+      "sha256": "ea23dfa84ada398c3c373b4d0a0cf1564d4652bcccccb2d142fe024c95b84e70"
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p2i1-synopsis-en.png",
+      "sha256": "0a6c8cc57022c922ebf029e4a0a629d9406910786a46442cf06a9933ae57d7b2"
+    }
+  ],
+  "review_checks": [
+    "Recomputed both source hashes and exact clipped raw extraction hashes from local official PDF bytes.",
+    "Verified the item label is U+0031 U+00B0 U+0020 and excluded only that structural marker for clause comparison.",
+    "Verified the normalized Latin clause against the registered AAS clause hash and visually inspected both official synopsis excerpts."
+  ]
+}
