@@ -1,32 +1,32 @@
 {
-  "updated_at_utc": "2026-12-31T17:49:16.912675+00:00",
+  "updated_at_utc": "2026-12-31T20:24:24.203069+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 2204,
-  "individually_compile_verified_receipts": 2204,
+  "primary_receipts_recorded": 2360,
+  "individually_compile_verified_receipts": 2360,
   "pending_receipts": 0,
-  "remaining": 1566,
+  "remaining": 1410,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 450,
-      "individually_compile_verified": 450,
-      "remaining": 342,
-      "next_id": "CIC:242:p2@archive-be259afe3e25",
+      "recorded": 451,
+      "individually_compile_verified": 451,
+      "remaining": 341,
+      "next_id": "CIC:243:main@archive-be259afe3e25",
       "initial_severities": {
         "MINOR": 11,
         "PASS": 20,
-        "MAJOR": 364,
+        "MAJOR": 365,
         "UNRESOLVED": 24,
         "CRITICAL": 31
       },
       "final_severities": {
-        "PASS": 172,
+        "PASS": 173,
         "UNRESOLVED": 231,
         "MINOR": 47
       },
-      "corrections_reported": 406,
+      "corrections_reported": 407,
       "unresolved": 231,
       "verified_batches": [
         {
@@ -100,29 +100,30 @@
           "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 1.68,
-      "estimated_remaining_hours": 204.1
+      "provisional_rate_per_hour": null,
+      "estimated_remaining_hours": null,
+      "estimate_basis": "No reliable active-work duration has been captured for this worker; baseline wall time includes idle and shared compiler waits."
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 458,
-      "individually_compile_verified": 458,
-      "remaining": 338,
-      "next_id": "CIC:868:p1i2@archive-853b93dd0ad7",
+      "recorded": 461,
+      "individually_compile_verified": 461,
+      "remaining": 335,
+      "next_id": "CIC:868:p3@archive-853b93dd0ad7",
       "initial_severities": {
-        "MAJOR": 354,
+        "MAJOR": 355,
         "MINOR": 13,
         "PASS": 11,
         "UNRESOLVED": 1,
-        "CRITICAL": 79
+        "CRITICAL": 81
       },
       "final_severities": {
-        "PASS": 388,
-        "UNRESOLVED": 70
+        "PASS": 390,
+        "UNRESOLVED": 71
       },
-      "corrections_reported": 446,
-      "unresolved": 70,
+      "corrections_reported": 449,
+      "unresolved": 71,
       "verified_batches": [
         {
           "batch": 1,
@@ -223,30 +224,31 @@
           "provisional_book4_alternate_tests_passed": 3
         }
       ],
-      "provisional_rate_per_hour": 1.71,
-      "estimated_remaining_hours": 198.19
+      "provisional_rate_per_hour": null,
+      "estimated_remaining_hours": null,
+      "estimate_basis": "No reliable active-work duration has been captured for this worker; baseline wall time includes idle and shared compiler waits."
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 400,
-      "individually_compile_verified": 400,
-      "remaining": 362,
-      "next_id": "CIC:1382:p2@CIC:1382:whole:pascite_gregem_dei_2021",
+      "recorded": 402,
+      "individually_compile_verified": 402,
+      "remaining": 360,
+      "next_id": "CIC:1383:main@CIC:1383:whole:pascite_gregem_dei_2021",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 328,
+        "MAJOR": 330,
         "CRITICAL": 17
       },
       "final_severities": {
-        "PASS": 326,
-        "UNRESOLVED": 70,
+        "PASS": 327,
+        "UNRESOLVED": 71,
         "MINOR": 4
       },
-      "corrections_reported": 362,
-      "unresolved": 70,
+      "corrections_reported": 364,
+      "unresolved": 71,
       "verified_batches": [
         1,
         2,
@@ -257,32 +259,34 @@
         7,
         8
       ],
-      "provisional_rate_per_hour": 1.49,
-      "estimated_remaining_hours": 243.04
+      "provisional_rate_per_hour": null,
+      "estimated_remaining_hours": null,
+      "estimate_basis": "No reliable active-work duration has been captured for this worker; baseline wall time includes idle and shared compiler waits."
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 400,
-      "individually_compile_verified": 400,
-      "remaining": 73,
-      "next_id": "CIC:602:main@archive-be259afe3e25",
+      "recorded": 450,
+      "individually_compile_verified": 450,
+      "remaining": 23,
+      "next_id": "CIC:629:main@archive-be259afe3e25",
       "initial_severities": {
-        "PASS": 108,
+        "PASS": 128,
         "MAJOR": 168,
         "MINOR": 4,
-        "UNRESOLVED": 119,
+        "UNRESOLVED": 149,
         "CRITICAL": 1
       },
       "final_severities": {
-        "PASS": 120,
-        "UNRESOLVED": 280
+        "PASS": 140,
+        "UNRESOLVED": 310
       },
       "corrections_reported": 1,
-      "unresolved": 280,
+      "unresolved": 310,
       "verified_batches": [],
-      "provisional_rate_per_hour": 1.49,
-      "estimated_remaining_hours": 49.01
+      "provisional_rate_per_hour": null,
+      "estimated_remaining_hours": null,
+      "estimate_basis": "No reliable active-work duration has been captured for this worker; baseline wall time includes idle and shared compiler waits."
     },
     {
       "worker": 5,
@@ -303,63 +307,65 @@
       "corrections_reported": 0,
       "unresolved": 97,
       "verified_batches": [],
-      "provisional_rate_per_hour": 0.54,
-      "estimated_remaining_hours": 601.47
+      "provisional_rate_per_hour": null,
+      "estimated_remaining_hours": null,
+      "estimate_basis": "No reliable active-work duration has been captured for this worker; baseline wall time includes idle and shared compiler waits."
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 350,
-      "individually_compile_verified": 350,
-      "remaining": 124,
-      "next_id": "CIC:1691:p3@CIC:1691:whole:mitis_iudex_2015",
+      "recorded": 450,
+      "individually_compile_verified": 450,
+      "remaining": 24,
+      "next_id": "CIC:1741:maini1@archive-7eb4bdf06c28",
       "initial_severities": {
         "MAJOR": 85,
-        "PASS": 226,
+        "PASS": 323,
         "CRITICAL": 5,
-        "UNRESOLVED": 34
+        "UNRESOLVED": 37
       },
       "final_severities": {
-        "UNRESOLVED": 124,
-        "PASS": 226
+        "UNRESOLVED": 127,
+        "PASS": 323
       },
       "corrections_reported": 16,
-      "unresolved": 124,
+      "unresolved": 127,
       "verified_batches": [],
-      "provisional_rate_per_hour": 1.3,
-      "estimated_remaining_hours": 95.14
+      "provisional_rate_per_hour": null,
+      "estimated_remaining_hours": null,
+      "estimate_basis": "No reliable active-work duration has been captured for this worker; baseline wall time includes idle and shared compiler waits."
     }
   ],
   "initial_severities": {
     "MINOR": 45,
-    "PASS": 452,
-    "MAJOR": 1384,
-    "UNRESOLVED": 190,
-    "CRITICAL": 133
+    "PASS": 569,
+    "MAJOR": 1388,
+    "UNRESOLVED": 223,
+    "CRITICAL": 135
   },
   "final_severities": {
-    "PASS": 1281,
-    "UNRESOLVED": 872,
+    "PASS": 1402,
+    "UNRESOLVED": 907,
     "MINOR": 51
   },
-  "corrections_reported_by_workers": 1231,
-  "distinct_reported_repair_ids": 1093,
+  "corrections_reported_by_workers": 1237,
+  "distinct_reported_repair_ids": 1098,
   "reported_repair_kind_receipts": {
     "pending_classification": 93,
-    "combined": 681,
-    "substantive_model": 435,
+    "combined": 686,
+    "substantive_model": 436,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 570,
-    "substantive_model": 406,
+    "combined": 574,
+    "substantive_model": 407,
     "source_provenance": 28,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 979,
+  "distinct_reported_substantive_model_repair_ids": 984,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -939,10 +945,10 @@
     }
   ],
   "corrected_receipts_without_repair_id": 16,
-  "unresolved_receipts": 872,
-  "residual_nonpass_receipts": 923,
+  "unresolved_receipts": 907,
+  "residual_nonpass_receipts": 958,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 872,
+    "UNRESOLVED": 907,
     "MINOR": 51
   },
   "integrated_batches": [
@@ -3929,192 +3935,207 @@
       "completion_gates_satisfied": false,
       "downstream_stage_artifacts_pending_final_rebuild": true,
       "independent_390_item_validation_completed": false
+    },
+    {
+      "worker": 3,
+      "worker_commit": "23fbedc7923e6c50c27703d747f6535f8faf90be",
+      "parent": "63dbac2c0ad35f254276294a7a8956c42fbf0d43",
+      "start_inclusive": 300,
+      "end_exclusive": 350,
+      "count": 50,
+      "batch_receipt_ids": [
+        "CIC:1358:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1358:p2@CIC:1358:whole:pascite_gregem_dei_2021",
+        "CIC:1359:main@1983-aas-85cd71a9fcf1",
+        "CIC:1359:main@CIC:1359:whole:pascite_gregem_dei_2021",
+        "CIC:1360:main@1983-aas-85cd71a9fcf1",
+        "CIC:1360:main@CIC:1360:whole:pascite_gregem_dei_2021",
+        "CIC:1361:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1361:p1@CIC:1361:whole:pascite_gregem_dei_2021",
+        "CIC:1361:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1361:p2@CIC:1361:whole:pascite_gregem_dei_2021",
+        "CIC:1361:p3@1983-aas-85cd71a9fcf1",
+        "CIC:1361:p3@CIC:1361:whole:pascite_gregem_dei_2021",
+        "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
+        "CIC:1362:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1362:p1@CIC:1362:whole:pascite_gregem_dei_2021",
+        "CIC:1362:p1i1@1983-aas-85cd71a9fcf1",
+        "CIC:1362:p1i1@CIC:1362:whole:pascite_gregem_dei_2021",
+        "CIC:1362:p1i2@1983-aas-85cd71a9fcf1",
+        "CIC:1362:p1i2@CIC:1362:whole:pascite_gregem_dei_2021",
+        "CIC:1362:p1i3@1983-aas-85cd71a9fcf1",
+        "CIC:1362:p1i3@CIC:1362:whole:pascite_gregem_dei_2021",
+        "CIC:1362:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1362:p2@CIC:1362:whole:pascite_gregem_dei_2021",
+        "CIC:1362:p3@CIC:1362:whole:pascite_gregem_dei_2021",
+        "CIC:1363:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1363:p1@CIC:1363:whole:pascite_gregem_dei_2021",
+        "CIC:1363:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1363:p2@CIC:1363:whole:pascite_gregem_dei_2021",
+        "CIC:1364:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1364:p1@CIC:1364:whole:pascite_gregem_dei_2021",
+        "CIC:1364:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1364:p2@CIC:1364:whole:pascite_gregem_dei_2021",
+        "CIC:1365:main@1983-aas-85cd71a9fcf1",
+        "CIC:1365:main@CIC:1365:whole:pascite_gregem_dei_2021",
+        "CIC:1366:main@1983-aas-85cd71a9fcf1",
+        "CIC:1366:main@CIC:1366:whole:pascite_gregem_dei_2021",
+        "CIC:1367:main@1983-aas-85cd71a9fcf1",
+        "CIC:1367:main@CIC:1367:whole:pascite_gregem_dei_2021",
+        "CIC:1368:main@1983-aas-85cd71a9fcf1",
+        "CIC:1368:main@CIC:1368:whole:pascite_gregem_dei_2021",
+        "CIC:1369:main@1983-aas-85cd71a9fcf1",
+        "CIC:1369:main@CIC:1369:whole:pascite_gregem_dei_2021",
+        "CIC:1370:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1370:p1@CIC:1370:whole:pascite_gregem_dei_2021",
+        "CIC:1370:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1370:p2@CIC:1370:whole:pascite_gregem_dei_2021",
+        "CIC:1370:p3@1983-aas-85cd71a9fcf1",
+        "CIC:1370:p3@CIC:1370:whole:pascite_gregem_dei_2021",
+        "CIC:1371:main@1983-aas-85cd71a9fcf1",
+        "CIC:1371:maini1@1983-aas-85cd71a9fcf1"
+      ],
+      "batch": 7,
+      "triage_commit": "4746a1e",
+      "status": "integrated_and_verified",
+      "code_patch_sha256": "3b9a107bf979744d4c5e69f3d3e9c488f59e48b8296489c69bf46d600e94eb71",
+      "central_review_record": "review/audit/comprehensive-semantic/integration/worker-3-batch-007-independent-policy-review.json",
+      "central_verification": "review/audit/comprehensive-semantic/integration/worker-3-batch-007/main-verification.json",
+      "integration_branch": "integration/worker3-batch008",
+      "central_review_commit": "c26da2a",
+      "central_lake_build_exit": 0,
+      "central_proof_audit_exit": 0,
+      "central_proof_declarations": 22800,
+      "central_proof_theorems": 10076,
+      "central_proof_violations": 0,
+      "central_focused_python_tests": 152,
+      "reviewed_policy_counts": {
+        "CATEGORY_1_accepted_uncertainty": 1,
+        "CATEGORY_2_resolved": 5,
+        "CATEGORY_3_resolved": 2
+      },
+      "historical_supplemental_primary_credit": 0,
+      "open_category_1_uncertainties": [
+        "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021"
+      ],
+      "open_category_2_blockers_in_batch": [],
+      "open_category_3_blockers_in_batch": [],
+      "law_in_force_certified": false,
+      "completion_gates_satisfied": false,
+      "downstream_stage_artifacts_pending_final_rebuild": true,
+      "independent_390_item_validation_completed": false
+    },
+    {
+      "worker": 3,
+      "worker_commit": "2302d403a8f70d97696084879d515c211aa7109f",
+      "parent": "b7185a45aa12655443edbe0b99b7daae859495c1",
+      "start_inclusive": 350,
+      "end_exclusive": 400,
+      "count": 50,
+      "batch_receipt_ids": [
+        "CIC:1371:maini2@1983-aas-85cd71a9fcf1",
+        "CIC:1371:p1@CIC:1371:whole:pascite_gregem_dei_2021",
+        "CIC:1371:p2@CIC:1371:whole:pascite_gregem_dei_2021",
+        "CIC:1371:p3@CIC:1371:whole:pascite_gregem_dei_2021",
+        "CIC:1371:p4@CIC:1371:whole:pascite_gregem_dei_2021",
+        "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
+        "CIC:1371:p6@CIC:1371:whole:pascite_gregem_dei_2021",
+        "CIC:1372:main@1983-aas-85cd71a9fcf1",
+        "CIC:1372:main@CIC:1372:whole:pascite_gregem_dei_2021",
+        "CIC:1372:maini1@CIC:1372:whole:pascite_gregem_dei_2021",
+        "CIC:1372:maini2@CIC:1372:whole:pascite_gregem_dei_2021",
+        "CIC:1373:main@1983-aas-85cd71a9fcf1",
+        "CIC:1373:main@CIC:1373:whole:pascite_gregem_dei_2021",
+        "CIC:1374:main@1983-aas-85cd71a9fcf1",
+        "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+        "CIC:1375:main@1983-aas-85cd71a9fcf1",
+        "CIC:1375:p1@CIC:1375:whole:pascite_gregem_dei_2021",
+        "CIC:1375:p2@CIC:1375:whole:pascite_gregem_dei_2021",
+        "CIC:1376:main@1983-aas-85cd71a9fcf1",
+        "CIC:1376:p1@CIC:1376:whole:pascite_gregem_dei_2021",
+        "CIC:1376:p1i1@CIC:1376:whole:pascite_gregem_dei_2021",
+        "CIC:1376:p1i2@CIC:1376:whole:pascite_gregem_dei_2021",
+        "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+        "CIC:1376:p2i1@CIC:1376:whole:pascite_gregem_dei_2021",
+        "CIC:1376:p2i2@CIC:1376:whole:pascite_gregem_dei_2021",
+        "CIC:1377:main@1983-aas-85cd71a9fcf1",
+        "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+        "CIC:1377:p2@CIC:1377:whole:pascite_gregem_dei_2021",
+        "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+        "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+        "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+        "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+        "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+        "CIC:1379:main@1983-aas-85cd71a9fcf1",
+        "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+        "CIC:1379:p1i1@CIC:1379:whole:pascite_gregem_dei_2021",
+        "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
+        "CIC:1379:p2@CIC:1379:whole:pascite_gregem_dei_2021",
+        "CIC:1379:p3@CIC:1379:whole:pascite_gregem_dei_2021",
+        "CIC:1379:p4@CIC:1379:whole:pascite_gregem_dei_2021",
+        "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
+        "CIC:1380:main@1983-aas-85cd71a9fcf1",
+        "CIC:1380:main@CIC:1380:whole:pascite_gregem_dei_2021",
+        "CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021",
+        "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+        "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+        "CIC:1382:main@1983-aas-85cd71a9fcf1",
+        "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021"
+      ],
+      "batch": 8,
+      "triage_commit": "4746a1e",
+      "status": "integrated_and_verified",
+      "code_patch_sha256": "009535841263345fbcf7386ea38331205186946d2ab291e469cb46e21b90a5ca",
+      "central_review_record": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-independent-policy-review.json",
+      "central_verification": "review/audit/comprehensive-semantic/integration/worker-3-batch-008/main-verification.json",
+      "integration_branch": "integration/worker3-batch008",
+      "central_review_commit": "faef3b5",
+      "central_lake_build_exit": 0,
+      "central_proof_audit_exit": 0,
+      "central_proof_declarations": 22800,
+      "central_proof_theorems": 10076,
+      "central_proof_violations": 0,
+      "central_focused_python_tests": 152,
+      "reviewed_policy_counts": {
+        "CATEGORY_1_accepted_uncertainty": 3,
+        "CATEGORY_2_resolved": 37,
+        "CATEGORY_3_resolved": 0
+      },
+      "historical_supplemental_primary_credit": 0,
+      "open_category_1_uncertainties": [
+        "CIC:1373:main@1983-aas-85cd71a9fcf1",
+        "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+        "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021"
+      ],
+      "open_category_2_blockers_in_batch": [],
+      "open_category_3_blockers_in_batch": [],
+      "law_in_force_certified": false,
+      "completion_gates_satisfied": false,
+      "downstream_stage_artifacts_pending_final_rebuild": true,
+      "independent_390_item_validation_completed": false
     }
   ],
-  "integrated_provisions": 1200,
+  "integrated_provisions": 1300,
   "unresolved_policy_counts": {
-    "integrated_semantically_verified_provisions": 879,
-    "integrated_corrected_reverified_provisions": 821,
+    "integrated_semantically_verified_provisions": 975,
+    "integrated_corrected_reverified_provisions": 917,
     "CATEGORY_3_resolved_issues": 110,
-    "CATEGORY_1_accepted_uncertainty_issues": 22,
-    "CATEGORY_3_review_pending_issues": 88,
+    "CATEGORY_1_accepted_uncertainty_issues": 25,
+    "CATEGORY_3_review_pending_issues": 89,
     "unclassified_residual_provisions": 192,
-    "CATEGORY_2_resolved_issues": 88,
-    "CATEGORY_2_review_pending_issues": 59,
-    "CATEGORY_1_review_pending_issues": 36,
+    "CATEGORY_2_resolved_issues": 125,
+    "CATEGORY_2_review_pending_issues": 33,
+    "CATEGORY_1_review_pending_issues": 34,
     "CATEGORY_2_blocked_source_issues": 6,
-    "CATEGORY_2_open_issues": 11,
-    "CATEGORY_3_blocked_external_issues": 493
+    "CATEGORY_2_open_issues": 2,
+    "CATEGORY_3_blocked_external_issues": 526
   },
   "unresolved_policy_failures": [
     {
       "worker": 5,
-      "stable_id": "CIC:1249:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1232:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1145:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1254:p2@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1152:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1164:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1154:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1205:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1203:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1179:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1171:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1261:p1@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1174:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1217:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1209:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1236:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1274:p2@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1166:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1140:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1160:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1204:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1200:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1248:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1151:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1161:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1174:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1190:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1181:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1196:maini2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1242:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1170:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1144:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1183:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1255:main@archive-3a448a0dce8d",
+      "stable_id": "CIC:1271:main@archive-3a448a0dce8d",
       "reason": "triage has no primary receipt"
     },
     {
@@ -4124,272 +4145,7 @@
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1245:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1261:p2@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1152:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1142:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1214:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1134:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1190:p3@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1148:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1148:p3@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1167:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1237:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1192:p3@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1281:p3@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1279:p1@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1132:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1133:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1274:p5@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1211:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1176:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1276:p2@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1169:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1169:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1247:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1191:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1271:main@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1143:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1253:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1152:p3@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1244:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1257:p1@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1141:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1143:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1196:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1241:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1206:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1222:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1158:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1177:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1276:p1@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1167:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1180:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1254:p1@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1234:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1230:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1217:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1274:p4@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1136:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1207:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1274:p1@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1147:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1235:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1210:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1138:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1186:main@archive-853b93dd0ad7",
+      "stable_id": "CIC:1174:p1@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
@@ -4399,12 +4155,142 @@
     },
     {
       "worker": 5,
+      "stable_id": "CIC:1284:p2i8@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1276:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1133:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1191:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1204:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1283:maini2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1306:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1247:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p2i3@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p2i4@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1307:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1158:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
       "stable_id": "CIC:1202:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1262:main@archive-3a448a0dce8d",
+      "stable_id": "CIC:1207:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1230:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1301:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1263:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1249:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1276:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1174:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1254:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1180:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1283:maini3@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1203:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1257:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1294:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p1@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
@@ -4414,52 +4300,122 @@
     },
     {
       "worker": 5,
+      "stable_id": "CIC:1179:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1192:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1274:p4@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1154:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1236:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1148:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1166:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1254:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1142:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1134:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1301:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1183:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1241:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1169:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1242:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1232:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1293:p1i2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1148:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1177:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
       "stable_id": "CIC:1172:p1@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1196:maini3@archive-853b93dd0ad7",
+      "stable_id": "CIC:1274:p2@archive-3a448a0dce8d",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1153:p1@archive-853b93dd0ad7",
+      "stable_id": "CIC:1279:p2@archive-3a448a0dce8d",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1241:p2@archive-853b93dd0ad7",
+      "stable_id": "CIC:1140:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1188:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1165:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1215:p3@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1264:main@archive-3a448a0dce8d",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1176:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1274:p3@archive-3a448a0dce8d",
+      "stable_id": "CIC:1284:p2i5@archive-3a448a0dce8d",
       "reason": "triage has no primary receipt"
     },
     {
@@ -4474,12 +4430,442 @@
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1263:main@archive-3a448a0dce8d",
+      "stable_id": "CIC:1262:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1293:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1303:p1i1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1286:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1293:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1190:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1132:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1215:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1274:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1283:maini1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1283:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1169:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1244:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1279:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1136:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1235:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1138:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1299:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1144:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1253:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1234:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1217:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1196:maini2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1188:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1160:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1293:p1i1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1261:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p2i7@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1303:p1i2@archive-3a448a0dce8d",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
       "stable_id": "CIC:1149:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1170:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1245:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1196:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1264:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p2i1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1186:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1306:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1217:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1287:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1190:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1164:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1274:p3@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1176:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1255:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1167:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1171:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1147:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1200:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p2i9@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1209:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1294:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1141:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1165:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1287:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1301:p3@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1211:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1161:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1241:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1214:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1261:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1210:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p2i2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1143:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1176:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1304:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1307:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1302:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1205:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1145:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1206:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1302:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1153:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1300:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1143:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1222:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1237:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1281:p3@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1274:p5@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1196:maini3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1284:p2i6@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1167:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1303:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1248:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1151:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1181:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
@@ -6163,6 +6549,30 @@
       "reason": "resolution lacks central verification"
     },
     {
+      "worker": 2,
+      "stable_id": "CIC:868:p3@CIC:868:p3:de_concordia_2016",
+      "issue_id": "W2-c868p3-mixed-parentage-recipient-class",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:868:p3@CIC:868:p3:de_concordia_2016",
+      "issue_id": "W2-c868p3-supplementary-English-recipient",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:868:p3@CIC:868:p3:de_concordia_2016",
+      "issue_id": "W2-c868p3-unscoped-petition-and-access",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
       "worker": 3,
       "stable_id": "CIC:1311:p2@CIC:1311:whole:pascite_gregem_dei_2021",
       "issue_id": "c1311-p2-CATEGORY_3-1",
@@ -6564,323 +6974,11 @@
     },
     {
       "worker": 3,
-      "stable_id": "CIC:1371:p2@CIC:1371:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1371p2-2021-exact-Latin-spacing",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1371p5-2021-Latin-penal-decree-English-scope-omission",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1371:p6@CIC:1371:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1371p6-2021-English-exact-alternate-extraction",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1373-1983-historical-public-or-subject-scope",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1373-1983-comparative-English-historical-witness-registration",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1374:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1374-1983-comparative-English-historical-witness-registration",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1374-2021-moderatur-vs-takes-office-translation-scope",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1375:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1375-1983-comparative-English-historical-witness-registration-and-tense-intensity",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1376-1983-AAS-OCR-profanat-editorial-diacritic",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1376-1983-comparative-English-historical-witness-registration",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1376p2-2021-just-penalty-vs-official-guide-expiatory-scope",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1376p2-2021-Latin-comma-spacing-extraction",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1376p2-2021-English-omission-iusta-poena",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1377-1983-AAS-OCR-alienat-editorial-diacritics",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1377-1983-comparative-English-historical-witness-registration",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1377p1-2021-Latin-hyphen-spacing-extraction",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1377p1-2021-English-omission-active-iusta-poena",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1377:p2@CIC:1377:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1377p2-revised-english-spacing",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1378p1-historical-english-registration",
+      "stable_id": "CIC:1383:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1383-1983-historical-english-registration",
       "category": "CATEGORY_2",
       "state": "open",
-      "reason": "Frozen historical English unavailable; official historical comparative English exact witness identified but central independent source registration pending."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1378p1-revised-english-deprivation-antecedent",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1378p2-historical-english-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Historical frozen English unavailable, exact official historical synopsis available pending central source registration."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1378p2-revised-english-just-penalty-phrase",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1378p2i1-historical-english-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Frozen 1983 English unavailable; exact same clause official comparative historical English available, independent central registration pending."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1378p2i2-historical-english-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Frozen 1983 English unavailable; exact official comparative historical translation identified and awaiting central registration."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1378p3-historical-english-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Frozen historical English unavailable; exact 1983 comparative translation pending central registration."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1379-1983-original-sacramentum-line-wrap",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1379-1983-historical-english-registration-and-residual-scope",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Historical exact comparative English witness awaiting registration; wording In addition to can obscure the Latin residual scope."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1379p1-revised-cleric-automatic-censure-combination",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1379p1i2-2021-latin-spacing",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1379p1i2-2021-english-spacing",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1379:p4@CIC:1379:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1379p4-2021-latin-spacing",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1379p5-2021-latin-spacing",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1379p5-2021-english-spacing",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1380-1983-historical-english-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Historical English mapping missing in frozen inventory despite exact DLT comparison witness."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1381-2021-technical-translation-scope",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1381p1-1983-diacritic-retypeset",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1381p1-1983-historical-english-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Separate DLT historical English witness absent from frozen archive mapping."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1381p2-1983-historical-english-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Frozen archived row lacks exact historical English comparison witness."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
-      "issue_id": "c1382-1983-historical-english-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Frozen archival row has no historical English mapping; exact 1983 comparative column has been verified."
-    },
-    {
-      "worker": 3,
-      "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
-      "issue_id": "c1382p1-2021-abicere-translation-scope",
-      "category": "CATEGORY_2",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
+      "reason": "The exact historical Synopsis right-column English witness is available and verified locally; no linked registered archive translation exists in the worker inventory."
     },
     {
       "worker": 4,
@@ -9179,6 +9277,246 @@
       "reason": "Canon 601 grounds obedience in faith and love while following Christ obedient unto death; it requires submission of will to legitimate superiors acting in God?s place when they command according to proper constitutions. The predicate only says obedience to lawful superiors."
     },
     {
+      "worker": 4,
+      "stable_id": "CIC:603:p1@archive-be259afe3e25",
+      "issue_id": "W4-c603p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 603 ?1 recognizes eremitic or anchoritic life outside institutes: faithful withdraw more closely from the world, live in silence and solitude, pray assiduously and do penance, devoting life to God?s praise and the world?s salvation. The shared predicate instead imports ?2?s vows/authority and omits these spiritual practices and purposes."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:603:p2@archive-be259afe3e25",
+      "issue_id": "W4-c603p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 603 ?2 recognizes a hermit as consecrated when the three counsels are publicly professed by vow or sacred bond in the hands of the diocesan bishop and the hermit observes a proper way of life under his direction. The shared predicate lacks public profession in the bishop?s hands and the proper-life condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:604:p1@archive-be259afe3e25",
+      "issue_id": "W4-c604p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 604 ?1 describes virgins who make a holy purpose to follow Christ more closely, are consecrated by the diocesan bishop according to an approved liturgical rite, mystically espoused to Christ, and dedicated to Church service. The predicate only includes an order, bishop consecration, and Church service."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:607:p1@archive-be259afe3e25",
+      "issue_id": "W4-c607p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 607 ?1 describes religious life as consecration of the whole person, a sign of the future age, and complete self-offering as sacrifice to God, making all existence continuous worship in charity. The shared predicate with ?2 only records institute status, public vows, common life, and proper law."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:607:p2@archive-be259afe3e25",
+      "issue_id": "W4-c607p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 607 ?2 defines a religious institute as a society whose members make public perpetual or temporary vows, renewable after a period, under proper law and live fraternal life in common. The shared predicate omits vow duration/renewal and combines ?1 content with this definition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:609:p1@archive-be259afe3e25",
+      "issue_id": "W4-c609p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 609 ?1 requires religious houses to be erected by competent authority according to constitutions, with prior written consent of the diocesan bishop. The predicate includes competent erection and written consent but omits the constitutions condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:610:p1@archive-be259afe3e25",
+      "issue_id": "W4-c610p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 610 ?1 requires house erection to serve the good of the Church and institute and secure what is needed for members to live religious life properly, according to the institute?s proper ends and spirit. The predicate captures general utility and secured requirements but omits the ends/spirit qualification."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:611:main@archive-be259afe3e25",
+      "issue_id": "W4-c611main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 611 states that diocesan bishop consent to erection carries the rights enumerated in its subitems. The shared predicate only represents operation within diocesan consent and church/ministry permission, omitting the right to live according to institute character and purpose and the specific legal conditions in the remaining rights."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:611:maini1@archive-be259afe3e25",
+      "issue_id": "W4-c611maini1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 611, 1? gives the right to live according to the institute?s character and proper ends. The shared predicate for this canon has no field for this right."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:611:maini2@archive-be259afe3e25",
+      "issue_id": "W4-c611maini2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 611, 2? gives the right to exercise works proper to the institute according to law, preserving conditions attached to the diocesan bishop?s consent. The shared predicate only says works are within consent."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:611:maini3@archive-be259afe3e25",
+      "issue_id": "W4-c611maini3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 611, 3? grants clerical institutes the right to have a church, preserving canon 1215 ?3, and to exercise sacred ministries according to law. The shared predicate only says church and ministry are permitted and does not encode canon 1215 ?3 or the legal limits."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:612:main@archive-be259afe3e25",
+      "issue_id": "W4-c612main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 612 requires diocesan bishop consent to change a religious house?s apostolic works from those for which it was established, except a conversion limited to internal governance and discipline and preserving foundation laws. The predicate has the internal-only exception but omits the foundation-law condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:613:p1@archive-be259afe3e25",
+      "issue_id": "W4-c613p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 613 ?1 makes houses of regular canons and monks sui iuris under their own moderator and regime unless constitutions provide otherwise. The predicate omits the constitutions exception."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:614:main@archive-be259afe3e25",
+      "issue_id": "W4-c614main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 614 requires an associated monastery of nuns to retain its own way of life and regime under constitutions and to define mutual rights and obligations so the association promotes spiritual good. The predicate omits the spiritual-good purpose and does not expressly represent obligations."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:616:p1@archive-be259afe3e25",
+      "issue_id": "W4-c616p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 616 ?1 allows a lawfully erected house to be suppressed by the supreme moderator according to constitutions, after consultation with the diocesan bishop; proper law disposes of goods, preserving founders?/donors? wishes and acquired rights. The model does not state the supreme moderator/constitutions boundary."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:616:p3@archive-be259afe3e25",
+      "issue_id": "W4-c616p3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 616 ?3 assigns suppression of a sui iuris house to the general chapter unless constitutions provide otherwise. The predicate omits the constitutions exception."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:616:p4@archive-be259afe3e25",
+      "issue_id": "W4-c616p4-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 616 ?4 reserves suppression of a sui iuris monastery of nuns to the Apostolic See while requiring the monastery?s goods to be dealt with according to constitutions. The predicate captures suppression but omits the goods rule."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:617:main@archive-be259afe3e25",
+      "issue_id": "W4-c617main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 617 requires superiors to fulfill their office and exercise their power according to universal and proper law. The mapped predicate instead encodes a supreme moderator, general chapter, and institute autonomy, which does not express the source rule."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:618:main@archive-be259afe3e25",
+      "issue_id": "W4-c618main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 618 requires superiors to exercise authority as service received from God through the ministry of the Church, be docile to God?s will, govern members as children of God, promote voluntary obedience with respect for human dignity, hear members and foster their cooperation, while retaining authority to decide and command. The predicate omits multiple relational and authority conditions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:619:main@archive-be259afe3e25",
+      "issue_id": "W4-c619main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 619 requires superiors to build a fraternal community in Christ seeking and loving God first, nourish members frequently with the Word and liturgy, model virtues and observance of laws/traditions, meet personal needs, care for and visit sick members, correct the restless, console the fainthearted, and be patient with all. The predicate omits several duties."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:620:main@archive-be259afe3e25",
+      "issue_id": "W4-c620main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 620 defines major superiors to include those governing the whole institute, a province, an equivalent part, a sui iuris house, and their vicars; it also includes a primate abbot and monastic-congregation superior while limiting them from receiving every power of major superiors. The model omits the latter categories and limitation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:623:main@archive-be259afe3e25",
+      "issue_id": "W4-c623main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 623 requires a suitable time after perpetual or definitive profession, determined by proper law or, for major superiors, by constitutions, for valid appointment or election as superior. The predicate only mentions time after perpetual profession and proper law."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:624:p1@archive-be259afe3e25",
+      "issue_id": "W4-c624p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 624 ?1 requires superiors to be appointed for a definite, suitable term according to institute nature and need, unless constitutions provide otherwise for the supreme moderator and sui iuris-house superiors. The shared predicate omits these constitution exceptions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:626:main@archive-be259afe3e25",
+      "issue_id": "W4-c626main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 626 requires appointments and elections to follow universal and proper law, avoid abuse and favoritism, prioritize God and institute good, select those truly worthy and apt, and avoid direct or indirect canvassing. The predicate captures law and avoidance of abuse/favoritism but omits the selection criteria and canvassing prohibition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:627:p1@archive-be259afe3e25",
+      "issue_id": "W4-c627p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 627 ?1 requires superiors to have their own council according to constitutions and use it in exercising office. The shared predicate combines this with ?2 consultation/consent cases, blurring the separate source rule."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:627:p2@archive-be259afe3e25",
+      "issue_id": "W4-c627p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 627 ?2 requires proper law to determine, beyond universal-law cases, when consent or advice is needed for valid action according to canon 127. The shared predicate does not encode the universal-law baseline or canon 127 validity standard."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:628:p1@archive-be259afe3e25",
+      "issue_id": "W4-c628p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 628 ?1 requires superiors designated under proper law to visit assigned houses and members at stated times according to proper-law norms. The shared predicate says only that the superior visits houses and members."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:628:p2@archive-be259afe3e25",
+      "issue_id": "W4-c628p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 628 ?2 gives diocesan bishops the right and duty to visit, also concerning religious discipline, the specified canon 615 sui iuris monasteries and diocesan-right houses in their territory. The predicate captures the categories but not the religious-discipline scope."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:628:p2i1@archive-be259afe3e25",
+      "issue_id": "W4-c628p2i1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 628 ?2, 1? includes canon 615 sui iuris monasteries among the houses the diocesan bishop visits also regarding religious discipline. The aggregate predicate covers the category but does not express the religious-discipline scope."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:628:p2i2@archive-be259afe3e25",
+      "issue_id": "W4-c628p2i2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 628 ?2, 2? includes each diocesan-right institute house located in the bishop?s own territory among houses he visits also regarding religious discipline. The aggregate predicate covers the category but does not state the religious-discipline scope."
+    },
+    {
       "worker": 5,
       "stable_id": "CIC:639:p1@archive-be259afe3e25",
       "issue_id": "w5-c639p1-aggregate-scope",
@@ -10985,14 +11323,38 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "The formal disposition predicate omits the source?s named decision-maker and decree requirement for threshold rejection."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1716:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1716-P2-CIVIL-GATE-394",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source permits this canonical challenge route only when civil law admits challenge; the mapped predicate returns true for civilJudge when civilChallengeAllowed=false. Preserve the source condition before treating the route as represented."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1717:p3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1717-P3-AUDITOR-SCOPE-397",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source gives the investigator the auditor?s powers and obligations; the current mapped declarations cover evidence collection and later same-matter judicial disqualification, but do not establish the full powers-and-obligations scope."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1728:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1728-P1-CROSS-CANON-421",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The c1728p1 source span does not itself establish the mapped extra-judicial c1342 safeguard route. Keep the provision UNRESOLVED pending independent cross-canon source and mapping review; do not infer the relationship from the theorem name."
     }
   ],
   "unresolved_policy_errors": [],
   "unresolved_policy_review_errors": [],
   "receipt_errors": [
     "worker 5, line 147: invalid severity",
-    "worker 5: checkpoint count 390 differs from receipt count 146"
+    "worker 5: checkpoint count 450 differs from receipt count 146"
   ],
   "full_verification_complete": false,
-  "limits": "Worker receipts are provisional until reviewed, built and integrated. Untriaged and pending Category 1 findings are completion failures. Category 2 and 3 findings require repair and re-verification. Rates include startup and interruptions."
+  "limits": "Worker receipts are provisional until reviewed, built and integrated. Untriaged and pending Category 1 findings are completion failures. Category 2 and 3 findings require repair and re-verification. Per-worker ETA is unavailable without active-work timing; baseline wall time includes idle and shared compiler waits."
 }
