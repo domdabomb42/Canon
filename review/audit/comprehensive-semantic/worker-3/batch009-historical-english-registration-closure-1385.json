@@ -1,0 +1,19 @@
+{
+  "worker": 3,
+  "batch": 9,
+  "primary_credit_delta": 0,
+  "central_commit": "83baac3cd48a404eddbabe66e8f0ec2015b72327",
+  "worker_proposal_commit": "3f74f9d796a3504d185a0f58aa7010c2f7a9773b",
+  "stable_id": "CIC:1385:main@1983-aas-85cd71a9fcf1",
+  "committed_git_blob_sha256": {
+    "review/audit/comprehensive-semantic/integration/worker-3-batch-009-c1385-central-source-registration.json": "26cd4cf0189ebbe20f04a12b0d4589e6686df9d0b4993a9ac687cd9ddecd5ce8",
+    "data/historical_translation_witnesses.json": "4a6d787dff982126b7d5e4feb3f1a2af1e68b59eeaed96feb5d0c9deb08e0698",
+    "review/stage4/book6-coverage.json": "2d8647902c637abe099159bdcba88f6275b2194bd3cf83f52c7281df6f63773c",
+    "review/stage5/progress.json": "82c9097849e5a5fafaf9f5980dd5eb86378c52d1ef062ea601a7879d47c01c6f"
+  },
+  "exact_english_clause_sha256": "5f666ef817d935d419adc17e6e60ed1018a4087c16196eb92f75b0d568f4253c",
+  "unchanged_aas_latin_clause_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
+  "exact_source_positive_passed": true,
+  "exact_shifted_clip_rejected": true,
+  "stage4_and_5_verified": true
+}
