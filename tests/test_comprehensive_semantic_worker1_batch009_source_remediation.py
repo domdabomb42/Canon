@@ -62,7 +62,8 @@ def test_exact_historical_c230p1_source_does_not_increase_frozen_credit(proposal
     assert verification["verified_regression_count"] == 14
     assert len(verification["verified_declarations"]) == 6
     assert verification["primary_credit"] == 0
-    assert verification["coordinator_acceptance_pending"]
+    assert verification["coordinator_acceptance_pending"] is False
+    assert provenance["status"] == "accepted_zero_credit_historical_source_and_model"
     assert row["latin_text"].startswith("Laici")
     assert rows[original["registered_replacement_identity"]]["latin_text"].startswith("Laici")
     assert original["controlling_witness"]["coordinate_variants"][1]["text"].startswith("Viri laici")

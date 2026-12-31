@@ -37,7 +37,9 @@
   },
   "proof_integrity": {
     "artifact": "results/proof_dependencies.json",
-    "artifact_sha256": "432a0fdc2b15e400057753220476d1361eacb6c8e70b64ef6f6e3b309a147fc5",
+    "verified_worktree_bytes_sha256": "432a0fdc2b15e400057753220476d1361eacb6c8e70b64ef6f6e3b309a147fc5",
+    "committed_blob_content_sha256": "4f30385fe1a7682591dcb2301adbb67ed96f57f668e66f60f431552d5f490f55",
+    "committed_at": "0a757622d5a4d7d1db7a1e6d876d3efb7cfb0356",
     "declarations": 22304,
     "theorems": 9978,
     "violations": 0,

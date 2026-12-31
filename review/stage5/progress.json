@@ -30239,7 +30239,7 @@
                 "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
               }
             ],
-            "status": "kernel_verified_historical_supplement_pending_central_acceptance",
+            "status": "accepted_zero_credit_historical_source_and_model",
             "law_in_force_certified": false,
             "historical_official_english_status": "translation_unavailable",
             "supplemental_model_verification": {
@@ -30259,7 +30259,8 @@
               "proof_model_normalized_sha256": "4fc860e82184689c85b803674ae932302544ad62175e84b09d7ee59b6c66c72e",
               "evidence_path": "review/audit/comprehensive-semantic/worker-1/batch-009-c230p1-historical-only-verification.json",
               "evidence_normalized_sha256": "c04c898fac1bccf8eaee664b9ab78b8ef5b096a9dab7a86a5d18d183e8020ae2",
-              "coordinator_acceptance_pending": true
+              "coordinator_acceptance_pending": false,
+              "coordinator_review_evidence": "review/audit/comprehensive-semantic/integration/worker-1-batch-009-c230p1-historical-review.json"
             }
           },
           "source_span": {

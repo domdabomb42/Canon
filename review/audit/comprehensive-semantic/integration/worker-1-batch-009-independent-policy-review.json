@@ -1,0 +1,46 @@
+{
+  "reviewer": "coordinator",
+  "worker": 1,
+  "batch": 9,
+  "primary_receipts": 50,
+  "receipt_ordinals": [401, 450],
+  "primary_commit": "ca7ce8e7bf69380f0f679b0658d80ef95c49a273",
+  "latest_zero_credit_triage_commit": "d1ed74f90d01121356657d2aff35b3521e9d0b37",
+  "source_findings_reviewed": 17,
+  "semantic_and_mathematical_findings_reviewed": 16,
+  "genuine_interpretive_uncertainties_reviewed": 2,
+  "category_2_disposition": "Accept exact source registration, historical supplementation, translation/version separation, and collated 2022 Latin variants. Neither a missing source nor a source-review-pending flag remains for these 50 receipts. Individual applicability and witness precedence are not selected.",
+  "category_2_evidence": [
+    "review/audit/comprehensive-semantic/worker-1/batch-009-postkernel-source-dispositions.json",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c242p1-2022-latin-variant-postreview.json",
+    "review/audit/comprehensive-semantic/integration/worker-1-batch-009-c242-source-variant-review.json",
+    "review/audit/comprehensive-semantic/integration/worker-1-batch-009-c230p1-historical-review.json"
+  ],
+  "category_3_disposition": "Accept the source-relative typed repairs and positive, negative, and boundary regressions. The merged 343-inspection fixture and two supplemental 20-inspection fixtures compiled, and the 22,304-declaration proof audit reported zero violations. These checks do not establish source correctness or an individual legal outcome.",
+  "category_3_evidence": [
+    "review/audit/comprehensive-semantic/integration/worker-1-batch-009-central-lean-verification.json",
+    "review/audit/comprehensive-semantic/integration/worker-1-batch-009-merged-fixture.log",
+    "results/proof_dependencies.json"
+  ],
+  "category_1_reviews": [
+    {
+      "stable_id": "CIC:226:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c226p1-married-cleric-direct-statutory-subject-scope",
+      "decision": "accept_genuine_conditional_uncertainty",
+      "source_evidence": "Exact historical draft and official instruction slices favor the lay-title reading; the promulgated text omits the draft lay qualifier, and cross-canons recognize married clergy. No authentic determination of the specific direct c226 p1 scope was identified.",
+      "model_boundary": "Lay married faithful satisfy both explicit branches. A married cleric differs between branches; neither branch is selected by default. Other family obligations are not negated by the narrow branch.",
+      "remaining_review": "Qualified canonical interpretation and individual applicability; no current-law case conclusion."
+    },
+    {
+      "stable_id": "CIC:226:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c226p2-direct-title-ii-parent-scope",
+      "decision": "accept_genuine_conditional_uncertainty",
+      "source_evidence": "The title and 1997 official instruction support a lay-specific direct route; the unqualified parental sentence, conciliar Latin/English education text, and cross-canons support broader parental recognition. These sources do not settle direct Title II scope.",
+      "model_boundary": "Separate lay-title and parental-text branches retain the parent-child relation and distinguish general parental education from specifically Christian care. They do not infer coercive jurisdiction over non-Catholics.",
+      "remaining_review": "Qualified canonical interpretation and individual applicability; no default branch."
+    }
+  ],
+  "category_1_source_tests": "tests/test_comprehensive_semantic_worker1_batch009_sources.py::test_c226p1_scope_sources_exact_locked_slices and ::test_c226p2_conciliar_parent_education_witnesses; both passed centrally",
+  "source_and_stage5_verification": "All 13 original Category 2 dispositions bound to exact Stage 4/5 row hashes at 0a75762; all 14 postkernel evidence blobs matched their worker commit. The later variant and historical independent review were regenerated into Stage 4 and Stage 5 with 3,770 distinct saved primary identities and zero Stage 5 fully_integrated claims.",
+  "batch_acceptance_limit": "Policy decisions accept documented source/model repair and genuine conditional uncertainty only. The separate integration-ledger entry and consolidated counts must be updated after this review is committed and cross-checked. No present law-in-force status or individual canonical judgment is certified."
+}

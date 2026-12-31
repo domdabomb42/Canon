@@ -12,6 +12,7 @@ FOLDER = Path("review/audit/comprehensive-semantic/worker-1")
 PROPOSAL = FOLDER / "batch-009-source-remediation-proposal.json"
 HISTORICAL_VERIFICATION = FOLDER / "batch-009-c230p1-historical-only-verification.json"
 C242_VARIANT_REVIEW = Path("review/audit/comprehensive-semantic/integration/worker-1-batch-009-c242-source-variant-review.json")
+C230_HISTORICAL_REVIEW = Path("review/audit/comprehensive-semantic/integration/worker-1-batch-009-c230p1-historical-review.json")
 
 
 def digest(value: str | bytes) -> str:
@@ -225,4 +226,20 @@ def attach_book2_source_supplements(root: Path, rows: list[dict]) -> None:
                 "coordinator_acceptance_pending": True,
             },
         })
+        review = json.loads((root / C230_HISTORICAL_REVIEW).read_text(encoding="utf-8"))
+        if (review["reviewer"] != "coordinator"
+                or review["status"] != "accepted_zero_credit_historical_source_and_model"
+                or review["stable_id"] != original["proposed_stable_id"]
+                or review["assignment_generation"] != gate["assignment_generation"]
+                or review["locked_pdf_sha256"] != source["pdf_sha256"]
+                or review["normalized_latin_clause_sha256"] != source["clause_sha256"]
+                or review["official_historical_english"] != "translation_unavailable"
+                or review["verified_declaration_mappings"] != len(mappings)
+                or review["positive_negative_boundary_regressions"] != len(gate["verified_historical_regressions"])
+                or review["primary_credit"] != 0
+                or review["frozen_primary_denominator"] != 3770):
+            raise ValueError("Historical c.230 p1 independent review mismatch")
+        attachment["status"] = review["status"]
+        attachment["supplemental_model_verification"]["coordinator_acceptance_pending"] = False
+        attachment["supplemental_model_verification"]["coordinator_review_evidence"] = C230_HISTORICAL_REVIEW.as_posix()
     by_id[original["archive_identity"]]["historical_source_inventory_candidate"] = attachment
