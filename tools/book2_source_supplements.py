@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 FOLDER = Path("review/audit/comprehensive-semantic/worker-1")
 PROPOSAL = FOLDER / "batch-009-source-remediation-proposal.json"
 HISTORICAL_VERIFICATION = FOLDER / "batch-009-c230p1-historical-only-verification.json"
+C242_VARIANT_REVIEW = Path("review/audit/comprehensive-semantic/integration/worker-1-batch-009-c242-source-variant-review.json")
 
 
 def digest(value: str | bytes) -> str:
@@ -154,12 +155,30 @@ def attach_book2_source_supplements(root: Path, rows: list[dict]) -> None:
         if row["canon"] == 242:
             if row["latin_text"].replace("Ratio ,", "Ratio,").replace("provinciale,", "provinciae,") != aas_latin:
                 raise ValueError("Article 2 later AAS mismatch beyond the collated variants")
-            row["published_latin_variant"] = {
+            variant = {
                 **publication["article_2_source_difference"],
                 "registered_text_sha256": attested["la"]["text_sha256"],
                 "later_aas_witness": article2,
                 "law_in_force_certified": False,
             }
+            review = json.loads((root / C242_VARIANT_REVIEW).read_text(encoding="utf-8"))
+            if (review["reviewer"] != "coordinator" or review["stable_id"] != identifier
+                    or review["status"] != "source_collation_complete_no_precedence_selected"
+                    or review["registered_latin_clause_sha256"] != attested["la"]["text_sha256"]
+                    or review["same_day_bulletin_latin_clause_sha256"] != digest(bulletin["article_2_replacement"])
+                    or review["dated_publication_italian_article_sha256"] != digest(newspaper["article_2_replacement"])
+                    or review["later_aas_pdf_sha256"] != article2["pdf_bytes_sha256"]
+                    or review["later_aas_raw_clause_sha256"] != article2["raw_span_sha256"]
+                    or review["witness_precedence"] != "unselected_pending_qualified_canonical_review_if_needed_for_case"
+                    or review["individual_law_in_force_certified"] is not False):
+                raise ValueError("Article 2 independent source-variant review mismatch")
+            variant.update({
+                "status": review["status"],
+                "source_review_pending": False,
+                "source_review_evidence": C242_VARIANT_REVIEW.as_posix(),
+                "witness_precedence": review["witness_precedence"],
+            })
+            row["published_latin_variant"] = variant
 
     historical = proposal["historical_1983_c230p1"]
     original = json.loads(locked_bytes(root, FOLDER / historical["path"], historical["sha256"]))

@@ -52,6 +52,24 @@ def test_c242_earlier_archive_english_is_not_attributed_to_1983_latin():
     )
 
 
+def test_c242_published_latin_variants_are_collated_without_precedence_selection():
+    rows = {row["stable_id"]: row for row in coverage.build()["provisions"]}
+    stable_id = "CIC:242:p1@CIC:242:p1:competentias_2022"
+    variant = rows[stable_id]["published_latin_variant"]
+    assert variant["status"] == "source_collation_complete_no_precedence_selected"
+    assert variant["source_review_pending"] is False
+    assert variant["registered_text_sha256"] != variant["later_aas_witness"]["raw_span_sha256"]
+    assert variant["witness_precedence"] == (
+        "unselected_pending_qualified_canonical_review_if_needed_for_case"
+    )
+    assert variant["law_in_force_certified"] is False
+    stage5 = coverage.read("review/stage5/progress.json")
+    saved = next(p for v in stage5["records"] for p in v["provisions"]
+                 if p["stable_id"] == stable_id)
+    assert saved["published_latin_variant"] == variant
+    assert saved["fully_integrated"] is False
+
+
 def test_c230_2001_application_maps_separately_from_1992_interpretation():
     rows = {row["stable_id"]: row for row in coverage.build()["provisions"]}
     row = rows["CIC:230:p2@archive-be259afe3e25"]

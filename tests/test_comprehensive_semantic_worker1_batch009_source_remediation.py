@@ -110,7 +110,9 @@ def test_distinct_2022_article2_latin_witnesses_preserved(rows):
     archive = rows["CIC:242:p1@archive-be259afe3e25"]
     registered = rows["CIC:242:p1@CIC:242:p1:competentias_2022"]
     variant = registered["published_latin_variant"]
-    assert variant["source_review_pending"]
+    assert variant["source_review_pending"] is False
+    assert variant["status"] == "source_collation_complete_no_precedence_selected"
+    assert variant["witness_precedence"] == "unselected_pending_qualified_canonical_review_if_needed_for_case"
     assert "published_latin_variant" not in archive
     assert "Ratio ," in registered["latin_text"] and "provinciale," in registered["latin_text"]
     aas = verify_raw_aas_article2(ROOT, variant["later_aas_witness"])

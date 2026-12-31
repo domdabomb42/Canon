@@ -346,6 +346,10 @@ def sync_translation_metadata(provision: dict, row: dict) -> dict:
     """Refresh only translation provenance from the exact Stage 4 identity."""
     updated = dict(provision)
     metadata = translation_metadata(row)
+    # A Stage 4 row may carry translated text without a structured witness.
+    # Retain a previously pinned Stage 5 source span in that case.
+    if metadata["translation_span"] is None and updated.get("translation_span"):
+        metadata.pop("translation_span")
     updated.update(metadata)
     for key in ("translation_semantic_discrepancy", "alternate_english_witness",
                 "alternate_english_span_verified", "alternate_english_witness_status",
@@ -357,7 +361,7 @@ def sync_translation_metadata(provision: dict, row: dict) -> dict:
     issues = set(updated.get("unresolved_applicability", []))
     issues.discard("alternate_english_witness_verification_pending")
     issues.discard("published_latin_variant_review_pending")
-    if row.get("published_latin_variant"):
+    if row.get("published_latin_variant", {}).get("source_review_pending"):
         issues.add("published_latin_variant_review_pending")
     if metadata.get("alternate_english_witness") and not metadata.get("alternate_english_span_verified"):
         issues.add("alternate_english_witness_verification_pending")
@@ -1504,7 +1508,12 @@ def main() -> None:
                         candidates = theorem_by_short.get(name.rsplit(".", 1)[-1], [])
                     if len(candidates) == 1:
                         resolved.append(candidates[0]["name"])
-                provision["stage4_theorems"] = sorted(set(resolved))
+                refreshed = list(dict.fromkeys(resolved))
+                prior = provision.get("stage4_theorems") or []
+                provision["stage4_theorems"] = (
+                    prior if len(prior) == len(refreshed) and set(prior) == set(refreshed)
+                    else refreshed
+                )
                 provision["stage4_formalization_status"] = (
                     "mapping_pending" if status in ("complete", "complete_relative_to_local_witness")
                     and not provision["stage4_theorems"] else status)

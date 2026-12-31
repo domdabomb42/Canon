@@ -469,6 +469,18 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertIsNone(boundary["translation_span"])
         self.assertNotIn("translation_semantic_discrepancy", boundary)
 
+    def test_sync_preserves_prior_source_span_and_clears_reviewed_variant_flag(self):
+        prior = {"translation_span": {"source_url": "https://example.test/locked"},
+                 "unresolved_applicability": ["published_latin_variant_review_pending"],
+                 "fully_integrated": False}
+        row = {"stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+               "published_latin_variant": {"source_review_pending": False,
+                   "witness_precedence": "unselected_pending_qualified_canonical_review_if_needed_for_case"}}
+        synced = sync_translation_metadata(prior, row)
+        self.assertEqual(synced["translation_span"], prior["translation_span"])
+        self.assertNotIn("published_latin_variant_review_pending", synced["unresolved_applicability"])
+        self.assertFalse(synced["fully_integrated"])
+
     def test_official_aas_errata_are_bound_to_exact_provision_sources(self):
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))
         expected = [

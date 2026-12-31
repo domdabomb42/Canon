@@ -1,0 +1,25 @@
+{
+  "reviewer": "coordinator",
+  "stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+  "finding_category": "CATEGORY_2",
+  "status": "source_collation_complete_no_precedence_selected",
+  "registered_latin_clause_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007",
+  "dated_publication_italian_article_sha256": "c342de8d3df2caf5e22f6668bacfecfd1952431e7081532d192292ba1b94427f",
+  "same_day_bulletin_latin_clause_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007",
+  "later_aas_pdf_sha256": "030466eeff14b30dc204f15c621c5cfbda9cc3bbaa168199bc4027d2ab34cc92",
+  "later_aas_raw_clause_sha256": "7a5962aa15a32464ae4b08cacb6a3bcfe29d1656cc98fbc6a57d76eda1a1dff1",
+  "dated_publication": "L'Osservatore Romano QUO-037, 15 February 2022; Italian publication witness collated, not an independent Latin controlling text",
+  "latin_readings": {
+    "registered_and_vatican_bulletin": "Ratio , ... provinciale,",
+    "later_aas": "Ratio, ... provinciae,"
+  },
+  "model_invariance_review": "Both printed Latin readings preserve the conference's programme duty, Holy See confirmation of establishment and adaptation, and accommodation to pastoral needs of regions or provinces. The formal model uses those shared clauses and does not infer a grammatical or juridical priority from the variant.",
+  "witness_precedence": "unselected_pending_qualified_canonical_review_if_needed_for_case",
+  "individual_law_in_force_certified": false,
+  "source_review_conclusion": "The source transcription and publication evidence is complete for this identified variant. Both forms remain attached to the registered version. No text is silently replaced and no individual legal conclusion follows.",
+  "verification": {
+    "source_function": "tools/book2_source_supplements.py:verify_pub_html,verify_raw_aas_article2",
+    "three_exact_witnesses_replayed": true,
+    "focused_python_tests_passed": 10
+  }
+}

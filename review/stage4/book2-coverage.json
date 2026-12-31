@@ -15,7 +15,7 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1188,
+    "stage4_module_theorem_declarations": 1190,
     "distinct_mapped_theorems": 1155
   },
   "source_certification": {
@@ -2488,8 +2488,28 @@
             "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
           }
         ],
-        "status": "requires_separate_assignment_and_1983_direct_model_review",
-        "law_in_force_certified": false
+        "status": "kernel_verified_historical_supplement_pending_central_acceptance",
+        "law_in_force_certified": false,
+        "historical_official_english_status": "translation_unavailable",
+        "supplemental_model_verification": {
+          "scope": "separate_historical_assignment",
+          "primary_credit": 0,
+          "assignment_generation": "six-worker-v2-20261220-supplement-1",
+          "verified_declarations": [
+            "CanonLaw.Stage4.FaithfulRights.LayCandidateMeetsStableMinistryDecree",
+            "CanonLaw.Stage4.FaithfulRights.StableLectorAcolyteByCanon230p1Original1983",
+            "CanonLaw.Stage4.FaithfulRights.QualifiedStableMinistryConferralByCanon230p1Original1983",
+            "CanonLaw.Stage4.FaithfulRights.FinancialEntitlementExcludedByCanon230p1Original1983",
+            "CanonLaw.Stage4.FaithfulRights.original_1983_stable_ministry_conferral_requires_male_lay_candidate",
+            "CanonLaw.Stage4.FaithfulRights.original_1983_conferral_alone_excludes_support_and_remuneration_entitlement"
+          ],
+          "verified_regression_count": 14,
+          "verified_latin_clause_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+          "proof_model_normalized_sha256": "4fc860e82184689c85b803674ae932302544ad62175e84b09d7ee59b6c66c72e",
+          "evidence_path": "review/audit/comprehensive-semantic/worker-1/batch-009-c230p1-historical-only-verification.json",
+          "evidence_normalized_sha256": "c04c898fac1bccf8eaee664b9ab78b8ef5b096a9dab7a86a5d18d183e8020ae2",
+          "coordinator_acceptance_pending": true
+        }
       }
     },
     {
@@ -56687,14 +56707,14 @@
         "law_in_force_certified": false
       },
       "published_latin_variant": {
-        "status": "exact_published_latin_variant_requires_source_review",
+        "status": "source_collation_complete_no_precedence_selected",
         "registered_html_reading": "Ratio , […] provinciale,",
         "named_press_bulletin_latin_reading": "Ratio , […] provinciale,",
         "later_aas_reading": "Ratio, […] provinciae,",
         "verification_basis": "Exact registration and Press Bulletin Latin agree; visually reviewed official AAS later text has provinciae. Italian named publication and exact official English retain region or province. Difference does not alter the confirmation transition or regional/provincial purpose scope.",
-        "source_review_pending": true,
+        "source_review_pending": false,
         "later_aas_render_sha256": "70a662ec00d680d0dadc6a2995b48ee279da482322ed093e18bc84038999cd0f",
-        "witness_precedence": "No automatic replacement of registered variant.",
+        "witness_precedence": "unselected_pending_qualified_canonical_review_if_needed_for_case",
         "later_aas_evidence_file": "supplemental-sources/c242p1-competentias-2022-aas-art2.json",
         "registered_text_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007",
         "later_aas_witness": {
@@ -56716,7 +56736,8 @@
           "prior_instrument_publication_evidence": "c237p2-competentias-2022-aas-publication.json",
           "evidence_limits": "Later official AAS issue corroborates Article 2 only. Instrument's named publisher and stated date evidence are separate. No current legal applicability or amendment survey."
         },
-        "law_in_force_certified": false
+        "law_in_force_certified": false,
+        "source_review_evidence": "review/audit/comprehensive-semantic/integration/worker-1-batch-009-c242-source-variant-review.json"
       }
     },
     {
