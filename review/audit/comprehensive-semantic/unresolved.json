@@ -38253,6 +38253,172 @@
     "completed_utc": "2026-12-31T21:11:45.735990+00:00"
   },
   {
+    "worker": 3,
+    "stable_id": "CIC:1388:p1@1983-aas-85cd71a9fcf1",
+    "canon": 1388,
+    "clause": "p1",
+    "source_witness": {
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "pdf_page_start_zero_based": 270,
+      "pdf_page_end_zero_based": 270,
+      "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+      "ocr_clause_start": 29171,
+      "ocr_clause_end": 29368,
+      "canon_pdf_page_start_zero_based": 270,
+      "canon_pdf_page_end_zero_based": 270,
+      "canon_extracted_text_sha256": "b1d8b782c5a00268c74fe94ce3d6d8dea9fbaec88598091e3eb41aceadc0c8a7",
+      "ocr_clause_fragment_sha256": "54d1d1383ed1a8598ee8ffa5cb314c83e67b801b96145faf92ad6fe70fdb2995",
+      "visual_correction": null,
+      "normalized_clause_sha256": "0d928166cb2f52acfc77071c109d274daa57d7bcf98fe37cb5dffc4e5e9b1af9",
+      "clause_text_sha256": "0d928166cb2f52acfc77071c109d274daa57d7bcf98fe37cb5dffc4e5e9b1af9"
+    },
+    "latin_text": "Confessarius, qui sacramentale sigillum directe violat, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit ; qui vero indirecte tantum, pro delicti gravitate puniatur.",
+    "english_text": null,
+    "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+    "lean_declarations": [
+      "OriginalConfessionalSealOffenseByCanon1388",
+      "OriginalDirectSealViolationByCanon1388p1",
+      "OriginalIndirectSealViolationByCanon1388p1",
+      "OriginalSealPenaltyKindByCanon1388p1",
+      "OriginalSealConsequenceByCanon1388p1",
+      "canon1388p1_1983_direct_seal_violation_has_reserved_excommunication_route",
+      "canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route"
+    ],
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "source_verification": "Locked original AAS p240 idx270 raw [1247,1443) confirms incurrit with source space before semicolon. Cleaner official Dicastery 1983 Latin p26 idx25 and AAS 2010 footnote 28 omit that space without changing the words. Historical official comparative English p30 idx29 carries direct reserved automatic and only-indirect gravity limbs. Reviewed 2019 Penitentiary Note expressly on original c1388 §1 and contextual c983 §1.",
+    "translation_status": "Exact official comparative historical English candidate preserves original scope. Its source is separate from revised c1386 §1 and not yet registered. The historical Latin punctuation difference remains explicit.",
+    "meaning": "Same confessor, confessional episode, penitent and protected information. Direct violation is subject to the specified Apostolic See reserved automatic excommunication under independently reviewed original-law eligibility. A violation only indirectly leads to the separately obligatory gravity-based penalty via imposition. The latter is no automatic censure.",
+    "lean_analysis": "The old historical facts allowed simultaneous direct and indirect flags, lacked specific confidentiality/acquisition context and supplied gravity as an unlinked Boolean. Shared disclosure facts reflect the stable common words but each original remedy/exception/eligibility remains distinct. The gravity-based duty, qualified selection and actual imposition are separated.",
+    "counterexamples": [
+      "A same-act direct finding blocks the only-indirect route, even if inferability is also asserted; mere unknown directness does not prove an indirect violation.",
+      "A presbyter for a different confession, different disclosure, or someone who never disclosed the protected information cannot satisfy the direct route.",
+      "An original mitigating exclusion blocks only the named automatic consequence, and actual candidate gravity for an unrelated penalty cannot satisfy indirect imposition. Selection alone cannot fulfill the duty."
+    ],
+    "correction": "Installed source-linked disclosure predicates and original sanction gates plus same-case proportionality, ferendae candidate, and fulfilled distinction. Reused underlying disclosure facts only, permitted by matching source wording after recorded whitespace difference.",
+    "qualification": "AAS and comparison punctuation byte sources retained. Only explicit source-relative routes are modeled. Factual protected matter, directness, individual imputability and applicable process require qualified review. No actual censure or current-law finding.",
+    "corrected": true,
+    "repair_id": "c1388p1-1983-confession-disclosure-and-original-penalty-conditions",
+    "repair_kind": "combined",
+    "unresolved": "Original historical English remains absent from the integrated source registry. Exact official historical comparison English has been reproduced and proposed.",
+    "specific_reason": "Original historical English remains absent from the integrated source registry. Exact official historical comparison English has been reproduced and proposed.",
+    "supporting_evidence": [
+      {
+        "path": "data/editions/book6_1983_aas.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "printed_page": 240,
+        "page_zero_based": 270,
+        "start": 1247,
+        "end": 1443,
+        "page_text_sha256": "031b64e9a4947b596078be40deea9cdaf501fa9f8924c6dfdeedf2d52bbcca22",
+        "raw_span_sha256": "62fa3250d8774c34562b5c8df6254b26f1d9479f3e07a02f68ec5286acedec87",
+        "normalized_text_sha256": "0d928166cb2f52acfc77071c109d274daa57d7bcf98fe37cb5dffc4e5e9b1af9",
+        "coordinate": "PyMuPDF get_text(sort=False) then normalize_fragment, independent page-level bound"
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1388p1-1983-synopsis-translation-proposal.json",
+        "sha256": "94e63ea032a74c06fc4d94b05b33e56b8ff8c978c29a9def3501ba878838a375",
+        "english_clause_sha256": "5e60f159a2822a0d8a53a9032857aeb4ae9e7ae4f96ac1b769983b720b4fbb3e"
+      }
+    ],
+    "attempted_repairs": [
+      "Replayed the AAS original, exact both comparative clips and the 2010 authoritative footnote. Recorded mechanical semicolon spacing difference without normalizing the frozen original identity."
+    ],
+    "recommended_resolution": "Independently register only original c1388 §1 comparative English, retaining the AAS source, witness hashes and the punctuation caveat.",
+    "cross_source_witnesses": [
+      {
+        "path": "data/raw/instruments/aas_102_2010_july.pdf",
+        "source_url": "https://press.vatican.va/archive/aas/documents/2010/luglio%202010.pdf",
+        "source_sha256": "82b3a618e6544c478323af0c9efdaeaa0dc2c2ff41525a5f1bfca98cacde82c8",
+        "page_zero_based": 54,
+        "printed_page": 423,
+        "start": 2186,
+        "end": 2419,
+        "page_text_sha256": "e4f5fde5f2c6f7ab3bf7f283f293d767993468684e0ee48dcce4a9bcf5a76d1c",
+        "text_sha256": "865e597399336599dfbb922a5e3e120bb5388d7ff43585a54279cafd5b4dc23a",
+        "qualification": "Footnote 28 corroborates the words and normalizes the one semicolon spacing difference; 2010 jurisdiction is separate."
+      },
+      {
+        "path": "data/raw/instruments/apostolic_penitentiary_seal_2019_en.html",
+        "source_sha256": "930fcd27736c375db240578e45f8626125876eb6ca472074676a0f7bcc26366f",
+        "source_url": "https://www.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_trib_appen_pro_20190629_forointerno_en.html",
+        "coordinate": "BeautifulSoup html.parser find_all('p') element get_text(' ', strip=True)",
+        "paragraphs": [
+          {
+            "index": 15,
+            "text_sha256": "c601de6311a8b2e86d6a0799e19fad3ea85c9f3dd3bfca28fd953690d1efeb46"
+          },
+          {
+            "index": 16,
+            "text_sha256": "1df2e1bbadebf051bf733ffea3a4a57be0e27ac873a38b672c5204c547771e55"
+          },
+          {
+            "index": 18,
+            "text_sha256": "7a36fab2f95799d4c285907731c968b06c16bc2a65a234add764676618f205b8"
+          }
+        ],
+        "qualification": "2019 explanation addresses original c1388 §1, not the later legislative numbering. It supports seal protection without actual absolution and the difference between disclosure and use. The note distinguishes permission to speak to the same penitent and release from the seal; it does not create a general waiver."
+      },
+      {
+        "path": "data/editions/book6_1983_aas.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "page_zero_based": 205,
+        "start": 559,
+        "end": 726,
+        "page_text_sha256": "bd643a32b890c759c1be8bd034edf78cec16e1b64732235bf3e5b0561aef9169",
+        "text_sha256": "e5a89c84667671d07cce9f2c512bec25df3daa975aba3bf3a953ba4b1fe07c3d",
+        "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+        "qualification": "Confessor seal includes words or any other manner.",
+        "canon": 983
+      }
+    ],
+    "additional_fixture": {
+      "fixture": "tests/fixtures/book6_versioned_remediation_cases.lean",
+      "exit_code": 0,
+      "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal414-shared-fixture.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.PenalLaw.ConfessionalSealDisclosureFacts",
+      "CanonLaw.Stage4.PenalLaw.OriginalConfessorSealBreachByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.OriginalDirectSealViolationByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.OriginalIndirectSealViolationByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.OriginalSealPenaltyKindByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.OriginalSealPenaltyConditionsByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.OriginalSealConsequenceByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.OriginalIndirectSealPenaltySelectionByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.OriginalIndirectSealPenaltyCandidateByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.OriginalIndirectSealPenaltyFulfilledByCanon1388p1",
+      "CanonLaw.Stage4.PenalLaw.canon1388p1_1983_direct_seal_violation_has_reserved_excommunication_route",
+      "CanonLaw.Stage4.PenalLaw.canon1388p1_1983_indirect_seal_violation_has_gravity_based_penalty_route",
+      "CanonLaw.Stage4.PenalLaw.canon1388p1_1983_same_direct_disclosure_excludes_only_indirect",
+      "CanonLaw.Stage4.PenalLaw.canon1388p1_1983_no_reviewed_proportionality_blocks_selection"
+    ],
+    "test_file": "review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "proof_dependencies": {
+      "mapped_declarations_checked": 14,
+      "unexpected_axioms": [],
+      "observed_axioms": []
+    },
+    "verification_logs": [
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal414-axioms.log",
+        "sha256": "bb92f305cd66a2ce78117908c5471d9eb653cbd384d0a2f6a3757c4044f4536e",
+        "exit_code": 0
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal414-module.log",
+        "sha256": "be6f8c6f4730039bf608ecd5e80b7c0551c68b68ee821bf2a52a80d0fa060cff",
+        "exit_code": 0
+      }
+    ],
+    "post_repair_source_mapping_verification": "Regenerated exact Book VI coverage; stable identity, source witness and mapped exact declaration names checked. Source comparison detailed in receipt.",
+    "compile_status": "passed",
+    "compile_command": "LEAN_PATH=worktree cache; lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "completed_utc": "2026-12-31T21:21:56.989122+00:00"
+  },
+  {
     "worker": 4,
     "stable_id": "CIC:409:p2@archive-be259afe3e25",
     "initial_severity": "MAJOR",
