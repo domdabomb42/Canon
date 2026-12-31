@@ -122,6 +122,10 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 tampered["erratum"]["start"] += 1
                 self.assertFalse(verify_official_erratum(tampered, canon, "main",
                                                          row["latin_text"], row["source_witness"]))
+                tampered_visual = json.loads(json.dumps(erratum))
+                tampered_visual["visual_evidence"][0]["sha256"] = "0" * 64
+                self.assertFalse(verify_official_erratum(tampered_visual, canon, "main",
+                                                         row["latin_text"], row["source_witness"]))
 
     def test_recovered_source_spans_are_distinct_from_independent_review(self):
         rows = self.state["records"]

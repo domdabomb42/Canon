@@ -597,6 +597,16 @@ def verify_official_erratum(record: dict, canon: int, clause: str, latin: str,
     original = record["original_text"]
     erratum = record["erratum"]
     old, new = record["original_reading"], record["corrected_reading"]
+    if record.get("visual_evidence"):
+        proposal_path = record.get("proposal_path")
+        if not proposal_path:
+            return False
+        visual_root = (ROOT / proposal_path).parent
+        for visual in record["visual_evidence"]:
+            visual_path = visual_root / visual.get("path", "")
+            if (not visual_path.is_file() or
+                    hashlib.sha256(visual_path.read_bytes()).hexdigest() != visual.get("sha256")):
+                return False
     exact_erratum_text = " ".join(erratum["text"].split())
     if record.get("erratum_normalization") == "dehyphenate_printed_linebreak_after_exact_raw_span":
         visual_path = ROOT / record.get("erratum_visual_evidence", "")
