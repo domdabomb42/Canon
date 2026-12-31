@@ -1,0 +1,184 @@
+{
+  "worker": 2,
+  "batch": 9,
+  "generation": "six-worker-v2-20261220",
+  "primary_ordinal_range_inclusive": [
+    401,
+    450
+  ],
+  "initial_grades": {
+    "MAJOR": 38,
+    "CRITICAL": 10,
+    "PASS": 1,
+    "MINOR": 1
+  },
+  "final_grades": {
+    "PASS": 49,
+    "UNRESOLVED": 1
+  },
+  "corrected_receipts": 49,
+  "repair_kinds": {
+    "combined": 40,
+    "substantive_model": 9
+  },
+  "distinct_repair_ids": 46,
+  "residual_proposals": [
+    {
+      "worker": 2,
+      "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+      "issues": [
+        {
+          "coordinator_review": "pending",
+          "reason_resolution_unjustified": "The 1983 text and draft do not settle unanimous modifier scope. The later instructions regulate covered nonordained cases and favor requiring designation, but neither explicitly decides the earlier clause modifier in all historical or uncovered cases. Qualified independent decision required.",
+          "competing_interpretations": [
+            "Both: deputatus can qualify both coordinated singular masculine subjects in catechista aliusve ad hoc munus ab Ordinario loci deputatus. Christifideles laici ?23 links c861 ?2 and c230 ?3 to prior faculty and mandate, and the in-forma-specifica 1997 instruction Art11 requires extraordinary-minister designation of covered nonordained faithful outside necessity. 2020 instruction n98(2) confirms exceptional discretionary evaluation by local ordinary.",
+            "Other person only: proximity attaches ad hoc ... deputatus to aliusve, while the official Communicationes p220 record specifically retained catechist from the preceding proposal and added aliusve ad hoc munus ab Ordinario deputatus. On this narrow textual reading a catechist is a named distinct route, subject to any separately applicable later mandate. The grammar and minutes do not resolve a later instrument case or establish historical practice."
+          ],
+          "issue_id": "W2-c861p2-deputatus-modifier-scope",
+          "category": "CATEGORY_1",
+          "status": "open",
+          "specific_reason": "Whether local-ordinary deputation modifies both the catechist and the other person or only the other person in the 1983 statutory witness, apart from a reviewed applicable later instrument.",
+          "supporting_evidence": [
+            "Exact AAS c861p2 witness and EN in c861p2-source-correction-proposal.json",
+            "c861p2-supplementary-authority-evidence.json locked p220 preparatory record, AAS Art11 and approval, EN, Christifideles laici and 2020 n98(2)",
+            "CIC:230:p3@archive-be259afe3e25 leaves lay substitution subject to the prescripts of law and no independent appointment rule for catechists. CCC1256 confirms the distinct emergency route with right intention."
+          ],
+          "attempted_resolutions": [
+            "Collated authoritative statutory and dated supplemental witnesses plus official preparatory discussion. Separated general lay substitution c230p3 from precise c861p2 ministerial scope.",
+            "Modeled both readings and separately applicable Art11 gate, and verified positive and negative catechist-without-deputation boundaries plus Article11 rejection of undeputed covered nonordained person."
+          ]
+        },
+        {
+          "coordinator_review": "pending",
+          "reason_resolution_unjustified": "",
+          "competing_interpretations": [],
+          "issue_id": "W2-c861p2-archive-latin-transcription",
+          "category": "CATEGORY_2",
+          "status": "resolved",
+          "specific_reason": "Archive baptismus and omitted semicolon contrasted with printed baptismum and motus semicolon before separate pastoral care duty.",
+          "supporting_evidence": [
+            "WEB-861-P2 exact AAS p157 slices and raster, pinned Latin and corroborating English in c861p2-source-correction-proposal.json."
+          ],
+          "attempted_resolutions": [
+            "Compared locked raster and normalized exact AAS slice, proposed dedicated controlling witness and regenerated private Book IV source linkage preserving raw archive identity."
+          ],
+          "resolution_evidence": [
+            "Private Book IV coverage source-linked 14 declaration locations and WEB-861-P2 exact controlling span, unchanged stable archive ID. Central registry review pending."
+          ],
+          "reverified": true
+        },
+        {
+          "coordinator_review": "pending",
+          "reason_resolution_unjustified": "No official erratum or definitive original-language reconciliation located. Do not infer which role the example legally covers. Source discrepancy persists as supplemental; primary Article11 first-paragraph deputation and c861p2 statutory source do not depend on it.",
+          "competing_interpretations": [],
+          "issue_id": "W2-c861p2-article11-example-role-source",
+          "category": "CATEGORY_2",
+          "status": "blocked_source",
+          "specific_reason": "1997 AAS 89 p874 example paragraph prints ministri extraordinarii while official English gives ordinary minister. No reviewed erratum found for the difference.",
+          "supporting_evidence": [
+            "c861p2-supplementary-authority-evidence.json exact AAS p874 second paragraph and official English slice, raster c861p2-ecclesiae-de-mysterio-aas-p874.png."
+          ],
+          "attempted_resolutions": [
+            "Compared exact PDF text with visually rendered AAS, official English, access to official alternative publication searched without verified correction. Used only uncontested first-paragraph grounds for conditional supplement."
+          ]
+        },
+        {
+          "coordinator_review": "pending",
+          "reason_resolution_unjustified": "",
+          "competing_interpretations": [],
+          "issue_id": "W2-c861p2-conjunctive-route-and-omitted-care",
+          "category": "CATEGORY_3",
+          "status": "resolved",
+          "specific_reason": "Old conjunction forced deputed and emergency facts together, left actor identity unscoped, and omitted teaching care.",
+          "supporting_evidence": [
+            "Exact Latin/English and comparison in primary receipt."
+          ],
+          "attempted_resolutions": [
+            "Replace with typed alternative routes, actual source permission under scoped premises, independent pastoral instruction care."
+          ],
+          "resolution_evidence": [
+            "Both scoped modules, 20 clause fixtures, and 16 no-axiom proof probes passed. c861-p2-verification-rerun.log and initial module checks retained."
+          ],
+          "reverified": true
+        }
+      ],
+      "assessment_effect": "Primary UNRESOLVED on narrow statutory modifier scope, technical repairs verified. Supplemental evidence divergence recorded without independent scope inference and central source/policy review pending."
+    }
+  ],
+  "controlling_source_proposals": [
+    {
+      "id": "WEB-839-P1",
+      "evidence": "c839p1-source-correction-proposal.json",
+      "sha256": "9aaf0194eee3f5e8b2920ae6fa18e4e2c2913997e9e6210dc6b8308a063af652",
+      "worker_status": "exact_pdf_composite_proposal_verified_separately",
+      "central_registration_or_integration": "see_coordinator_review"
+    },
+    {
+      "id": "WEB-844-P4",
+      "evidence": "c844p4-source-correction-proposal.json",
+      "sha256": "06e60fb9623d7f953ed64ad5a732521c83a46b4e8e0dc79437591249b6275fe9",
+      "worker_status": "verified_in_private_coverage_with_frozen_identity",
+      "central_registration_or_integration": "see_coordinator_review"
+    },
+    {
+      "id": "WEB-844-P5",
+      "evidence": "c844p5-source-correction-proposal.json",
+      "sha256": "c77bd5e832e480ac6a8fc9ac259ed1af45e3d136ae1ac5dde6abc175d0000636",
+      "worker_status": "verified_in_private_coverage_with_frozen_identity",
+      "central_registration_or_integration": "see_coordinator_review"
+    },
+    {
+      "id": "WEB-847-P1",
+      "evidence": "c847p1-source-correction-proposal.json",
+      "sha256": "ae088506e09b850412a1269f6a64ecd1fc9eb8f5c621c54c13124169eaf1e07a",
+      "worker_status": "verified_in_private_coverage_with_frozen_identity",
+      "central_registration_or_integration": "see_coordinator_review"
+    },
+    {
+      "id": "WEB-850-MAIN",
+      "evidence": "c850-source-correction-proposal.json",
+      "sha256": "5721964e55e244a40a8d204a4493ad60e20a58abc0fabf488b59fa636577b756",
+      "worker_status": "verified_in_private_coverage_with_frozen_identity",
+      "central_registration_or_integration": "see_coordinator_review"
+    },
+    {
+      "id": "WEB-861-P2",
+      "evidence": "c861p2-source-correction-proposal.json",
+      "sha256": "07a8872810d4969227d1d5c1fc4d8b14284d2fb3dc30d555b932e43c46800434",
+      "worker_status": "verified_in_private_coverage_with_frozen_identity",
+      "central_registration_or_integration": "see_coordinator_review"
+    },
+    {
+      "id": "WEB-863-MAIN",
+      "evidence": "c863-source-correction-proposal.json",
+      "sha256": "cf4b64be113a483e86a55b75babf1fe47a950682006345da936972c4216a7f91",
+      "worker_status": "verified_in_private_coverage_with_frozen_identity",
+      "central_registration_or_integration": "see_coordinator_review"
+    }
+  ],
+  "separate_authority_and_historical_sources": {
+    "official_errata_evidence": "c825-c835-c839-official-errata-proposals.json",
+    "official_errata_ids": [
+      "AAS-1983-ERRATUM-825-P2",
+      "AAS-1983-ERRATUM-835-P1",
+      "AAS-1983-ERRATUM-835-P4",
+      "AAS-1983-ERRATUM-839-P1"
+    ],
+    "supplementary_evidence": [
+      "c838p1-aas-print-variant.json",
+      "c838p2-executory-decree-2021-proposal.json",
+      "c838p2-original-1983-scope-gap.json",
+      "c838p3-executory-decree-2021-proposal.json",
+      "c838p3-original-1983-scope-gap.json",
+      "c844p1-ecumenical-directory-source-proposal.json",
+      "c844p2-ecumenical-directory-source-proposal.json",
+      "c844p3-ecumenical-directory-source-proposal.json",
+      "c844p4-ecumenical-directory-source-proposal.json",
+      "c846p2-biritualism-source-proposal.json",
+      "c849-supplementary-authority-source-proposal.json",
+      "c861p2-supplementary-authority-evidence.json"
+    ],
+    "scope": "Historical or independently qualified supplementary sources, with no added primary identity or credit."
+  },
+  "coordinator_disposition": "pending"
+}

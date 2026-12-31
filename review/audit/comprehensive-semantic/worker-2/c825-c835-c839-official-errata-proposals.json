@@ -1,0 +1,164 @@
+{
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-825-P2",
+      "canon": 825,
+      "provision": "p2",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p323 / PDF index353",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 179,
+        "page_text_sha256": "e301afad7340380160f04f95a22cb885d9ab8294592fb8dcac80db2e40e1f7cb",
+        "start": 2029,
+        "end": 2239,
+        "clause_text_sha256": "954b56f469c103cb52eda569a004467e3e3d816d09b647501503f34392e0b03c",
+        "text": "Versiones sacrarum Scripturarum convenientibus explicationibus instructas, communi etiam cum fratribus seiunctis opera, parare atque edere possunt christifideles catholici, de licentia Episcoporum conferentiae."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "printed_page": 323,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1759,
+        "end": 1811,
+        "clause_text_sha256": "622880c0362288fc946c8151be114c36326c05a97d5cfac05b4357b7450dc312",
+        "text": " »    825, § 2           ))    catholici de licentia"
+      },
+      "replacements": [
+        {
+          "replacement_from": "catholici, de licentia",
+          "replacement_to": "catholici de licentia"
+        }
+      ],
+      "composed_corrected_text": "Versiones sacrarum Scripturarum convenientibus explicationibus instructas, communi etiam cum fratribus seiunctis opera, parare atque edere possunt christifideles catholici de licentia Episcoporum conferentiae.",
+      "composed_sha256": "26341725e5730ddb7a7ea1f6be7887469bf5420ee02ea2773eff0ff6b12f3dd1",
+      "pinned_archive_text": "Versiones sacrarum Scripturarum convenientibus explicationibus instructas, communi etiam cum fratribus seiunctis opera, parare atque edere possunt christifideles catholici de licentia Episcoporum conferentiae.",
+      "pinned_archive_sha256": "26341725e5730ddb7a7ea1f6be7887469bf5420ee02ea2773eff0ff6b12f3dd1",
+      "archive_matches_composed": true,
+      "review_limit": "Exact published 1983 erratum witness and composed text; historical source evidence only; no separate primary identity or law-in-force claim."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-835-P1",
+      "canon": 835,
+      "provision": "p1",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p323 / PDF index353",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 182,
+        "page_text_sha256": "99cc0884f54b8785f5f24854048c6d3dd25bb6d9368564855012bcd7246a703e",
+        "start": 526,
+        "end": 737,
+        "clause_text_sha256": "255245a424f1c2f6b5856e31629d939e9e3b48aa574d296c293c81d89c35aed2",
+        "text": "Munus sanctificandi exercent imprimis Episcopi, qui sunt magni sacerdotes, mysteriorum Dei praecipui dispensatores, atque totius vitae liturgicae in Ecclesia sibi commissa moderatores, promotores atque custodes."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "printed_page": 323,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1812,
+        "end": 1864,
+        "clause_text_sha256": "6efc8fc1e335fda027841f54cbd440481391b882a4c30268eeea35edb7c6d4a3",
+        "text": " »    835, § 1            ))     dispensatores atque"
+      },
+      "replacements": [
+        {
+          "replacement_from": "dispensatores, atque",
+          "replacement_to": "dispensatores atque"
+        }
+      ],
+      "composed_corrected_text": "Munus sanctificandi exercent imprimis Episcopi, qui sunt magni sacerdotes, mysteriorum Dei praecipui dispensatores atque totius vitae liturgicae in Ecclesia sibi commissa moderatores, promotores atque custodes.",
+      "composed_sha256": "1ee79985d74a6207cc5c49554980a350c6290fcc13ddb6543ec7b627e30d7be0",
+      "pinned_archive_text": "Munus sanctificandi exercent imprimis Episcopi, qui sunt magni sacerdotes, mysteriorum Dei praecipui dispensatores atque totius vitae liturgicae in Ecclesia sibi commissa moderatores, promotores atque custodes.",
+      "pinned_archive_sha256": "1ee79985d74a6207cc5c49554980a350c6290fcc13ddb6543ec7b627e30d7be0",
+      "archive_matches_composed": true,
+      "review_limit": "Exact published 1983 erratum witness and composed text; historical source evidence only; no separate primary identity or law-in-force claim."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-835-P4",
+      "canon": 835,
+      "provision": "p4",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p323 / PDF index353",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 182,
+        "page_text_sha256": "99cc0884f54b8785f5f24854048c6d3dd25bb6d9368564855012bcd7246a703e",
+        "start": 1032,
+        "end": 1341,
+        "clause_text_sha256": "3ba7eb57546c708a9f58277e5c1149b3bacc25c51547d44e1674be955c5ac70c",
+        "text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose in liturgicis celebrationibus, in eucharistica praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "printed_page": 323,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1812,
+        "end": 1984,
+        "clause_text_sha256": "05ab559313deb70c3904dd530506b46d4a75c3e6062bacdf17b7b29f91b2b56c",
+        "text": " »    835, § 1            ))     dispensatores atque\n  ))       § 4        »    actuose liturgicas celebrationes, euchari-\n                               sticam praesertim,"
+      },
+      "replacements": [
+        {
+          "replacement_from": "actuose in liturgicis celebrationibus, in eucharistica praesertim",
+          "replacement_to": "actuose liturgicas celebrationes, eucharisticam praesertim"
+        }
+      ],
+      "composed_corrected_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose liturgicas celebrationes, eucharisticam praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+      "composed_sha256": "d961d71868baa4329c2a5550cdb75a040d212154cad9df88327d8ecb64f152af",
+      "pinned_archive_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose liturgicas celebrationes, eucharisticam praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+      "pinned_archive_sha256": "d961d71868baa4329c2a5550cdb75a040d212154cad9df88327d8ecb64f152af",
+      "archive_matches_composed": true,
+      "review_limit": "Exact published 1983 erratum witness and composed text; historical source evidence only; no separate primary identity or law-in-force claim."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-839-P1",
+      "canon": 839,
+      "provision": "p1",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p323 / PDF index353",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 183,
+        "page_text_sha256": "8e92a2ca6e8dd1f6ef698671e37bab21a1c755aa14c64ea4cb693ebbad483710",
+        "start": 1083,
+        "end": 1392,
+        "clause_text_sha256": "e18487367c12adb6f1c90c2511f716a85b2dac703ff5304ec58ba58fbb514fd9",
+        "text": "Aliis quoque mediis munus sanctificationis peragit Ecclesia, orationibus scilicet, quibus Deum deprecatur ut christifideles sanctificati sint in veritate, paenitentiae necnon caritatis operibus, quae quidem magnopere ad Regnum Christi in animis radicandum et roborandum adiuvant et ad mundi salutem conferunt."
+      },
+      "erratum": {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "printed_page": 323,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1985,
+        "end": 2129,
+        "clause_text_sha256": "f088e295c92b9ae134bf3d3ee4d97f896423bca7f0f408c5891e3f47b3a523b3",
+        "text": " »    839, § 1       »    Ecclesia, sive orationibus, quibus  ... in\n                                   veritate, sive paenitentiae et caritatis"
+      },
+      "replacements": [
+        {
+          "replacement_from": "Ecclesia, orationibus scilicet, quibus",
+          "replacement_to": "Ecclesia, sive orationibus, quibus"
+        },
+        {
+          "replacement_from": "veritate, paenitentiae necnon caritatis",
+          "replacement_to": "veritate, sive paenitentiae et caritatis"
+        }
+      ],
+      "composed_corrected_text": "Aliis quoque mediis munus sanctificationis peragit Ecclesia, sive orationibus, quibus Deum deprecatur ut christifideles sanctificati sint in veritate, sive paenitentiae et caritatis operibus, quae quidem magnopere ad Regnum Christi in animis radicandum et roborandum adiuvant et ad mundi salutem conferunt.",
+      "composed_sha256": "3bdfcfeb2aa6386375a424c47a8bf8128faa87c6dd850bb839067c0c027e7109",
+      "pinned_archive_text": "Aliisve quoque mediis munus sanctificationis peragit Ecclesia, sive orationibus, quibus Deum deprecatur ut christifideles sanctificati sint in veritate, sive paenitentiae et caritatis operibus, quae quidem magnopere ad Regnum Christi in animis radicandum et roborandum adiuvant et ad mundi salutem conferunt.",
+      "pinned_archive_sha256": "79c64f2abc97a30e2285646fe9cc879b51a555ccf4ff1a4adaee7e837343993d",
+      "archive_matches_composed": false,
+      "review_limit": "Exact published 1983 erratum witness and composed text; historical source evidence only; no separate primary identity or law-in-force claim."
+    }
+  ]
+}

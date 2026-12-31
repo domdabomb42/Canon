@@ -1,0 +1,80 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/SacramentalFoundations.olean CanonLaw/Stage4/SacramentalFoundations.lean
+
+exit=0
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BookIVSubstantive.olean CanonLaw/Stage4/BookIVSubstantive.lean
+CanonLaw/Stage4/BookIVSubstantive.lean:100:5: warning: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:523:5: warning: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:973:5: warning: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:974:5: warning: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:3196:5: warning: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4397:5: warning: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4445:5: warning: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5354:5: warning: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5355:5: warning: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10337:32: error: Expected type must not contain free variables
+  ¬{ person := approvedRitual846p1.person, liturgicalBook := approvedRitual846p1.liturgicalBook,
+          actualSacramentalCelebration := approvedRitual846p1.actualSacramentalCelebration,
+          governingBook := fun book => book = true, approvedByCompetentAuthority := fun book => book = true,
+          observedFaithfully := fun book => book = true, addsOnOwnAuthority := fun x book => book = false,
+          omitsOnOwnAuthority := approvedRitual846p1.omitsOnOwnAuthority,
+          changesOnOwnAuthority := approvedRitual846p1.changesOnOwnAuthority,
+          properRiteObserved := approvedRitual846p1.properRiteObserved }.addsOnOwnAuthority
+      x✝ true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+
+exit=1

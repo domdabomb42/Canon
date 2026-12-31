@@ -6,6 +6,7 @@ import CanonLaw.Stage4.SecularInstitutesAndSocieties
 import CanonLaw.Stage4.TeachingAuthority
 import CanonLaw.Stage4.EducationAndPublication
 import CanonLaw.Stage4.SacramentalFoundations
+import CanonLaw.Stage4.BookIVSubstantive
 
 open CanonLaw.Stage4.ReligiousFormationAndProfession
 
@@ -9045,3 +9046,3744 @@ example (a : LiturgicalAuthorityByCanon838) (missing : ¬ a.apostolicSeeHasAutho
 open CanonLaw.Stage4.SacramentalFoundations in
 example (a : LiturgicalAuthorityByCanon838) (missing : ¬ a.diocesanBishopHasAuthorityForLiturgicalModerationAsProvidedByLaw) :
     ¬ LiturgicalModerationByCanon838p1 a := fun rule => missing rule.2.2
+
+-- c838 p1 archival witness: same allocation wording as amended witness, separate review.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAuthorityByCanon838) (rule : LiturgicalModerationByCanon838p1 a) :
+    a.liturgicalModerationDependsSolelyOnChurchAuthority ∧ a.apostolicSeeHasAuthorityForLiturgicalModeration ∧
+      a.diocesanBishopHasAuthorityForLiturgicalModerationAsProvidedByLaw :=
+  canon838p1_archive_allocates_liturgical_moderation_authority a rule
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAuthorityByCanon838) (notExclusive : ¬ a.liturgicalModerationDependsSolelyOnChurchAuthority) :
+    ¬ LiturgicalModerationByCanon838p1 a := fun rule => notExclusive rule.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : LiturgicalAuthorityByCanon838) (scope : ¬ a.diocesanBishopHasAuthorityForLiturgicalModerationAsProvidedByLaw) :
+    ¬ LiturgicalModerationByCanon838p1 a := fun rule => scope rule.2.2
+
+-- c838 p2 revised 2017: distinct See competence for conference-approved adaptations.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : UniversalLiturgicalAuthority2017Case) (rule : UniversalLiturgicalAuthorityByCanon838p2_2017 a)
+    (n : a.adaptation) (approved : a.adaptationApprovedByEpiscopalConferenceAccordingToLaw n) :
+    a.recognitioOfAdaptationBelongsToApostolicSee n := rule.2.2.1 n approved
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : UniversalLiturgicalAuthority2017Case) (n : a.adaptation)
+    (approved : a.adaptationApprovedByEpiscopalConferenceAccordingToLaw n)
+    (noAuthority : ¬ a.recognitioOfAdaptationBelongsToApostolicSee n) :
+    ¬ UniversalLiturgicalAuthorityByCanon838p2_2017 a := fun rule => noAuthority (rule.2.2.1 n approved)
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : UniversalLiturgicalAuthority2017Case)
+    (order : a.apostolicSeeHasCompetenceToOrderSacredLiturgyOfUniversalChurch)
+    (books : a.apostolicSeeHasCompetenceToPublishLiturgicalBooks)
+    (vigilance : a.apostolicSeeChargedWithVigilanceForFaithfulObservanceOfLiturgicalRegulationsEverywhere)
+    (noneApproved : ∀ n, ¬ a.adaptationApprovedByEpiscopalConferenceAccordingToLaw n) :
+    UniversalLiturgicalAuthorityByCanon838p2_2017 a :=
+  ⟨order, books, fun n approved => False.elim (noneApproved n approved), vigilance⟩
+
+-- c838 p2 supplemental 2021 general executory decree nn.41-43.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : RecognitioCaseByPostquamSummusPontifex2021)
+    (rule : SupplementaryRecognitioByPostquamSummusPontifex2021 a)
+    (scope : a.decree2021Applies ∧ a.adaptationNotProvidedForInTypicalLiturgicalBooks)
+    (_notGranted : ¬ a.actualRecognitioByApostolicSee) :
+    a.adaptationRequiresRecognitioAfterConferenceApproval := (rule scope).1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : RecognitioCaseByPostquamSummusPontifex2021)
+    (scope : a.decree2021Applies ∧ a.adaptationNotProvidedForInTypicalLiturgicalBooks)
+    (granted : a.actualRecognitioByApostolicSee) (noPriorApproval : ¬ a.conferenceLawfullyApprovedAdaptationBeforeRecognitio) :
+    ¬ SupplementaryRecognitioByPostquamSummusPontifex2021 a :=
+  fun rule => noPriorApproval ((rule scope).2 granted).1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : RecognitioCaseByPostquamSummusPontifex2021)
+    (typical : ¬ a.adaptationNotProvidedForInTypicalLiturgicalBooks) :
+    SupplementaryRecognitioByPostquamSummusPontifex2021 a := fun scope => False.elim (typical scope.2)
+
+-- c838 p2 pinned consolidated archive, identical 2017 wording, distinct witness.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : UniversalLiturgicalAuthority2017Case) (rule : UniversalLiturgicalAuthorityByCanon838p2 a)
+    (adaptation : a.adaptation) (approved : a.adaptationApprovedByEpiscopalConferenceAccordingToLaw adaptation) :
+    a.recognitioOfAdaptationBelongsToApostolicSee adaptation :=
+  canon838p2_archive_see_competence_for_lawfully_approved_adaptation a rule adaptation approved
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : UniversalLiturgicalAuthority2017Case)
+    (missing : ¬ a.apostolicSeeChargedWithVigilanceForFaithfulObservanceOfLiturgicalRegulationsEverywhere) :
+    ¬ UniversalLiturgicalAuthorityByCanon838p2 a := fun rule => missing rule.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : UniversalLiturgicalAuthority2017Case) (rule : UniversalLiturgicalAuthorityByCanon838p2 a) :
+    UniversalLiturgicalAuthorityByCanon838p2_2017 a := rule
+
+-- c838 p3 MP2017: conference competence, faithful preparation and actual publication gate.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConferenceLiturgicalAuthority2017Case) (rule : ConferenceLiturgicalAuthorityByCanon838p3_2017 a)
+    (published : a.conferenceActuallyPublishesLiturgicalBook) :
+    a.apostolicSeeConfirmationOfThisBookObtainedBeforePublication := (rule.2.2.2.2 published).2.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConferenceLiturgicalAuthority2017Case) (approved : a.conferenceActuallyApprovesVersion)
+    (notFaithful : ¬ a.versionFaithfullyPreparedInVernacular) : ¬ ConferenceLiturgicalAuthorityByCanon838p3_2017 a :=
+  fun rule => notFaithful (rule.2.2.2.1 approved).1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConferenceLiturgicalAuthority2017Case) (published : a.conferenceActuallyPublishesLiturgicalBook)
+    (noConfirmation : ¬ a.apostolicSeeConfirmationOfThisBookObtainedBeforePublication) :
+    ¬ ConferenceLiturgicalAuthorityByCanon838p3_2017 a := fun rule => noConfirmation (rule.2.2.2.2 published).2.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConferenceLiturgicalAuthority2017Case)
+    (prepare : a.conferenceResponsibleToPrepareFaithfulVernacularVersionsWithinDefinedLimits)
+    (approve : a.conferenceCompetentToApproveSuchVersions)
+    (publish : a.conferenceCompetentToPublishLiturgicalBooksForOwnRegions)
+    (notApproved : ¬ a.conferenceActuallyApprovesVersion) (notPublished : ¬ a.conferenceActuallyPublishesLiturgicalBook) :
+    ConferenceLiturgicalAuthorityByCanon838p3_2017 a :=
+  ⟨prepare, approve, publish, fun h => False.elim (notApproved h), fun h => False.elim (notPublished h)⟩
+
+-- Supplemental 2021 nn8,45-47: confirmation, not recognition of unprovided adaptations.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConfirmatioCaseByPostquamSummusPontifex2021)
+    (rule : SupplementaryConfirmatioByPostquamSummusPontifex2021 a)
+    (scope : a.decree2021Applies ∧ a.translationOfLiturgicalOrBiblicalTexts)
+    (granted : a.actualConfirmatioByApostolicSee) (formula : a.translationOfSacramentalFormula) :
+    a.supremePontiffApprovalOfTranslatedFormulaBeforeConfirmatio :=
+  canon838p3_2021_confirmation_of_sacramental_formula_requires_prior_papal_approval a rule ⟨scope.1, Or.inl scope.2⟩ granted formula
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConfirmatioCaseByPostquamSummusPontifex2021)
+    (scope : a.decree2021Applies ∧ a.adaptationAlreadyProvidedForInTypicalLiturgicalBooks)
+    (published : a.liturgicalBookActuallyPublished) (noConfirm : ¬ a.confirmationOfThisBookObtainedBeforePublication) :
+    ¬ SupplementaryConfirmatioByPostquamSummusPontifex2021 a :=
+  fun rule => noConfirm ((rule ⟨scope.1, Or.inr scope.2⟩).1 published)
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConfirmatioCaseByPostquamSummusPontifex2021)
+    (rule : SupplementaryConfirmatioByPostquamSummusPontifex2021 a)
+    (scope : a.decree2021Applies ∧ a.translationOfLiturgicalOrBiblicalTexts)
+    (granted : a.actualConfirmatioByApostolicSee) (lectionary : a.lectionary) :
+    a.lectionaryPericopesAndApparatusCorrespondToTypicalRomanRiteOrdering :=
+  ((rule ⟨scope.1, Or.inl scope.2⟩).2 granted).2.2.2.2.2.1 lectionary
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConferenceLiturgicalAuthority2017Case) (published : a.conferenceActuallyPublishesLiturgicalBook)
+    (notFaithful : ¬ a.versionFaithfullyPreparedInVernacular) : ¬ ConferenceLiturgicalAuthorityByCanon838p3_2017 a :=
+  fun rule => notFaithful (rule.2.2.2.2 published).2.1
+
+-- c838 p3 archive is consolidated 2017 wording, not the original 1983.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConferenceLiturgicalAuthority2017Case) (rule : ConferenceLiturgicalAuthorityByCanon838p3 a)
+    (published : a.conferenceActuallyPublishesLiturgicalBook) :
+    a.apostolicSeeConfirmationOfThisBookObtainedBeforePublication :=
+  (canon838p3_archive_conference_publication_needs_prior_confirmation a rule published).2.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConferenceLiturgicalAuthority2017Case) (published : a.conferenceActuallyPublishesLiturgicalBook)
+    (outOfRegion : ¬ a.publishedForRegionWithinConferenceResponsibility) :
+    ¬ ConferenceLiturgicalAuthorityByCanon838p3 a := fun rule => outOfRegion (rule.2.2.2.2 published).2.2.2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : ConferenceLiturgicalAuthority2017Case) (rule : ConferenceLiturgicalAuthorityByCanon838p3 a) :
+    ConferenceLiturgicalAuthorityByCanon838p3_2017 a := rule
+
+-- c838 p4 2017: power and every actual competent norm binds persons within entrusted Church.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : DiocesanLiturgicalAuthorityCase) (rule : DiocesanLiturgicalAuthorityByCanon838p4 a)
+    (scope : a.diocesanBishop ∧ a.churchEntrustedToThisBishop)
+    (n : a.norm) (liturgical : a.normConcernsLiturgy n) (competent : a.normWithinBishopsLegalCompetence n)
+    (issued : a.bishopActuallyIssuedNormForEntrustedChurch n) (p : a.person)
+    (subject : a.personSubjectToNormInEntrustedChurch p) : a.personBoundByNorm p n :=
+  (rule scope).2 n liturgical competent issued p subject
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : DiocesanLiturgicalAuthorityCase) (scope : a.diocesanBishop ∧ a.churchEntrustedToThisBishop)
+    (noPower : ¬ a.bishopHasAuthorityToIssueLiturgicalNormsWithinCompetence) :
+    ¬ DiocesanLiturgicalAuthorityByCanon838p4 a := fun rule => noPower (rule scope).1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : DiocesanLiturgicalAuthorityCase) (power : a.bishopHasAuthorityToIssueLiturgicalNormsWithinCompetence)
+    (noneInCompetence : ∀ n, ¬ a.normWithinBishopsLegalCompetence n) :
+    DiocesanLiturgicalAuthorityByCanon838p4 a :=
+  fun _ => ⟨power, fun n _ competent => False.elim (noneInCompetence n competent)⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : DiocesanLiturgicalAuthorityCase) (notOwnChurch : ¬ a.churchEntrustedToThisBishop) :
+    DiocesanLiturgicalAuthorityByCanon838p4 a := fun scope => False.elim (notOwnChurch scope.2)
+
+-- c838 p4 archive: same statutory allocation, independent source comparison.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : DiocesanLiturgicalAuthorityCase) (rule : DiocesanLiturgicalAuthorityByCanon838p4 a)
+    (scope : a.diocesanBishop ∧ a.churchEntrustedToThisBishop)
+    (n : a.norm) (liturgical : a.normConcernsLiturgy n) (competent : a.normWithinBishopsLegalCompetence n)
+    (issued : a.bishopActuallyIssuedNormForEntrustedChurch n) (p : a.person)
+    (subject : a.personSubjectToNormInEntrustedChurch p) : a.personBoundByNorm p n :=
+  canon838p4_archive_bishop_issues_binding_norms_within_competence a rule scope n liturgical competent issued p subject
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : DiocesanLiturgicalAuthorityCase) (rule : DiocesanLiturgicalAuthorityByCanon838p4 a)
+    (scope : a.diocesanBishop ∧ a.churchEntrustedToThisBishop)
+    (_noneIssued : ∀ n, ¬ a.bishopActuallyIssuedNormForEntrustedChurch n) :
+    a.bishopHasAuthorityToIssueLiturgicalNormsWithinCompetence := (rule scope).1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : DiocesanLiturgicalAuthorityCase) (scope : a.diocesanBishop ∧ a.churchEntrustedToThisBishop)
+    (n : a.norm) (liturgical : a.normConcernsLiturgy n) (competent : a.normWithinBishopsLegalCompetence n)
+    (issued : a.bishopActuallyIssuedNormForEntrustedChurch n) (p : a.person)
+    (subject : a.personSubjectToNormInEntrustedChurch p) (notBound : ¬ a.personBoundByNorm p n) :
+    ¬ DiocesanLiturgicalAuthorityByCanon838p4 a :=
+  fun rule => notBound (canon838p4_archive_bishop_issues_binding_norms_within_competence a rule scope n liturgical competent issued p subject)
+
+-- c839 p1: prayer's petition and distinct penance/charity benefits.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : OtherSanctifyingMeansByCanon839)
+    (prayer : m.churchSanctifiesByPrayersPetitioningGodForFaithfulToBeSanctifiedInTruth)
+    (penance : m.churchSanctifiesByWorksOfPenance) (charity : m.churchSanctifiesByWorksOfCharity)
+    (root : m.worksOfPenanceAndCharityGreatlyHelpRootKingdomOfChristInSouls)
+    (strengthen : m.worksOfPenanceAndCharityGreatlyHelpStrengthenKingdomOfChristInSouls)
+    (salvation : m.worksOfPenanceAndCharityContributeToSalvationOfWorld) :
+    OtherSanctifyingMeansByCanon839p1 m := ⟨prayer, penance, charity, root, strengthen, salvation⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : OtherSanctifyingMeansByCanon839)
+    (missing : ¬ m.churchSanctifiesByPrayersPetitioningGodForFaithfulToBeSanctifiedInTruth) :
+    ¬ OtherSanctifyingMeansByCanon839p1 m := fun h => missing h.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : OtherSanctifyingMeansByCanon839)
+    (missing : ¬ m.worksOfPenanceAndCharityGreatlyHelpStrengthenKingdomOfChristInSouls) :
+    ¬ OtherSanctifyingMeansByCanon839p1 m := fun h => missing h.2.2.2.2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : OtherSanctifyingMeansByCanon839) (rule : OtherSanctifyingMeansByCanon839p1 m)
+    (d : DevotionalNormOversightCase) (_noDevotionalOversight : ¬ DevotionalNormOversightByCanon839p2 d) :
+    m.churchSanctifiesByWorksOfCharity := rule.2.2.1
+
+-- c839 p2: the duty covers prayer and pious or sacred exercises separately.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : DevotionalNormOversightCase) (h : DevotionalNormOversightByCanon839p2 m)
+    (ordinary : m.ordinary) (d : m.devotion)
+    (oversight : m.localOrdinaryHasOversightOf ordinary d)
+    (prayer : m.isPrayerOfChristianPeople d) :
+    m.chargedToEnsureFullConformityWithChurchNorms ordinary d :=
+  h ordinary d oversight (Or.inl prayer)
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : DevotionalNormOversightCase) (h : DevotionalNormOversightByCanon839p2 m)
+    (ordinary : m.ordinary) (d : m.devotion)
+    (oversight : m.localOrdinaryHasOversightOf ordinary d)
+    (pious : m.isPiousExerciseOfChristianPeople d) :
+    m.chargedToEnsureFullConformityWithChurchNorms ordinary d :=
+  h ordinary d oversight (Or.inr (Or.inl pious))
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (m : DevotionalNormOversightCase) (ordinary : m.ordinary) (d : m.devotion)
+    (oversight : m.localOrdinaryHasOversightOf ordinary d)
+    (sacred : m.isSacredExerciseOfChristianPeople d)
+    (missing : ¬ m.chargedToEnsureFullConformityWithChurchNorms ordinary d) :
+    ¬ DevotionalNormOversightByCanon839p2 m :=
+  fun h => missing (h ordinary d oversight (Or.inr (Or.inr sacred)))
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let d : DevotionalNormOversightCase :=
+    { ordinary := Unit, devotion := Bool,
+      localOrdinaryHasOversightOf := fun _ a => a = true,
+      isPrayerOfChristianPeople := fun _ => True,
+      isPiousExerciseOfChristianPeople := fun _ => False,
+      isSacredExerciseOfChristianPeople := fun _ => False,
+      chargedToEnsureFullConformityWithChurchNorms := fun _ a => a = true,
+      actuallyFullyConformsToChurchNorms := fun _ => False }
+  DevotionalNormOversightByCanon839p2 d ∧
+    ¬ d.actuallyFullyConformsToChurchNorms true ∧
+    ¬ d.chargedToEnsureFullConformityWithChurchNorms () false := by
+  simp only
+  exact ⟨fun _ _ withinScope _ => withinScope, id, Bool.noConfusion⟩
+
+-- c840: descriptive source claims and individual celebration duties.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (s : NewCovenantSacramentByCanon840) (h : SacramentalCelebrationByCanon840 s)
+    (celebration : s.celebration) (participant : s.participant)
+    (minister : s.sacredMinisterInCelebration celebration participant) :
+    s.owesGreatestVeneration celebration participant ∧ s.owesDueDiligence celebration participant :=
+  (canon840_sacraments_express_faith_and_build_communion_with_due_care
+    s h celebration participant (Or.inl minister)).2.2.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (s : NewCovenantSacramentByCanon840) (h : SacramentalCelebrationByCanon840 s)
+    (celebration : s.celebration) (participant : s.participant)
+    (faithful : s.otherChristianFaithfulInCelebration celebration participant) :
+    s.contributeGreatlyToManifestEcclesialCommunion ∧
+    s.owesGreatestVeneration celebration participant ∧ s.owesDueDiligence celebration participant :=
+  (canon840_sacraments_express_faith_and_build_communion_with_due_care
+    s h celebration participant (Or.inr faithful)).2.2.2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (s : NewCovenantSacramentByCanon840)
+    (missing : ¬ s.actionsOfChristAndChurch) : ¬ SacramentalCelebrationByCanon840 s :=
+  fun h => missing h.2.2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let s : NewCovenantSacramentByCanon840 :=
+    { institutedByChristTheLord := True, entrustedToChurch := True,
+      actionsOfChristAndChurch := True, areSignsAndMeans := True,
+      expressFaith := True, strengthenFaith := True, renderWorshipToGod := True,
+      effectHumanSanctification := True, contributeGreatlyToEstablishEcclesialCommunion := True,
+      contributeGreatlyToStrengthenEcclesialCommunion := True,
+      contributeGreatlyToManifestEcclesialCommunion := True,
+      celebration := Unit, participant := Bool,
+      sacredMinisterInCelebration := fun _ p => p = true,
+      otherChristianFaithfulInCelebration := fun _ p => p = false,
+      owesGreatestVeneration := fun _ _ => True,
+      owesDueDiligence := fun _ _ => True,
+      actuallyUsesGreatestVeneration := fun _ _ => False,
+      actuallyUsesDueDiligence := fun _ _ => False }
+    SacramentalCelebrationByCanon840 s ∧
+    ¬ s.actuallyUsesGreatestVeneration () true ∧
+    ¬ s.actuallyUsesDueDiligence () false := by
+  simp [SacramentalCelebrationByCanon840]
+
+-- c841: the same supreme authority can rule over liceity/order; a lower
+-- competent authority cannot thereby approve or define validity requirements.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (n : SacramentalNormAuthorityByCanon841) (h : SacramentalNormAllocation n)
+    (a : n.authority) (supreme : n.isSupremeEcclesiasticalAuthority a) :
+    n.mayApproveValidityRequirements a ∧ n.mayDefineValidityRequirements a ∧
+    n.mayDetermineRules a .celebrationOrder :=
+  ⟨(h.2.2.1 a).1.mpr supreme, (h.2.2.1 a).2.1.mpr supreme,
+    (h.2.2.2 a .celebrationOrder (by decide)).mpr (Or.inl supreme)⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (n : SacramentalNormAuthorityByCanon841) (h : SacramentalNormAllocation n)
+    (a : n.authority) (competent : n.competentUnderCanon838p3p4 a .licitReception)
+    (notSupreme : ¬ n.isSupremeEcclesiasticalAuthority a) :
+    n.mayDetermineRules a .licitReception ∧
+    ¬ n.mayApproveValidityRequirements a ∧ ¬ n.mayDefineValidityRequirements a :=
+  ⟨(h.2.2.2 a .licitReception (by decide)).mpr (Or.inr competent),
+    fun ha => notSupreme ((h.2.2.1 a).1.mp ha),
+    fun ha => notSupreme ((h.2.2.1 a).2.1.mp ha)⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (n : SacramentalNormAuthorityByCanon841) (h : SacramentalNormAllocation n)
+    (a : n.authority) (notSupreme : ¬ n.isSupremeEcclesiasticalAuthority a)
+    (notCompetent : ¬ n.competentUnderCanon838p3p4 a .celebrationOrder) :
+    ¬ n.mayDetermineRules a .celebrationOrder := by
+  intro actual
+  exact ((h.2.2.2 a .celebrationOrder (by decide)).mp actual).elim notSupreme notCompetent
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : authorityForSacramentalNormDomain .celebrationOrder = .competentEcclesiasticalAuthority := rfl
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (n : SacramentalNormAuthorityByCanon841) (h : SacramentalNormAllocation n)
+    (a : n.authority) (notSupreme : ¬ n.isSupremeEcclesiasticalAuthority a) :
+    ¬ n.mayDetermineRules a .validityRequirements :=
+  fun ha => notSupreme ((h.2.2.1 a).2.2.mp ha)
+
+-- c842 p1: only valid admission to a sacrament other than baptism
+-- is subject to the necessary prior baptism condition.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : OtherSacramentAdmissionCase) (rule : OtherSacramentAdmission a)
+    (other : a.sacrament ≠ .baptism) (admitted : a.validlyAdmitted) :
+    a.baptismReceivedBeforeAdmission := rule other admitted
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : OtherSacramentAdmissionCase) (rule : OtherSacramentAdmission a)
+    (other : a.sacrament ≠ .baptism) (missing : ¬ a.baptismReceivedBeforeAdmission) :
+    ¬ a.validlyAdmitted := canon842p1_unbaptized_person_cannot_be_admitted_under_this_rule a rule other missing
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let a : OtherSacramentAdmissionCase :=
+    { sacrament := .eucharist, baptismReceivedBeforeAdmission := False,
+      admissionAttempted := True, validlyAdmitted := False }
+  OtherSacramentAdmission a ∧ a.admissionAttempted := by
+  simp [OtherSacramentAdmission]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let a : OtherSacramentAdmissionCase :=
+    { sacrament := .baptism, baptismReceivedBeforeAdmission := False,
+      admissionAttempted := True, validlyAdmitted := True }
+  OtherSacramentAdmission a := by simp [OtherSacramentAdmission]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let a : OtherSacramentAdmissionCase :=
+    { sacrament := .orders, baptismReceivedBeforeAdmission := True,
+      admissionAttempted := True, validlyAdmitted := False }
+  OtherSacramentAdmission a ∧ ¬ a.validlyAdmitted := by simp [OtherSacramentAdmission]
+
+-- c842 p2: all three sacraments are individually necessary, and their
+-- interrelation is a source assertion independent of a person's completion.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : SacramentalAccessByCanon842) (rule : InitiationSacramentsByCanon842p2 a)
+    (full : FullInitiation a) :
+    a.baptismReceived ∧ a.confirmationReceived ∧ a.mostHolyEucharistReceived := rule.2 full
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : SacramentalAccessByCanon842) (rule : InitiationSacramentsByCanon842p2 a)
+    (missing : ¬ a.confirmationReceived) : ¬ FullInitiation a := fun h => missing (rule.2 h).2.1
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : SacramentalAccessByCanon842) (rule : InitiationSacramentsByCanon842p2 a)
+    (missing : ¬ a.mostHolyEucharistReceived) : ¬ FullInitiation a := fun h => missing (rule.2 h).2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let a : SacramentalAccessByCanon842 :=
+    { baptismConfirmationAndMostHolyEucharistInterrelated := True,
+      baptismReceived := True, confirmationReceived := True,
+      mostHolyEucharistReceived := True, fullChristianInitiation := False }
+  InitiationSacramentsByCanon842p2 a ∧ ¬ FullInitiation a := by
+  simp [InitiationSacramentsByCanon842p2, FullInitiation]
+
+-- c843 p1: the canon imposes a charge of non-denial on the sacred
+-- minister for a qualified request, independently of factual administration.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (r : SacramentalRequestByCanon843) (rule : MustAdministerRequestedSacrament r)
+    (minister : r.sacredMinisterToWhomRequestMade) (petition : r.opportunePetition)
+    (disposed : r.recipientProperlyDisposed) (permitted : r.recipientNotProhibitedByLaw) :
+    r.sacredMinisterOwesNonDenial := rule ⟨minister, petition, disposed, permitted⟩
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (r : SacramentalRequestByCanon843)
+    (minister : r.sacredMinisterToWhomRequestMade) (petition : r.opportunePetition)
+    (disposed : r.recipientProperlyDisposed) (permitted : r.recipientNotProhibitedByLaw)
+    (missing : ¬ r.sacredMinisterOwesNonDenial) : ¬ MustAdministerRequestedSacrament r :=
+  fun h => missing (h ⟨minister, petition, disposed, permitted⟩)
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let r : SacramentalRequestByCanon843 :=
+    { sacredMinisterToWhomRequestMade := True, opportunePetition := True,
+      recipientProperlyDisposed := True, recipientNotProhibitedByLaw := True,
+      sacredMinisterOwesNonDenial := True, ministerAdministers := False }
+  MustAdministerRequestedSacrament r ∧ ¬ r.ministerAdministers := by
+  simp [MustAdministerRequestedSacrament]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let r : SacramentalRequestByCanon843 :=
+    { sacredMinisterToWhomRequestMade := False, opportunePetition := True,
+      recipientProperlyDisposed := True, recipientNotProhibitedByLaw := True,
+      sacredMinisterOwesNonDenial := False, ministerAdministers := False }
+  MustAdministerRequestedSacrament r ∧ ¬ r.sacredMinisterOwesNonDenial := by
+  simp [MustAdministerRequestedSacrament]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : MustAdministerRequestedSacrament nonqualifiedRequestByCanon843 ∧
+    ¬ nonqualifiedRequestByCanon843.sacredMinisterOwesNonDenial :=
+  canon843p1_prohibition_blocks_the_mandatory_request_route
+
+-- c843 p2: care for evangelization, catechesis, and attention to norms
+-- applies to each pastor or other faithful under their respective function.
+open CanonLaw.Stage4.SacramentalFoundations in
+example (r : SacramentalPreparationCaseByCanon843) (rule : SacramentalPreparationDuty r)
+    (a : r.actor) (q : r.request) (pastor : r.pastorOfSouls a)
+    (office : r.careWithinRespectiveEcclesiasticalFunction a q) (seeks : r.seeksSacrament q) :
+    r.owesCareForProperEvangelization a q ∧ r.owesCareForCatecheticalPreparation a q ∧
+      r.owesAttentionToNormsIssuedByCompetentAuthority a q :=
+  rule a q (Or.inl pastor) office seeks
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (r : SacramentalPreparationCaseByCanon843) (rule : SacramentalPreparationDuty r)
+    (a : r.actor) (q : r.request) (faithful : r.otherChristianFaithful a)
+    (office : r.careWithinRespectiveEcclesiasticalFunction a q) (seeks : r.seeksSacrament q) :
+    r.owesCareForProperEvangelization a q ∧ r.owesCareForCatecheticalPreparation a q ∧
+      r.owesAttentionToNormsIssuedByCompetentAuthority a q :=
+  rule a q (Or.inr faithful) office seeks
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (r : SacramentalPreparationCaseByCanon843)
+    (a : r.actor) (q : r.request) (pastor : r.pastorOfSouls a)
+    (office : r.careWithinRespectiveEcclesiasticalFunction a q) (seeks : r.seeksSacrament q)
+    (missing : ¬ r.owesAttentionToNormsIssuedByCompetentAuthority a q) :
+    ¬ SacramentalPreparationDuty r := fun h => missing (h a q (Or.inl pastor) office seeks).2.2
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let r : SacramentalPreparationCaseByCanon843 :=
+    { actor := Bool, request := Unit,
+      pastorOfSouls := fun a => a = true, otherChristianFaithful := fun a => a = false,
+      careWithinRespectiveEcclesiasticalFunction := fun a _ => a = true,
+      seeksSacrament := fun _ => True,
+      owesCareForProperEvangelization := fun a _ => a = true,
+      owesCareForCatecheticalPreparation := fun a _ => a = true,
+      owesAttentionToNormsIssuedByCompetentAuthority := fun a _ => a = true,
+      actuallyPreparedByEvangelizationAndCatechesis := fun _ => False }
+  SacramentalPreparationDuty r ∧ ¬ r.actuallyPreparedByEvangelizationAndCatechesis () ∧
+    ¬ r.owesCareForProperEvangelization false () := by
+  simp [SacramentalPreparationDuty]
+
+-- c844 p1: fixed minister/recipient/church and sacrament identity.
+open CanonLaw.Stage4.SacramentalFoundations in
+private def sharingCase844p1 : SacramentalAccessByCanon844 where
+  person := Bool
+  church := Bool
+  minister := true
+  recipient := false
+  ministerChurch := true
+  recipientChurch := false
+  sacrament := .eucharist
+  isCatholicMinister := fun p => p = true
+  isCatholicFaithful := fun p => p = false
+  isNonCatholicChurchMinister := fun _ _ => False
+  isMemberOfChurch := fun p c => p = c
+  sacramentValidInChurch := fun _ _ => False
+  ministerAdministersLicitly := True
+  recipientReceivesLicitly := True
+  physicallyImpossibleToApproachCatholicMinister := False
+  morallyImpossibleToApproachCatholicMinister := False
+  necessityRequiresReception := False
+  trueSpiritualAdvantageSuggestsReception := False
+  recipientMayReceiveUnderCanon844p2 := False
+  ministerMayAdministerUnderCanon844p3 := False
+  ministerMayAdministerUnderCanon844p4 := False
+  dangerOfErrorAvoided := False
+  dangerOfIndifferentismAvoided := False
+  isEasternChurchWithoutFullCommunion := fun _ => False
+  recipientSeeksOnOwnAccord := False
+  recipientProperlyDisposed := False
+  apostolicSeeJudgesChurchEquivalentInSacramentalCondition := fun _ => False
+  isOtherChristianWithoutFullCommunionWithCatholicChurch := fun _ => False
+  dangerOfDeath := False
+  graveNecessityJudgedByBishopOrConference := False
+  cannotApproachOwnCommunityMinister := False
+  recipientManifestsCatholicSacramentalFaith := False
+  qualifiedSubstituteBaptismMinisterUnderCanon861p2 := False
+  lawfulRecipientRouteUnderBaptismCanons864To869 := False
+  mixedMarriageSpecificNormsAuthorizeThisCase := False
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1 sharingCase844p1 := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.catholicFaithfulRecipient]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+private def sharingReception844p1 : SacramentalAccessByCanon844 :=
+  { sharingCase844p1 with
+    isCatholicMinister := fun _ => False,
+    isNonCatholicChurchMinister := fun p c => p = true ∧ c = true,
+    sacramentValidInChurch := fun c s => c = true ∧ s = .eucharist,
+    physicallyImpossibleToApproachCatholicMinister := True, necessityRequiresReception := True,
+    dangerOfErrorAvoided := True, dangerOfIndifferentismAvoided := True }
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1 sharingReception844p1 := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingReception844p1, sharingCase844p1,
+    Canon844p2Exception, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient, SacramentalAccessByCanon844.nonCatholicMinister,
+    SacramentalAccessByCanon844.nonCatholicMinisterSacramentValid,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+-- Validity in a different Church cannot support the actual non-Catholic minister route.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ CatholicOnlySacramentalLiceityByCanon844p1
+    { sharingReception844p1 with
+      sacramentValidInChurch := fun c s => c = false ∧ s = .eucharist } := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingReception844p1, sharingCase844p1,
+    Canon844p2Exception, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient, SacramentalAccessByCanon844.nonCatholicMinister,
+    SacramentalAccessByCanon844.nonCatholicMinisterSacramentValid,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    PreservedBaptismMinisterRouteByCanon844p1, PreservedMixedMarriageRouteByCanon844p1]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+private def sharingEastern844p1 : SacramentalAccessByCanon844 :=
+  { sharingCase844p1 with
+    isCatholicFaithful := fun _ => False,
+    recipientSeeksOnOwnAccord := True, recipientProperlyDisposed := True,
+    isEasternChurchWithoutFullCommunion := fun c => c = false }
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1 sharingEastern844p1 := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingEastern844p1, sharingCase844p1,
+    Canon844p3Exception, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    SacramentalAccessByCanon844.easternChurchWithoutFullCommunion,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1
+    { sharingEastern844p1 with
+      isEasternChurchWithoutFullCommunion := fun _ => False,
+      apostolicSeeJudgesChurchEquivalentInSacramentalCondition := fun c => c = false } := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingEastern844p1, sharingCase844p1,
+    Canon844p3Exception, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    SacramentalAccessByCanon844.easternChurchWithoutFullCommunion,
+    SacramentalAccessByCanon844.apostolicSeeJudgesOtherChurchEquivalent,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+private def sharingOtherChristian844p1 : SacramentalAccessByCanon844 :=
+  { sharingCase844p1 with
+    isCatholicFaithful := fun _ => False,
+    isOtherChristianWithoutFullCommunionWithCatholicChurch := fun p => p = false, dangerOfDeath := True,
+    cannotApproachOwnCommunityMinister := True, recipientSeeksOnOwnAccord := True,
+    recipientManifestsCatholicSacramentalFaith := True, recipientProperlyDisposed := True }
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1 sharingOtherChristian844p1 := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingOtherChristian844p1, sharingCase844p1,
+    Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ CatholicOnlySacramentalLiceityByCanon844p1
+    { sharingOtherChristian844p1 with
+      sacrament := .confirmation } := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingOtherChristian844p1, sharingCase844p1,
+    Canon844p3Exception, Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    PreservedBaptismRecipientRouteByCanon844p1, PreservedMixedMarriageRouteByCanon844p1]
+
+-- c861 p2 preservation for the actual baptism minister exception.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1
+    { sharingCase844p1 with
+      sacrament := .baptism, isCatholicMinister := fun _ => False,
+      qualifiedSubstituteBaptismMinisterUnderCanon861p2 := True } := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    PreservedBaptismMinisterRouteByCanon844p1]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ CatholicOnlySacramentalLiceityByCanon844p1
+    { sharingCase844p1 with
+      sacrament := .orders, isCatholicMinister := fun _ => False,
+      qualifiedSubstituteBaptismMinisterUnderCanon861p2 := True } := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    Canon844p2Exception, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    PreservedBaptismMinisterRouteByCanon844p1, PreservedMixedMarriageRouteByCanon844p1]
+
+-- Specific baptism recipient law and mixed-marriage scope are not
+-- permissions to bypass the separate sacramental-sharing norms.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1
+    { sharingCase844p1 with
+      sacrament := .baptism, isCatholicFaithful := fun _ => False,
+      lawfulRecipientRouteUnderBaptismCanons864To869 := True } := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    PreservedBaptismRecipientRouteByCanon844p1]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1
+    { sharingCase844p1 with
+      sacrament := .matrimony, isCatholicFaithful := fun _ => False,
+      mixedMarriageSpecificNormsAuthorizeThisCase := True } := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    PreservedMixedMarriageRouteByCanon844p1]
+
+-- Neither party is Catholic: no assertion about their own communion
+-- is supplied by c844 p1 alone.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : CatholicOnlySacramentalLiceityByCanon844p1
+    { sharingCase844p1 with
+      isCatholicMinister := fun _ => False, isCatholicFaithful := fun _ => False } := by
+  simp [CatholicOnlySacramentalLiceityByCanon844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.catholicFaithfulRecipient]
+
+-- c844 p2: the qualified reception route confers source-relative permission.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let a : SacramentalAccessByCanon844 :=
+    { sharingReception844p1 with
+      recipientMayReceiveUnderCanon844p2 := True
+      recipientReceivesLicitly := False }
+  Canon844p2Exception a ∧ NonCatholicMinisterReceptionByCanon844p2 a ∧ ¬ a.recipientReceivesLicitly := by
+  simp [Canon844p2Exception, NonCatholicMinisterReceptionByCanon844p2, sharingReception844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.nonCatholicMinister, SacramentalAccessByCanon844.nonCatholicMinisterSacramentValid,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : Canon844p2Exception
+    { sharingReception844p1 with
+      physicallyImpossibleToApproachCatholicMinister := False
+      morallyImpossibleToApproachCatholicMinister := True
+      necessityRequiresReception := False
+      trueSpiritualAdvantageSuggestsReception := True } := by
+  simp [Canon844p2Exception, sharingReception844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.nonCatholicMinister, SacramentalAccessByCanon844.nonCatholicMinisterSacramentValid,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : SacramentalAccessByCanon844) (rule : NonCatholicMinisterReceptionByCanon844p2 a)
+    (qualified : Canon844p2Exception a) : a.recipientMayReceiveUnderCanon844p2 := rule qualified
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ Canon844p2Exception { sharingReception844p1 with dangerOfErrorAvoided := False } := by
+  simp [Canon844p2Exception]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ Canon844p2Exception { sharingReception844p1 with dangerOfIndifferentismAvoided := False } := by
+  simp [Canon844p2Exception]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ Canon844p2Exception
+    { sharingReception844p1 with
+      physicallyImpossibleToApproachCatholicMinister := False
+      morallyImpossibleToApproachCatholicMinister := False } := by
+  simp [Canon844p2Exception]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ Canon844p2Exception
+    { sharingReception844p1 with
+      necessityRequiresReception := False
+      trueSpiritualAdvantageSuggestsReception := False } := by
+  simp [Canon844p2Exception]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ Canon844p2Exception
+    { sharingReception844p1 with
+      sacrament := .confirmation
+      sacramentValidInChurch := fun _ _ => True } := by
+  simp [Canon844p2Exception, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ Canon844p2Exception { sharingReception844p1 with isCatholicFaithful := fun _ => False } := by
+  simp [Canon844p2Exception, SacramentalAccessByCanon844.catholicFaithfulRecipient]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ NonCatholicMinisterReceptionByCanon844p2 sharingReception844p1 := by
+  simp [Canon844p2Exception, NonCatholicMinisterReceptionByCanon844p2, sharingReception844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicFaithfulRecipient, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.nonCatholicMinister, SacramentalAccessByCanon844.nonCatholicMinisterSacramentValid,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+-- Supplementary 1993 Directory n124 discipline duties and n132 request condition.
+open CanonLaw.Stage4.SacramentalFoundations in
+private def directoryEastern844p2 : EcumenicalDirectory1993ReceptionCase where
+  sharing := { sharingReception844p1 with
+    isEasternChurchWithoutFullCommunion := fun c => c = true }
+  directoryApplies := True
+  legitimatelyDesiresCommunionWithEasternChristians := True
+  easternChurchRestrictsSacramentalCommunionToItsOwnMembers := True
+  owesCareToAvoidScandalAndSuspicionThroughNeglectOfEasternUsage := True
+  owesRespectForEasternDisciplineAsFarAsPossible := True
+  owesAbstentionFromRestrictedCommunion := True
+  requestInCircumstancesUnderDirectory130And131 := True
+  lawfullyRequestsThisSacramentUnderDirectory132 := True
+  actualMinisterKnownValidlyOrdainedAccordingToCatholicTeaching := False
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : EasternDisciplineByEcumenicalDirectory1993n124 directoryEastern844p2 := by
+  simp [EasternDisciplineByEcumenicalDirectory1993n124, directoryEastern844p2,
+    sharingReception844p1, sharingCase844p1, SacramentalAccessByCanon844.catholicFaithfulRecipient]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ EasternDisciplineByEcumenicalDirectory1993n124
+    { directoryEastern844p2 with owesAbstentionFromRestrictedCommunion := False } := by
+  simp [EasternDisciplineByEcumenicalDirectory1993n124, directoryEastern844p2,
+    sharingReception844p1, sharingCase844p1, SacramentalAccessByCanon844.catholicFaithfulRecipient]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : EasternDisciplineByEcumenicalDirectory1993n124
+    { directoryEastern844p2 with
+      easternChurchRestrictsSacramentalCommunionToItsOwnMembers := False
+      owesAbstentionFromRestrictedCommunion := False } := by
+  simp [EasternDisciplineByEcumenicalDirectory1993n124, directoryEastern844p2,
+    sharingReception844p1, sharingCase844p1, SacramentalAccessByCanon844.catholicFaithfulRecipient]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : let c : EcumenicalDirectory1993ReceptionCase :=
+    { directoryEastern844p2 with
+      sharing := { directoryEastern844p2.sharing with sacramentValidInChurch := fun _ _ => False }
+      actualMinisterKnownValidlyOrdainedAccordingToCatholicTeaching := True }
+  RequestConditionByEcumenicalDirectory1993n132 c ∧ ¬ Canon844p2Exception c.sharing := by
+  simp [RequestConditionByEcumenicalDirectory1993n132, Canon844p2Exception,
+    directoryEastern844p2, sharingReception844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.nonCatholicMinisterSacramentValid]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : ¬ RequestConditionByEcumenicalDirectory1993n132
+    { directoryEastern844p2 with
+      sharing := { directoryEastern844p2.sharing with sacramentValidInChurch := fun _ _ => False } } := by
+  simp [RequestConditionByEcumenicalDirectory1993n132, directoryEastern844p2,
+    sharingReception844p1, sharingCase844p1, SacramentalAccessByCanon844.catholicFaithfulRecipient,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.nonCatholicMinisterSacramentValid]
+
+-- c844 p3: exact Catholic minister, sacrament, recipient Church and personal request/disposition.
+open CanonLaw.Stage4.SacramentalFoundations in
+private def sharingAdministration844p3 : SacramentalAccessByCanon844 :=
+  { sharingEastern844p1 with
+    ministerMayAdministerUnderCanon844p3 := True
+    ministerAdministersLicitly := False }
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : Canon844p3Exception sharingAdministration844p3 ∧
+    EasternChurchCatholicMinisterByCanon844p3 sharingAdministration844p3 ∧
+    Not sharingAdministration844p3.ministerAdministersLicitly := by
+  simp [Canon844p3Exception, EasternChurchCatholicMinisterByCanon844p3,
+    sharingAdministration844p3, sharingEastern844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.easternChurchWithoutFullCommunion,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : EasternChurchCatholicMinisterByCanon844p3
+    { sharingAdministration844p3 with
+      isEasternChurchWithoutFullCommunion := fun _ => False
+      apostolicSeeJudgesChurchEquivalentInSacramentalCondition := fun c => c = false } := by
+  simp [EasternChurchCatholicMinisterByCanon844p3, Canon844p3Exception, sharingAdministration844p3,
+    sharingEastern844p1, sharingCase844p1, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.easternChurchWithoutFullCommunion,
+    SacramentalAccessByCanon844.apostolicSeeJudgesOtherChurchEquivalent]
+
+-- A judgment about a different Church cannot establish the alternative for this member.
+open CanonLaw.Stage4.SacramentalFoundations in
+example : Not (EasternChurchCatholicMinisterByCanon844p3
+    { sharingAdministration844p3 with
+      isEasternChurchWithoutFullCommunion := fun _ => False
+      apostolicSeeJudgesChurchEquivalentInSacramentalCondition := fun c => c = true }) := by
+  simp [EasternChurchCatholicMinisterByCanon844p3, Canon844p3Exception, sharingAdministration844p3,
+    sharingEastern844p1, sharingCase844p1, SacramentalAccessByCanon844.catholicMinister,
+    SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.easternChurchWithoutFullCommunion,
+    SacramentalAccessByCanon844.apostolicSeeJudgesOtherChurchEquivalent]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : Not (Canon844p3Exception { sharingAdministration844p3 with isCatholicMinister := fun _ => False }) := by
+  simp [Canon844p3Exception, SacramentalAccessByCanon844.catholicMinister]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : Not (Canon844p3Exception { sharingAdministration844p3 with sacrament := .confirmation }) := by
+  simp [Canon844p3Exception, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : Not (Canon844p3Exception { sharingAdministration844p3 with recipientSeeksOnOwnAccord := False }) := by
+  simp [Canon844p3Exception]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : Not (Canon844p3Exception { sharingAdministration844p3 with recipientProperlyDisposed := False }) := by
+  simp [Canon844p3Exception]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example (a : SacramentalAccessByCanon844) (qualified : Canon844p3Exception a)
+    (missing : Not a.ministerMayAdministerUnderCanon844p3) :
+    Not (EasternChurchCatholicMinisterByCanon844p3 a) :=
+  CanonLaw.Stage4.BookIVSubstantive.canon844p3_qualified_case_without_permission_fails a qualified missing
+
+open CanonLaw.Stage4.SacramentalFoundations in
+private def directoryEastern844p3 : EcumenicalDirectory1993AdministrationCase where
+  sharing := sharingAdministration844p3
+  directoryApplies := True
+  owesDueConsiderationForEasternDisciplineOfOwnFaithful := True
+  owesAvoidanceOfAnyAppearanceOfProselytism := True
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : EasternAdministrationDisciplineByEcumenicalDirectory1993n125 directoryEastern844p3 := by
+  simp [EasternAdministrationDisciplineByEcumenicalDirectory1993n125, directoryEastern844p3,
+    sharingAdministration844p3, sharingEastern844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.easternChurchWithoutFullCommunion]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : Not (EasternAdministrationDisciplineByEcumenicalDirectory1993n125
+    { directoryEastern844p3 with owesAvoidanceOfAnyAppearanceOfProselytism := False }) := by
+  simp [EasternAdministrationDisciplineByEcumenicalDirectory1993n125, directoryEastern844p3,
+    sharingAdministration844p3, sharingEastern844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.easternChurchWithoutFullCommunion]
+
+open CanonLaw.Stage4.SacramentalFoundations in
+example : EasternAdministrationDisciplineByEcumenicalDirectory1993n125
+    { directoryEastern844p3 with directoryApplies := False, owesAvoidanceOfAnyAppearanceOfProselytism := False } := by
+  simp [EasternAdministrationDisciplineByEcumenicalDirectory1993n125]
+
+-- c844 p4: either urgency route must retain all other conditions, with a
+-- distinct paragraph-specific permission independent of actual administration.
+open CanonLaw.Stage4.SacramentalFoundations
+
+private def sharingAdministration844p4 : SacramentalAccessByCanon844 :=
+  { sharingOtherChristian844p1 with
+    ministerMayAdministerUnderCanon844p4 := True
+    ministerAdministersLicitly := False }
+
+example : OtherChristianDangerReceptionByCanon844p4 sharingAdministration844p4 ∧
+    Not sharingAdministration844p4.ministerAdministersLicitly := by
+  simp [OtherChristianDangerReceptionByCanon844p4, Canon844p4Exception,
+    sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : OtherChristianDangerReceptionByCanon844p4
+    { sharingAdministration844p4 with
+      dangerOfDeath := False
+      graveNecessityJudgedByBishopOrConference := True } := by
+  simp [OtherChristianDangerReceptionByCanon844p4, Canon844p4Exception,
+    sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : Not (OtherChristianDangerReceptionByCanon844p4
+    { sharingAdministration844p4 with dangerOfDeath := False }) := by
+  simp [OtherChristianDangerReceptionByCanon844p4, Canon844p4Exception,
+    sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1]
+
+example : Not (Canon844p4Exception { sharingAdministration844p4 with isCatholicMinister := fun _ => False }) := by
+  simp [Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister]
+
+example : Not (Canon844p4Exception { sharingAdministration844p4 with sacrament := .confirmation }) := by
+  simp [Canon844p4Exception, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing]
+
+example : Not (Canon844p4Exception
+    { sharingAdministration844p4 with isOtherChristianWithoutFullCommunionWithCatholicChurch := fun p => p = true }) := by
+  simp [Canon844p4Exception, SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion,
+    sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1]
+
+example : Not (Canon844p4Exception { sharingAdministration844p4 with cannotApproachOwnCommunityMinister := False }) := by
+  simp [Canon844p4Exception]
+
+example : Not (Canon844p4Exception { sharingAdministration844p4 with recipientSeeksOnOwnAccord := False }) := by
+  simp [Canon844p4Exception]
+
+example : Not (Canon844p4Exception { sharingAdministration844p4 with recipientManifestsCatholicSacramentalFaith := False }) := by
+  simp [Canon844p4Exception]
+
+example : Not (Canon844p4Exception { sharingAdministration844p4 with recipientProperlyDisposed := False }) := by
+  simp [Canon844p4Exception]
+
+example (a : SacramentalAccessByCanon844) (qualified : Canon844p4Exception a)
+    (missing : Not a.ministerMayAdministerUnderCanon844p4) :
+    Not (OtherChristianDangerReceptionByCanon844p4 a) :=
+  CanonLaw.Stage4.BookIVSubstantive.canon844p4_qualified_case_without_permission_fails a qualified missing
+
+private def directoryOtherChristian844p4 : EcumenicalDirectory1993OtherChristianCase where
+  sharing := sharingAdministration844p4
+  directoryApplies := True
+  isBaptized := fun p => p = false
+  establishedNormsForThisCaseExist := True
+  individualCaseConformsToEstablishedNorms := True
+  individualCaseConformsToDirectoryNorms := False
+  ministerJudgesIndividualCase := True
+  ministerActuallyAdministersThisSacrament := True
+  diocesanBishopStronglyRecommendedToEstablishGeneralNormsTakingRelevantNormsIntoAccount := False
+
+example : OtherChristianAdministrationByEcumenicalDirectory1993nn130And131 directoryOtherChristian844p4 := by
+  simp [OtherChristianAdministrationByEcumenicalDirectory1993nn130And131, Directory1993n130IndividualCaseNormCompliance,
+    directoryOtherChristian844p4, sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : Not (OtherChristianAdministrationByEcumenicalDirectory1993nn130And131
+    { directoryOtherChristian844p4 with
+      individualCaseConformsToEstablishedNorms := False
+      individualCaseConformsToDirectoryNorms := True }) := by
+  simp [OtherChristianAdministrationByEcumenicalDirectory1993nn130And131, Directory1993n130IndividualCaseNormCompliance,
+    directoryOtherChristian844p4, sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : OtherChristianAdministrationByEcumenicalDirectory1993nn130And131
+    { directoryOtherChristian844p4 with
+      establishedNormsForThisCaseExist := False
+      individualCaseConformsToEstablishedNorms := False
+      individualCaseConformsToDirectoryNorms := True } := by
+  simp [OtherChristianAdministrationByEcumenicalDirectory1993nn130And131, Directory1993n130IndividualCaseNormCompliance,
+    directoryOtherChristian844p4, sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : Not (OtherChristianAdministrationByEcumenicalDirectory1993nn130And131
+    { directoryOtherChristian844p4 with isBaptized := fun p => p = true }) := by
+  simp [OtherChristianAdministrationByEcumenicalDirectory1993nn130And131, Directory1993n130IndividualCaseNormCompliance,
+    directoryOtherChristian844p4, sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : OtherChristianAdministrationByEcumenicalDirectory1993nn130And131
+    { directoryOtherChristian844p4 with isBaptized := fun _ => False, ministerActuallyAdministersThisSacrament := False } := by
+  simp [OtherChristianAdministrationByEcumenicalDirectory1993nn130And131, Directory1993n130IndividualCaseNormCompliance,
+    directoryOtherChristian844p4, sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : Not (OtherChristianAdministrationByEcumenicalDirectory1993nn130And131
+    { directoryOtherChristian844p4 with
+      sharing := { sharingAdministration844p4 with
+        dangerOfDeath := False
+        graveNecessityJudgedByBishopOrConference := True } }) := by
+  simp [OtherChristianAdministrationByEcumenicalDirectory1993nn130And131, Directory1993n130IndividualCaseNormCompliance,
+    directoryOtherChristian844p4, sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : OtherChristianAdministrationByEcumenicalDirectory1993nn130And131
+    { directoryOtherChristian844p4 with
+      sharing := { sharingAdministration844p4 with
+        dangerOfDeath := False
+        graveNecessityJudgedByBishopOrConference := True }
+      diocesanBishopStronglyRecommendedToEstablishGeneralNormsTakingRelevantNormsIntoAccount := True } := by
+  simp [OtherChristianAdministrationByEcumenicalDirectory1993nn130And131, Directory1993n130IndividualCaseNormCompliance,
+    directoryOtherChristian844p4, sharingAdministration844p4, sharingOtherChristian844p1, sharingCase844p1,
+    Canon844p4Exception, SacramentalAccessByCanon844.catholicMinister, SacramentalAccessByCanon844.eligiblePenanceEucharistOrAnointing,
+    SacramentalAccessByCanon844.recipientIsOtherChristianWithoutFullCommunion]
+
+example : OtherChristianAdministrationByEcumenicalDirectory1993nn130And131
+    { directoryOtherChristian844p4 with directoryApplies := False, individualCaseConformsToEstablishedNorms := False } := by
+  simp [OtherChristianAdministrationByEcumenicalDirectory1993nn130And131]
+
+-- c844 p5: actual general norm, prior same-norm consultation with the
+-- competent authority for every interested Church/community in the norm's scope.
+private def generalSacramentalNorm844p5 : GeneralSacramentalNormByCanon844p5 where
+  authority := Nat
+  churchOrCommunity := Bool
+  consultation := Bool
+  issuingAuthority := 0
+  isDiocesanBishop := fun a => a = 0
+  isEpiscopalConference := fun a => a = 3
+  normConcernsParagraph2 := True
+  normConcernsParagraph3 := False
+  normConcernsParagraph4 := False
+  generalNormActuallyIssued := True
+  issuanceSequence := 5
+  isInterestedNonCatholicChurchOrCommunity := fun _ => True
+  isAtLeastLocalCompetentAuthorityOf := fun a church => a = if church then 2 else 1
+  consultationConcernsThisNorm := fun _ => True
+  consultationActuallyOccurred := fun _ => True
+  consultedAuthority := fun event => if event then 2 else 1
+  consultedChurchOrCommunity := id
+  consultationSequence := fun event => if event then 4 else 3
+
+example : NonCatholicConsultationByCanon844p5 generalSacramentalNorm844p5 := by
+  intro _ church _
+  cases church
+  · exact ⟨false, True.intro, True.intro, rfl, rfl, by decide⟩
+  · exact ⟨true, True.intro, True.intro, rfl, rfl, by decide⟩
+
+example : NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with
+      issuingAuthority := (3 : Nat)
+      normConcernsParagraph2 := False
+      normConcernsParagraph4 := True } := by
+  intro _ church _
+  cases church
+  · exact ⟨false, True.intro, True.intro, rfl, rfl, by decide⟩
+  · exact ⟨true, True.intro, True.intro, rfl, rfl, by decide⟩
+
+example : Not (NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with consultationSequence := fun _ => 5 }) := by
+  intro rule
+  have issued : ({ generalSacramentalNorm844p5 with consultationSequence := fun _ => 5 } : GeneralSacramentalNormByCanon844p5).issuedWithinScope := by
+    simp [GeneralSacramentalNormByCanon844p5.issuedWithinScope, generalSacramentalNorm844p5]
+  have consulted := rule issued false True.intro
+  simp [GeneralSacramentalNormByCanon844p5.priorConsultationWithInterestedAuthority,
+    generalSacramentalNorm844p5] at consulted
+
+example : Not (NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with consultationSequence := fun (event : Bool) => if event then 6 else 3 }) := by
+  intro rule
+  have issued : ({ generalSacramentalNorm844p5 with consultationSequence := fun (event : Bool) => if event then 6 else 3 } : GeneralSacramentalNormByCanon844p5).issuedWithinScope := by
+    simp [GeneralSacramentalNormByCanon844p5.issuedWithinScope, generalSacramentalNorm844p5]
+  obtain ⟨event, _, _, church, _, prior⟩ := rule issued true True.intro
+  cases event <;> simp [generalSacramentalNorm844p5] at church prior
+
+example : Not (NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with consultedChurchOrCommunity := fun _ => false }) := by
+  intro rule
+  have issued : ({ generalSacramentalNorm844p5 with consultedChurchOrCommunity := fun _ => false } : GeneralSacramentalNormByCanon844p5).issuedWithinScope := by
+    simp [GeneralSacramentalNormByCanon844p5.issuedWithinScope, generalSacramentalNorm844p5]
+  obtain ⟨_, _, _, church, _, _⟩ := rule issued true True.intro
+  simp [generalSacramentalNorm844p5] at church
+
+example : Not (NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with consultedAuthority := fun _ => (1 : Nat) }) := by
+  intro rule
+  have issued : ({ generalSacramentalNorm844p5 with consultedAuthority := fun _ => (1 : Nat) } : GeneralSacramentalNormByCanon844p5).issuedWithinScope := by
+    simp [GeneralSacramentalNormByCanon844p5.issuedWithinScope, generalSacramentalNorm844p5]
+  obtain ⟨_, _, _, _, competent, _⟩ := rule issued true True.intro
+  simpa [generalSacramentalNorm844p5] using competent
+
+example : Not (NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with consultationConcernsThisNorm := fun _ => False }) := by
+  intro rule
+  have issued : ({ generalSacramentalNorm844p5 with consultationConcernsThisNorm := fun _ => False } : GeneralSacramentalNormByCanon844p5).issuedWithinScope := by
+    simp [GeneralSacramentalNormByCanon844p5.issuedWithinScope, generalSacramentalNorm844p5]
+  obtain ⟨_, sameNorm, _, _, _, _⟩ := rule issued true True.intro
+  exact sameNorm
+
+example : Not (NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with consultationActuallyOccurred := fun _ => False }) := by
+  intro rule
+  have issued : ({ generalSacramentalNorm844p5 with consultationActuallyOccurred := fun _ => False } : GeneralSacramentalNormByCanon844p5).issuedWithinScope := by
+    simp [GeneralSacramentalNormByCanon844p5.issuedWithinScope, generalSacramentalNorm844p5]
+  obtain ⟨_, _, actual, _, _, _⟩ := rule issued true True.intro
+  exact actual
+
+example : NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with
+      generalNormActuallyIssued := False
+      consultationActuallyOccurred := fun _ => False } := by
+  simp [NonCatholicConsultationByCanon844p5, GeneralSacramentalNormByCanon844p5.issuedWithinScope]
+
+example : NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with
+      normConcernsParagraph2 := False
+      consultationActuallyOccurred := fun _ => False } := by
+  simp [NonCatholicConsultationByCanon844p5, GeneralSacramentalNormByCanon844p5.issuedWithinScope, generalSacramentalNorm844p5]
+
+example : NonCatholicConsultationByCanon844p5
+    { generalSacramentalNorm844p5 with
+      isInterestedNonCatholicChurchOrCommunity := fun church => church = false
+      consultationActuallyOccurred := fun event => event = false } := by
+  intro _ church interested
+  have isFalse : church = false := interested
+  subst church
+  exact ⟨false, True.intro, rfl, rfl, rfl, by decide⟩
+
+example (n : GeneralSacramentalNormByCanon844p5) (issued : n.issuedWithinScope)
+    (church : n.churchOrCommunity) (interest : n.isInterestedNonCatholicChurchOrCommunity church)
+    (missing : Not (n.priorConsultationWithInterestedAuthority church)) :
+    Not (NonCatholicConsultationByCanon844p5 n) :=
+  CanonLaw.Stage4.BookIVSubstantive.canon844p5_general_norms_without_non_catholic_consultation_fail n issued church interest missing
+
+-- c845 p1: prior character in the actual recipient and sacrament/degree.
+private def characterBaptism845p1 : CharacterBearingSacramentByCanon845 where
+  person := Bool
+  recipient := true
+  sacrament := .baptism
+  orderDegree := .diaconate
+  characterPreviouslyImprinted := fun p kind => p = true ∧ kind = .baptism
+  repeated := False
+  externalCelebrationAttempted := True
+  diligentInquiryCompletedFor := fun _ _ => False
+  prudentResidualDoubtOfActualPriorConferralFor := fun _ _ => False
+  prudentResidualDoubtOfValidPriorConferralFor := fun _ _ => False
+  conditionalConferralOwed := False
+  conferralActuallyAttempted := False
+  actualConferralAttemptUsesCondition := False
+
+example : characterBaptism845p1.sacramentalCharacterImprinted ∧
+    NonRepeatableSacramentByCanon845p1 characterBaptism845p1 ∧
+    characterBaptism845p1.externalCelebrationAttempted := by
+  simp [NonRepeatableSacramentByCanon845p1, characterBaptism845p1,
+    CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted,
+    CharacterBearingSacramentByCanon845.characterKind]
+
+example : Not (NonRepeatableSacramentByCanon845p1 { characterBaptism845p1 with repeated := True }) := by
+  simp [NonRepeatableSacramentByCanon845p1, CharacterBearingSacramentByCanon845.baptismConfirmationOrOrders,
+    CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted,
+    CharacterBearingSacramentByCanon845.characterKind, characterBaptism845p1]
+
+example : Not ({ characterBaptism845p1 with recipient := false } : CharacterBearingSacramentByCanon845).sacramentalCharacterImprinted := by
+  simp [CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted,
+    CharacterBearingSacramentByCanon845.characterKind, characterBaptism845p1]
+
+example : Not ({ characterBaptism845p1 with sacrament := .confirmation } : CharacterBearingSacramentByCanon845).sacramentalCharacterImprinted := by
+  simp [CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted,
+    CharacterBearingSacramentByCanon845.characterKind, characterBaptism845p1]
+
+example : Not (NonRepeatableSacramentByCanon845p1
+    { characterBaptism845p1 with
+      sacrament := .confirmation
+      characterPreviouslyImprinted := fun p kind => p = true ∧ kind = .confirmation
+      repeated := True }) := by
+  simp [NonRepeatableSacramentByCanon845p1, CharacterBearingSacramentByCanon845.baptismConfirmationOrOrders,
+    CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted,
+    CharacterBearingSacramentByCanon845.characterKind, characterBaptism845p1]
+
+private def characterOrders845p1 : CharacterBearingSacramentByCanon845 :=
+  { characterBaptism845p1 with
+    sacrament := .orders
+    orderDegree := .presbyterate
+    characterPreviouslyImprinted := fun p kind => p = true ∧ kind = .orders .presbyterate }
+
+example : Not (NonRepeatableSacramentByCanon845p1 { characterOrders845p1 with repeated := True }) := by
+  simp [NonRepeatableSacramentByCanon845p1, CharacterBearingSacramentByCanon845.baptismConfirmationOrOrders,
+    CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted,
+    CharacterBearingSacramentByCanon845.characterKind, characterOrders845p1, characterBaptism845p1]
+
+example : Not ({ characterOrders845p1 with orderDegree := .episcopate } : CharacterBearingSacramentByCanon845).sacramentalCharacterImprinted := by
+  simp [CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted,
+    CharacterBearingSacramentByCanon845.characterKind, characterOrders845p1, characterBaptism845p1]
+
+example : NonRepeatableSacramentByCanon845p1 { characterBaptism845p1 with sacrament := .eucharist, repeated := True } := by
+  simp [NonRepeatableSacramentByCanon845p1, CharacterBearingSacramentByCanon845.baptismConfirmationOrOrders,
+    CharacterBearingSacramentByCanon845.characterKind]
+
+-- c845 p2: completed inquiry and either kind of residual prudent doubt,
+-- about the same recipient and character-bearing sacrament.
+private def doubtfulConferral845p2 : CharacterBearingSacramentByCanon845 :=
+  { characterBaptism845p1 with
+    characterPreviouslyImprinted := fun _ _ => False
+    diligentInquiryCompletedFor := fun p kind => p = true ∧ kind = .baptism
+    prudentResidualDoubtOfActualPriorConferralFor := fun p kind => p = true ∧ kind = .baptism
+    conditionalConferralOwed := True
+    externalCelebrationAttempted := False }
+
+example : doubtfulConferral845p2.prudentDoubtAfterDiligentInquiry ∧
+    ConditionalConferralByCanon845p2 doubtfulConferral845p2 ∧
+    Not doubtfulConferral845p2.conferralActuallyAttempted := by
+  simp [ConditionalConferralByCanon845p2, CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry,
+    CharacterBearingSacramentByCanon845.characterKind, doubtfulConferral845p2, characterBaptism845p1]
+
+example : ({ doubtfulConferral845p2 with
+      prudentResidualDoubtOfActualPriorConferralFor := fun _ _ => False
+      prudentResidualDoubtOfValidPriorConferralFor := fun p kind => p = true ∧ kind = .baptism } :
+    CharacterBearingSacramentByCanon845).prudentDoubtAfterDiligentInquiry := by
+  simp [CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry,
+    CharacterBearingSacramentByCanon845.characterKind, doubtfulConferral845p2, characterBaptism845p1]
+
+example : ConditionalConferralByCanon845p2
+    { doubtfulConferral845p2 with
+      conferralActuallyAttempted := True
+      actualConferralAttemptUsesCondition := True } := by
+  simp [ConditionalConferralByCanon845p2, CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry,
+    CharacterBearingSacramentByCanon845.characterKind, doubtfulConferral845p2, characterBaptism845p1]
+
+example : Not (ConditionalConferralByCanon845p2
+    { doubtfulConferral845p2 with conferralActuallyAttempted := True }) := by
+  simp [ConditionalConferralByCanon845p2, CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry,
+    CharacterBearingSacramentByCanon845.characterKind, doubtfulConferral845p2, characterBaptism845p1]
+
+example : Not (ConditionalConferralByCanon845p2
+    { doubtfulConferral845p2 with conditionalConferralOwed := False }) := by
+  simp [ConditionalConferralByCanon845p2, CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry,
+    CharacterBearingSacramentByCanon845.characterKind, doubtfulConferral845p2, characterBaptism845p1]
+
+example : Not ({ doubtfulConferral845p2 with diligentInquiryCompletedFor := fun _ _ => False } :
+    CharacterBearingSacramentByCanon845).prudentDoubtAfterDiligentInquiry := by
+  simp [CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry]
+
+example : Not ({ doubtfulConferral845p2 with prudentResidualDoubtOfActualPriorConferralFor := fun _ _ => False } :
+    CharacterBearingSacramentByCanon845).prudentDoubtAfterDiligentInquiry := by
+  simp [CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry, doubtfulConferral845p2, characterBaptism845p1]
+
+example : Not ({ doubtfulConferral845p2 with recipient := false } :
+    CharacterBearingSacramentByCanon845).prudentDoubtAfterDiligentInquiry := by
+  simp [CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry,
+    CharacterBearingSacramentByCanon845.characterKind, doubtfulConferral845p2, characterBaptism845p1]
+
+example : Not ({ doubtfulConferral845p2 with sacrament := .confirmation } :
+    CharacterBearingSacramentByCanon845).prudentDoubtAfterDiligentInquiry := by
+  simp [CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry,
+    CharacterBearingSacramentByCanon845.characterKind, doubtfulConferral845p2, characterBaptism845p1]
+
+example : Not ({ doubtfulConferral845p2 with sacrament := .eucharist } :
+    CharacterBearingSacramentByCanon845).prudentDoubtAfterDiligentInquiry := by
+  simp [CharacterBearingSacramentByCanon845.prudentDoubtAfterDiligentInquiry,
+    CharacterBearingSacramentByCanon845.characterKind]
+
+example (s : CharacterBearingSacramentByCanon845) (doubt : s.prudentDoubtAfterDiligentInquiry)
+    (missing : Not s.conditionalConferralOwed) : Not (ConditionalConferralByCanon845p2 s) :=
+  CanonLaw.Stage4.BookIVSubstantive.canon845p2_missing_conditional_conferral_duty_blocks_doubt_route s doubt missing
+
+-- c846 p1: all applicable approved books, and no person's alteration on
+-- their own authority, independent of whether that person is the minister.
+private def approvedRitual846p1 : ApprovedRitualByCanon846 where
+  person := Bool
+  liturgicalBook := Bool
+  rite := Bool
+  minister := true
+  sacrament := .eucharist
+  actualCelebratedRite := false
+  isOwnRiteOf := fun p rite => p = rite
+  celebrationConformsToRite := fun _ => True
+  actualSacramentalCelebration := True
+  governingBook := fun _ => True
+  approvedByCompetentAuthority := fun _ => True
+  observedFaithfully := fun _ => True
+  addsOnOwnAuthority := fun _ _ => False
+  omitsOnOwnAuthority := fun _ _ => False
+  changesOnOwnAuthority := fun _ _ => False
+
+example : ApprovedBooksAndNoPrivateAlterationByCanon846p1 approvedRitual846p1 := by
+  intro _
+  exact ⟨⟨false, True.intro⟩, fun _ _ => ⟨True.intro, True.intro, fun _ => ⟨id, id, id⟩⟩⟩
+
+example : Not (ApprovedBooksAndNoPrivateAlterationByCanon846p1
+    { approvedRitual846p1 with approvedByCompetentAuthority := fun book => book = true }) := by
+  intro h
+  have approved := ((h True.intro).2 false True.intro).1
+  simp [approvedRitual846p1] at approved
+
+example : Not (ApprovedBooksAndNoPrivateAlterationByCanon846p1
+    { approvedRitual846p1 with observedFaithfully := fun book => book = true }) := by
+  intro h
+  have observed := ((h True.intro).2 false True.intro).2.1
+  simp [approvedRitual846p1] at observed
+
+example : Not (ApprovedBooksAndNoPrivateAlterationByCanon846p1
+    { approvedRitual846p1 with addsOnOwnAuthority := fun p book => p = false ∧ book = true }) := by
+  intro h
+  exact (((h True.intro).2 true True.intro).2.2 false).1 ⟨rfl, rfl⟩
+
+example : Not (ApprovedBooksAndNoPrivateAlterationByCanon846p1
+    { approvedRitual846p1 with omitsOnOwnAuthority := fun p book => p = false ∧ book = true }) := by
+  intro h
+  exact (((h True.intro).2 true True.intro).2.2 false).2.1 ⟨rfl, rfl⟩
+
+example : Not (ApprovedBooksAndNoPrivateAlterationByCanon846p1
+    { approvedRitual846p1 with changesOnOwnAuthority := fun p book => p = true ∧ book = false }) := by
+  intro h
+  exact (((h True.intro).2 false True.intro).2.2 true).2.2 ⟨rfl, rfl⟩
+
+example : Not (ApprovedBooksAndNoPrivateAlterationByCanon846p1
+    { approvedRitual846p1 with governingBook := fun _ => False }) := by
+  intro h
+  obtain ⟨_, impossible⟩ := (h True.intro).1
+  exact impossible
+
+example : ApprovedBooksAndNoPrivateAlterationByCanon846p1
+    { approvedRitual846p1 with
+      governingBook := fun book => book = true
+      approvedByCompetentAuthority := fun book => book = true
+      observedFaithfully := fun book => book = true
+      addsOnOwnAuthority := fun _ book => book = false } := by
+  intro _
+  refine ⟨⟨true, rfl⟩, ?_⟩
+  intro book governs
+  have eq : book = true := governs
+  subst book
+  exact ⟨rfl, rfl, fun _ => ⟨by simp, id, id⟩⟩
+
+example : ApprovedBooksAndNoPrivateAlterationByCanon846p1
+    { approvedRitual846p1 with
+      actualSacramentalCelebration := False
+      governingBook := fun _ => False
+      addsOnOwnAuthority := fun _ _ => True } := by
+  simp [ApprovedBooksAndNoPrivateAlterationByCanon846p1]
+
+-- c846 p2: the actual minister's own rite and the actual performance of it.
+private def ownRite846p2 : ApprovedRitualByCanon846 :=
+  { approvedRitual846p1 with actualCelebratedRite := true }
+
+example : MinisterUsesProperRiteByCanon846p2 ownRite846p2 := by
+  simp [MinisterUsesProperRiteByCanon846p2, ApprovedRitualByCanon846.properRiteObserved,
+    ownRite846p2, approvedRitual846p1]
+
+example : Not (MinisterUsesProperRiteByCanon846p2
+    { ownRite846p2 with minister := false }) := by
+  simp [MinisterUsesProperRiteByCanon846p2, ApprovedRitualByCanon846.properRiteObserved,
+    ownRite846p2, approvedRitual846p1]
+
+example : Not (MinisterUsesProperRiteByCanon846p2
+    { ownRite846p2 with celebrationConformsToRite := fun rite => rite = false }) := by
+  simp [MinisterUsesProperRiteByCanon846p2, ApprovedRitualByCanon846.properRiteObserved,
+    ownRite846p2, approvedRitual846p1]
+
+example : MinisterUsesProperRiteByCanon846p2
+    { approvedRitual846p1 with actualSacramentalCelebration := False } := by
+  simp [MinisterUsesProperRiteByCanon846p2]
+
+example : ApprovedBooksAndNoPrivateAlterationByCanon846p1 approvedRitual846p1 ∧
+    Not (MinisterUsesProperRiteByCanon846p2 approvedRitual846p1) := by
+  constructor
+  · intro _
+    exact ⟨⟨false, True.intro⟩, fun _ _ => ⟨True.intro, True.intro, fun _ => ⟨id, id, id⟩⟩⟩
+  · simp [MinisterUsesProperRiteByCanon846p2, ApprovedRitualByCanon846.properRiteObserved, approvedRitual846p1]
+
+example : MinisterUsesProperRiteByCanon846p2
+    { ownRite846p2 with approvedByCompetentAuthority := fun _ => False } ∧
+    Not (ApprovedBooksAndNoPrivateAlterationByCanon846p1
+      { ownRite846p2 with approvedByCompetentAuthority := fun _ => False }) := by
+  constructor
+  · simp [MinisterUsesProperRiteByCanon846p2, ApprovedRitualByCanon846.properRiteObserved,
+      ownRite846p2, approvedRitual846p1]
+  · intro h
+    exact ((h True.intro).2 false True.intro).1
+
+-- Distinct reviewed supplementary authority for actual biritual grants;
+-- a grant does not change the minister's own rite or certify full liceity.
+private def biritualRite846p2 : BiritualCelebrationByDicastery2024 where
+  celebration := approvedRitual846p1
+  grant := Bool
+  supplementarySourceApplies := True
+  actualIndividualGrantFromApostolicSee := fun g => g = false
+  grantHolder := fun _ => true
+  grantedAdditionalRite := fun _ => false
+  grantCoversSacrament := fun _ s => s = .eucharist
+  grantTermNoMoreThanFiveYears := fun _ => True
+  grantInEffectAtThisCelebration := fun _ => True
+  otherReviewedApplicableLawAuthorizesThisCelebration := False
+
+example : OwnOrAuthorizedRiteByBiritualGuidance2024 biritualRite846p2 ∧
+    Not (MinisterUsesProperRiteByCanon846p2 biritualRite846p2.celebration) := by
+  constructor
+  · intro _
+    exact ⟨Or.inr (Or.inl ⟨false, rfl, rfl, rfl, rfl, True.intro, True.intro⟩), True.intro⟩
+  · simp [MinisterUsesProperRiteByCanon846p2, ApprovedRitualByCanon846.properRiteObserved,
+      biritualRite846p2, approvedRitual846p1]
+
+example : Not (OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with actualIndividualGrantFromApostolicSee := fun _ => False }) := by
+  simp [OwnOrAuthorizedRiteByBiritualGuidance2024, BiritualCelebrationByDicastery2024.hasEffectiveIndividualGrant,
+    biritualRite846p2, approvedRitual846p1]
+
+example : Not (OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with grantHolder := fun _ => false }) := by
+  simp [OwnOrAuthorizedRiteByBiritualGuidance2024, BiritualCelebrationByDicastery2024.hasEffectiveIndividualGrant,
+    biritualRite846p2, approvedRitual846p1]
+
+example : Not (OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with grantedAdditionalRite := fun _ => true }) := by
+  simp [OwnOrAuthorizedRiteByBiritualGuidance2024, BiritualCelebrationByDicastery2024.hasEffectiveIndividualGrant,
+    biritualRite846p2, approvedRitual846p1]
+
+example : Not (OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with grantCoversSacrament := fun _ s => s = .confirmation }) := by
+  simp [OwnOrAuthorizedRiteByBiritualGuidance2024, BiritualCelebrationByDicastery2024.hasEffectiveIndividualGrant,
+    biritualRite846p2, approvedRitual846p1]
+
+example : Not (OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with grantInEffectAtThisCelebration := fun _ => False }) := by
+  simp [OwnOrAuthorizedRiteByBiritualGuidance2024, BiritualCelebrationByDicastery2024.hasEffectiveIndividualGrant,
+    biritualRite846p2, approvedRitual846p1]
+
+example : Not (OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with grantTermNoMoreThanFiveYears := fun _ => False }) := by
+  simp [OwnOrAuthorizedRiteByBiritualGuidance2024, BiritualCelebrationByDicastery2024.hasEffectiveIndividualGrant,
+    biritualRite846p2, approvedRitual846p1]
+
+example : OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with
+      actualIndividualGrantFromApostolicSee := fun g => g = true
+      grantInEffectAtThisCelebration := fun g => g = true } := by
+  intro _
+  exact ⟨Or.inr (Or.inl ⟨true, rfl, rfl, rfl, rfl, True.intro, rfl⟩), True.intro⟩
+
+example : OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with
+      actualIndividualGrantFromApostolicSee := fun _ => False
+      otherReviewedApplicableLawAuthorizesThisCelebration := True } := by
+  intro _
+  exact ⟨Or.inr (Or.inr True.intro), True.intro⟩
+
+example : Not (OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with
+      celebration := { approvedRitual846p1 with celebrationConformsToRite := fun _ => False } }) := by
+  simp [OwnOrAuthorizedRiteByBiritualGuidance2024, biritualRite846p2, approvedRitual846p1]
+
+example : OwnOrAuthorizedRiteByBiritualGuidance2024
+    { biritualRite846p2 with
+      supplementarySourceApplies := False
+      actualIndividualGrantFromApostolicSee := fun _ => False } := by
+  simp [OwnOrAuthorizedRiteByBiritualGuidance2024]
+
+-- c847 p1: actual oil used, actual blessing/consecration authority,
+-- recency of the qualifying action, and separate older-oil necessity.
+private def recentOil847p1 : SacredOilUseByCanon847 where
+  person := Bool
+  oil := Bool
+  minister := false
+  sacrament := .confirmation
+  actualSacramentAdministered := True
+  sacredOilRequiredForThisSacrament := True
+  ministerUsesOil := fun p oil => p = false ∧ oil = true
+  oilPressedFromOlivesOrOtherPlants := fun oil => oil = true
+  isBishop := fun p => p = true
+  isPresbyter := fun p => p = false
+  isLegallyEquivalentToDiocesanBishop := fun _ => False
+  consecratesOil := fun p oil => p = true ∧ oil = true
+  blessesOil := fun _ _ => False
+  blessesOilDuringThisSacramentalCelebration := fun _ _ => False
+  necessityForPresbyterAnointingOilBlessing := False
+  qualifyingConsecrationOrBlessingIsRecent := fun p oil => p = true ∧ oil = true
+  oilIsOld := fun _ => False
+  necessityForOlderOil := fun _ => False
+
+example : SacredOilUseByCanon847p1 recentOil847p1 := by
+  intro _
+  refine ⟨⟨true, rfl, rfl⟩, ?_⟩
+  intro oil used
+  have eq : oil = true := used.2
+  subst oil
+  exact ⟨rfl, ⟨true, Or.inl ⟨rfl, Or.inl ⟨rfl, rfl⟩⟩, fun _ => ⟨rfl, rfl⟩⟩, id⟩
+
+example : Not (SacredOilUseByCanon847p1 { recentOil847p1 with oilPressedFromOlivesOrOtherPlants := fun oil => oil = false }) := by
+  intro h
+  have plant := ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).1
+  simp [recentOil847p1] at plant
+
+example : Not (SacredOilUseByCanon847p1 { recentOil847p1 with ministerUsesOil := fun _ _ => False }) := by
+  intro h
+  obtain ⟨_, impossible⟩ := (h ⟨True.intro, True.intro⟩).1
+  exact impossible
+
+example : Not (SacredOilUseByCanon847p1 { recentOil847p1 with consecratesOil := fun p oil => p = true ∧ oil = false }) := by
+  intro h
+  obtain ⟨actor, route, _⟩ := ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).2.1
+  cases actor <;> simp [SacredOilUseByCanon847.authorizedOilConsecrationOrBlessing,
+    SacredOilUseByCanon847.bishopConsecratesOrBlesses, SacredOilUseByCanon847.authorityEquivalentBlessesAnointingOilByCanon999n1,
+    SacredOilUseByCanon847.presbyterBlessesAnointingOilByCanon999n2, recentOil847p1] at route
+
+private def necessityAnointingOil847p1 : SacredOilUseByCanon847 :=
+  { recentOil847p1 with
+    sacrament := .anointing
+    consecratesOil := fun _ _ => False
+    blessesOil := fun p oil => p = false ∧ oil = true
+    blessesOilDuringThisSacramentalCelebration := fun p oil => p = false ∧ oil = true
+    necessityForPresbyterAnointingOilBlessing := True
+    qualifyingConsecrationOrBlessingIsRecent := fun p oil => p = false ∧ oil = true }
+
+example : SacredOilUseByCanon847p1 necessityAnointingOil847p1 := by
+  intro _
+  refine ⟨⟨true, rfl, rfl⟩, ?_⟩
+  intro oil used
+  have eq : oil = true := used.2
+  subst oil
+  exact ⟨rfl, ⟨false, Or.inr (Or.inr ⟨rfl, True.intro, rfl, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩),
+    fun _ => ⟨rfl, rfl⟩⟩, id⟩
+
+example : Not (SacredOilUseByCanon847p1 { necessityAnointingOil847p1 with sacrament := .confirmation }) := by
+  intro h
+  obtain ⟨actor, route, _⟩ := ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).2.1
+  cases actor <;> simp [SacredOilUseByCanon847.authorizedOilConsecrationOrBlessing,
+    SacredOilUseByCanon847.bishopConsecratesOrBlesses, SacredOilUseByCanon847.authorityEquivalentBlessesAnointingOilByCanon999n1,
+    SacredOilUseByCanon847.presbyterBlessesAnointingOilByCanon999n2, necessityAnointingOil847p1, recentOil847p1] at route
+
+example : Not (SacredOilUseByCanon847p1 { necessityAnointingOil847p1 with necessityForPresbyterAnointingOilBlessing := False }) := by
+  intro h
+  obtain ⟨actor, route, _⟩ := ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).2.1
+  cases actor <;> simp [SacredOilUseByCanon847.authorizedOilConsecrationOrBlessing,
+    SacredOilUseByCanon847.bishopConsecratesOrBlesses, SacredOilUseByCanon847.authorityEquivalentBlessesAnointingOilByCanon999n1,
+    SacredOilUseByCanon847.presbyterBlessesAnointingOilByCanon999n2, necessityAnointingOil847p1, recentOil847p1] at route
+
+example : Not (SacredOilUseByCanon847p1 { necessityAnointingOil847p1 with blessesOilDuringThisSacramentalCelebration := fun _ _ => False }) := by
+  intro h
+  obtain ⟨actor, route, _⟩ := ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).2.1
+  cases actor <;> simp [SacredOilUseByCanon847.authorizedOilConsecrationOrBlessing,
+    SacredOilUseByCanon847.bishopConsecratesOrBlesses, SacredOilUseByCanon847.authorityEquivalentBlessesAnointingOilByCanon999n1,
+    SacredOilUseByCanon847.presbyterBlessesAnointingOilByCanon999n2, necessityAnointingOil847p1, recentOil847p1] at route
+
+example : SacredOilUseByCanon847p1
+    { necessityAnointingOil847p1 with
+      necessityForPresbyterAnointingOilBlessing := False
+      isLegallyEquivalentToDiocesanBishop := fun p => p = false } := by
+  intro _
+  refine ⟨⟨true, rfl, rfl⟩, ?_⟩
+  intro oil used
+  have eq : oil = true := used.2
+  subst oil
+  exact ⟨rfl, ⟨false, Or.inr (Or.inl ⟨rfl, rfl, ⟨rfl, rfl⟩⟩), fun _ => ⟨rfl, rfl⟩⟩, id⟩
+
+example : SacredOilUseByCanon847p1
+    { recentOil847p1 with
+      oilIsOld := fun _ => True
+      necessityForOlderOil := fun _ => True
+      qualifyingConsecrationOrBlessingIsRecent := fun _ _ => False } := by
+  intro _
+  refine ⟨⟨true, rfl, rfl⟩, ?_⟩
+  intro oil used
+  have eq : oil = true := used.2
+  subst oil
+  exact ⟨rfl, ⟨true, Or.inl ⟨rfl, Or.inl ⟨rfl, rfl⟩⟩, fun notOld => notOld True.intro⟩, fun _ => True.intro⟩
+
+example : Not (SacredOilUseByCanon847p1 { recentOil847p1 with oilIsOld := fun _ => True }) := by
+  intro h
+  exact ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).2.2 True.intro
+
+example : Not (SacredOilUseByCanon847p1
+    { recentOil847p1 with qualifyingConsecrationOrBlessingIsRecent := fun p oil => p = false ∧ oil = true }) := by
+  intro h
+  obtain ⟨actor, route, recent⟩ := ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).2.1
+  have isRecent := recent id
+  cases actor <;> simp [SacredOilUseByCanon847.authorizedOilConsecrationOrBlessing,
+    SacredOilUseByCanon847.bishopConsecratesOrBlesses, SacredOilUseByCanon847.authorityEquivalentBlessesAnointingOilByCanon999n1,
+    SacredOilUseByCanon847.presbyterBlessesAnointingOilByCanon999n2, recentOil847p1] at route isRecent
+
+example : SacredOilUseByCanon847p1
+    { recentOil847p1 with
+      sacredOilRequiredForThisSacrament := False
+      ministerUsesOil := fun _ _ => False } := by
+  simp [SacredOilUseByCanon847p1, SacredOilUseByCanon847.administrationWithinScope]
+
+-- c847 p2: the actual pastor, own bishop and the same sacred oils procured
+-- and entrusted to the pastor's care, with duties separate from acquisition.
+private def sacredOilCustody847p2 : SacredOilCustodyCaseByCanon847p2 where
+  person := Bool
+  oil := Bool
+  pastor := false
+  isPastor := fun p => p = false
+  isOwnBishopOf := fun p bishop => p = false ∧ bishop = true
+  sacredOilNeededByPastor := fun p oil => p = false ∧ oil = true
+  owesProcurementFrom := fun p oil bishop => p = false ∧ oil = true ∧ bishop = true
+  actuallyObtainsSacredOilFrom := fun p oil bishop => p = false ∧ oil = true ∧ bishop = true
+  sacredOilStillRequiresCustodyBy := fun p oil => p = false ∧ oil = true
+  owesDecentCustody := fun p oil => p = false ∧ oil = true
+  owesDiligentPreservation := fun p oil => p = false ∧ oil = true
+  actuallyMaintainsDecentCustody := fun p oil => p = false ∧ oil = true
+  actuallyPreservesDiligently := fun p oil => p = false ∧ oil = true
+
+example : SacredOilCustodyByCanon847p2 sacredOilCustody847p2 := by
+  intro _
+  refine ⟨?_, ?_, ?_⟩
+  · intro oil needed
+    exact ⟨true, ⟨rfl, rfl⟩, ⟨rfl, needed.2, rfl⟩⟩
+  · intro oil bishop obtained
+    exact ⟨⟨rfl, obtained.2.2⟩, ⟨rfl, obtained.2.1⟩, ⟨rfl, obtained.2.1⟩⟩
+  · intro oil required
+    exact ⟨required, required, required, required⟩
+
+example : SacredOilCustodyByCanon847p2
+    { sacredOilCustody847p2 with
+      actuallyObtainsSacredOilFrom := fun _ _ _ => False
+      sacredOilStillRequiresCustodyBy := fun _ _ => False
+      actuallyMaintainsDecentCustody := fun _ _ => False
+      actuallyPreservesDiligently := fun _ _ => False } := by
+  intro _
+  refine ⟨?_, ?_, ?_⟩
+  · intro oil needed
+    exact ⟨true, ⟨rfl, rfl⟩, ⟨rfl, needed.2, rfl⟩⟩
+  · intro _ _ impossible
+    exact False.elim impossible
+  · intro _ impossible
+    exact False.elim impossible
+
+example : Not (SacredOilCustodyByCanon847p2
+    { sacredOilCustody847p2 with owesProcurementFrom := fun _ _ bishop => bishop = false }) := by
+  intro h
+  obtain ⟨bishop, own, duty⟩ := (h rfl).1 true ⟨rfl, rfl⟩
+  cases bishop <;> simp [sacredOilCustody847p2] at own duty
+
+example : Not (SacredOilCustodyByCanon847p2
+    { sacredOilCustody847p2 with actuallyObtainsSacredOilFrom := fun _ _ bishop => bishop = false }) := by
+  intro h
+  have own := ((h rfl).2.1 true false rfl).1
+  simp [sacredOilCustody847p2] at own
+
+example : Not (SacredOilCustodyByCanon847p2
+    { sacredOilCustody847p2 with owesDecentCustody := fun p oil => p = false ∧ oil = false }) := by
+  intro h
+  have duty := ((h rfl).2.1 true true ⟨rfl, rfl, rfl⟩).2.1
+  simp [sacredOilCustody847p2] at duty
+
+example : Not (SacredOilCustodyByCanon847p2
+    { sacredOilCustody847p2 with actuallyMaintainsDecentCustody := fun _ _ => False }) := by
+  intro h
+  exact ((h rfl).2.2 true ⟨rfl, rfl⟩).2.2.1
+
+example : Not (SacredOilCustodyByCanon847p2
+    { sacredOilCustody847p2 with actuallyPreservesDiligently := fun p oil => p = false ∧ oil = false }) := by
+  intro h
+  have diligence := ((h rfl).2.2 true ⟨rfl, rfl⟩).2.2.2
+  simp [sacredOilCustody847p2] at diligence
+
+example : SacredOilCustodyByCanon847p2
+    { sacredOilCustody847p2 with
+      sacredOilStillRequiresCustodyBy := fun _ _ => False
+      actuallyMaintainsDecentCustody := fun _ _ => False
+      actuallyPreservesDiligently := fun _ _ => False } := by
+  intro _
+  refine ⟨?_, ?_, ?_⟩
+  · intro oil needed
+    exact ⟨true, ⟨rfl, rfl⟩, ⟨rfl, needed.2, rfl⟩⟩
+  · intro oil bishop obtained
+    exact ⟨⟨rfl, obtained.2.2⟩, ⟨rfl, obtained.2.1⟩, ⟨rfl, obtained.2.1⟩⟩
+  · intro _ impossible
+    exact False.elim impossible
+
+example : SacredOilCustodyByCanon847p2
+    { sacredOilCustody847p2 with
+      pastor := true
+      actuallyObtainsSacredOilFrom := fun _ _ _ => False } := by
+  simp [SacredOilCustodyByCanon847p2, sacredOilCustody847p2]
+
+-- c848: exact actual requests, aggregate offering boundary and the
+-- independent precaution/poverty-deprivation requirements.
+private def sacramentalOffering848 : SacramentalOfferingByCanon848 where
+  person := Bool
+  request := Bool
+  minister := true
+  recipient := false
+  sacrament := .baptism
+  actuallyRequestsForSacramentalAdministration := fun m p s r => m = true ∧ p = false ∧ s = .baptism ∧ r = true
+  requestWithinCompetentAuthorityDefinition := fun r => r = true
+  completeDemandBundleWithinCompetentAuthorityDefinition := True
+  takesCareToPreventNeedyDeprivationBecauseOfPoverty := True
+  personIsPoor := fun p => p = false
+  deniedSacramentalAidBecauseOfPoverty := fun _ _ => False
+
+example : SacramentalOfferingRule sacramentalOffering848 := by
+  exact ⟨fun _ requested => requested.2.2.2, fun _ => True.intro, True.intro, fun _ => id⟩
+
+example : Not (SacramentalOfferingRule
+    { sacramentalOffering848 with requestWithinCompetentAuthorityDefinition := fun _ => False }) := by
+  intro rule
+  exact rule.1 true ⟨rfl, rfl, rfl, rfl⟩
+
+example : Not (SacramentalOfferingRule
+    { sacramentalOffering848 with
+      actuallyRequestsForSacramentalAdministration := fun m p s _ => m = true ∧ p = false ∧ s = .baptism
+      requestWithinCompetentAuthorityDefinition := fun _ => True
+      completeDemandBundleWithinCompetentAuthorityDefinition := False }) := by
+  intro rule
+  exact rule.2.1 ⟨true, rfl, rfl, rfl⟩
+
+example : SacramentalOfferingRule
+    { sacramentalOffering848 with
+      actuallyRequestsForSacramentalAdministration := fun m _ _ _ => m = false
+      requestWithinCompetentAuthorityDefinition := fun _ => False
+      completeDemandBundleWithinCompetentAuthorityDefinition := False } := by
+  simp [SacramentalOfferingRule, SacramentalOfferingByCanon848.requestedInThisCase, sacramentalOffering848]
+
+example : SacramentalOfferingRule
+    { sacramentalOffering848 with
+      actuallyRequestsForSacramentalAdministration := fun _ _ s _ => s = .confirmation
+      requestWithinCompetentAuthorityDefinition := fun _ => False
+      completeDemandBundleWithinCompetentAuthorityDefinition := False } := by
+  simp [SacramentalOfferingRule, SacramentalOfferingByCanon848.requestedInThisCase, sacramentalOffering848]
+
+example : SacramentalOfferingRule
+    { sacramentalOffering848 with
+      actuallyRequestsForSacramentalAdministration := fun _ p _ _ => p = true
+      requestWithinCompetentAuthorityDefinition := fun _ => False
+      completeDemandBundleWithinCompetentAuthorityDefinition := False } := by
+  simp [SacramentalOfferingRule, SacramentalOfferingByCanon848.requestedInThisCase, sacramentalOffering848]
+
+example : Not (SacramentalOfferingRule
+    { sacramentalOffering848 with
+      actuallyRequestsForSacramentalAdministration := fun _ _ _ _ => False
+      takesCareToPreventNeedyDeprivationBecauseOfPoverty := False }) := by
+  intro rule
+  exact rule.2.2.1
+
+example : Not (SacramentalOfferingRule
+    { sacramentalOffering848 with deniedSacramentalAidBecauseOfPoverty := fun p s => p = false ∧ s = .baptism }) := by
+  intro rule
+  exact rule.2.2.2 rfl ⟨rfl, rfl⟩
+
+example : SacramentalOfferingRule
+    { sacramentalOffering848 with deniedSacramentalAidBecauseOfPoverty := fun p _ => p = true } := by
+  simp [SacramentalOfferingRule, SacramentalOfferingByCanon848.requestedInThisCase, sacramentalOffering848]
+
+example : SacramentalOfferingRule
+    { sacramentalOffering848 with
+      actuallyRequestsForSacramentalAdministration := fun _ _ _ _ => False
+      requestWithinCompetentAuthorityDefinition := fun _ => False
+      completeDemandBundleWithinCompetentAuthorityDefinition := False } := by
+  simp [SacramentalOfferingRule, SacramentalOfferingByCanon848.requestedInThisCase, sacramentalOffering848]
+
+-- c849: doctrinal description and separate necessary validity conditions.
+open CanonLaw.Stage4.BaptismAndConfirmation
+
+private def baptism849 : BaptismConferralByCanon849 where
+  person := Bool
+  conferral := Bool
+  recipient := false
+  minister := true
+  baptism := true
+  baptismGatewayToSacraments := True
+  baptismNecessaryForSalvationInFactOrVoto := True
+  baptismFreesFromSins := True
+  baptismRegeneratesAsChildOfGod := True
+  baptismConfiguresToChristByIndelibleCharacter := True
+  baptismIncorporatesIntoChurch := True
+  validlyConferred := fun event p => event = true ∧ p = false
+  actuallyWashWithWater := fun event p => event = true ∧ p = false
+  washingUsesTrueWater := fun event p => event = true ∧ p = false
+  conferralUsesDueVerbalForm := fun event p => event = true ∧ p = false
+  ministerIntendsToDoWhatChurchDoes := fun minister event => minister = true ∧ event = true
+
+example : BaptismNatureByCanon849 baptism849 := by
+  simp [BaptismNatureByCanon849, BaptismConferralByCanon849.matterAndFormRequiredForValidity, baptism849]
+
+example : Not (BaptismNatureByCanon849 { baptism849 with baptismGatewayToSacraments := False }) := by
+  simp [BaptismNatureByCanon849]
+
+example : Not (BaptismNatureByCanon849 { baptism849 with baptismNecessaryForSalvationInFactOrVoto := False }) := by
+  simp [BaptismNatureByCanon849]
+
+example : Not (BaptismNatureByCanon849 { baptism849 with baptismConfiguresToChristByIndelibleCharacter := False }) := by
+  simp [BaptismNatureByCanon849]
+
+example : Not (BaptismNatureByCanon849 { baptism849 with actuallyWashWithWater := fun _ _ => False }) := by
+  simp [BaptismNatureByCanon849, BaptismConferralByCanon849.matterAndFormRequiredForValidity, baptism849]
+
+example : Not (BaptismNatureByCanon849 { baptism849 with washingUsesTrueWater := fun event p => event = false ∧ p = false }) := by
+  simp [BaptismNatureByCanon849, BaptismConferralByCanon849.matterAndFormRequiredForValidity, baptism849]
+
+example : Not (BaptismNatureByCanon849 { baptism849 with conferralUsesDueVerbalForm := fun event p => event = true ∧ p = true }) := by
+  simp [BaptismNatureByCanon849, BaptismConferralByCanon849.matterAndFormRequiredForValidity, baptism849]
+
+example : let b := { baptism849 with validlyConferred := fun _ _ => False }
+  BaptismNatureByCanon849 b ∧ b.matterAndFormRequiredForValidity ∧ Not (b.validlyConferred b.baptism b.recipient) := by
+  simp [BaptismNatureByCanon849, BaptismConferralByCanon849.matterAndFormRequiredForValidity, baptism849]
+
+example (b : BaptismConferralByCanon849) (rule : BaptismNatureByCanon849 b)
+    (missing : Not b.matterAndFormRequiredForValidity) : Not (b.validlyConferred b.baptism b.recipient) :=
+  CanonLaw.Stage4.BookIVSubstantive.canon849_missing_true_water_or_verbal_form_blocks_baptism_model b rule missing
+
+private def baptismAuthority849 : BaptismSupplementaryAuthorityCaseByCanon849 where
+  conferral := baptism849
+  gestisVerbisque2024Applies := True
+  matterOrFormAlteredInThisCelebration := False
+  validityOfAlteredCelebrationIsDoubtful := False
+  alteredCelebrationDiscernmentWithinDDFCompetence := False
+  responsum2008Applies := True
+  responsum2020Applies := True
+  actualCelebrationAttempted := fun event p => event = true ∧ p = false
+  identifiedFormulaUsed := fun _ _ => .other
+  absoluteBaptismRequiredFollowingAttempt := fun _ _ => False
+
+example : BaptismValidityRequiresIntentionByGestisVerbisque2024 baptismAuthority849 := by
+  simp [BaptismValidityRequiresIntentionByGestisVerbisque2024, baptismAuthority849, baptism849]
+
+example : Not (BaptismValidityRequiresIntentionByGestisVerbisque2024
+    { baptismAuthority849 with
+      conferral := { baptism849 with ministerIntendsToDoWhatChurchDoes := fun minister event => minister = false ∧ event = true } }) := by
+  simp [BaptismValidityRequiresIntentionByGestisVerbisque2024, baptismAuthority849, baptism849]
+
+example : BaptismValidityRequiresIntentionByGestisVerbisque2024
+    { baptismAuthority849 with
+      conferral := { baptism849 with
+        validlyConferred := fun _ _ => False
+        ministerIntendsToDoWhatChurchDoes := fun _ _ => False } } := by
+  simp [BaptismValidityRequiresIntentionByGestisVerbisque2024]
+
+private def rejectedBaptism849 : BaptismSupplementaryAuthorityCaseByCanon849 :=
+  { baptismAuthority849 with
+    conferral := { baptism849 with
+      validlyConferred := fun _ _ => False
+      conferralUsesDueVerbalForm := fun _ _ => False }
+    identifiedFormulaUsed := fun _ _ => .creatorRedeemerSanctifier
+    absoluteBaptismRequiredFollowingAttempt := fun event p => event = true ∧ p = false }
+
+example : BaptismFormulaRejectedByCDFResponsa rejectedBaptism849 ∧ BaptismFormulaResponsesByCDF2008And2020 rejectedBaptism849 := by
+  simp [BaptismFormulaResponsesByCDF2008And2020, BaptismFormulaRejectedByCDFResponsa,
+    rejectedBaptism849, baptismAuthority849, baptism849]
+
+example : BaptismFormulaRejectedByCDFResponsa
+    { rejectedBaptism849 with identifiedFormulaUsed := fun _ _ => .creatorLiberatorSustainer } ∧
+    BaptismFormulaResponsesByCDF2008And2020
+    { rejectedBaptism849 with identifiedFormulaUsed := fun _ _ => .creatorLiberatorSustainer } := by
+  simp [BaptismFormulaResponsesByCDF2008And2020, BaptismFormulaRejectedByCDFResponsa,
+    rejectedBaptism849, baptismAuthority849, baptism849]
+
+example : BaptismFormulaRejectedByCDFResponsa
+    { rejectedBaptism849 with identifiedFormulaUsed := fun _ _ => .weBaptizeTrinitarian } ∧
+    BaptismFormulaResponsesByCDF2008And2020
+    { rejectedBaptism849 with identifiedFormulaUsed := fun _ _ => .weBaptizeTrinitarian } := by
+  simp [BaptismFormulaResponsesByCDF2008And2020, BaptismFormulaRejectedByCDFResponsa,
+    rejectedBaptism849, baptismAuthority849, baptism849]
+
+example : Not (BaptismFormulaResponsesByCDF2008And2020
+    { rejectedBaptism849 with absoluteBaptismRequiredFollowingAttempt := fun _ _ => False }) := by
+  simp [BaptismFormulaResponsesByCDF2008And2020, BaptismFormulaRejectedByCDFResponsa,
+    rejectedBaptism849, baptismAuthority849, baptism849]
+
+example : Not (BaptismFormulaResponsesByCDF2008And2020
+    { rejectedBaptism849 with conferral := baptism849 }) := by
+  simp [BaptismFormulaResponsesByCDF2008And2020, BaptismFormulaRejectedByCDFResponsa,
+    rejectedBaptism849, baptismAuthority849, baptism849]
+
+example : Not (BaptismFormulaRejectedByCDFResponsa
+    { rejectedBaptism849 with
+      identifiedFormulaUsed := fun (event : Bool) _ => if event then .other else .creatorRedeemerSanctifier }) := by
+  simp [BaptismFormulaRejectedByCDFResponsa, rejectedBaptism849, baptismAuthority849, baptism849]
+
+example : Not (BaptismFormulaRejectedByCDFResponsa
+    { rejectedBaptism849 with responsum2008Applies := False }) := by
+  simp [BaptismFormulaRejectedByCDFResponsa, rejectedBaptism849, baptismAuthority849, baptism849]
+
+example : Not (BaptismFormulaRejectedByCDFResponsa
+    { rejectedBaptism849 with actualCelebrationAttempted := fun _ _ => False }) := by
+  simp [BaptismFormulaRejectedByCDFResponsa]
+
+example : DoubtfulBaptismAlterationDiscernmentByGestisVerbisque2024
+    { baptismAuthority849 with
+      matterOrFormAlteredInThisCelebration := True
+      validityOfAlteredCelebrationIsDoubtful := True
+      alteredCelebrationDiscernmentWithinDDFCompetence := True } := by
+  simp [DoubtfulBaptismAlterationDiscernmentByGestisVerbisque2024]
+
+example : Not (DoubtfulBaptismAlterationDiscernmentByGestisVerbisque2024
+    { baptismAuthority849 with
+      matterOrFormAlteredInThisCelebration := True
+      validityOfAlteredCelebrationIsDoubtful := True }) := by
+  simp [DoubtfulBaptismAlterationDiscernmentByGestisVerbisque2024, baptismAuthority849]
+
+example : DoubtfulBaptismAlterationDiscernmentByGestisVerbisque2024
+    { baptismAuthority849 with matterOrFormAlteredInThisCelebration := True } := by
+  simp [DoubtfulBaptismAlterationDiscernmentByGestisVerbisque2024, baptismAuthority849]
+
+-- c850: ordinary approved order, or urgent necessity with the essential
+-- requirements retained. Observing a permitted optional ceremony is not barred.
+private def baptismOrder850 : BaptismalOrderCaseByCanon850 where
+  conferral := baptism849
+  book := Bool
+  actualBaptismalAdministrationAttempted := True
+  urgentNecessity := False
+  governingBaptismalBook := fun book => book = true
+  bookApprovedByCompetentAuthority := fun book => book = true
+  actualAdministrationFollowsOrderPrescribedBy := fun book => book = true
+  otherReviewedValidityRequirementsObserved := True
+  nonessentialCeremoniesObligatoryInThisCase := True
+  permittedNonessentialCeremoniesObserved := True
+
+example : BaptismalOrderByCanon850 baptismOrder850 := by
+  intro _
+  refine ⟨?_, fun impossible => False.elim impossible⟩
+  intro _
+  exact ⟨⟨true, rfl⟩, fun _ governs => ⟨governs, governs⟩⟩
+
+example : Not (BaptismalOrderByCanon850
+    { baptismOrder850 with bookApprovedByCompetentAuthority := fun book => book = false }) := by
+  intro rule
+  have approved := (((rule True.intro).1 id).2 true rfl).1
+  simp [baptismOrder850] at approved
+
+example : Not (BaptismalOrderByCanon850
+    { baptismOrder850 with actualAdministrationFollowsOrderPrescribedBy := fun _ => False }) := by
+  intro rule
+  exact (((rule True.intro).1 id).2 true rfl).2
+
+example : Not (BaptismalOrderByCanon850
+    { baptismOrder850 with governingBaptismalBook := fun _ => False }) := by
+  intro rule
+  obtain ⟨_, impossible⟩ := ((rule True.intro).1 id).1
+  exact impossible
+
+private def urgentBaptismOrder850 : BaptismalOrderCaseByCanon850 :=
+  { baptismOrder850 with
+    conferral := { baptism849 with validlyConferred := fun _ _ => False }
+    urgentNecessity := True
+    actualAdministrationFollowsOrderPrescribedBy := fun _ => False
+    nonessentialCeremoniesObligatoryInThisCase := False
+    permittedNonessentialCeremoniesObserved := False }
+
+example : BaptismalOrderByCanon850 urgentBaptismOrder850 ∧
+    Not (urgentBaptismOrder850.conferral.validlyConferred urgentBaptismOrder850.conferral.baptism urgentBaptismOrder850.conferral.recipient) := by
+  simp [BaptismalOrderByCanon850, BaptismalOrderCaseByCanon850.essentialValidityRequirementsObserved,
+    BaptismConferralByCanon849.matterAndFormRequiredForValidity, urgentBaptismOrder850, baptismOrder850, baptism849]
+
+example : BaptismalOrderByCanon850 { urgentBaptismOrder850 with permittedNonessentialCeremoniesObserved := True } := by
+  simp [BaptismalOrderByCanon850, BaptismalOrderCaseByCanon850.essentialValidityRequirementsObserved,
+    BaptismConferralByCanon849.matterAndFormRequiredForValidity, urgentBaptismOrder850, baptismOrder850, baptism849]
+
+example : Not (BaptismalOrderByCanon850
+    { urgentBaptismOrder850 with conferral := { baptism849 with actuallyWashWithWater := fun _ _ => False } }) := by
+  simp [BaptismalOrderByCanon850, BaptismalOrderCaseByCanon850.essentialValidityRequirementsObserved,
+    BaptismConferralByCanon849.matterAndFormRequiredForValidity, urgentBaptismOrder850, baptismOrder850, baptism849]
+
+example : Not (BaptismalOrderByCanon850
+    { urgentBaptismOrder850 with conferral := { baptism849 with washingUsesTrueWater := fun _ _ => False } }) := by
+  simp [BaptismalOrderByCanon850, BaptismalOrderCaseByCanon850.essentialValidityRequirementsObserved,
+    BaptismConferralByCanon849.matterAndFormRequiredForValidity, urgentBaptismOrder850, baptismOrder850, baptism849]
+
+example : Not (BaptismalOrderByCanon850
+    { urgentBaptismOrder850 with conferral := { baptism849 with conferralUsesDueVerbalForm := fun _ _ => False } }) := by
+  simp [BaptismalOrderByCanon850, BaptismalOrderCaseByCanon850.essentialValidityRequirementsObserved,
+    BaptismConferralByCanon849.matterAndFormRequiredForValidity, urgentBaptismOrder850, baptismOrder850, baptism849]
+
+example : Not (BaptismalOrderByCanon850
+    { urgentBaptismOrder850 with conferral := { baptism849 with ministerIntendsToDoWhatChurchDoes := fun _ _ => False } }) := by
+  simp [BaptismalOrderByCanon850, BaptismalOrderCaseByCanon850.essentialValidityRequirementsObserved,
+    BaptismConferralByCanon849.matterAndFormRequiredForValidity, urgentBaptismOrder850, baptismOrder850, baptism849]
+
+example : Not (BaptismalOrderByCanon850
+    { urgentBaptismOrder850 with otherReviewedValidityRequirementsObserved := False }) := by
+  simp [BaptismalOrderByCanon850, BaptismalOrderCaseByCanon850.essentialValidityRequirementsObserved,
+    urgentBaptismOrder850, baptismOrder850]
+
+example : Not (BaptismalOrderByCanon850
+    { urgentBaptismOrder850 with nonessentialCeremoniesObligatoryInThisCase := True }) := by
+  simp [BaptismalOrderByCanon850, urgentBaptismOrder850, baptismOrder850]
+
+example : BaptismalOrderByCanon850
+    { urgentBaptismOrder850 with
+      actualBaptismalAdministrationAttempted := False
+      otherReviewedValidityRequirementsObserved := False } := by
+  simp [BaptismalOrderByCanon850]
+
+-- c851 heading: preparation is owed for the intended or actual celebration,
+-- independently of actual execution and without imposing both age-specific routes.
+private def baptismPreparation851 : BaptismPreparationCaseByCanon851 where
+  conferral := baptism849
+  celebrationIntended := True
+  actualCelebrationAttempted := False
+  properPreparationOwed := True
+  actualPreparationProvidedAsDueInCircumstances := False
+
+example : BaptismPreparationByCanon851 baptismPreparation851 ∧
+    Not baptismPreparation851.actualCelebrationAttempted := by
+  simp [BaptismPreparationByCanon851, baptismPreparation851]
+
+example : Not (BaptismPreparationByCanon851
+    { baptismPreparation851 with properPreparationOwed := False }) := by
+  simp [BaptismPreparationByCanon851, baptismPreparation851]
+
+example : BaptismPreparationByCanon851
+    { baptismPreparation851 with
+      actualCelebrationAttempted := True
+      actualPreparationProvidedAsDueInCircumstances := True } := by
+  simp [BaptismPreparationByCanon851, baptismPreparation851]
+
+example : Not (BaptismPreparationByCanon851
+    { baptismPreparation851 with actualCelebrationAttempted := True }) := by
+  simp [BaptismPreparationByCanon851, baptismPreparation851]
+
+example : Not (BaptismPreparationByCanon851
+    { baptismPreparation851 with
+      celebrationIntended := False
+      actualCelebrationAttempted := True
+      properPreparationOwed := False }) := by
+  simp [BaptismPreparationByCanon851, baptismPreparation851]
+
+example : BaptismPreparationByCanon851
+    { baptismPreparation851 with celebrationIntended := False, properPreparationOwed := False } := by
+  simp [BaptismPreparationByCanon851, baptismPreparation851]
+
+-- c851 n1: the actual intending adult and each possible prescribed stage,
+-- with the applicable conference's own adapted order and special norms.
+private def adultPreparation851i1 : AdultCatechumenateCaseByCanon851maini1 where
+  preparation := baptismPreparation851
+  stage := Bool
+  conference := Bool
+  relevantConference := true
+  adultBaptismNormsApplyTo := fun p => p = false
+  intendsToReceiveBaptism := fun p => p = false
+  catechumenateAdmissionOwed := fun p => p = false
+  admissionDueAtAssessment := False
+  actuallyAdmittedToCatechumenate := fun _ => False
+  stagePrescribedByAdaptedOrderOf := fun conference _ => conference = true
+  stagePossibleFor := fun p stage => p = false ∧ stage = true
+  stageDueAtAssessment := fun _ => False
+  progressionOwed := fun p stage => p = false ∧ stage = true
+  actuallyLedThroughStage := fun _ _ => False
+  actualProgressionConformsToAdaptedOrderOf := fun p _ conference => p = false ∧ conference = true
+  actualProgressionConformsToApplicableSpecialNormsOf := fun p _ conference => p = false ∧ conference = true
+
+example : AdultCatechumenateByCanon851maini1 adultPreparation851i1 ∧
+    Not (adultPreparation851i1.actuallyAdmittedToCatechumenate adultPreparation851i1.preparation.conferral.recipient) := by
+  constructor
+  · intro _
+    refine ⟨rfl, id, ?_, ?_⟩
+    · intro stage _ possible
+      exact ⟨possible, id⟩
+    · intro _ impossible
+      exact False.elim impossible
+  · exact id
+
+example : Not (AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with catechumenateAdmissionOwed := fun _ => False }) := by
+  intro h
+  exact (h ⟨rfl, rfl⟩).1
+
+example : AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with
+      intendsToReceiveBaptism := fun p => p = true
+      catechumenateAdmissionOwed := fun _ => False } := by
+  simp [AdultCatechumenateByCanon851maini1, AdultCatechumenateCaseByCanon851maini1.intendingAdult,
+    adultPreparation851i1, baptismPreparation851, baptism849]
+
+example : AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with
+      adultBaptismNormsApplyTo := fun p => p = true
+      catechumenateAdmissionOwed := fun _ => False } := by
+  simp [AdultCatechumenateByCanon851maini1, AdultCatechumenateCaseByCanon851maini1.intendingAdult,
+    adultPreparation851i1, baptismPreparation851, baptism849]
+
+example : Not (AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with admissionDueAtAssessment := True }) := by
+  intro h
+  exact (h ⟨rfl, rfl⟩).2.1 True.intro
+
+example : AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with
+      stagePossibleFor := fun _ _ => False
+      progressionOwed := fun _ _ => False } := by
+  intro _
+  refine ⟨rfl, id, ?_, ?_⟩
+  · intro _ _ impossible
+    exact False.elim impossible
+  · intro _ impossible
+    exact False.elim impossible
+
+example : Not (AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with progressionOwed := fun p stage => p = true ∧ stage = true }) := by
+  intro h
+  have owed := ((h ⟨rfl, rfl⟩).2.2.1 true rfl ⟨rfl, rfl⟩).1
+  simp [adultPreparation851i1, baptismPreparation851, baptism849] at owed
+
+example : Not (AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with stageDueAtAssessment := fun stage => stage = true }) := by
+  intro h
+  exact ((h ⟨rfl, rfl⟩).2.2.1 true rfl ⟨rfl, rfl⟩).2 rfl
+
+example : AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with
+      admissionDueAtAssessment := True
+      actuallyAdmittedToCatechumenate := fun p => p = false
+      stageDueAtAssessment := fun stage => stage = true
+      actuallyLedThroughStage := fun p stage => p = false ∧ stage = true } := by
+  intro _
+  refine ⟨rfl, fun _ => rfl, ?_, ?_⟩
+  · intro _ _ possible
+    exact ⟨possible, fun _ => possible⟩
+  · intro _ _
+    exact ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
+
+example : Not (AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with
+      actuallyLedThroughStage := fun p stage => p = false ∧ stage = true
+      actualProgressionConformsToAdaptedOrderOf := fun _ _ conference => conference = false }) := by
+  intro h
+  have conforms := ((h ⟨rfl, rfl⟩).2.2.2 true ⟨rfl, rfl⟩).1
+  simp [adultPreparation851i1] at conforms
+
+example : Not (AdultCatechumenateByCanon851maini1
+    { adultPreparation851i1 with
+      actuallyLedThroughStage := fun p stage => p = false ∧ stage = true
+      actualProgressionConformsToApplicableSpecialNormsOf := fun _ _ conference => conference = false }) := by
+  intro h
+  have conforms := ((h ⟨rfl, rfl⟩).2.2.2 true ⟨rfl, rfl⟩).2
+  simp [adultPreparation851i1] at conforms
+
+-- c851 n2: distinct infant, parent, sponsor, pastor, delegate and family.
+private def infantBaptism851i2 : BaptismConferralByCanon849 where
+  person := Nat
+  conferral := Bool
+  recipient := 0
+  minister := 1
+  baptism := true
+  baptismGatewayToSacraments := True
+  baptismNecessaryForSalvationInFactOrVoto := True
+  baptismFreesFromSins := True
+  baptismRegeneratesAsChildOfGod := True
+  baptismConfiguresToChristByIndelibleCharacter := True
+  baptismIncorporatesIntoChurch := True
+  validlyConferred := fun _ _ => False
+  actuallyWashWithWater := fun _ _ => False
+  washingUsesTrueWater := fun _ _ => False
+  conferralUsesDueVerbalForm := fun _ _ => False
+  ministerIntendsToDoWhatChurchDoes := fun _ _ => False
+
+private def infantPreparation851i2 : InfantPreparationCaseByCanon851maini2 where
+  preparation := { baptismPreparation851 with conferral := infantBaptism851i2 }
+  family := Bool
+  pastor := (1 : Nat)
+  infantBaptismRouteApplies := True
+  isResponsiblePastorFor := fun (pastor recipient : Nat) => pastor = 1 ∧ recipient = 0
+  isParentOf := fun (p recipient : Nat) => p = 2 ∧ recipient = 0
+  willUndertakeSponsorFor := fun (p recipient : Nat) => p = 3 ∧ recipient = 0
+  owesInstructionInMeaning := fun (p : Nat) => p = 2 ∨ p = 3
+  owesInstructionInObligations := fun (p : Nat) => p = 2 ∨ p = 3
+  instructionDueAtAssessment := fun _ => True
+  properlyTaughtMeaning := fun (p : Nat) => p = 2 ∨ p = 3
+  properlyTaughtObligations := fun (p : Nat) => p = 2 ∨ p = 3
+  pastorOwesCareForParent := fun (pastor parent : Nat) => pastor = 1 ∧ parent = 2
+  entrustedByPastorForPreparation := fun (pastor actor : Nat) => pastor = 1 ∧ actor = 4
+  actualPastoralAdviceProvidedTo := fun (actor parent : Nat) => actor = 4 ∧ parent = 2
+  actualCommonPrayerProvidedWith := fun (actor parent : Nat) => actor = 1 ∧ parent = 2
+  pastorOwesGatheringSeveralFamilies := fun (pastor : Nat) => pastor = 1
+  familyGatheringDueAtAssessment := True
+  actuallyGatheredSeveralFamiliesForPreparation := fun (actor : Nat) => actor = 4
+  familyConcernedInPreparation := fun _ => True
+  visitingFamilyIsPossible := fun family => family = true
+  familyVisitDueAtAssessment := fun _ => True
+  pastorOwesFamilyVisit := fun (pastor : Nat) family => pastor = 1 ∧ family = true
+  actuallyVisitedFamilyForPreparation := fun (actor : Nat) family => actor = 4 ∧ family = true
+
+example : InfantPreparationByCanon851maini2 infantPreparation851i2 := by
+  intro _
+  refine ⟨?_, ⟨⟨rfl, rfl⟩, ?_, rfl, ?_, ?_⟩⟩
+  · intro p relevant
+    have membership : p = (2 : Nat) ∨ p = (3 : Nat) := relevant.elim (fun parent => Or.inl parent.1) (fun sponsor => Or.inr sponsor.1)
+    exact ⟨membership, membership, fun _ => ⟨membership, membership⟩⟩
+  · intro parent isParent
+    exact ⟨⟨rfl, isParent.1⟩, fun _ =>
+      ⟨⟨(4 : Nat), Or.inr ⟨rfl, rfl⟩, ⟨rfl, isParent.1⟩⟩, ⟨(1 : Nat), Or.inl rfl, ⟨rfl, isParent.1⟩⟩⟩⟩
+  · intro _
+    exact ⟨(4 : Nat), Or.inr ⟨rfl, rfl⟩, rfl⟩
+  · intro family _ possible
+    exact ⟨⟨rfl, possible⟩, fun _ => ⟨(4 : Nat), Or.inr ⟨rfl, rfl⟩, ⟨rfl, possible⟩⟩⟩
+
+example : Not (InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with properlyTaughtMeaning := fun (p : Nat) => p = 2 }) := by
+  intro h
+  have taught := (((h True.intro).1 (3 : Nat) (Or.inr ⟨rfl, rfl⟩)).2.2 True.intro).1
+  simp [infantPreparation851i2] at taught
+
+example : Not (InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with properlyTaughtObligations := fun (p : Nat) => p = 3 }) := by
+  intro h
+  have taught := (((h True.intro).1 (2 : Nat) (Or.inl ⟨rfl, rfl⟩)).2.2 True.intro).2
+  simp [infantPreparation851i2] at taught
+
+example : Not (InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with pastor := (5 : Nat) }) := by
+  intro h
+  have pastor := (h True.intro).2.1.1
+  simp [infantPreparation851i2] at pastor
+
+example : Not (InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with actualPastoralAdviceProvidedTo := fun (actor parent : Nat) => actor = 5 ∧ parent = 2 }) := by
+  intro h
+  obtain ⟨actor, authorized, advice⟩ := (((h True.intro).2.2.1 (2 : Nat) ⟨rfl, rfl⟩).2 True.intro).1
+  have wrong : actor = (5 : Nat) := advice.1
+  subst actor
+  simp [InfantPreparationCaseByCanon851maini2.pastorOrEntrustedByPastor, infantPreparation851i2] at authorized
+  exact (by decide : (5 : Nat) ≠ 1) authorized
+
+example : Not (InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with actualCommonPrayerProvidedWith := fun _ _ => False }) := by
+  intro h
+  obtain ⟨_, _, missing⟩ := (((h True.intro).2.2.1 (2 : Nat) ⟨rfl, rfl⟩).2 True.intro).2
+  exact missing
+
+example : Not (InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with actuallyGatheredSeveralFamiliesForPreparation := fun _ => False }) := by
+  intro h
+  obtain ⟨_, _, missing⟩ := (h True.intro).2.2.2.2.1 True.intro
+  exact missing
+
+example : Not (InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with actuallyVisitedFamilyForPreparation := fun _ _ => False }) := by
+  intro h
+  obtain ⟨_, _, missing⟩ := ((h True.intro).2.2.2.2.2 true True.intro rfl).2 True.intro
+  exact missing
+
+example : InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with infantBaptismRouteApplies := False, owesInstructionInMeaning := fun _ => False } := by
+  simp [InfantPreparationByCanon851maini2]
+
+example : InfantPreparationByCanon851maini2
+    { infantPreparation851i2 with
+      instructionDueAtAssessment := fun _ => False
+      properlyTaughtMeaning := fun _ => False
+      properlyTaughtObligations := fun _ => False
+      actualPastoralAdviceProvidedTo := fun _ _ => False
+      actualCommonPrayerProvidedWith := fun _ _ => False
+      familyGatheringDueAtAssessment := False
+      actuallyGatheredSeveralFamiliesForPreparation := fun _ => False
+      familyVisitDueAtAssessment := fun _ => False
+      actuallyVisitedFamilyForPreparation := fun _ _ => False } := by
+  intro _
+  refine ⟨?_, ⟨⟨rfl, rfl⟩, ?_, rfl, fun impossible => False.elim impossible, ?_⟩⟩
+  · intro p relevant
+    have membership : p = (2 : Nat) ∨ p = (3 : Nat) := relevant.elim (fun parent => Or.inl parent.1) (fun sponsor => Or.inr sponsor.1)
+    exact ⟨membership, membership, fun impossible => False.elim impossible⟩
+  · intro parent isParent
+    exact ⟨⟨rfl, isParent.1⟩, fun impossible => False.elim impossible⟩
+  · intro family _ possible
+    exact ⟨⟨rfl, possible⟩, fun impossible => False.elim impossible⟩
+
+
+-- c.852 §1: the same recipient's completed years and attained use of reason.
+example (b : BaptismalDiscipline) : AdultNormsByCanon852p1
+    { b with recipientCompletedYears := 7, recipientHasAttainedUseOfReason := True, adultNormsApplied := True } := by
+  simp [AdultNormsByCanon852p1]
+
+example (b : BaptismalDiscipline) : AdultNormsByCanon852p1
+    { b with recipientCompletedYears := 13, recipientHasAttainedUseOfReason := True, adultNormsApplied := True } := by
+  simp [AdultNormsByCanon852p1]
+
+example (b : BaptismalDiscipline) : Not (AdultNormsByCanon852p1
+    { b with recipientCompletedYears := 7, recipientHasAttainedUseOfReason := True, adultNormsApplied := False }) := by
+  simp [AdultNormsByCanon852p1, BaptismalDiscipline.adultRecipient]
+
+example (b : BaptismalDiscipline) : Not (AdultNormsByCanon852p1
+    { b with recipientCompletedYears := 12, recipientHasAttainedUseOfReason := True, adultNormsApplied := False }) := by
+  simp [AdultNormsByCanon852p1, BaptismalDiscipline.adultRecipient]
+
+example (b : BaptismalDiscipline) : AdultNormsByCanon852p1
+    { b with recipientCompletedYears := 6, recipientHasAttainedUseOfReason := True, adultNormsApplied := False } := by
+  simp [AdultNormsByCanon852p1, BaptismalDiscipline.adultRecipient]
+
+example (b : BaptismalDiscipline) : AdultNormsByCanon852p1
+    { b with recipientCompletedYears := 7, recipientHasAttainedUseOfReason := False, adultNormsApplied := False } := by
+  simp [AdultNormsByCanon852p1, BaptismalDiscipline.adultRecipient]
+
+example (b : BaptismalDiscipline) : AdultNormsByCanon852p1
+    { b with recipientCompletedYears := 40, recipientHasAttainedUseOfReason := False, adultNormsApplied := False } := by
+  simp [AdultNormsByCanon852p1, BaptismalDiscipline.adultRecipient]
+
+example (b : BaptismalDiscipline) (h : AdultNormsByCanon852p1 b)
+    (pastInfancy : 7 ≤ b.recipientCompletedYears) (reason : b.recipientHasAttainedUseOfReason) :
+    b.adultNormsApplied := canon852p1_adult_baptism_norms_apply_after_infancy_and_rational_use b h ⟨pastInfancy, reason⟩
+
+
+-- c.852 p2: the supplied juridical non-sui-compos finding determines the
+-- infant assimilation for baptism at any age; no inference from age alone.
+example (b : BaptismalDiscipline) : IncapableAssimilationByCanon852p2
+    { b with recipientCompletedYears := 40, notSuiCompos := True, treatedAsInfantForBaptism := True } := by
+  simp [IncapableAssimilationByCanon852p2]
+
+example (b : BaptismalDiscipline) : Not (IncapableAssimilationByCanon852p2
+    { b with recipientCompletedYears := 40, notSuiCompos := True, treatedAsInfantForBaptism := False }) := by
+  simp [IncapableAssimilationByCanon852p2]
+
+example (b : BaptismalDiscipline) : IncapableAssimilationByCanon852p2
+    { b with recipientCompletedYears := 7, notSuiCompos := True, treatedAsInfantForBaptism := True } := by
+  simp [IncapableAssimilationByCanon852p2]
+
+example (b : BaptismalDiscipline) : IncapableAssimilationByCanon852p2
+    { b with recipientCompletedYears := 40, notSuiCompos := False, treatedAsInfantForBaptism := False } := by
+  simp [IncapableAssimilationByCanon852p2]
+
+example (b : BaptismalDiscipline) : IncapableAssimilationByCanon852p2
+    { b with recipientCompletedYears := 40, recipientHasAttainedUseOfReason := False, notSuiCompos := False, treatedAsInfantForBaptism := False } := by
+  simp [IncapableAssimilationByCanon852p2]
+
+example (b : BaptismalDiscipline) (h : IncapableAssimilationByCanon852p2 b)
+    (reviewedNonSuiCompos : b.notSuiCompos) : b.treatedAsInfantForBaptism :=
+  canon852p2_not_sui_compos_person_is_assimilated_to_infant_for_baptism b h reviewedNonSuiCompos
+
+
+-- c.853: the actual/designated water, reviewed necessity, and governing books.
+private def baptismalWater853 : BaptismalWaterCaseByCanon853 where
+  conferral := baptism849
+  water := Bool
+  necessityInConferral := fun _ _ => False
+  waterDesignatedForBaptism := fun e p w => e = true /\ p = false /\ w = true
+  waterActuallyUsedForBaptism := fun e p w => e = true /\ p = false /\ w = true
+  owesBlessingAccordingToLiturgicalBooks := fun e p w => e = true /\ p = false /\ w = true
+  waterBlessed := fun w => w = true
+  blessingConformsToApplicableLiturgicalBooks := fun e p w => e = true /\ p = false /\ w = true
+
+example : BaptismalWaterByCanon853 baptismalWater853 := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with waterBlessed := fun _ => False }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with waterBlessed := fun w => w = false }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with blessingConformsToApplicableLiturgicalBooks := fun _ _ _ => False }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with blessingConformsToApplicableLiturgicalBooks := fun e _ _ => e = false }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with owesBlessingAccordingToLiturgicalBooks := fun _ _ _ => False }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : BaptismalWaterByCanon853
+    { baptismalWater853 with necessityInConferral := fun e p => e = true /\ p = false,
+                             waterBlessed := fun _ => False,
+                             blessingConformsToApplicableLiturgicalBooks := fun _ _ _ => False,
+                             owesBlessingAccordingToLiturgicalBooks := fun _ _ _ => False } := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with necessityInConferral := fun e _ => e = false,
+                             waterBlessed := fun _ => False }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : BaptismalWaterByCanon853
+    { baptismalWater853 with conferral := { baptism849 with actuallyWashWithWater := fun _ _ => False, validlyConferred := fun _ _ => False },
+                             waterActuallyUsedForBaptism := fun _ _ _ => False,
+                             waterBlessed := fun _ => False } := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with conferral := { baptism849 with actuallyWashWithWater := fun _ _ => False, validlyConferred := fun _ _ => False },
+                             waterActuallyUsedForBaptism := fun _ _ _ => False,
+                             owesBlessingAccordingToLiturgicalBooks := fun _ _ _ => False }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with waterDesignatedForBaptism := fun _ _ _ => False,
+                             waterBlessed := fun _ => False }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+example : Not (BaptismalWaterByCanon853
+    { baptismalWater853 with waterActuallyUsedForBaptism := fun _ _ _ => False }) := by
+  simp [BaptismalWaterByCanon853, BaptismalWaterCaseByCanon853.coherentActualWater, baptismalWater853, baptism849]
+
+
+-- c.854: either source method in the same baptism and every applicable
+-- prescript of the actual competent conference.
+private def baptismMode854 : BaptismModeCaseByCanon854 where
+  conferral := baptism849
+  conference := Bool
+  prescript := Bool
+  competentConference := true
+  celebrationIntended := True
+  actualAdministrationAttempted := True
+  owesImmersionOrPouring := True
+  actualImmersion := fun e p => e = true /\ p = false
+  actualPouring := fun _ _ => False
+  applicableModePrescript := fun c e p _ => c = true /\ e = true /\ p = false
+  owesObservanceOfModePrescript := fun c e p _ => c = true /\ e = true /\ p = false
+  actualObservanceOfModePrescript := fun c e p _ => c = true /\ e = true /\ p = false
+
+example : BaptismalModeByCanon854 baptismMode854 := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : BaptismalModeByCanon854
+    { baptismMode854 with actualImmersion := fun _ _ => False,
+                          actualPouring := fun e p => e = true /\ p = false } := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : BaptismalModeByCanon854
+    { baptismMode854 with actualPouring := fun e p => e = true /\ p = false } := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : Not (BaptismalModeByCanon854
+    { baptismMode854 with actualImmersion := fun _ _ => False }) := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : Not (BaptismalModeByCanon854
+    { baptismMode854 with actualImmersion := fun e p => e = true /\ p = true }) := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : Not (BaptismalModeByCanon854
+    { baptismMode854 with actualObservanceOfModePrescript := fun _ _ _ (q : Bool) => q = false }) := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : Not (BaptismalModeByCanon854
+    { baptismMode854 with actualObservanceOfModePrescript := fun c _ _ _ => c = false }) := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : Not (BaptismalModeByCanon854
+    { baptismMode854 with owesObservanceOfModePrescript := fun _ _ _ _ => False }) := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : Not (BaptismalModeByCanon854
+    { baptismMode854 with owesImmersionOrPouring := False }) := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+private def baptismModeIntended854 : BaptismModeCaseByCanon854 :=
+  { baptismMode854 with conferral := { baptism849 with actuallyWashWithWater := fun _ _ => False, validlyConferred := fun _ _ => False },
+                        actualAdministrationAttempted := False,
+                        actualImmersion := fun _ _ => False,
+                        actualObservanceOfModePrescript := fun _ _ _ _ => False }
+
+example : BaptismalModeByCanon854 baptismModeIntended854 := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismModeIntended854, baptismMode854, baptism849]
+
+example : BaptismalModeByCanon854
+    { baptismModeIntended854 with celebrationIntended := False, owesImmersionOrPouring := False,
+                                  owesObservanceOfModePrescript := fun _ _ _ _ => False } := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismModeIntended854, baptismMode854, baptism849]
+
+example : Not (BaptismalModeByCanon854
+    { baptismMode854 with celebrationIntended := False, actualAdministrationAttempted := False,
+                          actualImmersion := fun _ _ => False }) := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+example : BaptismalModeByCanon854
+    { baptismMode854 with applicableModePrescript := fun _ _ _ _ => False,
+                          owesObservanceOfModePrescript := fun _ _ _ _ => False,
+                          actualObservanceOfModePrescript := fun _ _ _ _ => False } := by
+  simp [BaptismalModeByCanon854, BaptismModeCaseByCanon854.actualBaptismModeRelevant, baptismMode854, baptism849]
+
+
+-- c.855: actual parent, actual sponsor and pastor each owe care against
+-- an alien name; the outcome is separate from their actual due care.
+private def baptismName855 : BaptismalNameCaseByCanon855 where
+  conferral := infantBaptism851i2
+  name := Bool
+  pastor := (1 : Nat)
+  namingInBaptismRelevant := True
+  isParentOfCandidate := fun (a p : Nat) => a = 2 /\ p = 0
+  isSponsorForCandidate := fun (a p : Nat) e => a = 3 /\ p = 0 /\ e = true
+  owesCareToAvoidAlienName := fun (a p : Nat) e => (a = 2 /\ p = 0) \/ (a = 3 /\ p = 0 /\ e = true) \/ a = 1
+  careDueAtAssessment := fun _ => True
+  actualDueCareProvided := fun (a p : Nat) e => (a = 2 /\ p = 0) \/ (a = 3 /\ p = 0 /\ e = true) \/ a = 1
+  nameActuallyGiven := fun e (p : Nat) n => e = true /\ p = 0 /\ n = false
+  alienToChristianSensibility := fun n => n = true
+
+example : BaptismalNameByCanon855 baptismName855 := by
+  intro _ actor responsible
+  exact And.intro responsible (fun _ => responsible)
+
+example : BaptismalNameOutcomeByCanon855 baptismName855 := by
+  simp [BaptismalNameOutcomeByCanon855, baptismName855, infantBaptism851i2]
+
+example : Not (BaptismalNameByCanon855
+    { baptismName855 with owesCareToAvoidAlienName := fun (a : Nat) _ _ => a = 3 \/ a = 1 }) := by
+  intro h
+  have missing := (h (Or.inl True.intro) (2 : Nat) (Or.inl (And.intro rfl rfl))).1
+  simp at missing
+
+example : Not (BaptismalNameByCanon855
+    { baptismName855 with owesCareToAvoidAlienName := fun (a : Nat) _ _ => a = 2 \/ a = 1 }) := by
+  intro h
+  have missing := (h (Or.inl True.intro) (3 : Nat) (Or.inr (Or.inl (And.intro rfl (And.intro rfl rfl))))).1
+  simp at missing
+
+example : Not (BaptismalNameByCanon855
+    { baptismName855 with owesCareToAvoidAlienName := fun (a : Nat) _ _ => a = 2 \/ a = 3 }) := by
+  intro h
+  have missing := (h (Or.inl True.intro) (1 : Nat) (Or.inr (Or.inr rfl))).1
+  simp at missing
+
+example : Not (BaptismalNameByCanon855
+    { baptismName855 with actualDueCareProvided := fun (a : Nat) _ _ => a = 2 \/ a = 1 }) := by
+  intro h
+  have missing := (h (Or.inl True.intro) (3 : Nat) (Or.inr (Or.inl (And.intro rfl (And.intro rfl rfl))))).2 True.intro
+  simp at missing
+
+example : BaptismalNameByCanon855
+    { baptismName855 with careDueAtAssessment := fun _ => False, actualDueCareProvided := fun _ _ _ => False } := by
+  intro _ actor responsible
+  exact And.intro responsible (fun impossible => False.elim impossible)
+
+example : Not (BaptismalNameOutcomeByCanon855
+    { baptismName855 with nameActuallyGiven := fun e (p : Nat) n => e = true /\ p = 0 /\ n = true }) := by
+  simp [BaptismalNameOutcomeByCanon855, baptismName855, infantBaptism851i2]
+
+example : BaptismalNameByCanon855
+    { baptismName855 with nameActuallyGiven := fun e (p : Nat) n => e = true /\ p = 0 /\ n = true } := by
+  intro _ actor responsible
+  exact And.intro responsible (fun _ => responsible)
+
+example : BaptismalNameOutcomeByCanon855
+    { baptismName855 with nameActuallyGiven := fun e (p : Nat) n => e = false /\ p = 0 /\ n = true } := by
+  simp [BaptismalNameOutcomeByCanon855, baptismName855, infantBaptism851i2]
+
+example : Not (BaptismalNameByCanon855
+    { baptismName855 with namingInBaptismRelevant := False, owesCareToAvoidAlienName := fun _ _ _ => False }) := by
+  intro h
+  exact (h (Or.inr (Exists.intro false (And.intro rfl (And.intro rfl rfl)))) (1 : Nat) (Or.inr (Or.inr rfl))).1
+
+example : BaptismalNameByCanon855
+    { baptismName855 with namingInBaptismRelevant := False, nameActuallyGiven := fun _ _ _ => False,
+                          owesCareToAvoidAlienName := fun _ _ _ => False } := by
+  simp [BaptismalNameByCanon855]
+
+
+-- c.856: the day permission includes weekdays; recommendations are not
+-- scheduling conditions. Here true denotes Sunday and false another day.
+private def baptismDay856 : BaptismalDayCaseByCanon856 where
+  day := Bool
+  permittedAsFarAsDayCriterion := fun _ => True
+  ordinarySundayCelebrationRecommended := True
+  easterVigilCelebrationPossible := True
+  easterVigilCelebrationRecommended := True
+
+example : BaptismalDayByCanon856 baptismDay856 := by
+  simp [BaptismalDayByCanon856, baptismDay856]
+
+example : baptismDay856.permittedAsFarAsDayCriterion false :=
+  canon856_any_day_permitted_as_far_as_day_criterion baptismDay856 (by
+    simp [BaptismalDayByCanon856, baptismDay856]) false
+
+example : Not (BaptismalDayByCanon856
+    { baptismDay856 with permittedAsFarAsDayCriterion := fun (d : Bool) => d = true }) := by
+  simp [BaptismalDayByCanon856, baptismDay856]
+
+example : Not (BaptismalDayByCanon856
+    { baptismDay856 with ordinarySundayCelebrationRecommended := False }) := by
+  simp [BaptismalDayByCanon856, baptismDay856]
+
+example : Not (BaptismalDayByCanon856
+    { baptismDay856 with easterVigilCelebrationRecommended := False }) := by
+  simp [BaptismalDayByCanon856, baptismDay856]
+
+example : BaptismalDayByCanon856
+    { baptismDay856 with easterVigilCelebrationPossible := False,
+                         easterVigilCelebrationRecommended := False } := by
+  simp [BaptismalDayByCanon856, baptismDay856]
+
+example : BaptismalDayByCanon856
+    { baptismDay856 with easterVigilCelebrationPossible := False } := by
+  simp [BaptismalDayByCanon856, baptismDay856]
+
+example : Not (BaptismalDayByCanon856
+    { baptismDay856 with ordinarySundayCelebrationRecommended := False,
+                         easterVigilCelebrationPossible := False }) := by
+  simp [BaptismalDayByCanon856, baptismDay856]
+
+
+-- c.857 p1: proper-place category outside necessity, separate from the
+-- authorization of particular sites and other source-specific alternatives.
+private def baptismPlace857p1 : BaptismalPlaceCaseByCanon857p1 where
+  conferral := baptism849
+  place := Nat
+  celebrationPlace := (1 : Nat)
+  necessityInConferral := fun _ _ => False
+  isChurch := fun (p : Nat) => p = 1
+  isOratory := fun (p : Nat) => p = 2
+  isProperPlaceCategoryByCanon857p1 := fun (p : Nat) => p = 1 \/ p = 2
+
+example : BaptismalPlaceByCanon857p1 baptismPlace857p1 := by
+  simp [BaptismalPlaceByCanon857p1, baptismPlace857p1]
+
+example : baptismPlace857p1.isProperPlaceCategoryByCanon857p1 (2 : Nat) :=
+  (canon857p1_proper_baptism_place_is_church_or_oratory_except_necessity baptismPlace857p1
+    (by simp [BaptismalPlaceByCanon857p1, baptismPlace857p1]) (fun impossible => impossible) (2 : Nat)).mpr (Or.inr rfl)
+
+example : baptismPlace857p1.isProperPlaceCategoryByCanon857p1 baptismPlace857p1.celebrationPlace :=
+  Or.inl rfl
+
+example : Not (BaptismalPlaceByCanon857p1
+    { baptismPlace857p1 with isProperPlaceCategoryByCanon857p1 := fun (p : Nat) => p = 1 }) := by
+  intro h
+  have wrong := (h (fun impossible => impossible) (2 : Nat)).mpr (Or.inr rfl)
+  simp at wrong
+
+example : Not (BaptismalPlaceByCanon857p1
+    { baptismPlace857p1 with isProperPlaceCategoryByCanon857p1 := fun _ => True }) := by
+  intro h
+  have wrong := (h (fun impossible => impossible) (3 : Nat)).mp True.intro
+  simp [baptismPlace857p1] at wrong
+
+example : BaptismalPlaceByCanon857p1
+    { baptismPlace857p1 with necessityInConferral := fun e p => e = true /\ p = false,
+                             isProperPlaceCategoryByCanon857p1 := fun _ => True } := by
+  simp [BaptismalPlaceByCanon857p1, baptismPlace857p1, baptism849]
+
+example : Not (BaptismalPlaceByCanon857p1
+    { baptismPlace857p1 with necessityInConferral := fun e _ => e = false,
+                             isProperPlaceCategoryByCanon857p1 := fun _ => True }) := by
+  intro h
+  have wrong := (h (by simp [baptismPlace857p1, baptism849]) (3 : Nat)).mp True.intro
+  simp [baptismPlace857p1] at wrong
+
+example : BaptismalPlaceByCanon857p1 { baptismPlace857p1 with celebrationPlace := (3 : Nat) } := by
+  simp [BaptismalPlaceByCanon857p1, baptismPlace857p1]
+
+example : Not (baptismPlace857p1.isProperPlaceCategoryByCanon857p1 (3 : Nat)) := by
+  simp [baptismPlace857p1]
+
+
+-- c.857 p2: positive reviewed adult/infant classification, c.852 p2
+-- assimilation, different own/parental parish and same-place just cause.
+private def baptismParish857p2 (d : BaptismalDiscipline) : BaptismalParishCaseByCanon857p2 where
+  discipline := d
+  site := baptismPlace857p1
+  ownParishChurchOf := fun p (site : Nat) => p = false /\ site = 1
+  parentsProperParishChurchOf := fun p (site : Nat) => p = false /\ site = 2
+  justCauseSuggestsDifferentPlace := fun _ _ _ => False
+
+private def adultParish857p2 (d : BaptismalDiscipline) : BaptismalParishCaseByCanon857p2 :=
+  baptismParish857p2 { d with recipientCompletedYears := 7, recipientHasAttainedUseOfReason := True, notSuiCompos := False }
+
+private def infantParish857p2 (d : BaptismalDiscipline) : BaptismalParishCaseByCanon857p2 :=
+  { baptismParish857p2 { d with recipientCompletedYears := 6, recipientHasAttainedUseOfReason := True, notSuiCompos := False } with
+    site := { baptismPlace857p1 with celebrationPlace := (2 : Nat) } }
+
+private def assimilatedParish857p2 (d : BaptismalDiscipline) : BaptismalParishCaseByCanon857p2 :=
+  { baptismParish857p2 { d with recipientCompletedYears := 40, recipientHasAttainedUseOfReason := True, notSuiCompos := True } with
+    site := { baptismPlace857p1 with celebrationPlace := (2 : Nat) } }
+
+example (d : BaptismalDiscipline) : BaptismalParishByCanon857p2 (adultParish857p2 d) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : Not (BaptismalParishByCanon857p2
+    { adultParish857p2 d with site := { baptismPlace857p1 with celebrationPlace := (2 : Nat) } }) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : BaptismalParishByCanon857p2
+    { adultParish857p2 d with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat) }, justCauseSuggestsDifferentPlace := fun e p (site : Nat) => e = true /\ p = false /\ site = 3 } := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : Not (BaptismalParishByCanon857p2
+    { adultParish857p2 d with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat) }, justCauseSuggestsDifferentPlace := fun _ _ (site : Nat) => site = 2 }) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : BaptismalParishByCanon857p2 (infantParish857p2 d) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, infantParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : Not (BaptismalParishByCanon857p2
+    { infantParish857p2 d with site := baptismPlace857p1 }) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, infantParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : BaptismalParishByCanon857p2 (assimilatedParish857p2 d) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, assimilatedParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : Not (BaptismalParishByCanon857p2
+    { assimilatedParish857p2 d with site := baptismPlace857p1 }) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, assimilatedParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : Not (BaptismalParishByCanon857p2
+    { adultParish857p2 d with discipline := { d with recipientCompletedYears := 8,
+                                                     recipientHasAttainedUseOfReason := False, notSuiCompos := False } }) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : BaptismalParishByCanon857p2
+    { infantParish857p2 d with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat) }, justCauseSuggestsDifferentPlace := fun e p (site : Nat) => e = true /\ p = false /\ site = 3 } := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, infantParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : Not (BaptismalParishByCanon857p2
+    { infantParish857p2 d with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat) }, justCauseSuggestsDifferentPlace := fun _ p _ => p = true }) := by
+  simp [BaptismalParishByCanon857p2, BaptismalDiscipline.adultRouteForBaptism, BaptismalDiscipline.infantRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, infantParish857p2, baptismParish857p2, baptismPlace857p1, baptism849]
+
+example (d : BaptismalDiscipline) : Not (d.adultRouteForBaptism /\ d.infantRouteForBaptism) :=
+  canon857p2_reviewed_baptism_routes_are_disjoint d
+
+
+-- c.858 p1: two parish churches; two other churches with acquired rights,
+-- even without present fonts; another church merely possessing a font.
+private def parishFont858p1 : ParishFontCaseByCanon858p1 where
+  church := Nat
+  font := Nat
+  right := Bool
+  isParishChurch := fun (c : Nat) => c = 1 \/ c = 2
+  owesBaptismalFont := fun (c : Nat) => c = 1 \/ c = 2
+  hasBaptismalFont := fun (c f : Nat) => ((c = 1 \/ c = 2) \/ c = 4) /\ f = c
+  cumulativeFontRightAlreadyAcquiredByOtherChurch := fun (c : Nat) (r : Bool) => (c = 3 /\ r = false) \/ (c = 5 /\ r = true)
+  acquiredCumulativeFontRightPreserved := fun (c : Nat) (r : Bool) => (c = 3 /\ r = false) \/ (c = 5 /\ r = true)
+
+example : ParishFontByCanon858p1 parishFont858p1 := by
+  constructor
+  · intro c parish
+    exact And.intro parish (Exists.intro c (And.intro (Or.inl parish) rfl))
+  · intro c r acquired
+    exact acquired
+
+example : Not (ParishFontByCanon858p1
+    { parishFont858p1 with hasBaptismalFont := fun (c f : Nat) => c = 1 /\ f = 1 }) := by
+  intro h
+  rcases (h.1 (2 : Nat) (Or.inr rfl)).2 with ⟨f, missing⟩
+  simp at missing
+
+example : Not (ParishFontByCanon858p1
+    { parishFont858p1 with owesBaptismalFont := fun (c : Nat) => c = 1 }) := by
+  intro h
+  have missing := (h.1 (2 : Nat) (Or.inr rfl)).1
+  simp at missing
+
+example : Not (ParishFontByCanon858p1
+    { parishFont858p1 with acquiredCumulativeFontRightPreserved := fun (c : Nat) (r : Bool) => c = 3 /\ r = false }) := by
+  intro h
+  have missing := h.2 (5 : Nat) true (Or.inr (And.intro rfl rfl))
+  simp at missing
+
+example : Not (ParishFontByCanon858p1
+    { parishFont858p1 with acquiredCumulativeFontRightPreserved := fun (c : Nat) (r : Bool) => c = 5 /\ r = true }) := by
+  intro h
+  have missing := h.2 (3 : Nat) false (Or.inl (And.intro rfl rfl))
+  simp at missing
+
+example : ParishFontByCanon858p1
+    { parishFont858p1 with cumulativeFontRightAlreadyAcquiredByOtherChurch := fun _ _ => False,
+                           acquiredCumulativeFontRightPreserved := fun _ _ => False } := by
+  constructor
+  · intro c parish
+    exact And.intro parish (Exists.intro c (And.intro (Or.inl parish) rfl))
+  · intro c r impossible
+    exact False.elim impossible
+
+example : ParishFontByCanon858p1
+    { parishFont858p1 with isParishChurch := fun _ => False, owesBaptismalFont := fun _ => False,
+                           hasBaptismalFont := fun _ _ => False } := by
+  constructor
+  · intro c impossible
+    exact False.elim impossible
+  · intro c r acquired
+    exact acquired
+
+example : Not (ParishFontByCanon858p1
+    { parishFont858p1 with isParishChurch := fun _ => False, hasBaptismalFont := fun _ _ => False,
+                           acquiredCumulativeFontRightPreserved := fun _ _ => False }) := by
+  intro h
+  exact h.2 (3 : Nat) false (Or.inl (And.intro rfl rfl))
+
+example : Not (ParishFontByCanon858p1
+    { parishFont858p1 with acquiredCumulativeFontRightPreserved := fun (c : Nat) (r : Bool) => (c = 3 /\ r = true) \/ (c = 5 /\ r = false) }) := by
+  intro h
+  have wrongRight := h.2 (3 : Nat) false (Or.inl (And.intro rfl rfl))
+  simp at wrongRight
+
+
+-- c.858 p2: the reviewed ordinary, pastor, parish, additional site and
+-- prior hearing on the same decision; faculty does not require exercise.
+private def additionalFont858p2 : AdditionalFontCaseByCanon858p2 where
+  person := Nat
+  parish := Bool
+  site := Nat
+  decisionActor := (1 : Nat)
+  localPastor := (2 : Nat)
+  affectedParish := true
+  parishChurch := (1 : Nat)
+  additionalSite := (2 : Nat)
+  decisionTime := 2
+  isLocalOrdinaryFor := fun (a : Nat) p => a = 1 /\ p = true
+  isLocalPastorFor := fun (a : Nat) p => a = 2 /\ p = true
+  isParishChurchOf := fun (s : Nat) p => s = 1 /\ p = true
+  isChurch := fun (s : Nat) => s = 1 \/ s = 2
+  isOratory := fun (s : Nat) => s = 3
+  withinParishBoundaries := fun (s : Nat) p => (s = 1 \/ s = 2 \/ s = 3) /\ p = true
+  forConvenienceOfFaithful := fun (a : Nat) p (s : Nat) => a = 1 /\ p = true /\ (s = 2 \/ s = 3)
+  heardPastorForThisSite := fun (a q : Nat) p (s : Nat) t => a = 1 /\ q = 2 /\ p = true /\ (s = 2 \/ s = 3) /\ t = 1
+  facultyToPermitFontByThisCanon := True
+  facultyToOrderFontByThisCanon := True
+  actuallyPermitsFontUnderThisCanon := True
+  actuallyOrdersFontUnderThisCanon := False
+
+example : AdditionalFontByCanon858p2 additionalFont858p2 := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : AdditionalFontByCanon858p2
+    { additionalFont858p2 with actuallyPermitsFontUnderThisCanon := False, actuallyOrdersFontUnderThisCanon := True } := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : AdditionalFontByCanon858p2
+    { additionalFont858p2 with actuallyPermitsFontUnderThisCanon := False } := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : AdditionalFontByCanon858p2
+    { additionalFont858p2 with additionalSite := (3 : Nat) } := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with facultyToPermitFontByThisCanon := False }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with facultyToOrderFontByThisCanon := False }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with decisionActor := (3 : Nat) }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with heardPastorForThisSite := fun _ (q : Nat) _ _ t => q = 3 /\ t = 1 }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with heardPastorForThisSite := fun _ _ _ (s : Nat) t => s = 3 /\ t = 1 }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with heardPastorForThisSite := fun _ _ _ _ t => t = 2 }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with heardPastorForThisSite := fun _ _ _ _ t => t = 3 }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with forConvenienceOfFaithful := fun _ _ _ => False }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with withinParishBoundaries := fun _ _ => False }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with additionalSite := (1 : Nat) }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with isChurch := fun _ => False, isOratory := fun _ => False }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : AdditionalFontByCanon858p2
+    { additionalFont858p2 with heardPastorForThisSite := fun _ _ _ _ _ => False,
+                               facultyToPermitFontByThisCanon := False, facultyToOrderFontByThisCanon := False,
+                               actuallyPermitsFontUnderThisCanon := False } := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with heardPastorForThisSite := fun _ _ _ _ _ => False,
+                               actuallyPermitsFontUnderThisCanon := False }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+example : Not (AdditionalFontByCanon858p2
+    { additionalFont858p2 with heardPastorForThisSite := fun _ _ _ _ _ => False,
+                               facultyToPermitFontByThisCanon := False, facultyToOrderFontByThisCanon := False,
+                               actuallyPermitsFontUnderThisCanon := False, actuallyOrdersFontUnderThisCanon := True }) := by
+  simp [AdditionalFontByCanon858p2, AdditionalFontCaseByCanon858p2.facultyConditions, additionalFont858p2]
+
+
+-- c859: parish reference 1 and qualifying additional reference 4; both
+-- inaccessible. Nearer oratory 2 and fitting other site 3 are alternatives.
+private def baptismAccess859 (actualSite : Nat) : BaptismAccessCaseByCanon859 where
+  site := { baptismPlace857p1 with celebrationPlace := actualSite }
+  parishChurchReferenceFor := fun p (s : Nat) => p = false /\ s = 1
+  qualifyingCanon858p2ReferenceFor := fun p (s : Nat) => p = false /\ s = 4
+  distanceCausesGraveAccessInconvenience := fun p _ => p = false
+  otherCircumstancesCauseGraveAccessInconvenience := fun _ _ => False
+  canGoWithoutGraveInconvenience := fun _ _ => False
+  canBeBroughtWithoutGraveInconvenience := fun _ _ => False
+  nearerThanReference := fun (s ref : Nat) => s = 2 /\ ref = 1
+  fittingOtherLocationFor := fun p (s : Nat) => p = false /\ s = 3
+  owesBaptismAtQualifyingAlternative := True
+  alternativeBaptismDueAtAssessment := True
+  actualBaptismAdministrationAttempted := True
+  actualBaptismAdministrationPerformed := True
+  permittedByThisLocationRule := fun (s : Nat) => s = 2 \/ s = 3
+
+private theorem accessTrigger859 (s : Nat) : (baptismAccess859 s).graveAccessTrigger := by
+  constructor
+  · exact Exists.intro (1 : Nat) (Or.inl (And.intro rfl rfl))
+  · intro p reference
+    simp [baptismAccess859, baptismPlace857p1, baptism849]
+
+private theorem alternative859 (s p : Nat) : Iff ((baptismAccess859 s).qualifyingAlternative p) (p = 2 \/ p = 3) := by
+  constructor
+  · intro h
+    rcases h.2 with nearer | fitting
+    · rcases nearer.2 with ⟨ref, _, nearerThan⟩
+      exact Or.inl nearerThan.1
+    · exact Or.inr fitting.2
+  · intro h
+    rcases h with rfl | rfl
+    · refine ⟨?_, Or.inl ⟨Or.inr rfl, Exists.intro (1 : Nat) ⟨Or.inl ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩⟩⟩
+      simp [BaptismAccessCaseByCanon859.ordinaryReference, baptismAccess859, baptismPlace857p1, baptism849]
+    · refine ⟨?_, Or.inr ⟨rfl, rfl⟩⟩
+      simp [BaptismAccessCaseByCanon859.ordinaryReference, baptismAccess859, baptismPlace857p1, baptism849]
+
+private theorem correctAccess859 (s : Nat) (valid : s = 2 \/ s = 3) : InconvenientDistanceByCanon859 (baptismAccess859 s) := by
+  constructor
+  · intro _
+    exact ⟨True.intro, fun _ => True.intro, fun _ => (alternative859 s s).mpr valid⟩
+  · intro p
+    exact ⟨fun permitted => ⟨accessTrigger859 s, (alternative859 s p).mpr permitted⟩,
+      fun required => (alternative859 s p).mp required.2⟩
+
+example : InconvenientDistanceByCanon859 (baptismAccess859 2) := correctAccess859 2 (Or.inl rfl)
+
+example : InconvenientDistanceByCanon859 (baptismAccess859 3) := correctAccess859 3 (Or.inr rfl)
+
+example : Not (InconvenientDistanceByCanon859 { baptismAccess859 2 with owesBaptismAtQualifyingAlternative := False }) := by
+  intro h
+  exact (h.1 (accessTrigger859 2)).1
+
+example : Not (InconvenientDistanceByCanon859 { baptismAccess859 2 with actualBaptismAdministrationPerformed := False }) := by
+  intro h
+  exact (h.1 (accessTrigger859 2)).2.1 True.intro
+
+example : InconvenientDistanceByCanon859
+    { baptismAccess859 2 with site := { baptismPlace857p1 with celebrationPlace := (2 : Nat), conferral := { baptism849 with actuallyWashWithWater := fun _ _ => False, validlyConferred := fun _ _ => False } }, alternativeBaptismDueAtAssessment := False, actualBaptismAdministrationAttempted := False, actualBaptismAdministrationPerformed := False } := by
+  constructor
+  · intro _
+    exact ⟨True.intro, fun impossible => False.elim impossible, fun impossible => impossible.elim False.elim (fun h => h.elim False.elim False.elim)⟩
+  · exact (correctAccess859 2 (Or.inl rfl)).2
+
+example : Not (InconvenientDistanceByCanon859 (baptismAccess859 1)) := by
+  intro h
+  have bad := (h.1 (accessTrigger859 1)).2.2 (Or.inl True.intro)
+  exact bad.1 (Or.inl ⟨rfl, rfl⟩)
+
+example : Not (InconvenientDistanceByCanon859
+    { baptismAccess859 2 with canGoWithoutGraveInconvenience := fun _ (s : Nat) => s = 4 }) := by
+  intro h
+  have trigger := ((h.2 (2 : Nat)).mp (Or.inl rfl)).1
+  exact (trigger.2 (4 : Nat) (Or.inr ⟨rfl, rfl⟩)).2.1 rfl
+
+example : Not (InconvenientDistanceByCanon859
+    { baptismAccess859 2 with canBeBroughtWithoutGraveInconvenience := fun _ (s : Nat) => s = 1 }) := by
+  intro h
+  have trigger := ((h.2 (2 : Nat)).mp (Or.inl rfl)).1
+  exact (trigger.2 (1 : Nat) (Or.inl ⟨rfl, rfl⟩)).2.2 rfl
+
+example : Not (InconvenientDistanceByCanon859
+    { baptismAccess859 2 with parishChurchReferenceFor := fun _ _ => False,
+                              qualifyingCanon858p2ReferenceFor := fun _ _ => False }) := by
+  intro h
+  rcases ((h.2 (2 : Nat)).mp (Or.inl rfl)).1.1 with ⟨p, reference⟩
+  exact reference.elim False.elim False.elim
+
+example : Not (InconvenientDistanceByCanon859
+    { baptismAccess859 2 with distanceCausesGraveAccessInconvenience := fun _ _ => False }) := by
+  intro h
+  have trigger := ((h.2 (2 : Nat)).mp (Or.inl rfl)).1
+  exact (trigger.2 (1 : Nat) (Or.inl ⟨rfl, rfl⟩)).1.elim False.elim False.elim
+
+example : Not (InconvenientDistanceByCanon859
+    { baptismAccess859 2 with permittedByThisLocationRule := fun _ => False }) := by
+  intro h
+  exact (h.2 (2 : Nat)).mpr ⟨accessTrigger859 2, (alternative859 2 2).mpr (Or.inl rfl)⟩
+
+example : Not (InconvenientDistanceByCanon859
+    { baptismAccess859 2 with nearerThanReference := fun (s r : Nat) => s = 2 /\ r = 5 }) := by
+  intro h
+  have bad := ((h.2 (2 : Nat)).mp (Or.inl rfl)).2
+  rcases bad.2 with nearer | fitting
+  · rcases nearer.2 with ⟨ref, reference, closer⟩
+    have same : ref = (5 : Nat) := closer.2
+    subst ref
+    simp [BaptismAccessCaseByCanon859.ordinaryReference, baptismAccess859, baptismPlace857p1, baptism849] at reference
+  · simp [baptismAccess859, baptismPlace857p1, baptism849] at fitting
+
+example : Not (InconvenientDistanceByCanon859
+    { baptismAccess859 2 with permittedByThisLocationRule := fun _ => True }) := by
+  intro h
+  have bad := ((h.2 (1 : Nat)).mp True.intro).2
+  exact bad.1 (Or.inl ⟨rfl, rfl⟩)
+
+example : ({ baptismAccess859 2 with distanceCausesGraveAccessInconvenience := fun _ _ => False, otherCircumstancesCauseGraveAccessInconvenience := fun p _ => p = false } : BaptismAccessCaseByCanon859).graveAccessTrigger := by
+  constructor
+  · exact Exists.intro (1 : Nat) (Or.inl (And.intro rfl rfl))
+  · intro p reference
+    simp [baptismAccess859, baptismPlace857p1, baptism849]
+
+example : ({ baptismAccess859 2 with canGoWithoutGraveInconvenience := fun p _ => p = true } : BaptismAccessCaseByCanon859).graveAccessTrigger := by
+  constructor
+  · exact Exists.intro (1 : Nat) (Or.inl (And.intro rfl rfl))
+  · intro p reference
+    simp [baptismAccess859, baptismPlace857p1, baptism849]
+
+example : Not (InconvenientDistanceByCanon859
+    { baptismAccess859 1 with actualBaptismAdministrationAttempted := False, actualBaptismAdministrationPerformed := False, alternativeBaptismDueAtAssessment := False }) := by
+  intro h
+  have bad := (h.1 (accessTrigger859 1)).2.2 (Or.inr (Or.inr (And.intro rfl rfl)))
+  exact bad.1 (Or.inl (And.intro rfl rfl))
+
+
+-- c860 p1: actual private house; source necessity exception OR operative
+-- prior same-case permission of the local ordinary for grave cause.
+private def homeBaptism860p1 : PrivateHomeBaptismCaseByCanon860p1 where
+  site := { baptismPlace857p1 with celebrationPlace := (3 : Nat) }
+  administrationTime := 2
+  actualAdministrationAttempted := True
+  actualAdministrationPerformed := True
+  isPrivateHouse := fun (s : Nat) => s = 3
+  localOrdinaryAtGrantForPlace := fun ordinary (s : Nat) _ => ordinary = true /\ s = 3
+  actuallyIssuedApplicablePermission := fun ordinary event recipient (s : Nat) t =>
+    ordinary = true /\ event = true /\ recipient = false /\ s = 3 /\ t = 1
+  graveCauseForThisPermission := fun ordinary event recipient (s : Nat) t =>
+    ordinary = true /\ event = true /\ recipient = false /\ s = 3 /\ t = 1
+
+example : PrivateHomeBaptismByCanon860p1 homeBaptism860p1 := by
+  intro _
+  exact Or.inr (Exists.intro true (Exists.intro (1 : Nat) ⟨by decide, ⟨rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl, rfl⟩⟩))
+
+example : PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat), necessityInConferral := fun e p => e = true /\ p = false }, actuallyIssuedApplicablePermission := fun _ _ _ _ _ => False } := by
+  intro _
+  exact Or.inl ⟨rfl, rfl⟩
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with actuallyIssuedApplicablePermission := fun _ _ _ _ _ => False }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with graveCauseForThisPermission := fun _ _ _ _ _ => False }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with actuallyIssuedApplicablePermission := fun ordinary _ _ _ _ => ordinary = false }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with actuallyIssuedApplicablePermission := fun _ _ _ (s : Nat) _ => s = 4 }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with actuallyIssuedApplicablePermission := fun _ _ p _ _ => p = true }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with actuallyIssuedApplicablePermission := fun _ e _ _ _ => e = false }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with actuallyIssuedApplicablePermission := fun _ _ _ _ t => t = 2,
+                              graveCauseForThisPermission := fun _ _ _ _ t => t = 2 }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with actuallyIssuedApplicablePermission := fun _ _ _ _ t => t = 3,
+                              graveCauseForThisPermission := fun _ _ _ _ t => t = 3 }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with graveCauseForThisPermission := fun _ _ _ _ t => t = 0 }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat), necessityInConferral := fun e _ => e = false }, actuallyIssuedApplicablePermission := fun _ _ _ _ _ => False }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat), conferral := { baptism849 with actuallyWashWithWater := fun _ _ => False, validlyConferred := fun _ _ => False } }, actualAdministrationAttempted := False, actualAdministrationPerformed := False, actuallyIssuedApplicablePermission := fun _ _ _ _ _ => False } := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : Not (PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with actualAdministrationAttempted := False, actualAdministrationPerformed := False,
+                              actuallyIssuedApplicablePermission := fun _ _ _ _ _ => False }) := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+example : PrivateHomeBaptismByCanon860p1
+    { homeBaptism860p1 with site := baptismPlace857p1, actuallyIssuedApplicablePermission := fun _ _ _ _ _ => False } := by
+  simp [PrivateHomeBaptismByCanon860p1, PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration,
+    PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission, homeBaptism860p1, baptismPlace857p1, baptism849]
+
+
+-- c860 p2: actual hospital administration, two operative determinations
+-- and the distinct default necessity/compelling-pastoral-reason route.
+private def hospitalBaptism860p2 : HospitalBaptismCaseByCanon860p2 where
+  site := { baptismPlace857p1 with celebrationPlace := (3 : Nat) }
+  determination := Bool
+  administrationTime := 2
+  actualAdministrationAttempted := True
+  actualAdministrationPerformed := True
+  isHospital := fun (s : Nat) => s = 3
+  compellingPastoralReasonFor := fun _ _ _ => False
+  bishopCompetentForSiteAtIssue := fun bishop (s : Nat) _ => bishop = true /\ s = 3
+  actuallyIssuedOtherwiseDetermination := fun _ bishop t => bishop = true /\ t = 1
+  determinationOperativeFor := fun _ event recipient (s : Nat) t => event = true /\ recipient = false /\ s = 3 /\ t = 2
+  actualAdministrationConformsToDetermination := fun _ event recipient (s : Nat) => event = true /\ recipient = false /\ s = 3
+
+private theorem applicableHospital860p2 (d : Bool) : hospitalBaptism860p2.applicableDetermination d :=
+  ⟨⟨rfl, rfl, rfl, rfl⟩, Exists.intro true (Exists.intro (1 : Nat) ⟨by decide, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩)⟩
+
+example : HospitalBaptismByCanon860p2 hospitalBaptism860p2 := by
+  intro _
+  exact ⟨fun absent => False.elim (absent (Exists.intro false (applicableHospital860p2 false))), fun _ _ => ⟨rfl, rfl, rfl⟩⟩
+
+private def hospitalDefault860p2 : HospitalBaptismCaseByCanon860p2 :=
+  { hospitalBaptism860p2 with determinationOperativeFor := fun _ _ _ _ _ => False, actualAdministrationConformsToDetermination := fun _ _ _ _ => False }
+
+example : HospitalBaptismByCanon860p2
+    { hospitalDefault860p2 with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat), necessityInConferral := fun e p => e = true /\ p = false } } := by
+  intro _
+  exact ⟨fun _ => Or.inl ⟨rfl, rfl⟩, fun _ applicable => False.elim applicable.1⟩
+
+example : HospitalBaptismByCanon860p2
+    { hospitalDefault860p2 with compellingPastoralReasonFor := fun e p (s : Nat) => e = true /\ p = false /\ s = 3 } := by
+  intro _
+  exact ⟨fun _ => Or.inr ⟨rfl, rfl, rfl⟩, fun _ applicable => False.elim applicable.1⟩
+
+example : Not (HospitalBaptismByCanon860p2 hospitalDefault860p2) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalDefault860p2, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with compellingPastoralReasonFor := fun _ _ _ => True, actualAdministrationConformsToDetermination := fun _ _ _ _ => False }) := by
+  intro h
+  exact (h ⟨rfl, Or.inl True.intro⟩).2 false (applicableHospital860p2 false)
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with actualAdministrationConformsToDetermination := fun d _ _ _ => d = false }) := by
+  intro h
+  have forbidden := (h ⟨rfl, Or.inl True.intro⟩).2 true (applicableHospital860p2 true)
+  simp at forbidden
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with actuallyIssuedOtherwiseDetermination := fun _ bishop _ => bishop = false }) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with bishopCompetentForSiteAtIssue := fun _ (s : Nat) _ => s = 4 }) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with actuallyIssuedOtherwiseDetermination := fun _ _ t => t = 2 }) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with actuallyIssuedOtherwiseDetermination := fun _ _ t => t = 3 }) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with determinationOperativeFor := fun _ _ _ (s : Nat) _ => s = 4 }) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with determinationOperativeFor := fun _ _ p _ _ => p = true }) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalDefault860p2 with compellingPastoralReasonFor := fun _ _ (s : Nat) => s = 4 }) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalDefault860p2, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : HospitalBaptismByCanon860p2
+    { hospitalDefault860p2 with site := { baptismPlace857p1 with celebrationPlace := (3 : Nat), conferral := { baptism849 with actuallyWashWithWater := fun _ _ => False, validlyConferred := fun _ _ => False } }, actualAdministrationAttempted := False, actualAdministrationPerformed := False } := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalDefault860p2, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : Not (HospitalBaptismByCanon860p2
+    { hospitalDefault860p2 with actualAdministrationAttempted := False, actualAdministrationPerformed := False }) := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalDefault860p2, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : HospitalBaptismByCanon860p2 { hospitalDefault860p2 with site := baptismPlace857p1 } := by
+  simp [HospitalBaptismByCanon860p2, HospitalBaptismCaseByCanon860p2.actualHospitalAdministration,
+    HospitalBaptismCaseByCanon860p2.applicableDetermination, hospitalDefault860p2, hospitalBaptism860p2, baptismPlace857p1, baptism849]
+
+example : HospitalBaptismByCanon860p2
+    { hospitalBaptism860p2 with determinationOperativeFor := fun d _ _ _ _ => d = false, actualAdministrationConformsToDetermination := fun d _ _ _ => d = false } := by
+  intro _
+  constructor
+  · intro absent
+    exact False.elim (absent (Exists.intro false ⟨rfl, (applicableHospital860p2 false).2⟩))
+  · intro d applicable
+    exact applicable.1
+
+
+-- c861 p1: all three orders independently, with c530 n.1 entrustment
+-- to the actual pastor of the relevant parish and no exclusive execution.
+private def ordinaryBaptism861p1 : OrdinaryBaptismMinisterCaseByCanon861p1 where
+  conferral := infantBaptism851i2
+  parish := Bool
+  isBishop := fun (a : Nat) => a = 1
+  isPresbyter := fun (a : Nat) => a = 2
+  isDeacon := fun (a : Nat) => a = 3
+  ordinaryMinisterForBaptism := fun (a : Nat) => a = 1 \/ a = 2 \/ a = 3
+  relevantParishForBaptism := fun e (p : Nat) parish => e = true /\ p = 0 /\ parish = true
+  isPastorForParish := fun (a : Nat) parish => (a = 2 /\ parish = true) \/ (a = 5 /\ parish = false)
+  baptismAdministrationEspeciallyEntrustedTo := fun (a : Nat) parish => a = 2 /\ parish = true
+
+private theorem ordinaryBaptism861p1Rule : OrdinaryBaptismMinisterByCanon861p1 ordinaryBaptism861p1 := by
+  simp [OrdinaryBaptismMinisterByCanon861p1, OrdinaryBaptismMinisterCaseByCanon861p1.hasListedOrder,
+    ordinaryBaptism861p1, infantBaptism851i2]
+
+example : OrdinaryBaptismMinisterByCanon861p1 ordinaryBaptism861p1 := ordinaryBaptism861p1Rule
+
+example : ordinaryBaptism861p1.ordinaryMinisterForBaptism (1 : Nat) :=
+  (ordinaryBaptism861p1Rule.1 (1 : Nat)).mpr (Or.inl rfl)
+
+example : ordinaryBaptism861p1.ordinaryMinisterForBaptism (2 : Nat) :=
+  (ordinaryBaptism861p1Rule.1 (2 : Nat)).mpr (Or.inr (Or.inl rfl))
+
+example : ordinaryBaptism861p1.ordinaryMinisterForBaptism (3 : Nat) :=
+  (ordinaryBaptism861p1Rule.1 (3 : Nat)).mpr (Or.inr (Or.inr rfl))
+
+example : Not (ordinaryBaptism861p1.ordinaryMinisterForBaptism (4 : Nat)) := by
+  simp [ordinaryBaptism861p1]
+
+example : ordinaryBaptism861p1.ordinaryMinisterForBaptism ordinaryBaptism861p1.conferral.minister /\
+    ordinaryBaptism861p1.baptismAdministrationEspeciallyEntrustedTo (2 : Nat) true /\
+    Not (ordinaryBaptism861p1.conferral.minister = (2 : Nat)) := by
+  refine ⟨(ordinaryBaptism861p1Rule.1 (1 : Nat)).mpr (Or.inl rfl), ?_, ?_⟩
+  · exact ordinaryBaptism861p1Rule.2 true (2 : Nat) ⟨rfl, rfl, rfl⟩ (Or.inl ⟨rfl, rfl⟩)
+  · simp [ordinaryBaptism861p1, infantBaptism851i2]
+
+example : OrdinaryBaptismMinisterByCanon861p1
+    { ordinaryBaptism861p1 with conferral := { infantBaptism851i2 with minister := (4 : Nat) } } :=
+  ordinaryBaptism861p1Rule
+
+example : Not (OrdinaryBaptismMinisterByCanon861p1
+    { ordinaryBaptism861p1 with ordinaryMinisterForBaptism := fun _ => True }) := by
+  intro h
+  have disorder := (h.1 (4 : Nat)).mp True.intro
+  simp [OrdinaryBaptismMinisterCaseByCanon861p1.hasListedOrder, ordinaryBaptism861p1] at disorder
+
+example : Not (OrdinaryBaptismMinisterByCanon861p1
+    { ordinaryBaptism861p1 with ordinaryMinisterForBaptism := fun (a : Nat) => a = 1 \/ a = 2 }) := by
+  intro h
+  have missing := (h.1 (3 : Nat)).mpr (Or.inr (Or.inr rfl))
+  simp at missing
+
+example : Not (OrdinaryBaptismMinisterByCanon861p1
+    { ordinaryBaptism861p1 with baptismAdministrationEspeciallyEntrustedTo := fun _ _ => False }) := by
+  intro h
+  exact h.2 true (2 : Nat) ⟨rfl, rfl, rfl⟩ (Or.inl ⟨rfl, rfl⟩)
+
+example : Not (OrdinaryBaptismMinisterByCanon861p1
+    { ordinaryBaptism861p1 with baptismAdministrationEspeciallyEntrustedTo := fun (a : Nat) parish => a = 2 /\ parish = false }) := by
+  intro h
+  have wrong := h.2 true (2 : Nat) ⟨rfl, rfl, rfl⟩ (Or.inl ⟨rfl, rfl⟩)
+  simp at wrong
+
+example : OrdinaryBaptismMinisterByCanon861p1 ordinaryBaptism861p1 /\
+    Not (ordinaryBaptism861p1.baptismAdministrationEspeciallyEntrustedTo (5 : Nat) false) := by
+  exact And.intro ordinaryBaptism861p1Rule (by simp [ordinaryBaptism861p1])
+
+
+-- c861 p2: ordinary bishop absent, presbyter impeded, catechist 4 and
+-- another person 5 each designated by competent local ordinary 6.
+private def substitute861p2 (minister : Nat) : SubstituteBaptismCaseByCanon861p2 where
+  ordinaryCase := { ordinaryBaptism861p1 with conferral := { infantBaptism851i2 with minister := minister } }
+  administrationTime := 2
+  ordinaryMinisterAvailabilityReviewed := True
+  relevantOrdinaryMinister := fun (m : Nat) _ _ => m = 1 \/ m = 2
+  absentForBaptism := fun (m : Nat) e (p : Nat) => m = 1 /\ e = true /\ p = 0
+  impededForBaptism := fun (m : Nat) e (p : Nat) => m = 2 /\ e = true /\ p = 0
+  isHuman := fun _ => True
+  isCatechist := fun (m : Nat) => m = 4
+  necessityForBaptism := fun _ _ => False
+  localOrdinaryCompetentAtDeputation := fun (ordinary : Nat) e _ => ordinary = 6 /\ e = true
+  issuedApplicableDeputationTo := fun (ordinary m : Nat) e (p : Nat) t =>
+    ordinary = 6 /\ (m = 4 \/ m = 5) /\ e = true /\ p = 0 /\ t = 1
+  grantConcededInHabitualForm := fun _ _ _ => False
+  sourcePermissionFor := fun (m : Nat) => m = 4 \/ m = 5
+  actualAdministrationClaimedUnderCanon861p2 := True
+  article11Of1997InstructionApplies := True
+  isNonOrdainedFaithful := fun (m : Nat) => m = 4 \/ m = 5
+  isChristianFaithful := fun (p : Nat) => p = 0
+  pastorOfSoulsFor := fun (a p : Nat) => a = 7 /\ p = 0
+  parishPastorFor := fun (a p : Nat) => a = 2 /\ p = 0
+  owesCareForCorrectBaptismInstruction := fun (a p : Nat) => (a = 7 /\ p = 0) \/ (a = 2 /\ p = 0)
+  instructionCareDueAtAssessment := fun _ _ => True
+  actualDueCareForCorrectBaptismInstruction := fun (a p : Nat) => (a = 7 /\ p = 0) \/ (a = 2 /\ p = 0)
+
+private theorem unavailable861p2 (m : Nat) : (substitute861p2 m).ordinaryUnavailable := by
+  refine And.intro True.intro ?_
+  intro actor _ relevant
+  rcases relevant with same | same
+  · exact Or.inl (And.intro same (And.intro rfl rfl))
+  · exact Or.inr (And.intro same (And.intro rfl rfl))
+
+private theorem deputation861p2 (minister holder : Nat) (proper : holder = 4 \/ holder = 5) :
+    (substitute861p2 minister).qualifyingDeputation holder (6 : Nat) 1 :=
+  ⟨by change 1 < 2; decide, ⟨rfl, rfl⟩, ⟨rfl, proper, rfl, rfl, rfl⟩⟩
+
+private theorem properCare861p2 (m : Nat) : BaptismInstructionCareByCanon861p2 (substitute861p2 m) := by
+  intro pastor faithful _ role
+  exact And.intro role (fun _ => role)
+
+private theorem substituteRule861p2 (minister : Nat) (proper : minister = 4 \/ minister = 5) :
+    SubstituteBaptismMinisterByCanon861p2 (substitute861p2 minister) .bothCatechistAndOther := by
+  refine ⟨?_, fun _ => proper, properCare861p2 minister⟩
+  intro m
+  constructor
+  · intro allowed
+    exact Or.inl ⟨unavailable861p2 minister, True.intro, Exists.intro (6 : Nat) (Exists.intro 1 (deputation861p2 minister m allowed))⟩
+  · intro route
+    rcases route with substitute | necessity
+    · rcases substitute.2.2 with ⟨ordinary, t, grant⟩
+      exact grant.2.2.2.1
+    · exact False.elim necessity.2.2.1
+
+example : SubstituteBaptismMinisterByCanon861p2 (substitute861p2 4) .bothCatechistAndOther :=
+  substituteRule861p2 4 (Or.inl rfl)
+
+example : SubstituteBaptismMinisterByCanon861p2 (substitute861p2 5) .bothCatechistAndOther :=
+  substituteRule861p2 5 (Or.inr rfl)
+
+example : SubstituteBaptismMinisterByCanon861p2
+    { substitute861p2 4 with actualAdministrationClaimedUnderCanon861p2 := False } .bothCatechistAndOther := by
+  exact ⟨(substituteRule861p2 4 (Or.inl rfl)).1, fun no => False.elim no, properCare861p2 4⟩
+
+example : NonOrdainedDeputationByEcclesiaeDeMysterioArticle11 (substitute861p2 4) := by
+  intro _ _ m _ permit
+  exact ⟨unavailable861p2 4, Exists.intro (6 : Nat) (Exists.intro 1 ⟨deputation861p2 4 m permit, fun no => no⟩)⟩
+
+private def undeputedCatechist861p2 : SubstituteBaptismCaseByCanon861p2 :=
+  { substitute861p2 4 with issuedApplicableDeputationTo := fun _ _ _ _ _ => False, sourcePermissionFor := fun (m : Nat) => m = 4 }
+
+example : SubstituteBaptismMinisterByCanon861p2 undeputedCatechist861p2 .otherPersonOnly := by
+  refine ⟨?_, fun _ => rfl, properCare861p2 4⟩
+  intro m
+  constructor
+  · intro catechist
+    exact Or.inl ⟨unavailable861p2 4, True.intro, Or.inl catechist⟩
+  · intro route
+    rcases route with ordinary | necessity
+    · rcases ordinary.2.2 with catechist | deputed
+      · exact catechist
+      · rcases deputed with ⟨_, _, grant⟩
+        exact False.elim grant.2.2
+    · exact False.elim necessity.2.2.1
+
+example : Not (SubstituteBaptismMinisterByCanon861p2 undeputedCatechist861p2 .bothCatechistAndOther) := by
+  intro h
+  rcases (h.1 (4 : Nat)).mp rfl with ordinary | necessity
+  · rcases ordinary.2.2 with ⟨_, _, grant⟩
+    exact grant.2.2
+  · exact necessity.2.2.1
+
+example : Not (NonOrdainedDeputationByEcclesiaeDeMysterioArticle11 undeputedCatechist861p2) := by
+  intro h
+  rcases (h True.intro (fun no => no) (4 : Nat) (Or.inl rfl) rfl).2 with ⟨_, _, grant, _⟩
+  exact grant.2.2
+
+
+private def necessityBaptism861p2 : SubstituteBaptismCaseByCanon861p2 :=
+  { substitute861p2 8 with
+    ordinaryCase := { ordinaryBaptism861p1 with
+      conferral := { infantBaptism851i2 with minister := (8 : Nat), ministerIntendsToDoWhatChurchDoes := fun (m : Nat) e => m = 8 /\ e = true } }
+    isCatechist := fun _ => False
+    issuedApplicableDeputationTo := fun _ _ _ _ _ => False
+    necessityForBaptism := fun e (p : Nat) => e = true /\ p = 0
+    sourcePermissionFor := fun (m : Nat) => m = 8 }
+
+example : SubstituteBaptismMinisterByCanon861p2 necessityBaptism861p2 .bothCatechistAndOther := by
+  refine ⟨?_, fun _ => rfl, properCare861p2 8⟩
+  intro m
+  constructor
+  · intro intends
+    exact Or.inr ⟨unavailable861p2 8, True.intro, ⟨rfl, rfl⟩, ⟨intends, rfl⟩⟩
+  · intro route
+    rcases route with substitute | necessary
+    · rcases substitute.2.2 with ⟨_, _, grant⟩
+      exact False.elim grant.2.2
+    · exact necessary.2.2.2.1
+
+example : Not (SubstituteBaptismMinisterByCanon861p2
+    { necessityBaptism861p2 with ordinaryCase := { ordinaryBaptism861p1 with
+      conferral := { infantBaptism851i2 with minister := (8 : Nat), ministerIntendsToDoWhatChurchDoes := fun (m : Nat) _ => m = 4 } } } .bothCatechistAndOther) := by
+  intro h
+  rcases (h.1 (8 : Nat)).mp rfl with substitute | necessary
+  · rcases substitute.2.2 with ⟨_, _, grant⟩
+    exact grant.2.2
+  · have wrong := necessary.2.2.2
+    simp at wrong
+
+example : Not (SubstituteBaptismMinisterByCanon861p2
+    { necessityBaptism861p2 with necessityForBaptism := fun _ _ => False } .bothCatechistAndOther) := by
+  intro h
+  rcases (h.1 (8 : Nat)).mp rfl with substitute | necessary
+  · rcases substitute.2.2 with ⟨_, _, grant⟩
+    exact grant.2.2
+  · exact necessary.2.2.1
+
+example : Not (SubstituteBaptismMinisterByCanon861p2
+    { substitute861p2 4 with ordinaryMinisterAvailabilityReviewed := False } .bothCatechistAndOther) := by
+  intro h
+  exact ((h.1 (4 : Nat)).mp (Or.inl rfl)).elim (fun x => x.1.1) (fun x => x.1.1)
+
+example : Not (({ substitute861p2 4 with absentForBaptism := fun _ _ _ => False } : SubstituteBaptismCaseByCanon861p2).ordinaryUnavailable) := by
+  intro noMinister
+  have notAbsentOrImpeded := noMinister.2 (1 : Nat) (Or.inl rfl) (Or.inl rfl)
+  rcases notAbsentOrImpeded with absent | impeded
+  · exact absent
+  · have wrong := impeded.1
+    simp at wrong
+
+example : Not (({ substitute861p2 4 with issuedApplicableDeputationTo := fun _ _ _ (p : Nat) _ => p = 1 } : SubstituteBaptismCaseByCanon861p2).wasDeputized (4 : Nat)) := by
+  rintro ⟨_, _, grant⟩
+  have wrong := grant.2.2
+  simp [substitute861p2, ordinaryBaptism861p1, infantBaptism851i2] at wrong
+
+example : Not (({ substitute861p2 4 with issuedApplicableDeputationTo := fun _ _ _ _ t => t = 2 } : SubstituteBaptismCaseByCanon861p2).wasDeputized (4 : Nat)) := by
+  rintro ⟨_, t, grant⟩
+  have time : t = 2 := grant.2.2
+  subst t
+  have early := grant.1
+  simp [substitute861p2] at early
+
+example : Not (SubstituteBaptismMinisterByCanon861p2 (substitute861p2 8) .bothCatechistAndOther) := by
+  intro h
+  have wrong := h.2.1 True.intro
+  simp [substitute861p2, ordinaryBaptism861p1, infantBaptism851i2] at wrong
+
+example : Not (NonOrdainedDeputationByEcclesiaeDeMysterioArticle11
+    { substitute861p2 4 with grantConcededInHabitualForm := fun _ _ _ => True }) := by
+  intro h
+  rcases (h True.intro (fun no => no) (4 : Nat) (Or.inl rfl) (Or.inl rfl)).2 with ⟨_, _, _, notHabitual⟩
+  exact notHabitual True.intro
+
+example : NonOrdainedDeputationByEcclesiaeDeMysterioArticle11 necessityBaptism861p2 := by
+  intro _ noNecessity
+  exact False.elim (noNecessity ⟨rfl, rfl⟩)
+
+example : Not (SubstituteBaptismMinisterByCanon861p2
+    { substitute861p2 4 with actualAdministrationClaimedUnderCanon861p2 := False, owesCareForCorrectBaptismInstruction := fun _ _ => False } .bothCatechistAndOther) := by
+  intro h
+  exact (h.2.2 (2 : Nat) (0 : Nat) rfl (Or.inr ⟨rfl, rfl⟩)).1
+
+example : Not (SubstituteBaptismMinisterByCanon861p2
+    { substitute861p2 4 with actualDueCareForCorrectBaptismInstruction := fun _ _ => False } .bothCatechistAndOther) := by
+  intro h
+  exact (h.2.2 (7 : Nat) (0 : Nat) rfl (Or.inl ⟨rfl, rfl⟩)).2 True.intro
+
+example : BaptismInstructionCareByCanon861p2
+    { substitute861p2 4 with instructionCareDueAtAssessment := fun _ _ => False, actualDueCareForCorrectBaptismInstruction := fun _ _ => False } := by
+  intro _ _ _ role
+  exact And.intro role (fun impossible => impossible)
+
+
+-- c862: the outside-territory limitation covers every recipient, including
+-- the actual minister's own subject, subject 0 in this fixture.
+private def territorial862 : TerritorialBaptismCaseByCanon862 where
+  site := { baptismPlace857p1 with
+    conferral := { infantBaptism851i2 with actuallyWashWithWater := fun e (p : Nat) => e = true /\ p = 0 }
+    necessityInConferral := fun _ _ => False }
+  territory := Bool
+  administrationTime := 2
+  actualAdministrationAttempted := True
+  actualAdministrationPerformed := True
+  territorialContextReviewed := True
+  relevantTerritoryAtSite := fun (site : Nat) territory => site = 1 /\ territory = true
+  isTerritoryOfAnotherFor := fun (m : Nat) territory => m = 1 /\ territory = true
+  competentToGrantLicenseAt := fun (grantor : Nat) territory _ => grantor = 9 /\ territory = true
+  actuallyIssuedApplicableLicense := fun (grantor minister : Nat) e (p : Nat) territory t =>
+    grantor = 9 /\ minister = 1 /\ e = true /\ p = 0 /\ territory = true /\ t = 1
+
+example : TerritorialFacultyByCanon862 territorial862 := by
+  intro _ _
+  refine And.intro True.intro ?_
+  intro territory relevant _
+  have same : territory = true := relevant.2
+  subst territory
+  exact Exists.intro (9 : Nat) (Exists.intro 1 ⟨by decide, ⟨rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩⟩)
+
+private def isOwnSubjectInExample862 (minister subject : Nat) : Prop := minister = 1 /\ subject = 0
+
+example : isOwnSubjectInExample862 territorial862.site.conferral.minister territorial862.site.conferral.recipient /\
+    Not (TerritorialFacultyByCanon862 { territorial862 with actuallyIssuedApplicableLicense := fun _ _ _ _ _ _ => False }) := by
+  refine And.intro ⟨rfl, rfl⟩ ?_
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with actuallyIssuedApplicableLicense := fun (grantor : Nat) _ _ _ _ _ => grantor = 7 }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with actuallyIssuedApplicableLicense := fun _ (minister : Nat) _ _ _ _ => minister = 2 }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with actuallyIssuedApplicableLicense := fun _ _ e _ _ _ => e = false }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with actuallyIssuedApplicableLicense := fun _ _ _ (p : Nat) _ _ => p = 2 }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with actuallyIssuedApplicableLicense := fun _ _ _ _ territory _ => territory = false }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with actuallyIssuedApplicableLicense := fun _ _ _ _ _ t => t = 2 }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with actuallyIssuedApplicableLicense := fun _ _ _ _ _ t => t = 3 }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : TerritorialFacultyByCanon862
+    { territorial862 with site := { territorial862.site with necessityInConferral := fun e (p : Nat) => e = true /\ p = 0 }, actuallyIssuedApplicableLicense := fun _ _ _ _ _ _ => False } := by
+  simp [TerritorialFacultyByCanon862, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with site := { territorial862.site with necessityInConferral := fun e _ => e = false }, actuallyIssuedApplicableLicense := fun _ _ _ _ _ _ => False }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : TerritorialFacultyByCanon862
+    { territorial862 with isTerritoryOfAnotherFor := fun _ _ => False, actuallyIssuedApplicableLicense := fun _ _ _ _ _ _ => False } := by
+  simp [TerritorialFacultyByCanon862, territorial862]
+
+example : TerritorialFacultyByCanon862
+    { territorial862 with site := { territorial862.site with conferral := infantBaptism851i2 }, actualAdministrationAttempted := False, actualAdministrationPerformed := False, actuallyIssuedApplicableLicense := fun _ _ _ _ _ _ => False } := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration, territorial862, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with actualAdministrationAttempted := False, actualAdministrationPerformed := False, actuallyIssuedApplicableLicense := fun _ _ _ _ _ _ => False }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1, infantBaptism851i2]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with territorialContextReviewed := False }) := by
+  simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration, territorial862, baptismPlace857p1]
+
+example : Not (TerritorialFacultyByCanon862
+    { territorial862 with relevantTerritoryAtSite := fun _ _ => True, isTerritoryOfAnotherFor := fun _ _ => True }) := by
+  intro h
+  have missing := (h (Or.inl True.intro) (fun no => no)).2 false True.intro True.intro
+  rcases missing with ⟨_, _, _, competence, _⟩
+  cases competence.2
+
+
+-- c863: a completed-fourteen adult-route candidate and the same diocesan
+-- bishop, with timely referral and a separate operative positive judgment.
+private def adultReferral863 (d : BaptismalDiscipline) : AdultReferralCaseByCanon863 where
+  discipline := { d with recipientCompletedYears := 14, recipientHasAttainedUseOfReason := True, notSuiCompos := False }
+  conferral := infantBaptism851i2
+  diocesanBishop := (1 : Nat)
+  administrationTime := 3
+  intendedBaptism := True
+  actualAdministrationAttempted := True
+  actualAdministrationPerformed := True
+  isCompetentDiocesanBishopFor := fun (b : Nat) e (p : Nat) => b = 1 /\ e = true /\ p = 0
+  owesReferralTo := fun (b : Nat) e (p : Nat) => b = 1 /\ e = true /\ p = 0
+  referralDueAtAssessment := True
+  actualReferralMadeToAt := fun (b : Nat) e (p : Nat) t => b = 1 /\ e = true /\ p = 0 /\ t = 1
+  operativeJudgmentOfPersonalExpediencyAt := fun (b : Nat) e (p : Nat) t => b = 1 /\ e = true /\ p = 0 /\ t = 2
+  owesPersonalAdministrationBy := fun (b : Nat) e (p : Nat) => b = 1 /\ e = true /\ p = 0
+  personalAdministrationDueAtAssessment := True
+
+example (d : BaptismalDiscipline) : AdultReferralByCanon863 (adultReferral863 d) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { adultReferral863 d with actualReferralMadeToAt := fun _ _ _ _ => False }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { adultReferral863 d with owesReferralTo := fun _ _ _ => False }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { adultReferral863 d with actualReferralMadeToAt := fun (b : Nat) _ _ _ => b = 2 }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { adultReferral863 d with actualReferralMadeToAt := fun _ _ (p : Nat) _ => p = 2 }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { adultReferral863 d with actualReferralMadeToAt := fun _ _ _ t => t = 3 }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+private def youngerAdultReferral863 (d : BaptismalDiscipline) : AdultReferralCaseByCanon863 :=
+  { adultReferral863 d with discipline := { d with recipientCompletedYears := 13, recipientHasAttainedUseOfReason := True, notSuiCompos := False } }
+
+example (d : BaptismalDiscipline) : AdultReferralByCanon863
+    { youngerAdultReferral863 d with owesReferralTo := fun _ _ _ => False, actualReferralMadeToAt := fun _ _ _ _ => False } := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, youngerAdultReferral863, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { youngerAdultReferral863 d with conferral := { infantBaptism851i2 with minister := (2 : Nat) } }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, youngerAdultReferral863, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : AdultReferralByCanon863
+    { adultReferral863 d with discipline := { d with recipientCompletedYears := 40, recipientHasAttainedUseOfReason := True, notSuiCompos := True }, actualReferralMadeToAt := fun _ _ _ _ => False } := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    BaptismalDiscipline.adultRouteForBaptism, adultReferral863]
+
+example (d : BaptismalDiscipline) : AdultReferralByCanon863
+    { adultReferral863 d with operativeJudgmentOfPersonalExpediencyAt := fun _ _ _ _ => False, owesPersonalAdministrationBy := fun _ _ _ => False } := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : AdultReferralByCanon863
+    { adultReferral863 d with operativeJudgmentOfPersonalExpediencyAt := fun (b : Nat) _ _ _ => b = 2, owesPersonalAdministrationBy := fun _ _ _ => False } := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { adultReferral863 d with owesPersonalAdministrationBy := fun _ _ _ => False }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { adultReferral863 d with actualAdministrationPerformed := False }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : Not (AdultReferralByCanon863
+    { adultReferral863 d with conferral := { infantBaptism851i2 with minister := (2 : Nat) }, personalAdministrationDueAtAssessment := False }) := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : AdultReferralByCanon863
+    { adultReferral863 d with actualAdministrationAttempted := False, actualAdministrationPerformed := False, referralDueAtAssessment := False, personalAdministrationDueAtAssessment := False, actualReferralMadeToAt := fun _ _ _ _ => False } := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+example (d : BaptismalDiscipline) : AdultReferralByCanon863
+    { adultReferral863 d with operativeJudgmentOfPersonalExpediencyAt := fun _ _ _ t => t = 3, owesPersonalAdministrationBy := fun _ _ _ => False } := by
+  simp [AdultReferralByCanon863, AdultReferralCaseByCanon863.adultBaptismRelevant,
+    AdultReferralCaseByCanon863.actualAdministration, AdultReferralCaseByCanon863.timelyReferralToBishop,
+    AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient, BaptismalDiscipline.adultRouteForBaptism,
+    BaptismalDiscipline.adultRecipient, adultReferral863, infantBaptism851i2]
+
+
+-- c864: capacity, actual prior valid baptism, and review of factual status.
+private def candidateCapacity864 : BaptismCapacityCaseByCanon864 where
+  conferral := baptism849
+  assessmentTime := 2
+  isHuman := fun p => p = false
+  actualBaptismAdministrationAt := fun _ _ _ => False
+  unbaptizedStatusEstablishedAt := fun p t => p = false /\ t = 2
+
+example : CandidateEligibleByCanon864 candidateCapacity864 := by
+  simp [CandidateEligibleByCanon864, BaptismCapacityCaseByCanon864.priorValidBaptism, candidateCapacity864, baptism849]
+
+example : CandidateCapacityEstablishedByCanon864 candidateCapacity864 := by
+  simp [CandidateCapacityEstablishedByCanon864, CandidateEligibleByCanon864,
+    BaptismCapacityCaseByCanon864.priorValidBaptism, candidateCapacity864, baptism849]
+
+example : Not (CandidateEligibleByCanon864 { candidateCapacity864 with isHuman := fun p => p = true }) := by
+  simp [CandidateEligibleByCanon864, candidateCapacity864, baptism849]
+
+private def previouslyBaptized864 : BaptismCapacityCaseByCanon864 :=
+  { candidateCapacity864 with
+    conferral := { baptism849 with validlyConferred := fun e p => e = false /\ p = false }
+    actualBaptismAdministrationAt := fun e p t => e = false /\ p = false /\ t = 1 }
+
+example : Not (CandidateEligibleByCanon864 previouslyBaptized864) := by
+  apply CanonLaw.Stage4.BookIVSubstantive.canon864_already_baptized_candidate_is_excluded
+  exact Exists.intro false (Exists.intro 1 ⟨by decide, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl⟩⟩)
+
+example : CandidateEligibleByCanon864
+    { previouslyBaptized864 with conferral := { baptism849 with validlyConferred := fun _ _ => False } } := by
+  simp [CandidateEligibleByCanon864, BaptismCapacityCaseByCanon864.priorValidBaptism, previouslyBaptized864, candidateCapacity864, baptism849]
+
+example : CandidateEligibleByCanon864
+    { previouslyBaptized864 with actualBaptismAdministrationAt := fun e p t => e = false /\ p = false /\ t = 2 } := by
+  simp [CandidateEligibleByCanon864, BaptismCapacityCaseByCanon864.priorValidBaptism, previouslyBaptized864, candidateCapacity864, baptism849]
+
+example : CandidateEligibleByCanon864
+    { previouslyBaptized864 with conferral := { baptism849 with validlyConferred := fun e p => e = false /\ p = true }, actualBaptismAdministrationAt := fun e p t => e = false /\ p = true /\ t = 1 } := by
+  simp [CandidateEligibleByCanon864, BaptismCapacityCaseByCanon864.priorValidBaptism, previouslyBaptized864, candidateCapacity864, baptism849]
+
+example : Not (CandidateCapacityEstablishedByCanon864
+    { candidateCapacity864 with unbaptizedStatusEstablishedAt := fun _ _ => False }) := by
+  simp [CandidateCapacityEstablishedByCanon864]
+
+example : Not (CandidateCapacityEstablishedByCanon864 previouslyBaptized864) := by
+  intro h
+  exact CanonLaw.Stage4.BookIVSubstantive.canon864_already_baptized_candidate_is_excluded previouslyBaptized864
+    (Exists.intro false (Exists.intro 1 ⟨by decide, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl⟩⟩)) h.1
+
+example : Not (CandidateCapacityEstablishedByCanon864
+    { candidateCapacity864 with unbaptizedStatusEstablishedAt := fun p _ => p = true }) := by
+  simp [CandidateCapacityEstablishedByCanon864, candidateCapacity864, baptism849]
+
+example : Not (CandidateCapacityEstablishedByCanon864
+    { candidateCapacity864 with unbaptizedStatusEstablishedAt := fun _ t => t = 1 }) := by
+  simp [CandidateCapacityEstablishedByCanon864, candidateCapacity864, baptism849]
+
+example : CandidateEligibleByCanon864
+    { previouslyBaptized864 with actualBaptismAdministrationAt := fun e p t => e = false /\ p = false /\ t = 3 } := by
+  simp [CandidateEligibleByCanon864, BaptismCapacityCaseByCanon864.priorValidBaptism, previouslyBaptized864, candidateCapacity864, baptism849]

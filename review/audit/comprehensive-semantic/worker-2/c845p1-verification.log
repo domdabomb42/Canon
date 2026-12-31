@@ -1,0 +1,81 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/SacramentalFoundations.olean CanonLaw/Stage4/SacramentalFoundations.lean
+
+exit=0
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BookIVSubstantive.olean CanonLaw/Stage4/BookIVSubstantive.lean
+CanonLaw/Stage4/BookIVSubstantive.lean:100:5: warning: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:516:5: warning: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:966:5: warning: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:967:5: warning: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:3189:5: warning: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4390:5: warning: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4438:5: warning: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5347:5: warning: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5348:5: warning: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c845p1-Proof.lean
+'CanonLaw.Stage4.SacramentalFoundations.SacredOrderDegreeByCanon845' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.SacramentalCharacterKindByCanon845' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.CharacterBearingSacramentByCanon845' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.CharacterBearingSacramentByCanon845.characterKind' depends on axioms: [propext]
+'CanonLaw.Stage4.SacramentalFoundations.CharacterBearingSacramentByCanon845.baptismConfirmationOrOrders' depends on axioms: [propext]
+'CanonLaw.Stage4.SacramentalFoundations.CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted' depends on axioms: [propext]
+'CanonLaw.Stage4.SacramentalFoundations.NonRepeatableSacramentByCanon845p1' depends on axioms: [propext]
+'CanonLaw.Stage4.SacramentalFoundations.canon845p1_character_bearing_sacrament_is_not_repeated' depends on axioms: [propext]
+'CanonLaw.Stage4.BookIVSubstantive.canon845p1_repetition_blocks_nonrepeatable_character_route' depends on axioms: [propext]
+
+exit=0

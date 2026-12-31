@@ -1,3 +1,14 @@
 c825p1-cdf-1992.html -text -diff
 c825p1-usccb-scripture.html -text -diff
 c830p3-dicastery-interpretation.html -text -diff
+c844-ecumenical-directory-1993-en.html -text -diff
+c838*.html -text -diff
+c844*.html -text -diff
+c846*.html -text -diff
+c849*.html -text -diff
+c861p2-*.html -text -diff
+c*-verification*.log -text -diff
+c*-supplemental-verification.log -text -diff
+batch-009-source-tests.log -text -diff
+c*.pdf -text -diff
+c*.png -text -diff

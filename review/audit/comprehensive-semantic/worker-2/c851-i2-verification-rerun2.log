@@ -1,0 +1,42 @@
+Retest explicit contradiction for unauthorized actor
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c851-i2-Proof.lean
+'CanonLaw.Stage4.BaptismAndConfirmation.InfantPreparationCaseByCanon851maini2' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.InfantPreparationCaseByCanon851maini2.parentOrFutureSponsor' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.InfantPreparationCaseByCanon851maini2.pastorOrEntrustedByPastor' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.InfantPreparationByCanon851maini2' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon851maini2_parents_and_sponsors_receive_preparation' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon851maini2_pastor_ensures_parent_advice_and_common_prayer_personally_or_through_others' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon851maini2_possible_family_visit_is_owed' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon851maini2_missing_parent_instruction_blocks_infant_route' does not depend on any axioms
+
+exit=0

@@ -1,0 +1,69 @@
+{
+  "proposed_effect_id": "postquam_summus_pontifex_2021_c838p3_confirmatio",
+  "anchor_stable_id": "CIC:838:p3@CIC:838:whole:magnum_principium_2017",
+  "effect_kind": "executory_decree",
+  "textual_replacement": false,
+  "source_url": "https://www.vatican.va/archive/aas/documents/2021/acta-novembre2021.pdf",
+  "raw_evidence_copy": "c838-executory-decree-2021-aas113-nov.pdf",
+  "sha256": "2e08abfc0a2556bf62a17b4073d9f29f8d455a4b36c3059b129c23910cc86853",
+  "publication_context": "AAS CXIII (2021), 1180-1206, issue header 5 November 2021, decree 22 Oct 2021; Supreme Pontiff approved and directed publication. No automatic individual effect-date or present applicability claim.",
+  "normalization": "PyMuPDF.get_text then whitespace split/join, preserve soft hyphen glyphs and footnote markers",
+  "slices": [
+    {
+      "page_index": 119,
+      "printed_page": 1192,
+      "page_text_sha256": "d36889b2997599e38290f65e858a2766d67b43c4d1d164a2d8d01399bcfb2359",
+      "start": 188,
+      "end": 995,
+      "slice_text": "45. Confirmatio vero est rata habere ex parte Sedis Apostolicae tran- slatio textuum biblicorum liturgicorumque, spectato legitimo itinere appro­ bationis a Conferentia Episcoporum peracto, quoad varias quaestiones, uti sunt: alicuius linguae adoptio et amplitudo in liturgia, versionis ratio, inte­ gritas textuum qui in libris liturgicis typicis continentur, congruentia cum iisdem, exsecutio illarum optionum in libris liturgicis iam indicatarum, quae Conferentiis Episcoporum competunt. 46. Ad Lectionaria quod attinet, confirmatio exquirit etiam an biblicae pericopes et earum apparatus congruentes sint cum ordinatione librorum liturgicorum typicorum Ritus Romani. 47. Quoad formularum sacramentorum translationem, iuxta normas vi­ gentes, confirmatio conceditur post approbationem Summi Pontificis.50",
+      "slice_sha256": "4c10fcfdecca70fad3c8cc554f5bda449979c9a30abc1ff55fdeac5cf010682e",
+      "role": "nn45-47 confirmatio, lectionary correspondence, sacramental formula prior papal approval"
+    },
+    {
+      "page_index": 110,
+      "printed_page": 1183,
+      "page_text_sha256": "d8c8a5ddbc27e78dd0e40e3a513b7c3b00a94a2fa9bb80c07e814f97b38371b1",
+      "start": 1852,
+      "end": 1999,
+      "slice_text": "8. Ad mentem can. 838 §§ 2 et 3, ad Episcoporum Conferentiam spectat libros liturgicos edere, ratione habita quod in supradictis adsunt et transla­",
+      "slice_sha256": "c97d616f8a4ef59dea40c461b21b89f2feb8276e58ef2cc337ff61056a460b09",
+      "role": "n8 page-spanning distinct confirmation and recognition scope"
+    },
+    {
+      "page_index": 111,
+      "printed_page": 1184,
+      "page_text_sha256": "d4933044e1012010d1838aa027800c2daff4fa502b4296cd6930f5c5bb6a4a24",
+      "start": 53,
+      "end": 572,
+      "slice_text": "tiones textuum latinorum originalium et aptationes iam in iisdem libris prae­ visae, quibus confirmatio opus est; profundior aptatio (cfr SC n. 40) quoque adesse potest, in editionibus typicis librorum liturgicorum non praevisa, qua recognitio opus est. Quoad recognitionem et confirmationem obtinendas, mo­ dus agendi in approbatione ex parte Conferentiae Episcoporum patrari debet ad normam can. 455 § 2 C.I.C. Conferentiae Episcoporum est aptationes librorum liturgicorum approbare ad normam iuris (cfr can. 838 § 2)",
+      "slice_sha256": "217cafb85fde338d0c76416e79ce617086996903978d3766c9b96351b9355da2",
+      "role": "n8 page-spanning distinct confirmation and recognition scope"
+    },
+    {
+      "page_index": 133,
+      "printed_page": 1206,
+      "page_text_sha256": "7d02ddc4e54f2efbbec143cfb654c03279e79747740a48ee983ee13c13cba6c5",
+      "start": 149,
+      "end": 544,
+      "slice_text": "Praesens decretum generale exsecutivum, de mandato Summi Pontificis Francisci a Congregatione de Cultu Divino et Disciplina Sacramentorum paratum, ipse Summus Pontifex approbavit et publici iuris fieri iussit. Contrariis quibuslibet minime obstantibus. Ex aedibus Congregationis de Cultu Divino et Disciplina Sacramentorum, die 22 mensis octobris 2021, in memoria sancti Ioannis Pauli II, papae.",
+      "slice_sha256": "3ef68c8de58e6675fe2980f285b88241ea31d69d42509793e4ab8c7e92703d46",
+      "role": "papal approval, publication direction and instrument date"
+    },
+    {
+      "page_index": 0,
+      "printed_page": 1073,
+      "page_text_sha256": "3e454f46c15247a47b7274e56edb6d247a73ea43992ee3ea1aadd7386e59e1d4",
+      "start": 1670,
+      "end": 1710,
+      "slice_text": "An. et vol. CXIII 5 Novembris 2021 N. 11",
+      "slice_sha256": "775e3a2bdb3ad2690ee862aaef6dfb094972d3fee159128ca70ff0ecfd07a7a1",
+      "role": "issue date"
+    }
+  ],
+  "proposed_stage4_declarations": [
+    "SupplementaryConfirmatioByPostquamSummusPontifex2021",
+    "canon838p3_2021_confirmation_uses_lawful_approval_and_required_checks",
+    "canon838p3_2021_confirmation_of_sacramental_formula_requires_prior_papal_approval"
+  ],
+  "review_limit": "Executory decree n8 distinguishes translations and already-provided liturgical adaptations (confirmatio) from extra-typical adaptations (recognitio); nn45-47 identify confirmation as ratification after legitimate Conference approval procedure with specific checks, and formula confirmation requires prior papal approval. Apply only under supplied 2021 decree applicability, no actual approval/ratification or sacramental validity certification."
+}

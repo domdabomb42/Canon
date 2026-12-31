@@ -1,0 +1,7 @@
+import CanonLaw.Stage4.BookIVSubstantive
+open CanonLaw.Stage4.BaptismAndConfirmation CanonLaw.Stage4.BookIVSubstantive
+#print axioms BaptismalDiscipline.adultRecipient
+#print axioms AdultNormsByCanon852p1
+#print axioms canon852p1_adult_route_needs_completed_seven_and_attained_reason
+#print axioms canon852p1_adult_baptism_norms_apply_after_infancy_and_rational_use
+#print axioms canon852p1_missing_adult_norms_blocks_adult_route

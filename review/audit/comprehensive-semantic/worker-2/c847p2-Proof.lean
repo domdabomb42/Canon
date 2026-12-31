@@ -1,0 +1,7 @@
+import CanonLaw.Stage4.BookIVSubstantive
+
+#print axioms CanonLaw.Stage4.SacramentalFoundations.SacredOilCustodyCaseByCanon847p2
+#print axioms CanonLaw.Stage4.SacramentalFoundations.SacredOilCustodyByCanon847p2
+#print axioms CanonLaw.Stage4.SacramentalFoundations.canon847p2_pastor_obtains_and_carefully_preserves_sacred_oils
+#print axioms CanonLaw.Stage4.SacramentalFoundations.canon847p2_needed_oil_procurement_duty_exists_without_actual_acquisition
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon847p2_missing_oil_custody_blocks_custody_rule

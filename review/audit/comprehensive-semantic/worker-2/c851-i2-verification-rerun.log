@@ -1,0 +1,83 @@
+Retest explicit dependent Nat identities in concrete fixture
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11215:125: error: unsolved goals
+h :
+  InfantPreparationByCanon851maini2
+    (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation })
+advice :
+  (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := __src.instructionDueAtAssessment,
+        properlyTaughtMeaning := __src.properlyTaughtMeaning,
+        properlyTaughtObligations := __src.properlyTaughtObligations,
+        pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+        actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+        actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+        familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation :=
+          __src.actuallyVisitedFamilyForPreparation }).actualPastoralAdviceProvidedTo
+    5 2
+authorized : 5 = 1
+⊢ False
+
+exit=1

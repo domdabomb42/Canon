@@ -26,25 +26,23 @@ theorem canon838p1_missing_liturgical_authority_blocks_moderation
   exact missing h.1
 
 theorem canon838p2_missing_universal_see_authority_blocks_rule
-    (a : LiturgicalAuthorityByCanon838)
-    (missing : Not a.apostolicSeeOrdersUniversalLiturgy) :
+    (a : UniversalLiturgicalAuthority2017Case)
+    (missing : Not a.apostolicSeeHasCompetenceToOrderSacredLiturgyOfUniversalChurch) :
     Not (UniversalLiturgicalAuthorityByCanon838p2 a) := by
   intro h
   exact missing h.1
 
 theorem canon838p3_missing_confirmation_blocks_regional_publication
-    (a : LiturgicalAuthorityByCanon838)
-    (missing : Not a.apostolicSeeConfirmsBeforeRegionalPublication) :
-    Not (ConferenceLiturgicalAuthorityByCanon838p3 a) := by
-  intro h
-  exact missing h.2
+    (a : ConferenceLiturgicalAuthority2017Case) (published : a.conferenceActuallyPublishesLiturgicalBook)
+    (missing : Not a.apostolicSeeConfirmationOfThisBookObtainedBeforePublication) :
+    Not (ConferenceLiturgicalAuthorityByCanon838p3 a) :=
+  fun rule => missing (rule.2.2.2.2 published).2.2.2.2
 
 theorem canon838p4_missing_diocesan_norms_blocks_local_rule
-    (a : LiturgicalAuthorityByCanon838)
-    (missing : Not a.diocesanBishopGivesNormsWithinCompetence) :
-    Not (DiocesanLiturgicalAuthorityByCanon838p4 a) := by
-  intro h
-  exact missing h.1
+    (a : DiocesanLiturgicalAuthorityCase) (scope : a.diocesanBishop ∧ a.churchEntrustedToThisBishop)
+    (missing : Not a.bishopHasAuthorityToIssueLiturgicalNormsWithinCompetence) :
+    Not (DiocesanLiturgicalAuthorityByCanon838p4 a) :=
+  fun rule => missing (rule scope).1
 
 theorem canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_moderation
     (a : LiturgicalAuthorityByCanon838)
@@ -54,32 +52,29 @@ theorem canon838p1_magnum_principium_2017_missing_liturgical_authority_blocks_mo
   exact missing h.1
 
 theorem canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule
-    (a : LiturgicalAuthorityByCanon838)
-    (missing : Not a.apostolicSeeOrdersUniversalLiturgy) :
-    Not (UniversalLiturgicalAuthorityByCanon838p2 a) := by
+    (a : UniversalLiturgicalAuthority2017Case)
+    (missing : Not a.apostolicSeeHasCompetenceToOrderSacredLiturgyOfUniversalChurch) :
+    Not (UniversalLiturgicalAuthorityByCanon838p2_2017 a) := by
   intro h
   exact missing h.1
 
 theorem canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication
-    (a : LiturgicalAuthorityByCanon838)
-    (missing : Not a.apostolicSeeConfirmsBeforeRegionalPublication) :
-    Not (ConferenceLiturgicalAuthorityByCanon838p3 a) := by
-  intro h
-  exact missing h.2
+    (a : ConferenceLiturgicalAuthority2017Case) (published : a.conferenceActuallyPublishesLiturgicalBook)
+    (missing : Not a.apostolicSeeConfirmationOfThisBookObtainedBeforePublication) :
+    Not (ConferenceLiturgicalAuthorityByCanon838p3_2017 a) :=
+  fun rule => missing (rule.2.2.2.2 published).2.2.2.2
 
 theorem canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule
-    (a : LiturgicalAuthorityByCanon838)
-    (missing : Not a.diocesanBishopGivesNormsWithinCompetence) :
-    Not (DiocesanLiturgicalAuthorityByCanon838p4 a) := by
-  intro h
-  exact missing h.1
+    (a : DiocesanLiturgicalAuthorityCase) (scope : a.diocesanBishop ∧ a.churchEntrustedToThisBishop)
+    (missing : Not a.bishopHasAuthorityToIssueLiturgicalNormsWithinCompetence) :
+    Not (DiocesanLiturgicalAuthorityByCanon838p4 a) :=
+  fun rule => missing (rule scope).1
 
 theorem canon849_missing_true_water_or_verbal_form_blocks_baptism_model
-    (b : BaptismalDiscipline)
-    (missing : Not b.baptismUsesTrueWaterAndDueVerbalForm) :
-    Not (BaptismNatureByCanon849 b) := by
-  intro h
-  exact missing h.2.2.2.2.2
+    (b : BaptismConferralByCanon849) (h : BaptismNatureByCanon849 b)
+    (missing : Not b.matterAndFormRequiredForValidity) :
+    Not (b.validlyConferred b.baptism b.recipient) :=
+  fun valid => missing (canon849_recognized_valid_conferral_requires_washing_true_water_and_due_words b h valid)
 
 theorem canon869p1_without_serious_investigation_doubt_route_fails
     (b : BaptismalDiscipline)
@@ -225,83 +220,102 @@ theorem canon837p2_missing_common_celebration_blocks_participation
 
 theorem canon839p1_missing_ecclesial_prayer_blocks_sanctifying_means
     (m : OtherSanctifyingMeansByCanon839)
-    (missing : Not m.ecclesialPrayer) :
+    (missing : Not m.churchSanctifiesByPrayersPetitioningGodForFaithfulToBeSanctifiedInTruth) :
     Not (OtherSanctifyingMeansByCanon839p1 m) := by
   intro h
   exact missing h.1
 
 theorem canon839p2_missing_ordinary_oversight_blocks_devotion_route
-    (m : OtherSanctifyingMeansByCanon839)
-    (missing : Not m.localOrdinaryEnsuresDevotionsConformToChurchNorms) :
-    Not (DevotionalNormOversightByCanon839p2 m) := missing
+    (m : DevotionalNormOversightCase) (ordinary : m.ordinary) (devotion : m.devotion)
+    (oversight : m.localOrdinaryHasOversightOf ordinary devotion)
+    (covered : m.isPrayerOfChristianPeople devotion ∨ m.isPiousExerciseOfChristianPeople devotion ∨
+      m.isSacredExerciseOfChristianPeople devotion)
+    (missing : Not (m.chargedToEnsureFullConformityWithChurchNorms ordinary devotion)) :
+    Not (DevotionalNormOversightByCanon839p2 m) :=
+  fun h => missing (h ordinary devotion oversight covered)
 
 theorem canon840_missing_ecclesial_communion_blocks_sacramental_model
     (s : NewCovenantSacramentByCanon840)
-    (missing : Not s.fostersEcclesialCommunion) :
+    (missing : Not s.contributeGreatlyToManifestEcclesialCommunion) :
     Not (SacramentalCelebrationByCanon840 s) := by
-  intro h
-  exact missing h.2.2.2.2.1
+  rintro ⟨_, _, _, _, _, _, _, _, _, _, manifest, _⟩
+  exact missing manifest
 
 theorem canon842p2_missing_baptism_blocks_full_initiation
-    (a : SacramentalAccessByCanon842)
-    (missing : Not a.baptized) :
-    Not (FullInitiation a) := by
-  intro h
-  exact missing h.1
+    (a : SacramentalAccessByCanon842) (rule : InitiationSacramentsByCanon842p2 a)
+    (missing : Not a.baptismReceived) :
+    Not (FullInitiation a) :=
+  fun h => missing (rule.2 h).1
 
 theorem canon843p2_missing_preparation_blocks_pastoral_duty
-    (r : SacramentalRequestByCanon843)
-    (office : r.pastorOrFaithfulFulfillsPreparatoryOffice)
-    (missing : Not r.recipientPreparedByEvangelizationAndCatechesis) :
-    Not (SacramentalPreparationDuty r) := by
-  intro h
-  exact missing (h office)
+    (r : SacramentalPreparationCaseByCanon843)
+    (actor : r.actor) (request : r.request)
+    (covered : r.pastorOfSouls actor ∨ r.otherChristianFaithful actor)
+    (office : r.careWithinRespectiveEcclesiasticalFunction actor request)
+    (seeks : r.seeksSacrament request)
+    (missing : Not (r.owesCareForCatecheticalPreparation actor request)) :
+    Not (SacramentalPreparationDuty r) :=
+  fun h => missing (h actor request covered office seeks).2.1
 
 theorem canon844p1_non_catholic_route_is_not_licit_under_default_rule
-    (a : SacramentalAccessByCanon844)
+    (a : SacramentalAccessByCanon844) (minister : a.catholicMinister)
     (administers : a.ministerAdministersLicitly)
-    (notCatholicRecipient : Not a.catholicFaithfulRecipient) :
+    (notCatholicRecipient : Not a.catholicFaithfulRecipient)
+    (noP3 : Not (Canon844p3Exception a)) (noP4 : Not (Canon844p4Exception a))
+    (noBaptismRecipient : Not (PreservedBaptismRecipientRouteByCanon844p1 a))
+    (noMarriage : Not (PreservedMixedMarriageRouteByCanon844p1 a)) :
     Not (CatholicOnlySacramentalLiceityByCanon844p1 a) := by
   intro rule
-  exact notCatholicRecipient (rule.1 administers).2
+  rcases rule.1 ⟨minister, administers⟩ with catholic | p3 | p4 | baptismRecipient | marriage
+  · exact notCatholicRecipient catholic
+  · exact noP3 p3
+  · exact noP4 p4
+  · exact noBaptismRecipient baptismRecipient
+  · exact noMarriage marriage
 
 theorem canon844p2_non_catholic_reception_requires_necessity_and_valid_sacrament
     (a : SacramentalAccessByCanon844)
-    (case : a.physicalOrMoralImpossibility /\ a.necessityOrTrueSpiritualAdvantage /\
-      a.dangerOfErrorAvoided /\ a.dangerOfIndifferentismAvoided /\
-      a.eligiblePenanceEucharistOrAnointing /\ a.nonCatholicMinister /\
-      a.nonCatholicMinisterSacramentValid)
-    (missing : Not a.recipientReceivesLicitly) :
-    Not (NonCatholicMinisterReceptionByCanon844p2 a) := by
-  intro rule
-  exact missing (rule case)
+    (case : Canon844p2Exception a)
+    (missing : Not a.recipientMayReceiveUnderCanon844p2) :
+    Not (NonCatholicMinisterReceptionByCanon844p2 a) :=
+  fun rule => missing (rule case)
 
 theorem canon844p3_eastern_nonfull_communion_route_requires_own_request_and_disposition
     (a : SacramentalAccessByCanon844)
-    (case : a.easternChurchWithoutFullCommunion /\ a.recipientSeeksOnOwnAccord /\
-      a.recipientProperlyDisposed)
-    (missing : Not a.ministerAdministersLicitly) :
-    Not (EasternChurchCatholicMinisterByCanon844p3 a) := by
-  intro rule
-  exact missing (rule case)
+    (rule : EasternChurchCatholicMinisterByCanon844p3 a)
+    (permitted : a.ministerMayAdministerUnderCanon844p3) :
+    a.recipientSeeksOnOwnAccord ∧ a.recipientProperlyDisposed :=
+  (rule.mp permitted).2.2.2
+
+theorem canon844p3_qualified_case_without_permission_fails
+    (a : SacramentalAccessByCanon844) (qualified : Canon844p3Exception a)
+    (missing : Not a.ministerMayAdministerUnderCanon844p3) :
+    Not (EasternChurchCatholicMinisterByCanon844p3 a) :=
+  fun rule => missing (rule.mpr qualified)
 
 theorem canon844p4_other_christian_route_requires_necessity_faith_and_disposition
     (a : SacramentalAccessByCanon844)
-    (case : (a.dangerOfDeath \/ a.graveNecessityJudgedByBishopOrConference) /\
-      a.cannotApproachOwnCommunityMinister /\ a.recipientSeeksOnOwnAccord /\
-      a.recipientManifestsCatholicSacramentalFaith /\ a.recipientProperlyDisposed)
-    (missing : Not a.ministerAdministersLicitly) :
+    (rule : OtherChristianDangerReceptionByCanon844p4 a)
+    (permitted : a.ministerMayAdministerUnderCanon844p4) :
+    (a.dangerOfDeath ∨ a.graveNecessityJudgedByBishopOrConference) ∧
+      a.cannotApproachOwnCommunityMinister ∧ a.recipientSeeksOnOwnAccord ∧
+      a.recipientManifestsCatholicSacramentalFaith ∧ a.recipientProperlyDisposed :=
+  (rule.mp permitted).2.2.2
+
+theorem canon844p4_qualified_case_without_permission_fails
+    (a : SacramentalAccessByCanon844) (qualified : Canon844p4Exception a)
+    (missing : Not a.ministerMayAdministerUnderCanon844p4) :
     Not (OtherChristianDangerReceptionByCanon844p4 a) := by
   intro rule
-  exact missing (rule case)
+  exact missing (rule.mpr qualified)
 
 theorem canon844p5_general_norms_without_non_catholic_consultation_fail
-    (a : SacramentalAccessByCanon844)
-    (case : a.casesUnderParagraphsTwoThroughFour /\ a.bishopOrConferenceIssuesGeneralNorms)
-    (missing : Not a.interestedNonCatholicAuthorityConsulted) :
-    Not (NonCatholicConsultationByCanon844p5 a) := by
+    (n : GeneralSacramentalNormByCanon844p5) (issued : n.issuedWithinScope)
+    (church : n.churchOrCommunity) (interested : n.isInterestedNonCatholicChurchOrCommunity church)
+    (missing : Not (n.priorConsultationWithInterestedAuthority church)) :
+    Not (NonCatholicConsultationByCanon844p5 n) := by
   intro rule
-  exact missing (rule case)
+  exact missing (rule issued church interested)
 
 theorem canon845p1_repetition_blocks_nonrepeatable_character_route
     (s : CharacterBearingSacramentByCanon845)
@@ -315,59 +329,71 @@ theorem canon845p1_repetition_blocks_nonrepeatable_character_route
 theorem canon845p2_unconditional_conferral_blocks_doubt_route
     (s : CharacterBearingSacramentByCanon845)
     (doubt : s.prudentDoubtAfterDiligentInquiry)
-    (notConditional : Not s.conditionalConferral) :
+    (attempt : s.conferralActuallyAttempted)
+    (notConditional : Not s.actualConferralAttemptUsesCondition) :
     Not (ConditionalConferralByCanon845p2 s) := by
   intro h
-  exact notConditional (h doubt)
+  exact notConditional ((h doubt).2 attempt)
+
+theorem canon845p2_missing_conditional_conferral_duty_blocks_doubt_route
+    (s : CharacterBearingSacramentByCanon845) (doubt : s.prudentDoubtAfterDiligentInquiry)
+    (missing : Not s.conditionalConferralOwed) :
+    Not (ConditionalConferralByCanon845p2 s) := fun h => missing (h doubt).1
 
 theorem canon846p1_private_addition_blocks_approved_rite
-    (r : ApprovedRitualByCanon846)
-    (added : r.ministerAddsNothingOnOwnAuthority -> False) :
+    (r : ApprovedRitualByCanon846) (actual : r.actualSacramentalCelebration)
+    (book : r.liturgicalBook) (governs : r.governingBook book) (person : r.person)
+    (added : r.addsOnOwnAuthority person book) :
     Not (ApprovedBooksAndNoPrivateAlterationByCanon846p1 r) := by
   intro h
-  exact added h.2.2.1
+  exact (((h actual).2 book governs).2.2 person).1 added
 
 theorem canon846p2_wrong_rite_blocks_proper_rite_route
-    (r : ApprovedRitualByCanon846)
+    (r : ApprovedRitualByCanon846) (actual : r.actualSacramentalCelebration)
     (wrong : Not r.properRiteObserved) :
-    Not (MinisterUsesProperRiteByCanon846p2 r) := wrong
+    Not (MinisterUsesProperRiteByCanon846p2 r) := fun h => wrong (h actual)
 
 theorem canon847p2_missing_oil_custody_blocks_custody_rule
-    (o : SacredOilUseByCanon847)
-    (missing : Not o.pastorStoresOilDecentlyAndCarefully) :
-    Not (SacredOilCustodyByCanon847p2 o) := by
+    (c : SacredOilCustodyCaseByCanon847p2) (pastor : c.isPastor c.pastor)
+    (oil : c.oil) (requiresCustody : c.sacredOilStillRequiresCustodyBy c.pastor oil)
+    (missing : Not (c.actuallyMaintainsDecentCustody c.pastor oil ∧ c.actuallyPreservesDiligently c.pastor oil)) :
+    Not (SacredOilCustodyByCanon847p2 c) := by
   intro h
-  exact missing h.2
+  exact missing ((h pastor).2.2 oil requiresCustody).2.2
 
 theorem canon850_missing_approved_order_blocks_default_route
-    (b : BaptismalDiscipline)
+    (b : BaptismalOrderCaseByCanon850) (actual : b.actualBaptismalAdministrationAttempted)
     (notUrgent : Not b.urgentNecessity)
     (missing : Not b.approvedBaptismalOrderObserved) :
     Not (BaptismalOrderByCanon850 b) := by
   intro h
-  exact missing (h.1 notUrgent)
+  exact missing ((h actual).1 notUrgent)
 
-theorem canon851_missing_catechumenate_blocks_preparation
-    (b : BaptismalDiscipline)
-    (missing : Not b.candidateAdmittedToCatechumenate) :
+theorem canon851_actual_celebration_missing_due_preparation_fails
+    (b : BaptismPreparationCaseByCanon851) (actual : b.actualCelebrationAttempted)
+    (missing : Not b.actualPreparationProvidedAsDueInCircumstances) :
     Not (BaptismPreparationByCanon851 b) := by
   intro h
-  exact missing h.1
+  exact missing ((h (Or.inr actual)).2 actual)
 
 theorem canon851maini1_missing_initiation_stage_blocks_adult_route
-    (b : BaptismalDiscipline)
-    (adult : b.adultRecipient)
-    (missing : Not b.candidateLedThroughInitiationStages) :
-    Not (AdultCatechumenateByCanon851maini1 b) := by
+    (c : AdultCatechumenateCaseByCanon851maini1) (adult : c.intendingAdult)
+    (stage : c.stage) (prescribed : c.stagePrescribedByAdaptedOrderOf c.relevantConference stage)
+    (possible : c.stagePossibleFor c.preparation.conferral.recipient stage)
+    (due : c.stageDueAtAssessment stage)
+    (missing : Not (c.actuallyLedThroughStage c.preparation.conferral.recipient stage)) :
+    Not (AdultCatechumenateByCanon851maini1 c) := by
   intro h
-  exact missing (h adult).2.1
+  exact missing (((h adult).2.2.1 stage prescribed possible).2 due)
 
 theorem canon851maini2_missing_parent_instruction_blocks_infant_route
-    (b : BaptismalDiscipline)
-    (missing : Not b.parentsAndSponsorsTaughtMeaningAndDuties) :
-    Not (InfantPreparationByCanon851maini2 b) := by
+    (c : InfantPreparationCaseByCanon851maini2) (infant : c.infantBaptismRouteApplies)
+    (person : c.preparation.conferral.person) (relevant : c.parentOrFutureSponsor person)
+    (due : c.instructionDueAtAssessment person)
+    (missing : Not (c.properlyTaughtMeaning person ∧ c.properlyTaughtObligations person)) :
+    Not (InfantPreparationByCanon851maini2 c) := by
   intro h
-  exact missing h.1
+  exact missing (((h infant).1 person relevant).2.2 due)
 
 theorem canon852p1_missing_adult_norms_blocks_adult_route
     (b : BaptismalDiscipline)
@@ -385,124 +411,202 @@ theorem canon852p2_missing_infant_assimilation_blocks_incapacity_route
   intro h
   exact missing (h notSui)
 
-theorem canon853_unblessed_water_blocks_nonurgent_baptism
-    (b : BaptismalDiscipline)
-    (notUrgent : Not b.urgentNecessity)
-    (missing : Not b.baptismalWaterBlessed) :
+theorem canon853_unblessed_or_improperly_blessed_water_violates_nonnecessity_rule
+    (b : BaptismalWaterCaseByCanon853)
+    (ordinary : Not (b.necessityInConferral b.conferral.baptism b.conferral.recipient))
+    (w : b.water) (used : b.waterActuallyUsedForBaptism b.conferral.baptism b.conferral.recipient w)
+    (missing : Not (b.waterBlessed w /\
+      b.blessingConformsToApplicableLiturgicalBooks b.conferral.baptism b.conferral.recipient w)) :
     Not (BaptismalWaterByCanon853 b) := by
   intro h
-  exact missing (h notUrgent)
+  exact missing (canon853_water_is_blessed_outside_necessity b h ordinary w used)
 
 theorem canon854_missing_baptismal_mode_blocks_mode_rule
-    (b : BaptismalDiscipline)
-    (missing : Not b.immersionOrInfusion) :
+    (b : BaptismModeCaseByCanon854) (actual : b.actualBaptismModeRelevant)
+    (missing : Not (b.actualImmersion b.conferral.baptism b.conferral.recipient \/
+      b.actualPouring b.conferral.baptism b.conferral.recipient)) :
     Not (BaptismalModeByCanon854 b) := by
   intro h
-  exact missing h.1
+  exact missing (canon854_immersion_or_infusion_observes_conference_prescripts b h actual).1
 
-theorem canon855_missing_christian_name_blocks_name_rule
-    (b : BaptismalDiscipline)
-    (missing : Not b.christianNameSelected) :
-    Not (BaptismalNameByCanon855 b) := missing
+theorem canon854_missing_applicable_conference_prescript_blocks_mode_rule
+    (b : BaptismModeCaseByCanon854) (actual : b.actualBaptismModeRelevant)
+    (p : b.prescript)
+    (applicable : b.applicableModePrescript b.competentConference b.conferral.baptism b.conferral.recipient p)
+    (missing : Not (b.actualObservanceOfModePrescript b.competentConference b.conferral.baptism b.conferral.recipient p)) :
+    Not (BaptismalModeByCanon854 b) := by
+  intro h
+  exact missing ((canon854_immersion_or_infusion_observes_conference_prescripts b h actual).2 p applicable)
 
-theorem canon856_missing_ordinary_day_blocks_day_rule
-    (b : BaptismalDiscipline)
-    (missing : Not b.ordinarySundayOrEasterVigil) :
-    Not (BaptismalDayByCanon856 b) := missing
+theorem canon855_missing_responsible_person_care_violates_name_care_rule
+    (b : BaptismalNameCaseByCanon855)
+    (relevant : b.namingInBaptismRelevant \/ Exists (fun n => b.nameActuallyGiven b.conferral.baptism b.conferral.recipient n))
+    (actor : b.conferral.person) (responsible : b.responsibleForName actor)
+    (missing : Not (b.owesCareToAvoidAlienName actor b.conferral.recipient b.conferral.baptism /\
+      (b.careDueAtAssessment actor -> b.actualDueCareProvided actor b.conferral.recipient b.conferral.baptism))) :
+    Not (BaptismalNameByCanon855 b) := by
+  intro h
+  exact missing (h relevant actor responsible)
 
-theorem canon857p1_missing_proper_place_blocks_nonurgent_place_route
-    (b : BaptismalDiscipline)
-    (notUrgent : Not b.urgentNecessity)
-    (missing : Not b.properChurchOrOratory) :
+theorem canon855_alien_actual_name_fails_stated_objective
+    (b : BaptismalNameCaseByCanon855) (n : b.name)
+    (given : b.nameActuallyGiven b.conferral.baptism b.conferral.recipient n)
+    (alien : b.alienToChristianSensibility n) : Not (BaptismalNameOutcomeByCanon855 b) := by
+  intro h
+  exact h n given alien
+
+theorem canon856_day_restriction_contradicts_day_permission
+    (b : BaptismalDayCaseByCanon856) (d : b.day)
+    (restricted : Not (b.permittedAsFarAsDayCriterion d)) :
+    Not (BaptismalDayByCanon856 b) := by
+  intro h
+  exact restricted (h.1 d)
+
+theorem canon856_missing_recommendation_fails_source_model
+    (b : BaptismalDayCaseByCanon856)
+    (missing : Not (b.ordinarySundayCelebrationRecommended /\
+      (b.easterVigilCelebrationPossible -> b.easterVigilCelebrationRecommended))) :
+    Not (BaptismalDayByCanon856 b) := by
+  intro h
+  exact missing h.2
+
+theorem canon857p1_mislabeled_proper_place_category_fails_source_rule
+    (b : BaptismalPlaceCaseByCanon857p1)
+    (ordinary : Not (b.necessityInConferral b.conferral.baptism b.conferral.recipient)) (p : b.place)
+    (misclassified : Not (Iff (b.isProperPlaceCategoryByCanon857p1 p) (b.isChurch p \/ b.isOratory p))) :
     Not (BaptismalPlaceByCanon857p1 b) := by
   intro h
-  exact missing (h notUrgent)
+  exact misclassified (h ordinary p)
 
 theorem canon857p2_adult_without_parish_or_cause_blocks_place_route
-    (b : BaptismalDiscipline)
-    (adult : b.adultRecipient)
-    (notParish : Not b.adultInOwnParishChurch)
-    (notCause : Not b.justCauseForDifferentPlace) :
+    (b : BaptismalParishCaseByCanon857p2)
+    (adult : b.discipline.adultRouteForBaptism)
+    (notParish : Not (b.ownParishChurchOf b.site.conferral.recipient b.site.celebrationPlace))
+    (notCause : Not (b.justCauseSuggestsDifferentPlace b.site.conferral.baptism b.site.conferral.recipient b.site.celebrationPlace)) :
     Not (BaptismalParishByCanon857p2 b) := by
   intro h
-  rcases h.1 adult with parish | cause
-  · exact notParish parish
-  · exact notCause cause
+  exact (h.2.1 adult).elim notParish notCause
+
+theorem canon857p2_infant_without_parents_parish_or_cause_blocks_place_route
+    (b : BaptismalParishCaseByCanon857p2)
+    (infant : b.discipline.infantRouteForBaptism)
+    (notParish : Not (b.parentsProperParishChurchOf b.site.conferral.recipient b.site.celebrationPlace))
+    (notCause : Not (b.justCauseSuggestsDifferentPlace b.site.conferral.baptism b.site.conferral.recipient b.site.celebrationPlace)) :
+    Not (BaptismalParishByCanon857p2 b) := by
+  intro h
+  exact (h.2.2 infant).elim notParish notCause
+
 
 theorem canon858p1_missing_parish_font_blocks_font_rule
-    (b : BaptismalDiscipline)
-    (missing : Not b.parishHasFont) :
+    (b : ParishFontCaseByCanon858p1) (c : b.church) (parish : b.isParishChurch c)
+    (missing : Not (Exists (fun f => b.hasBaptismalFont c f))) :
     Not (ParishFontByCanon858p1 b) := by
   intro h
-  exact missing h.1
+  exact missing (h.1 c parish).2
 
-theorem canon858p2_missing_permission_blocks_additional_font
-    (b : BaptismalDiscipline)
-    (convenience : b.convenienceOfFaithful)
-    (heard : b.ordinaryHeardPastor)
-    (missing : Not b.ordinaryPermitsOrOrdersOtherFont) :
+theorem canon858p1_failure_to_preserve_acquired_right_blocks_font_rule
+    (b : ParishFontCaseByCanon858p1) (c : b.church) (r : b.right)
+    (acquired : b.cumulativeFontRightAlreadyAcquiredByOtherChurch c r)
+    (missing : Not (b.acquiredCumulativeFontRightPreserved c r)) :
+    Not (ParishFontByCanon858p1 b) := by
+  intro h
+  exact missing (h.2 c r acquired)
+
+
+theorem canon858p2_missing_faculty_under_conditions_fails_source_model
+    (b : AdditionalFontCaseByCanon858p2) (basis : b.facultyConditions)
+    (missing : Not (b.facultyToPermitFontByThisCanon /\ b.facultyToOrderFontByThisCanon)) :
     Not (AdditionalFontByCanon858p2 b) := by
   intro h
-  exact missing (h ⟨convenience, heard⟩)
+  exact missing (h.1 basis)
+
+theorem canon858p2_actual_permit_or_order_without_conditions_fails_source_route
+    (b : AdditionalFontCaseByCanon858p2)
+    (actual : b.actuallyPermitsFontUnderThisCanon \/ b.actuallyOrdersFontUnderThisCanon)
+    (missing : Not b.facultyConditions) : Not (AdditionalFontByCanon858p2 b) := by
+  intro h
+  exact missing (canon858p2_actual_source_route_requires_conditions b h actual)
+
 
 theorem canon859_no_nearer_decent_place_blocks_inconvenience_route
-    (b : BaptismalDiscipline)
-    (inconvenient : b.seriousInconvenienceTravel)
-    (notNearer : Not b.nearerChurchOrOratory)
-    (notDecent : Not b.decentOtherPlace) :
+    (b : BaptismAccessCaseByCanon859) (inconvenience : b.graveAccessTrigger)
+    (actual : b.actualBaptismAdministrationAttempted \/ b.actualBaptismAdministrationPerformed \/
+      b.site.conferral.actuallyWashWithWater b.site.conferral.baptism b.site.conferral.recipient)
+    (notAlternative : Not (b.qualifyingAlternative b.site.celebrationPlace)) :
     Not (InconvenientDistanceByCanon859 b) := by
   intro h
-  rcases h inconvenient with nearer | decent
-  · exact notNearer nearer
-  · exact notDecent decent
+  exact notAlternative (canon859_serious_access_inconvenience_routes_to_nearer_decent_place b h inconvenience actual)
 
-theorem canon860p1_missing_grave_cause_blocks_home_baptism
-    (b : BaptismalDiscipline)
-    (home : b.privateHome)
-    (missing : Not b.ordinaryGraveCausePermission) :
-    Not (PrivateHomeBaptismByCanon860p1 b) := by
+theorem canon859_missing_obligation_violates_inconvenience_rule
+    (b : BaptismAccessCaseByCanon859) (inconvenience : b.graveAccessTrigger)
+    (missing : Not b.owesBaptismAtQualifyingAlternative) : Not (InconvenientDistanceByCanon859 b) := by
   intro h
-  exact missing (h home)
+  exact missing (h.1 inconvenience).1
+
+
+theorem canon860p1_home_baptism_without_necessity_or_grave_cause_permission_fails_rule
+    (b : PrivateHomeBaptismCaseByCanon860p1) (home : b.actualPrivateHomeAdministration)
+    (ordinary : Not (b.site.necessityInConferral b.site.conferral.baptism b.site.conferral.recipient))
+    (missing : Not b.priorGraveCausePermission) : Not (PrivateHomeBaptismByCanon860p1 b) := by
+  intro h
+  exact missing (canon860p1_nonnecessity_home_baptism_requires_ordinary_permission_for_grave_cause b h home ordinary)
+
 
 theorem canon860p2_hospital_without_exception_blocks_hospital_route
-    (b : BaptismalDiscipline)
-    (hospital : b.hospital)
-    (notRule : Not b.bishopHospitalRuleAllowsBaptism)
-    (notDetermination : Not b.bishopHasOtherwiseDeterminedHospitalNorm)
-    (notNecessity : Not b.urgentNecessity)
-    (notPastoral : Not b.pastoralReasonOrNecessity) :
+    (b : HospitalBaptismCaseByCanon860p2) (hospital : b.actualHospitalAdministration)
+    (noDetermination : Not (Exists (fun d => b.applicableDetermination d)))
+    (ordinary : Not (b.site.necessityInConferral b.site.conferral.baptism b.site.conferral.recipient))
+    (noPastoral : Not (b.compellingPastoralReasonFor b.site.conferral.baptism b.site.conferral.recipient b.site.celebrationPlace)) :
     Not (HospitalBaptismByCanon860p2 b) := by
   intro h
-  rcases h hospital with rule | determination | necessity | pastoral
-  · exact notRule rule
-  · exact notDetermination determination
-  · exact notNecessity necessity
-  · exact notPastoral pastoral
+  exact ((h hospital).1 noDetermination).elim ordinary noPastoral
 
-theorem canon861p1_missing_ordinary_minister_blocks_ordinary_route
-    (b : BaptismalDiscipline)
-    (present : b.ordinaryMinisterPresentAndAble)
-    (missing : Not b.ordinaryMinister) :
+theorem canon860p2_hospital_nonconformity_to_applicable_determination_fails_rule
+    (b : HospitalBaptismCaseByCanon860p2) (hospital : b.actualHospitalAdministration)
+    (d : b.determination) (applicable : b.applicableDetermination d)
+    (missing : Not (b.actualAdministrationConformsToDetermination d b.site.conferral.baptism b.site.conferral.recipient b.site.celebrationPlace)) :
+    Not (HospitalBaptismByCanon860p2 b) := by
+  intro h
+  exact missing ((h hospital).2 d applicable)
+
+
+theorem canon861p1_ordinary_claim_without_listed_order_fails_classification
+    (b : OrdinaryBaptismMinisterCaseByCanon861p1) (actor : b.conferral.person)
+    (claim : b.ordinaryMinisterForBaptism actor) (missing : Not (b.hasListedOrder actor)) :
     Not (OrdinaryBaptismMinisterByCanon861p1 b) := by
   intro h
-  exact missing (h present)
+  exact missing ((h.1 actor).mp claim)
+
+theorem canon861p1_pastor_entrustment_omission_fails_saving_clause
+    (b : OrdinaryBaptismMinisterCaseByCanon861p1) (parish : b.parish) (pastor : b.conferral.person)
+    (relevant : b.relevantParishForBaptism b.conferral.baptism b.conferral.recipient parish)
+    (office : b.isPastorForParish pastor parish)
+    (missing : Not (b.baptismAdministrationEspeciallyEntrustedTo pastor parish)) :
+    Not (OrdinaryBaptismMinisterByCanon861p1 b) := by
+  intro h
+  exact missing (h.2 parish pastor relevant office)
 
 theorem canon862_missing_territorial_license_blocks_other_territory
-    (b : BaptismalDiscipline)
-    (outside : b.outsideOwnTerritory)
-    (notUrgent : Not b.urgentNecessity)
-    (missing : Not b.territorialLicense) :
-    Not (TerritorialFacultyByCanon862 b) := by
+    (b : TerritorialBaptismCaseByCanon862) (actual : b.actualAdministration)
+    (ordinary : Not (b.site.necessityInConferral b.site.conferral.baptism b.site.conferral.recipient))
+    (territory : b.territory) (relevant : b.relevantTerritoryAtSite b.site.celebrationPlace territory)
+    (outside : b.isTerritoryOfAnotherFor b.site.conferral.minister territory)
+    (missing : Not (b.dueTerritorialLicense territory)) : Not (TerritorialFacultyByCanon862 b) := by
   intro h
-  exact missing (h ⟨outside, notUrgent⟩)
+  exact missing ((h actual ordinary).2 territory relevant outside)
+
 
 theorem canon864_already_baptized_candidate_is_excluded
-    (b : BaptismalDiscipline)
-    (human : b.recipientHuman)
-    (already : b.alreadyBaptized) :
+    (b : BaptismCapacityCaseByCanon864) (already : b.priorValidBaptism) :
     Not (CandidateEligibleByCanon864 b) := by
   intro h
   exact h.2 already
+
+theorem canon864_nonhuman_candidate_is_excluded
+    (b : BaptismCapacityCaseByCanon864) (nonhuman : Not (b.isHuman b.conferral.recipient)) :
+    Not (CandidateEligibleByCanon864 b) := by
+  intro h
+  exact nonhuman h.1
 
 theorem canon865p1_missing_adult_will_blocks_preparation
     (b : BaptismalDiscipline)

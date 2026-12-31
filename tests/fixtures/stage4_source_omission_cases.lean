@@ -58,31 +58,50 @@ example (b : BaptismalDiscipline) (child : b.childOfUnmarriedMother)
     (Or.inl publicRecord) rule
 
 def c847RegularRecentOil : SacredOilUseByCanon847 :=
-  { oilOfOliveOrOtherPlant := True
-    oilConsecratedOrBlessedByBishop := True
-    oilIsRecent := True
-    necessityForOlderOil := False
-    ministerUsesOldOil := False
-    pastorObtainsOilFromOwnBishop := True
-    pastorStoresOilDecentlyAndCarefully := True }
+  { person := Bool
+    oil := Bool
+    minister := false
+    sacrament := .confirmation
+    actualSacramentAdministered := True
+    sacredOilRequiredForThisSacrament := True
+    ministerUsesOil := fun p oil => p = false ∧ oil = true
+    oilPressedFromOlivesOrOtherPlants := fun oil => oil = true
+    isBishop := fun p => p = true
+    isPresbyter := fun p => p = false
+    isLegallyEquivalentToDiocesanBishop := fun _ => False
+    consecratesOil := fun p oil => p = true ∧ oil = true
+    blessesOil := fun _ _ => False
+    blessesOilDuringThisSacramentalCelebration := fun _ _ => False
+    necessityForPresbyterAnointingOilBlessing := False
+    qualifyingConsecrationOrBlessingIsRecent := fun p oil => p = true ∧ oil = true
+    oilIsOld := fun _ => False
+    necessityForOlderOil := fun _ => False }
 
 example : SacredOilUseByCanon847p1 c847RegularRecentOil := by
-  simp [SacredOilUseByCanon847p1, c847RegularRecentOil]
+  intro _
+  refine ⟨⟨true, rfl, rfl⟩, ?_⟩
+  intro oil used
+  have eq : oil = true := used.2
+  subst oil
+  exact ⟨rfl, ⟨true, Or.inl ⟨rfl, Or.inl ⟨rfl, rfl⟩⟩, fun _ => ⟨rfl, rfl⟩⟩, id⟩
 
 def c847OldOilWithoutNecessity : SacredOilUseByCanon847 :=
   { c847RegularRecentOil with
-    oilIsRecent := False
-    necessityForOlderOil := False
-    ministerUsesOldOil := True }
+    qualifyingConsecrationOrBlessingIsRecent := fun _ _ => False
+    necessityForOlderOil := fun _ => False
+    oilIsOld := fun _ => True }
 
 example : Not (SacredOilUseByCanon847p1 c847OldOilWithoutNecessity) := by
-  simp [SacredOilUseByCanon847p1, c847OldOilWithoutNecessity, c847RegularRecentOil]
+  intro h
+  exact ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).2.2 True.intro
 
 def c847NonOldOilThatIsNotRecent : SacredOilUseByCanon847 :=
-  { c847RegularRecentOil with oilIsRecent := False }
+  { c847RegularRecentOil with qualifyingConsecrationOrBlessingIsRecent := fun _ _ => False }
 
 example : Not (SacredOilUseByCanon847p1 c847NonOldOilThatIsNotRecent) := by
-  simp [SacredOilUseByCanon847p1, c847NonOldOilThatIsNotRecent, c847RegularRecentOil]
+  intro h
+  obtain ⟨_, _, recent⟩ := ((h ⟨True.intro, True.intro⟩).2 true ⟨rfl, rfl⟩).2.1
+  exact recent id
 
 def c771AdequateOrdinaryCare : PreachingAudience :=
   { pastorRole := .parishPastor

@@ -1,0 +1,27 @@
+{
+  "id": "WEB-850-MAIN",
+  "canon": "850",
+  "provision": "main",
+  "language": "latin",
+  "observed": "Baptismus minstratur secundum ordinem in probatis liturgicis libris praescriptum, excepto casu necessitatis urgentis, in quo ea tantum observari debent, quae ad validitatem sacramenti requirantur.",
+  "editorial_reading": "Baptismus ministratur secundum ordinem in probatis liturgicis libris praescriptum, excepto casu necessitatis urgentis, in quo ea tantum observari debent, quae ad validitatem sacramenti requiruntur.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p155",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+  "controlling_witness_latin_text": "Baptismus ministratur secundum ordinem in probatis liturgicis libris praescriptum, excepto casu necessitatis urgentis, in quo ea tantum observari debent, quae ad validitatem sacramenti requiruntur.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 185,
+    "page_text_sha256": "dd4101f2699245a8aa051605c27151fd53b75a04fee814d9d9371aee5fcb3b09",
+    "start": 1577,
+    "end": 1774,
+    "clause_text_sha256": "f8cd8fa46825bc6e22d32d0f09bab0deac0fc6ed1e84bb6fa368245da297f097"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Printed AAS p155 ministratur and requiruntur. Pinned Latin omits i in ministratur and reads requirantur. English conveys administered and required. The spelling/mood variation is preserved as a source-provenance correction with no separately counted substantive mathematical consequence.",
+  "visual_review": {"path": "c844-statutory-aas-p155.png", "sha256": "e9c1ce0829530b514e7b3644752ab4a09ab687b4833f8f924296b8c173b6340f"}
+}

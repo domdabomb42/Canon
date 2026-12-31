@@ -1,0 +1,36 @@
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c852-p2-Proof.lean
+'CanonLaw.Stage4.BaptismAndConfirmation.IncapableAssimilationByCanon852p2' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon852p2_not_sui_compos_person_is_assimilated_to_infant_for_baptism' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon852p2_missing_infant_assimilation_blocks_incapacity_route' does not depend on any axioms
+
+exit=0

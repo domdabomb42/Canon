@@ -1,0 +1,148 @@
+{
+  "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+  "source_witnesses": [
+    {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-89-1997-ocr.pdf",
+      "sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+      "cache_path": "../Canon/data/raw/instruments/ecclesiae_de_mysterio_1997_aas89.pdf",
+      "coordinate": "whitespace_collapsed_pdf_page_text",
+      "slices": [
+        {
+          "page_zero_based": 873,
+          "page_text_sha256": "b6e9cfeeb72b7e90dd36c47f7c8c726fa893c6c210aa6faebfc7d52da39de7b0",
+          "start": 52,
+          "end": 351,
+          "text": "Praeter necessitatis casum, canonicae normae, absente aut impedito mi­ nistro ordinario, 109 permittunt ut fidelis non ordinatus possit designari bapti­ smi minister extraordinarius. 110 Cavendum est tamen ne nimis latae interpre­ tationes irrepant neve eiusmodi facultas concedatur ex consuetudine.",
+          "sha256": "0f21b07cd5e1e89a1bcbcc2de8dff75d61e7bc66ee8a17cc330396774b844fe8"
+        },
+        {
+          "page_zero_based": 873,
+          "page_text_sha256": "b6e9cfeeb72b7e90dd36c47f7c8c726fa893c6c210aa6faebfc7d52da39de7b0",
+          "start": 352,
+          "end": 716,
+          "text": "Sic, exempli gratia, absentia vel impedimentum, quae licitam reddunt deputationem fidelium non ordinatorum ad baptismum administrandum, minime derivari possunt e nimia operositate ministri extraordinarii vel ab eius non commoratione in paroeciae finibus, neque ab ipsius incommoditate ad diem a familia definitum. Eiusmodi argumenta iustae causae non sunt habenda.",
+          "sha256": "b8c5c5c927afe834eb93c30cdcf721d56a0248d8771f8fd1f914aed12ab3f6e8"
+        },
+        {
+          "page_zero_based": 875,
+          "page_text_sha256": "4e02b7c0310f2a9eecc49874f4951fafb2382e5d2a32101416f2fc9df38b4d1c",
+          "start": 2041,
+          "end": 2137,
+          "text": "Summus Pontifex in forma specifica hanc Instructionem approbavit atque promulgari publice iussit",
+          "sha256": "cdcdd7970b01d4c8565be72c04b6f872ff1b045ca9ff12611d259c7fd58db0ac"
+        }
+      ],
+      "review_note": "AAS 89 (1997) p874 Article 11 first paragraph supports prior designation of nonordained faithful outside necessity when ordinary minister absent or impeded. The printed examples then say ministri extraordinarii. The English page instead names the ordinary minister. No official correction found, and that sentence is not relied on to define role-specific exclusions."
+    },
+    {
+      "url": "https://www.vatican.va/roman_curia/congregations/cclergy/documents/rc_con_interdic_doc_15081997_en.html",
+      "sha256": "981aa4de64e61b10ea54b8fa06695116db3c5a0aabb48f462d016925fd9c8cc6",
+      "cache_path": "../Canon/data/raw/instruments/ecclesiae_de_mysterio_1997_en.html",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 48130,
+          "end": 48497,
+          "text": "Apart from cases of necessity, canonical norms permit the non ordained faithful to be designated as extraordinary ministers of Baptism (109) should there be no ordinary minister or in cases where he is impeded. (110) Care should be taken however to avoid too extensive an interpretation of this provision and such a faculty should not be conceded in an habitual form.",
+          "sha256": "e24c7c04ca7a2fe3bee5fbb75c291a0255f81847bf7e36d941f421cdd2cf4b93"
+        },
+        {
+          "paragraph_index": 0,
+          "start": 48498,
+          "end": 49011,
+          "text": "Thus, for example, that absence or the impediment of a sacred minister which renders licit the deputation of the lay faithful to act as an extraordinary minister of Baptism, cannot be defined in terms of the ordinary minister's excessive workload, or his non-residence in the territory of the parish, nor his non-availability on the day on which the parents wish the Baptism to take place. Such reasons are insufficient for the delegation of the non ordained faithful to act as extraordinary ministers of Baptism.",
+          "sha256": "3568e9cca6609acd14dac0d15e48a110df118b325d2cf21f3fe72675db951495"
+        },
+        {
+          "paragraph_index": 0,
+          "start": 54463,
+          "end": 54694,
+          "text": "The Supreme Pontiff, in Audience of the 13th of August 1997 approved in forma specifica this present Instruction and ordered its promulgation. Vatican City 15 August 1997, the Solemnity of the Assumption of the Blessed Virgin Mary.",
+          "sha256": "66a901f0c04a4b84228d5f429e7b7ded36ac075dedfffaa27731844dfbcb2e33"
+        }
+      ],
+      "review_note": "Vatican English confirms papal approval in forma specifica and order of promulgation in the 13 August 1997 audience. Signed 15 August."
+    },
+    {
+      "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/ARCHIVIO/CIC%20Archivio/demuneresanctificandi/deSacramentis-SeriesAltera-Sessio-5bis.pdf",
+      "sha256": "2b2553d3e53c90c7da6324bd7a61d5317d0c6fe1b48461a53646beefd5a95dba",
+      "cache_path": "review/audit/comprehensive-semantic/worker-2/c861p2-communicationes-preparatory-p220.pdf",
+      "coordinate": "whitespace_collapsed_pdf_page_text",
+      "slices": [
+        {
+          "page_zero_based": 11,
+          "page_text_sha256": "c0e591e2be86039b97d76b49e5282758bfb1fd14430be92d1f48b0a631c7141c",
+          "start": 1230,
+          "end": 1401,
+          "text": "In fine disceptationis convenitur ut mentio catechistae relinquatur et Rev.mus Relator proponit ut dicatur catechista aliusve ad hoc munus ab Ordinario deputatus, immo ...",
+          "sha256": "45626c714d6228ac5fbc12350df5222b8cbac1489ec86690f7a75d9f751e4bdf"
+        }
+      ],
+      "review_note": "Preparatory Commission discussion p220 preserves mention of catechist and adds aliusve ad hoc munus ab Ordinario deputatus. As draft history this supports considering the narrow modifier reading but does not establish legal effect."
+    },
+    {
+      "url": "https://www.vatican.va/content/john-paul-ii/la/apost_exhortations/documents/hf_jp-ii_exh_30121988_christifideles-laici.html",
+      "sha256": "ba0b182774d97d083b72e33432e43f6cd0520384d27a0d14b61f51a7cdf72630",
+      "cache_path": "review/audit/comprehensive-semantic/worker-2/c861p2-christifideles-laici-1988-la.html",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 70082,
+          "end": 70231,
+          "text": "praeviis iuridica facultate et auctoritatis ecclesiasticae competentis mandato: cfr. cann. 230 § 3; 517 § 2; 776; 861 § 2; 910 § 2; 943; 1112, etc.).",
+          "sha256": "e495a7ca3848ebde25d7afb24083cd1b03d8de4c03b16e2c363c166e62084847"
+        }
+      ],
+      "review_note": "Christifideles laici describes prior faculty and mandate for nonordained substitution and cites c861 p2."
+    },
+    {
+      "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2020/07/20/200720a.html",
+      "sha256": "ae43e2626a58596c5de50c07a676e93a6ae7d53a9abea4ec4bfed8b8089a2d20",
+      "cache_path": "review/audit/comprehensive-semantic/worker-2/c861p2-pastoral-conversion-2020-en.html",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 64672,
+          "end": 64939,
+          "text": "The administration of Baptism, with due consideration for the fact that, “the ordinary minister of baptism is a bishop, priest or deacon” [149] and that what is provided in canon 861 §2 constitutes an exception, to be evaluated at the discretion of the local Ordinary",
+          "sha256": "f3ff45a574a133145c3ae74d066204af6a94773cebd351c0118925e0a3c406fb"
+        }
+      ],
+      "review_note": "2020 instruction n98 item 2 states c861 p2 is an exception evaluated at the local Ordinary discretion."
+    },
+    {
+      "url": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1/v_who_can_baptize.html",
+      "sha256": "c9ada9e0424ffdb868bf465879dbebfb4b26c01f1e5cc717f500eaa8bfcba525",
+      "cache_path": "review/audit/comprehensive-semantic/worker-2/c861p2-catechism-1256-en.html",
+      "encoding": "utf-8",
+      "block_selector": "body",
+      "slices": [
+        {
+          "paragraph_index": 0,
+          "start": 583,
+          "end": 930,
+          "text": "1256 The ordinary ministers of Baptism are the bishop and priest and, in the Latin Church, also the deacon.[57] In case of necessity, any person, even someone not baptized, can baptize, if he has the required intention. the intention required is to will to do what the Church does when she baptizes, and to apply the Trinitarian baptismal formula.",
+          "sha256": "b7b6ea998841d11585cbff01fc5e89f2eda34622ffc71959e67303cd91b6cf3e"
+        }
+      ],
+      "review_note": "Catechism n1256 confirms necessity and proper intention for any person, even not baptized. The doctrinal description is not a complete finding of licence or validity for an individual case."
+    }
+  ],
+  "visual_review": [
+    {
+      "path": "c861p2-ecclesiae-de-mysterio-aas-p874.png",
+      "sha256": "e8cad5b1ed6eab0303fc7549ea6895417b5502628bd3f54c83c4a6555502593c"
+    },
+    {
+      "path": "c861p2-communicationes-p220.png",
+      "sha256": "22412228311bb7cc91d3e4720f737a01c14ca1d93882b52603c9462256328498"
+    }
+  ],
+  "review_limit": "Keep both statutory modifier readings conditional, any reviewed application of later instruction separate. No law-in-force, validity or individual applicability certification."
+}

@@ -1,0 +1,48 @@
+{
+  "proposed_effect_id": "postquam_summus_pontifex_2021_c838p2_recognitio",
+  "anchor_stable_id": "CIC:838:p2@CIC:838:whole:magnum_principium_2017",
+  "effect_kind": "executory_decree",
+  "textual_replacement": false,
+  "source_url": "https://www.vatican.va/archive/aas/documents/2021/acta-novembre2021.pdf",
+  "raw_evidence_copy": "c838-executory-decree-2021-aas113-nov.pdf",
+  "sha256": "2e08abfc0a2556bf62a17b4073d9f29f8d455a4b36c3059b129c23910cc86853",
+  "publication_context": "AAS CXIII (2021), 1180-1206, issue header 5 November 2021, decree 22 Oct 2021; Supreme Pontiff approved and directed publication. No automatic individual effect-date or present applicability claim.",
+  "normalization": "PyMuPDF.get_text then whitespace split/join, preserve soft hyphen glyphs and footnote markers",
+  "slices": [
+    {
+      "page_index": 118,
+      "printed_page": 1191,
+      "page_text_sha256": "46e8e4b60f5f8dec44908c712f90514229463ef1e2803f3e9c56a3be5cef2ed1",
+      "start": 423,
+      "end": 1465,
+      "slice_text": "41. Ad mentem can. 838 §§ 2 et 3, quoad futuram librorum liturgicorum in linguas vernaculas editionem Congregationi de Cultu Divino et Disciplina Sacramentorum recognoscere competit aptationes, a Conferentia Episcopo­ rum ad normam iuris approbatas, necnon confirmare textuum versiones, a Conferentiis Episcoporum rite approbatas. – De “recognitione” 42. Processus ad aptationes in libris liturgicis typicis non praevisas quod attinet, necessario post approbationem earum a Conferentia Episcoporum peractam, ab Apostolica Sede recognosci debet. Cum de ritualibus elementis et textibus peculiaribus agatur, recognitio requirit ea Ritui Romano congruen­ tia esse ad eius substantialem unitatem et insimul plenam consensionem fidei catholicae servandas.46 43. Quam ob rem, recognitio est revisio a Sede Apostolica conficienda omnium quae Conferentia Episcoporum pro sua regione approbavit, necnon legitimi itineris laboris peracti, ratione habita de causis culturalibus,47 con­ suetudinibus alicuius Nationis 48 et necessitatibus pastoralibus.49",
+      "slice_sha256": "448a81fab02487d1690d0e65a77e924312211b6e727bdcedb7446218db6f8ae5",
+      "role": "n41-43 adaptation recognition scope"
+    },
+    {
+      "page_index": 133,
+      "printed_page": 1206,
+      "page_text_sha256": "7d02ddc4e54f2efbbec143cfb654c03279e79747740a48ee983ee13c13cba6c5",
+      "start": 149,
+      "end": 544,
+      "slice_text": "Praesens decretum generale exsecutivum, de mandato Summi Pontificis Francisci a Congregatione de Cultu Divino et Disciplina Sacramentorum paratum, ipse Summus Pontifex approbavit et publici iuris fieri iussit. Contrariis quibuslibet minime obstantibus. Ex aedibus Congregationis de Cultu Divino et Disciplina Sacramentorum, die 22 mensis octobris 2021, in memoria sancti Ioannis Pauli II, papae.",
+      "slice_sha256": "3ef68c8de58e6675fe2980f285b88241ea31d69d42509793e4ab8c7e92703d46",
+      "role": "papal approval, publication direction and instrument date"
+    },
+    {
+      "page_index": 0,
+      "printed_page": 1073,
+      "page_text_sha256": "3e454f46c15247a47b7274e56edb6d247a73ea43992ee3ea1aadd7386e59e1d4",
+      "start": 1670,
+      "end": 1710,
+      "slice_text": "An. et vol. CXIII 5 Novembris 2021 N. 11",
+      "slice_sha256": "775e3a2bdb3ad2690ee862aaef6dfb094972d3fee159128ca70ff0ecfd07a7a1",
+      "role": "issue date"
+    }
+  ],
+  "proposed_stage4_declarations": [
+    "SupplementaryRecognitioByPostquamSummusPontifex2021",
+    "canon838p2_2021_extra_typical_adaptation_needs_recognitio_after_conference_approval"
+  ],
+  "review_limit": "General executory decree ??41-43 distinguishes competent recognitio of adaptations not foreseen in typical liturgical books, after conference approval, review of legitimate procedure and substantial unity/conformity with Catholic faith; ordinary already-provided choices and translations addressed in ?3 and ?45 separately. Supplied applicability under 2021 decree only."
+}

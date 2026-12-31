@@ -1,0 +1,6 @@
+import CanonLaw.Stage4.BookIVSubstantive
+
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.BaptismPreparationCaseByCanon851
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.BaptismPreparationByCanon851
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.canon851_due_preparation_owed_for_planned_or_attempted_baptism
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon851_actual_celebration_missing_due_preparation_fails

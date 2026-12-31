@@ -1,0 +1,7 @@
+import CanonLaw.Stage4.BookIVSubstantive
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.ParishFontCaseByCanon858p1
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.ParishFontByCanon858p1
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.canon858p1_every_parish_church_owes_and_has_font
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.canon858p1_parish_font_preserves_acquired_other_font_rights
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon858p1_missing_parish_font_blocks_font_rule
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon858p1_failure_to_preserve_acquired_right_blocks_font_rule

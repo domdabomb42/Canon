@@ -1,0 +1,4 @@
+import CanonLaw.Stage4.BookIVSubstantive
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.IncapableAssimilationByCanon852p2
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.canon852p2_not_sui_compos_person_is_assimilated_to_infant_for_baptism
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon852p2_missing_infant_assimilation_blocks_incapacity_route

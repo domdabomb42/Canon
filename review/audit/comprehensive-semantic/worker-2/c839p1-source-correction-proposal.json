@@ -1,0 +1,56 @@
+{
+  "id": "WEB-839-P1",
+  "canon": "839",
+  "provision": "p1",
+  "language": "latin",
+  "observed": "Aliisve quoque mediis munus sanctificationis peragit Ecclesia, sive orationibus, quibus Deum deprecatur ut christifideles sanctificati sint in veritate, sive paenitentiae et caritatis operibus, quae quidem magnopere ad Regnum Christi in animis radicandum et roborandum adiuvant et ad mundi salutem conferunt.",
+  "editorial_reading": "Aliis quoque mediis munus sanctificationis peragit Ecclesia, sive orationibus, quibus Deum deprecatur ut christifideles sanctificati sint in veritate, sive paenitentiae et caritatis operibus, quae quidem magnopere ad Regnum Christi in animis radicandum et roborandum adiuvant et ad mundi salutem conferunt.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p153 and Appendix p323",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+  "controlling_witness_latin_text": "Aliis quoque mediis munus sanctificationis peragit Ecclesia, sive orationibus, quibus Deum deprecatur ut christifideles sanctificati sint in veritate, sive paenitentiae et caritatis operibus, quae quidem magnopere ad Regnum Christi in animis radicandum et roborandum adiuvant et ad mundi salutem conferunt.",
+  "controlling_witness_coordinates": {
+    "coordinate": "official_erratum_composite",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "clause_text_sha256": "3bdfcfeb2aa6386375a424c47a8bf8128faa87c6dd850bb839067c0c027e7109",
+    "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+    "slices": [
+      {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 183,
+        "page_text_sha256": "8e92a2ca6e8dd1f6ef698671e37bab21a1c755aa14c64ea4cb693ebbad483710",
+        "start": 1083,
+        "end": 1392,
+        "clause_text_sha256": "e18487367c12adb6f1c90c2511f716a85b2dac703ff5304ec58ba58fbb514fd9",
+        "text": "Aliis quoque mediis munus sanctificationis peragit Ecclesia, orationibus scilicet, quibus Deum deprecatur ut christifideles sanctificati sint in veritate, paenitentiae necnon caritatis operibus, quae quidem magnopere ad Regnum Christi in animis radicandum et roborandum adiuvant et ad mundi salutem conferunt.",
+        "role": "original_clause"
+      },
+      {
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "page_zero_based": 353,
+        "printed_page": 323,
+        "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+        "start": 1985,
+        "end": 2129,
+        "clause_text_sha256": "f088e295c92b9ae134bf3d3ee4d97f896423bca7f0f408c5891e3f47b3a523b3",
+        "text": " »    839, § 1       »    Ecclesia, sive orationibus, quibus  ... in\n                                   veritate, sive paenitentiae et caritatis",
+        "role": "published_erratum"
+      }
+    ],
+    "replacements": [
+      {
+        "replacement_from": "Ecclesia, orationibus scilicet, quibus",
+        "replacement_to": "Ecclesia, sive orationibus, quibus"
+      },
+      {
+        "replacement_from": "veritate, paenitentiae necnon caritatis",
+        "replacement_to": "veritate, sive paenitentiae et caritatis"
+      }
+    ]
+  },
+  "status": "official_erratum_composite_source_proposal",
+  "review_limit": "Original 1983 plus published two-fragment erratum controls. Pinned archive matches corrected syntax except Aliisve instead of Aliis. No law-in-force certification."
+}

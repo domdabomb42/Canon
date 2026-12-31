@@ -1,0 +1,217 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BaptismAndConfirmation.olean CanonLaw/Stage4/BaptismAndConfirmation.lean
+
+exit=0
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BookIVSubstantive.olean CanonLaw/Stage4/BookIVSubstantive.lean
+CanonLaw/Stage4/BookIVSubstantive.lean:99:5: warning: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:578:5: warning: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:1028:5: warning: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:1029:5: warning: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:3251:5: warning: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4452:5: warning: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4500:5: warning: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5409:5: warning: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5410:5: warning: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11733:52: error: unsolved goals
+case left
+⊢ ∀ (c : parishFont858p1.church),
+    parishFont858p1.isParishChurch c → parishFont858p1.owesBaptismalFont c ∧ ∃ f, parishFont858p1.hasBaptismalFont c f
+
+case right
+⊢ ∀ (c : parishFont858p1.church) (r : parishFont858p1.right),
+    parishFont858p1.cumulativeFontRightAlreadyAcquiredByOtherChurch c r →
+      parishFont858p1.acquiredCumulativeFontRightPreserved c r
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11735:2: error: unexpected token '-'; expected command
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11766:89: error: unsolved goals
+case left
+⊢ ∀
+    (c :
+      (let __src := parishFont858p1;
+        { church := __src.church, font := __src.font, right := __src.right, isParishChurch := __src.isParishChurch,
+          owesBaptismalFont := __src.owesBaptismalFont, hasBaptismalFont := __src.hasBaptismalFont,
+          cumulativeFontRightAlreadyAcquiredByOtherChurch := fun x x_1 => False,
+          acquiredCumulativeFontRightPreserved := fun x x_1 => False }).church),
+    (let __src := parishFont858p1;
+          { church := __src.church, font := __src.font, right := __src.right, isParishChurch := __src.isParishChurch,
+            owesBaptismalFont := __src.owesBaptismalFont, hasBaptismalFont := __src.hasBaptismalFont,
+            cumulativeFontRightAlreadyAcquiredByOtherChurch := fun x x_1 => False,
+            acquiredCumulativeFontRightPreserved := fun x x_1 => False }).isParishChurch
+        c →
+      (let __src := parishFont858p1;
+            { church := __src.church, font := __src.font, right := __src.right, isParishChurch := __src.isParishChurch,
+              owesBaptismalFont := __src.owesBaptismalFont, hasBaptismalFont := __src.hasBaptismalFont,
+              cumulativeFontRightAlreadyAcquiredByOtherChurch := fun x x_1 => False,
+              acquiredCumulativeFontRightPreserved := fun x x_1 => False }).owesBaptismalFont
+          c ∧
+        ∃ f,
+          (let __src := parishFont858p1;
+              { church := __src.church, font := __src.font, right := __src.right,
+                isParishChurch := __src.isParishChurch, owesBaptismalFont := __src.owesBaptismalFont,
+                hasBaptismalFont := __src.hasBaptismalFont,
+                cumulativeFontRightAlreadyAcquiredByOtherChurch := fun x x_1 => False,
+                acquiredCumulativeFontRightPreserved := fun x x_1 => False }).hasBaptismalFont
+            c f
+
+case right
+⊢ ∀
+    (c :
+      (let __src := parishFont858p1;
+        { church := __src.church, font := __src.font, right := __src.right, isParishChurch := __src.isParishChurch,
+          owesBaptismalFont := __src.owesBaptismalFont, hasBaptismalFont := __src.hasBaptismalFont,
+          cumulativeFontRightAlreadyAcquiredByOtherChurch := fun x x_1 => False,
+          acquiredCumulativeFontRightPreserved := fun x x_1 => False }).church)
+    (r :
+      (let __src := parishFont858p1;
+        { church := __src.church, font := __src.font, right := __src.right, isParishChurch := __src.isParishChurch,
+          owesBaptismalFont := __src.owesBaptismalFont, hasBaptismalFont := __src.hasBaptismalFont,
+          cumulativeFontRightAlreadyAcquiredByOtherChurch := fun x x_1 => False,
+          acquiredCumulativeFontRightPreserved := fun x x_1 => False }).right),
+    (let __src := parishFont858p1;
+          { church := __src.church, font := __src.font, right := __src.right, isParishChurch := __src.isParishChurch,
+            owesBaptismalFont := __src.owesBaptismalFont, hasBaptismalFont := __src.hasBaptismalFont,
+            cumulativeFontRightAlreadyAcquiredByOtherChurch := fun x x_1 => False,
+            acquiredCumulativeFontRightPreserved := fun x x_1 =>
+              False }).cumulativeFontRightAlreadyAcquiredByOtherChurch
+        c r →
+      (let __src := parishFont858p1;
+          { church := __src.church, font := __src.font, right := __src.right, isParishChurch := __src.isParishChurch,
+            owesBaptismalFont := __src.owesBaptismalFont, hasBaptismalFont := __src.hasBaptismalFont,
+            cumulativeFontRightAlreadyAcquiredByOtherChurch := fun x x_1 => False,
+            acquiredCumulativeFontRightPreserved := fun x x_1 => False }).acquiredCumulativeFontRightPreserved
+        c r
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11768:2: error: unexpected token '-'; expected command
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11775:69: error: unsolved goals
+case left
+⊢ ∀
+    (c :
+      (let __src := parishFont858p1;
+        { church := __src.church, font := __src.font, right := __src.right, isParishChurch := fun x => False,
+          owesBaptismalFont := fun x => False, hasBaptismalFont := fun x x_1 => False,
+          cumulativeFontRightAlreadyAcquiredByOtherChurch := __src.cumulativeFontRightAlreadyAcquiredByOtherChurch,
+          acquiredCumulativeFontRightPreserved := __src.acquiredCumulativeFontRightPreserved }).church),
+    (let __src := parishFont858p1;
+          { church := __src.church, font := __src.font, right := __src.right, isParishChurch := fun x => False,
+            owesBaptismalFont := fun x => False, hasBaptismalFont := fun x x_1 => False,
+            cumulativeFontRightAlreadyAcquiredByOtherChurch := __src.cumulativeFontRightAlreadyAcquiredByOtherChurch,
+            acquiredCumulativeFontRightPreserved := __src.acquiredCumulativeFontRightPreserved }).isParishChurch
+        c →
+      (let __src := parishFont858p1;
+            { church := __src.church, font := __src.font, right := __src.right, isParishChurch := fun x => False,
+              owesBaptismalFont := fun x => False, hasBaptismalFont := fun x x_1 => False,
+              cumulativeFontRightAlreadyAcquiredByOtherChurch := __src.cumulativeFontRightAlreadyAcquiredByOtherChurch,
+              acquiredCumulativeFontRightPreserved := __src.acquiredCumulativeFontRightPreserved }).owesBaptismalFont
+          c ∧
+        ∃ f,
+          (let __src := parishFont858p1;
+              { church := __src.church, font := __src.font, right := __src.right, isParishChurch := fun x => False,
+                owesBaptismalFont := fun x => False, hasBaptismalFont := fun x x_1 => False,
+                cumulativeFontRightAlreadyAcquiredByOtherChurch :=
+                  __src.cumulativeFontRightAlreadyAcquiredByOtherChurch,
+                acquiredCumulativeFontRightPreserved := __src.acquiredCumulativeFontRightPreserved }).hasBaptismalFont
+            c f
+
+case right
+⊢ ∀
+    (c :
+      (let __src := parishFont858p1;
+        { church := __src.church, font := __src.font, right := __src.right, isParishChurch := fun x => False,
+          owesBaptismalFont := fun x => False, hasBaptismalFont := fun x x_1 => False,
+          cumulativeFontRightAlreadyAcquiredByOtherChurch := __src.cumulativeFontRightAlreadyAcquiredByOtherChurch,
+          acquiredCumulativeFontRightPreserved := __src.acquiredCumulativeFontRightPreserved }).church)
+    (r :
+      (let __src := parishFont858p1;
+        { church := __src.church, font := __src.font, right := __src.right, isParishChurch := fun x => False,
+          owesBaptismalFont := fun x => False, hasBaptismalFont := fun x x_1 => False,
+          cumulativeFontRightAlreadyAcquiredByOtherChurch := __src.cumulativeFontRightAlreadyAcquiredByOtherChurch,
+          acquiredCumulativeFontRightPreserved := __src.acquiredCumulativeFontRightPreserved }).right),
+    (let __src := parishFont858p1;
+          { church := __src.church, font := __src.font, right := __src.right, isParishChurch := fun x => False,
+            owesBaptismalFont := fun x => False, hasBaptismalFont := fun x x_1 => False,
+            cumulativeFontRightAlreadyAcquiredByOtherChurch := __src.cumulativeFontRightAlreadyAcquiredByOtherChurch,
+            acquiredCumulativeFontRightPreserved :=
+              __src.acquiredCumulativeFontRightPreserved }).cumulativeFontRightAlreadyAcquiredByOtherChurch
+        c r →
+      (let __src := parishFont858p1;
+          { church := __src.church, font := __src.font, right := __src.right, isParishChurch := fun x => False,
+            owesBaptismalFont := fun x => False, hasBaptismalFont := fun x x_1 => False,
+            cumulativeFontRightAlreadyAcquiredByOtherChurch := __src.cumulativeFontRightAlreadyAcquiredByOtherChurch,
+            acquiredCumulativeFontRightPreserved :=
+              __src.acquiredCumulativeFontRightPreserved }).acquiredCumulativeFontRightPreserved
+        c r
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11777:2: error: unexpected token '-'; expected command
+
+exit=1

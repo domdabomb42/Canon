@@ -1,0 +1,1455 @@
+{
+  "batch": 9,
+  "assessed_rows": 50,
+  "source_link_mappings": 273,
+  "mapping_exact_rows": 50,
+  "all_expected_locations_found": 50,
+  "alternate_source_rows_verified": 6,
+  "primary_checks": [
+    {
+      "ordinal": 401,
+      "stable_id": "CIC:838:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "LiturgicalModerationByCanon838p1",
+        "canon838p1_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_archive_allocates_liturgical_moderation_authority"
+      ],
+      "generated_declarations": [
+        "LiturgicalModerationByCanon838p1",
+        "canon838p1_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_archive_allocates_liturgical_moderation_authority"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 402,
+      "stable_id": "CIC:838:p2@CIC:838:whole:magnum_principium_2017",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "UniversalLiturgicalAuthorityByCanon838p2_2017",
+        "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule",
+        "canon838p2_magnum_principium_2017_see_competence_and_recognitio"
+      ],
+      "generated_declarations": [
+        "UniversalLiturgicalAuthorityByCanon838p2_2017",
+        "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule",
+        "canon838p2_magnum_principium_2017_see_competence_and_recognitio"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": false,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 403,
+      "stable_id": "CIC:838:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "UniversalLiturgicalAuthorityByCanon838p2",
+        "canon838p2_missing_universal_see_authority_blocks_rule",
+        "canon838p2_archive_see_competence_for_lawfully_approved_adaptation"
+      ],
+      "generated_declarations": [
+        "UniversalLiturgicalAuthorityByCanon838p2",
+        "canon838p2_missing_universal_see_authority_blocks_rule",
+        "canon838p2_archive_see_competence_for_lawfully_approved_adaptation",
+        "canon838p2_missing_universal_see_authority_blocks_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 404,
+      "stable_id": "CIC:838:p3@CIC:838:whole:magnum_principium_2017",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "ConferenceLiturgicalAuthorityByCanon838p3_2017",
+        "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication",
+        "canon838p3_magnum_principium_2017_conference_publication_needs_prior_confirmation"
+      ],
+      "generated_declarations": [
+        "ConferenceLiturgicalAuthorityByCanon838p3_2017",
+        "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication",
+        "canon838p3_magnum_principium_2017_conference_publication_needs_prior_confirmation"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": false,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 405,
+      "stable_id": "CIC:838:p3@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "ConferenceLiturgicalAuthorityByCanon838p3",
+        "canon838p3_missing_confirmation_blocks_regional_publication",
+        "canon838p3_archive_conference_publication_needs_prior_confirmation"
+      ],
+      "generated_declarations": [
+        "ConferenceLiturgicalAuthorityByCanon838p3",
+        "canon838p3_missing_confirmation_blocks_regional_publication",
+        "canon838p3_archive_conference_publication_needs_prior_confirmation",
+        "canon838p3_missing_confirmation_blocks_regional_publication"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 406,
+      "stable_id": "CIC:838:p4@CIC:838:whole:magnum_principium_2017",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "DiocesanLiturgicalAuthorityByCanon838p4",
+        "canon838p4_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_magnum_principium_2017_bishop_issues_binding_norms_within_competence"
+      ],
+      "generated_declarations": [
+        "DiocesanLiturgicalAuthorityByCanon838p4",
+        "canon838p4_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_magnum_principium_2017_bishop_issues_binding_norms_within_competence"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": false,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 407,
+      "stable_id": "CIC:838:p4@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "DiocesanLiturgicalAuthorityByCanon838p4",
+        "canon838p4_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_archive_bishop_issues_binding_norms_within_competence"
+      ],
+      "generated_declarations": [
+        "DiocesanLiturgicalAuthorityByCanon838p4",
+        "canon838p4_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_archive_bishop_issues_binding_norms_within_competence"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 408,
+      "stable_id": "CIC:839:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "OtherSanctifyingMeansByCanon839p1",
+        "canon839p1_prayer_penitence_and_charity_are_sanctifying_means",
+        "canon839p1_missing_ecclesial_prayer_blocks_sanctifying_means"
+      ],
+      "generated_declarations": [
+        "OtherSanctifyingMeansByCanon839p1",
+        "canon839p1_prayer_penitence_and_charity_are_sanctifying_means",
+        "canon839p1_missing_ecclesial_prayer_blocks_sanctifying_means"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 409,
+      "stable_id": "CIC:839:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "DevotionalNormOversightByCanon839p2",
+        "canon839p2_ordinary_preserves_conformity_of_devotions_to_norms",
+        "canon839p2_missing_ordinary_oversight_blocks_devotion_route"
+      ],
+      "generated_declarations": [
+        "DevotionalNormOversightByCanon839p2",
+        "canon839p2_ordinary_preserves_conformity_of_devotions_to_norms",
+        "canon839p2_missing_ordinary_oversight_blocks_devotion_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 410,
+      "stable_id": "CIC:840:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "SacramentalCelebrationByCanon840",
+        "canon840_sacraments_express_faith_and_build_communion_with_due_care",
+        "canon840_missing_ecclesial_communion_blocks_sacramental_model"
+      ],
+      "generated_declarations": [
+        "SacramentalCelebrationByCanon840",
+        "canon840_sacraments_express_faith_and_build_communion_with_due_care",
+        "canon840_missing_ecclesial_communion_blocks_sacramental_model"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 411,
+      "stable_id": "CIC:841:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "SacramentalNormDomain",
+        "NormMakingAuthority",
+        "authorityForSacramentalNormDomain",
+        "SacramentalNormAllocation",
+        "canon841_separates_supreme_validity_norms_from_licit_use_norms",
+        "canon841_validity_rulemaking_is_reserved_separately",
+        "canon841_licit_rulemaking_uses_competent_authority"
+      ],
+      "generated_declarations": [
+        "SacramentalNormDomain",
+        "NormMakingAuthority",
+        "authorityForSacramentalNormDomain",
+        "SacramentalNormAllocation",
+        "canon841_separates_supreme_validity_norms_from_licit_use_norms",
+        "canon841_validity_rulemaking_is_reserved_separately",
+        "canon841_licit_rulemaking_uses_competent_authority"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 412,
+      "stable_id": "CIC:842:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "OtherSacramentAdmission",
+        "canon842p1_baptism_is_required_for_admission_to_other_sacraments",
+        "canon842p1_unbaptized_person_cannot_be_admitted_under_this_rule"
+      ],
+      "generated_declarations": [
+        "OtherSacramentAdmission",
+        "canon842p1_baptism_is_required_for_admission_to_other_sacraments",
+        "canon842p1_unbaptized_person_cannot_be_admitted_under_this_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 413,
+      "stable_id": "CIC:842:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "FullInitiation",
+        "InitiationSacramentsByCanon842p2",
+        "canon842p2_full_initiation_names_baptism_confirmation_and_eucharist",
+        "canon842p2_missing_baptism_blocks_full_initiation"
+      ],
+      "generated_declarations": [
+        "FullInitiation",
+        "InitiationSacramentsByCanon842p2",
+        "canon842p2_full_initiation_names_baptism_confirmation_and_eucharist",
+        "canon842p2_missing_baptism_blocks_full_initiation"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 414,
+      "stable_id": "CIC:843:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "MustAdministerRequestedSacrament",
+        "canon843p1_qualified_request_must_not_be_denied",
+        "nonqualifiedRequestByCanon843",
+        "canon843p1_prohibition_blocks_the_mandatory_request_route"
+      ],
+      "generated_declarations": [
+        "MustAdministerRequestedSacrament",
+        "canon843p1_qualified_request_must_not_be_denied",
+        "nonqualifiedRequestByCanon843",
+        "canon843p1_prohibition_blocks_the_mandatory_request_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 415,
+      "stable_id": "CIC:843:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "SacramentalPreparationDuty",
+        "canon843p2_pastoral_office_includes_evangilization_and_catechesis",
+        "canon843p2_missing_preparation_blocks_pastoral_duty"
+      ],
+      "generated_declarations": [
+        "SacramentalPreparationDuty",
+        "canon843p2_pastoral_office_includes_evangilization_and_catechesis",
+        "canon843p2_missing_preparation_blocks_pastoral_duty"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 416,
+      "stable_id": "CIC:844:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "CatholicOnlySacramentalLiceityByCanon844p1",
+        "Canon844p2Exception",
+        "Canon844p3Exception",
+        "Canon844p4Exception",
+        "PreservedBaptismMinisterRouteByCanon844p1",
+        "PreservedBaptismRecipientRouteByCanon844p1",
+        "PreservedMixedMarriageRouteByCanon844p1",
+        "canon844p1_catholic_administration_preserves_statutory_exceptions",
+        "canon844p1_catholic_reception_preserves_statutory_exceptions",
+        "canon844p1_non_catholic_route_is_not_licit_under_default_rule"
+      ],
+      "generated_declarations": [
+        "CatholicOnlySacramentalLiceityByCanon844p1",
+        "Canon844p2Exception",
+        "Canon844p3Exception",
+        "Canon844p4Exception",
+        "PreservedBaptismMinisterRouteByCanon844p1",
+        "PreservedBaptismRecipientRouteByCanon844p1",
+        "PreservedMixedMarriageRouteByCanon844p1",
+        "canon844p1_catholic_administration_preserves_statutory_exceptions",
+        "canon844p1_catholic_reception_preserves_statutory_exceptions",
+        "canon844p1_non_catholic_route_is_not_licit_under_default_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 417,
+      "stable_id": "CIC:844:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "Canon844p2Exception",
+        "NonCatholicMinisterReceptionByCanon844p2",
+        "canon844p2_qualified_catholic_reception_is_permitted",
+        "canon844p2_non_catholic_reception_requires_necessity_and_valid_sacrament"
+      ],
+      "generated_declarations": [
+        "Canon844p2Exception",
+        "NonCatholicMinisterReceptionByCanon844p2",
+        "canon844p2_qualified_catholic_reception_is_permitted",
+        "canon844p2_non_catholic_reception_requires_necessity_and_valid_sacrament"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 418,
+      "stable_id": "CIC:844:p3@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "Canon844p3Exception",
+        "EasternChurchCatholicMinisterByCanon844p3",
+        "canon844p3_named_church_member_has_scoped_administration_permission",
+        "canon844p3_eastern_nonfull_communion_route_requires_own_request_and_disposition",
+        "canon844p3_qualified_case_without_permission_fails"
+      ],
+      "generated_declarations": [
+        "Canon844p3Exception",
+        "EasternChurchCatholicMinisterByCanon844p3",
+        "canon844p3_named_church_member_has_scoped_administration_permission",
+        "canon844p3_eastern_nonfull_communion_route_requires_own_request_and_disposition",
+        "canon844p3_qualified_case_without_permission_fails"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 419,
+      "stable_id": "CIC:844:p4@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "Canon844p4Exception",
+        "OtherChristianDangerReceptionByCanon844p4",
+        "canon844p4_qualified_recipient_has_scoped_administration_permission",
+        "canon844p4_other_christian_route_requires_necessity_faith_and_disposition",
+        "canon844p4_qualified_case_without_permission_fails"
+      ],
+      "generated_declarations": [
+        "Canon844p4Exception",
+        "OtherChristianDangerReceptionByCanon844p4",
+        "canon844p4_qualified_recipient_has_scoped_administration_permission",
+        "canon844p4_other_christian_route_requires_necessity_faith_and_disposition",
+        "canon844p4_qualified_case_without_permission_fails"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": "WEB-844-P4",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 184,
+        "page_text_sha256": "ab43e9ac91394086f952cf470a61612001e073d60bd1a618e4232974b1c82a43",
+        "start": 1986,
+        "end": 2407,
+        "clause_text_sha256": "9d5d61ec460660cb159a7570248dfd773463dc43ea54601f12e0de6cfdad6c21"
+      }
+    },
+    {
+      "ordinal": 420,
+      "stable_id": "CIC:844:p5@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "GeneralSacramentalNormByCanon844p5",
+        "NonCatholicConsultationByCanon844p5",
+        "canon844p5_actual_general_norm_requires_each_interested_authority_consulted_prior",
+        "canon844p5_general_norms_without_non_catholic_consultation_fail"
+      ],
+      "generated_declarations": [
+        "GeneralSacramentalNormByCanon844p5",
+        "NonCatholicConsultationByCanon844p5",
+        "canon844p5_actual_general_norm_requires_each_interested_authority_consulted_prior",
+        "canon844p5_general_norms_without_non_catholic_consultation_fail"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": "WEB-844-P5",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text_joined",
+        "join_rule": "join_ordered_adjacent_page_slices_with_single_space",
+        "clause_text_sha256": "86d55efa06bcb087ebb0a71547c280d40dd4c7ccdc4d198e88aee63dda93d930",
+        "slices": [
+          {
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 184,
+            "printed_page": 154,
+            "page_text_sha256": "ab43e9ac91394086f952cf470a61612001e073d60bd1a618e4232974b1c82a43",
+            "start": 2413,
+            "end": 2538,
+            "clause_text_sha256": "6aa24805d80ef2dcaab4d5dfa22e0a83928a9fc276077b181740f3f59c78c57c",
+            "text": "Pro casibus de quibus in §§2, 3 et 4, Episcopus dioecesanus aut Episcoporum conferentia generales normas ne ferant, nisi post"
+          },
+          {
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 185,
+            "printed_page": 155,
+            "page_text_sha256": "dd4101f2699245a8aa051605c27151fd53b75a04fee814d9d9371aee5fcb3b09",
+            "excluded_page_header": "PAUS I - De sacramentis ",
+            "start": 24,
+            "end": 138,
+            "clause_text_sha256": "9463f27325f95a0856a64d7ed557406bede63b959d7310b8937c51d58fd74d94",
+            "text": "consultationem cum auctoritate competenti saltem locali Ecclesiae vel communitatis non catholicae, cuius interest."
+          }
+        ]
+      }
+    },
+    {
+      "ordinal": 421,
+      "stable_id": "CIC:845:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "SacredOrderDegreeByCanon845",
+        "SacramentalCharacterKindByCanon845",
+        "CharacterBearingSacramentByCanon845",
+        "NonRepeatableSacramentByCanon845p1",
+        "canon845p1_character_bearing_sacrament_is_not_repeated",
+        "canon845p1_repetition_blocks_nonrepeatable_character_route"
+      ],
+      "generated_declarations": [
+        "SacredOrderDegreeByCanon845",
+        "SacramentalCharacterKindByCanon845",
+        "CharacterBearingSacramentByCanon845",
+        "NonRepeatableSacramentByCanon845p1",
+        "canon845p1_character_bearing_sacrament_is_not_repeated",
+        "canon845p1_repetition_blocks_nonrepeatable_character_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 422,
+      "stable_id": "CIC:845:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "CharacterBearingSacramentByCanon845",
+        "ConditionalConferralByCanon845p2",
+        "canon845p2_prudent_residual_doubt_uses_conditional_conferral",
+        "canon845p2_actual_attempt_with_prudent_residual_doubt_is_conditional",
+        "canon845p2_unconditional_conferral_blocks_doubt_route",
+        "canon845p2_missing_conditional_conferral_duty_blocks_doubt_route"
+      ],
+      "generated_declarations": [
+        "CharacterBearingSacramentByCanon845",
+        "ConditionalConferralByCanon845p2",
+        "canon845p2_prudent_residual_doubt_uses_conditional_conferral",
+        "canon845p2_actual_attempt_with_prudent_residual_doubt_is_conditional",
+        "canon845p2_unconditional_conferral_blocks_doubt_route",
+        "canon845p2_missing_conditional_conferral_duty_blocks_doubt_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 423,
+      "stable_id": "CIC:846:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "ApprovedRitualByCanon846",
+        "ApprovedBooksAndNoPrivateAlterationByCanon846p1",
+        "canon846p1_minister_may_not_add_omit_or_change_approved_rite",
+        "canon846p1_each_governing_book_is_approved_and_observed_faithfully",
+        "canon846p1_private_addition_blocks_approved_rite"
+      ],
+      "generated_declarations": [
+        "ApprovedRitualByCanon846",
+        "ApprovedBooksAndNoPrivateAlterationByCanon846p1",
+        "canon846p1_minister_may_not_add_omit_or_change_approved_rite",
+        "canon846p1_each_governing_book_is_approved_and_observed_faithfully",
+        "canon846p1_private_addition_blocks_approved_rite"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 424,
+      "stable_id": "CIC:846:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "ApprovedRitualByCanon846",
+        "MinisterUsesProperRiteByCanon846p2",
+        "canon846p2_minister_observes_own_rite",
+        "canon846p2_wrong_rite_blocks_proper_rite_route"
+      ],
+      "generated_declarations": [
+        "ApprovedRitualByCanon846",
+        "MinisterUsesProperRiteByCanon846p2",
+        "canon846p2_minister_observes_own_rite",
+        "canon846p2_wrong_rite_blocks_proper_rite_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 425,
+      "stable_id": "CIC:847:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "SacredOilUseByCanon847",
+        "SacredOilUseByCanon847p1",
+        "canon847p1_old_oil_is_confined_to_necessity_exception",
+        "canon847p1_non_old_oil_must_be_recent",
+        "canon847p1_used_oil_must_be_plant_oil_with_specific_blessing_authority"
+      ],
+      "generated_declarations": [
+        "SacredOilUseByCanon847",
+        "SacredOilUseByCanon847p1",
+        "canon847p1_old_oil_is_confined_to_necessity_exception",
+        "canon847p1_non_old_oil_must_be_recent",
+        "canon847p1_used_oil_must_be_plant_oil_with_specific_blessing_authority"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": "WEB-847-P1",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 185,
+        "page_text_sha256": "dd4101f2699245a8aa051605c27151fd53b75a04fee814d9d9371aee5fcb3b09",
+        "start": 683,
+        "end": 961,
+        "clause_text_sha256": "c19c6c9b54740f62590da1137f99395908d58b0e814b8de1bf12507760b3a1dc"
+      }
+    },
+    {
+      "ordinal": 426,
+      "stable_id": "CIC:847:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "SacredOilCustodyCaseByCanon847p2",
+        "SacredOilCustodyByCanon847p2",
+        "canon847p2_pastor_obtains_and_carefully_preserves_sacred_oils",
+        "canon847p2_needed_oil_procurement_duty_exists_without_actual_acquisition",
+        "canon847p2_missing_oil_custody_blocks_custody_rule"
+      ],
+      "generated_declarations": [
+        "SacredOilCustodyCaseByCanon847p2",
+        "SacredOilCustodyByCanon847p2",
+        "canon847p2_pastor_obtains_and_carefully_preserves_sacred_oils",
+        "canon847p2_needed_oil_procurement_duty_exists_without_actual_acquisition",
+        "canon847p2_missing_oil_custody_blocks_custody_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 427,
+      "stable_id": "CIC:848:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "SacramentalOfferingByCanon848",
+        "SacramentalOfferingRule",
+        "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid",
+        "canon848_actual_offering_requests_must_be_defined_by_competent_authority",
+        "canon848_unauthorized_request_blocks_offering_rule"
+      ],
+      "generated_declarations": [
+        "SacramentalOfferingByCanon848",
+        "SacramentalOfferingRule",
+        "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid",
+        "canon848_actual_offering_requests_must_be_defined_by_competent_authority",
+        "canon848_unauthorized_request_blocks_offering_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 428,
+      "stable_id": "CIC:849:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismConferralByCanon849",
+        "BaptismNatureByCanon849",
+        "canon849_recognized_valid_conferral_requires_washing_true_water_and_due_words",
+        "canon849_baptism_has_stated_doctrinal_effects",
+        "canon849_missing_true_water_or_verbal_form_blocks_baptism_model"
+      ],
+      "generated_declarations": [
+        "BaptismConferralByCanon849",
+        "BaptismNatureByCanon849",
+        "canon849_recognized_valid_conferral_requires_washing_true_water_and_due_words",
+        "canon849_baptism_has_stated_doctrinal_effects",
+        "canon849_missing_true_water_or_verbal_form_blocks_baptism_model"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 429,
+      "stable_id": "CIC:850:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismalOrderCaseByCanon850",
+        "BaptismalOrderByCanon850",
+        "canon850_approved_order_is_default_and_necessity_retains_essentials",
+        "canon850_urgent_case_missing_essential_requirement_blocks_route",
+        "canon850_missing_approved_order_blocks_default_route"
+      ],
+      "generated_declarations": [
+        "BaptismalOrderCaseByCanon850",
+        "BaptismalOrderByCanon850",
+        "canon850_approved_order_is_default_and_necessity_retains_essentials",
+        "canon850_urgent_case_missing_essential_requirement_blocks_route",
+        "canon850_missing_approved_order_blocks_default_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": "WEB-850-MAIN",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 185,
+        "page_text_sha256": "dd4101f2699245a8aa051605c27151fd53b75a04fee814d9d9371aee5fcb3b09",
+        "start": 1577,
+        "end": 1774,
+        "clause_text_sha256": "f8cd8fa46825bc6e22d32d0f09bab0deac0fc6ed1e84bb6fa368245da297f097"
+      }
+    },
+    {
+      "ordinal": 430,
+      "stable_id": "CIC:851:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismPreparationCaseByCanon851",
+        "BaptismPreparationByCanon851",
+        "canon851_due_preparation_owed_for_planned_or_attempted_baptism",
+        "canon851_actual_celebration_missing_due_preparation_fails"
+      ],
+      "generated_declarations": [
+        "BaptismPreparationCaseByCanon851",
+        "BaptismPreparationByCanon851",
+        "canon851_due_preparation_owed_for_planned_or_attempted_baptism",
+        "canon851_actual_celebration_missing_due_preparation_fails"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 431,
+      "stable_id": "CIC:851:maini1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "AdultCatechumenateCaseByCanon851maini1",
+        "AdultCatechumenateByCanon851maini1",
+        "canon851maini1_adult_is_admitted_to_catechumenate_and_led_through_initiation",
+        "canon851maini1_actual_progression_observes_the_relevant_conference_order_and_norms",
+        "canon851maini1_missing_initiation_stage_blocks_adult_route"
+      ],
+      "generated_declarations": [
+        "AdultCatechumenateCaseByCanon851maini1",
+        "AdultCatechumenateByCanon851maini1",
+        "canon851maini1_adult_is_admitted_to_catechumenate_and_led_through_initiation",
+        "canon851maini1_actual_progression_observes_the_relevant_conference_order_and_norms",
+        "canon851maini1_missing_initiation_stage_blocks_adult_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 432,
+      "stable_id": "CIC:851:maini2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "InfantPreparationCaseByCanon851maini2",
+        "InfantPreparationByCanon851maini2",
+        "canon851maini2_parents_and_sponsors_receive_preparation",
+        "canon851maini2_pastor_ensures_parent_advice_and_common_prayer_personally_or_through_others",
+        "canon851maini2_possible_family_visit_is_owed",
+        "canon851maini2_missing_parent_instruction_blocks_infant_route"
+      ],
+      "generated_declarations": [
+        "InfantPreparationCaseByCanon851maini2",
+        "InfantPreparationByCanon851maini2",
+        "canon851maini2_parents_and_sponsors_receive_preparation",
+        "canon851maini2_pastor_ensures_parent_advice_and_common_prayer_personally_or_through_others",
+        "canon851maini2_possible_family_visit_is_owed",
+        "canon851maini2_missing_parent_instruction_blocks_infant_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 433,
+      "stable_id": "CIC:852:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismalDiscipline.adultRecipient",
+        "AdultNormsByCanon852p1",
+        "canon852p1_adult_route_needs_completed_seven_and_attained_reason",
+        "canon852p1_adult_baptism_norms_apply_after_infancy_and_rational_use",
+        "canon852p1_missing_adult_norms_blocks_adult_route"
+      ],
+      "generated_declarations": [
+        "BaptismalDiscipline.adultRecipient",
+        "AdultNormsByCanon852p1",
+        "canon852p1_adult_route_needs_completed_seven_and_attained_reason",
+        "canon852p1_adult_baptism_norms_apply_after_infancy_and_rational_use",
+        "canon852p1_missing_adult_norms_blocks_adult_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 434,
+      "stable_id": "CIC:852:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "IncapableAssimilationByCanon852p2",
+        "canon852p2_not_sui_compos_person_is_assimilated_to_infant_for_baptism",
+        "canon852p2_missing_infant_assimilation_blocks_incapacity_route"
+      ],
+      "generated_declarations": [
+        "IncapableAssimilationByCanon852p2",
+        "canon852p2_not_sui_compos_person_is_assimilated_to_infant_for_baptism",
+        "canon852p2_missing_infant_assimilation_blocks_incapacity_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 435,
+      "stable_id": "CIC:853:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismalWaterCaseByCanon853",
+        "BaptismalWaterCaseByCanon853.coherentActualWater",
+        "BaptismalWaterByCanon853",
+        "canon853_water_to_be_used_owes_blessing_according_to_liturgical_books",
+        "canon853_water_is_blessed_outside_necessity",
+        "canon853_unblessed_or_improperly_blessed_water_violates_nonnecessity_rule"
+      ],
+      "generated_declarations": [
+        "BaptismalWaterCaseByCanon853",
+        "BaptismalWaterCaseByCanon853.coherentActualWater",
+        "BaptismalWaterByCanon853",
+        "canon853_water_to_be_used_owes_blessing_according_to_liturgical_books",
+        "canon853_water_is_blessed_outside_necessity",
+        "canon853_unblessed_or_improperly_blessed_water_violates_nonnecessity_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 436,
+      "stable_id": "CIC:854:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismModeCaseByCanon854",
+        "BaptismModeCaseByCanon854.actualBaptismModeRelevant",
+        "BaptismalModeByCanon854",
+        "canon854_immersion_or_infusion_observes_conference_prescripts",
+        "canon854_intended_baptism_owes_mode_and_conference_prescripts",
+        "canon854_missing_baptismal_mode_blocks_mode_rule",
+        "canon854_missing_applicable_conference_prescript_blocks_mode_rule"
+      ],
+      "generated_declarations": [
+        "BaptismModeCaseByCanon854",
+        "BaptismModeCaseByCanon854.actualBaptismModeRelevant",
+        "BaptismalModeByCanon854",
+        "canon854_immersion_or_infusion_observes_conference_prescripts",
+        "canon854_intended_baptism_owes_mode_and_conference_prescripts",
+        "canon854_missing_baptismal_mode_blocks_mode_rule",
+        "canon854_missing_applicable_conference_prescript_blocks_mode_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 437,
+      "stable_id": "CIC:855:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismalNameCaseByCanon855",
+        "BaptismalNameCaseByCanon855.responsibleForName",
+        "BaptismalNameByCanon855",
+        "BaptismalNameOutcomeByCanon855",
+        "canon855_responsible_persons_owe_care_for_baptismal_name",
+        "canon855_baptismal_name_is_not_alien_to_christian_sense",
+        "canon855_missing_responsible_person_care_violates_name_care_rule",
+        "canon855_alien_actual_name_fails_stated_objective"
+      ],
+      "generated_declarations": [
+        "BaptismalNameCaseByCanon855",
+        "BaptismalNameCaseByCanon855.responsibleForName",
+        "BaptismalNameByCanon855",
+        "BaptismalNameOutcomeByCanon855",
+        "canon855_responsible_persons_owe_care_for_baptismal_name",
+        "canon855_baptismal_name_is_not_alien_to_christian_sense",
+        "canon855_missing_responsible_person_care_violates_name_care_rule",
+        "canon855_alien_actual_name_fails_stated_objective"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 438,
+      "stable_id": "CIC:856:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismalDayCaseByCanon856",
+        "BaptismalDayByCanon856",
+        "canon856_any_day_permitted_as_far_as_day_criterion",
+        "canon856_sunday_or_easter_vigil_is_recommended_ordinary_timing",
+        "canon856_day_restriction_contradicts_day_permission",
+        "canon856_missing_recommendation_fails_source_model"
+      ],
+      "generated_declarations": [
+        "BaptismalDayCaseByCanon856",
+        "BaptismalDayByCanon856",
+        "canon856_any_day_permitted_as_far_as_day_criterion",
+        "canon856_sunday_or_easter_vigil_is_recommended_ordinary_timing",
+        "canon856_day_restriction_contradicts_day_permission",
+        "canon856_missing_recommendation_fails_source_model"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 439,
+      "stable_id": "CIC:857:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismalPlaceCaseByCanon857p1",
+        "BaptismalPlaceByCanon857p1",
+        "canon857p1_proper_baptism_place_is_church_or_oratory_except_necessity",
+        "canon857p1_actual_place_proper_category_requires_church_or_oratory",
+        "canon857p1_mislabeled_proper_place_category_fails_source_rule"
+      ],
+      "generated_declarations": [
+        "BaptismalPlaceCaseByCanon857p1",
+        "BaptismalPlaceByCanon857p1",
+        "canon857p1_proper_baptism_place_is_church_or_oratory_except_necessity",
+        "canon857p1_actual_place_proper_category_requires_church_or_oratory",
+        "canon857p1_mislabeled_proper_place_category_fails_source_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 440,
+      "stable_id": "CIC:857:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismalDiscipline.adultRouteForBaptism",
+        "BaptismalDiscipline.infantRouteForBaptism",
+        "BaptismalParishCaseByCanon857p2",
+        "BaptismalParishByCanon857p2",
+        "canon857p2_reviewed_baptism_routes_are_disjoint",
+        "canon857p2_parish_assignment_distinguishes_adult_and_infant",
+        "canon857p2_adult_without_parish_or_cause_blocks_place_route",
+        "canon857p2_infant_without_parents_parish_or_cause_blocks_place_route"
+      ],
+      "generated_declarations": [
+        "BaptismalDiscipline.adultRouteForBaptism",
+        "BaptismalDiscipline.infantRouteForBaptism",
+        "BaptismalParishCaseByCanon857p2",
+        "BaptismalParishByCanon857p2",
+        "canon857p2_reviewed_baptism_routes_are_disjoint",
+        "canon857p2_parish_assignment_distinguishes_adult_and_infant",
+        "canon857p2_adult_without_parish_or_cause_blocks_place_route",
+        "canon857p2_infant_without_parents_parish_or_cause_blocks_place_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 441,
+      "stable_id": "CIC:858:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "ParishFontCaseByCanon858p1",
+        "ParishFontByCanon858p1",
+        "canon858p1_every_parish_church_owes_and_has_font",
+        "canon858p1_parish_font_preserves_acquired_other_font_rights",
+        "canon858p1_missing_parish_font_blocks_font_rule",
+        "canon858p1_failure_to_preserve_acquired_right_blocks_font_rule"
+      ],
+      "generated_declarations": [
+        "ParishFontCaseByCanon858p1",
+        "ParishFontByCanon858p1",
+        "canon858p1_every_parish_church_owes_and_has_font",
+        "canon858p1_parish_font_preserves_acquired_other_font_rights",
+        "canon858p1_missing_parish_font_blocks_font_rule",
+        "canon858p1_failure_to_preserve_acquired_right_blocks_font_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 442,
+      "stable_id": "CIC:858:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "AdditionalFontCaseByCanon858p2",
+        "AdditionalFontCaseByCanon858p2.facultyConditions",
+        "AdditionalFontByCanon858p2",
+        "canon858p2_ordinary_may_order_or_permit_other_font_after_hearing_pastor",
+        "canon858p2_claimed_source_faculty_requires_conditions",
+        "canon858p2_actual_source_route_requires_conditions",
+        "canon858p2_missing_faculty_under_conditions_fails_source_model",
+        "canon858p2_actual_permit_or_order_without_conditions_fails_source_route"
+      ],
+      "generated_declarations": [
+        "AdditionalFontCaseByCanon858p2",
+        "AdditionalFontCaseByCanon858p2.facultyConditions",
+        "AdditionalFontByCanon858p2",
+        "canon858p2_ordinary_may_order_or_permit_other_font_after_hearing_pastor",
+        "canon858p2_claimed_source_faculty_requires_conditions",
+        "canon858p2_actual_source_route_requires_conditions",
+        "canon858p2_missing_faculty_under_conditions_fails_source_model",
+        "canon858p2_actual_permit_or_order_without_conditions_fails_source_route"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 443,
+      "stable_id": "CIC:859:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismAccessCaseByCanon859",
+        "BaptismAccessCaseByCanon859.ordinaryReference",
+        "BaptismAccessCaseByCanon859.graveAccessTrigger",
+        "BaptismAccessCaseByCanon859.qualifyingAlternative",
+        "InconvenientDistanceByCanon859",
+        "canon859_serious_access_inconvenience_routes_to_nearer_decent_place",
+        "canon859_qualifying_case_owes_alternative_baptism",
+        "canon859_location_permission_requires_access_trigger_and_alternative",
+        "canon859_due_actual_administration_required_in_qualifying_case",
+        "canon859_no_nearer_decent_place_blocks_inconvenience_route",
+        "canon859_missing_obligation_violates_inconvenience_rule"
+      ],
+      "generated_declarations": [
+        "BaptismAccessCaseByCanon859",
+        "BaptismAccessCaseByCanon859.ordinaryReference",
+        "BaptismAccessCaseByCanon859.graveAccessTrigger",
+        "BaptismAccessCaseByCanon859.qualifyingAlternative",
+        "InconvenientDistanceByCanon859",
+        "canon859_serious_access_inconvenience_routes_to_nearer_decent_place",
+        "canon859_qualifying_case_owes_alternative_baptism",
+        "canon859_location_permission_requires_access_trigger_and_alternative",
+        "canon859_due_actual_administration_required_in_qualifying_case",
+        "canon859_no_nearer_decent_place_blocks_inconvenience_route",
+        "canon859_missing_obligation_violates_inconvenience_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 444,
+      "stable_id": "CIC:860:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "PrivateHomeBaptismCaseByCanon860p1",
+        "PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission",
+        "PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration",
+        "PrivateHomeBaptismByCanon860p1",
+        "canon860p1_private_home_baptism_requires_necessity_or_prior_grave_cause_permission",
+        "canon860p1_nonnecessity_home_baptism_requires_ordinary_permission_for_grave_cause",
+        "canon860p1_home_baptism_without_necessity_or_grave_cause_permission_fails_rule"
+      ],
+      "generated_declarations": [
+        "PrivateHomeBaptismCaseByCanon860p1",
+        "PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission",
+        "PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration",
+        "PrivateHomeBaptismByCanon860p1",
+        "canon860p1_private_home_baptism_requires_necessity_or_prior_grave_cause_permission",
+        "canon860p1_nonnecessity_home_baptism_requires_ordinary_permission_for_grave_cause",
+        "canon860p1_home_baptism_without_necessity_or_grave_cause_permission_fails_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 445,
+      "stable_id": "CIC:860:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "HospitalBaptismCaseByCanon860p2",
+        "HospitalBaptismCaseByCanon860p2.applicableDetermination",
+        "HospitalBaptismCaseByCanon860p2.actualHospitalAdministration",
+        "HospitalBaptismByCanon860p2",
+        "canon860p2_default_hospital_baptism_requires_necessity_or_compelling_pastoral_reason",
+        "canon860p2_hospital_baptism_observes_bishop_rule_and_exceptions",
+        "canon860p2_hospital_without_exception_blocks_hospital_route",
+        "canon860p2_hospital_nonconformity_to_applicable_determination_fails_rule"
+      ],
+      "generated_declarations": [
+        "HospitalBaptismCaseByCanon860p2",
+        "HospitalBaptismCaseByCanon860p2.applicableDetermination",
+        "HospitalBaptismCaseByCanon860p2.actualHospitalAdministration",
+        "HospitalBaptismByCanon860p2",
+        "canon860p2_default_hospital_baptism_requires_necessity_or_compelling_pastoral_reason",
+        "canon860p2_hospital_baptism_observes_bishop_rule_and_exceptions",
+        "canon860p2_hospital_without_exception_blocks_hospital_route",
+        "canon860p2_hospital_nonconformity_to_applicable_determination_fails_rule"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 446,
+      "stable_id": "CIC:861:p1@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "OrdinaryBaptismMinisterCaseByCanon861p1",
+        "OrdinaryBaptismMinisterCaseByCanon861p1.hasListedOrder",
+        "OrdinaryBaptismMinisterByCanon861p1",
+        "canon861p1_ordinary_baptism_minister_is_bishop_presbyter_or_deacon",
+        "canon861p1_preserves_baptism_entrustment_to_actual_parish_pastor",
+        "canon861p1_ordinary_claim_without_listed_order_fails_classification",
+        "canon861p1_pastor_entrustment_omission_fails_saving_clause"
+      ],
+      "generated_declarations": [
+        "OrdinaryBaptismMinisterCaseByCanon861p1",
+        "OrdinaryBaptismMinisterCaseByCanon861p1.hasListedOrder",
+        "OrdinaryBaptismMinisterByCanon861p1",
+        "canon861p1_ordinary_baptism_minister_is_bishop_presbyter_or_deacon",
+        "canon861p1_preserves_baptism_entrustment_to_actual_parish_pastor",
+        "canon861p1_ordinary_claim_without_listed_order_fails_classification",
+        "canon861p1_pastor_entrustment_omission_fails_saving_clause"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 447,
+      "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismDeputationReadingByCanon861p2",
+        "SubstituteBaptismCaseByCanon861p2",
+        "SubstituteBaptismCaseByCanon861p2.ordinaryUnavailable",
+        "SubstituteBaptismCaseByCanon861p2.qualifyingDeputation",
+        "SubstituteBaptismCaseByCanon861p2.wasDeputized",
+        "SubstituteBaptismCaseByCanon861p2.substituteRoute",
+        "SubstituteBaptismCaseByCanon861p2.necessityRoute",
+        "BaptismInstructionCareByCanon861p2",
+        "SubstituteBaptismMinisterByCanon861p2",
+        "canon861p2_substitute_minister_route_requires_absence_and_deputation",
+        "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
+        "canon861p2_other_only_reading_preserves_distinct_catechist_route",
+        "canon861p2_claimed_actual_minister_needs_one_source_route",
+        "canon861p2_pastoral_instruction_care_applies_independently"
+      ],
+      "generated_declarations": [
+        "BaptismDeputationReadingByCanon861p2",
+        "SubstituteBaptismCaseByCanon861p2",
+        "SubstituteBaptismCaseByCanon861p2.ordinaryUnavailable",
+        "SubstituteBaptismCaseByCanon861p2.qualifyingDeputation",
+        "SubstituteBaptismCaseByCanon861p2.wasDeputized",
+        "SubstituteBaptismCaseByCanon861p2.substituteRoute",
+        "SubstituteBaptismCaseByCanon861p2.necessityRoute",
+        "BaptismInstructionCareByCanon861p2",
+        "SubstituteBaptismMinisterByCanon861p2",
+        "canon861p2_substitute_minister_route_requires_absence_and_deputation",
+        "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
+        "canon861p2_other_only_reading_preserves_distinct_catechist_route",
+        "canon861p2_claimed_actual_minister_needs_one_source_route",
+        "canon861p2_pastoral_instruction_care_applies_independently"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": "WEB-861-P2",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 187,
+        "page_text_sha256": "cc79e356f01d50cc4ca24b96927cb3114954912614f512be050e4e0b303c5549",
+        "start": 617,
+        "end": 920,
+        "clause_text_sha256": "61fd3987fd3af8b2d346cc2b8abd12693df18d3db159a61d66019ee75d47b108"
+      }
+    },
+    {
+      "ordinal": 448,
+      "stable_id": "CIC:862:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "TerritorialBaptismCaseByCanon862",
+        "TerritorialBaptismCaseByCanon862.actualAdministration",
+        "TerritorialBaptismCaseByCanon862.dueTerritorialLicense",
+        "TerritorialFacultyByCanon862",
+        "canon862_other_territory_requires_license_outside_necessity",
+        "canon862_missing_territorial_license_blocks_other_territory"
+      ],
+      "generated_declarations": [
+        "TerritorialBaptismCaseByCanon862",
+        "TerritorialBaptismCaseByCanon862.actualAdministration",
+        "TerritorialBaptismCaseByCanon862.dueTerritorialLicense",
+        "TerritorialFacultyByCanon862",
+        "canon862_other_territory_requires_license_outside_necessity",
+        "canon862_missing_territorial_license_blocks_other_territory"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    },
+    {
+      "ordinal": 449,
+      "stable_id": "CIC:863:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "AdultReferralCaseByCanon863",
+        "AdultReferralCaseByCanon863.actualAdministration",
+        "AdultReferralCaseByCanon863.adultBaptismRelevant",
+        "AdultReferralCaseByCanon863.timelyReferralToBishop",
+        "AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient",
+        "AdultReferralByCanon863",
+        "canon863_adult_at_fourteen_is_referred_for_bishop_judgment",
+        "canon863_bishop_positive_judgment_owes_personal_administration",
+        "canon863_due_personal_administration_uses_same_bishop"
+      ],
+      "generated_declarations": [
+        "AdultReferralCaseByCanon863",
+        "AdultReferralCaseByCanon863.actualAdministration",
+        "AdultReferralCaseByCanon863.adultBaptismRelevant",
+        "AdultReferralCaseByCanon863.timelyReferralToBishop",
+        "AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient",
+        "AdultReferralByCanon863",
+        "canon863_adult_at_fourteen_is_referred_for_bishop_judgment",
+        "canon863_bishop_positive_judgment_owes_personal_administration",
+        "canon863_due_personal_administration_uses_same_bishop"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": "WEB-863-MAIN",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 187,
+        "page_text_sha256": "cc79e356f01d50cc4ca24b96927cb3114954912614f512be050e4e0b303c5549",
+        "start": 1072,
+        "end": 1242,
+        "clause_text_sha256": "2e417f7a090bcb4037f24be5ee0a56ea74626e45c489594ec2d6bd441d3b3d48"
+      }
+    },
+    {
+      "ordinal": 450,
+      "stable_id": "CIC:864:main@archive-853b93dd0ad7",
+      "raw_latin_exact": true,
+      "raw_english_exact": true,
+      "individual_verification_passed": true,
+      "expected_declarations": [
+        "BaptismCapacityCaseByCanon864",
+        "BaptismCapacityCaseByCanon864.priorValidBaptism",
+        "CandidateEligibleByCanon864",
+        "CandidateCapacityEstablishedByCanon864",
+        "canon864_baptism_candidate_is_human_and_not_previously_baptized",
+        "canon864_established_capacity_has_reviewed_status",
+        "canon864_already_baptized_candidate_is_excluded",
+        "canon864_nonhuman_candidate_is_excluded"
+      ],
+      "generated_declarations": [
+        "BaptismCapacityCaseByCanon864",
+        "BaptismCapacityCaseByCanon864.priorValidBaptism",
+        "CandidateEligibleByCanon864",
+        "CandidateCapacityEstablishedByCanon864",
+        "canon864_baptism_candidate_is_human_and_not_previously_baptized",
+        "canon864_established_capacity_has_reviewed_status",
+        "canon864_already_baptized_candidate_is_excluded",
+        "canon864_nonhuman_candidate_is_excluded"
+      ],
+      "mapping_exact": true,
+      "mapped_declaration_locations_match": true,
+      "source_linked_clause_model": true,
+      "source_correction_id": null,
+      "controlling_source_witness": null
+    }
+  ],
+  "lexical_stage4_guard": {
+    "module_paths": [
+      "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "CanonLaw/Stage4/BookIVSubstantive.lean",
+      "CanonLaw/Stage4/SacramentalFoundations.lean"
+    ],
+    "declaration_location_occurrences_verified": 273,
+    "distinct_declaration_locations_verified": 266,
+    "modules_parsed_declarations": 1186,
+    "missing": [],
+    "forbidden_tokens": [],
+    "audit_parser_revision": "8045c0d",
+    "audit_parser_sha256": "5189e495dc18a22dee7ee6f3904acb5f7bdd668f78a4d237edf73f9acc226d9a"
+  },
+  "separate_proposed_controlling_source_check": {
+    "source_correction_id": "WEB-839-P1",
+    "evidence": "c839p1-source-correction-proposal.json",
+    "exact_pdf_verification_passed": true,
+    "included_in_mapped_alternate_count": false,
+    "central_registration": "pending"
+  }
+}

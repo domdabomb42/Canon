@@ -1,0 +1,68 @@
+{
+  "source_type": "Supplementary authoritative 1993 Directory nn130-131, no replacement of statutory clause",
+  "authority_context": "AAS 85 (1993) pp1039-1119, approved/ordered published 25 March 1993, see c844p1 proposal approval slice",
+  "source_pdf": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+    "path": "c844-ecumenical-directory-aas85-1993.pdf",
+    "sha256": "227938c34c682b749029789a6db19ec1dbc9f16ee71ef1b6cbbde9fc447ff269",
+    "spans": [
+      {
+        "label": "n130",
+        "pdf_page_index": 1088,
+        "printed_page": 1089,
+        "coordinate": "pymupdf.get_text(sort=True) raw unicode offsets",
+        "page_sha256": "646d32bbce0a6cab15ce4f510fa5911d80f2a662a34edf8dfa5bbcb1471b3c46",
+        "start": 762,
+        "end": 2017,
+        "slice_sha256": "506cd7ca653fac45756d37aaa24e8efc8ff32ea965e59f8b3ec674eee8ee47d1",
+        "text": "130. En cas de danger de mort, les ministres catholiques peuvent admi­\nnistrer ces sacrements dans  les conditions énumérées ci-dessous  (n.  131).\nEn d'autres cas,  il est fortement recommandé que l'évêque du diocèse, en\ntenant compte des normes qui ont pu être établies en cette matière par la\nConférence episcopale ou par les Synodes des Eglises orientales, établisse\ndes normes générales servant à juger des situations de grave et pressante\n\n\n                                                                                                                                                                                                          1 3 5nécessité  et à  vérifier  les  conditions mentionnées  ci-dessous  (n.  131).\n\n\n                                                                                                  1 3 6Conformément au droit canonique,   ces normes générales ne doivent être\nétablies qu'après consultation de l'autorité compétente, au moins locale, de\nl'autre Eglise ou Communauté  ecclésiale concernée. Les ministres catho­\nliques jugeront les cas particuliers et n'administreront ce sacrement qu'en\nconformité avec ces normes,  là où  elles existent. Autrement,  ils jugeront\nd'après les normes de ce Directoire.\n\n    "
+      },
+      {
+        "label": "n131",
+        "pdf_page_index": 1088,
+        "printed_page": 1089,
+        "coordinate": "pymupdf.get_text(sort=True) raw unicode offsets",
+        "page_sha256": "646d32bbce0a6cab15ce4f510fa5911d80f2a662a34edf8dfa5bbcb1471b3c46",
+        "start": 2017,
+        "end": 2587,
+        "slice_sha256": "8881619f5a3576bd9c32e55c9f9b2406f377e1e49e817edc96cb6eea083a6193",
+        "text": "131. Les conditions, d'après lesquelles un ministre catholique peut ad­\nministrer  les sacrements de l'Eucharistie, de  la pénitence et de l'onction\ndes malades à une personne baptisée se trouvant dans  les circonstances\nmentionnées ci-dessus (n. 130), sont que cette personne soit dans l'impossi­\nbilité, pour le sacrement désiré, d'avoir recours à un ministre de son Eglise\nou Communauté ecclésiale, qu'elle demande ce sacrement de son plein gré,\nqu'elle manifeste la foi catholique en ce sacrement et qu'elle soit dûment\n\n\n                         1 3 7disposée.\n    "
+      }
+    ]
+  },
+  "official_english": {
+    "url": "https://www.christianunity.va/content/unitacristiani/en/documenti/testo-in-inglese.html",
+    "path": "c844-ecumenical-directory-1993-en.html",
+    "sha256": "14cbe7e433020ec345e325a0096e24c3457747ad950c4550b1483cb701ba5364",
+    "spans": [
+      {
+        "paragraph_index": 347,
+        "coordinate": "BeautifulSoup html.parser select p/get_text space strip then collapse whitespace",
+        "start": 0,
+        "end": 901,
+        "slice_sha256": "b90f086a0a4a283d0fce2e065023a554996741030d08c1cd3a2cfe325681e559",
+        "text": "130. In case of danger of death, Catholic ministers may administer these sacraments when the conditions given below (n. 131) are present. In other cases, it is strongly recommended that the diocesan Bishop, taking into account any norms which may have been established for this matter by the Episcopal Conference or by the Synods of Eastern Catholic Churches, establish general norms for judging situations of grave and pressing need and for verifying the conditions mentioned below (n. 131). 135 In accord with Canon Law, 136 these general norms are to be established only after consultation with at least the local competent authority of the other interested Church or ecclesial Community. Catholic ministers will judge individual cases and administer these sacraments only in accord with these established norms, where they exist. Otherwise they will judge according to the norms of this Directory."
+      },
+      {
+        "paragraph_index": 348,
+        "coordinate": "BeautifulSoup html.parser select p/get_text space strip then collapse whitespace",
+        "start": 0,
+        "end": 483,
+        "slice_sha256": "e5b2cdc8f30166ffdb6b14dfddac4a14c46de48464d27567c2decab860f81b62",
+        "text": "131. The conditions under which a Catholic minister may administer the sacraments of the Eucharist, of penance and of the anointing of the sick to a baptized person who may be found in the circumstances given above (n. 130) are that the person be unable to have recourse for the sacrament desired to a minister of his or her own Church or ecclesial Community, ask for the sacrament of his or her own initiative, manifest Catholic faith in this sacrament and be properly disposed. 137"
+      }
+    ]
+  },
+  "visual_review": {
+    "path": "c844-directory-aas85-p1089.png",
+    "sha256": "699f81a0910e36a626d9f8efb8a622805be04bb2bb4d1d8589093e55e1ef6e13",
+    "finding": "Printed p1089 nn130 and 131 confirm individual decision under existing norms, otherwise Directory, baptized person and own requested sacrament. Recommendation to diocesan bishop in other than death danger cases; general norms consultation provision examined separately at p5."
+  },
+  "scope": "Reviewed Directory applicability supplied; actual individual judgment or administration requires established relevant norms when present, otherwise Directory norms, and actual administration requires statutory same-recipient exception and baptism; separate diocesan bishop strong recommendation to establish rules taking relevant norms into account outside danger of death. No requirement of actual norm issuance or current legal applicability claim.",
+  "supplementary_declarations": [
+    "EcumenicalDirectory1993OtherChristianCase",
+    "Directory1993n130IndividualCaseNormCompliance",
+    "OtherChristianAdministrationByEcumenicalDirectory1993nn130And131",
+    "directory1993nn130And131_actual_administration_requires_norms_and_baptized_qualified_recipient"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "WEB-844-P4",
+  "canon": "844",
+  "provision": "p4",
+  "language": "latin",
+  "observed": "Si adsit periculum mortis aut, iudicio Episcopi dioecesani aut Episcoporum conferentiae, alia urgeat gravis necessitas, ministri catholici licite eadem sacramenta administrant ceteris quoque christianis plenam communionem cum Ecclesia non habentibus, qui ad suae communitatis ministrum accedere nequeant atque sponte id petant, dummodo quoad eadem sacramenta fidem catholicam manifestent et rite sint dispositi.",
+  "editorial_reading": "Si adsit periculum mortis aut, iudicio Episcopi dioecesani aut Episcoporum conferentiae, alia urgeat gravis necessitas, ministri catholici licite eadem sacramenta administrant ceteris quoque christianis plenam communionem cum Ecclesia catholica non habentibus, qui ad suae communitatis ministrum accedere nequeant atque sponte id petant, dummodo quoad eadem sacramenta fidem catholicam manifestent et rite sint dispositi.",
+  "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+  "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "controlling_witness_location": "AAS LXXV Pars II p154",
+  "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+  "controlling_witness_latin_text": "Si adsit periculum mortis aut, iudicio Episcopi dioecesani aut Episcoporum conferentiae, alia urgeat gravis necessitas, ministri catholici licite eadem sacramenta administrant ceteris quoque christianis plenam communionem cum Ecclesia catholica non habentibus, qui ad suae communitatis ministrum accedere nequeant atque sponte id petant, dummodo quoad eadem sacramenta fidem catholicam manifestent et rite sint dispositi.",
+  "controlling_witness_coordinates": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 184,
+    "page_text_sha256": "ab43e9ac91394086f952cf470a61612001e073d60bd1a618e4232974b1c82a43",
+    "start": 1986,
+    "end": 2407,
+    "clause_text_sha256": "9d5d61ec460660cb159a7570248dfd773463dc43ea54601f12e0de6cfdad6c21"
+  },
+  "status": "direct_aas_source_correction_proposal",
+  "review_limit": "Original AAS explicitly names Ecclesia catholica. The pinned Latin page omits catholica; English explicitly reads Catholic Church. Printed p154 visually verified; no current applicability certification.",
+  "visual_review": {
+    "path": "c844-statutory-aas-p154.png",
+    "sha256": "9b1a94933938aaa5f2de05eb9d9be1bbdc94175738e7c33dfc39eca97ca3db10"
+  }
+}

@@ -1,0 +1,180 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BaptismAndConfirmation.olean CanonLaw/Stage4/BaptismAndConfirmation.lean
+
+exit=0
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BookIVSubstantive.olean CanonLaw/Stage4/BookIVSubstantive.lean
+CanonLaw/Stage4/BookIVSubstantive.lean:99:5: warning: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:589:5: warning: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:1039:5: warning: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:1040:5: warning: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:3262:5: warning: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4463:5: warning: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4511:5: warning: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5420:5: warning: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5421:5: warning: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11915:88: error: unsolved goals
+s : Nat
+⊢ Exists
+    {
+        site :=
+          {
+            conferral :=
+              { person := Bool, conferral := Bool, recipient := false, minister := true, baptism := true,
+                baptismGatewayToSacraments := True, baptismNecessaryForSalvationInFactOrVoto := True,
+                baptismFreesFromSins := True, baptismRegeneratesAsChildOfGod := True,
+                baptismConfiguresToChristByIndelibleCharacter := True, baptismIncorporatesIntoChurch := True,
+                validlyConferred := fun event p => event = true ∧ p = false,
+                actuallyWashWithWater := fun event p => event = true ∧ p = false,
+                washingUsesTrueWater := fun event p => event = true ∧ p = false,
+                conferralUsesDueVerbalForm := fun event p => event = true ∧ p = false,
+                ministerIntendsToDoWhatChurchDoes := fun minister event => minister = true ∧ event = true },
+            place := Nat, celebrationPlace := s, necessityInConferral := fun x x_1 => False, isChurch := fun p => p = 1,
+            isOratory := fun p => p = 2, isProperPlaceCategoryByCanon857p1 := fun p => p = 1 ∨ p = 2 },
+        parishChurchReferenceFor := fun p s => p = false ∧ s = 1,
+        qualifyingCanon858p2ReferenceFor := fun p s => p = false ∧ s = 4,
+        distanceCausesGraveAccessInconvenience := fun p x => p = false,
+        otherCircumstancesCauseGraveAccessInconvenience := fun x x_1 => False,
+        canGoWithoutGraveInconvenience := fun x x_1 => False,
+        canBeBroughtWithoutGraveInconvenience := fun x x_1 => False,
+        nearerThanReference := fun s ref => s = 2 ∧ ref = 1, fittingOtherLocationFor := fun p s => p = false ∧ s = 3,
+        owesBaptismAtQualifyingAlternative := True, alternativeBaptismDueAtAssessment := True,
+        actualBaptismAdministrationAttempted := True, actualBaptismAdministrationPerformed := True,
+        permittedByThisLocationRule := fun s => s = 2 ∨ s = 3 }.ordinaryReference
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12004:2: error: unsolved goals
+case inr
+h :
+  InconvenientDistanceByCanon859
+    (let __src := baptismAccess859 2;
+    { site := __src.site, parishChurchReferenceFor := __src.parishChurchReferenceFor,
+      qualifyingCanon858p2ReferenceFor := __src.qualifyingCanon858p2ReferenceFor,
+      distanceCausesGraveAccessInconvenience := __src.distanceCausesGraveAccessInconvenience,
+      otherCircumstancesCauseGraveAccessInconvenience := __src.otherCircumstancesCauseGraveAccessInconvenience,
+      canGoWithoutGraveInconvenience := __src.canGoWithoutGraveInconvenience,
+      canBeBroughtWithoutGraveInconvenience := __src.canBeBroughtWithoutGraveInconvenience,
+      nearerThanReference := fun s r => s = 2 ∧ r = 5, fittingOtherLocationFor := __src.fittingOtherLocationFor,
+      owesBaptismAtQualifyingAlternative := __src.owesBaptismAtQualifyingAlternative,
+      alternativeBaptismDueAtAssessment := __src.alternativeBaptismDueAtAssessment,
+      actualBaptismAdministrationAttempted := __src.actualBaptismAdministrationAttempted,
+      actualBaptismAdministrationPerformed := __src.actualBaptismAdministrationPerformed,
+      permittedByThisLocationRule := __src.permittedByThisLocationRule })
+bad :
+  (let __src := baptismAccess859 2;
+      { site := __src.site, parishChurchReferenceFor := __src.parishChurchReferenceFor,
+        qualifyingCanon858p2ReferenceFor := __src.qualifyingCanon858p2ReferenceFor,
+        distanceCausesGraveAccessInconvenience := __src.distanceCausesGraveAccessInconvenience,
+        otherCircumstancesCauseGraveAccessInconvenience := __src.otherCircumstancesCauseGraveAccessInconvenience,
+        canGoWithoutGraveInconvenience := __src.canGoWithoutGraveInconvenience,
+        canBeBroughtWithoutGraveInconvenience := __src.canBeBroughtWithoutGraveInconvenience,
+        nearerThanReference := fun s r => s = 2 ∧ r = 5, fittingOtherLocationFor := __src.fittingOtherLocationFor,
+        owesBaptismAtQualifyingAlternative := __src.owesBaptismAtQualifyingAlternative,
+        alternativeBaptismDueAtAssessment := __src.alternativeBaptismDueAtAssessment,
+        actualBaptismAdministrationAttempted := __src.actualBaptismAdministrationAttempted,
+        actualBaptismAdministrationPerformed := __src.actualBaptismAdministrationPerformed,
+        permittedByThisLocationRule := __src.permittedByThisLocationRule }).qualifyingAlternative
+    2
+fitting : (baptismAccess859 2).fittingOtherLocationFor (baptismAccess859 2).site.conferral.recipient 2
+⊢ False
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12012:96: error: unexpected identifier; expected '}'
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12017:146: error: unsolved goals
+⊢ Exists
+    {
+        site :=
+          {
+            conferral :=
+              { person := Bool, conferral := Bool, recipient := false, minister := true, baptism := true,
+                baptismGatewayToSacraments := True, baptismNecessaryForSalvationInFactOrVoto := True,
+                baptismFreesFromSins := True, baptismRegeneratesAsChildOfGod := True,
+                baptismConfiguresToChristByIndelibleCharacter := True, baptismIncorporatesIntoChurch := True,
+                validlyConferred := fun event p => event = true ∧ p = false,
+                actuallyWashWithWater := fun event p => event = true ∧ p = false,
+                washingUsesTrueWater := fun event p => event = true ∧ p = false,
+                conferralUsesDueVerbalForm := fun event p => event = true ∧ p = false,
+                ministerIntendsToDoWhatChurchDoes := fun minister event => minister = true ∧ event = true },
+            place := Nat, celebrationPlace := 2, necessityInConferral := fun x x_1 => False, isChurch := fun p => p = 1,
+            isOratory := fun p => p = 2, isProperPlaceCategoryByCanon857p1 := fun p => p = 1 ∨ p = 2 },
+        parishChurchReferenceFor := fun p s => p = false ∧ s = 1,
+        qualifyingCanon858p2ReferenceFor := fun p s => p = false ∧ s = 4,
+        distanceCausesGraveAccessInconvenience := fun p x => p = false,
+        otherCircumstancesCauseGraveAccessInconvenience := fun x x_1 => False,
+        canGoWithoutGraveInconvenience := fun p x => p = true,
+        canBeBroughtWithoutGraveInconvenience := fun x x_1 => False,
+        nearerThanReference := fun s ref => s = 2 ∧ ref = 1, fittingOtherLocationFor := fun p s => p = false ∧ s = 3,
+        owesBaptismAtQualifyingAlternative := True, alternativeBaptismDueAtAssessment := True,
+        actualBaptismAdministrationAttempted := True, actualBaptismAdministrationPerformed := True,
+        permittedByThisLocationRule := fun s => s = 2 ∨ s = 3 }.ordinaryReference
+
+exit=1

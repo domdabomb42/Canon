@@ -1,0 +1,88 @@
+{
+  "source_type": "supplementary authoritative 1993 Directory, no replacement of statutory text",
+  "authority_context": "AAS 85 (1993) pp1039-1119, approved/ordered published 25 March 1993, see c844p1 proposal approval slice",
+  "source_pdf": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+    "path": "c844-ecumenical-directory-aas85-1993.pdf",
+    "sha256": "227938c34c682b749029789a6db19ec1dbc9f16ee71ef1b6cbbde9fc447ff269",
+    "spans": [
+      {
+        "label": "n123 Eastern reception permission",
+        "pdf_page_index": 1086,
+        "printed_page": 1087,
+        "coordinate": "pymupdf.get_text(sort=True) raw unicode offsets",
+        "page_sha256": "1197629a1c8dda59d1936287b89e014c933221d8096ba6f93431ebc56af055f0",
+        "start": 1263,
+        "end": 1732,
+        "slice_sha256": "aa7d5498ab4e081862ef94e26084a296347724c447a11160d3c7488aee494798",
+        "text": "123. Lorsqu'une  nécessité  l'exige ou qu'un véritable bien  spirituel  le\nsuggère et pourvu que soit évité tout danger d'erreur ou d'indifférentisme,\nil est permis à tout catholique, à qui  il est physiquement ou moralement\nimpossible de joindre un ministre catholique, de recevoir les sacrements de\npénitence, d'Eucharistie et d'onction des malades de la part d'un ministre\n\n\n                                                              1 2 8d'une Église orientale.\n"
+      },
+      {
+        "label": "n124 respect Eastern discipline and abstain if restricted",
+        "pdf_page_index": 1086,
+        "printed_page": 1087,
+        "coordinate": "pymupdf.get_text(sort=True) raw unicode offsets",
+        "page_sha256": "1197629a1c8dda59d1936287b89e014c933221d8096ba6f93431ebc56af055f0",
+        "start": 1736,
+        "end": 2394,
+        "slice_sha256": "dd439d072827082ae041475748ba90948ee98cdc4a6ce0e4bb2a8b839d58d983",
+        "text": "124. Étant donné que, chez les catholiques et chez les chrétiens orientaux,\nil existe des usages différents concernant la fréquence de la communion, la\nconfession avant la communion et le jeûne eucharistique,  il faut que les ca­\ntholiques prennent soin de ne pas susciter le scandale et la méfiance parmi les\nchrétiens orientaux en ne suivant pas les usages orientaux. Un catholique qui\ndésire légitimement recevoir la communion chez les chrétiens orientaux, doit\nautant que possible respecter la discipline orientale et s'abstenir d'y prendre\npart si cette Église réserve la communion sacramentelle à ses propres fidèles à\nl'exclusion de tous les autres.\n\n"
+      },
+      {
+        "label": "n132 lawful request restricted to valid Church or known valid ordination",
+        "pdf_page_index": 1088,
+        "printed_page": 1089,
+        "coordinate": "pymupdf.get_text(sort=True) raw unicode offsets",
+        "page_sha256": "646d32bbce0a6cab15ce4f510fa5911d80f2a662a34edf8dfa5bbcb1471b3c46",
+        "start": 2587,
+        "end": 2954,
+        "slice_sha256": "8943850e3b7e2f0f6bc18e4b1d0d10f03f180946379c5ed4b084ccf323f67f14",
+        "text": "132. En s'appuyant sur  la  doctrine  catholique des sacrements  et de\nleur validité, un catholique, dans les circonstances mentionnées ci-dessus\n(nn.  130-131), ne peut demander  ces sacrements qu'à un ministre d'une\nEglise dont les sacrements sont valides ou à un ministre qui, selon la doc­\ntrine catholique de l'ordination,  est reconnu comme validement ordonné.\n"
+      }
+    ]
+  },
+  "official_english": {
+    "url": "https://www.christianunity.va/content/unitacristiani/en/documenti/testo-in-inglese.html",
+    "path": "c844-ecumenical-directory-1993-en.html",
+    "sha256": "14cbe7e433020ec345e325a0096e24c3457747ad950c4550b1483cb701ba5364",
+    "spans": [
+      {
+        "paragraph_index": 336,
+        "coordinate": "BeautifulSoup html.parser select p/get_text space strip then collapse whitespace",
+        "start": 0,
+        "end": 370,
+        "slice_sha256": "817f0cc5870670f415f5ebde6e1a47255a0e8ce10cd02fe89f6a496847d9f4bc",
+        "text": "123. Whenever necessity requires or a genuine spiritual advantage suggests, and provided that the danger of error or indifferentism is avoided, it is lawful for any Catholic for whom it is physically or morally impossible to approach a Catholic minister, to receive the sacraments of penance, Eucharist and anointing of the sick from a minister of an Eastern Church. 128"
+      },
+      {
+        "paragraph_index": 337,
+        "coordinate": "BeautifulSoup html.parser select p/get_text space strip then collapse whitespace",
+        "start": 0,
+        "end": 540,
+        "slice_sha256": "733d5026894b31cdc3b49a1760adc07a6fde3b05db8069245e27b07ad470e903",
+        "text": "124. Since practice differs between Catholics and Eastern Christians in the matter of frequent communion, confession before communion and the Eucharistic fast, care must be taken to avoid scandal and suspicion among Eastern Christians through Catholics not following the Eastern usage. A Catholic who legitimately wishes to communicate with Eastern Christians must respect the Eastern discipline as much as possible and refrain from communicating if that Church restricts sacramental communion to its own members to the exclusion of others."
+      },
+      {
+        "paragraph_index": 349,
+        "coordinate": "BeautifulSoup html.parser select p/get_text space strip then collapse whitespace",
+        "start": 0,
+        "end": 374,
+        "slice_sha256": "2bbeeaca28a59a1cee196fe89f235c572deee0dab858763e59d9736053a318e2",
+        "text": "132. On the basis of the Catholic doctrine concerning the sacraments and their validity, a Catholic who finds himself or herself in the circumstances mentioned above (nn. 130 and 131) may ask for these sacraments only from a minister in whose Church these sacraments are valid or from one who is known to be validly ordained according to the Catholic teaching on ordination."
+      }
+    ]
+  },
+  "scope": "n123 corroborates c844p2 Catholic faithful/Eastern sharing route; statute itself covers any non-Catholic minister in Church where requested sacrament valid. n124 Eastern Eucharistic communion: legitimate desire entails care to respect discipline as far possible and refrain if Church limits communion to its own members, care to avoid scandal and suspicion. n132 conditions for Catholic asking in nn130-131 circumstances: only minister of Church with valid sacraments or one recognized as validly ordained. This is necessary condition for lawful request in stated circumstances, not a sufficient permission to receive under c844p2 or factual validity certification. Directory applicability supplied for each conditional model.",
+  "visual_review": [
+    "c844-directory-aas85-p1087.png",
+    "c844-directory-aas85-p1089.png"
+  ],
+  "supplementary_declarations": [
+    "EcumenicalDirectory1993ReceptionCase",
+    "EasternDisciplineByEcumenicalDirectory1993n124",
+    "RequestConditionByEcumenicalDirectory1993n132",
+    "directory1993n124_requires_respecting_eastern_restriction",
+    "directory1993n132_lawful_request_requires_valid_church_or_ordained_minister"
+  ],
+  "verification": "Direct -j1 module and p1/p2 regression fixture exit0 chunkbd2418, companion exit0 chunk4e341c. Exact source hashes and slices rechecked."
+}

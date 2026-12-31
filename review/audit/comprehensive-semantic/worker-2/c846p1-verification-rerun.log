@@ -1,0 +1,20 @@
+Retest after replacing decide on open goal by simp
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c846p1-Proof.lean
+'CanonLaw.Stage4.SacramentalFoundations.ApprovedRitualByCanon846' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.ApprovedBooksAndNoPrivateAlterationByCanon846p1' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.canon846p1_minister_may_not_add_omit_or_change_approved_rite' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.canon846p1_each_governing_book_is_approved_and_observed_faithfully' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon846p1_private_addition_blocks_approved_rite' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.RitualFidelity' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.canon846_sacramental_celebration_is_bound_to_approved_books_and_rite' does not depend on any axioms
+
+exit=0

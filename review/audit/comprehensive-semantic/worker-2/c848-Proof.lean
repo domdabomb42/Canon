@@ -1,0 +1,8 @@
+import CanonLaw.Stage4.SacramentalFoundations
+
+#print axioms CanonLaw.Stage4.SacramentalFoundations.SacramentalOfferingByCanon848
+#print axioms CanonLaw.Stage4.SacramentalFoundations.SacramentalOfferingByCanon848.requestedInThisCase
+#print axioms CanonLaw.Stage4.SacramentalFoundations.SacramentalOfferingRule
+#print axioms CanonLaw.Stage4.SacramentalFoundations.canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid
+#print axioms CanonLaw.Stage4.SacramentalFoundations.canon848_actual_offering_requests_must_be_defined_by_competent_authority
+#print axioms CanonLaw.Stage4.SacramentalFoundations.canon848_unauthorized_request_blocks_offering_rule

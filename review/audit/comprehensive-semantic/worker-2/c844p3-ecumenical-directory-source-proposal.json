@@ -1,0 +1,69 @@
+{
+  "source_type": "Supplementary authoritative 1993 Directory n125, no replacement of statutory clause",
+  "authority_context": "AAS 85 (1993) pp1039-1119, approved/ordered published 25 March 1993, see c844p1 proposal approval slice",
+  "source_pdf": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+    "path": "c844-ecumenical-directory-aas85-1993.pdf",
+    "sha256": "227938c34c682b749029789a6db19ec1dbc9f16ee71ef1b6cbbde9fc447ff269",
+    "spans": [
+      {
+        "label": "n125 Eastern administration and discipline/proselytism duties",
+        "pdf_page_index": 1086,
+        "printed_page": 1087,
+        "coordinate": "pymupdf.get_text(sort=True) raw unicode offsets",
+        "page_sha256": "1197629a1c8dda59d1936287b89e014c933221d8096ba6f93431ebc56af055f0",
+        "start": 2398,
+        "end": 2908,
+        "slice_sha256": "3cba70483678bd7b820586dc0f3c6f8742ea9bde1698d26df53b59b0c4fb762a",
+        "text": "125. Les ministres catholiques peuvent licitement administrer les sacre­\nments de pénitence, d'Eucharistie et d'onction des malades aux membres\ndes Églises orientales qui le demandent de leur propre initiative et qui ont\nles dispositions requises. Dans ces cas aussi,  il faut prêter attention à la\ndiscipline des Églises  orientales pour leurs propres  fidèles  et  éviter tout\n\n\n                                                                                             1 2 9prosélytisme même en apparence."
+      }
+    ]
+  },
+  "official_english": {
+    "url": "https://www.christianunity.va/content/unitacristiani/en/documenti/testo-in-inglese.html",
+    "path": "c844-ecumenical-directory-1993-en.html",
+    "sha256": "14cbe7e433020ec345e325a0096e24c3457747ad950c4550b1483cb701ba5364",
+    "spans": [
+      {
+        "paragraph_index": 338,
+        "coordinate": "BeautifulSoup html.parser select p/get_text space strip then collapse whitespace",
+        "start": 0,
+        "end": 229,
+        "slice_sha256": "67be45a20812f5afa40229837d060d795ca0ac48866daa67540800cd7e0f02c3",
+        "text": "125. Catholic ministers may lawfully administer the sacraments of penance, Eucharist and the anointing of the sick to members of the Eastern Churches, who ask for these sacraments of their own free will and are properly disposed."
+      },
+      {
+        "paragraph_index": 339,
+        "coordinate": "BeautifulSoup html.parser select p/get_text space strip then collapse whitespace",
+        "start": 0,
+        "end": 187,
+        "slice_sha256": "a34874836f40c9f8d703a656228396cc38133d57d139a71d99378dddf2aa6348",
+        "text": "In these particular cases also, due consideration should be given to the discipline of the Eastern Churches for their own faithful and any suggestion of proselytism should be avoided. 129"
+      }
+    ]
+  },
+  "visual_review": {
+    "path": "c844-directory-aas85-p1087.png",
+    "sha256": "62e2df2951cbeb3c564095b9af91b9e0a306a13928631edb157097139c9009ce",
+    "finding": "Rendered page p1087 n125 says due regard to Eastern usages of own faithful and avoid even appearance of proselytism; printed footnote 129 after proselytisme; OCR sorted footnote displaced. English corroborates."
+  },
+  "statutory_original_aas": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "page_index": 184,
+    "printed_page": 154,
+    "normalization": "normalize_fragment(pymupdf.get_text())",
+    "page_sha256": "ab43e9ac91394086f952cf470a61612001e073d60bd1a618e4232974b1c82a43",
+    "start": 1569,
+    "end": 1980,
+    "clause_sha256": "2044f38f4721f413062d8a942ff2633e6b2ba651aa2b5efdcbac2bc46326ec7e",
+    "latin_text": "Ministri catholici licite sacramenta paenitentiae, Eucharistiae et unctionis infirmorum administrant membris Ecclesiarum orientalium quae plenam cum Ecclesia catholica communionem non habent, si sponte id petant et rite sint disposita; quod etiam valet quoad membra aliarum Ecclesiarum, quae iudicio Sedis Apostolicae, ad sacramenta quod attinet, in pari condicione ac praedictae Ecclesiae orientales versantur."
+  },
+  "scope": "Directory n125 adds reviewed duty of due consideration of discipline of Eastern Church for its own faithful and avoidance of any appearance of proselytism in the qualified Eastern administration case. No unconditional extension of n125 to juridically equivalent other Churches. Separate c844p3 statutory permission; actual lawful administration and individual application still reviewed. No replacement identity or current law certification.",
+  "supplementary_declarations": [
+    "EcumenicalDirectory1993AdministrationCase",
+    "EasternAdministrationDisciplineByEcumenicalDirectory1993n125",
+    "directory1993n125_eastern_administration_requires_discipline_and_avoids_proselytism"
+  ],
+  "verification": "Exact locked PDF/raw source and official English spans verified; rendered AAS p1087 visually collated; source proposal pending central independent registration."
+}

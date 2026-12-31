@@ -46,10 +46,41 @@ def verify_composite_aas_witness(witness: dict, latin: str, pdf_path: Path) -> b
                     or page_text[start:end] != item.get("text")
                     or digest(page_text[start:end]) != item.get("clause_text_sha256")):
                 return False
-    old, new = witness.get("replacement_from"), witness.get("replacement_to")
-    if not isinstance(old, str) or not old or not isinstance(new, str) or not new:
+    replacements = witness.get("replacements")
+    if replacements is None:
+        replacements = [{
+            "replacement_from": witness.get("replacement_from"),
+            "replacement_to": witness.get("replacement_to"),
+        }]
+    elif "replacement_from" in witness or "replacement_to" in witness:
         return False
-    if original["text"].count(old) != 1 or " ".join(new.split()) not in " ".join(erratum["text"].split()):
+    if not isinstance(replacements, list) or not replacements:
         return False
-    composed = re.sub(r" +(?=[;:,])", "", original["text"].replace(old, new, 1))
+
+    # A published ellipsis can identify several disjoint replacement fragments.
+    # Match each exact fragment in order after only line-wrap/space normalization,
+    # retaining and hashing the unmodified original and erratum slices above.
+    original_text = original["text"]
+    normalized_erratum = normalize_fragment(erratum["text"])
+    original_cursor = 0
+    erratum_cursor = 0
+    composed_parts = []
+    for replacement in replacements:
+        if not isinstance(replacement, dict):
+            return False
+        old = replacement.get("replacement_from")
+        new = replacement.get("replacement_to")
+        if not isinstance(old, str) or not old or not isinstance(new, str) or not new:
+            return False
+        if original_text.count(old) != 1:
+            return False
+        old_start = original_text.find(old, original_cursor)
+        new_start = normalized_erratum.find(new, erratum_cursor)
+        if old_start < 0 or new_start < 0:
+            return False
+        composed_parts.extend((original_text[original_cursor:old_start], new))
+        original_cursor = old_start + len(old)
+        erratum_cursor = new_start + len(new)
+    composed_parts.append(original_text[original_cursor:])
+    composed = re.sub(r" +(?=[;:,])", "", "".join(composed_parts))
     return composed == latin

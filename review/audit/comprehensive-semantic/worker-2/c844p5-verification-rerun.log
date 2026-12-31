@@ -1,0 +1,19 @@
+Retest with explicit dependent field types on fixture updates
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c844p5-Proof.lean
+'CanonLaw.Stage4.SacramentalFoundations.GeneralSacramentalNormByCanon844p5' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.GeneralSacramentalNormByCanon844p5.issuedWithinScope' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.GeneralSacramentalNormByCanon844p5.priorConsultationWithInterestedAuthority' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.NonCatholicConsultationByCanon844p5' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.canon844p5_actual_general_norm_requires_each_interested_authority_consulted_prior' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon844p5_general_norms_without_non_catholic_consultation_fail' does not depend on any axioms
+
+exit=0

@@ -1,7 +1,7 @@
 {
   "worker": 2,
-  "completed": 400,
-  "next_id": "CIC:838:p1@archive-853b93dd0ad7",
+  "completed": 450,
+  "next_id": "CIC:865:p1@archive-853b93dd0ad7",
   "assigned": 796,
   "verified_batches": [
     {
@@ -103,7 +103,17 @@
       "provisional_book4_alternate_tests_passed": 3
     }
   ],
-  "updated_at": "2026-12-21T01:55:11.629582+00:00",
+  "updated_at": "2026-12-31T14:38:29.353122+00:00",
   "pending_compile": 0,
-  "assignment_generation": "six-worker-v2-20261220"
+  "assignment_generation": "six-worker-v2-20261220",
+  "batch_submission_pending_central_review": {
+    "batch": 9,
+    "count": 50,
+    "start_ordinal": 401,
+    "end_ordinal": 450,
+    "start_id": "CIC:838:p1@archive-853b93dd0ad7",
+    "end_id": "CIC:864:main@archive-853b93dd0ad7",
+    "individual_verification_passed": 50,
+    "report": "batch-009-report.md"
+  }
 }

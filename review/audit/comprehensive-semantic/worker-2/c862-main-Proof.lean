@@ -1,0 +1,7 @@
+import CanonLaw.Stage4.BookIVSubstantive
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.TerritorialBaptismCaseByCanon862
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.TerritorialBaptismCaseByCanon862.actualAdministration
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.TerritorialBaptismCaseByCanon862.dueTerritorialLicense
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.TerritorialFacultyByCanon862
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.canon862_other_territory_requires_license_outside_necessity
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon862_missing_territorial_license_blocks_other_territory

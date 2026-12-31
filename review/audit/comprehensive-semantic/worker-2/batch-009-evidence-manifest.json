@@ -1,0 +1,1048 @@
+{
+  "worker": 2,
+  "batch": 9,
+  "generation": "six-worker-v2-20261220",
+  "primary_ordinals": [
+    401,
+    450
+  ],
+  "count": 50,
+  "checkpoint": 450,
+  "first_stable_id": "CIC:838:p1@archive-853b93dd0ad7",
+  "last_stable_id": "CIC:864:main@archive-853b93dd0ad7",
+  "next_stable_id_unclaimed": "CIC:865:p1@archive-853b93dd0ad7",
+  "parent_worker_commit": "ffec64d71ba5c037f3251c077d2e34fba7c6c61a",
+  "inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6",
+  "assignment_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "verification": {
+    "individual_receipts_passed": 50,
+    "worker_final_item_modules_exit_code": 0,
+    "worker_final_cumulative_regression_exit_code": 0,
+    "worker_final_cumulative_examples": 2072,
+    "worker_final_supervised_item_probe_count": 8,
+    "worker_final_item_probe_exit_code": 0,
+    "worker_final_item_axiom_dependencies": [],
+    "exact_mapped_sources": 50,
+    "mapped_declaration_links": 273,
+    "private_alternate_source_rows_verified": 6,
+    "separate_proposed_composite_verified": "WEB-839-P1",
+    "lexical_guard": {
+      "module_paths": [
+        "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+        "CanonLaw/Stage4/BookIVSubstantive.lean",
+        "CanonLaw/Stage4/SacramentalFoundations.lean"
+      ],
+      "declaration_location_occurrences_verified": 273,
+      "distinct_declaration_locations_verified": 266,
+      "modules_parsed_declarations": 1186,
+      "missing": [],
+      "forbidden_tokens": [],
+      "audit_parser_revision": "8045c0d",
+      "audit_parser_sha256": "5189e495dc18a22dee7ee6f3904acb5f7bdd668f78a4d237edf73f9acc226d9a"
+    },
+    "source_pytest": {
+      "command": "python -m pytest -q tests/test_worker2_book4_aas_alternate.py tests/test_worker2_multi_fragment_aas_erratum.py tests/test_worker2_joined_aas_witness.py",
+      "passed": 17,
+      "log": "batch-009-source-tests.log"
+    },
+    "full_lake_build": "reserved_pending_central",
+    "combined_batch_proof_audit": "reserved_pending_central",
+    "downstream_rebuild": "pending_central",
+    "independent_review": "pending_central"
+  },
+  "grades": {
+    "initial": {
+      "MAJOR": 38,
+      "CRITICAL": 10,
+      "PASS": 1,
+      "MINOR": 1
+    },
+    "final": {
+      "PASS": 49,
+      "UNRESOLVED": 1
+    },
+    "corrected_receipts": 49,
+    "distinct_repair_ids": 46
+  },
+  "production_and_test_paths": [
+    "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+    "CanonLaw/Stage4/BookIVSubstantive.lean",
+    "CanonLaw/Stage4/SacramentalFoundations.lean",
+    "tests/fixtures/stage4_source_omission_cases.lean",
+    "tests/test_worker2_book4_aas_alternate.py",
+    "tests/test_worker2_joined_aas_witness.py",
+    "tests/test_worker2_multi_fragment_aas_erratum.py",
+    "tools/aas_erratum_witness.py",
+    "tools/aas_joined_witness.py",
+    "tools/stage4_book4_coverage.py"
+  ],
+  "worker_proof_probe_paths": [
+    "review/audit/comprehensive-semantic/worker-2/c844p3-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c844p4-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c844p5-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c845p1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c845p2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c846p1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c846p2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c847p1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c847p2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c848-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c849-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c850-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c851-i1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c851-i2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c851-main-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c852-p1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c852-p2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c853-main-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c854-main-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c855-main-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c856-main-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c857-p1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c857-p2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c858-p1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c858-p2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c859-main-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c860-p1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c860-p2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c861-p1-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c861-p2-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c862-main-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c863-main-Proof.lean",
+    "review/audit/comprehensive-semantic/worker-2/c864-main-Proof.lean"
+  ],
+  "evidence_log_paths": [
+    "review/audit/comprehensive-semantic/worker-2/batch-009-source-tests.log",
+    "review/audit/comprehensive-semantic/worker-2/c844p3-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c844p3-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c844p4-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c844p4-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c844p5-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c844p5-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c845p1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c845p2-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c845p2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c846p1-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c846p1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c846p2-supplemental-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c846p2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c847p1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c847p2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c848-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c849-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c850-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c851-i1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c851-i2-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c851-i2-verification-rerun2.log",
+    "review/audit/comprehensive-semantic/worker-2/c851-i2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c851-main-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c852-p1-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c852-p1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c852-p2-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c852-p2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c853-main-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c853-main-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c854-main-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c855-main-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c856-main-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c857-p1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c857-p2-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c857-p2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c858-p1-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c858-p1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c858-p2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c859-main-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c859-main-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c860-p1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c860-p2-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c860-p2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c861-p1-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c861-p1-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c861-p2-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c861-p2-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c862-main-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c862-main-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c863-main-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c863-main-verification.log",
+    "review/audit/comprehensive-semantic/worker-2/c864-main-verification-rerun.log",
+    "review/audit/comprehensive-semantic/worker-2/c864-main-verification.log"
+  ],
+  "artifact_entries": [
+    {
+      "path": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "sha256": "ee41a23de7d2a89e2b1d26c9cb3243ad5f5f2b9f0afdc0aeb9948fb74ce09248",
+      "bytes": 97584
+    },
+    {
+      "path": "CanonLaw/Stage4/BookIVSubstantive.lean",
+      "sha256": "2bba3c231bfcba507f554a92d41f07d7b0ac435a408ed87e974f66a3037feaf7",
+      "bytes": 226700
+    },
+    {
+      "path": "CanonLaw/Stage4/SacramentalFoundations.lean",
+      "sha256": "453c0d33ff6f7f6846c0313c3d4e17160af25ca44576351749b79e7eaf84fb94",
+      "bytes": 74000
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/.gitattributes",
+      "sha256": "be279ad453d43e1c0a5ab84157fce581dc9643dd620b395b41d2511f4706e94c",
+      "bytes": 446
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/Regression.lean",
+      "sha256": "bfbc30b39311abdff649d04b118904d98803ba3cd126db96e2fc0e65d5278eed",
+      "bytes": 732101
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/assessments.jsonl",
+      "sha256": "b06b3d92977d1fa68248fe3bd587eeab872d4c6746e3ca9d37848145b2431318",
+      "bytes": 1829962
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/batch-009-category-source-tracker.json",
+      "sha256": "25be245b705af3c8051f0e01f812302c0182eef6c06a0aa1b6d114d4f954bbf3",
+      "bytes": 10348
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/batch-009-report.md",
+      "sha256": "a556feaab8f4691792199abe5f08f1e9210bc7fa3a8dbe3081718b25b029b9c5",
+      "bytes": 5049
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/batch-009-source-link-check.json",
+      "sha256": "ff989c8fe5467b121fab33e6fabc24064b80ffeceb0355451583c27fd150c417",
+      "bytes": 62779
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/batch-009-source-tests.log",
+      "sha256": "b795d2fab750e2e65a1ad2c78cd2973d920ebb777ba7c0b80ea4f4ad4ac8c319",
+      "bytes": 102
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c825-c835-c839-official-errata-proposals.json",
+      "sha256": "94e565763e23f6fd180e07a374a11e432b1d14038e388b1e9d607272907331ac",
+      "bytes": 10962
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c835-c839-errata-aas-index353.png",
+      "sha256": "c606c6b0b47adc353124edfb09ea0532a0c2279b95a3e77e14537c5742c67e5e",
+      "bytes": 117161
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838-aas-page153.png",
+      "sha256": "d9807f63b07b0608b74c6ea1f5806dc5a23f37aa0e766dc5ffe34e4c9f27d535",
+      "bytes": 177658
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838-decree-2021-aas-page1184.png",
+      "sha256": "d3a9d0ca78ed1cadca3b7e65ad29c771cf171c8f6089789fef3715b820a662bc",
+      "bytes": 190540
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838-decree-2021-aas-page1191.png",
+      "sha256": "9c378f81eda2b00f8310fecc087b1fc5e5832c995d8a40c66cbe959a8b0f1f68",
+      "bytes": 167052
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838-decree-2021-aas-page1192.png",
+      "sha256": "06ea373712b01fb63be64e07181e1f62b2a6fc4cd2499a911091e0bde50085e8",
+      "bytes": 153062
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838-decree-2021-aas-page1206.png",
+      "sha256": "afb76aa4144642b849a6b9d99f88d3dba370c1397a203283f778ee3f86257dd5",
+      "bytes": 55549
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838-executory-decree-2021-aas113-nov.pdf",
+      "sha256": "2e08abfc0a2556bf62a17b4073d9f29f8d455a4b36c3059b129c23910cc86853",
+      "bytes": 963630
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838p1-aas-print-variant.json",
+      "sha256": "09044a0d808d8a69d42389c57a62cdc18b4d6847f7efcfa9886bb0f51dc8c8ef",
+      "bytes": 950
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838p2-executory-decree-2021-proposal.json",
+      "sha256": "df522d4af04fc86d251b636b04da4ec110ab6da9292b0c669bb825d2c478df0c",
+      "bytes": 3979
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838p2-original-1983-scope-gap.json",
+      "sha256": "27304a396ae6d0d2b4664470758aac323c524711c201293988630b8a0a4c207c",
+      "bytes": 1430
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838p3-executory-decree-2021-proposal.json",
+      "sha256": "f623f38f769daf8fa9957c9b4b1a2b0fee3c938164b9dc780943047818287fa2",
+      "bytes": 5391
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c838p3-original-1983-scope-gap.json",
+      "sha256": "49457e0c5964f01a9b4ed421fca5b1112efccdd246898b2221eed31345bd5810",
+      "bytes": 1400
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c839p1-source-correction-proposal.json",
+      "sha256": "bebaf1aeba8573f1bf6e1b05fd80d6204075557255582c6375a5f2d0b3101b57",
+      "bytes": 3931
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-directory-aas85-p1078.png",
+      "sha256": "2e187976233a87678365a719dae5eb7911d5d782bcacbdee1b0d24cc300a40da",
+      "bytes": 152801
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-directory-aas85-p1079.png",
+      "sha256": "294c895a36448d88de7e7e4619920ac2a0db1c84d293ef9314bb9c0630c67641",
+      "bytes": 176238
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-directory-aas85-p1087.png",
+      "sha256": "62e2df2951cbeb3c564095b9af91b9e0a306a13928631edb157097139c9009ce",
+      "bytes": 168102
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-directory-aas85-p1088.png",
+      "sha256": "3f51145f41ae534c64253cefcbe0453d0eb0679e7e7b452c137d5f188968dd9c",
+      "bytes": 157691
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-directory-aas85-p1089.png",
+      "sha256": "699f81a0910e36a626d9f8efb8a622805be04bb2bb4d1d8589093e55e1ef6e13",
+      "bytes": 177348
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-directory-aas85-p1096.png",
+      "sha256": "57748fdda52160d2e6cdd90cb1d9cd9f014e038feeeadd83755c827def01a8a4",
+      "bytes": 161750
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-directory-aas85-p1119.png",
+      "sha256": "7c0e96e0e486758a0ae25fbb4d9bd2cf65c9701972786b29970eec449184419b",
+      "bytes": 66723
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-ecumenical-directory-1993-en.html",
+      "sha256": "14cbe7e433020ec345e325a0096e24c3457747ad950c4550b1483cb701ba5364",
+      "bytes": 264155
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-ecumenical-directory-aas85-1993.pdf",
+      "sha256": "227938c34c682b749029789a6db19ec1dbc9f16ee71ef1b6cbbde9fc447ff269",
+      "bytes": 7145416
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-statutory-aas-p154.png",
+      "sha256": "9b1a94933938aaa5f2de05eb9d9be1bbdc94175738e7c33dfc39eca97ca3db10",
+      "bytes": 221151
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844-statutory-aas-p155.png",
+      "sha256": "e9c1ce0829530b514e7b3644752ab4a09ab687b4833f8f924296b8c173b6340f",
+      "bytes": 169390
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p1-ecumenical-directory-source-proposal.json",
+      "sha256": "9e41fee59fa7597037a5e598bd4061fba29ad8a288e9a57b98f97dff0b9c44f8",
+      "bytes": 28905
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p2-ecumenical-directory-source-proposal.json",
+      "sha256": "035227ea6c7c4e750a0e029b31d412a3762c7f427e606ef5f01418cbcfcf54ee",
+      "bytes": 7286
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p3-Proof.lean",
+      "sha256": "4a0f23fcf7acfbc3b6e6cde1481882be328382d769817b54bd4ff6a055596632",
+      "bytes": 904
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p3-ecumenical-directory-source-proposal.json",
+      "sha256": "314d9c973a17b42bcd2f382cd37f7a4bd81d65a9bf509c87761520ddbfc5cba0",
+      "bytes": 5043
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p3-verification-rerun.log",
+      "sha256": "439ede0498161973349ffb157e0d41f334715098e228be59203e721138940b0d",
+      "bytes": 3168
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p3-verification.log",
+      "sha256": "306f74d759b10f3827dc8d7b93a4c501b8f9120809ce3756bb0a40a39b55a5fe",
+      "bytes": 7439
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p4-Proof.lean",
+      "sha256": "3864ea1cbb746ac6f4f92e6195749c8fa54fefd2e3333aaf178222ac7dd5870b",
+      "bytes": 1012
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p4-ecumenical-directory-source-proposal.json",
+      "sha256": "8a641f74afba46b9cb76f662dea5c10ed5b81724a5554feef90ca2a9f20e4905",
+      "bytes": 6762
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p4-source-correction-proposal.json",
+      "sha256": "06e60fb9623d7f953ed64ad5a732521c83a46b4e8e0dc79437591249b6275fe9",
+      "bytes": 2852
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p4-verification-rerun.log",
+      "sha256": "73e98c155547909599e6948b7a8fdbb471732472e9cbe9c5276e4b9edbc2e204",
+      "bytes": 1359
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p4-verification.log",
+      "sha256": "5b0b5ba810f770234bbe5c5ee09927886a8a5e4aec529f9c5afd2ac6648cc12e",
+      "bytes": 4258
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p5-Proof.lean",
+      "sha256": "ee080f5135bb5f0c8252bed5a5ffb33e39f126e8008a82984107f6e25b928108",
+      "bytes": 701
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p5-source-correction-proposal.json",
+      "sha256": "c77bd5e832e480ac6a8fc9ac259ed1af45e3d136ae1ac5dde6abc175d0000636",
+      "bytes": 3599
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p5-verification-rerun.log",
+      "sha256": "fe807ebacfc8970b1dc2384d965c4d7ddb422643bce45f1779532ad3179e4576",
+      "bytes": 1295
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c844p5-verification.log",
+      "sha256": "2c79b1b594620d9a9f088304625cfda306cf61415112a6bccbc45f420517261e",
+      "bytes": 13545
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c845p1-Proof.lean",
+      "sha256": "d590ce06a037dc86e2b35a0a6e0128c75799d140ac26621cc141bddf6cefd42f",
+      "bytes": 942
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c845p1-verification.log",
+      "sha256": "d83b30be12bd1762cd058962c1b107bdea2b5af6976ed97eb4cd2f2da21bb438",
+      "bytes": 5127
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c845p2-Proof.lean",
+      "sha256": "04832d408b9cd4ed3758d04f3df4444c01eab806c64d7f3358e16103f56dc6d8",
+      "bytes": 790
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c845p2-verification-rerun.log",
+      "sha256": "78c87d27af31c83dbd7289aa1524b0dc8935177a37efc98842aa620df487b668",
+      "bytes": 1380
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c845p2-verification.log",
+      "sha256": "af9ec7f9d95a670a427b4eeb0d8f98c76caf749b4f9b8f0167dfba33f6480ede",
+      "bytes": 5152
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-biritualism-2024-official-it-p1.png",
+      "sha256": "4425f6437a4ea5b0f4581c958c3da6ba1259c75d24f393c98194245ee9fc2d09",
+      "bytes": 150444
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-biritualism-2024-official-it-p2.png",
+      "sha256": "c92e03b83c3eb859c7a86a66a5af75de4fbeefa67478599c6ff7d970e3635a2f",
+      "bytes": 143693
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-biritualism-2024-official-it.pdf",
+      "sha256": "4be8259abb316e95f47a294bd3b8ddac01646216114d20befb631a7fbfae671a",
+      "bytes": 155113
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-biritualism-2024-signed-en-p1.png",
+      "sha256": "36634f895079504438ee0cf3984cd3f08d31a4e373840fa85cf24640a08446fc",
+      "bytes": 227919
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-biritualism-2024-signed-en-p2.png",
+      "sha256": "d0a141cbe9b9ef748b210d3f600eaed1d7c0025552f9191a9bd51419a6792fbb",
+      "bytes": 322770
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-biritualism-2024-signed-en-p3.png",
+      "sha256": "01ce73a7b26171b56efb5bbb124d1bd51747c32ab740397b03e0b46714ccdf3a",
+      "bytes": 278227
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-biritualism-2024-signed-en.pdf",
+      "sha256": "6d37f3201823d7cf6dfcf633597f22d82add91bdc038ee47320b55d54338a29a",
+      "bytes": 1006966
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-cceo-1990-la-part1.html",
+      "sha256": "b4e7e5b8e6d704de80446f14088f0b72af34dcefb6d593a6b099eacd416e1c70",
+      "bytes": 279457
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846-cceo-1990-la.html",
+      "sha256": "688d8c8966eb16f342b942433ec4d4e7ef48523764945b49bc7b9fa31aa84c7e",
+      "bytes": 348275
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846p1-Proof.lean",
+      "sha256": "76f6e9a527ff9f05269d2b18e79c4f6e24c849f29f219ff3821f4e1dceb1e294",
+      "bytes": 742
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846p1-verification-rerun.log",
+      "sha256": "85ce6cf7afb4fe319211a1c3f3fbd446e34cb07b825412e364d7ba2a1add0bd9",
+      "bytes": 1344
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846p1-verification.log",
+      "sha256": "0ee3e9615415bd5c78ebeec74767bc8f60f7ec535910f9d1e3a42164941b36fb",
+      "bytes": 4864
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846p2-Proof.lean",
+      "sha256": "1325ac0cfec19bd5ec88f8581e1a71149f0866e69070bede88e328c9c7cf0d5e",
+      "bytes": 997
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846p2-biritualism-source-proposal.json",
+      "sha256": "49ae44e5b5ebde978054218a98b36c2d76557e739290a03f3100813666477474",
+      "bytes": 19104
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846p2-supplemental-verification.log",
+      "sha256": "ae26f47992eb686bb710fae45f7a56a0b0b43371fca0e8de87df265bb2063067",
+      "bytes": 5207
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c846p2-verification.log",
+      "sha256": "c1c7f6be2d06473039bd40a8ad678d7f577da1038a09aa8ebe549efc61e754ef",
+      "bytes": 4693
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c847p1-Proof.lean",
+      "sha256": "106842d983043a9e6e4fe2da32c8464f358ec6f6853bb4a0d3a00f83d833221c",
+      "bytes": 1079
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c847p1-source-correction-proposal.json",
+      "sha256": "ae088506e09b850412a1269f6a64ecd1fc9eb8f5c621c54c13124169eaf1e07a",
+      "bytes": 2460
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c847p1-verification.log",
+      "sha256": "59eb795235be519b7c91ca0eb270723f253ef79a9dec706ffbd917acf4881271",
+      "bytes": 5358
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c847p2-Proof.lean",
+      "sha256": "20e1044489e1c512db75369df8896a8cf8ee102b32d46f4bd9dfcefb78f65461",
+      "bytes": 550
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c847p2-verification.log",
+      "sha256": "42d10e839a1a65baacad70a85d927222665638619f2383e13b84d3309d25c4a6",
+      "bytes": 4734
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c848-Proof.lean",
+      "sha256": "27e3c5a207dc12836c2b488381bccbc0a2fad2d154495247bcd317465b847140",
+      "bytes": 653
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c848-verification.log",
+      "sha256": "daad3dae8d3ae912e8b1465c5f2584bd029f3129c9c64873741e5735fe0a408f",
+      "bytes": 4780
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-Proof.lean",
+      "sha256": "920e3ffebb9101aa4bd732adc03c5d3e74d19bf4106e2308c345b0e2479c67a4",
+      "bytes": 1371
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-ccc1128-en.html",
+      "sha256": "0ba64edbee09d2cf16cde48218927e5aae41c871e739ae8e84cd9f644b03d0b9",
+      "bytes": 108393
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-ccc1272-en.html",
+      "sha256": "2c9af6ac5ecfa4c5ea0366c47973420d47cfd39989ed7e2542c961d66a1335c7",
+      "bytes": 112751
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-cdf-response-2008-aas-p200.png",
+      "sha256": "1c6a7596010af3ba00107873335bbedc6d7dbbecd5463453133b4c8796117cce",
+      "bytes": 88732
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-cdf-response-2008-aas.pdf",
+      "sha256": "a6616fea65bd3fe8a5e37d95f6bf29656f263a39ecc299c4e25d7353c428a550",
+      "bytes": 897795
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-cdf-response-2008-en.html",
+      "sha256": "6933820c14967093b2a9a3813a051c8eb66d93002674ae7cf2d770041938614d",
+      "bytes": 4380
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-cdf-response-2020-en.html",
+      "sha256": "e0cd299be7c9e862825144347d76f6b26c23d377b0772d6a068f295c37c3b2af",
+      "bytes": 21235
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-cdf-response-2020-it.html",
+      "sha256": "3fdf38f38eca6b671936a98883819c03bf496eac30580d3af59db134a9bbbbec",
+      "bytes": 20733
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-cdf-response-2020-press-p1.png",
+      "sha256": "11fef90ea1497b7372a82840f57e59c256bee90149fd1f2bb1f3f474debcb7ef",
+      "bytes": 109829
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-cdf-response-2020-press-p8.png",
+      "sha256": "78fac3a85ad4599efbbef567cee59b3dd3044fa0be70b7961a0fed18dea57b03",
+      "bytes": 146299
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-cdf-response-2020-press.pdf",
+      "sha256": "71158e60790a1d614c5e401a7fb1183ecb93068abfe91f8215430dd65c340367",
+      "bytes": 251905
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-gestis-verbisque-2024-en.html",
+      "sha256": "7208843e15158355e832296fcbc1afe69e32522033555d5c9ac9fb4007d9a22e",
+      "bytes": 68414
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-gestis-verbisque-2024-it.html",
+      "sha256": "2c8ed8b49089334fb009b0a749f1bbd4fd2c46348036c3af2cd88fd3cedbe9f9",
+      "bytes": 68830
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-supplementary-authority-source-proposal.json",
+      "sha256": "96707ca38c65813995d049b8193362d86ea49029d63357116f7dffd4b4af6da3",
+      "bytes": 29615
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c849-verification.log",
+      "sha256": "691696c9ea5ec96ac1dc41325f2a6e005a8abf6ee663960e29d2da25ca944cb0",
+      "bytes": 5704
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c850-Proof.lean",
+      "sha256": "17c429d8333c5a8b6c783dd7aaada367a04fdad52b04e10fab311bb3cf5457a4",
+      "bytes": 774
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c850-source-correction-proposal.json",
+      "sha256": "5721964e55e244a40a8d204a4493ad60e20a58abc0fabf488b59fa636577b756",
+      "bytes": 2266
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c850-verification.log",
+      "sha256": "a1a56b6280b48cbc189b835cc79a9f7b7ee0d202e72e624ae2ff2e108664e509",
+      "bytes": 4924
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c851-i1-Proof.lean",
+      "sha256": "40144be7fd5c41219edcc3bf4133ccc2a495dd8d0b628be08de412369bbe592f",
+      "bytes": 702
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c851-i1-verification.log",
+      "sha256": "e12322bbbfacddf1950366c9a2b253ec23c2b562461ad8d42d1438a030dc00f5",
+      "bytes": 4836
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c851-i2-Proof.lean",
+      "sha256": "e7e8c8e182d7877823373be87ee3741b1f89d830e63693b050a559a3f01ff3c4",
+      "bytes": 911
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c851-i2-verification-rerun.log",
+      "sha256": "19192e8d608325647b69010ebb7e1414c00d363df92abd07d4735001093bfd14",
+      "bytes": 4892
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c851-i2-verification-rerun2.log",
+      "sha256": "3ecb9ac28e1f06b30904d1b1e1e5df6eeb2ae130d8dd710a56cb7365ce1e6989",
+      "bytes": 2408
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c851-i2-verification.log",
+      "sha256": "78e84e4f7f2c8b199024d70423b709d79a56fd368b2ea62e27c7dda8bc61624b",
+      "bytes": 127721
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c851-main-Proof.lean",
+      "sha256": "3f53fc096721669a4f70252b6701bca0b7b1ee389c6007e62891488ef02776a9",
+      "bytes": 432
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c851-main-verification.log",
+      "sha256": "e754b52b06ae61f5e5198c05444c284b05c9f4a61d6779c282bc224fa7104b33",
+      "bytes": 4530
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c852-p1-Proof.lean",
+      "sha256": "6211e7b69e996e39352d8d97b7f8be231739636409b72ddf61efb8e48a9a4837",
+      "bytes": 430
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c852-p1-verification-rerun.log",
+      "sha256": "f1630cbe86a9c9ef08e86ce61683dc79eb494a79216400dc5fbc8efa8620aa41",
+      "bytes": 5531
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c852-p1-verification.log",
+      "sha256": "17b8a1cf9f2dbc085358a283366bec9c0426fed5098a51f544a57ea4b2a950e8",
+      "bytes": 465
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c852-p2-Proof.lean",
+      "sha256": "8f4e80e7ad3567f81dabfb04de46038e1e755fe04be10da978f46d9a078a17ae",
+      "bytes": 362
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c852-p2-verification-rerun.log",
+      "sha256": "647f2efa88c77f7ba2d23d5ede70bd012a875dc84b4fd536585a26fa5423b318",
+      "bytes": 1711
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c852-p2-verification.log",
+      "sha256": "8e2f2c1308fb26f354f2f4a607a80ca8dcbd5b55fdac856df0810243983cf25a",
+      "bytes": 1364
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c853-main-Proof.lean",
+      "sha256": "da8ed7116613be478bc880a10e13c74a95ecd8558526823bd7365a26fb4e7496",
+      "bytes": 645
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c853-main-verification-rerun.log",
+      "sha256": "ba3a8515b99de1eb556d6f163173defc5ece63732a980348538c1ea4909bfd23",
+      "bytes": 2053
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c853-main-verification.log",
+      "sha256": "abf6efc085e0e023134a3fd40097a48ac7e7338d230dd12f3ae21f976634fe27",
+      "bytes": 4957
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c854-main-Proof.lean",
+      "sha256": "86c5c357270cd64222302f827bd9ee9f08dac32a119f97068141cbbb977a7284",
+      "bytes": 743
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c854-main-verification.log",
+      "sha256": "3d954baefe2a702d1617ff63fab13e994757a8884311bd01e1bb28b9238b461a",
+      "bytes": 5772
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c855-main-Proof.lean",
+      "sha256": "974d0beb8b7ecb74391d75bcad92002c6807dbc526068bd962e81775aa710201",
+      "bytes": 813
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c855-main-verification.log",
+      "sha256": "8c55a9bae40ff87815c64bc9b234f92721371a724006206d12767384740d17c9",
+      "bytes": 5863
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c856-main-Proof.lean",
+      "sha256": "0a8eda25c672ff78b5deab427694ee00d276107d3c542961bf51cd93942790c4",
+      "bytes": 616
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c856-main-verification.log",
+      "sha256": "753dfe462cdbacedf194e4b11049a4299faffc07ee64c21550e142e44aae313f",
+      "bytes": 5628
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c857-p1-Proof.lean",
+      "sha256": "9a96671835ade877eba4d243d7164d79b46dc002c8194249ef8c222239906eeb",
+      "bytes": 558
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c857-p1-verification.log",
+      "sha256": "c9608d95c55c165d65d2f431f901157cd1d4ed7bfca17d01bef3c0f3686b7a12",
+      "bytes": 5549
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c857-p2-Proof.lean",
+      "sha256": "1be4b4f460bee136d53e9597d3e994e45849252a5427b0e1c7ac90815e7f732e",
+      "bytes": 835
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c857-p2-verification-rerun.log",
+      "sha256": "74ecd04779f704922c707de1b16de046cfe1ec5e24ab4b25c2c2886334e2cb18",
+      "bytes": 2279
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c857-p2-verification.log",
+      "sha256": "351e2e92e20bf854869d3b8d4032c39f690a39aa1eb22b5b1832982ae5044087",
+      "bytes": 5313
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c858-p1-Proof.lean",
+      "sha256": "a417430020a5d5725a451399932a512bd4c694ca5e7bcfeca422881e2e65e08c",
+      "bytes": 619
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c858-p1-verification-rerun.log",
+      "sha256": "b0986e65f2b5b6d335d9b3c0eaa2d2a585946740b80a92eff90180b6696c3811",
+      "bytes": 2025
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c858-p1-verification.log",
+      "sha256": "81cb508fb6f957474759cf066fa787c5a51672e98a188c54892951f02f3085c9",
+      "bytes": 13645
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c858-p2-Proof.lean",
+      "sha256": "ef1868484f103845613c3a26c02b7d33fca680d86d72ee02265f84360645479a",
+      "bytes": 874
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c858-p2-verification.log",
+      "sha256": "49943cc38a286d4d6440fc867de9c970241dbded19d421a238b91e9bb7bdcd60",
+      "bytes": 5922
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c859-main-Proof.lean",
+      "sha256": "e4dad03b599190ea2a0b4dc9361e394723bb9aaa54df85a5cf22ec8313fd1c85",
+      "bytes": 1181
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c859-main-verification-rerun.log",
+      "sha256": "e7f4bc4140862adeeab4c667578274a3a28660461fb352b2249ec527c9bc5c72",
+      "bytes": 2684
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c859-main-verification.log",
+      "sha256": "e633be643163efa8205c1ae5b4b808c0668532701c6d6b819f25c565a4109466",
+      "bytes": 11750
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c860-p1-Proof.lean",
+      "sha256": "d6b21707f293923ddb2d6fa9d14d63c624e257211bc1f79b7e92f1f40d8af47e",
+      "bytes": 845
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c860-p1-verification.log",
+      "sha256": "89cab3e3a8c28d2879d413ec3396b23056c760a1c8510e8780271f1f59ac6ce0",
+      "bytes": 5874
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c860-p2-Proof.lean",
+      "sha256": "5e2328734234fc092e0a6b710dabc2ae31645d4850d14408ed9b7023465273aa",
+      "bytes": 914
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c860-p2-verification-rerun.log",
+      "sha256": "b9e4ce1532c92bd3d00994034d0ce4fd52d66f835164dca8bcd59b741c2eb0de",
+      "bytes": 2358
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c860-p2-verification.log",
+      "sha256": "a02edb1e3583c32c9d9b7ed7920b5a1761729154cbdc3ad4a1b8a855cbfbc0d3",
+      "bytes": 5198
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861-p1-Proof.lean",
+      "sha256": "4c39b609884510d0f4cd67fb849266a3115906f572e220113610398af3659be3",
+      "bytes": 792
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861-p1-verification-rerun.log",
+      "sha256": "4dfdecaa01a80e56fcdf062c15acd7f8f103455186ddf254e30af86fec96c1b6",
+      "bytes": 2217
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861-p1-verification.log",
+      "sha256": "8a27e19d982d14d036c95304e1be95eb1a30c574ae46088aabfda3276f79b05a",
+      "bytes": 5120
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861-p2-Proof.lean",
+      "sha256": "22a54b7f053e62ba38b6ee5050587ea8668ec21c3b3f30f5ed7e6570dd31b49c",
+      "bytes": 1739
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861-p2-verification-rerun.log",
+      "sha256": "3ced09c99efa88784bc32fbdf859fd4f9f48396179491a2add9ba0413b544b3d",
+      "bytes": 3330
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861-p2-verification.log",
+      "sha256": "99adbd53fac2b3da7f303ac13b2f3359f41e2b37f9224873797fd3c69f1c2a30",
+      "bytes": 5116
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-aas-1983-p157.png",
+      "sha256": "2e873e29c01f90fc59128643934bc1607ff7359d5344bd9e5575bcedb4c6370b",
+      "bytes": 93124
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-catechism-1256-en.html",
+      "sha256": "c9ada9e0424ffdb868bf465879dbebfb4b26c01f1e5cc717f500eaa8bfcba525",
+      "bytes": 106078
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-christifideles-laici-1988-la.html",
+      "sha256": "ba0b182774d97d083b72e33432e43f6cd0520384d27a0d14b61f51a7cdf72630",
+      "bytes": 287622
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-communicationes-p220.png",
+      "sha256": "22412228311bb7cc91d3e4720f737a01c14ca1d93882b52603c9462256328498",
+      "bytes": 733917
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-communicationes-preparatory-p220.pdf",
+      "sha256": "2b2553d3e53c90c7da6324bd7a61d5317d0c6fe1b48461a53646beefd5a95dba",
+      "bytes": 2089601
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-ecclesiae-de-mysterio-aas-p874.png",
+      "sha256": "e8cad5b1ed6eab0303fc7549ea6895417b5502628bd3f54c83c4a6555502593c",
+      "bytes": 71294
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-pastoral-conversion-2020-en.html",
+      "sha256": "ae43e2626a58596c5de50c07a676e93a6ae7d53a9abea4ec4bfed8b8089a2d20",
+      "bytes": 117682
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-source-correction-proposal.json",
+      "sha256": "1adf866027df0bb2c14af8282fec1dcffa164f1894ab40bab7c5173e3a4776b1",
+      "bytes": 2472
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c861p2-supplementary-authority-evidence.json",
+      "sha256": "e448a0ac5794002fec8dd94a5ca06e7c1c81ef0e70c5892160a800516030a74d",
+      "bytes": 9625
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c862-main-Proof.lean",
+      "sha256": "3ea9653756e3fb7b4f9f1a7e08f4e8533af1fc18cc89697548d28e2a29964874",
+      "bytes": 645
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c862-main-verification-rerun.log",
+      "sha256": "f9e59447b76fea91a69e3755866218af1a56bfead0e980bbdb960d69989933b3",
+      "bytes": 2053
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c862-main-verification.log",
+      "sha256": "78b83bd4a0a90d29e054e09ba7a376a327e3348268ea868a79025422994bffa1",
+      "bytes": 34895
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c863-aas-1983-p157.png",
+      "sha256": "39db793b028ade5094ddc946bcf81a37e13a6fde64a25b633d2373d13c8edac0",
+      "bytes": 38591
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c863-main-Proof.lean",
+      "sha256": "5397d433ccf2d59108827f71a4c09e91a8e3149f5d28af24fee1cdcc4034254e",
+      "bytes": 972
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c863-main-verification-rerun.log",
+      "sha256": "9d5a08411093004cbaadf3ff9845388f16aaf9b2197ee666776c8315c0124aca",
+      "bytes": 2432
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c863-main-verification.log",
+      "sha256": "83a6e6c55e5c77bf4761d9628588d5ecc7b96b6781da4aea8548676d0ae1d7fe",
+      "bytes": 4969
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c863-source-correction-proposal.json",
+      "sha256": "e5c5fc07c52f68e11d6294ca2ed2a1182f6056bd7ace42727e08482aa6ed3f92",
+      "bytes": 2176
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c864-main-Proof.lean",
+      "sha256": "a9e049bb419f8f1a444fc42807cf459f55836f22231b09bbb49644c2f1aa4c90",
+      "bytes": 802
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c864-main-verification-rerun.log",
+      "sha256": "0070b240eacad94f25aeb4e4283f681b9195fbb5971aadefe20463fe3811bd8f",
+      "bytes": 2248
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/c864-main-verification.log",
+      "sha256": "05210735eab1de2bc52e91148cb88ccd4539682b75d8ae9ef6715fa44b885b42",
+      "bytes": 4937
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/checkpoint.json",
+      "sha256": "5195e470aa0372b50e0514f7a5232a9651b704555b5d830ea98df73fca2c9d63",
+      "bytes": 3817
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/progress.md",
+      "sha256": "d0d2134b15c1c10f78526ca4b8e801af663d3bb9882d7d7e7c273894ef12d73d",
+      "bytes": 258
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/record.py",
+      "sha256": "fb8ac9e66357901442fe76fdb80d34da8227c2b2b18954ce75217a01884c7fbd",
+      "bytes": 10026
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-2/unresolved_triage.jsonl",
+      "sha256": "dbf811968c1005af704d466f6051d17d75075ec551ac10c43f7b7e57466684c9",
+      "bytes": 227732
+    },
+    {
+      "path": "tests/fixtures/stage4_source_omission_cases.lean",
+      "sha256": "48092cd19167f61a413910fcbda3eae373a9f731459cf2f1136260f7c23e4ff7",
+      "bytes": 22417
+    },
+    {
+      "path": "tests/test_worker2_book4_aas_alternate.py",
+      "sha256": "82365407cd14e115a0834f65017a669f83f89a0f98f05244dbad490d256e99c0",
+      "bytes": 5562
+    },
+    {
+      "path": "tests/test_worker2_joined_aas_witness.py",
+      "sha256": "ac792c98c978181e9cc12d796edaf93adb73950b3483c21811fc87eebb50322c",
+      "bytes": 3121
+    },
+    {
+      "path": "tests/test_worker2_multi_fragment_aas_erratum.py",
+      "sha256": "19b556518b717345a815426a0c8b5c7fdfc699fdc3a9bd28359744b6fd09d7f5",
+      "bytes": 2702
+    },
+    {
+      "path": "tools/aas_erratum_witness.py",
+      "sha256": "9adf68cc6383af168db1946fe0f8ff5a1f0a6fb61a3e78a412b6adcd27b6fffe",
+      "bytes": 3987
+    },
+    {
+      "path": "tools/aas_joined_witness.py",
+      "sha256": "a615cdd163826086f56573d94357b07c5def8debd7911de7e279a2bd9d7ab40f",
+      "bytes": 2493
+    },
+    {
+      "path": "tools/stage4_book4_coverage.py",
+      "sha256": "3a5af82c02d926d9f8675136fc6a537c55f21c049af5b71199d2d07efb931fc8",
+      "bytes": 224585
+    }
+  ],
+  "artifact_convention": "SHA-256 of staged blob bytes, excluding this manifest. Earlier individual receipts include proof-session references where dedicated logs were not retained.",
+  "externally_locked_supporting_witnesses": [
+    "data/editions/book6_1983_aas.pdf",
+    "data/raw/instruments/ecclesiae_de_mysterio_1997_aas89.pdf",
+    "data/raw/instruments/ecclesiae_de_mysterio_1997_en.html"
+  ]
+}

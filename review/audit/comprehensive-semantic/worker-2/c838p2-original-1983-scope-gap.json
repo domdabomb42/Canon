@@ -1,0 +1,17 @@
+{
+  "canon": 838,
+  "provision": "p2",
+  "status": "historical_scope_gap_original_1983_not_registered_as_distinct_frozen_provision",
+  "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "page_zero_based": 183,
+  "printed_page": 153,
+  "page_text_sha256": "8e92a2ca6e8dd1f6ef698671e37bab21a1c755aa14c64ea4cb693ebbad483710",
+  "start": 466,
+  "end": 688,
+  "original_1983_text": "Apostolicae Sedis est sacram liturgiam Ecclesiae universae ordinare, libros liturgicos edere eorumque versiones in linguas vernaculas recognoscere, necnon advigilare ut ordinationes liturgicae ubique fideliter observentur.",
+  "clause_sha256": "05ab71139440a5d98574eb99255f70d525b5a64a9fdf7145ab53af5579ed9f9e",
+  "registered_version_id": "CIC:838:whole:magnum_principium_2017",
+  "pinned_archive_witness_is_2017_text": true,
+  "note": "Original AAS ?2 referred to recognitio of vernacular translations; frozen pinned archive Latin and English reproduce 2017 replacement wording. The Batch009 amended receipt used archive in the sense of original 1983 witness, not pinned consolidated web archive. Clarification only; original receipt immutable. Registry lists only MP2017 c838 version; original 1983 scope absent as separate primary identity. No extra frozen identity, historical completeness or current applicability claim."
+}

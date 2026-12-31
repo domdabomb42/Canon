@@ -1,0 +1,1795 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BaptismAndConfirmation.olean CanonLaw/Stage4/BaptismAndConfirmation.lean
+
+exit=0
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BookIVSubstantive.olean CanonLaw/Stage4/BookIVSubstantive.lean
+CanonLaw/Stage4/BookIVSubstantive.lean:99:5: warning: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:527:5: warning: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:977:5: warning: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:978:5: warning: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:3200:5: warning: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4401:5: warning: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4449:5: warning: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5358:5: warning: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5359:5: warning: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11159:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11161:61: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11161:77: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11162:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11162:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11163:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11163:68: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11164:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11164:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11165:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11165:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11167:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11167:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11168:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11168:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11169:59: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11169:72: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11170:66: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11170:78: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11171:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11171:77: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11172:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11172:77: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11173:63: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11175:72: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11179:57: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11180:69: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := baptismPreparation851;
+        { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+          actualCelebrationAttempted := __src.actualCelebrationAttempted,
+          properPreparationOwed := __src.properPreparationOwed,
+          actualPreparationProvidedAsDueInCircumstances :=
+            __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+    4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  (let __src := baptismPreparation851;
+      { conferral := infantBaptism851i2, celebrationIntended := __src.celebrationIntended,
+        actualCelebrationAttempted := __src.actualCelebrationAttempted,
+        properPreparationOwed := __src.properPreparationOwed,
+        actualPreparationProvidedAsDueInCircumstances :=
+          __src.actualPreparationProvidedAsDueInCircumstances }).conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11184:15: error: Invalid `⟨...⟩` notation: The expected type
+  infantPreparation851i2.5 infantPreparation851i2.pastor infantPreparation851i2.preparation.conferral.recipient
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11184:31: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.15 = ?m.15
+but is expected to have type
+  infantPreparation851i2.pastorOwesGatheringSeveralFamilies infantPreparation851i2.pastor
+in the application
+  And.intro rfl
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11186:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat infantPreparation851i2.preparation.conferral.person 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  infantPreparation851i2.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11186:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat infantPreparation851i2.preparation.conferral.person 3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  infantPreparation851i2.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11186:75: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  parent
+has type
+  infantPreparation851i2.6 p infantPreparation851i2.preparation.conferral.recipient
+which does not have the necessary form.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11186:108: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  sponsor
+has type
+  infantPreparation851i2.7 p infantPreparation851i2.preparation.conferral.recipient
+which does not have the necessary form.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11187:11: error: Application type mismatch: The argument
+  membership
+has type
+  p = 2 ∨ p = 3
+but is expected to have type
+  infantPreparation851i2.owesInstructionInMeaning p
+in the application
+  And.intro membership
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11187:23: error: Application type mismatch: The argument
+  membership
+has type
+  p = 2 ∨ p = 3
+but is expected to have type
+  infantPreparation851i2.owesInstructionInObligations p
+in the application
+  And.intro membership
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11187:45: error: Application type mismatch: The argument
+  membership
+has type
+  p = 2 ∨ p = 3
+but is expected to have type
+  infantPreparation851i2.properlyTaughtMeaning p
+in the application
+  And.intro membership
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11185:2: error: unsolved goals
+case refine_1.refine_1
+a✝ : infantPreparation851i2.infantBaptismRouteApplies
+p : infantPreparation851i2.preparation.conferral.person
+relevant : infantPreparation851i2.parentOrFutureSponsor p
+⊢ OfNat infantPreparation851i2.preparation.conferral.person 2
+
+case refine_1.refine_2
+a✝ : infantPreparation851i2.infantBaptismRouteApplies
+p : infantPreparation851i2.preparation.conferral.person
+relevant : infantPreparation851i2.parentOrFutureSponsor p
+⊢ OfNat infantPreparation851i2.preparation.conferral.person 3
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11189:11: error: Invalid `⟨...⟩` notation: The expected type
+  infantPreparation851i2.13 infantPreparation851i2.pastor parent
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11190:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat infantPreparation851i2.preparation.conferral.person 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  infantPreparation851i2.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11190:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat infantPreparation851i2.preparation.conferral.person 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  infantPreparation851i2.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11192:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat infantPreparation851i2.preparation.conferral.person 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  infantPreparation851i2.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11194:11: error: Invalid `⟨...⟩` notation: The expected type
+  infantPreparation851i2.23 infantPreparation851i2.pastor family
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11194:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat infantPreparation851i2.preparation.conferral.person 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  infantPreparation851i2.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11197:72: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat __src✝.preparation.conferral.person 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  __src✝.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11199:22: error: Application type mismatch: The argument
+  True.intro
+has type
+  True
+but is expected to have type
+  (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment, properlyTaughtMeaning := fun p => p = 2,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation }).infantBaptismRouteApplies
+in the application
+  h True.intro
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11199:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := __src.instructionDueAtAssessment, properlyTaughtMeaning := fun p => p = 2,
+            properlyTaughtObligations := __src.properlyTaughtObligations,
+            pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+            actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+            actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+            familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation :=
+              __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+    3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := __src.instructionDueAtAssessment, properlyTaughtMeaning := fun p => p = 2,
+          properlyTaughtObligations := __src.properlyTaughtObligations,
+          pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+          actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+          actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+          familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation :=
+            __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11197:80: error: unsolved goals
+h :
+  InfantPreparationByCanon851maini2
+    (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment, properlyTaughtMeaning := fun p => p = 2,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation })
+taught : sorry () = 2
+⊢ False
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11203:76: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat __src✝.preparation.conferral.person 3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  __src✝.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11205:22: error: Application type mismatch: The argument
+  True.intro
+has type
+  True
+but is expected to have type
+  (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning, properlyTaughtObligations := fun p => p = 3,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation }).infantBaptismRouteApplies
+in the application
+  h True.intro
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11205:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := __src.instructionDueAtAssessment,
+            properlyTaughtMeaning := __src.properlyTaughtMeaning, properlyTaughtObligations := fun p => p = 3,
+            pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+            actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+            actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+            familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation :=
+              __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := __src.instructionDueAtAssessment,
+          properlyTaughtMeaning := __src.properlyTaughtMeaning, properlyTaughtObligations := fun p => p = 3,
+          pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+          actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+          actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+          familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation :=
+            __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11203:84: error: unsolved goals
+h :
+  InfantPreparationByCanon851maini2
+    (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning, properlyTaughtObligations := fun p => p = 3,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation })
+taught : sorry () = 3
+⊢ False
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11209:44: error: Type mismatch
+  5
+has type
+  Nat
+but is expected to have type
+  __src✝.preparation.conferral.person
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11209:60: error: unsolved goals
+h :
+  InfantPreparationByCanon851maini2
+    (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := sorry,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation })
+⊢ False
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11215:96: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat __src✝.preparation.conferral.person 5
+numerals are polymorphic in Lean, but the numeral `5` cannot be used in a context where the expected type is
+  __src✝.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11215:109: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat __src✝.preparation.conferral.person 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  __src✝.preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11217:45: error: Application type mismatch: The argument
+  True.intro
+has type
+  True
+but is expected to have type
+  (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation }).infantBaptismRouteApplies
+in the application
+  h True.intro
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11217:63: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := __src.instructionDueAtAssessment,
+            properlyTaughtMeaning := __src.properlyTaughtMeaning,
+            properlyTaughtObligations := __src.properlyTaughtObligations,
+            pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+            actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+            actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+            familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation :=
+              __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := __src.instructionDueAtAssessment,
+          properlyTaughtMeaning := __src.properlyTaughtMeaning,
+          properlyTaughtObligations := __src.properlyTaughtObligations,
+          pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+          actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+          actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+          familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation :=
+            __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11218:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := __src.instructionDueAtAssessment,
+            properlyTaughtMeaning := __src.properlyTaughtMeaning,
+            properlyTaughtObligations := __src.properlyTaughtObligations,
+            pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+            actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+            actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+            familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation :=
+              __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+    5
+numerals are polymorphic in Lean, but the numeral `5` cannot be used in a context where the expected type is
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := __src.instructionDueAtAssessment,
+          properlyTaughtMeaning := __src.properlyTaughtMeaning,
+          properlyTaughtObligations := __src.properlyTaughtObligations,
+          pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+          actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+          actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+          familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation :=
+            __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11219:2: error: Tactic `subst` failed: did not find equation for eliminating 'actor'
+
+h :
+  InfantPreparationByCanon851maini2
+    (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation })
+actor :
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := __src.instructionDueAtAssessment,
+          properlyTaughtMeaning := __src.properlyTaughtMeaning,
+          properlyTaughtObligations := __src.properlyTaughtObligations,
+          pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+          actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+          actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+          familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation :=
+            __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+authorized :
+  (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := __src.instructionDueAtAssessment,
+        properlyTaughtMeaning := __src.properlyTaughtMeaning,
+        properlyTaughtObligations := __src.properlyTaughtObligations,
+        pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+        actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+        actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+        familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation }).pastorOrEntrustedByPastor
+    actor
+advice :
+  (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := __src.instructionDueAtAssessment,
+        properlyTaughtMeaning := __src.properlyTaughtMeaning,
+        properlyTaughtObligations := __src.properlyTaughtObligations,
+        pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun actor parent => actor = 5 ∧ parent = 2,
+        actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+        actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+        familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation :=
+          __src.actuallyVisitedFamilyForPreparation }).actualPastoralAdviceProvidedTo
+    actor sorry
+wrong : actor = 5
+⊢ False
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11225:33: error: Application type mismatch: The argument
+  True.intro
+has type
+  True
+but is expected to have type
+  (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+      actualCommonPrayerProvidedWith := fun x x_1 => False,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation }).infantBaptismRouteApplies
+in the application
+  h True.intro
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11225:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := __src.instructionDueAtAssessment,
+            properlyTaughtMeaning := __src.properlyTaughtMeaning,
+            properlyTaughtObligations := __src.properlyTaughtObligations,
+            pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+            actualCommonPrayerProvidedWith := fun x x_1 => False,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+            actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+            familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation :=
+              __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := __src.instructionDueAtAssessment,
+          properlyTaughtMeaning := __src.properlyTaughtMeaning,
+          properlyTaughtObligations := __src.properlyTaughtObligations,
+          pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+          actualCommonPrayerProvidedWith := fun x x_1 => False,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+          actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+          familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation :=
+            __src.actuallyVisitedFamilyForPreparation }).preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11231:31: error: Application type mismatch: The argument
+  True.intro
+has type
+  True
+but is expected to have type
+  (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := __src.actuallyVisitedFamilyForPreparation }).infantBaptismRouteApplies
+in the application
+  h True.intro
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11237:32: error: Application type mismatch: The argument
+  True.intro
+has type
+  True
+but is expected to have type
+  (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations,
+      instructionDueAtAssessment := __src.instructionDueAtAssessment,
+      properlyTaughtMeaning := __src.properlyTaughtMeaning,
+      properlyTaughtObligations := __src.properlyTaughtObligations,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := __src.actualPastoralAdviceProvidedTo,
+      actualCommonPrayerProvidedWith := __src.actualCommonPrayerProvidedWith,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := __src.familyGatheringDueAtAssessment,
+      actuallyGatheredSeveralFamiliesForPreparation := __src.actuallyGatheredSeveralFamiliesForPreparation,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible,
+      familyVisitDueAtAssessment := __src.familyVisitDueAtAssessment,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := fun x x_1 => False }).infantBaptismRouteApplies
+in the application
+  h True.intro
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11256:15: error: Invalid `⟨...⟩` notation: The expected type
+  infantPreparation851i2.5
+    (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).pastor
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+            properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.recipient
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11256:31: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.27 = ?m.27
+but is expected to have type
+  (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).pastorOwesGatheringSeveralFamilies
+    (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).pastor
+in the application
+  And.intro rfl
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11258:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+            properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.person
+    2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+          properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11258:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+            properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.person
+    3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+          properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.person
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11258:75: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  parent
+has type
+  infantPreparation851i2.6 p
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+            properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.recipient
+which does not have the necessary form.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11258:108: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  sponsor
+has type
+  infantPreparation851i2.7 p
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+            properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.recipient
+which does not have the necessary form.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11259:11: error: Application type mismatch: The argument
+  membership
+has type
+  p = 2 ∨ p = 3
+but is expected to have type
+  (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).owesInstructionInMeaning
+    p
+in the application
+  And.intro membership
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11259:23: error: Application type mismatch: The argument
+  membership
+has type
+  p = 2 ∨ p = 3
+but is expected to have type
+  (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).owesInstructionInObligations
+    p
+in the application
+  And.intro membership
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11257:2: error: unsolved goals
+case refine_1.refine_1
+a✝ :
+  (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations, instructionDueAtAssessment := fun x => False,
+      properlyTaughtMeaning := fun x => False, properlyTaughtObligations := fun x => False,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := fun x x_1 => False }).infantBaptismRouteApplies
+p :
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+          properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.person
+relevant :
+  (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).parentOrFutureSponsor
+    p
+⊢ OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+            properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.person
+    2
+
+case refine_1.refine_2
+a✝ :
+  (let __src := infantPreparation851i2;
+    { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+      infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+      isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+      willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+      owesInstructionInMeaning := __src.owesInstructionInMeaning,
+      owesInstructionInObligations := __src.owesInstructionInObligations, instructionDueAtAssessment := fun x => False,
+      properlyTaughtMeaning := fun x => False, properlyTaughtObligations := fun x => False,
+      pastorOwesCareForParent := __src.pastorOwesCareForParent,
+      entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+      actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+      pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+      familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+      familyConcernedInPreparation := __src.familyConcernedInPreparation,
+      visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+      pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+      actuallyVisitedFamilyForPreparation := fun x x_1 => False }).infantBaptismRouteApplies
+p :
+  (let __src := infantPreparation851i2;
+        { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+          infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+          isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+          willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+          owesInstructionInMeaning := __src.owesInstructionInMeaning,
+          owesInstructionInObligations := __src.owesInstructionInObligations,
+          instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+          properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+          entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+          actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+          pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+          familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+          familyConcernedInPreparation := __src.familyConcernedInPreparation,
+          visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+          pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+          actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.person
+relevant :
+  (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).parentOrFutureSponsor
+    p
+⊢ OfNat
+    (let __src := infantPreparation851i2;
+          { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+            infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+            isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+            willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+            owesInstructionInMeaning := __src.owesInstructionInMeaning,
+            owesInstructionInObligations := __src.owesInstructionInObligations,
+            instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+            properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+            entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+            actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+            pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+            familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+            familyConcernedInPreparation := __src.familyConcernedInPreparation,
+            visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+            pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+            actuallyVisitedFamilyForPreparation := fun x x_1 => False }).preparation.conferral.person
+    3
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11261:11: error: Invalid `⟨...⟩` notation: The expected type
+  infantPreparation851i2.13
+    (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).pastor
+    parent
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11263:11: error: Invalid `⟨...⟩` notation: The expected type
+  infantPreparation851i2.23
+    (let __src := infantPreparation851i2;
+      { preparation := __src.preparation, family := __src.family, pastor := __src.pastor,
+        infantBaptismRouteApplies := __src.infantBaptismRouteApplies,
+        isResponsiblePastorFor := __src.isResponsiblePastorFor, isParentOf := __src.isParentOf,
+        willUndertakeSponsorFor := __src.willUndertakeSponsorFor,
+        owesInstructionInMeaning := __src.owesInstructionInMeaning,
+        owesInstructionInObligations := __src.owesInstructionInObligations,
+        instructionDueAtAssessment := fun x => False, properlyTaughtMeaning := fun x => False,
+        properlyTaughtObligations := fun x => False, pastorOwesCareForParent := __src.pastorOwesCareForParent,
+        entrustedByPastorForPreparation := __src.entrustedByPastorForPreparation,
+        actualPastoralAdviceProvidedTo := fun x x_1 => False, actualCommonPrayerProvidedWith := fun x x_1 => False,
+        pastorOwesGatheringSeveralFamilies := __src.pastorOwesGatheringSeveralFamilies,
+        familyGatheringDueAtAssessment := False, actuallyGatheredSeveralFamiliesForPreparation := fun x => False,
+        familyConcernedInPreparation := __src.familyConcernedInPreparation,
+        visitingFamilyIsPossible := __src.visitingFamilyIsPossible, familyVisitDueAtAssessment := fun x => False,
+        pastorOwesFamilyVisit := __src.pastorOwesFamilyVisit,
+        actuallyVisitedFamilyForPreparation := fun x x_1 => False }).pastor
+    family
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+
+exit=1

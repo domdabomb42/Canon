@@ -1,0 +1,7 @@
+import CanonLaw.Stage4.BookIVSubstantive
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.BaptismalDayCaseByCanon856
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.BaptismalDayByCanon856
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.canon856_any_day_permitted_as_far_as_day_criterion
+#print axioms CanonLaw.Stage4.BaptismAndConfirmation.canon856_sunday_or_easter_vigil_is_recommended_ordinary_timing
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon856_day_restriction_contradicts_day_permission
+#print axioms CanonLaw.Stage4.BookIVSubstantive.canon856_missing_recommendation_fails_source_model

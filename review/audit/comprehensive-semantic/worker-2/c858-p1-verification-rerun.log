@@ -1,0 +1,39 @@
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c858-p1-Proof.lean
+'CanonLaw.Stage4.BaptismAndConfirmation.ParishFontCaseByCanon858p1' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.ParishFontByCanon858p1' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon858p1_every_parish_church_owes_and_has_font' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon858p1_parish_font_preserves_acquired_other_font_rights' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon858p1_missing_parish_font_blocks_font_rule' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon858p1_failure_to_preserve_acquired_right_blocks_font_rule' does not depend on any axioms
+
+exit=0

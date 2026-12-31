@@ -1,0 +1,203 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/SacramentalFoundations.olean CanonLaw/Stage4/SacramentalFoundations.lean
+
+exit=0
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BookIVSubstantive.olean CanonLaw/Stage4/BookIVSubstantive.lean
+CanonLaw/Stage4/BookIVSubstantive.lean:100:5: warning: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:516:5: warning: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:966:5: warning: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:967:5: warning: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:3189:5: warning: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4390:5: warning: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4438:5: warning: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5347:5: warning: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5348:5: warning: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10060:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat __src✝.authority 3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  __src✝.authority
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10074:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [GeneralSacramentalNormByCanon844p5.priorConsultationWithInterestedAuthority,
+    generalSacramentalNorm844p5] at consulted
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10078:79: error: Application type mismatch: The argument
+  event
+has type
+  __src✝.consultation
+but is expected to have type
+  Prop
+in the application
+  @ite ?m.4 event
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10080:92: error: Application type mismatch: The argument
+  event
+has type
+  __src✝.consultation
+but is expected to have type
+  Prop
+in the application
+  @ite ?m.16 event
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10078:105: error: unsolved goals
+case true
+rule :
+  NonCatholicConsultationByCanon844p5
+    (let __src := generalSacramentalNorm844p5;
+    { authority := __src.authority, churchOrCommunity := __src.churchOrCommunity, consultation := __src.consultation,
+      issuingAuthority := __src.issuingAuthority, isDiocesanBishop := __src.isDiocesanBishop,
+      isEpiscopalConference := __src.isEpiscopalConference, normConcernsParagraph2 := __src.normConcernsParagraph2,
+      normConcernsParagraph3 := __src.normConcernsParagraph3, normConcernsParagraph4 := __src.normConcernsParagraph4,
+      generalNormActuallyIssued := __src.generalNormActuallyIssued, issuanceSequence := __src.issuanceSequence,
+      isInterestedNonCatholicChurchOrCommunity := __src.isInterestedNonCatholicChurchOrCommunity,
+      isAtLeastLocalCompetentAuthorityOf := __src.isAtLeastLocalCompetentAuthorityOf,
+      consultationConcernsThisNorm := __src.consultationConcernsThisNorm,
+      consultationActuallyOccurred := __src.consultationActuallyOccurred,
+      consultedAuthority := __src.consultedAuthority, consultedChurchOrCommunity := __src.consultedChurchOrCommunity,
+      consultationSequence := fun event => sorry })
+issued :
+  (let __src := generalSacramentalNorm844p5;
+    { authority := __src.authority, churchOrCommunity := __src.churchOrCommunity, consultation := __src.consultation,
+      issuingAuthority := __src.issuingAuthority, isDiocesanBishop := __src.isDiocesanBishop,
+      isEpiscopalConference := __src.isEpiscopalConference, normConcernsParagraph2 := __src.normConcernsParagraph2,
+      normConcernsParagraph3 := __src.normConcernsParagraph3, normConcernsParagraph4 := __src.normConcernsParagraph4,
+      generalNormActuallyIssued := __src.generalNormActuallyIssued, issuanceSequence := __src.issuanceSequence,
+      isInterestedNonCatholicChurchOrCommunity := __src.isInterestedNonCatholicChurchOrCommunity,
+      isAtLeastLocalCompetentAuthorityOf := __src.isAtLeastLocalCompetentAuthorityOf,
+      consultationConcernsThisNorm := __src.consultationConcernsThisNorm,
+      consultationActuallyOccurred := __src.consultationActuallyOccurred,
+      consultedAuthority := __src.consultedAuthority, consultedChurchOrCommunity := __src.consultedChurchOrCommunity,
+      consultationSequence := fun event => sorry }).issuedWithinScope
+left✝² :
+  (let __src := generalSacramentalNorm844p5;
+      { authority := __src.authority, churchOrCommunity := __src.churchOrCommunity, consultation := __src.consultation,
+        issuingAuthority := __src.issuingAuthority, isDiocesanBishop := __src.isDiocesanBishop,
+        isEpiscopalConference := __src.isEpiscopalConference, normConcernsParagraph2 := __src.normConcernsParagraph2,
+        normConcernsParagraph3 := __src.normConcernsParagraph3, normConcernsParagraph4 := __src.normConcernsParagraph4,
+        generalNormActuallyIssued := __src.generalNormActuallyIssued, issuanceSequence := __src.issuanceSequence,
+        isInterestedNonCatholicChurchOrCommunity := __src.isInterestedNonCatholicChurchOrCommunity,
+        isAtLeastLocalCompetentAuthorityOf := __src.isAtLeastLocalCompetentAuthorityOf,
+        consultationConcernsThisNorm := __src.consultationConcernsThisNorm,
+        consultationActuallyOccurred := __src.consultationActuallyOccurred,
+        consultedAuthority := __src.consultedAuthority, consultedChurchOrCommunity := __src.consultedChurchOrCommunity,
+        consultationSequence := fun event => sorry }).consultationConcernsThisNorm
+    true
+left✝¹ :
+  (let __src := generalSacramentalNorm844p5;
+      { authority := __src.authority, churchOrCommunity := __src.churchOrCommunity, consultation := __src.consultation,
+        issuingAuthority := __src.issuingAuthority, isDiocesanBishop := __src.isDiocesanBishop,
+        isEpiscopalConference := __src.isEpiscopalConference, normConcernsParagraph2 := __src.normConcernsParagraph2,
+        normConcernsParagraph3 := __src.normConcernsParagraph3, normConcernsParagraph4 := __src.normConcernsParagraph4,
+        generalNormActuallyIssued := __src.generalNormActuallyIssued, issuanceSequence := __src.issuanceSequence,
+        isInterestedNonCatholicChurchOrCommunity := __src.isInterestedNonCatholicChurchOrCommunity,
+        isAtLeastLocalCompetentAuthorityOf := __src.isAtLeastLocalCompetentAuthorityOf,
+        consultationConcernsThisNorm := __src.consultationConcernsThisNorm,
+        consultationActuallyOccurred := __src.consultationActuallyOccurred,
+        consultedAuthority := __src.consultedAuthority, consultedChurchOrCommunity := __src.consultedChurchOrCommunity,
+        consultationSequence := fun event => sorry }).consultationActuallyOccurred
+    true
+left✝ :
+  (let __src := generalSacramentalNorm844p5;
+      { authority := __src.authority, churchOrCommunity := __src.churchOrCommunity, consultation := __src.consultation,
+        issuingAuthority := __src.issuingAuthority, isDiocesanBishop := __src.isDiocesanBishop,
+        isEpiscopalConference := __src.isEpiscopalConference, normConcernsParagraph2 := __src.normConcernsParagraph2,
+        normConcernsParagraph3 := __src.normConcernsParagraph3, normConcernsParagraph4 := __src.normConcernsParagraph4,
+        generalNormActuallyIssued := __src.generalNormActuallyIssued, issuanceSequence := __src.issuanceSequence,
+        isInterestedNonCatholicChurchOrCommunity := __src.isInterestedNonCatholicChurchOrCommunity,
+        isAtLeastLocalCompetentAuthorityOf := __src.isAtLeastLocalCompetentAuthorityOf,
+        consultationConcernsThisNorm := __src.consultationConcernsThisNorm,
+        consultationActuallyOccurred := __src.consultationActuallyOccurred,
+        consultedAuthority := __src.consultedAuthority, consultedChurchOrCommunity := __src.consultedChurchOrCommunity,
+        consultationSequence := fun event => sorry }).isAtLeastLocalCompetentAuthorityOf
+    ((let __src := generalSacramentalNorm844p5;
+        { authority := __src.authority, churchOrCommunity := __src.churchOrCommunity,
+          consultation := __src.consultation, issuingAuthority := __src.issuingAuthority,
+          isDiocesanBishop := __src.isDiocesanBishop, isEpiscopalConference := __src.isEpiscopalConference,
+          normConcernsParagraph2 := __src.normConcernsParagraph2,
+          normConcernsParagraph3 := __src.normConcernsParagraph3,
+          normConcernsParagraph4 := __src.normConcernsParagraph4,
+          generalNormActuallyIssued := __src.generalNormActuallyIssued, issuanceSequence := __src.issuanceSequence,
+          isInterestedNonCatholicChurchOrCommunity := __src.isInterestedNonCatholicChurchOrCommunity,
+          isAtLeastLocalCompetentAuthorityOf := __src.isAtLeastLocalCompetentAuthorityOf,
+          consultationConcernsThisNorm := __src.consultationConcernsThisNorm,
+          consultationActuallyOccurred := __src.consultationActuallyOccurred,
+          consultedAuthority := __src.consultedAuthority,
+          consultedChurchOrCommunity := __src.consultedChurchOrCommunity,
+          consultationSequence := fun event => sorry }).consultedAuthority
+      true)
+    true
+prior : sorry () < 5
+church : True
+⊢ False
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10091:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at church
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10094:70: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat __src✝.authority 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  __src✝.authority
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10096:83: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat __src✝.authority 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  __src✝.authority
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+exit=1

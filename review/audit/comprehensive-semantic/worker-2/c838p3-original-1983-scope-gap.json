@@ -1,0 +1,17 @@
+{
+  "canon": 838,
+  "provision": "p3",
+  "status": "historical_scope_gap_original_1983_not_registered_as_distinct_frozen_provision",
+  "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+  "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "page_zero_based": 183,
+  "printed_page": 153,
+  "page_text_sha256": "8e92a2ca6e8dd1f6ef698671e37bab21a1c755aa14c64ea4cb693ebbad483710",
+  "start": 694,
+  "end": 915,
+  "original_1983_text": "Ad Episcoporum conferentias spectat versiones librorum liturgicorum in linguas vernaculas, convenienter intra limites in ipsis libris liturgicis definitos aptatas, parare, easque edere, praevia recognitione Sanctae Sedis.",
+  "clause_sha256": "46c58ec6048b1bc3988d0eb8dcdca390d91c0c078258515161da1a5f8fc1c5fb",
+  "registered_version_id": "CIC:838:whole:magnum_principium_2017",
+  "pinned_archive_witness_is_2017_text": true,
+  "note": "Original AAS p3 required Conference preparation of vernacular translations suitably adapted within defined limits and publication after prior recognition of Holy See. Consolidated archive LA/EN reproduces 2017 amended p3 requiring faithful preparation and Conference approval and regional publication after confirmation. No separately registered frozen original 1983 version. Do not add primary identity, certify historical completeness or current-law status."
+}

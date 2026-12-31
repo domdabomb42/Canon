@@ -5,7 +5,6 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import sys
 from datetime import datetime, timezone
 

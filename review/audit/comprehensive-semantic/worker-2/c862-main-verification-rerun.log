@@ -1,0 +1,39 @@
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c862-main-Proof.lean
+'CanonLaw.Stage4.BaptismAndConfirmation.TerritorialBaptismCaseByCanon862' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.TerritorialBaptismCaseByCanon862.actualAdministration' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.TerritorialBaptismCaseByCanon862.dueTerritorialLicense' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.TerritorialFacultyByCanon862' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon862_other_territory_requires_license_outside_necessity' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon862_missing_territorial_license_blocks_other_territory' does not depend on any axioms
+
+exit=0

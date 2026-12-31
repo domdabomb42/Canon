@@ -1,0 +1,11 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BaptismAndConfirmation.olean CanonLaw/Stage4/BaptismAndConfirmation.lean
+CanonLaw/Stage4/BaptismAndConfirmation.lean:144:2: error: Function expected at
+  7
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  ?b.recipientCompletedYears
+CanonLaw/Stage4/BaptismAndConfirmation.lean:630:50: error: unexpected token; expected '_' or identifier
+
+exit=1

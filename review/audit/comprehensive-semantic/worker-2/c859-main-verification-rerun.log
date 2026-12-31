@@ -1,0 +1,44 @@
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c859-main-Proof.lean
+'CanonLaw.Stage4.BaptismAndConfirmation.BaptismAccessCaseByCanon859' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.BaptismAccessCaseByCanon859.ordinaryReference' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.BaptismAccessCaseByCanon859.graveAccessTrigger' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.BaptismAccessCaseByCanon859.qualifyingAlternative' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.InconvenientDistanceByCanon859' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon859_serious_access_inconvenience_routes_to_nearer_decent_place' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon859_qualifying_case_owes_alternative_baptism' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon859_location_permission_requires_access_trigger_and_alternative' does not depend on any axioms
+'CanonLaw.Stage4.BaptismAndConfirmation.canon859_due_actual_administration_required_in_qualifying_case' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon859_no_nearer_decent_place_blocks_inconvenience_route' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon859_missing_obligation_violates_inconvenience_rule' does not depend on any axioms
+
+exit=0

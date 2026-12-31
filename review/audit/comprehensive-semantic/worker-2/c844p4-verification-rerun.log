@@ -1,0 +1,16 @@
+Retest with corrected multiline record update syntax
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c844p4-Proof.lean
+'CanonLaw.Stage4.SacramentalFoundations.Canon844p4Exception' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.OtherChristianDangerReceptionByCanon844p4' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.canon844p4_qualified_recipient_has_scoped_administration_permission' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon844p4_other_christian_route_requires_necessity_faith_and_disposition' does not depend on any axioms
+'CanonLaw.Stage4.BookIVSubstantive.canon844p4_qualified_case_without_permission_fails' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.EcumenicalDirectory1993OtherChristianCase' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.Directory1993n130IndividualCaseNormCompliance' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.OtherChristianAdministrationByEcumenicalDirectory1993nn130And131' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.directory1993nn130And131_actual_administration_requires_norms_and_baptized_qualified_recipient' does not depend on any axioms
+
+exit=0

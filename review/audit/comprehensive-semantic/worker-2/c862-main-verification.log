@@ -1,0 +1,532 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BaptismAndConfirmation.olean CanonLaw/Stage4/BaptismAndConfirmation.lean
+
+exit=0
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BookIVSubstantive.olean CanonLaw/Stage4/BookIVSubstantive.lean
+CanonLaw/Stage4/BookIVSubstantive.lean:99:5: warning: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:601:5: warning: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:1051:5: warning: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:1052:5: warning: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:3274:5: warning: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4475:5: warning: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4523:5: warning: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5432:5: warning: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5433:5: warning: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11200:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11206:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at taught
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:11212:8: warning: This simp argument is unused:
+  infantPreparation851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at pastor
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12501:10: error: Type mismatch
+  __src✝.necessityInConferral
+has type
+  __src✝.conferral.conferral → __src✝.conferral.person → Prop
+but is expected to have type
+  (let __src := infantBaptism851i2;
+      { person := __src.person, conferral := __src.conferral, recipient := __src.recipient, minister := __src.minister,
+        baptism := __src.baptism, baptismGatewayToSacraments := __src.baptismGatewayToSacraments,
+        baptismNecessaryForSalvationInFactOrVoto := __src.baptismNecessaryForSalvationInFactOrVoto,
+        baptismFreesFromSins := __src.baptismFreesFromSins,
+        baptismRegeneratesAsChildOfGod := __src.baptismRegeneratesAsChildOfGod,
+        baptismConfiguresToChristByIndelibleCharacter := __src.baptismConfiguresToChristByIndelibleCharacter,
+        baptismIncorporatesIntoChurch := __src.baptismIncorporatesIntoChurch,
+        validlyConferred := __src.validlyConferred, actuallyWashWithWater := fun e p => e = true ∧ p = 0,
+        washingUsesTrueWater := __src.washingUsesTrueWater,
+        conferralUsesDueVerbalForm := __src.conferralUsesDueVerbalForm,
+        ministerIntendsToDoWhatChurchDoes := __src.ministerIntendsToDoWhatChurchDoes }).conferral →
+    (let __src := infantBaptism851i2;
+        { person := __src.person, conferral := __src.conferral, recipient := __src.recipient,
+          minister := __src.minister, baptism := __src.baptism,
+          baptismGatewayToSacraments := __src.baptismGatewayToSacraments,
+          baptismNecessaryForSalvationInFactOrVoto := __src.baptismNecessaryForSalvationInFactOrVoto,
+          baptismFreesFromSins := __src.baptismFreesFromSins,
+          baptismRegeneratesAsChildOfGod := __src.baptismRegeneratesAsChildOfGod,
+          baptismConfiguresToChristByIndelibleCharacter := __src.baptismConfiguresToChristByIndelibleCharacter,
+          baptismIncorporatesIntoChurch := __src.baptismIncorporatesIntoChurch,
+          validlyConferred := __src.validlyConferred, actuallyWashWithWater := fun e p => e = true ∧ p = 0,
+          washingUsesTrueWater := __src.washingUsesTrueWater,
+          conferralUsesDueVerbalForm := __src.conferralUsesDueVerbalForm,
+          ministerIntendsToDoWhatChurchDoes := __src.ministerIntendsToDoWhatChurchDoes }).person →
+      Prop
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12520:21: error: Application type mismatch: The argument
+  9
+has type
+  Nat
+but is expected to have type
+  territorial862.site.conferral.person
+in the application
+  Exists.intro 9
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12524:35: error: Application type mismatch: The argument
+  territorial862.site.conferral.minister
+has type
+  territorial862.site.conferral.person
+but is expected to have type
+  Nat
+in the application
+  isOwnSubjectInExample862 territorial862.site.conferral.minister
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12531:61: error: Type mismatch
+  fun grantor x x_1 x_2 x_3 x_4 => grantor = 7
+has type
+  Nat →
+    __src✝.site.conferral.person →
+      __src✝.site.conferral.conferral → __src✝.site.conferral.person → __src✝.territory → Nat → Prop
+but is expected to have type
+  __src✝.site.conferral.person →
+    __src✝.site.conferral.person →
+      __src✝.site.conferral.conferral → __src✝.site.conferral.person → __src✝.territory → Nat → Prop
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12531:112: error: unsolved goals
+⊢ ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+    ((sorry () (sorry ()).celebrationPlace false →
+        sorry () (sorry ()).conferral.minister false →
+          ∃ grantor t,
+            t < 2 ∧
+              sorry () grantor false t ∧
+                sorry () grantor (sorry ()).conferral.minister (sorry ()).conferral.baptism
+                  (sorry ()).conferral.recipient false t) →
+      sorry () (sorry ()).celebrationPlace true ∧
+        sorry () (sorry ()).conferral.minister true ∧
+          ∀ (x : (sorry ()).conferral.person) (x_1 : Nat),
+            x_1 < 2 →
+              sorry () x true x_1 →
+                ¬sorry () x (sorry ()).conferral.minister (sorry ()).conferral.baptism (sorry ()).conferral.recipient
+                    true x_1)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12533:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12533:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12536:61: error: Type mismatch
+  fun x minister x_1 x_2 x_3 x_4 => minister = 2
+has type
+  __src✝.site.conferral.person →
+    Nat → __src✝.site.conferral.conferral → __src✝.site.conferral.person → __src✝.territory → Nat → Prop
+but is expected to have type
+  __src✝.site.conferral.person →
+    __src✝.site.conferral.person →
+      __src✝.site.conferral.conferral → __src✝.site.conferral.person → __src✝.territory → Nat → Prop
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12536:114: error: unsolved goals
+⊢ ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+    ((sorry () (sorry ()).celebrationPlace false →
+        sorry () (sorry ()).conferral.minister false →
+          ∃ grantor t,
+            t < 2 ∧
+              sorry () grantor false t ∧
+                sorry () grantor (sorry ()).conferral.minister (sorry ()).conferral.baptism
+                  (sorry ()).conferral.recipient false t) →
+      sorry () (sorry ()).celebrationPlace true ∧
+        sorry () (sorry ()).conferral.minister true ∧
+          ∀ (x : (sorry ()).conferral.person) (x_1 : Nat),
+            x_1 < 2 →
+              sorry () x true x_1 →
+                ¬sorry () x (sorry ()).conferral.minister (sorry ()).conferral.baptism (sorry ()).conferral.recipient
+                    true x_1)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12538:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12538:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12541:84: error: Type mismatch
+  false
+has type
+  Bool
+but is expected to have type
+  __src✝.site.conferral.conferral
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12541:96: error: unsolved goals
+⊢ ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+    ((sorry () (sorry ()).celebrationPlace false →
+        sorry () (sorry ()).conferral.minister false → ∃ grantor t, t < 2 ∧ sorry () grantor false t ∧ sorry ()) →
+      sorry () (sorry ()).celebrationPlace true ∧
+        sorry () (sorry ()).conferral.minister true ∧
+          ∀ (x : (sorry ()).conferral.person) (x_1 : Nat), x_1 < 2 → sorry () x true x_1 → ¬sorry ())
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12543:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12543:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12546:61: error: Type mismatch
+  fun x x_1 x_2 p x_3 x_4 => p = 2
+has type
+  __src✝.site.conferral.person →
+    __src✝.site.conferral.person → __src✝.site.conferral.conferral → Nat → __src✝.territory → Nat → Prop
+but is expected to have type
+  __src✝.site.conferral.person →
+    __src✝.site.conferral.person →
+      __src✝.site.conferral.conferral → __src✝.site.conferral.person → __src✝.territory → Nat → Prop
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12546:100: error: unsolved goals
+⊢ ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+    ((sorry () (sorry ()).celebrationPlace false →
+        sorry () (sorry ()).conferral.minister false →
+          ∃ grantor t,
+            t < 2 ∧
+              sorry () grantor false t ∧
+                sorry () grantor (sorry ()).conferral.minister (sorry ()).conferral.baptism
+                  (sorry ()).conferral.recipient false t) →
+      sorry () (sorry ()).celebrationPlace true ∧
+        sorry () (sorry ()).conferral.minister true ∧
+          ∀ (x : (sorry ()).conferral.person) (x_1 : Nat),
+            x_1 < 2 →
+              sorry () x true x_1 →
+                ¬sorry () x (sorry ()).conferral.minister (sorry ()).conferral.baptism (sorry ()).conferral.recipient
+                    true x_1)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12548:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12548:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12551:112: error: unsolved goals
+⊢ ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+    ((sorry () (sorry ()).celebrationPlace false →
+        sorry () (sorry ()).conferral.minister false → ∃ grantor t, t < 2 ∧ sorry () grantor false t) →
+      sorry () (sorry ()).celebrationPlace true ∧ sorry () (sorry ()).conferral.minister true)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12553:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12553:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12556:92: error: unsolved goals
+⊢ ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+    ((sorry () (sorry ()).celebrationPlace false → ¬sorry () (sorry ()).conferral.minister false) →
+      sorry () (sorry ()).celebrationPlace true ∧ sorry () (sorry ()).conferral.minister true)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12558:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12558:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12561:92: error: unsolved goals
+⊢ ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+    ((sorry () (sorry ()).celebrationPlace false → ¬sorry () (sorry ()).conferral.minister false) →
+      sorry () (sorry ()).celebrationPlace true ∧ sorry () (sorry ()).conferral.minister true)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12563:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12563:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12566:108: error: Type mismatch
+  true
+has type
+  Bool
+but is expected to have type
+  __src✝.conferral.conferral
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12566:190: error: unsolved goals
+⊢ {
+        site :=
+          { conferral := (sorry ()).conferral, place := (sorry ()).place,
+            celebrationPlace := (sorry ()).celebrationPlace, necessityInConferral := sorry (),
+            isChurch := (sorry ()).isChurch, isOratory := (sorry ()).isOratory,
+            isProperPlaceCategoryByCanon857p1 := (sorry ()).isProperPlaceCategoryByCanon857p1 },
+        territory := Bool, administrationTime := 2, actualAdministrationAttempted := True,
+        actualAdministrationPerformed := True, territorialContextReviewed := True, relevantTerritoryAtSite := sorry (),
+        isTerritoryOfAnotherFor := sorry (), competentToGrantLicenseAt := sorry (),
+        actuallyIssuedApplicableLicense := fun x x_1 x_2 x_3 x_4 x_5 => False }.actualAdministration →
+    ¬sorry () (sorry ()).conferral.baptism (sorry ()).conferral.recipient →
+      (sorry () (sorry ()).celebrationPlace false →
+          sorry () (sorry ()).conferral.minister false →
+            {
+                  site :=
+                    { conferral := (sorry ()).conferral, place := (sorry ()).place,
+                      celebrationPlace := (sorry ()).celebrationPlace, necessityInConferral := sorry (),
+                      isChurch := (sorry ()).isChurch, isOratory := (sorry ()).isOratory,
+                      isProperPlaceCategoryByCanon857p1 := (sorry ()).isProperPlaceCategoryByCanon857p1 },
+                  territory := Bool, administrationTime := 2, actualAdministrationAttempted := True,
+                  actualAdministrationPerformed := True, territorialContextReviewed := True,
+                  relevantTerritoryAtSite := sorry (), isTerritoryOfAnotherFor := sorry (),
+                  competentToGrantLicenseAt := sorry (),
+                  actuallyIssuedApplicableLicense := fun x x_1 x_2 x_3 x_4 x_5 => False }.dueTerritorialLicense
+              false) ∧
+        (sorry () (sorry ()).celebrationPlace true →
+          sorry () (sorry ()).conferral.minister true →
+            {
+                  site :=
+                    { conferral := (sorry ()).conferral, place := (sorry ()).place,
+                      celebrationPlace := (sorry ()).celebrationPlace, necessityInConferral := sorry (),
+                      isChurch := (sorry ()).isChurch, isOratory := (sorry ()).isOratory,
+                      isProperPlaceCategoryByCanon857p1 := (sorry ()).isProperPlaceCategoryByCanon857p1 },
+                  territory := Bool, administrationTime := 2, actualAdministrationAttempted := True,
+                  actualAdministrationPerformed := True, territorialContextReviewed := True,
+                  relevantTerritoryAtSite := sorry (), isTerritoryOfAnotherFor := sorry (),
+                  competentToGrantLicenseAt := sorry (),
+                  actuallyIssuedApplicableLicense := fun x x_1 x_2 x_3 x_4 x_5 => False }.dueTerritorialLicense
+              true)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12567:38: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12567:73: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12570:100: error: Type mismatch
+  false
+has type
+  Bool
+but is expected to have type
+  __src✝.conferral.conferral
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12570:175: error: unsolved goals
+⊢ ¬sorry () ∧
+    ((sorry () (sorry ()).celebrationPlace false → ¬sorry () (sorry ()).conferral.minister false) →
+      sorry () (sorry ()).celebrationPlace true ∧ sorry () (sorry ()).conferral.minister true)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12572:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12572:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12576:38: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12574:0: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12579:34: error: Type mismatch
+  __src✝.necessityInConferral
+has type
+  __src✝.conferral.conferral → __src✝.conferral.person → Prop
+but is expected to have type
+  infantBaptism851i2.conferral → infantBaptism851i2.person → Prop
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12579:241: error: unsolved goals
+⊢ (sorry ()).conferral.actuallyWashWithWater (sorry ()).conferral.baptism (sorry ()).conferral.recipient →
+    ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient →
+      (sorry () (sorry ()).celebrationPlace false →
+          sorry () (sorry ()).conferral.minister false →
+            { site := sorry (), territory := Bool, administrationTime := 2, actualAdministrationAttempted := False,
+                  actualAdministrationPerformed := False, territorialContextReviewed := True,
+                  relevantTerritoryAtSite := sorry (), isTerritoryOfAnotherFor := sorry (),
+                  competentToGrantLicenseAt := sorry (),
+                  actuallyIssuedApplicableLicense := fun x x_1 x_2 x_3 x_4 x_5 => False }.dueTerritorialLicense
+              false) ∧
+        (sorry () (sorry ()).celebrationPlace true →
+          sorry () (sorry ()).conferral.minister true →
+            { site := sorry (), territory := Bool, administrationTime := 2, actualAdministrationAttempted := False,
+                  actualAdministrationPerformed := False, territorialContextReviewed := True,
+                  relevantTerritoryAtSite := sorry (), isTerritoryOfAnotherFor := sorry (),
+                  competentToGrantLicenseAt := sorry (),
+                  actuallyIssuedApplicableLicense := fun x x_1 x_2 x_3 x_4 x_5 => False }.dueTerritorialLicense
+              true)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12580:93: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12580:109: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration, territorial862]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12583:172: error: unsolved goals
+⊢ (sorry ()).conferral.actuallyWashWithWater (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+    ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient ∧
+      ((sorry () (sorry ()).celebrationPlace false → ¬sorry () (sorry ()).conferral.minister false) →
+        sorry () (sorry ()).celebrationPlace true ∧ sorry () (sorry ()).conferral.minister true)
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12585:60: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12585:95: warning: This simp argument is unused:
+  infantBaptism851i2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [TerritorialFacultyByCanon862, TerritorialBaptismCaseByCanon862.actualAdministration,
+    TerritorialBaptismCaseByCanon862.dueTerritorialLicense, territorial862, baptismPlace857p1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12588:68: error: unsolved goals
+⊢ ¬(sorry ()).necessityInConferral (sorry ()).conferral.baptism (sorry ()).conferral.recipient
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12589:93: warning: declaration uses `sorry`
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12594:52: error: Type mismatch
+  no
+has type
+  (let __src := territorial862;
+        { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+          actualAdministrationAttempted := __src.actualAdministrationAttempted,
+          actualAdministrationPerformed := __src.actualAdministrationPerformed,
+          territorialContextReviewed := __src.territorialContextReviewed, relevantTerritoryAtSite := fun x x_1 => True,
+          isTerritoryOfAnotherFor := fun x x_1 => True, competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+          actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).site.necessityInConferral
+    (let __src := territorial862;
+          { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+            actualAdministrationAttempted := __src.actualAdministrationAttempted,
+            actualAdministrationPerformed := __src.actualAdministrationPerformed,
+            territorialContextReviewed := __src.territorialContextReviewed,
+            relevantTerritoryAtSite := fun x x_1 => True, isTerritoryOfAnotherFor := fun x x_1 => True,
+            competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+            actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).site.conferral.baptism
+    (let __src := territorial862;
+          { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+            actualAdministrationAttempted := __src.actualAdministrationAttempted,
+            actualAdministrationPerformed := __src.actualAdministrationPerformed,
+            territorialContextReviewed := __src.territorialContextReviewed,
+            relevantTerritoryAtSite := fun x x_1 => True, isTerritoryOfAnotherFor := fun x x_1 => True,
+            competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+            actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).site.conferral.recipient
+but is expected to have type
+  False
+review\audit\comprehensive-semantic\worker-2\Regression.lean:12596:2: error: Tactic `cases` failed: major premise type is not an inductive type
+  ?m.46
+
+Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.
+
+h :
+  TerritorialFacultyByCanon862
+    (let __src := territorial862;
+    { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+      actualAdministrationAttempted := __src.actualAdministrationAttempted,
+      actualAdministrationPerformed := __src.actualAdministrationPerformed,
+      territorialContextReviewed := __src.territorialContextReviewed, relevantTerritoryAtSite := fun x x_1 => True,
+      isTerritoryOfAnotherFor := fun x x_1 => True, competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+      actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense })
+w✝¹ :
+  (let __src := territorial862;
+        { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+          actualAdministrationAttempted := __src.actualAdministrationAttempted,
+          actualAdministrationPerformed := __src.actualAdministrationPerformed,
+          territorialContextReviewed := __src.territorialContextReviewed, relevantTerritoryAtSite := fun x x_1 => True,
+          isTerritoryOfAnotherFor := fun x x_1 => True, competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+          actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).site.conferral.person
+w✝ : Nat
+left✝ :
+  w✝ <
+    (let __src := territorial862;
+      { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+        actualAdministrationAttempted := __src.actualAdministrationAttempted,
+        actualAdministrationPerformed := __src.actualAdministrationPerformed,
+        territorialContextReviewed := __src.territorialContextReviewed, relevantTerritoryAtSite := fun x x_1 => True,
+        isTerritoryOfAnotherFor := fun x x_1 => True, competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+        actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).administrationTime
+competence :
+  (let __src := territorial862;
+      { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+        actualAdministrationAttempted := __src.actualAdministrationAttempted,
+        actualAdministrationPerformed := __src.actualAdministrationPerformed,
+        territorialContextReviewed := __src.territorialContextReviewed, relevantTerritoryAtSite := fun x x_1 => True,
+        isTerritoryOfAnotherFor := fun x x_1 => True, competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+        actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).competentToGrantLicenseAt
+    w✝¹ false w✝
+right✝ :
+  (let __src := territorial862;
+      { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+        actualAdministrationAttempted := __src.actualAdministrationAttempted,
+        actualAdministrationPerformed := __src.actualAdministrationPerformed,
+        territorialContextReviewed := __src.territorialContextReviewed, relevantTerritoryAtSite := fun x x_1 => True,
+        isTerritoryOfAnotherFor := fun x x_1 => True, competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+        actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).actuallyIssuedApplicableLicense
+    w✝¹
+    (let __src := territorial862;
+          { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+            actualAdministrationAttempted := __src.actualAdministrationAttempted,
+            actualAdministrationPerformed := __src.actualAdministrationPerformed,
+            territorialContextReviewed := __src.territorialContextReviewed,
+            relevantTerritoryAtSite := fun x x_1 => True, isTerritoryOfAnotherFor := fun x x_1 => True,
+            competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+            actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).site.conferral.minister
+    (let __src := territorial862;
+          { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+            actualAdministrationAttempted := __src.actualAdministrationAttempted,
+            actualAdministrationPerformed := __src.actualAdministrationPerformed,
+            territorialContextReviewed := __src.territorialContextReviewed,
+            relevantTerritoryAtSite := fun x x_1 => True, isTerritoryOfAnotherFor := fun x x_1 => True,
+            competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+            actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).site.conferral.baptism
+    (let __src := territorial862;
+          { site := __src.site, territory := __src.territory, administrationTime := __src.administrationTime,
+            actualAdministrationAttempted := __src.actualAdministrationAttempted,
+            actualAdministrationPerformed := __src.actualAdministrationPerformed,
+            territorialContextReviewed := __src.territorialContextReviewed,
+            relevantTerritoryAtSite := fun x x_1 => True, isTerritoryOfAnotherFor := fun x x_1 => True,
+            competentToGrantLicenseAt := __src.competentToGrantLicenseAt,
+            actuallyIssuedApplicableLicense := __src.actuallyIssuedApplicableLicense }).site.conferral.recipient
+    false w✝
+x✝ : ?m.46
+⊢ False
+
+exit=1

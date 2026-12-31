@@ -1,0 +1,13 @@
+{
+  "canon": 838,
+  "provision": "p1",
+  "page_zero_based": 183,
+  "printed_page": 153,
+  "normalized_page_sha256": "8e92a2ca6e8dd1f6ef698671e37bab21a1c755aa14c64ea4cb693ebbad483710",
+  "start": 302,
+  "end": 460,
+  "observed": "Sacrae liturgiae moderatio ab Ecclesiae auctoritate unice pendet : quae quidem est penes Apostolicam ..Sedem et, ad normam iuris, penes Episcopum dioecesanum.",
+  "clause_sha256": "1d256ffebc8262a35e3bafc3710589861b5161ddcf3008f7d599b771aab604c3",
+  "pinned_archive": "Sacrae liturgiae moderatio ab Ecclesiae auctoritate unice pendet: quae quidem est penes Apostolicam Sedem et, ad normam iuris, penes Episcopum dioecesanum.",
+  "review_limit": "The printed page visibly has two small dots before Sedem. The 1983 wording is otherwise identical to the pinned archive and 2017 p1 replacement. Archive grammatical punctuation is retained; no invented erratum or source repair. Historical applicability remains qualified."
+}

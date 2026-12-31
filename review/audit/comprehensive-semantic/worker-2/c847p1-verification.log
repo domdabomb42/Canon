@@ -1,0 +1,85 @@
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/SacramentalFoundations.olean CanonLaw/Stage4/SacramentalFoundations.lean
+
+exit=0
+lean -j1 -o .lake/build/lib/lean/CanonLaw/Stage4/BookIVSubstantive.olean CanonLaw/Stage4/BookIVSubstantive.lean
+CanonLaw/Stage4/BookIVSubstantive.lean:100:5: warning: Variable name `nonCatholic` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nonCatholic
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:523:5: warning: Variable name `human` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _human
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:973:5: warning: Variable name `missingOpportunity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingOpportunity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:974:5: warning: Variable name `missingContrition` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingContrition
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:3196:5: warning: Variable name `reserved` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _reserved
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4397:5: warning: Variable name `baptized` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _baptized
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:4445:5: warning: Variable name `certain` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _certain
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5354:5: warning: Variable name `noException` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _noException
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/BookIVSubstantive.lean:5355:5: warning: Variable name `missingRetroactivity` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _missingRetroactivity
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\Regression.lean
+review\audit\comprehensive-semantic\worker-2\Regression.lean:10099:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [generalSacramentalNorm844p5] at competent
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+exit=0
+lean -j1 tests/fixtures/stage4_source_omission_cases.lean
+
+exit=0
+lean -j1 review\audit\comprehensive-semantic\worker-2\c847p1-Proof.lean
+'CanonLaw.Stage4.SacramentalFoundations.SacredOilUseByCanon847' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.SacredOilUseByCanon847.bishopConsecratesOrBlesses' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.SacredOilUseByCanon847.authorityEquivalentBlessesAnointingOilByCanon999n1' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.SacredOilUseByCanon847.presbyterBlessesAnointingOilByCanon999n2' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.SacredOilUseByCanon847.authorizedOilConsecrationOrBlessing' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.SacredOilUseByCanon847.administrationWithinScope' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.SacredOilUseByCanon847p1' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.canon847p1_old_oil_is_confined_to_necessity_exception' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.canon847p1_non_old_oil_must_be_recent' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.canon847p1_used_oil_must_be_plant_oil_with_specific_blessing_authority' does not depend on any axioms
+
+exit=0
