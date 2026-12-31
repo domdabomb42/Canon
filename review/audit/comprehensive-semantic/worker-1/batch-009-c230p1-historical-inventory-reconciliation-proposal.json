@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "proposal_id": "w1-c230p1-aas-1983-historical-assignment",
+  "proposal_status": "pending_central_inventory_and_assignment_review",
+  "worker": 1,
+  "primary_credit": 0,
+  "frozen_primary_inventory": {
+    "file": "review/audit/comprehensive-semantic/inventory.json",
+    "sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6",
+    "count": 3770,
+    "direct_effect": "No primary ID additions, removals, substitutions or count changes."
+  },
+  "frozen_assignment": {
+    "file": "review/audit/comprehensive-semantic/assignments-v2.json",
+    "sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+    "generation": "six-worker-v2-20261220",
+    "count": 3770,
+    "worker_1_primary_count": 792,
+    "worker_1_primary_checkpoint": 450,
+    "worker_1_next_primary_identity": "CIC:242:p2@archive-be259afe3e25"
+  },
+  "existing_primary_receipts": [
+    {
+      "stable_id": "CIC:230:p1@CIC:230:p1:spiritus_domini_2021",
+      "worker": 1,
+      "ordinal": 420,
+      "wording": "2021 registered replacement, Laici"
+    },
+    {
+      "stable_id": "CIC:230:p1@archive-be259afe3e25",
+      "worker": 1,
+      "ordinal": 421,
+      "wording": "pinned archive HTML already reproducing 2021 wording, Laici"
+    }
+  ],
+  "candidate_historical_witness": {
+    "stable_id": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+    "version_track": "pinned_1983_archive_witness",
+    "canon": 230,
+    "clause": "p1",
+    "source_label": "1983 printed AAS, Vol. LXXV Pars II p37, locked OCR witness",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "pinned_latin_coordinates": {
+      "coordinate": "normalized_pdf_page_text",
+      "page_zero_based": 67,
+      "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+      "start": 974,
+      "end": 1272,
+      "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+      "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+    },
+    "source_collation_report": "review/audit/comprehensive-semantic/worker-1/supplemental-sources/c230p1-missing-original-version-proposal.json",
+    "source_collation_sha256": "15ceb4d45e7717db4ac36af0d4c633b0a78655f4915c7b53795bdb5646912c00",
+    "official_aligned_english_status": "unavailable_in_pinned_official_translation_inventory",
+    "alternate_english_candidate": {
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/9033",
+      "cache_path": "data/raw/supplemental/c230p1-wipolex-historical-en.html",
+      "source_sha256": "8379552e08b85a4b1269b696711a8b59b3d6064a524231073298bb5bb7c0228f",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_text_sha256": "011ab9080d71212da70385c89c644e93271153efe188a4c40f2550a3be958f40",
+      "start": 89883,
+      "end": 90223,
+      "clause_text_sha256": "075ec9dd63b1dc5a9d1647006b2d2eaeeb04019845af3eca10676b6165c9511d",
+      "status": "historical_wording_secondary_repository_not_controlling",
+      "qualification": "WIPO Lex reproduction of earlier English Code wording, exact lay men text. Not an official Vatican translation certification; independent coordinator review required before adopting as versioned English witness."
+    },
+    "version_distinction": "1983 Viri laici source is male-specific. Spiritus Domini substitutes 2021 Laici wording. The 1992 c.230 ?2 authentic interpretation does not replace the text of c.230 ?1.",
+    "law_in_force_certified": false,
+    "direct_stage4_model_status": "unassessed_historical_supplement",
+    "source_status": "independently_bound_to_exact_frozen_pdf_bytes_and_coordinates"
+  },
+  "assignment_change_proposed": {
+    "kind": "supplemental_historical_inventory_without_primary_denominator_change",
+    "coordinator_approval_required": true,
+    "assign_only_after_acceptance": true,
+    "proposed_exclusive_owner": 1,
+    "branch": "comprehensive-semantic-worker-1",
+    "module": "CanonLaw/Stage4/FaithfulRights.lean",
+    "supplemental_queue": [
+      "CIC:230:p1@1983-aas-85cd71a9fcf1"
+    ],
+    "status": "not_assigned_not_claimed",
+    "tracking": "Record a stable supplement key and a separate supplemental checkpoint, independent disposition and covered historical count. Keep the frozen primary inventory, v2 queue, 50-item batch boundaries, integration credits and validation sample population intact.",
+    "review_after_assignment": [
+      "Independently assess the male qualification, governing conference decree, age and qualities, prescribed rite, stable conferral and non-entitlement consequence against exact 1983 Latin.",
+      "Separate earlier WIPO English corroboration from available official translation; use unavailable official historical alignment when appropriate.",
+      "Require historical-version-specific terminology and positive, negative and boundary tests. Do not share the 2021 no-sex-gate as the whole 1983 model.",
+      "Verify affected module and theorem mappings, retain independent authority/operative date and no general law-in-force conclusion.",
+      "Record central review of the supplemental result with zero primary credit and no automatic inclusion in the fixed Stage 5/7/8 primary synchronization."
+    ],
+    "downstream_plan": "Publish the registered historical source candidate as a separate supplemental provenance attachment after acceptance. Only introduce a separate historical Stage 4 identity or downstream review under an explicit approved supplemental inventory reconciliation, with original 3770 ledger preserved and related reporting independent."
+  }
+}

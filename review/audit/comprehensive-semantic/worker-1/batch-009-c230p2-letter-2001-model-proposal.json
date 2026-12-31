@@ -1,0 +1,86 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "primary_credit": 0,
+  "parent_commit": "96f8a36b4a5daa6aa715b33c16bcca1ccbd06d14",
+  "checkpoint_unchanged": 450,
+  "next_primary_identity": "CIC:242:p2@archive-be259afe3e25",
+  "anchor_stable_id": "CIC:230:p2@archive-be259afe3e25",
+  "issue_id": "worker1-c230p2-2001-letter-noncompulsion-and-nonexclusion-model-scope",
+  "status": "draft_pending_compiler_and_coordinator_review",
+  "compiler_executed": false,
+  "category_3_status": "open",
+  "law_in_force_certified": false,
+  "source_record": "batch-009-source-remediation-proposal.json",
+  "source_record_sha256": "31db29f0e304f71bb6e002f477dd46e91bdaf2d950d325920075a83af37e97d9",
+  "source_anchor": {
+    "authentic_response_id": "authentic_interpretation_230p2_1992",
+    "supplementary_application_id": "c230p2_notitiae_2451_00_l_2001",
+    "supplementary_proposed_mappings": [
+      "CanonLaw.Stage4.FaithfulRights.MaleAltarServerGroup",
+      "CanonLaw.Stage4.FaithfulRights.FemaleAltarServiceAuthorizationCase",
+      "CanonLaw.Stage4.FaithfulRights.LimitsApplyByAltarServiceLetter2001",
+      "CanonLaw.Stage4.FaithfulRights.CompulsionProhibitedByAltarServiceLetter2001",
+      "CanonLaw.Stage4.FaithfulRights.ExclusionProhibitedByAltarServiceLetter2001",
+      "CanonLaw.Stage4.FaithfulRights.AuthorizationMeetsAltarServiceLetter2001Limits",
+      "CanonLaw.Stage4.FaithfulRights.altar_service_letter_2001_forbids_compulsion_and_exclusion",
+      "CanonLaw.Stage4.FaithfulRights.FemaleAltarServiceMeetsLetter2001Limits",
+      "CanonLaw.Stage4.FaithfulRights.female_altar_service_letter_2001_scope_preserves_distinct_permission"
+    ]
+  },
+  "regression_fixture": "tests/fixtures/comprehensive_semantic_worker_1_c230p2_letter_2001_supplement.lean",
+  "regression_proof_names": [
+    "worker1_c230p2_2001_reviewed_matching_authorization_can_meet_limits",
+    "worker1_c230p2_2001_local_priest_compulsion_violates_limit",
+    "worker1_c230p2_2001_men_or_boys_exclusion_separately_violates_limit",
+    "worker1_c230p2_2001_other_diocese_priest_outside_this_compulsion_predicate",
+    "worker1_c230p2_2001_other_authorization_cannot_satisfy_candidate_gate",
+    "worker1_c230p2_2001_unreviewed_policy_does_not_discharge_limits",
+    "worker1_c230p2_2001_future_or_unissued_decision_cannot_trigger",
+    "worker1_c230p2_2001_qualified_application_separate_from_1992_permission",
+    "worker1_c230p2_2001_actual_service_kept_separate_from_compulsion",
+    "worker1_c230p2_2001_other_diocese_policy_cannot_meet_candidate_gate",
+    "worker1_c230p2_2001_at_issue_can_trigger_with_exact_matching_scope"
+  ],
+  "axiom_inspection_directives": [
+    "worker1_c230p2_2001_reviewed_matching_authorization_can_meet_limits",
+    "worker1_c230p2_2001_local_priest_compulsion_violates_limit",
+    "worker1_c230p2_2001_men_or_boys_exclusion_separately_violates_limit",
+    "worker1_c230p2_2001_other_diocese_priest_outside_this_compulsion_predicate",
+    "worker1_c230p2_2001_other_authorization_cannot_satisfy_candidate_gate",
+    "worker1_c230p2_2001_unreviewed_policy_does_not_discharge_limits",
+    "worker1_c230p2_2001_future_or_unissued_decision_cannot_trigger",
+    "worker1_c230p2_2001_qualified_application_separate_from_1992_permission",
+    "worker1_c230p2_2001_actual_service_kept_separate_from_compulsion",
+    "worker1_c230p2_2001_other_diocese_policy_cannot_meet_candidate_gate",
+    "worker1_c230p2_2001_at_issue_can_trigger_with_exact_matching_scope",
+    "MaleAltarServerGroup",
+    "FemaleAltarServiceAuthorizationCase",
+    "LimitsApplyByAltarServiceLetter2001",
+    "CompulsionProhibitedByAltarServiceLetter2001",
+    "ExclusionProhibitedByAltarServiceLetter2001",
+    "AuthorizationMeetsAltarServiceLetter2001Limits",
+    "altar_service_letter_2001_forbids_compulsion_and_exclusion",
+    "FemaleAltarServiceMeetsLetter2001Limits",
+    "female_altar_service_letter_2001_scope_preserves_distinct_permission"
+  ],
+  "historical_inventory_proposal": "review/audit/comprehensive-semantic/worker-1/batch-009-c230p1-historical-inventory-reconciliation-proposal.json",
+  "unchanged_primary_artifacts_blob_sha256": {
+    "review/audit/comprehensive-semantic/worker-1/assessments.jsonl": "ba23e39e47b0ba509d04cad563c5e38702435b8c22b20466d51ce5bb2dfbe3d2",
+    "review/audit/comprehensive-semantic/worker-1/checkpoint.json": "61807d4c0e121877612172a6605a7ab39233b894dbf0f6650aeebf85ed1a391e",
+    "review/audit/comprehensive-semantic/worker-1/unresolved_triage.jsonl": "a00cc04f6f876b3c659b8532c887c022004d200730c97d249bf89eb04fd751fb"
+  },
+  "supplement_candidate_file_sha256_worktree": {
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c230p1-historical-inventory-reconciliation-proposal.json": "3028e52127461a2a6741ac2a558b78582256e73bd5edbe67c08d69da13e4c9ee",
+    "tests/fixtures/comprehensive_semantic_worker_1_c230p2_letter_2001_supplement.lean": "15ed4248a1cf1137b55e48d696649bc7e5e03318f66c6294ce69f92a1ea51715",
+    "CanonLaw/Stage4/FaithfulRights.lean": "a7e9f209584df23d101b67817bc0e80c74dd606d85d677eebb8bb5d46a76fce0",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c230-supplement-report.md": "d20b53630773d8cd42f23e64f59affd6f98577b87559cee97071ccb0c9ada464"
+  },
+  "source_gate_status": "frozen manifest, inventory ownership and exact original 1983 AAS and corroborating English coordinates checked",
+  "required_after_compiler_slot": [
+    "Targeted FaithfulRights build",
+    "Eleven regression proofs and direct axiom checks",
+    "Separate source-to-declaration mapping for the 2001 application layer, preserving the 1992 effect anchor",
+    "Independent coordinator substantively reviews this conditional model and integrates its evidence"
+  ]
+}

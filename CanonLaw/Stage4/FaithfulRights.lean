@@ -1541,6 +1541,83 @@ theorem canon230p2_temporary_lector_designation_and_other_lawful_functions
     (h : TemporaryLectorPermissionByCanon230p2 c ∨ OtherLiturgicalFunctionPermissionByCanon230p2 c) :
     TemporaryLiturgicalFunctionByCanon230p2 c := h
 
+inductive MaleAltarServerGroup where
+  | men | boys
+  deriving DecidableEq, Repr
+
+structure FemaleAltarServiceAuthorizationCase where
+  facts : CoherentFacts
+  authorization : EventId
+  bishop : PhysicalPersonId
+  diocese : InstitutionId
+  issuedAt : Instant
+  assessedAt : Instant
+  diocesanBishopAt : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  authorizesFemaleAltarService : EventId -> PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  letterApplicationEstablishedAt : EventId -> InstitutionId -> Instant -> Prop
+  authorizationContentsReviewedAt : EventId -> InstitutionId -> Instant -> Prop
+  priestOfDioceseAt : PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  authorizationRequiresFemaleServers : EventId -> PhysicalPersonId -> InstitutionId -> Instant -> Prop
+  authorizationExcludesFromAltarService : EventId -> InstitutionId -> MaleAltarServerGroup -> Instant -> Prop
+
+/-- A source-relative application of the 27 July 2001 letter to an actual
+diocesan authorization. Applicability to the particular authorization is
+supplied. The condition is independent of any individual deputation or
+altar service and of the authorization's compliance with the limits. -/
+def LimitsApplyByAltarServiceLetter2001 (c : FemaleAltarServiceAuthorizationCase) : Prop :=
+  c.issuedAt.tick <= c.assessedAt.tick ∧
+  c.facts.facts.eventOccurred c.authorization c.issuedAt ∧
+  c.diocesanBishopAt c.bishop c.diocese c.issuedAt ∧
+  c.authorizesFemaleAltarService c.authorization c.bishop c.diocese c.issuedAt ∧
+  c.letterApplicationEstablishedAt c.authorization c.diocese c.assessedAt
+
+/-- The prohibition concerns requiring a priest of this diocese to use
+female altar servers through this authorization. -/
+def CompulsionProhibitedByAltarServiceLetter2001
+    (c : FemaleAltarServiceAuthorizationCase) (priest : PhysicalPersonId) : Prop :=
+  LimitsApplyByAltarServiceLetter2001 c ∧ c.priestOfDioceseAt priest c.diocese c.assessedAt
+
+/-- The separately published application protects men and boys against
+exclusion as eligible groups by this authorization. Individual selection,
+qualification and entitlement are separate questions. -/
+def ExclusionProhibitedByAltarServiceLetter2001
+    (c : FemaleAltarServiceAuthorizationCase) (_group : MaleAltarServerGroup) : Prop :=
+  LimitsApplyByAltarServiceLetter2001 c
+
+def AuthorizationMeetsAltarServiceLetter2001Limits (c : FemaleAltarServiceAuthorizationCase) : Prop :=
+  LimitsApplyByAltarServiceLetter2001 c ∧
+  c.authorizationContentsReviewedAt c.authorization c.diocese c.assessedAt ∧
+  (∀ priest, c.priestOfDioceseAt priest c.diocese c.assessedAt →
+    ¬ c.authorizationRequiresFemaleServers c.authorization priest c.diocese c.assessedAt) ∧
+  (∀ group, ¬ c.authorizationExcludesFromAltarService c.authorization c.diocese group c.assessedAt)
+
+theorem altar_service_letter_2001_forbids_compulsion_and_exclusion
+    (c : FemaleAltarServiceAuthorizationCase)
+    (scope : LimitsApplyByAltarServiceLetter2001 c) :
+    (∀ priest, c.priestOfDioceseAt priest c.diocese c.assessedAt →
+      CompulsionProhibitedByAltarServiceLetter2001 c priest) ∧
+    (∀ group, ExclusionProhibitedByAltarServiceLetter2001 c group) :=
+  ⟨fun _ membership => ⟨scope, membership⟩, fun _ => scope⟩
+
+/-- The case-level 1992/1994 permission and the 2001 policy conditions
+are tested separately. The compared policy is the same local authorization
+underlying the proposed female candidate's permission. -/
+def FemaleAltarServiceMeetsLetter2001Limits
+    (c : FemaleAltarServiceAuthorizationCase) (candidate : TemporaryLiturgicalCase) : Prop :=
+  AltarServicePermissionByAuthenticInterpretation230p2 candidate ∧
+  candidate.candidateSex = .female ∧
+  candidate.bishopDecision = c.authorization ∧ candidate.bishopDecisionAt = c.issuedAt ∧
+  candidate.bishop = c.bishop ∧ candidate.diocese = c.diocese ∧
+  candidate.role.baptismalPerson.assessedAt = c.assessedAt ∧
+  AuthorizationMeetsAltarServiceLetter2001Limits c
+
+theorem female_altar_service_letter_2001_scope_preserves_distinct_permission
+    (c : FemaleAltarServiceAuthorizationCase) (candidate : TemporaryLiturgicalCase)
+    (h : FemaleAltarServiceMeetsLetter2001Limits c candidate) :
+    AltarServicePermissionByAuthenticInterpretation230p2 candidate ∧
+      AuthorizationMeetsAltarServiceLetter2001Limits c :=
+  ⟨h.1, h.2.2.2.2.2.2.2⟩
+
 inductive LaySupplyFunction where
   | ministryOfWord (reservedHomily : Bool)
   | presideLiturgicalPrayer (reservedPriestlyEucharisticPrayerOrAct : Bool)
