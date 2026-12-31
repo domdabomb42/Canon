@@ -1,0 +1,52 @@
+{
+  "stable_id": "CIC:885:p1@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "cross_canon": {
+    "CIC:843:p1@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "df0c34db64ba99e5c2d97df90430407e455c1a2298a1b78c282c842bbe3378f4",
+        "span": [
+          4740,
+          4881
+        ],
+        "excerpt": "Ministri sacri denegare non possunt sacramenta iis qui opportune eadem petant, rite sint dispositi, nec iure ab iis recipiendis prohibeantur."
+      },
+      "scope": "Ministerial non-denial has its exact opportunity, disposition and no-legal-prohibition conditions. It neither replaces the bishop's provision duty nor defines in a conclusive way when every request is rite et rationabiliter made."
+    },
+    "CIC:884:p1@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "db1f225401c83daa6e448f5df51515240874b29d132fa100076b225d5ca8beb9",
+        "span": [
+          19157,
+          19402
+        ],
+        "excerpt": "Episcopus dioecesanus confirmationem administret per se ipse aut curet ut per alium Episcopum administretur; quod si necessitas id requirat, facultatem concedere potest uni vel pluribus determinatis presbyteris, qui hoc sacramentum administrent."
+      },
+      "scope": "Independent scope for arrangement by same bishop or another bishop and for a necessity-based grant to a specifically determined presbyter."
+    },
+    "CIC:890:main@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "c05fa9e3a959efbcfdfef2fffcdbd5e7eab16e796b6e1e2cf0ec57caf9bd45bb",
+        "span": [
+          20980,
+          21183
+        ],
+        "excerpt": "Fideles tenentur obligatione hoc sacramentum tempestive recipiendi; curent parentes, animarum pastores, praesertim parochi, ut fideles ad illud recipiendum rite instruantur et opportuno tempore accedant."
+      },
+      "scope": "Receipt at a proper time and instructional care by parents and pastors are independently held duties, with no implication their fulfillment alone discharges the diocesan bishop."
+    }
+  },
+  "scope": "The diocesan bishop is obliged to take care of conferral for his subjects who seek properly and reasonably. The exact norm does not specify a numerical deadline, express-written-only request type or use of one minister in every case; legal and event facts are supplied."
+}

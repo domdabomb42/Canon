@@ -1,0 +1,78 @@
+{
+  "stable_id": "CIC:880:p2@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "latin_code_cross_references": {
+    "CIC:847:p1@archive-853b93dd0ad7": {
+      "witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "7845550a25a2b4369b28c608f277a3ad4f3b081ace9e32802604c2b68e1b805d",
+        "span": [
+          7408,
+          7687
+        ],
+        "excerpt": "In administrandis sacramentis, in quibus sacra olea adhibenda sunt, minister uti debet oleis ex olivis aut aliis ex plantis expressis atque, salvo praescripto can. 999, n. 2, ab Episcopo consecratis vel benedictis, et quidem, recenter; veteribus ne utatur, nisi adsit necessitas."
+      },
+      "scope": "General prior consecration or blessing by bishop, with reserved c999 n2 and old-oil necessity accommodation, is tracked separately. Exact requirement to consecrate confirmation chrism remains specific to c880 §2."
+    },
+    "CIC:882:main@archive-853b93dd0ad7": {
+      "witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee",
+        "span": [
+          18529,
+          18726
+        ],
+        "excerpt": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris universalis aut peculiaris concessionis competentis auctoritatis instructus."
+      },
+      "scope": "Presbyter's confirmation faculty is separate from the act of consecrating this oil. Ordinary bishop minister or qualifying priest acts in distinct ministry role."
+    },
+    "CIC:999:main@archive-853b93dd0ad7": {
+      "witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "fa3e693aaca905da57df6cbdf5e18f794bd648ed09bc5729988e5c609a46fa3b",
+        "span": [
+          53727,
+          53805
+        ],
+        "excerpt": "Praeter Episcopum, oleum in unctione infirmorum adhibendum benedicere possunt:"
+      },
+      "scope": "The case concerns anointing of the sick, not confirmation oil."
+    },
+    "CIC:999:maini2@archive-853b93dd0ad7": {
+      "witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "639dff6fc8f977a5520e2da284a9dc906c048f6be88d9386160359aee9e1218b",
+        "span": [
+          53856,
+          53935
+        ],
+        "excerpt": "in casu necessitatis, quilibet presbyter in ipsa tamen celebratione sacramenti."
+      },
+      "scope": "Presbyter's necessity route concerns actual blessing for anointing of the sick in its own celebration, without extending it to chrism."
+    }
+  },
+  "eastern_comparator": {
+    "url": "https://www.vatican.va/content/john-paul-ii/la/apost_constitutions/documents/hf_jp-ii_apc_19901018_codex-can-eccl-orient-2.html",
+    "path": "c868-cceo-1990-la-part2.html",
+    "source_sha256": "4114101ce85ee0cb031eea3b39b568abcd4ab7932c02e5d0ea3cb325b0032099",
+    "coordinate": "bs4_html_parser_visible_text_collapsed_whitespace",
+    "page_text_sha256": "f21b6db084b3142b8e8d9315547ec2785c72cf5c8b85e4993184cd29f8f60d12",
+    "start": 119522,
+    "end": 119720,
+    "slice_sha256": "b27679f935a0369fa9d8db4702e82e35e4dcb2e0eedd6e5385a43284912ea17a",
+    "text": "Can. 693 - Sanctum myrum, quod ex oleo olivarum aut aliarum plantarum et ex aromatibus constat, a solo Episcopo conficitur salvo iure particulari, secundum quod haec potestas Patriarchae reservatur.",
+    "scope": "Separate myron matter, episcopal preparation and particular-law reservation to Patriarch; do not import the Eastern qualifying reservation into Latin c880 §2."
+  }
+}

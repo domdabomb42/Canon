@@ -1,0 +1,35 @@
+{
+  "stable_id": "CIC:885:p1@archive-853b93dd0ad7",
+  "ordinal": 494,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "The diocesan bishop is obliged to see that confirmation is conferred on his subjects who properly and reasonably seek it.",
+  "model_gap": "Existing BishopConfirmationDutyByCanon885p1 is just diocesanBishopOwesProvisionForSubjects, with no actually seeking trigger, propriety/reasonableness distinction, case identity, or separation of duty from performance. A nonrequesting subject could satisfy the old bare-duty fact and it cannot express the same qualified applicant's unfulfilled duty.",
+  "model_plan": "Bind the responsible diocesan bishop, cognizable subject and actual confirmation request for the same person/case. Propriety and reasonableness are distinct reviews. The statutory obligation to provide care can arise before actual arrangement or conferral. Record separate same-case care, completed conferral and any reviewed fulfillment of the duty. An unrelated sacramental request, unrelated valid confirmation, bare parish planning or nomination of some minister cannot itself discharge the matched duty. Keep recipient eligibility, request procedure and independent minister duties source-specific.",
+  "regression_plan": [
+    "Subject properly and reasonably seeks it; same diocesan bishop's duty arises with conferral still pending or not arranged.",
+    "Unreasonable only, improper only, no request, different subject request, or no subject relationship with this diocesan bishop separately fail this particular trigger.",
+    "Obtaining conferral through constitutionally proper other minister can satisfy performance; a different recipient's conferral or mere generic program cannot discharge this case. Trigger remains conceptually separate from appropriate due arrangements and completed conferral.",
+    "Failure to establish this trigger makes no global denial finding regarding anyone's access or rights, and no validity conclusion follows from requested service.",
+    "An authorized representative can convey a request attributable to the same subject under supplied applicable review without silently creating a written request requirement. Unattributed request or an unknown relationship supplies neither trigger nor refusal conclusion.",
+    "Actual conferral by a proper other minister can coexist with the responsible bishop's fulfilled care on the same reviewed facts. Actual conferral without attribution of the bishop's provision does not prove his own duty performance."
+  ],
+  "source_proposal": "c885-p1-source-review.json",
+  "source_evidence_sha256": "05c5609eb8ff2c545f9d1ae9eb02ff0b6437ced392423893209bfa90cf8faa34",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      161,
+      1136,
+      1270
+    ],
+    "aas_clause_sha256": "d2378874891fb9a4db6e6811db493d50e6121ca6ab8d9110f4b0d319124791c1",
+    "archive_english_note": "ob-liged and confir-mation are retained formatting artifacts, not separate qualification content.",
+    "qualified_request_context": "c885p1-qualified-request-source-review.json",
+    "qualified_request_context_sha256": "d173bd6af92f836dc7c4d75abab5b94c0c2118c9f9ee530ba05746c5b51bccf4"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

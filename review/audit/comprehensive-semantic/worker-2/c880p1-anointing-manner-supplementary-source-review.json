@@ -1,0 +1,128 @@
+{
+  "stable_id": "CIC:880:p1@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "constitution_1971": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+    "source_sha256": "c2d45489cd655e5308b35611259c4eab73cf9936ccb10f5c3b34f2b2b214fcef",
+    "coordinate": "whitespace-collapsed PyMuPDF unsorted get_text with literal hyphenation retained; running-header normalizer would discard uppercase printed formula",
+    "date": "1971-08-15",
+    "supplementary_official_html": "https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19710815_divina-consortium.html",
+    "local_file": "c880p1-aas-63-1971-ocr.pdf",
+    "spans": [
+      {
+        "page_zero_based": 662,
+        "printed_page": 663,
+        "page_text_sha256": "d402d9e49a5f8d8beeceba9a7716f26b6e402f76bb769d4313c1ed58b0565e6e",
+        "start": 1261,
+        "end": 1671,
+        "clause_text_sha256": "4e7235312f1422cf45c85763a1313aa8c92ff1e929385aa5e3e72acd54924d92",
+        "text": "Quapropter, ut ritus Confirmationis recognitio ad ipsam etiam ritus sacramentalis essentiam congruenter pertineat, Su- prema Nostra Auctoritate Apostolica decernimus et constitui- mus, ut ea, quae sequuntur, in Ecclesia Latina in posterum serventur : SACRAMENTUM CONFIRMATIONIS CONFERTUR PER UNCTIONEM CHRISMATIS IN FRONTE, QUAE FIT MANUS IMPOSITIONE, ATQUE PER VERBA: «ACCIPE SIGNACULUM DONI SPIRITUS SANCTI».",
+        "raster_name": "c880p1-aas-1971-p663.png",
+        "raster_sha256": "9dd9b548848021f3e594f6a0cf5027e21a1ea436676a4c03689eb56eb91f01d3"
+      },
+      {
+        "page_zero_based": 663,
+        "printed_page": 664,
+        "page_text_sha256": "d768a58004c71fa281b9626440dabbdb493df0fac6e9554096459feeaf68b52a",
+        "start": 52,
+        "end": 443,
+        "clause_text_sha256": "2da9b167fb2e0f265d6d7d8760d84e2baaa7e50a05814aa81ad3d85bbf46e460",
+        "text": "Impositio vero manuum super electos, quae cum praescripta oratione ante chrismationem fit, etsi ad essentiam ritus sacra- mentalis non pertinet, est tamen magni aestimanda, utpote quae ad eiusdem ritus integram perfectionem et ad pleniorem Sacramenti intellegentiam conferat. Patet eam manuum im- positionem, quae praecedit, differre a manus impositione, qua unctio chrismatis fit in fronte.",
+        "raster_name": "c880p1-aas-1971-p664.png",
+        "raster_sha256": "463405d2ea37275a50ce366b9a6025fa384a1165f9139150f46610d03e47037d"
+      }
+    ],
+    "scope": "The Latin Church source separately describes prior common laying on of hands with prayer and the particular hand imposition by which the recipient's forehead anointing is performed. It specifies the Latin formula. Actual temporal, territorial and language approval for the book remains a case premise; this is no exhaustive validity conclusion.",
+    "historical_book_transition": {
+      "page_zero_based": 663,
+      "page_text_sha256": "d768a58004c71fa281b9626440dabbdb493df0fac6e9554096459feeaf68b52a",
+      "start": 836,
+      "end": 1247,
+      "slice_sha256": "ac7c2abcbb95dde8d15097244a2a06e24764ae04d0efab69e6d2247bb244d2fa",
+      "text": "Cuius Ordinis, novam formam continentis, editio Latina, statim ut prodierit, editio- nes vero vulgares, a Conferentiis Episcopalibus apparatae et ab Apostolica Sede confirmatae, die, quae a singulis eiusmodi Con- ferentiis statuetur, vigere incipient; vetus autem Ordo usque ad finem anni 1972 poterit adhiberi. A die tamen 1 mensis Ianuarii anni 1973 novo tantum Ordine omnibus, ad quos pertinet, erit utendum."
+    }
+  },
+  "responsum_1972": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+    "raw_file": "c880p1-aas-64-1972-ocr.pdf",
+    "source_sha256": "0145cff83a0eb86cad37b486b3b4d1c49881d6582655023d2c09dee0bf29ccd5",
+    "coordinate": "normalized_pdf_page_text",
+    "printed_page": 526,
+    "question_answer_and_approval": {
+      "page_zero_based": 525,
+      "page_text_sha256": "057c4520617a4c3b1ca4c0452bb37b591430ec4378316e96ecd3b61f1bfad11a",
+      "start": 251,
+      "end": 815,
+      "slice_sha256": "2378732a4e67c195b6e413de1f19d1851b9d4461a320e9146bed2ccf5c675fae",
+      "text": "Utrum, iuxta Constitutionem Apostolicam Divinae Consortium Naturae, die 15 augusti 1971 publici iuris factam, minister Confirmationis manum extensam super caput confirmandi imponere debeat gestum chrismationis peragendo, an sufficiat chrismatio cum pollice facta. R. - Ad primum : negative; ad secundum : affirmative ad mentem : mens est : chrismatio ita peracta manus impositionem sufficienter manifestat. Ss.mus Dominus Noster Paulus Pp. VI in Audientia die 9 iunii 1972 infrascripto impertita supradictam decisionem ratam habuit, adprobavit et publicari iussit."
+    },
+    "rendered_page": "c880p1-aas-1972-p526.png",
+    "rendered_page_sha256": "f52a9baa0d746b928ed917cf818a78364361436a4c63b14febec070bbc9b6b8c",
+    "scope": "The papally approved response interpreting the 1971 Latin rite constitution distinguishes actual thumb chrismation from a separately extended hand over the head. It addresses the manner of anointing and does not determine all conditions of a sacramental event."
+  },
+  "notitiae_2020": {
+    "source_url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2020/notitiae-56-%282020%29/Notitiae-597-NS-005-2020.pdf",
+    "raw_file": "c880p1-notitiae-56-2020.pdf",
+    "source_sha256": "d75bbec1e3eea8859f645350a86bae00a7e0990eb127bb228eea27ff4c114c96",
+    "coordinate": "normalized_pdf_page_text",
+    "printed_pages": [
+      86,
+      87,
+      88
+    ],
+    "slices": {
+      "italian_protocol_and_date": {
+        "page_zero_based": 87,
+        "page_text_sha256": "ab77e91b31d43895d60833f9a239e0fdd0fcef690931abf6beee85bf753c4614",
+        "start": 88,
+        "end": 139,
+        "slice_sha256": "7471c850025665e5dd784032a7c0840396194bea4806ee48b2c5fa3c65712a03",
+        "text": "Prot. N. 470/20 Città del Vaticano, 1° ottobre 2020"
+      },
+      "italian_reply_page_86": {
+        "page_zero_based": 87,
+        "page_text_sha256": "ab77e91b31d43895d60833f9a239e0fdd0fcef690931abf6beee85bf753c4614",
+        "start": 1129,
+        "end": 1621,
+        "slice_sha256": "7fdb14abb8beff767c20ea8b5b338d8781e1ff2ba27e9035a3fd49b89ef31b21",
+        "text": "La seconda questione, riguardante l’uso di uno strumento come i tamponi, è stata recentemente sottoposta al Pontificio Consiglio per l’Interpretazione dei Testi Legislativi. La risposta formale a questa domanda è stata la seguente: “Per la validità del sacramento della Confermazione, il diritto stabilisce che sia conferito dal ministro ordinario e dal presbitero provvisto di facoltà e mediante l’unzione del crisma sulla fronte, con la pronuncia delle parole prescritte nei libri liturgici"
+      },
+      "italian_reply_page_87": {
+        "page_zero_based": 88,
+        "page_text_sha256": "dc691ec27320afa32fe7c328dbc5a55a15407962a5ad1ae926ba832f5f1ef1df",
+        "start": 38,
+        "end": 309,
+        "slice_sha256": "b034b5b028060615547aa21dfa9d37ccd098d9ccec6a9f1231cf35f7061cd175",
+        "text": "(cf. cann. 880 § 1 e 882 CIC). L’uso da parte del ministro di eventuale strumenti (guanti, tamponi...), non tocca la validità del sacramento”. Tuttavia, sottolineiamo che tali pratiche, qualora adottate, sono destinate a durare solo fino alla fine dell’attuale emergenza."
+      },
+      "english_protocol_and_date": {
+        "page_zero_based": 88,
+        "page_text_sha256": "dc691ec27320afa32fe7c328dbc5a55a15407962a5ad1ae926ba832f5f1ef1df",
+        "start": 632,
+        "end": 676,
+        "slice_sha256": "4c30324496be40ceeea5d0f0d8b40327060d3028d33158bb0197558b26d5b532",
+        "text": "Prot. N. 470/20 Vatican City, 1 October 2020"
+      },
+      "english_first_question": {
+        "page_zero_based": 89,
+        "page_text_sha256": "f3013354d9ddabdb4994a2add5ad6c47ec30148e857aad01d9c2ab90c6f5a500",
+        "start": 0,
+        "end": 328,
+        "slice_sha256": "fb2e8b1f80f17d70536aeb88995eef22aaae33273423511985b0bc47408ce439",
+        "text": "The first question was already answered by the Pontifical Commission for the Interpretation of the Decrees of Vatican Council II, cf. Notitiae 7 (1972) pp. 281-285, which held that anointing sufficiently manifests the imposition of the hand, therefore the imposition of the hand at the same time is not a necessity for validity."
+      },
+      "english_second_question_and_end_limit": {
+        "page_zero_based": 89,
+        "page_text_sha256": "f3013354d9ddabdb4994a2add5ad6c47ec30148e857aad01d9c2ab90c6f5a500",
+        "start": 329,
+        "end": 1129,
+        "slice_sha256": "b14504f55f6595890c0624fc3bf91ee92cc3508ad0e09703b678f4087ba48761",
+        "text": "The second question, regarding the use of an instrument such as a cotton swab, was recently submitted to the Pontifical Council for the Interpretation of Legislative Texts. Thus the formal response to this question is as follows: “For the validity of the Sacrament of Confirmation the law establishes that it is conferred by the ordinary minister, and by a priest with the faculty to do so, through the anointing with chrism on the forehead while the words prescribed in the liturgical books are pronounced (cf. cann. 880 § 1 and 882 of the Code of Canon Law). The use by the minister of an instrument (gloves, cotton swab…), does not affect the validity of the Sacrament”. However, we do underline that such practices, where they are adopted, are only to last until the end of the current emergency."
+      }
+    },
+    "rendered_english_answer": "c880p1-notitiae-2020-p88.png",
+    "rendered_page_sha256": "df69eda750e2e4a6913b32617408ad25391f4af28ca32bfe5304e7ba1bba8988",
+    "scope": "Signed letter to bishops' conference presidents; the official publication preserves Italian and English and quotes the Pontifical Council's formal response. The letter states instrument use by the actual minister does not itself affect validity and expressly limits the indicated practices to the then-current emergency. Distinguish absence of an instrument-based validity impediment in the reviewed source scenario from affirmative validity and a present general permission.",
+    "publication_note": "The 2020 letter's own reference reads Notitiae 7 (1972) pp. 281-285; the 1972 published AAS original p. 526 is independently linked. The 2020 summary does not replace the original 1972 dubium and answer."
+  }
+}

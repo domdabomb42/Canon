@@ -1,0 +1,56 @@
+{
+  "stable_id": "CIC:881:main@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "exact_council_witnesses": {
+    "lt": {
+      "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_lt.html",
+      "cache_path": "c881-sacrosanctum-concilium-lt.html",
+      "source_sha256": "a0e7f540d4e55a04840b799386049542906675b0e505a6959e516ecd34568fb3",
+      "coordinate": "bs4_html_parser_visible_text_collapsed_whitespace",
+      "page_text_sha256": "5fa093cbadfa940646116a1b549959e4e86627e9955ce52bb28d225a8f7bd5f5",
+      "start": 35499,
+      "end": 35880,
+      "slice_sha256": "606f01a544a40c80931d8606f13299aedcaebf3d4c978ff596ca3b76765ab9a6",
+      "text": "71. Ritus Confirmationis recognoscatur etiam ut huius Sacramenti intima connexio cum tota initiatione christiana clarius eluceat; quapropter renovatio promissionum Baptismi convenienter ipsam Sacramenti susceptionem praecedet. Confirmatio, pro opportunitate, intra Missam conferri potest; ad ritum autem extra Missam quod attinet, paretur formula ad modum introductionis adhibenda."
+    },
+    "en": {
+      "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_en.html",
+      "cache_path": "c881-sacrosanctum-concilium-en.html",
+      "source_sha256": "3cfc290b5445086fc2be06b47ed6cb86ee3bc3e90bdbb2b5454889dfd76fd96e",
+      "coordinate": "bs4_html_parser_visible_text_collapsed_whitespace",
+      "page_text_sha256": "245dfde9bcb184a888387c29a51847af5671b3a370325a4d8abb48a3fe852565",
+      "start": 42793,
+      "end": 43257,
+      "slice_sha256": "3bc2cf6ec2e246e7e6f07ec073a40f64bf48f8c445584c7b6f7615b0f1cf4098",
+      "text": "71. The rite of confirmation is to be revised and the intimate connection which this sacrament has with the whole of Christian initiation is to be more clearly set forth; for this reason it is fitting for candidates to renew their baptismal promises just before they are confirmed. Confirmation may be given within the Mass when convenient; when it is given outside the Mass, the rite that is used should be introduced by a formula to be drawn up for this purpose."
+    }
+  },
+  "c932p1": {
+    "latin": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "d228cc7f0970f0fe701524492ae0e026b8604c98f04335ab149a7b005456d659",
+      "span": [
+        32420,
+        32573
+      ],
+      "excerpt": "Celebratio eucharistica peragatur in loco sacro, nisi in casu particulari necessitas aliud postulet; quo in casu, in loco honesto celebratio fieri debet."
+    },
+    "english": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+      "cache": "data/raw/eb16b4dbf70cfbbe.html",
+      "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+      "clause_sha256": "b2dfeb00e3092540a27c42cd85475f8f604cd0524813b502c986bc6d3be1de74",
+      "span": [
+        17223,
+        17410
+      ],
+      "excerpt": "The eucharistic celebration is to be carried out in a sacred place unless in a particular case necessity requires otherwise; in such a case the celebration must be done in a decent place."
+    },
+    "scope": "A separate Mass-place question; canon 881 alone does not establish a comprehensive assessment of Mass with confirmation at a nonchurch venue."
+  },
+  "scope": "Sacrosanctum Concilium n71 gives liturgical contexts and initiation. Eucharistic c932 §1 has independent place and necessity conditions, distinct from the c881 just and reasonable cause for confirmation outside Mass."
+}

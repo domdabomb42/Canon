@@ -1,0 +1,115 @@
+{
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-882-MAIN",
+      "canon": 882,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p324 / PDF index354",
+      "original_text": {
+        "role": "original_clause",
+        "coordinate": "normalized_pdf_page_text",
+        "text": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris communis aut peculiaris concessionis competentis auctoritatis instructus.",
+        "page_zero_based": 191,
+        "printed_page": 161,
+        "start": 11,
+        "end": 205,
+        "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+        "clause_text_sha256": "7f9ab0b26fa838c791f351be38111f960b9b8b0a0465ea9ebd43f6babc8993b2"
+      },
+      "erratum": {
+        "role": "published_erratum",
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "text": "      882            »      iuris universalis aut peculiaris",
+        "page_zero_based": 354,
+        "printed_page": 324,
+        "start": 114,
+        "end": 174,
+        "page_text_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+        "clause_text_sha256": "25ecf9294947e59999fd698f74f784ff93d512bbd2bdc7197a2d76171e58af91"
+      },
+      "replacements": [
+        {
+          "replacement_from": "iuris communis aut peculiaris",
+          "replacement_to": "iuris universalis aut peculiaris"
+        }
+      ],
+      "composed_corrected_text": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris universalis aut peculiaris concessionis competentis auctoritatis instructus.",
+      "composed_sha256": "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee",
+      "pinned_archive_text": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris universalis aut peculiaris concessionis competentis auctoritatis instructus.",
+      "pinned_archive_sha256": "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee",
+      "archive_matches_composed": true,
+      "direct_composite_verification_passed": true,
+      "visual_artifacts": [
+        {
+          "path": "c882-aas-1983-p161.png",
+          "sha256": "72fe9d827e53c53559d035f7c09de56587c02964f2ab69d7524a1e5406039a35"
+        },
+        {
+          "path": "c882-aas-1983-p324.png",
+          "sha256": "a779511646b08c27c9ee2916663247623bfd45451fde1aa73efc966070ddd823"
+        }
+      ],
+      "review_limit": "Exact published erratum and corrected source. The frozen archive already complies. No new identity, correction credit, or operative-date certification."
+    }
+  ],
+  "stable_id": "CIC:882:main@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee",
+    "span": [
+      18529,
+      18726
+    ],
+    "excerpt": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris universalis aut peculiaris concessionis competentis auctoritatis instructus."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "4edf0609a0b46aa07f3e182586a5ce90a1bb8ce51452546282c5c5b2ab3f717d",
+    "span": [
+      1904,
+      2106
+    ],
+    "excerpt": "The ordinary minister of confir-mation is a bishop; a presbyter provided with this faculty in virtue of universal law or the special grant of the competent authority also confers this sacrament validly."
+  },
+  "cross_references": {
+    "c887": {
+      "latin": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "748dcc88e7c981bcefaa1f75037ccb17712ddb146fd507feb16e84e676585dda",
+        "span": [
+          20261,
+          20528
+        ],
+        "excerpt": "Presbyter facultate confirmationem ministrandi gaudens, in territorio sibi designato hoc sacramentum extraneis quoque licite confert, nisi obstet proprii eorum Ordinarii vetitum; illud vero in alieno territorio nemini valide confert, salvo praescripto can. 883, n. 3."
+      },
+      "english": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+        "cache": "data/raw/eb16b4dbf70cfbbe.html",
+        "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+        "clause_sha256": "7f1543b97aaecdbb0a748cc6c4d6a835c55be45d54ecb89c736f16abb166c5a7",
+        "span": [
+          3768,
+          4072
+        ],
+        "excerpt": "A presbyter who possesses the faculty of administering confirmation also confers this sacrament licitly on externs in the territory assigned to him unless their proper ordinary prohibits it; he cannot confer it validly on anyone in another territory, without prejudice to the prescript of can. 883, n. 3."
+      },
+      "scope": "Distinct presbyter exercise scope and validity limit outside assigned territory, preserving c883 n3."
+    },
+    "c883": "Universal-law faculty routes with distinct actor, person and jurisdiction scopes.",
+    "c884": "Special grant authority/recipient/necessity scopes.",
+    "c144p2": "Statutory suppletion expressly references c882 and c883; independently modeled. No blanket actual grant inferred.",
+    "CCC_1312_1313": "Official Catechism https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/v_the_minister_of_confirmation.html distinguishes Eastern/Latin arrangements; its doctrinal explanation does not provide an independent specific c882 faculty."
+  }
+}

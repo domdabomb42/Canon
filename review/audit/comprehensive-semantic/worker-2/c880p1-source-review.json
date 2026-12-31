@@ -1,0 +1,75 @@
+{
+  "stable_id": "CIC:880:p1@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "d0f12a9687a14c6fa2ab3379a7d4ac48ce68858915642c75bbc212e3f645a77a",
+    "span": [
+      17999,
+      18157
+    ],
+    "excerpt": "Sacramentum confirmationis confertur per unctionem chrismatis in fronte, quae fit manus impositione atque per verba in probatis liturgicis libris praescripta."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "db6cc5d3751793906335db71126ba420af3179b92c883a9ba21588bdb5b9b12f",
+    "span": [
+      1320,
+      1517
+    ],
+    "excerpt": "The sacrament of confirmation is conferred by the anointing of chrism on the forehead, which is done by the imposition of the hand and through the words prescribed in the approved liturgical books."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 190,
+    "printed_page": 160,
+    "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+    "start": 1353,
+    "end": 1511,
+    "clause_text_sha256": "d0f12a9687a14c6fa2ab3379a7d4ac48ce68858915642c75bbc212e3f645a77a",
+    "text": "Sacramentum confirmationis confertur per unctionem chrismatis in fronte, quae fit manus impositione atque per verba in probatis liturgicis libris praescripta.",
+    "raster_name": "c880p1-aas-1983-p160.png",
+    "raster_sha256": "07c609eba175f79ef12e1550d8471d57df657097da25a343348d5dbb3bbb41c3"
+  },
+  "apostolic_constitution_1971": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+    "source_sha256": "c2d45489cd655e5308b35611259c4eab73cf9936ccb10f5c3b34f2b2b214fcef",
+    "coordinate": "whitespace-collapsed PyMuPDF unsorted get_text with literal hyphenation retained; running-header normalizer would discard uppercase printed formula",
+    "date": "1971-08-15",
+    "supplementary_official_html": "https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19710815_divina-consortium.html",
+    "local_file": "c880p1-aas-63-1971-ocr.pdf",
+    "spans": [
+      {
+        "page_zero_based": 662,
+        "printed_page": 663,
+        "page_text_sha256": "d402d9e49a5f8d8beeceba9a7716f26b6e402f76bb769d4313c1ed58b0565e6e",
+        "start": 1261,
+        "end": 1671,
+        "clause_text_sha256": "4e7235312f1422cf45c85763a1313aa8c92ff1e929385aa5e3e72acd54924d92",
+        "text": "Quapropter, ut ritus Confirmationis recognitio ad ipsam etiam ritus sacramentalis essentiam congruenter pertineat, Su- prema Nostra Auctoritate Apostolica decernimus et constitui- mus, ut ea, quae sequuntur, in Ecclesia Latina in posterum serventur : SACRAMENTUM CONFIRMATIONIS CONFERTUR PER UNCTIONEM CHRISMATIS IN FRONTE, QUAE FIT MANUS IMPOSITIONE, ATQUE PER VERBA: «ACCIPE SIGNACULUM DONI SPIRITUS SANCTI».",
+        "raster_name": "c880p1-aas-1971-p663.png",
+        "raster_sha256": "9dd9b548848021f3e594f6a0cf5027e21a1ea436676a4c03689eb56eb91f01d3"
+      },
+      {
+        "page_zero_based": 663,
+        "printed_page": 664,
+        "page_text_sha256": "d768a58004c71fa281b9626440dabbdb493df0fac6e9554096459feeaf68b52a",
+        "start": 52,
+        "end": 443,
+        "clause_text_sha256": "2da9b167fb2e0f265d6d7d8760d84e2baaa7e50a05814aa81ad3d85bbf46e460",
+        "text": "Impositio vero manuum super electos, quae cum praescripta oratione ante chrismationem fit, etsi ad essentiam ritus sacra- mentalis non pertinet, est tamen magni aestimanda, utpote quae ad eiusdem ritus integram perfectionem et ad pleniorem Sacramenti intellegentiam conferat. Patet eam manuum im- positionem, quae praecedit, differre a manus impositione, qua unctio chrismatis fit in fronte.",
+        "raster_name": "c880p1-aas-1971-p664.png",
+        "raster_sha256": "463405d2ea37275a50ce366b9a6025fa384a1165f9139150f46610d03e47037d"
+      }
+    ],
+    "scope": "The Latin Church source separately describes prior common laying on of hands with prayer and the particular hand imposition by which the recipient's forehead anointing is performed. It specifies the Latin formula. Actual temporal, territorial and language approval for the book remains a case premise; this is no exhaustive validity conclusion."
+  },
+  "source_disposition": "The archived c880 §1 Latin matches enacted AAS and English agrees. The earlier source specifies the essential rite in its Latin Church scope, clarifying the relative quae fit without universalizing a distinct preliminary act."
+}

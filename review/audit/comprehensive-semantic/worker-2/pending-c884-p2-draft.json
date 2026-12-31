@@ -1,0 +1,34 @@
+{
+  "stable_id": "CIC:884:p2@archive-853b93dd0ad7",
+  "ordinal": 493,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "For grave cause a bishop or a presbyter who already has confirmation faculty by law or a competent authority's particular grant may associate presbyters with himself in individual cases so they also administer the sacrament.",
+  "model_gap": "Current ConfirmationDelegationByCanon884p2 bundles grave cause with generic suitability. It fails to require actual legally qualified principal, linked presbyters, purpose and association with that principal for a single case, no unbounded grant. Generic suitability cannot supply legal competence under the statutory text.",
+  "model_plan": "Model availability for a grave-cause individual case with a bishop or a presbyter holding legally effective faculty by law or competent particular grant. Require a distinct actual case-linked association with himself of identified other presbyters to administer this sacrament. Actual associate's exercise, event and principal remain separate. A proposed association never proves that it occurred. The association does not create an indefinite or detached substitute faculty. Separate adjacent liturgical selection criteria from statutory roles.",
+  "regression_plan": [
+    "A bishop or a presbyter with the scoped by-law/competent-grant faculty can respectively associate identified presbyters for the individual grave-cause case; permission can exist before action.",
+    "No grave cause, non-authorized priest, mismatched case, qualified assistant alone, nonspecific blanket appointment or helper who is not a presbyter cannot satisfy this association route.",
+    "Association with principal for this event differs from replacement by sole independent delegate. Intended association passes only availability stage; an appointment does not prove conferral. No artificial requirement that two ministers personally anoint one candidate.",
+    "Local ritually preferred officeholders, delegated service or applicability of approved book stay separate from source qualification itself. No whole sacramental validity or universal suitability conclusion.",
+    "Generic competence in an unrelated case is insufficient. Unacted intended association cannot establish actual individual-case role.",
+    "A properly associated priest in the same celebration need not anoint the same recipient as the principal. Independent substitution, transfer to another case or mere presence of a cleric does not establish association with that principal for this case."
+  ],
+  "source_proposal": "c884-p2-source-review.json",
+  "source_evidence_sha256": "a72e1a96728ca830cf0d4148c2e0b46271ed72048afea1fe234ed2b1336f7e3d",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_page_and_span": [
+      161,
+      890,
+      1119
+    ],
+    "aas_clause_sha256": "71f405a1029b34e6d0bc582b67f38d4be0d1c9c1b882d090052dd4567a0917b5",
+    "archive_diff": "Only capitalization of Confirmandi in the printed Latin.",
+    "association_rite_context": "c884p2-individual-association-source-review.json",
+    "association_rite_context_sha256": "ea17f50e9bfdf53c9c00f78c8a6a2068328149a774defc813083dad8e7eb4e96"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

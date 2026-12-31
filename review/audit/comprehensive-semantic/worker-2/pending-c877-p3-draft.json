@@ -1,0 +1,39 @@
+{
+  "stable_id": "CIC:877:p3@archive-853b93dd0ad7",
+  "ordinal": 481,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "For an adopted child, include the names of adopters, and also the natural parents' names at least where so entered in the civil act, subject to §§1–2 and with regard to episcopal conference prescriptions.",
+  "model_gap": "The old model unconditionally requires adoption-act treatment even for an unadopted baptized person. Its civil-region blanket flag is not the actual same-child civil-act fact and the clause has no typed dependency on the §§1–2 recordability conditions. It cannot distinguish the register from a certificate, and supplies no independent retention of both temporal stages under applicable national requirements.",
+  "model_plan": "Use same-child and same-register predicates for actual conferral, legally established adoption, adopters and the applicable civil act. The statutory saltem supplies a minimum conditional on recordability under §§1–2 and takes applicable conference provisions into account. For the separately scoped US NCCB norm, split baptism after finalization from baptism before it with subsequent annotation. Reuse identified original entry for parenthesizing earlier names and adding new fields; distinguish any optional additional linked parish entry, confidentiality duty, and actual certificate fields. If simultaneous civil-act and local-norm assertions point in different directions, expose that case for reconciliation rather than claim either route controls automatically or make the case impossible by the way the input is structured. Case facts include applicable territory, effective dates, civil act recognized under the relevant law, and exact finalization timing.",
+  "regression_plan": [
+    "No adopted child or pending unfinalized adoption imposes no adoption-specific entry even when the baptism duty under §1 persists.",
+    "Proved same-child finalized adoption triggers entry of all actual adopters; a different child or wrong record never satisfies performance.",
+    "Exact civil-act natural-parent entry plus applicable §§1–2 proof activates generic natural-parent route; missing actual civil-act names does not imply universal prohibition; unsupported natural parent cannot satisfy qualifying premise.",
+    "Under supplied US national applicability, baptism after finalization distinguishes adoption notation in actual register from omission of that fact on certificate and exclusion of natural-parent names; pre-finalization baptism distinguishes later annotations and limited certificate.",
+    "Separate ordinary §1 requirements, restricted certificate content, independent privacy prohibition, and optional cross-entry; jurisdiction/date unproved supports no particular-law conclusion.",
+    "Exactly attributable finalized adoption after baptism produces any prescribed later annotation without erasing prior facts. Finalization before conferral and finalization after conferral route to distinct register and certificate duties.",
+    "A source-specific natural-parent minimum plus an applicable rule that directs omission in the same proposed original entry enters an explicit review case. An adoption in another territory, unclear recognition or unreviewed coincidence of finalization and celebration supplies no US scope conclusion.",
+    "Date/place of birth and baptism remain distinct actual fields. Permitted optional later cross-entry in the adoptive parents' parish must cite the original record and cannot be counted as a second original act or proof of a second baptism.",
+    "Disclosure claim and certificate may each fail independently of a correct register. No external civil disclosure or civil-record change is inferred."
+  ],
+  "source_proposal": "c877p3-source-review.json",
+  "source_evidence_sha256": "089eea0fa1af46aa8f0600f0d13c57d637081830b6258ae3bbe20ac2bcfe759a",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      160,
+      573,
+      774
+    ],
+    "aas_clause_sha256": "8234c4cff8f6f142924f87b8d2aed39de8cdce13448508c49b5c129e59976f25",
+    "usccb_norm_exact_span_sha256": "9cd7781b0d4af1ec48d9b184f2270aafbab0f1926c4b64bd6a42b4486d47d79f",
+    "dlt_supplementary_note_and_parental_roles": "c877-dlt-register-supplementary-source-proposals.json",
+    "dlt_supplementary_note_and_parental_roles_sha256": "787c7f3b9c0710fceba25e144687ff3c14440317d8f14a76c814492fbacf7097",
+    "case_review_scope": "The official USCCB witness reports recognitio and publishes the decree with its own effective date. Actual present application and the identified same-child civil document remain reviewed inputs. No separate universal-law version."
+  },
+  "source_validation_status": "source_rechecked_only"
+}

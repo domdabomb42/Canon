@@ -1,0 +1,33 @@
+{
+  "stable_id": "CIC:881:main@archive-853b93dd0ad7",
+  "ordinal": 486,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "Confirmation in a church within Mass is desirable. For just and reasonable cause, it may be celebrated outside Mass in any worthy place.",
+  "model_gap": "ConfirmationCelebrationRule reduces an express preference and a distinct permission to an OR over broad actual facts. It accepts an abstract cause for place or time with dignity even though the actual context might be within Mass at an unrelated venue, conflates actual exercise with availability, and its companion's 'blocks celebration' wording suggests a total bar instead of failure to satisfy either express route.",
+  "model_plan": "Index an actual or proposed celebration with exact place category and Mass relation. Church/during-Mass is an express recommendation. Outside-Mass permission has a same-case just and reasonable cause plus worthy site, which can be a church. Actual performance is distinct. Confirmation must genuinely occur within that very Mass to meet the recommendation, beyond same-site or date evidence. A nonchurch within-Mass case has independent Eucharistic and particular norms and lies outside the two express c881 patterns.",
+  "regression_plan": [
+    "Ordinary recommendation matches same-event church celebration within Mass without exception evidence; ordinary preference has a distinct normative label.",
+    "Reasoned outside-Mass permission available with supplied just and reasonable cause in a worthy church or worthy other venue; actual exercise separately established.",
+    "Wrong site, no reason, mere reason unrelated to outside-Mass setting, or unworthy place fails expressly defined exception for that case.",
+    "Reason and dignity alone for a Mass within a nonchurch venue cannot instantiate the express outside-Mass route. Exclusion from the source-defined routes is no comprehensive prohibition or validity finding.",
+    "Same-site Mass merely earlier/later is insufficient to establish inclusion. Confirmation unrelated to it fails the recommendation match.",
+    "A worthy church outside Mass with just and reasonable cause can satisfy the source-permission conditions without establishing the recommendation match or the actor's independent faculty."
+  ],
+  "source_proposal": "c881-official-erratum-proposal.json",
+  "source_evidence_sha256": "7045014845e7b635e48e2cf99beca72b944102188573d9e2d80d06060c57280e",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "erratum_composition_matches_archive": true,
+    "erratum_id": "AAS-1983-ERRATUM-881-MAIN",
+    "aas_original_sha256": "a185b8953825acbda7f3dad7fa23d1b2607b78e446fe85a7cf41ba88f97b52f0",
+    "aas_erratum_sha256": "34fabfc06ee46311157b13304298480bc9ecb1bbc70d95425b90180a27d75b53",
+    "composed_sha256": "0c05dc800669d7be3f824227c5f757cd4a8ef15fccfe4aeac93534fc91c16cd3",
+    "historical_punctuation_only": true,
+    "celebration_context_sources": "c881-celebration-context-source-review.json",
+    "celebration_context_sources_sha256": "c626054cf79cd99a6b73cffdc0745dcf2eccc19e40afc39b31543121d646978f"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

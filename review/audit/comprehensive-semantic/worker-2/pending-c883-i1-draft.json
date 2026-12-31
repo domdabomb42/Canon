@@ -1,0 +1,32 @@
+{
+  "stable_id": "CIC:883:maini1@archive-853b93dd0ad7",
+  "ordinal": 489,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "A person juridically equivalent to a diocesan bishop has confirmation faculty by law within the boundaries of that person's own jurisdiction.",
+  "model_gap": "One undifferentiated authorityEquivalentToDiocesanBishopWithinJurisdiction fact exposes no binding to the actual equivalent officeholder, a held-at-time authorization, or the officeholder's own jurisdiction for this person and case. Bare presence in an administrative geographical area may be substituted for the narrower legal jurisdiction, or a distinct equivalent ordinary's jurisdiction invoked by the wrong actor.",
+  "model_plan": "Connect proposed or actual actor to relevant held office at the proper time and an established legal-equivalence ground. Independently require the assessed confirmation to fall within that actor's own legally applicable jurisdiction for these facts and legal instrument. Do not derive jurisdiction from a geographical selection alone or assuming membership alone is enough. Particular statutes, person and place, concurrent territorial actors and temporal limits may be relevant. Distinguish faculty from actual exercise and independent c887 minister/territory limits.",
+  "regression_plan": [
+    "Reviewed legal equivalence and jurisdiction for this same case suffice without special grant or actual exercise.",
+    "Equivalent authority outside reviewed jurisdiction, applicable geography with wrong actor, or non-equivalent person exercising local governance does not acquire this c883 route.",
+    "For a separately reviewed jurisdiction instrument, civil border maps and membership alone are insufficient to assign case jurisdiction. Exercise outside designated territory remains a separate c887 proof for presbyters. No generic law-in-force claim.",
+    "Other independent faculties remain possible when item 1 is unavailable; do not infer whole sacramental validity or liceity."
+  ],
+  "source_proposal": "c883-i1-source-review.json",
+  "source_evidence_sha256": "c460377f8135e62e371a1e420d22c74ca508cbbf327bcb8fc1a6829989264363",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_page_and_span": [
+      161,
+      278,
+      349
+    ],
+    "aas_clause_sha256": "408b2d9d5e71bb48ec2ea4fc4346e63737aa746a6aa8f4b336865c51a8f99da9",
+    "archive_diff": "Only whitespace before semicolon.",
+    "jurisdiction_context": "c883i1-equivalent-jurisdiction-review.json",
+    "jurisdiction_context_sha256": "80752ad6c2ecc4ad2a6ad6babb038e93904c7b91b4ee30bcd6574ce3fda9c6d9"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

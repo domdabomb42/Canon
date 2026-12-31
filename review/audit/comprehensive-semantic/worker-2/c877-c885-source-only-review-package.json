@@ -1,0 +1,236 @@
+{
+  "worker": 2,
+  "assignment_generation": "six-worker-v2-20261220",
+  "primary_credit": 0,
+  "primary_checkpoint": {
+    "verified_count": 461,
+    "assigned_count": 796,
+    "next_stable_id": "CIC:868:p3@archive-853b93dd0ad7",
+    "checkpoint_sha256": "eaa91f4133d998ab9de1ebce4e008285b9b94a715ca0d879f7ea8f45c397a0d2",
+    "assessments_sha256": "0af7d880c7e2fc4d622300ecf4c1cf0ebe6ec7edb124e59a271d51bceb4f75b3"
+  },
+  "scope": {
+    "start_ordinal": 479,
+    "end_ordinal": 495,
+    "proposals": 17,
+    "rights_and_limits": "Exact source comparisons and preliminary model/regression plans. No compilation, proof audit, primary assessment receipt, grade rewrite, source registry activation, legal applicability or sacramental validity certification."
+  },
+  "proposals": [
+    {
+      "ordinal": 479,
+      "stable_id": "CIC:877:p1@archive-853b93dd0ad7",
+      "draft": "pending-c877-p1-draft.json",
+      "source_review": "c877p1-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 480,
+      "stable_id": "CIC:877:p2@archive-85cd71a9fcf1",
+      "draft": "pending-c877-p2-draft.json",
+      "source_review": "c877p2-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 481,
+      "stable_id": "CIC:877:p3@archive-853b93dd0ad7",
+      "draft": "pending-c877-p3-draft.json",
+      "source_review": "c877p3-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 482,
+      "stable_id": "CIC:878:main@archive-853b93dd0ad7",
+      "draft": "pending-c878-main-draft.json",
+      "source_review": "c878-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 483,
+      "stable_id": "CIC:879:main@archive-853b93dd0ad7",
+      "draft": "pending-c879-main-draft.json",
+      "source_review": "c879-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 484,
+      "stable_id": "CIC:880:p1@archive-853b93dd0ad7",
+      "draft": "pending-c880-p1-draft.json",
+      "source_review": "c880p1-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 485,
+      "stable_id": "CIC:880:p2@archive-853b93dd0ad7",
+      "draft": "pending-c880-p2-draft.json",
+      "source_review": "c880p2-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 486,
+      "stable_id": "CIC:881:main@archive-853b93dd0ad7",
+      "draft": "pending-c881-main-draft.json",
+      "source_review": "c881-official-erratum-proposal.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 487,
+      "stable_id": "CIC:882:main@archive-853b93dd0ad7",
+      "draft": "pending-c882-main-draft.json",
+      "source_review": "c882-official-erratum-proposal.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 488,
+      "stable_id": "CIC:883:main@archive-853b93dd0ad7",
+      "draft": "pending-c883-main-draft.json",
+      "source_review": "c883-main-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 489,
+      "stable_id": "CIC:883:maini1@archive-853b93dd0ad7",
+      "draft": "pending-c883-i1-draft.json",
+      "source_review": "c883-i1-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 490,
+      "stable_id": "CIC:883:maini2@archive-853b93dd0ad7",
+      "draft": "pending-c883-i2-draft.json",
+      "source_review": "c883-i2-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 491,
+      "stable_id": "CIC:883:maini3@archive-853b93dd0ad7",
+      "draft": "pending-c883-i3-draft.json",
+      "source_review": "c883-i3-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 492,
+      "stable_id": "CIC:884:p1@archive-853b93dd0ad7",
+      "draft": "pending-c884-p1-draft.json",
+      "source_review": "c884-p1-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 493,
+      "stable_id": "CIC:884:p2@archive-853b93dd0ad7",
+      "draft": "pending-c884-p2-draft.json",
+      "source_review": "c884-p2-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 494,
+      "stable_id": "CIC:885:p1@archive-853b93dd0ad7",
+      "draft": "pending-c885-p1-draft.json",
+      "source_review": "c885-p1-source-review.json",
+      "verification": "source_only_rechecked"
+    },
+    {
+      "ordinal": 495,
+      "stable_id": "CIC:885:p2@archive-853b93dd0ad7",
+      "draft": "pending-c885-p2-draft.json",
+      "source_review": "c885-p2-source-review.json",
+      "verification": "source_only_rechecked"
+    }
+  ],
+  "central_review_items": [
+    "AAS-1983-ERRATUM-881-MAIN and AAS-1983-ERRATUM-882-MAIN match the already-corrected pinned archive. Historical witnesses, no added provision or source repair credit.",
+    "c877 §1 AAS clause spans across baptized-register word split, exactly equal after single checked layout-hyphen join. c877 §2 retains existing verified AAS-backed row and distinct corrupted archive shadow. c877 §3 USCCB national decree and DLT documents retain source-specific scope.",
+    "2025 AAS-published DLT register note and 2017/2024 particular replies remain separate supplementary source types, with exact sources and no inferred statutory change.",
+    "c880 §1 1971 constitution, 1972 AAS response and 2020 Notitiae printed letter remain distinct. Instrument-based emergency discussion is source-relative and no persistent permission or validity finding follows.",
+    "c883 n2 exact statutory source intact. The original December 1975 primary reply cited for a specialized readmission route remains unverified; captured Portland particular handbook and USCCB 2024 norms are separate contextual witnesses.",
+    "c884 §2 official conference-hosted England/Wales RCIA n14 exact text supports an illustrative preference. Portuguese Pontifical raw witness unavailable and not a source premise."
+  ],
+  "artifact_sha256s": {
+    "review/audit/comprehensive-semantic/worker-2/c866-usccb-divine-worship-2024-newsletter.pdf": "fec0c77fb10ff6431fca53d488b999c51a9a89f8c78c437f9f177b065feb109f",
+    "review/audit/comprehensive-semantic/worker-2/c868-cceo-1990-la-part2.html": "4114101ce85ee0cb031eea3b39b568abcd4ab7932c02e5d0ea3cb325b0032099",
+    "review/audit/comprehensive-semantic/worker-2/c874p2-dlt-prot-15986-2017-p1.png": "7077c6d7c407f1fc28140fddac018fe1c976dadd61c2999fcb94c89b443478ef",
+    "review/audit/comprehensive-semantic/worker-2/c874p2-dlt-prot-15986-2017.pdf": "4a3aed47b3be4be778cbe2450a30a40b1b36a6f761b1ab1f250cc6c1a7442001",
+    "review/audit/comprehensive-semantic/worker-2/c877-dlt-2025-explanatory-note-it.html": "b8266796fa0291a4ce1f163497879ee9b691de5101f8e0bdcb764719848dc502",
+    "review/audit/comprehensive-semantic/worker-2/c877-dlt-2025-may-aas.pdf": "3a5cd10119e09122412079a5f628dc4caf8b738773fc8bc08348b23ee0689af5",
+    "review/audit/comprehensive-semantic/worker-2/c877-dlt-prot-18360-2024.pdf": "ff5251ed31cbe73e202c3e1c7bb3d61a04819c32753530265e1c09f3eccfaad4",
+    "review/audit/comprehensive-semantic/worker-2/c877-dlt-register-supplementary-source-proposals.json": "787c7f3b9c0710fceba25e144687ff3c14440317d8f14a76c814492fbacf7097",
+    "review/audit/comprehensive-semantic/worker-2/c877p1-aas-1983-p159.png": "8fe73d19e83dec4007efb7e54e7652f281c3d383eea473f3a8a9f3482abb6c77",
+    "review/audit/comprehensive-semantic/worker-2/c877p1-aas-1983-p160.png": "9b98d13aa89ea21920d20ab661be258a0446bf473b37fb2a2c4154adedc043d5",
+    "review/audit/comprehensive-semantic/worker-2/c877p1-source-review.json": "ccf2521d3c1e82c785ae910e0382de9ac96ef90d91098ec05ed17ab234fa0d11",
+    "review/audit/comprehensive-semantic/worker-2/c877p2-aas-1983-p160.png": "94d05fb01ababebdc9e9b5d86c6290fdd3a41606602b611388965b95f120bedc",
+    "review/audit/comprehensive-semantic/worker-2/c877p2-source-review.json": "e64e689408f5b65f58864a9932105bad81eaa794cea38ea622286b0b2f184fed",
+    "review/audit/comprehensive-semantic/worker-2/c877p3-source-review.json": "089eea0fa1af46aa8f0600f0d13c57d637081830b6258ae3bbe20ac2bcfe759a",
+    "review/audit/comprehensive-semantic/worker-2/c877p3-usccb-2000.html": "85f0888d90e670cf22cbf24b139f46c199ac5c0561e3c98e464a6409e22a5baf",
+    "review/audit/comprehensive-semantic/worker-2/c878-aas-1983-p160.png": "f85d7ee68680c156f3a3edaea23d631e472957ea19d308dc87683288bd9dd503",
+    "review/audit/comprehensive-semantic/worker-2/c878-source-review.json": "48e41943dc01ab602c573d3e35da0dcd6a7fc3adfe538f1bd3c2fff5c4ad6521",
+    "review/audit/comprehensive-semantic/worker-2/c879-aas-1983-p160.png": "9efc90232e0a23e2027baba0bd643c7c14d58d625fd155602e76e11828662947",
+    "review/audit/comprehensive-semantic/worker-2/c879-catechism-effects-en.html": "9507196b535681406c174559808cb04745d13c7934d53bccec3577ba17dc167f",
+    "review/audit/comprehensive-semantic/worker-2/c879-source-review.json": "93dce49affd1049d4478d728b2579754a4220888f7a219d5af209988c23cd3fe",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-aas-1971-p663.png": "9dd9b548848021f3e594f6a0cf5027e21a1ea436676a4c03689eb56eb91f01d3",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-aas-1971-p664.png": "463405d2ea37275a50ce366b9a6025fa384a1165f9139150f46610d03e47037d",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-aas-1972-p526.png": "f52a9baa0d746b928ed917cf818a78364361436a4c63b14febec070bbc9b6b8c",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-aas-1983-p160.png": "07c609eba175f79ef12e1550d8471d57df657097da25a343348d5dbb3bbb41c3",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-aas-63-1971-ocr.pdf": "c2d45489cd655e5308b35611259c4eab73cf9936ccb10f5c3b34f2b2b214fcef",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-aas-64-1972-ocr.pdf": "0145cff83a0eb86cad37b486b3b4d1c49881d6582655023d2c09dee0bf29ccd5",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-anointing-manner-supplementary-source-review.json": "0dfdebd98e9f81a59f2f10ad016ac63e04fb0d173ac4fbc60b7ba2d73afa64cd",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-notitiae-2020-p88.png": "df69eda750e2e4a6913b32617408ad25391f4af28ca32bfe5304e7ba1bba8988",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-notitiae-56-2020.pdf": "d75bbec1e3eea8859f645350a86bae00a7e0990eb127bb228eea27ff4c114c96",
+    "review/audit/comprehensive-semantic/worker-2/c880p1-source-review.json": "632f922883405106fac9e6e4eb6b55d596c1630e7b1d1e8406978c76b3b2f7ca",
+    "review/audit/comprehensive-semantic/worker-2/c880p2-aas-1983-p160.png": "11593cbad39c8c5b1b94dd7366c9a0a0849493d0aa3655484d03ba6a08bafb91",
+    "review/audit/comprehensive-semantic/worker-2/c880p2-sacred-material-scope-review.json": "3191971eaaebce83946c915ef36a3f75429c4febefde33c24e574254737496ef",
+    "review/audit/comprehensive-semantic/worker-2/c880p2-source-review.json": "c9faf426799fc24ff575540c01b149a669bfd966981d0495ecbc4e3680116f1b",
+    "review/audit/comprehensive-semantic/worker-2/c881-aas-1983-p160.png": "a3c7f64759bb3a9c469d189b9f9527a2a8df5eefce71be052331c1b678011d47",
+    "review/audit/comprehensive-semantic/worker-2/c881-aas-1983-p324.png": "5d3074cd91b17c9a489bb7bda03a6377634285ee3b1d5520da9996fefab561bb",
+    "review/audit/comprehensive-semantic/worker-2/c881-celebration-context-source-review.json": "c626054cf79cd99a6b73cffdc0745dcf2eccc19e40afc39b31543121d646978f",
+    "review/audit/comprehensive-semantic/worker-2/c881-official-erratum-proposal.json": "7045014845e7b635e48e2cf99beca72b944102188573d9e2d80d06060c57280e",
+    "review/audit/comprehensive-semantic/worker-2/c881-sacrosanctum-concilium-en.html": "3cfc290b5445086fc2be06b47ed6cb86ee3bc3e90bdbb2b5454889dfd76fd96e",
+    "review/audit/comprehensive-semantic/worker-2/c881-sacrosanctum-concilium-lt.html": "a0e7f540d4e55a04840b799386049542906675b0e505a6959e516ecd34568fb3",
+    "review/audit/comprehensive-semantic/worker-2/c882-aas-1983-p161.png": "72fe9d827e53c53559d035f7c09de56587c02964f2ab69d7524a1e5406039a35",
+    "review/audit/comprehensive-semantic/worker-2/c882-aas-1983-p324.png": "a779511646b08c27c9ee2916663247623bfd45451fde1aa73efc966070ddd823",
+    "review/audit/comprehensive-semantic/worker-2/c882-minister-faculty-cross-canon-review.json": "9eb100604e87f16998586add09c0cb979a62bd650c5371638566fb2bf1771065",
+    "review/audit/comprehensive-semantic/worker-2/c882-official-erratum-proposal.json": "f18ae16c8c5c20127b767d93eff5fb821701c058bade71396ad08cb731f84d1d",
+    "review/audit/comprehensive-semantic/worker-2/c883-i1-aas-1983-p161.png": "43a9b4090b883e2c311a5df4af0916069ed14337e588bd9cb6e09e3e9ea64cd3",
+    "review/audit/comprehensive-semantic/worker-2/c883-i1-source-review.json": "c460377f8135e62e371a1e420d22c74ca508cbbf327bcb8fc1a6829989264363",
+    "review/audit/comprehensive-semantic/worker-2/c883-i2-aas-1983-p161.png": "0826a48534a4b2a60361a1925ef24b4bf769f16bf832bbea82fdedba8843d21b",
+    "review/audit/comprehensive-semantic/worker-2/c883-i2-source-review.json": "da7cc375648a092cf28c7c4e3b1b5d5d593a30511735df957ac00b255caeae8b",
+    "review/audit/comprehensive-semantic/worker-2/c883-i3-aas-1983-p161.png": "a18aabaac3d7a3487979c65fbc9ce34a5e27cabc9e6b33c8b001b78110786411",
+    "review/audit/comprehensive-semantic/worker-2/c883-i3-source-review.json": "29cca35f2cf2b2276bc2dfd4bee9d2697b8e284a9a8c6dcc6bb854b6ad17b6a1",
+    "review/audit/comprehensive-semantic/worker-2/c883-main-aas-1983-p161.png": "32a9c5749a5800606f41e97ebf0516e0207e2cd3d953c761ca7e8b968f4262db",
+    "review/audit/comprehensive-semantic/worker-2/c883-main-source-review.json": "2b33cad26e01585d3c76cc6678382154602aab1403a592ad67a394e3fabc2098",
+    "review/audit/comprehensive-semantic/worker-2/c883i1-equivalent-jurisdiction-review.json": "80752ad6c2ecc4ad2a6ad6babb038e93904c7b91b4ee30bcd6574ce3fda9c6d9",
+    "review/audit/comprehensive-semantic/worker-2/c883i1-spirituali-militum-curae-la.html": "6ba21a91b2d61636f5fb03278738684d586aba4d83785afc1f4f9995f97cdd41",
+    "review/audit/comprehensive-semantic/worker-2/c883i2-catechism-minister-en.html": "28049c4bd9c103f4b72dafe30f1a6084f26d7cac190118b04a0b3ba144836ccc",
+    "review/audit/comprehensive-semantic/worker-2/c883i2-portland-liturgical-handbook-2026.pdf": "98fd1ac3c0964ce156d6f6164fd349903ce55b70374ef11901d77473567ebb79",
+    "review/audit/comprehensive-semantic/worker-2/c883i2-reception-faculty-source-context.json": "159372d518978e55b6c419b8a6ea1441f2a80d989984a76de6ffac2daab6b3c2",
+    "review/audit/comprehensive-semantic/worker-2/c883i2-usccb-national-statutes-2024.pdf": "05951594af817c1411e25be30d154a6c9ec620387caed62e1e48fb2e053a8cc9",
+    "review/audit/comprehensive-semantic/worker-2/c883i3-danger-faculty-source-review.json": "c16954389823b2cc8fd80b203f2c419c057770cc0d85fbe2d76fb849f2d4aefa",
+    "review/audit/comprehensive-semantic/worker-2/c884-p1-aas-1983-p161.png": "e761e700a0f9e5cc52e1779f6017d49072554917aa4c3ac03bc3a9fe6d9e1d73",
+    "review/audit/comprehensive-semantic/worker-2/c884-p1-source-review.json": "c2b4b09a730e392eefe45f1ee3a69d407e8ac977e6680941ff2129a63899f3a6",
+    "review/audit/comprehensive-semantic/worker-2/c884-p2-aas-1983-p161.png": "ca1cca4d36895d773c09726dde49749c15fd279c4c192a63187a22dfca615dcd",
+    "review/audit/comprehensive-semantic/worker-2/c884-p2-source-review.json": "a72e1a96728ca830cf0d4148c2e0b46271ed72048afea1fe234ed2b1336f7e3d",
+    "review/audit/comprehensive-semantic/worker-2/c884p1-episcopal-provision-scope-review.json": "f847cf53109b8f2033babaef9123fecdb54f9d219a63737d91a3f4f656a76b58",
+    "review/audit/comprehensive-semantic/worker-2/c884p2-england-wales-rcia.pdf": "17529695dc808e7ffbba073648a3e4fa9d22769a9496346976585e57f56295d6",
+    "review/audit/comprehensive-semantic/worker-2/c884p2-individual-association-source-review.json": "ea17f50e9bfdf53c9c00f78c8a6a2068328149a774defc813083dad8e7eb4e96",
+    "review/audit/comprehensive-semantic/worker-2/c885-p1-aas-1983-p161.png": "a3aaa2168eb2881107de708baf61d95f4df7a3b32cec06e60b93dc531a662af7",
+    "review/audit/comprehensive-semantic/worker-2/c885-p1-source-review.json": "05c5609eb8ff2c545f9d1ae9eb02ff0b6437ced392423893209bfa90cf8faa34",
+    "review/audit/comprehensive-semantic/worker-2/c885-p2-aas-1983-p161.png": "df511710d45cde51674d863686f7306eb9db6cc4ace72d9ffcdb9447ffc94804",
+    "review/audit/comprehensive-semantic/worker-2/c885-p2-source-review.json": "3325150efe9924d4a44cb660879427bb2005ecad482d346ca167b8dd86ea6e2f",
+    "review/audit/comprehensive-semantic/worker-2/c885p1-qualified-request-source-review.json": "d173bd6af92f836dc7c4d75abab5b94c0c2118c9f9ee530ba05746c5b51bccf4",
+    "review/audit/comprehensive-semantic/worker-2/pending-c877-p1-draft.json": "eb0ef09a6c52831a4d849b8462a098b12688046ed394489e6d65d10078b825cf",
+    "review/audit/comprehensive-semantic/worker-2/pending-c877-p2-draft.json": "a7ecc9952a0b57ec0d98842915234cd7f820562f82fd47299440a571c73ce4ae",
+    "review/audit/comprehensive-semantic/worker-2/pending-c877-p3-draft.json": "f1982db4d77dc4a1524ed85732055df75ac62fe14fdbaba9733904ac28e5ca60",
+    "review/audit/comprehensive-semantic/worker-2/pending-c878-main-draft.json": "0dd9fc21d3daa8f40c3855622ce1f5369828af6d6455fcdcdd02c601606adb53",
+    "review/audit/comprehensive-semantic/worker-2/pending-c879-main-draft.json": "003f20024c29b1e14c5504cdd949b474edf1fb1747c39190903bd10237ebb993",
+    "review/audit/comprehensive-semantic/worker-2/pending-c880-p1-draft.json": "5824fb3ce7f0d9af5f8b36939de3c83934cda1445d2cd461d7ceec060b0a8de8",
+    "review/audit/comprehensive-semantic/worker-2/pending-c880-p2-draft.json": "b9d5ac75d4872fa2236dd5e033d7b0d7d69e5c7b76e1e7a83741e7f872c51cb3",
+    "review/audit/comprehensive-semantic/worker-2/pending-c881-main-draft.json": "1014a43ef6fb85cfc6eeb84f18c89131105b335fe05d9d5a2130012d9526cc2e",
+    "review/audit/comprehensive-semantic/worker-2/pending-c882-main-draft.json": "3c65180e024930ee7bef96942a7c1ed11961268f126f9dddcccc9dff193ced1e",
+    "review/audit/comprehensive-semantic/worker-2/pending-c883-i1-draft.json": "56810660d204c79af3f8cffe4612375a42a4186e7fcc358eb81c046a138f29fd",
+    "review/audit/comprehensive-semantic/worker-2/pending-c883-i2-draft.json": "4f822195c4b62fb0dc461327a334a1a74b9d9ec81a72a758c6bcfa8297418429",
+    "review/audit/comprehensive-semantic/worker-2/pending-c883-i3-draft.json": "a970580d097eb096663867ce78f715fd66db8b089507fd3b04b8e92eb597713c",
+    "review/audit/comprehensive-semantic/worker-2/pending-c883-main-draft.json": "a99cb5d675e72f872beb9be49722d7d313df83913ff05abf96df19421121ae10",
+    "review/audit/comprehensive-semantic/worker-2/pending-c884-p1-draft.json": "e12500afa4c3d347af5c01fabf2e7848e9ac301fec507de43762dc3b92576cfa",
+    "review/audit/comprehensive-semantic/worker-2/pending-c884-p2-draft.json": "3304cd0548369349a9b4daea69365316c97c8e58751ef165c4cd629e58a305b3",
+    "review/audit/comprehensive-semantic/worker-2/pending-c885-p1-draft.json": "30388c64311570be08eb41844650511071d9d50ee515b826c076bc2d663a0c43",
+    "review/audit/comprehensive-semantic/worker-2/pending-c885-p2-draft.json": "5320352328bcfa119c20b1e3343f601163f6ebdbca2ef9e08f274102d7016021"
+  }
+}

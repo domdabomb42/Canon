@@ -1,0 +1,39 @@
+{
+  "stable_id": "CIC:877:p2@archive-85cd71a9fcf1",
+  "ordinal": 480,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "For a baptized child born of an unmarried mother, record the mother’s name if maternity is publicly established or she freely requests it in writing or before two witnesses. Record father’s name upon proof by public document or his declaration before pastor and two witnesses. Record the baptized person while leaving unsupported parent names out under the fallback.",
+  "model_gap": "The model uses broad declarations without identity of actual parent, child, parish, statement, document or witnesses. Its fallback fires on absence of father proof, but the generic omit-father-or-parents flag neither ensures proper independent treatment of a proved mother nor explicit baptized-child entry; it can leave an unsupported mother recorded without condition.",
+  "model_plan": "Use the frozen AAS-backed identity with contaminated HTML retained only as a shadow. Trigger the rule for a child born to an unmarried mother, evaluated at birth rather than present marital status. Bind each origin/proof to this child, both parent actors and the same register action. Mother's personal voluntary request may be written or before two distinct witnesses. Father's own declaration must be before the pastor and two distinct witnesses, with separate public-document route. Keep established maternal and paternal grounds separately applicable, preserve the child's entry and omit each unsupported name within reviewed fallback. The 2017 particular reply's public-document scenario does not displace the declaration named by law. The 2024 explanatory response is separately scoped and no local civil status is inferred.",
+  "regression_plan": [
+    "public maternal proof, request in writing and request before two distinct witnesses; father proof by public document and personal declaration before priest and two distinct witnesses",
+    "unrelated child/document/actor, involuntary request, duplicate or absent witnesses and wrong officiating role fail their condition",
+    "mother supported and father unproved yields child and mother entry with no father name; neither supported yields child entry only; actual child entry missing fails irrespective of parent names",
+    "archive contamination is preserved as evidence only; resolved AAS original text and exact English checked against identified frozen row",
+    "Different events: unmarried at baptism but married at birth does not establish this statutory scope, and later marriage alone does not erase facts at birth.",
+    "Publicly established maternity is distinct from a voluntary request, and voluntary written request does not need two witnesses. Document proving a different child's relationship or pastoral role without competent pastor cannot fill the father's direct-declaration route.",
+    "Where both qualify, correct names recorded independently. Unsupported mother is not gained from paternal proof, or vice versa. A known born-to-unmarried-mother case with neither legally supported name still requires this baptized child's registration.",
+    "Actual party/application review cannot be inferred from guide examples, public registry names alone or the notices about natural and adoptive parenthood."
+  ],
+  "source_proposal": "c877p2-source-review.json",
+  "source_evidence_sha256": "e64e689408f5b65f58864a9932105bad81eaa794cea38ea622286b0b2f184fed",
+  "source_only_reverification": {
+    "frozen_aas_identity": "CIC:877:p2@archive-85cd71a9fcf1",
+    "english_and_corrupt_html_exact": true,
+    "aas_page_and_span": [
+      160,
+      139,
+      567
+    ],
+    "aas_clause_sha256": "b0116ff688c126ac117973c11723a68b3d6c5baa36034cb8d76817c0c8539d72",
+    "corrupt_archive_sha256": "93b698a92bbd649b6de77fb26d6da54260208c71b0f4754eca7adb85efe78efd",
+    "supplemental_parental_source_scope": "c877-dlt-register-supplementary-source-proposals.json",
+    "supplemental_parental_source_scope_sha256": "787c7f3b9c0710fceba25e144687ff3c14440317d8f14a76c814492fbacf7097",
+    "receipt_requirement": "The existing record.py uses an explicit verified source-evidence attachment for this PDF-backed archive identity. Preserve original source-key and separate corrupt HTML shadow.",
+    "policy_disposition": "Source fallback predates this batch, so no new frozen identity or primary source repair. Parent declaration and record timing remain technical tests pending Lean and legal case premises remain supplied."
+  },
+  "source_validation_status": "source_rechecked_only"
+}

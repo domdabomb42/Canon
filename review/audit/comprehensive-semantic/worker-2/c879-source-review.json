@@ -1,0 +1,54 @@
+{
+  "stable_id": "CIC:879:main@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "812d042ce810b0a981125882398f3efe827386237ca8e16ad24d5fc108f2df2c",
+    "span": [
+      17652,
+      17943
+    ],
+    "excerpt": "Sacramentum confirmationis, quod characterem imprimit et quo baptizati, iter initiationis christianae prosequentes, Spiritus Sancti dono ditantur atque perfectius Ecclesiae vinculantur, eosdem roborat arctiusque obligat ut verbo et opere testes sint Christi fidemque diffundant et defendant."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "08aa1e890a2bb52fa988ba47ff05e44140b99fc1677661487d43ebc9a17e564f",
+    "span": [
+      930,
+      1263
+    ],
+    "excerpt": "The sacrament of confirmation strengthens the baptized and obliges them more firmly to be witnesses of Christ by word and deed and to spread and defend the faith. It imprints a character, enriches by the gift of the Holy Spirit the baptized continuing on the path of Christian initiation, and binds them more perfectly to the Church."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 190,
+    "printed_page": 160,
+    "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+    "start": 1045,
+    "end": 1336,
+    "clause_text_sha256": "812d042ce810b0a981125882398f3efe827386237ca8e16ad24d5fc108f2df2c",
+    "text": "Sacramentum confirmationis, quod characterem imprimit et quo baptizati, iter initiationis christianae prosequentes, Spiritus Sancti dono ditantur atque perfectius Ecclesiae vinculantur, eosdem roborat arctiusque obligat ut verbo et opere testes sint Christi fidemque diffundant et defendant.",
+    "raster_name": "c879-aas-1983-p160.png",
+    "raster_sha256": "9efc90232e0a23e2027baba0bd643c7c14d58d625fd155602e76e11828662947"
+  },
+  "catechism_explanatory_witness": {
+    "source_url": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/iii_the_effects_of_confirmation.html",
+    "raw_file": "c879-catechism-effects-en.html",
+    "raw_sha256": "9507196b535681406c174559808cb04745d13c7934d53bccec3577ba17dc167f",
+    "coordinate": "source_parser.normalize(BeautifulSoup html.get_text space strip)",
+    "normalized_text_sha256": "29d8635cf238d7b2572bb2a9ea06210b2aea16dad1b7704bf1961eb968f87099",
+    "section": "CCC 1302–1304",
+    "start": 647,
+    "end": 2067,
+    "slice_sha256": "82c0b31610e6c6916b2ecc5ae019dfc8128e9481480e649a83fc3a3fa8a5bf42",
+    "scope": "Doctrinal corroboration of same confirmed recipient and character, strengthening, ecclesial bond and the spiritual strength for witness/spread/defend. Does not serve as an operative diagnostic of validity or untyped observed behavioral response."
+  },
+  "source_disposition": "AAS and Latin archive agree. English puts the strengthening and obligation sentence first without changing its object; both distinguish the doctrinal character from conduct and both attach spreading/defending to the baptized recipients."
+}

@@ -1,0 +1,64 @@
+{
+  "stable_id": "CIC:877:p3@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "8234c4cff8f6f142924f87b8d2aed39de8cdce13448508c49b5c129e59976f25",
+    "span": [
+      17140,
+      17341
+    ],
+    "excerpt": "Si de filio adoptivo agitur, inscribantur nomina adoptantium necnon, saltem si ita fiat in actu civili regionis, parentum naturalium ad normam §§ 1 et 2, attentis Episcoporum conferentiae praescriptis."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+    "cache": "data/raw/93c0edb1d6978e26.html",
+    "raw_sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "clause_sha256": "caeda53ac635b266c8f63f35f75556ac5881526dc6de1b4731bb3e2478eb6a1c",
+    "span": [
+      19255,
+      19538
+    ],
+    "excerpt": "If it concerns an adopted child, the names of those adopting are to be inscribed and, at least if it is done in the civil records of the region, also the names of the natural parents according to the norm of §§1 and 2, with due regard for the prescripts of the conference of bishops."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 190,
+    "printed_page": 160,
+    "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+    "start": 573,
+    "end": 774,
+    "clause_text_sha256": "8234c4cff8f6f142924f87b8d2aed39de8cdce13448508c49b5c129e59976f25",
+    "text": "Si de filio adoptivo agitur, inscribantur nomina adoptantium necnon, saltem si ita fiat in actu civili regionis, parentum naturalium ad normam §§ 1 et 2, attentis Episcoporum conferentiae praescriptis.",
+    "raster_name": "c877p2-aas-1983-p160.png",
+    "raster_sha256": "94d05fb01ababebdc9e9b5d86c6290fdd3a41606602b611388965b95f120bedc",
+    "notes": "The already captured and visually checked c877p2 raster also visibly contains all of p3."
+  },
+  "supplementary_us_complementary_authority": {
+    "source_url": "https://www.usccb.org/beliefs-and-teachings/what-we-believe/canon-law/complementary-norms/canon-877-3-recording-the-baptism-of-adopted-children",
+    "raw_file": "c877p3-usccb-2000.html",
+    "raw_sha256": "85f0888d90e670cf22cbf24b139f46c199ac5c0561e3c98e464a6409e22a5baf",
+    "coordinate": "source_parser.normalize(BeautifulSoup main.get_text space strip)",
+    "normalized_text_sha256": "1ff6f6ba5976d0e3e8ff5b54749ca331b34e0c51f376d399e8a8b51b42a5513e",
+    "start": 69,
+    "end": 3376,
+    "slice_sha256": "9cd7781b0d4af1ec48d9b184f2270aafbab0f1926c4b64bd6a42b4486d47d79f",
+    "adoption_approved": "1998-11-18",
+    "recognitio_decree_date_reported_by_publisher": "2000-09-30",
+    "conference_decree_date": "2000-10-20",
+    "express_effective_date_in_published_decree": "2000-12-01",
+    "scope": "Latin Rite dioceses of the United States under the exact national norm as published; verify actual jurisdiction, temporal scope, finalization and civil-law particulars separately.",
+    "operative_distinctions": [
+      "Baptism following finalization: prescribed register data include adoption fact but omit natural parent names; ordinary-form certificate omits adoption fact.",
+      "Baptism before finalization: delayed annotations after finalization with civil-law regard, including parenthesized existing natural-parent names and former surname plus new entries; restricted certificate.",
+      "Separate optional local cross-entry under specified fields and separate parish-staff nondisclosure duty. Neither is a universal canon 877 §3 conclusion."
+    ],
+    "review_limit": "A historical promulgation statement in this official source is distinct from an assessment of subsequent instruments, a specific territory's civil record, and applicability to a given adoption. No present law-in-force certification."
+  },
+  "source_disposition": "The 1983 AAS and frozen Latin archive clauses exactly agree; English captures 'at least' and the cross-references. US authority is a jurisdiction-specific supplementary witness, without a new primary identity."
+}

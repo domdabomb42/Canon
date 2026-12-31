@@ -1,0 +1,37 @@
+{
+  "stable_id": "CIC:878:main@archive-853b93dd0ad7",
+  "ordinal": 482,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "Where a baptism was actually administered neither by the proper pastor nor in that pastor's presence, its actual minister, whoever the minister is, must inform the proper parish pastor of that conferral so the pastor records it under c877 §1.",
+  "model_gap": "Existing OutsideMinisterNotificationByCanon878 takes one indivisible proposition for a double negation and conjoins subsequent register entry. Its coverage specifically proves absence of register entry blocks the notification rule. A completed actual baptism by another minister outside the proper pastor's presence, with the same minister's actual notice to the proper pastor and entry pending, must pass the minister's performance claim while pastor entry can remain outstanding.",
+  "model_plan": "Index actual conferral, minister, recipient, territorial parish, and actual pastor of the place at celebration. Activate the statutory minister notice duty only when someone other than that pastor administered the baptism outside that pastor's presence. Keep selection of the proper parish's pastor at actual notice distinct from selection of the pastor at celebration, for a reviewed succession case. Require actual communication of the same confirmed conferral attributable to the minister to the proper parish pastor. Attribution of notice does not impose an unsupported personal-delivery limit. Keep notification duty and actual performance separate from c877 §1 registration duty/compliance. Express downstream registration as the notice's purpose, not a condition of successful performance by the minister. Neither proof establishes sacramental validity.",
+  "regression_plan": [
+    "Actual baptism, other minister, proper pastor absent activates duty even with no notification or actual entry; unrecorded actual notice to the correct pastor satisfies the notice action.",
+    "Missing notice with an already completed registration leaves minister duty unperformed; a notice sent by a different actor, to an outside pastor, or about a different baptism cannot cure the specific obligation.",
+    "Pastor performs the baptism or present when another does: no c878 trigger; unrelated pastor present is no exclusion for the proper pastor's absence.",
+    "No conferral means no c878 trigger. Neither a deliberately unrelated register entry nor absence of a baptismal record supplies/defeats fact of actual conferral.",
+    "Exact c877 p1 distinct pastor duty for the same event does not rely on notice received, when all independent trigger facts are established.",
+    "Where one pastor held office at celebration and a successor lawfully holds the same territorial office at notice, separately reviewed addressee identity can qualify. Sending notice to a pastor of another parish or to a former officeholder without applicable receiving authority does not qualify.",
+    "Wrong conferral date or merely planned baptism in a notice cannot establish contemporaneous reporting of the actual event. Confirm truthful source attribution and actual receipt without imposing physical delivery or an unsupported c878 fixed deadline.",
+    "Unknown pastor presence is a missing trigger fact, not proof of absence. Relationship to a parish is place-specific and assessed from the event; pastoral assignment to a family or domicile alone does not supply it."
+  ],
+  "source_proposal": "c878-source-review.json",
+  "source_evidence_sha256": "48e41943dc01ab602c573d3e35da0dcd6a7fc3adfe538f1bd3c2fff5c4ad6521",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      160,
+      786,
+      1033
+    ],
+    "aas_clause_sha256": "febc9963f9f1eca1acc6b1e0f2a0c6ba1879e2a35ce38d52df4fe95b26f03973",
+    "exact_c877p1_reference_sha256": "de9b072f0e2078e53698ed78b7cf3ab43ec78955d33ba04a25b5cbd6ff087dbd",
+    "mapped_counterexample": "canon878_missing_register_entry_blocks_notification_rule follows from conjunct .2 but conflates an actual minister's notice and the proper pastor's registration. Actual notification can be complete while current record remains unentered.",
+    "model_limits": "No inferred obligation timing by a fixed duration and no routing to domicile-based pastor. Historical representational scope is independent of any later civil record/privacy provisions."
+  },
+  "source_validation_status": "source_rechecked_only"
+}

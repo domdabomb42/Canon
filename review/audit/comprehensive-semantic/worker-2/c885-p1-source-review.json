@@ -1,0 +1,47 @@
+{
+  "stable_id": "CIC:885:p1@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "d2378874891fb9a4db6e6811db493d50e6121ca6ab8d9110f4b0d319124791c1",
+    "span": [
+      19654,
+      19788
+    ],
+    "excerpt": "Episcopus dioecesanus obligatione tenetur curandi ut sacramentum confirmationis subditis rite et rationabiliter petentibus conferatur."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "04abf27f8d6bd5405d96ac39af6b7fa84e8d16ad1d4c71f5862044865a9b4e5e",
+    "span": [
+      3136,
+      3278
+    ],
+    "excerpt": "The diocesan bishop is ob-liged to take care that the sacrament of confir-mation is conferred on subjects who properly and reasonably seek it."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 191,
+    "printed_page": 161,
+    "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+    "start": 1136,
+    "end": 1270,
+    "clause_text_sha256": "d2378874891fb9a4db6e6811db493d50e6121ca6ab8d9110f4b0d319124791c1",
+    "text": "Episcopus dioecesanus obligatione tenetur curandi ut sacramentum confirmationis subditis rite et rationabiliter petentibus conferatur.",
+    "raster_name": "c885-p1-aas-1983-p161.png",
+    "raster_sha256": "a3aaa2168eb2881107de708baf61d95f4df7a3b32cec06e60b93dc531a662af7"
+  },
+  "cross_references": {
+    "c843p1": "Ordinary no-denial requirements cover opportune request, proper disposition and no legal prohibition; these remain distinct from c885 §1's duty of the diocesan bishop to ensure conferral for his properly and reasonably requesting subject.",
+    "c884p1": "Ordinary personal or another-bishop administration and necessity c884 §1 grant is a separate operational scope; §885 p1 does not require the duty holder personally to administer in every covered case.",
+    "c890": "Faithful's timely receipt duty, as well as parents' and pastors' care for instruction, does not substitute as proof of the diocesan bishop's own duty or fulfillment."
+  },
+  "source_disposition": "Both exact Latin witnesses agree. Pinned English retains ob-liged and confir-mation line-break artifacts; its meaning preserves properly and reasonably seeking, not bare membership."
+}

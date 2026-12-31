@@ -1,0 +1,34 @@
+{
+  "stable_id": "CIC:883:maini3@archive-853b93dd0ad7",
+  "ordinal": 491,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "The pastor, indeed any presbyter, has by-law faculty for those who are in danger of death.",
+  "model_gap": "The two mapped props are named as actual confirming by a pastor or presbyter. This turns faculty possession into completed exercise, hides case identity and prevents a valid pre-performance observation. It also risks reading the OR as a separate undefined pastor status, with stranger's danger or context transferred to this recipient.",
+  "model_plan": "Build the local statutory faculty predicate from a pastor or any other actual/prospective presbyter with same-recipient, same-time danger facts. Immo does not impose priority, absence of a pastor or separate grant. Treat generic pastor title only with its legally sourced ordination facts where context requires. Keep c887 territorial express saving source-narrow, preserve separate law and individual case constraints. Distinguish faculty from duty and exercise.",
+  "regression_plan": [
+    "Pastor and nonpastor presbyter each has faculty for same person in danger before performing confirmation, even if no local-subject or special-grant facts are supplied for this statutory route.",
+    "A different candidate's danger, resolved past danger or a forecast without present reviewed facts, or non-presbyter emergency helper does not establish the c883 n3 route.",
+    "Presbyter beyond ordinary assigned territory can qualify under the specifically saved same-case c883 n3 route; outside it no conclusion arises from this exception. Lack of danger does not erase a separately held c882/883 n2 faculty.",
+    "Presence or absence of the local pastor does not change another priest's statutory qualification. Already performing an act does not substitute for any prerequisite. No whole validity or liceity conclusion.",
+    "Presbyter status with danger to another person and a distinct aged label supplies no faculty for the assessed recipient. Actual priest role, event and temporal danger facts must cohere.",
+    "A case may meet the minister-faculty criteria even though receipt capacity, another jurisdiction-specific condition or actual conferral remains unestablished. Do not import c844 §4 into c883."
+  ],
+  "source_proposal": "c883-i3-source-review.json",
+  "source_evidence_sha256": "29cca35f2cf2b2276bc2dfd4bee9d2697b8e284a9a8c6dcc6bb854b6ad17b6a1",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      161,
+      544,
+      622
+    ],
+    "aas_clause_sha256": "11864e65394cb6db8082165cbd852d90664d4410143b6965864d231bacb49519",
+    "danger_factual_context_source": "c883i3-danger-faculty-source-review.json",
+    "danger_factual_context_source_sha256": "c16954389823b2cc8fd80b203f2c419c057770cc0d85fbe2d76fb849f2d4aefa"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

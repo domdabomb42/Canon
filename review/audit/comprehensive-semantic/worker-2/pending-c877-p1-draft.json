@@ -1,0 +1,43 @@
+{
+  "stable_id": "CIC:877:p1@archive-853b93dd0ad7",
+  "ordinal": 479,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "The pastor of the place of actual celebration diligently and without delay records the baptized names, minister, parents, sponsors, witnesses if present, baptism place/date and birth place/date in the baptism register.",
+  "model_gap": "The blanket metadata flags omit actual conferral trigger, responsible local pastor, proper baptism register, no-delay and diligence duties, recipient and event identity, each required field, and the present-witness condition. Parent entries require same-case qualification under §§2–3 where relevant. There is no linked distinction between a missing register and the triggered duty.",
+  "model_plan": "Index the actual conferral, parish of administration, pastor, recipient and register. Tie original recording duty to actual conferral; tie compliance to identified entry, diligent timely execution, correct names and the birth/conferral dates and places. Require entries for actual role holders where applicable, with none invented and every canonically recordable parent selected under §§2–3. Registration is not performance of c878 notice; no actual entry yet preserves the duty. Keep 2025 DLT no-cancellation wording as reviewed separate supplement of register operations: archival transcription-error correction and legally prescribed later annotation are different case-specific paths from rewriting or deleting the original conferral. Keep parent letters explanatory and exact. No actual case or law-in-force conclusion.",
+  "regression_plan": [
+    "completed same-record case correctly distinguishes birth vs baptism date/place and exactly omits optional absent witness list",
+    "missing baptized name, minister, present witness, sponsor or legally recordable parent, swapped dates/places, wrong pastor, wrong register, delayed metadata or no entry fails relevant actual compliance",
+    "no entry yet preserves actual conferral-triggered duty; intended but not actual baptism does not trigger that duty",
+    "record duty and performance are separate and do not certify validity or the effect of unrelated entries",
+    "Several witnesses, if actually present and able to be identified, must be mapped to the same celebration; no witnesses has no phantom fields. An actual sponsor absent, falsely listed figure or unrelated witness never establishes attendance.",
+    "Diligent prompt original entry and correctly scoped later annotation may coexist. On separate reviewed source premises, transcription-error correction can be permitted, deletion of original fact and overwriting basic baptism fields to represent later status cannot.",
+    "Proof source establishes authority's certainty only when supplied, independently of original objective conferral and registrar compliance. Neither the witness alone nor existence of an entry is a general certificate of valid baptism."
+  ],
+  "source_proposal": "c877p1-source-review.json",
+  "source_evidence_sha256": "ccf2521d3c1e82c785ae910e0382de9ac96ef90d91098ec05ed17ab234fa0d11",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_joined_exact_equals_archive": true,
+    "aas_slices": [
+      [
+        159,
+        1618,
+        1811
+      ],
+      [
+        160,
+        47,
+        133
+      ]
+    ],
+    "aas_joined_sha256": "de9b072f0e2078e53698ed78b7cf3ab43ec78955d33ba04a25b5cbd6ff087dbd",
+    "join_operation": "remove just the physical line-ending hyphen in baptiza- before torum; preserve both original page spans.",
+    "register_supplementary_witnesses": "c877-dlt-register-supplementary-source-proposals.json",
+    "register_supplementary_witnesses_sha256": "787c7f3b9c0710fceba25e144687ff3c14440317d8f14a76c814492fbacf7097"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

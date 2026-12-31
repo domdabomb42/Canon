@@ -1,0 +1,50 @@
+{
+  "stable_id": "CIC:883:maini2@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "646c50444ce59d2e60ba484b9a69db633ba00aa62214d7f06e8b8c33e50028b9",
+    "span": [
+      18871,
+      19058
+    ],
+    "excerpt": "quoad personam de qua agitur, presbyter qui, vi officii vel mandati Episcopi dioecesani, infantia egressum baptizat aut iam baptizatum in plenam Ecclesiae catholicae communionem admittit;"
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "2b8450e2c7aa112ba230292366765111c42b8f2bbd09533320b03613c3c0a45b",
+    "span": [
+      2304,
+      2529
+    ],
+    "excerpt": "as regards the person in question, the presbyter who by virtue of office or mandate of the diocesan bishop baptizes one who is no longer an infant or admits one already baptized into the full communion of the Catholic Church;"
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 191,
+    "printed_page": 161,
+    "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+    "start": 353,
+    "end": 540,
+    "clause_text_sha256": "646c50444ce59d2e60ba484b9a69db633ba00aa62214d7f06e8b8c33e50028b9",
+    "text": "quoad personam de qua agitur, presbyter qui, vi officii vel mandati Episcopi dioecesani, infantia egressum baptizat aut iam baptizatum in plenam Ecclesiae catholicae communionem admittit;",
+    "raster_name": "c883-i2-aas-1983-p161.png",
+    "raster_sha256": "0826a48534a4b2a60361a1925ef24b4bf769f16bf832bbea82fdedba8843d21b"
+  },
+  "cross_references": {
+    "c97p2": "Past infancy is not the age of civil or canonical majority. Any exact temporal/age classification needs the canon’s own supplied evidence.",
+    "c852p1_and_p2": "Baptismal adult-route and infant assimilation are separate provision-specific classifications; do not impose blanket adulthood or conflate disability with infant age in every canon.",
+    "c866": "Confirmation ordinarily immediately follows baptism of the adult under its grave reason clause; c883 n2 nominates the qualified same presbyter for the same person.",
+    "c205": "Full Catholic communion is a recognized juridical/ecclesial status, not mere enrollment or catechesis.",
+    "CCC_1312": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/v_the_minister_of_confirmation.html notes the Latin initiation and full communion setting, without supplying proof of canonical history or faculty in an individual case.",
+    "US_2024_National_Statutes": "https://www.usccb.org/resources/USCCB%20NSCIA%20Canon%208%20Promulgated%20Decree%20English%20Text%20FINAL%2004252024.pdf separately treats full-communion reception and baptized Catholic preparation. These national statutes are not a universal new faculty basis."
+  },
+  "source_disposition": "Pinned Latin, pictured AAS and English agree; a service-generated text extract suggested baptizet, but the original visible typography and exact local extract both say baptizat. No text repair."
+}

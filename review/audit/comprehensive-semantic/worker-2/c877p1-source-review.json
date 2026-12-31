@@ -1,0 +1,69 @@
+{
+  "stable_id": "CIC:877:p1@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "de9b072f0e2078e53698ed78b7cf3ab43ec78955d33ba04a25b5cbd6ff087dbd",
+    "span": [
+      16421,
+      16699
+    ],
+    "excerpt": "Parochus loci, in quo baptismus celebratur, debet nomina baptizatorum, mentione facta de ministro, parentibus, patrinis necnon, si adsint, testibus, de loco ac die collati baptismi, in baptizatorum libro sedulo et sine ulla mora referre, simul indicatis die et loco nativitatis."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+    "cache": "data/raw/93c0edb1d6978e26.html",
+    "raw_sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "clause_sha256": "0b5cf68e765f1e39716eb67ee26823d5a80600a0b5ef8d9aeaadea7a8b30e1a8",
+    "span": [
+      18472,
+      18782
+    ],
+    "excerpt": "The pastor of the place where the baptism is celebrated must carefully and without any delay record in the baptismal register the names of the baptized, with mention made of the minister, parents, sponsors, witnesses, if any, the place and date of the conferral of the baptism, and the date and place of birth."
+  },
+  "aas_joined_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "slices": [
+      {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 189,
+        "printed_page": 159,
+        "start": 1618,
+        "end": 1811,
+        "page_text_sha256": "979c2150ed338f49b6f99624e62307e95d8f9e55242cdda356f560dba83b6410",
+        "clause_text_sha256": "dafef40f8877c88a850ed40aaa5eb71e6dec36091693ad18f073a4b04d0cc862",
+        "text": "Parochus loci, in quo baptismus celebratur, debet nomina baptizatorum, mentione facta de ministro, parentibus, patrinis necnon, si adsint, testibus, de loco ac die collati baptismi, in baptiza-"
+      },
+      {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 190,
+        "printed_page": 160,
+        "start": 47,
+        "end": 133,
+        "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+        "clause_text_sha256": "92517e81bd61e5ebd986c97966e266fc42b5190f93b86cf8185af62691dc4521",
+        "text": "torum libro sedulo et sine ulla mora referre, simul indicatis die et loco nativitatis.",
+        "excluded_page_header": "L I B . IV - De Ecclesiae munere sanctificandi "
+      }
+    ],
+    "proposed_join_rule": "remove_terminal_layout_hyphen_and_join_adjacent_word_continuation_without_space",
+    "joined_text": "Parochus loci, in quo baptismus celebratur, debet nomina baptizatorum, mentione facta de ministro, parentibus, patrinis necnon, si adsint, testibus, de loco ac die collati baptismi, in baptizatorum libro sedulo et sine ulla mora referre, simul indicatis die et loco nativitatis.",
+    "joined_text_sha256": "de9b072f0e2078e53698ed78b7cf3ab43ec78955d33ba04a25b5cbd6ff087dbd",
+    "visual_artifacts": [
+      {
+        "path": "c877p1-aas-1983-p159.png",
+        "sha256": "8fe73d19e83dec4007efb7e54e7652f281c3d383eea473f3a8a9f3482abb6c77"
+      },
+      {
+        "path": "c877p1-aas-1983-p160.png",
+        "sha256": "9b98d13aa89ea21920d20ab661be258a0446bf473b37fb2a2c4154adedc043d5"
+      }
+    ],
+    "verification_scope": "Exact adjacent normalized slices, excluded printed page heading and single layout hyphen validated locally. Current joined-AAS production helper supports one-space joins; this distinct comparator does not yet invoke that helper."
+  },
+  "archive_matches_dehyphenated_aas": true
+}

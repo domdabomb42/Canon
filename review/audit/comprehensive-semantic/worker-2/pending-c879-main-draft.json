@@ -1,0 +1,35 @@
+{
+  "stable_id": "CIC:879:main@archive-853b93dd0ad7",
+  "ordinal": 483,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "Confirmation imprints character; through it baptized persons continuing Christian initiation receive the Holy Spirit's gift, are more perfectly bonded to the Church, strengthened and more firmly obligated to witness Christ by word and deed and to spread and defend the faith.",
+  "model_gap": "Existing ConfirmationNatureByCanon879 conjoins event-unbound bare properties and invites reading confirmationSpreadsAndDefendsFaith as an actual result or the sacrament as actor. It can accept only an attached outcome flag without preserving duty content or identity connecting recipient and effects, while an actual baptized confirmed recipient who neglects the duties should not lose the corresponding obligations or be classed as unconfirmed by that fact.",
+  "model_plan": "Represent a reviewed same-person reception of confirmation in a baptized person's Christian initiation. Character, enrichment by Holy Spirit's gift, closer bond with the Church, and strengthening are separate source-doctrinal assertions, indexed to this recipient. The more firmly binding duties of witness by word and deed, spreading faith, and defending faith are distinct source-normative assertions. Continuing initiation describes the source's sacramental context and does not impose a new condition of demonstrable active participation in a course or later conduct. Receive/occurrence/review facts, observable actions, and any sacramental assessment remain separate. Prior baptism is a case premise, not inferred from observed faith or class attendance.",
+  "regression_plan": [
+    "Reviewed supplied same-recipient case yields each of the four duty-side contents and distinct doctrinal content with exact projections.",
+    "Nonperformance of one, several or all duty-side acts does not contradict recognized obligation. Actual actions by someone else do not supply any of the modeled doctrinal claims or determine validity.",
+    "No confirmation claim, unreviewed identity or another person as recipient fails same-event applicability route without concluding metaphysical absence. Prior-baptism premise independent of confirmation recognition, preserving the descriptive structure.",
+    "Dropping witness by deed or defense is a distinct missing-content assertion; keep doctrinal claims source-relative without modeling a repeat enactment of character as a mere behavioral event.",
+    "A received confirmation under independently reviewed recipient premises has the novel modeled normative contents even if the person undertakes no action afterward. Course attendance alone cannot establish receipt, character or the actual obligations here.",
+    "One known actual act of Christian witness without proper same-recipient reception facts has no power to establish the model's confirmation-related duty. Character and each of the other doctrinal claims remain distinct for proof/mapping."
+  ],
+  "source_proposal": "c879-source-review.json",
+  "source_evidence_sha256": "93dce49affd1049d4478d728b2579754a4220888f7a219d5af209988c23cd3fe",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      160,
+      1045,
+      1336
+    ],
+    "aas_clause_sha256": "812d042ce810b0a981125882398f3efe827386237ca8e16ad24d5fc108f2df2c",
+    "catechism_1302_1304_exact_span_sha256": "82c0b31610e6c6916b2ecc5ae019dfc8128e9481480e649a83fc3a3fa8a5bf42",
+    "english_order_diff": "Vatican English places the strengthening/duty sentence before the character/gift/bond explanation. Both keep the duties attached to the recipient and distinct from actual fulfillment.",
+    "model_scope": "Distinguish source assertion of strengthening from observed actions and factual validity. Source describes comparatively firmer obligations, with no invented measurable duty strength."
+  },
+  "source_validation_status": "source_rechecked_only"
+}

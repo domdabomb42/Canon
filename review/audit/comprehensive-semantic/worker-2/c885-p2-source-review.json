@@ -1,0 +1,60 @@
+{
+  "stable_id": "CIC:885:p2@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "c5032d69dc9a0781931eca2a761af28d6fc967f94c4227e95371a552037d685d",
+    "span": [
+      19794,
+      19896
+    ],
+    "excerpt": "Presbyter, qui hac facultate gaudet, eadem uti debet erga eos in quorum favorem facultas concessa est."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "626bf937b830beb1f67721dab2bfcaee17801cda6138b85cea8d222090027444",
+    "span": [
+      3283,
+      3395
+    ],
+    "excerpt": "A presbyter who possesses this faculty must use it for the sake of those in whose favor the faculty was granted."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 191,
+    "printed_page": 161,
+    "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+    "start": 1276,
+    "end": 1378,
+    "clause_text_sha256": "c5032d69dc9a0781931eca2a761af28d6fc967f94c4227e95371a552037d685d",
+    "text": "Presbyter, qui hac facultate gaudet, eadem uti debet erga eos in quorum favorem facultas concessa est.",
+    "raster_name": "c885-p2-aas-1983-p161.png",
+    "raster_sha256": "df511710d45cde51674d863686f7306eb9db6cc4ace72d9ffcdb9447ffc94804"
+  },
+  "supplementary_pastoral_source": {
+    "url": "https://www.usccb.org/resources/newsletter-2024-11.pdf",
+    "filename": "c866-usccb-divine-worship-2024-newsletter.pdf",
+    "source_sha256": "fec0c77fb10ff6431fca53d488b999c51a9a89f8c78c437f9f177b065feb109f",
+    "coordinate": "whitespace-collapsed PyMuPDF unsorted get_text",
+    "page_zero_based": 3,
+    "printed_page": 44,
+    "page_text_sha256": "efa71aa1764b1853498a5196592991437a27d946f733b107d1229ad70b937201",
+    "start": 3382,
+    "end": 4401,
+    "clause_text_sha256": "f61eca4e09ab46089f6ba7c519f165c1b97ab2881a8aaac3abbf4f15c0415c15",
+    "scope": "Divine Worship committee pastoral explanation applies c885 §2 to the adult/catechetical-age initiation setting. Corroborates use with the beneficiary of statutory c883 n2 faculty; does not establish applicable law for every case or override c866 grave-hindrance review."
+  },
+  "cross_references": {
+    "c882_884": "Source qualification and applicability precede c885 §2 duty; both statutory and particular-grant faculty bases can be evaluated, with separately scoped beneficiary.",
+    "c866": "Maintains the distinct adult-baptism immediate-sequence norm and grave hindrance condition.",
+    "c843p1": "Other legally relevant appropriate request, disposition and prohibitions are not entailed by this facility-use duty."
+  },
+  "source_disposition": "Exactly matched published text and pinned English, including duty, subject possessing faculty and individualized beneficiaries."
+}

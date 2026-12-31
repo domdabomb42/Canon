@@ -1,0 +1,49 @@
+{
+  "stable_id": "CIC:884:p1@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "db1f225401c83daa6e448f5df51515240874b29d132fa100076b225d5ca8beb9",
+    "span": [
+      19157,
+      19402
+    ],
+    "excerpt": "Episcopus dioecesanus confirmationem administret per se ipse aut curet ut per alium Episcopum administretur; quod si necessitas id requirat, facultatem concedere potest uni vel pluribus determinatis presbyteris, qui hoc sacramentum administrent."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "4086247b99ea190586592aaa530e65f1ce38ca00f29944b79ad866cbad5fba19",
+    "span": [
+      2627,
+      2867
+    ],
+    "excerpt": "The diocesan bishop is to administer confirmation personally or is to take care that another bishop administers it. If necessity requires it, he can grant the faculty to one or more specific presbyters, who are to administer this sacrament."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 191,
+    "printed_page": 161,
+    "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+    "start": 639,
+    "end": 884,
+    "clause_text_sha256": "db1f225401c83daa6e448f5df51515240874b29d132fa100076b225d5ca8beb9",
+    "text": "Episcopus dioecesanus confirmationem administret per se ipse aut curet ut per alium Episcopum administretur; quod si necessitas id requirat, facultatem concedere potest uni vel pluribus determinatis presbyteris, qui hoc sacramentum administrent.",
+    "raster_name": "c884-p1-aas-1983-p161.png",
+    "raster_sha256": "e761e700a0f9e5cc52e1779f6017d49072554917aa4c3ac03bc3a9fe6d9e1d73"
+  },
+  "cross_references": {
+    "c882": "Special competent grant belongs to a different typed basis from statutory faculty; actual grant requires grantor, recipient and applicable scope.",
+    "c883": "Exact by-law facultative predicates need no actual c884 grant.",
+    "c884p2": "Association by a minister in an individual grave-cause case is distinct from the diocesan bishop necessity grant of p1.",
+    "c885p1": "Separate qualified subject-request provision duty; does not erase the preceding diocesan bishop role or make another bishop's actual confirmation equivalent to merely granting a presbyter authority.",
+    "CCC_1313": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/v_the_minister_of_confirmation.html doctrinally commends bishop's personal exercise and describes grave reasons for concession without changing c884 p1's exact necessity condition."
+  },
+  "source_disposition": "Original normalized AAS and pinned Latin agree and English accurately preserves the difference between is to and can grant."
+}

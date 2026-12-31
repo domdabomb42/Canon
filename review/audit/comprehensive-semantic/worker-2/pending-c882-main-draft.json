@@ -1,0 +1,34 @@
+{
+  "stable_id": "CIC:882:main@archive-853b93dd0ad7",
+  "ordinal": 487,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "The ordinary confirmation minister in this Latin source is a bishop. A presbyter equipped with the faculty under universal law or a special grant of competent authority satisfies this ministerial validity component.",
+  "model_gap": "ConfirmationMinisterByCanon882 only disjoins the bishop fact with a single unidentified presbyter-faculty label. Its Stage4 mapping is mostly a negative theorem and does not distinguish ordinary status, universal-law route, specially granted faculty, actual time/place/recipient scope or the subject who actually acted. The separate standalone Canon882 suitable as a small kernel already enforces presbyter status; it does not identify both types of faculty independently.",
+  "model_plan": "Bind actual or prospective candidate, minister, rite, location and time. Ordinary bishop capacity and a presbyter with an actually applicable facultative basis are separate. A reviewed universal-law faculty, qualifying particular grant of the competent authority, and separately reviewed c144 supplied-faculty mechanism are distinct evidence routes where applicable. Type grant, issuer and recipient/scope rather than inferring faculty from title, possibility, or missing grant. Distinguish authority at the act from actual exercise. This gives a source-relative ministerial condition, with territory, liceity, matter/form and validity outside the implication.",
+  "regression_plan": [
+    "Bishop ordinary scope independent of any presbyter grant; actual minister identity still must match event.",
+    "Presbyter with effective same-event universal-law faculty, or special grant from competent grantor, satisfies the scoped minister gate; prospective faculty survives no actual use.",
+    "Grant to another person, different candidate/place/sacrament, grant not in force at time of act or grantor not competent, and unsupported mere presbyter status each fail that c882 route. Detail of territory exception follows c887.",
+    "Faculty possession alone cannot supply actual conferral, matter/form, recipient capacity, other conditions, or validity. c144 §2 can supply only an independently reviewed scoped gate.",
+    "A person claiming a grant but without reviewed presbyter status cannot use the presbyter route. A bishop's ordinary role and cases of presbyter faculty have their own matched actors; neither role supplies another person's act.",
+    "A properly scoped case of c144 can yield the modeled supplied faculty. Unknown or merely negative evidence about other faculty does not establish common error or positive probable doubt as its own ground.",
+    "Distinct legal competence at issuance, continuing scoped applicability and use are separately tested. Within-territory liceity and outside-territory validity limits under c887 are separate claims."
+  ],
+  "source_proposal": "c882-official-erratum-proposal.json",
+  "source_evidence_sha256": "f18ae16c8c5c20127b767d93eff5fb821701c058bade71396ad08cb731f84d1d",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "erratum_composition_matches_archive": true,
+    "erratum_id": "AAS-1983-ERRATUM-882-MAIN",
+    "aas_original_sha256": "7f9ab0b26fa838c791f351be38111f960b9b8b0a0465ea9ebd43f6babc8993b2",
+    "aas_erratum_sha256": "25ecf9294947e59999fd698f74f784ff93d512bbd2bdc7197a2d76171e58af91",
+    "composed_sha256": "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee",
+    "source_history": "The official erratum replaces iuris communis with iuris universalis. The pinned archive already has the exact corrected term and the English confirms it. English confir-mation is line-style spelling only.",
+    "faculty_cross_canon_sources": "c882-minister-faculty-cross-canon-review.json",
+    "faculty_cross_canon_sources_sha256": "9eb100604e87f16998586add09c0cb979a62bd650c5371638566fb2bf1771065"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

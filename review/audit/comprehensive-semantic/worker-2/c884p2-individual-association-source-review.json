@@ -1,0 +1,17 @@
+{
+  "stable_id": "CIC:884:p2@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "official_conference_rite_witness": {
+    "url": "https://familyofsites.bishopsconference.org.uk/wp-content/uploads/sites/3/2019/07/RCIA.pdf",
+    "raw_file": "c884p2-england-wales-rcia.pdf",
+    "source_sha256": "17529695dc808e7ffbba073648a3e4fa9d22769a9496346976585e57f56295d6",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 5,
+    "page_text_sha256": "56d8cf66778e86bace8cb29b141f78e799b78ecdfe1d6ec406d39a43652f7f12",
+    "start": 1107,
+    "end": 1703,
+    "clause_text_sha256": "1dcf6cbe9e51c2d05d0cfef543b47e869439747ea15b9750268ed1121cfba055",
+    "text": "When there are a large number of candidates to be conﬁrmed, the minister of conﬁrmation may associate priests with himself to administer the sacrament. It is preferable that the priests who are so invited: 1. either have a particular function or oﬃce in the diocese, being, namely, either vicars general, episcopal vicars, or district or regional vicars; 2. or be the parish priests (pastors) of the places where conﬁrmation is conferred, parish priests (pastors) of the places where the candidates belong, or priests who have had a special part in the catechetical preparation of the candidates."
+  },
+  "scope": "The England and Wales bishops' conference-hosted RCIA n14 gives large numbers as an example and specified office/relationship criteria as preferable. Separate liturgical context without generalizing to an operative edition in other jurisdictions. The Portuguese Pontifical raw response was unavailable in the earlier direct check and is not relied on. No inference that generic suitability may replace the Code's source authority and same-case association."
+}

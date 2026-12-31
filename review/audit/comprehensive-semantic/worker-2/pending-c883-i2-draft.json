@@ -1,0 +1,35 @@
+{
+  "stable_id": "CIC:883:maini2@archive-853b93dd0ad7",
+  "ordinal": 490,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "For the person in question, the presbyter who, by virtue of office or mandate of the diocesan bishop, baptizes someone past infancy or actually receives a previously baptized person into the Catholic Church's full communion has the faculty by law for that person.",
+  "model_gap": "The Stage4 model's two disjoined Props do not enforce a single actor, recipient, authorizing bishop or mandate scope, relevant prior baptism for reception or actual past-infancy case at the baptism. 'Adult' can misleadingly imply canonical majority. The existing standalone kernel recognizes presbyter/mandate/combined act/same recipient as reviewed inputs, but Stage4 must preserve the concrete two legal routes and same case identities.",
+  "model_plan": "Treat same-person same-presbyter qualifying actions as alternatives: actual baptism past infancy under applicable office or diocesan-bishop mandate, or actual reception of a baptized person into full communion under such authority. The past-infancy modifier is syntactically on the baptism branch and does not itself add that age gate to all reception cases. Use case-reviewed constitutional reception/admission scope; bare attendance, preparation, return or uncatechized Catholic status does not establish the event. Existing confirmed status belongs to independent c845/889 capacity rules. Separate possession of faculty, required use and actual confirmation with applicable timing, keeping delay and complicated readmission under qualified review.",
+  "regression_plan": [
+    "Office or diocesan bishop mandate, combined independently with own baptism after infancy or own validly predicated reception, suffices for the exact recipient.",
+    "Minister substitution or unrelated candidate's baptism/reception fails; a nonpresbyter, outsider cleric, wrong authority, unrecognized competence, or unexercised planned initiation does not establish the performed initiation predicate.",
+    "Past infancy below canonical majority may qualify; actual infant route fails this baptism branch without foreclosing independent faculty. For reception test prior recognized baptism + actual full admission separately from catechesis or Catholic return alone.",
+    "Initiation-associated faculty before exercising confirmation is distinct from actual confirmation and proof of matter/form/other conditions. No same-case legal conclusion from bare age or invalid inference across c852/c866.",
+    "The pastor authorized to baptize/receive someone cannot borrow another presbyter's actual initiation act. An event and person genuinely within a legal office route needs no separate special confirmation grant under this clause.",
+    "The exact noninfant proof attaches to the baptism branch. A reception case without that field can be assessed when the actual reception is independently accepted under applicable rules; retain any distinct local age and capacity rules.",
+    "Unknown recipient's prior status or mere incomplete initiation does not yield same-case faculty. Include documented case-specific reception for a previously baptized person and contextual contrast of baptized Catholic who merely completes initiation; do not infer any censure or canonical defect from attendance alone."
+  ],
+  "source_proposal": "c883-i2-source-review.json",
+  "source_evidence_sha256": "da7cc375648a092cf28c7c4e3b1b5d5d593a30511735df957ac00b255caeae8b",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      161,
+      353,
+      540
+    ],
+    "aas_clause_sha256": "646c50444ce59d2e60ba484b9a69db633ba00aa62214d7f06e8b8c33e50028b9",
+    "actual_faculty_scope_source_context": "c883i2-reception-faculty-source-context.json",
+    "actual_faculty_scope_source_context_sha256": "159372d518978e55b6c419b8a6ea1441f2a80d989984a76de6ffac2daab6b3c2"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

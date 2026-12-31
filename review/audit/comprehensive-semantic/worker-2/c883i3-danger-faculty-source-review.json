@@ -1,0 +1,142 @@
+{
+  "stable_id": "CIC:883:maini3@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "contextual_canon_witnesses": {
+    "CIC:844:p4@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "e5e82d824f71c9eb603b3de13f3521ea9586947c3519854e70f8a3d3da57b802",
+        "span": [
+          6208,
+          6619
+        ],
+        "excerpt": "Si adsit periculum mortis aut, iudicio Episcopi dioecesani aut Episcoporum conferentiae, alia urgeat gravis necessitas, ministri catholici licite eadem sacramenta administrant ceteris quoque christianis plenam communionem cum Ecclesia non habentibus, qui ad suae communitatis ministrum accedere nequeant atque sponte id petant, dummodo quoad eadem sacramenta fidem catholicam manifestent et rite sint dispositi."
+      },
+      "scope": "This grave-danger ecumenical provision explicitly lists three different sacraments. Confirmation faculty under c883 n3 must not automatically import c844 §4 recipient permission."
+    },
+    "CIC:885:p2@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "c5032d69dc9a0781931eca2a761af28d6fc967f94c4227e95371a552037d685d",
+        "span": [
+          19794,
+          19896
+        ],
+        "excerpt": "Presbyter, qui hac facultate gaudet, eadem uti debet erga eos in quorum favorem facultas concessa est."
+      },
+      "scope": "Use of faculty for beneficiaries is a separate actual exercise duty."
+    },
+    "CIC:887:main@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "748dcc88e7c981bcefaa1f75037ccb17712ddb146fd507feb16e84e676585dda",
+        "span": [
+          20261,
+          20528
+        ],
+        "excerpt": "Presbyter facultate confirmationem ministrandi gaudens, in territorio sibi designato hoc sacramentum extraneis quoque licite confert, nisi obstet proprii eorum Ordinarii vetitum; illud vero in alieno territorio nemini valide confert, salvo praescripto can. 883, n. 3."
+      },
+      "scope": "Territorial rule expressly preserves c883 n3 for a genuinely qualifying same recipient."
+    },
+    "CIC:889:p1@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "b77f5f11c7e3e6586c6e6a1d825bc2072fb81f9104fae02e8ca0ea6fe292cd67",
+        "span": [
+          20697,
+          20777
+        ],
+        "excerpt": "Confirmationis recipiendae capax est omnis et solus baptizatus, non confirmatus."
+      },
+      "scope": "Baptized and not yet confirmed is a separate capacity question."
+    },
+    "CIC:889:p2@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "c4a457cf952e680267e49960e5675ed54a4a5029be13188d2119adf1c868fa6c",
+        "span": [
+          20783,
+          20968
+        ],
+        "excerpt": "Extra periculum mortis, ut quis licite confirmationem recipiat, requiritur, si rationis usu polleat, ut sit apte institutus, rite dispositus et promissiones baptismales renovare valeat."
+      },
+      "scope": "This item's requirements apply outside danger in the stated scope and do not rewrite c883 n3's faculty."
+    },
+    "CIC:891:main@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "295d008e5b3047d692dbbcaf09cf4dd853684803bda7bd462c4d7e836f5cde54",
+        "span": [
+          21195,
+          21410
+        ],
+        "excerpt": "Sacramentum confirmationis conferatur fidelibus circa aetatem discretionis, nisi Episcoporum conferentia aliam aetatem determinaverit, aut adsit periculum mortis vel, de iudicio ministri, gravis causa aliud suadeat."
+      },
+      "scope": "Timing exceptions, including death danger, are a separate source claim."
+    },
+    "CIC:521:p1": {
+      "latin_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 139519,
+        "end": 139611,
+        "clause_text_sha256": "de728e8f558a56dcf8078eee50198b431d44e1ba0b40cb2a7c7585f8f49c960f",
+        "containing_canon_span": {
+          "start": 139503,
+          "end": 139996
+        },
+        "text": "Ut quis valide in parochum assumatur, oportet sit in sacro presbyteratus ordine constitutus."
+      },
+      "scope": "Pastor in this Latin legal context is a canonically qualified presbyter with specific entrusted functions. Administrative participation or parish title alone does not instantiate n3."
+    },
+    "CIC:530:maini2": {
+      "latin_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "coordinate": "normalized_page_text",
+        "start": 144429,
+        "end": 144532,
+        "clause_text_sha256": "f3c00e6b4e09ff311b46a92dc94acc1ab815fc5bdd4b098d582498b134106db8",
+        "containing_canon_span": {
+          "start": 144326,
+          "end": 144959
+        },
+        "text": "administratio sacramenti confirmationis iis qui in periculo mortis versantur, ad normam can. 883, n. 3;"
+      },
+      "scope": "Pastor in this Latin legal context is a canonically qualified presbyter with specific entrusted functions. Administrative participation or parish title alone does not instantiate n3."
+    }
+  },
+  "catechism_1314": {
+    "source_url": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/v_the_minister_of_confirmation.html",
+    "cache_path": "c883i2-catechism-minister-en.html",
+    "source_sha256": "28049c4bd9c103f4b72dafe30f1a6084f26d7cac190118b04a0b3ba144836ccc",
+    "coordinate": "bs4_html_parser_visible_text_collapsed_whitespace",
+    "page_text_sha256": "79c3c0045997345935bb47e5508626fb148bd2317830495aa561e9dd8a7382ba",
+    "start": 1953,
+    "end": 2222,
+    "sha256": "53b5a22cdea8c0f947e30a85746b44c936204f6216437be0acabfc217c9a513c",
+    "text": "1314 If a Christian is in danger of death, any priest should give him Confirmation. 132 Indeed the Church desires that none of her children, even the youngest, should depart this world without having been perfected by the Holy Spirit with the gift of Christ's fullness."
+  },
+  "scope": "The existence of death danger, time and recipient must be reviewed without a numerical prognosis or required clinical cause. Any presbyter includes the pastor but does not require pastor-priority screening. The legal faculty for this case is distinct from duty or receipt, and from separate limitations on recipient and execution."
+}

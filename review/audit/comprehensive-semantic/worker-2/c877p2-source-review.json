@@ -1,0 +1,50 @@
+{
+  "stable_id": "CIC:877:p2@archive-85cd71a9fcf1",
+  "source_anomaly_id": "pinned_archive_latin_page_contains_unrelated_embedded_text",
+  "latin": {
+    "status": "exact pinned AAS PDF source witness independently reverified locally",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "source_lock_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 190,
+    "printed_page": 160,
+    "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+    "start": 139,
+    "end": 567,
+    "clause_text_sha256": "b0116ff688c126ac117973c11723a68b3d6c5baa36034cb8d76817c0c8539d72",
+    "containing_canon_span": {
+      "start": 0,
+      "end": 775
+    },
+    "text": "Si de filio agatur e matre non nupta nato, matris nomen inserendum est, si publice de eius maternitate constet aut ipsa sponte sua, scripto vel coram duobus testibus, id petat; item nomen patris inscribendum est, si eius paternitas probatur aliquo publico documento aut ipsius declaratione coram parocho et duobus testibus facta; in ceteris casibus, inscribatur baptizatus, nulla facta de patris aut parentum nomine indicatione.",
+    "raster_name": "c877p2-aas-1983-p160.png",
+    "raster_sha256": "94d05fb01ababebdc9e9b5d86c6290fdd3a41606602b611388965b95f120bedc"
+  },
+  "raw_corrupted_archive_shadow": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "93b698a92bbd649b6de77fb26d6da54260208c71b0f4754eca7adb85efe78efd",
+    "span": [
+      16705,
+      17134
+    ],
+    "excerpt": "Si de filio agatur e matre non nupta nato, matris nomen inserendum est, si publice de eius maternitate constet aut ipsa sponte sua, Codex plerumque non definit ritus, qui in actionibus liturgicis inscribendum est, si eius paternitas probatur aliquo publico documento aut ipsius declaratione coram parocho et duobus testibus facta; in ceteris casibus, inscribatur baptizatus, nulla facta de patris aut parentum nomine indicatione."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+    "cache": "data/raw/93c0edb1d6978e26.html",
+    "raw_sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "clause_sha256": "3372cce0821943335c8d89cc3d2c0f4a77c6a2b5a72f6386aa39cfc65a67d039",
+    "span": [
+      18787,
+      19250
+    ],
+    "excerpt": "If it concerns a child born to an unmarried mother, the name of the mother must be inserted, if her maternity is established publicly or if she seeks it willingly in writing or before two witnesses. Moreover, the name of the father must be inscribed if a public document or his own declaration before the pastor and two witnesses proves his paternity; in other cases, the name of the baptized is inscribed with no mention of the name of the father or the parents."
+  },
+  "frozen_identity_status": "AAS fallback identity is already present. No separate archive version or source rewrite is necessary.",
+  "receipt_tool_gap": "record.py does not yet dispatch normalized_pdf_page_text to exact locked PDF verification. Use explicit registered_source_evidence or extend recorder where authorized and test direct source and altered slices before accepting receipt. No source evidence has been fabricated."
+}

@@ -1,0 +1,34 @@
+{
+  "stable_id": "CIC:884:p1@archive-853b93dd0ad7",
+  "ordinal": 492,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "A diocesan bishop is to administer confirmation in person or care to have another bishop administer it. If necessity requires, he can grant faculty to one or more specifically identified presbyters for administration.",
+  "model_gap": "ConfirmationProvisionByCanon884p1 disjoins actual bishop provision and bare necessity allowing delegation, so necessity alone satisfies its purported provision rule. It cannot distinguish standing duty, mere permission, an actual grant to one or more distinct named presbyters, and actual administration or completed arrangements.",
+  "model_plan": "Bind the actual or proposed provision case to its responsible diocesan bishop, relevant diocese, candidates and clergy. His own administration and actual purposeful care to have another bishop administer are distinct compliance routes. Record the actual outcome independently from that care. Necessity gives source-specific faculty-grant authority, without itself granting authority to any presbyter. Actual competent grant must identify one or more presbyters and the approved administration scope; persons identifiable under reviewed legal facts are distinct from an empty or undetermined set. Do not imply an automatic grant or its actual exercise merely from permission. Where justified arrangements use this route, prove the actual care and administration claims separately. Do not add a general claim of sacramental validity or prescribe a numerical necessity threshold.",
+  "regression_plan": [
+    "Conditions for duty can hold despite no actual administration yet. Actual personal administration or effective care arranging another bishop matches the respective ordinary route.",
+    "Reviewed necessity unlocks permission to grant. If no one was designated or grant never made, no presbyter receives it and no actual confirmation results from that possibility.",
+    "One and two specific presbyters can both receive an actual necessity grant; different role, nondiocesan grantor, outside case scope or no necessity fails the named c884 p1 route.",
+    "Other-source standing faculty from c883 unaffected, and c884 p2 participant association is a separately tested action. An actual grant alone does not certify successful performance or validity.",
+    "A review of necessity, permission available, grant issued, another bishop arranged, and actual eventual conferral distinguish independent states; no empty selected priest list represents grant to one or more.",
+    "Merely arranging a person in a different office or a different case cannot meet either ordinary route. Other independently established faculties survive lack of this diocesan bishop grant."
+  ],
+  "source_proposal": "c884-p1-source-review.json",
+  "source_evidence_sha256": "c2b4b09a730e392eefe45f1ee3a69d407e8ac977e6680941ff2129a63899f3a6",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      161,
+      639,
+      884
+    ],
+    "aas_clause_sha256": "db1f225401c83daa6e448f5df51515240874b29d132fa100076b225d5ca8beb9",
+    "ordinary_and_necessity_scope_sources": "c884p1-episcopal-provision-scope-review.json",
+    "ordinary_and_necessity_scope_sources_sha256": "f847cf53109b8f2033babaef9123fecdb54f9d219a63737d91a3f4f656a76b58"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

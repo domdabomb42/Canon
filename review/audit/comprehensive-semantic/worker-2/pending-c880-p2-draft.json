@@ -1,0 +1,34 @@
+{
+  "stable_id": "CIC:880:p2@archive-853b93dd0ad7",
+  "ordinal": 485,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "The actual chrism to be used for confirmation must have been consecrated by a bishop, also when the administering minister is a presbyter.",
+  "model_gap": "The model projects an event-unbound chrismConsecratedByBishop property. Its negative theorem technically concludes failure of ConfirmationChrismRule only, but lacks actual oil, minister and consecrator identity. It cannot exclude the wrong oil in an actual same-case administration merely because another source oil was consecrated.",
+  "model_plan": "Use the exact oil and rite event, connect material use by the actual minister to bishop consecration before its use, keep whether actual minister is bishop or presbyter irrelevant to this condition, and distinguish a prospective intended material case from actual noncompliant use. Reuse typed c847 oil identity if feasible. Its old oil necessity accommodation and limited c999 blessing routes cannot substitute for the specific bishop consecration required here; any independent general c847 compliance remains distinct. No validity/sacramental faculty findings.",
+  "regression_plan": [
+    "Actual same batch chrism consecrated by a bishop before use satisfies the requirement for bishop or presbyter administering the rite.",
+    "Bishop consecrated different material, priest blessed actual chrism, or consecration at/after use does not satisfy source requirement.",
+    "Bishop's mere presence in the celebration or oversight, minister's presbyter faculty, and necessity to use old oil do not substitute for bishop consecration of the actual chrism.",
+    "Same approved matter can satisfy c880 §2 with yet-unproved form, recipient, and faculty facts, and no validity conclusion follows. Actual not-yet-exercised selection not counted as completed compliance.",
+    "A single event with multiple attributed materials must verify the actual chrism applied to this recipient, not a simultaneously handled other material; a documented same-material handoff may retain the consecration fact.",
+    "Consecrator's episcopal status needs assessment at the consecration, and claimed priest/minister blessing or episcopal presence in the later rite supplies neither the relevant consecration nor correct actor at the earlier act."
+  ],
+  "source_proposal": "c880p2-source-review.json",
+  "source_evidence_sha256": "c9faf426799fc24ff575540c01b149a669bfd966981d0495ecbc4e3680116f1b",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      160,
+      1517,
+      1646
+    ],
+    "aas_clause_sha256": "66b56f2339b0dd33cab33761b8c3bf4af1d3b1caaf63fc8d2c4a4400fbb98145",
+    "specific_oil_source_comparison": "c880p2-sacred-material-scope-review.json",
+    "specific_oil_source_comparison_sha256": "3191971eaaebce83946c915ef36a3f75429c4febefde33c24e574254737496ef"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

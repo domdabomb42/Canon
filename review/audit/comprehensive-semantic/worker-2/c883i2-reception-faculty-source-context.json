@@ -1,0 +1,143 @@
+{
+  "stable_id": "CIC:883:maini2@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "cross_canon_witnesses": {
+    "CIC:852:p1@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "e565d9127751432fcd264128ea4ffacaf84a275296b11068d49fec3a46fabe28",
+      "span": [
+        9264,
+        9394
+      ],
+      "excerpt": "Quae in canonibus de baptismo adulti habentur praescripta, applicantur omnibus qui, infantia egressi, rationis usum assecuti sunt."
+    },
+    "CIC:852:p2@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "030716c473d621ab253d2c59e1235966816d5ebab1aeb41b1db190dee81630c4",
+      "span": [
+        9400,
+        9477
+      ],
+      "excerpt": "Infanti assimilatur, etiam ad baptismum quod attinet, qui non est sui compos."
+    },
+    "CIC:866:main@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "a4b8df7cbd0edc05344cf54aebcd80035db73a9286ee3932139d127bed80ed3b",
+      "span": [
+        12606,
+        12766
+      ],
+      "excerpt": "Adultus qui baptizatur, nisi gravis obstet ratio, statim post baptismum confirmetur atque celebrationem eucharisticam, communionem etiam recipiendo, participet."
+    },
+    "CIC:845:p1@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "882e1ac4a05c85d84654d661116ee0bd51ae1c10ed84e0f10093b467e48d5ce9",
+      "span": [
+        6880,
+        6980
+      ],
+      "excerpt": "Sacramenta baptismi, confirmationis et ordinis, quippe quae characterem imprimant, iterari nequeunt."
+    },
+    "CIC:889:p1@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "b77f5f11c7e3e6586c6e6a1d825bc2072fb81f9104fae02e8ca0ea6fe292cd67",
+      "span": [
+        20697,
+        20777
+      ],
+      "excerpt": "Confirmationis recipiendae capax est omnis et solus baptizatus, non confirmatus."
+    }
+  },
+  "catechism_1312": {
+    "file": "c883i2-catechism-minister-en.html",
+    "url": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/v_the_minister_of_confirmation.html",
+    "source_sha256": "28049c4bd9c103f4b72dafe30f1a6084f26d7cac190118b04a0b3ba144836ccc",
+    "coordinate": "bs4_html_parser_visible_text_collapsed_whitespace",
+    "page_text_sha256": "79c3c0045997345935bb47e5508626fb148bd2317830495aa561e9dd8a7382ba",
+    "start": 644,
+    "end": 1240,
+    "sha256": "67ffd91ddabd36c7839e0c14c415dcc38549557e84441ece129ad550de009d29",
+    "text": "1312 The original minister of Confirmation is the bishop. 128 In the East, ordinarily the priest who baptizes also immediately confers Confirmation in one and the same celebration. But he does so with sacred chrism consecrated by the patriarch or the bishop, thus expressing the apostolic unity of the Church whose bonds are strengthened by the sacrament of Confirmation. In the Latin Church, the same discipline applies to the Baptism of adults or to the reception into full communion with the Church of a person baptized in another Christian community that does not have valid Confirmation. 129"
+  },
+  "us_2024_decree_and_norms": {
+    "file": "c883i2-usccb-national-statutes-2024.pdf",
+    "url": "https://www.usccb.org/resources/USCCB%20NSCIA%20Canon%208%20Promulgated%20Decree%20English%20Text%20FINAL%2004252024.pdf",
+    "source_sha256": "05951594af817c1411e25be30d154a6c9ec620387caed62e1e48fb2e053a8cc9",
+    "coordinate": "normalized_pdf_page_text",
+    "spans": {
+      "decree": {
+        "page_zero_based": 0,
+        "page_text_sha256": "d6cfb810e26fc2494c9cb9f05aa9535aacf257b3c8c1135c767d0638309e69bd",
+        "start": 0,
+        "end": 1280,
+        "sha256": "fdbdd8f91c79a87bc422a03aa97577c718554372317dc864cd93854d746528e7",
+        "text": "On November 15, 2023, the Latin Church members of the United States Conference of Catholic Bishops approved National Statutes for the Christian Initiation of Adults implementing canon 788 §3 of the Code of Canon Law for the dioceses of the United States of America. In accord with Article 110 of the Apostolic Constitution of Pope Francis, Praedicate Evangelium, the approved Statutes were granted recognitio by the Apostolic See, in a decree dated January 9, 2024 (Prot. N° 778/2005) signed by Robert Cardinal Prevost, O.S.A., Prefect of the Dicastery for Bishops, and His Excellency Most Reverend Ilson de Jesus Montanari, Secretary of the Dicastery. Wherefore, as President of the United States Conference of Catholic Bishops, I hereby decree that the effective date of the National Statutes for the Christian Initiation of Adults in the dioceses of the United States of America will be December 1, 2024, the First Sunday of Advent. Following the effective date, the National Statutes for the Catechumenate approved by the National Conference of Catholic Bishops on November 11, 1986 are abrogated. Given at the offices of the United States Conference of Catholic Bishops, in the city of Washington, the District of Columbia, on April 25, 2024, Feast of Saint Mark, Evangelist."
+      },
+      "registration_of_reception": {
+        "page_zero_based": 3,
+        "page_text_sha256": "8b6828e7c728c1977a485455c6f391a2139f2fbebe4eb3ca93a5b06cafa769cf",
+        "start": 0,
+        "end": 552,
+        "sha256": "cf5aee3859b47ee8dc37967f05457d38db96225254635796972d6b0e781a39ba",
+        "text": "Norm 16 §1. The register of those received into the full communion of the Catholic Church is to be kept in the parish archive. §2. In addition to those things required by OCIA 486, the pastor is to see that the date and place of birth of the candidate are inscribed in the register, with mention made of the minister, parents, sponsors, and the date and place of Reception into full communion. §3. If married, a notation of the spouse, date and place of marriage should be noted in the register. Any future marriage is also to be noted in the register."
+      },
+      "norm_17_contexts": {
+        "page_zero_based": 3,
+        "page_text_sha256": "8b6828e7c728c1977a485455c6f391a2139f2fbebe4eb3ca93a5b06cafa769cf",
+        "start": 553,
+        "end": 1192,
+        "sha256": "8712d34994e7203e45c59c0cfd1979a9bd51797696c743aee3a16371199174ec",
+        "text": "Norm 17 It is for the diocesan bishop: 1° to appoint a qualified person to promote, direct, and coordinate the Christian Initiation of Adults in his diocese; 2° to issue norms concerning the qualifications for and training of catechists; 3° to approve the use of catechetical texts for the formation of catechumens and candidates for Reception into full communion (see Norm 6, 2° above); 4° to issue norms for the Simpler Order of Adult Initiation and for the preparation of baptized but uncatechized adults for Confirmation and Eucharist and for the reception of validly baptized Christians into the full communion of the Catholic Church."
+      }
+    }
+  },
+  "portland_2026_particular_witness": {
+    "file": "c883i2-portland-liturgical-handbook-2026.pdf",
+    "url": "https://archdpdx.org/documents/2026/9/ALH%20Second%20Edition%20-%20October%202026.pdf",
+    "source_sha256": "98fd1ac3c0964ce156d6f6164fd349903ce55b70374ef11901d77473567ebb79",
+    "coordinate": "normalized_pdf_page_text",
+    "spans": {
+      "lack_of_general_faculty_for_catholic_candidates": {
+        "page_zero_based": 165,
+        "page_text_sha256": "faaeef047fddec155fc8231bd9a554321bfc9bd83da3ebd276a6ae3f5f504575",
+        "start": 1508,
+        "end": 1840,
+        "sha256": "af45db1a837f843abf806f233b8711eaebbe3a0b34049614f89fda283e9c47a9",
+        "text": "6.20.4 Priests do not have the general faculty to confirm candidates who were baptized as Catholics. When there is good pastoral reason for the priest to confirm such candidates, he is to request the faculty from the Archbishop through the Vicar for Canonical Services. This delegation is required for the validity of the sacrament."
+      },
+      "named_local_case_distinctions": {
+        "page_zero_based": 166,
+        "page_text_sha256": "9bada9312ade832afa5323d8f9245348ce9dc5dd95e0b43c4a3d3d75f631f11c",
+        "start": 0,
+        "end": 1143,
+        "sha256": "7dc4287ad166a69e4cc3a48ce6ec6a3cfa88cd86308d9e32da086c3408abae27",
+        "text": "a. When he baptizes a person who is no longer an infant,85 in which case the priest is even under obligation to confer immediately also the Sacrament of Confirmation on that person and to admit him to the Eucharist, unless there is a grave reason to the contrary.86 b. When he receives a baptized non-Catholic into the Full Communion of the Catholic Church.87 c. When he readmits to Full Communion a Catholic who has been an apostate from (i.e., had totally repudiated) the Christian faith.88 d. When he welcomes again to Catholic practice a baptized Catholic, who has, without fault, been instructed in or adhered to a non-Catholic religion, or e. When a Catholic, even an infant, is in danger of death.89 6.20.6 A priest does not have the faculty to confirm either: a. A Catholic who through his or her own fault has adhered to a non-Catholic church or ecclesial community:90 b. Or a Catholic who simply never put the Catholic faith into practice. 6.20.7 In these cases the priest must request the faculty to confirm from the Archbishop through the Office of Canonical Services. This delegation is required for the validity of the sacrament."
+      },
+      "historical_reference": {
+        "page_zero_based": 166,
+        "page_text_sha256": "9bada9312ade832afa5323d8f9245348ce9dc5dd95e0b43c4a3d3d75f631f11c",
+        "start": 1333,
+        "end": 1459,
+        "sha256": "3921f1cac85650ddfdc248bb16889a8154ce23e8125dd74bf38cb37d7d464c95",
+        "text": "88 Pontifical Commission for the Interpretation of the Decrees of the Second Vatican Council, in BCLN December 1975; NSC 28 a."
+      }
+    }
+  },
+  "scope": "National Norms 16–17 distinguish actual reception and preparation of baptized uncatechized Catholics. The December 1, 2024 express effective date accompanies abrogation of 1986 US Statutes. The 2026 Portland handbook distinguishes readmission, ordinary return and specifically granted faculty in one diocese. Its 1975 Commission-response citation is a primary-source retrieval lead, not a verified 1975 universal instrument. No universal disposition for historical readmission, delays or current diocesan applicability is derived.",
+  "retrieval_limit": "The cited December 1975 BCL Newsletter/Commission-response original did not surface in searches of official USCCB, AAS-index and Dicastery sources. The exact published local handbook and national statute witnesses remain available as independently labeled context without a substitute-text assertion."
+}

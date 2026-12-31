@@ -1,0 +1,37 @@
+{
+  "stable_id": "CIC:883:main@archive-853b93dd0ad7",
+  "ordinal": 488,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "The following holders possess the confirmation faculty by law itself. Each following item separately specifies the class of holder and jurisdictional, person-specific or danger circumstances.",
+  "model_gap": "The existing disjunction recites item names but can rely on an item fact named for actually conferring in danger. It cannot represent someone having faculty before actual exercise and it lacks an express distinction from particular grant under c882 and later canons. The item cases have no common typed fact for the same proposed/actual minister, recipient and setting.",
+  "model_plan": "Make c883's source-specific statutory-origin rule a positive conditional on any of the three typed same-case branches, keeping grounds non-exclusive. Preserve case scope of each item and possession without actual act, special grant or act of applying for it. Distinguish an outside route under c882/c884 or c144 §2 from direct possession by c883; no general refusal for lack of a c883 route, no inference of actual conferral or validity.",
+  "regression_plan": [
+    "Each of the three reviewed list routes yields by-law faculty with no separate special grant and no actual celebration fact.",
+    "Overlapping grounds remain logically possible, while faculty under a different person or context does not yield this case's route.",
+    "No verified enumerated predicate yields no direct c883 route. A competent special grant may support c882 independently, with no inconsistency.",
+    "A model with no actual performance can satisfy the by-law faculty predicate; a model with actual attempted performance and none of the statutory facts cannot infer the statutory faculty from the attempt.",
+    "Candidate-specific n2 initiating act can be independently established while no confirmation act exists. A merely planned initiating act cannot satisfy an item that requires actual prior administration/reception; anticipation rules need separate applicable authority."
+  ],
+  "source_proposal": "c883-main-source-review.json",
+  "source_evidence_sha256": "2b33cad26e01585d3c76cc6678382154602aab1403a592ad67a394e3fabc2098",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_page_and_span": [
+      161,
+      217,
+      273
+    ],
+    "aas_clause_sha256": "d2fafbe21631b81446aa3f3fa63171840886fe9b5a6928d3b3e7b8abd96cf696",
+    "archive_diff": "Only whitespace before colon.",
+    "subdivision_identity_sequence": [
+      "CIC:883:maini1@archive-853b93dd0ad7",
+      "CIC:883:maini2@archive-853b93dd0ad7",
+      "CIC:883:maini3@archive-853b93dd0ad7"
+    ],
+    "juridical_scope": "Ipso iure describes source and possession, not a ritual result. A reviewed item-specific act (prior baptism or reception in n2) may be required to establish that ground without requiring that the subsequent confirmation is already administered. Preserve external particular grants and statutory suppletion as independent origins."
+  },
+  "source_validation_status": "source_rechecked_only"
+}

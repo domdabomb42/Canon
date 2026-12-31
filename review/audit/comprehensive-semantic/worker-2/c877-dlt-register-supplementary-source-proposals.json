@@ -1,0 +1,161 @@
+{
+  "anchor_stable_id": "CIC:877:p1@archive-853b93dd0ad7",
+  "related_clauses": [
+    "CIC:874:p2",
+    "CIC:875:main",
+    "CIC:877:p2",
+    "CIC:877:p3",
+    "CIC:535:p1",
+    "CIC:535:p2"
+  ],
+  "primary_credit": 0,
+  "source_witnesses": {
+    "published_aas_2025_note": {
+      "file": "c877-dlt-2025-may-aas.pdf",
+      "url": "https://press.vatican.va/archive/aas/documents/2025/acta-maggio2025.pdf",
+      "raw_sha256": "3a5cd10119e09122412079a5f628dc4caf8b738773fc8bc08348b23ee0689af5",
+      "coordinate": "normalized_pdf_page_text",
+      "slices": {
+        "initial_entry_transcription_correction": {
+          "page_zero_based": 58,
+          "page_text_sha256": "26b1bdf4aea1276af0c53d7c1d1604ce25f64ec3be9e310fe4f55ce3b683326d",
+          "start": 91,
+          "end": 375,
+          "sha256": "3e5a6ea417cb2ae78a8e565f1e45b4b4e0491f71af1bba606026536d0acbc467",
+          "text": "Il Diritto Canonico non consente di modificare o cancellare le iscrizioni fatte nel Registro dei Battesimi, se non per correggere eventuali errori di trascrizione. Detto Registro ha per fine dare certezza su determinati atti, rendendo possibile verificare la loro effettiva esistenza."
+        },
+        "later_annotations": {
+          "page_zero_based": 59,
+          "page_text_sha256": "387e4e65cd55deb42258bb07f935a68e0135c7718a5398b0df1f00750ab4de99",
+          "start": 563,
+          "end": 1021,
+          "sha256": "0f9bea3a5a7138bd071ceecbc141b865804c951a8ccb98461f5d026d13b5fd47",
+          "text": "Al Registro di Battesimo è necessario apportare, invece, per disposizione legale eventuali nuove circostanze rilevanti segnalate dal diritto canonico che, abitualmente, devono essere manifestate al titolare della parrocchia, in quanto responsabile del Registro. Tale è il caso, come già detto, dell’effettiva ricezione della cresima, dell’ordine sacro, della celebrazione del matrimonio, della professione religiosa, del cambiamento di rito, e dell’adozione."
+        },
+        "historical_fact_not_membership": {
+          "page_zero_based": 59,
+          "page_text_sha256": "387e4e65cd55deb42258bb07f935a68e0135c7718a5398b0df1f00750ab4de99",
+          "start": 1339,
+          "end": 1651,
+          "sha256": "02f87a194251862355d0a8dafbfd4625d651857cc8f5969fe3db8a7955db3ec3",
+          "text": "Il Registro di Battesimo non è una lista di membri, bensì una registra­ zione dei battesimi che hanno avuto luogo. Avendo come sola finalità quella di attestare un “fatto” storico ecclesiale, esso non intende accreditare la fede religiosa delle singole persone o il fatto che un soggetto sia membro della Chiesa."
+        },
+        "certainty_not_replacement_for_register": {
+          "page_zero_based": 60,
+          "page_text_sha256": "1e66a06b90796617a36087aa191c2924a8b64adbf7e92aa8b4c4a2501d50ab88",
+          "start": 1173,
+          "end": 1664,
+          "sha256": "fcbbfac0baf6d1229ce461c8fb520d9e2cd182db8af0375195bf70d8876b2e9c",
+          "text": "Per la registrazione degli atti occorre aver notizia certa del fatto avve­ nuto. Perciò, il can. 875 CIC chiede che nella celebrazione del battesimo – come peraltro in altri sacramenti non iterabili – vi sia la presenza di testimoni, così che la loro attestazione dia al Responsabile del Registro la necessaria certezza del fatto avvenuto che è tenuto a registrare. Detto te­ stimone non può sostituirsi al Registro, perché è solo elemento di certezza per chi deve compiere la registrazione."
+        }
+      }
+    },
+    "official_html_2025_note": {
+      "file": "c877-dlt-2025-explanatory-note-it.html",
+      "url": "https://www.vatican.va/content/romancuria/it/dicasteri/dicastero-testi-legislativi/documenti/20250407-nota-esplicativa-battesimi.html",
+      "raw_sha256": "b8266796fa0291a4ce1f163497879ee9b691de5101f8e0bdcb764719848dc502",
+      "coordinate": "bs4_html_parser_visible_text_collapsed_whitespace",
+      "page_text_sha256": "298bf82ee322c148b6c1d8c53efccfcb53d00fac9f157f4b70e82d3c9406460f",
+      "slices": {
+        "initial_entry_transcription_correction": {
+          "start": 712,
+          "end": 996,
+          "sha256": "3e5a6ea417cb2ae78a8e565f1e45b4b4e0491f71af1bba606026536d0acbc467",
+          "text": "Il Diritto Canonico non consente di modificare o cancellare le iscrizioni fatte nel Registro dei Battesimi, se non per correggere eventuali errori di trascrizione. Detto Registro ha per fine dare certezza su determinati atti, rendendo possibile verificare la loro effettiva esistenza."
+        },
+        "later_annotations": {
+          "start": 3078,
+          "end": 3536,
+          "sha256": "0f9bea3a5a7138bd071ceecbc141b865804c951a8ccb98461f5d026d13b5fd47",
+          "text": "Al Registro di Battesimo è necessario apportare, invece, per disposizione legale eventuali nuove circostanze rilevanti segnalate dal diritto canonico che, abitualmente, devono essere manifestate al titolare della parrocchia, in quanto responsabile del Registro. Tale è il caso, come già detto, dell’effettiva ricezione della cresima, dell’ordine sacro, della celebrazione del matrimonio, della professione religiosa, del cambiamento di rito, e dell’adozione."
+        },
+        "historical_fact_not_membership": {
+          "start": 3852,
+          "end": 4162,
+          "sha256": "11ed1172b97b84818455ec5c5ba2a55d284e0ab8ec54efc9cc88dfc2ac2cd8a5",
+          "text": "Il Registro di Battesimo non è una lista di membri, bensì una registrazione dei battesimi che hanno avuto luogo. Avendo come sola finalità quella di attestare un “fatto” storico ecclesiale, esso non intende accreditare la fede religiosa delle singole persone o il fatto che un soggetto sia membro della Chiesa."
+        },
+        "certainty_not_replacement_for_register": {
+          "start": 6255,
+          "end": 6742,
+          "sha256": "e3e4ab1a655991bb0f2ffd473ae787ab056bfbef292feb9a81f2613b56cee2ee",
+          "text": "Per la registrazione degli atti occorre aver notizia certa del fatto avvenuto. Perciò, il can. 875 CIC chiede che nella celebrazione del battesimo – come peraltro in altri sacramenti non iterabili – vi sia la presenza di testimoni, così che la loro attestazione dia al Responsabile del Registro la necessaria certezza del fatto avvenuto che è tenuto a registrare. Detto testimone non può sostituirsi al Registro, perché è solo elemento di certezza per chi deve compiere la registrazione."
+        }
+      }
+    },
+    "particular_response_18360_2024": {
+      "file": "c877-dlt-prot-18360-2024.pdf",
+      "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/CHIARIMENTI%20NORMATIVI/Ch%20Normativi%20Risp%20Particolari/Chiar%20normativi%20CIC/Prot.18360_2024_Circa%20questioni%20di%20genere%20e%20registri%20parrocchiali.pdf",
+      "raw_sha256": "ff5251ed31cbe73e202c3e1c7bb3d61a04819c32753530265e1c09f3eccfaad4",
+      "coordinate": "normalized_pdf_page_text",
+      "slices": {
+        "protocol_date_and_request": {
+          "page_zero_based": 0,
+          "page_text_sha256": "d51c22bb34c45b28afa9538e9d7d840720047564aa182aae08bf931b051efa6f",
+          "start": 0,
+          "end": 125,
+          "sha256": "7c9d1bb2516350e51fe4fe0111d040c8149b0294bbf8ca68125ed6a43040e8e7",
+          "text": "Prot. N. 18360/2024 Città del Vaticano, 25 ottobre 2024 Eccellenza Reverendissima, riscontro la Sua lettera del 2 luglio u.s."
+        },
+        "parental_role_scope": {
+          "page_zero_based": 0,
+          "page_text_sha256": "d51c22bb34c45b28afa9538e9d7d840720047564aa182aae08bf931b051efa6f",
+          "start": 1604,
+          "end": 1833,
+          "sha256": "1d33eb2a67b139498403f579afd94ca8788d131599d26e8f0206593327d104d1",
+          "text": "Nei tre paragrafi del can. 877 si parla più volte della madre («mater»), del padre («pater») e dei genitori («parentes», che in questo contesto significa il padre e la madre) del battezzato di cui si deve registrare il battesimo."
+        },
+        "natural_and_adoptive_names": {
+          "page_zero_based": 0,
+          "page_text_sha256": "d51c22bb34c45b28afa9538e9d7d840720047564aa182aae08bf931b051efa6f",
+          "start": 2149,
+          "end": 2492,
+          "sha256": "5de56c6ea6c2f0296010913c747a1705f3169488e61fc5393b6bf2de80becda0",
+          "text": "Di conseguenza (secondo le disposizioni di questo canone e del canone 1138), si devono menzionare solo i genitori naturali. Nel caso di un figlio adottivo, il nome dei genitori naturali è obbligatorio se questo viene fatto nel registro civile della regione; soprattutto, devono essere registrati i nomi di coloro che hanno adottato il bambino."
+        }
+      }
+    },
+    "particular_response_15986_2017": {
+      "file": "c874p2-dlt-prot-15986-2017.pdf",
+      "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/CHIARIMENTI%20NORMATIVI/Ch%20Normativi%20Risp%20Particolari/Chiar%20normativi%20CIC/Regarding%20non-Catholics%20as%20witnesses%20to%20baptism%20and%20the%20annotation%20of%20same%20sex%20and%20so-called%20transgender%20persons%20as%20parents%20in%20the%20baptism%20register.pdf",
+      "raw_sha256": "4a3aed47b3be4be778cbe2450a30a40b1b36a6f761b1ab1f250cc6c1a7442001",
+      "coordinate": "normalized_pdf_page_text",
+      "slices": {
+        "protocol_date": {
+          "page_zero_based": 0,
+          "page_text_sha256": "781b72d5005858409e0a0a5ab447d1539dfa926cf53b112fc5fc141a24814d50",
+          "start": 0,
+          "end": 50,
+          "sha256": "a174409f015039728419ac9a3bd91dde193c440d879ce00d2db8c3b53414cc7d",
+          "text": "Prot. N. 15986/2017 Vatican City, 15 November 2017"
+        },
+        "two_witnesses_with_catholic_sponsor": {
+          "page_zero_based": 0,
+          "page_text_sha256": "781b72d5005858409e0a0a5ab447d1539dfa926cf53b112fc5fc141a24814d50",
+          "start": 487,
+          "end": 822,
+          "sha256": "9bf4ed9c4e3d3261879543a10834dae7a5b6086be5e534d3b862a544f7dd43a2",
+          "text": "Can. 874 §2 CIC establishes that a baptized non-Catholic may be admitted as witness to baptism on1y together with a Catholic sponsor. In this sense, our Pontifica} Council considers that, given the particu1ar ro1e of the sponsor, two baptized non-Catholics may be admitted as witnesses to baptism only when there is a Catholic sponsor."
+        },
+        "parent_entry_description": {
+          "page_zero_based": 0,
+          "page_text_sha256": "781b72d5005858409e0a0a5ab447d1539dfa926cf53b112fc5fc141a24814d50",
+          "start": 1199,
+          "end": 1496,
+          "sha256": "a28df129de8c1018da843151114f2de8fbafc4ff10db9fa2e40e14c9c3781101",
+          "text": "According to the disposition of can. 877 CIC, the parish priest must record in the baptismal register the name of the natural or adoptive father and mother (man and woman) or that of the unmarried mother (woman), as well as that of the father (man) if his paternity is proven by a public document."
+        }
+      },
+      "visual_check": {
+        "path": "c874p2-dlt-prot-15986-2017-p1.png",
+        "sha256": "7077c6d7c407f1fc28140fddac018fe1c976dadd61c2999fcb94c89b443478ef",
+        "note": "Image confirms only, Pontifical, particular and role where normalized OCR contains on1y, Pontifica}, particu1ar and ro1e."
+      }
+    }
+  },
+  "authority_scope": {
+    "published_2025_note": "Explanatory note of 7 April 2025 in AAS May 2025 pp. 409–411. Treat initial record, later annotation and transcription-error correction as separate operations. Updated annotation is not replacement or cancellation of the historic baptism. The c875 witness discussion does not delete the express sponsor-presence exception. No evidence of textual amendment to c877 or universal civil/privacy determination.",
+    "particular_2024_response": "Official copy of response of 25 October 2024 to a particular request, with suggestion for the conference to consider further authorized norms. Observations distinguish natural and adoptive parents and state a civil-register trigger, without establishing universality or substituting for independently reviewed statutory and particular-law conditions.",
+    "particular_2017_response": "Official copy of a particular reply of 15 November 2017. Its approved two-witness case retains the Catholic sponsor and both persons' witness-only role. The 2017 parental example mentions documentary paternity and does not cancel the statutory direct-declaration alternative. No independent ceiling on total witnesses, source conflation or sacramental-validity finding."
+  }
+}

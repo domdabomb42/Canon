@@ -1,0 +1,34 @@
+{
+  "stable_id": "CIC:885:p2@archive-853b93dd0ad7",
+  "ordinal": 495,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "A presbyter who holds the faculty to confirm must exercise that same faculty for those in whose favor it was granted.",
+  "model_gap": "The one actuated-duty label facultiedPresbyterUsesFacultyForBeneficiaries does not bind the faculty holder and exact beneficiary, cannot represent an actual properly scoped obligation before exercise, and permits the conferral on another person or under another faculty to pass the assertion.",
+  "model_plan": "Bind the reviewed presbyter, legally effective confirmation faculty, and exact beneficiary. The faculty may arise by law or competent grant when independently supplied. The Committee's initiation example explicitly applies c885 §2 to baptism of persons who attained use of reason, without itself quoting c883 n2. Separate obligation and actual exercise, with hindrance and other recipient conditions independently supplied. Exercise must be within that authority's scope and need not be accompanied by a minister's express recital of a legal basis. Two overlapping supported bases may cover one act.",
+  "regression_plan": [
+    "Same presbyter possessing effective faculty favoring candidate triggers this duty even when unexercised; scope-based proofs for direct statutory c883 n2 and granted route when legally applicable.",
+    "Candidate outside that grant’s personal/relevant scope, another priest or expired faculty fails premise even if unrelated valid ministry occurred.",
+    "Performing for a different candidate, performing unrelated sacraments, or another actor's conferral does not supply this priest's exercise. No assumption of refusal based purely on records.",
+    "Independently proved act exercising that exact authority for the exact beneficiary instantiates the modeled performance. No global validity or duty of a person merely qualifying as presbyter.",
+    "Earlier faculty expired before the event or a recipient outside its terms does not establish use of that faculty. Where two fully scoped grants each cover this act, proof of the one does not exclude the other.",
+    "An omitted record leaves actual performance unknown. A finding of outstanding required exercise needs positively supplied same-case timing and act facts, besides faculty and beneficiary."
+  ],
+  "source_proposal": "c885-p2-source-review.json",
+  "source_evidence_sha256": "3325150efe9924d4a44cb660879427bb2005ecad482d346ca167b8dd86ea6e2f",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      161,
+      1276,
+      1378
+    ],
+    "aas_clause_sha256": "c5032d69dc9a0781931eca2a761af28d6fc967f94c4227e95371a552037d685d",
+    "usccb_pastoral_evidence_sha256": "f61eca4e09ab46089f6ba7c519f165c1b97ab2881a8aaac3abbf4f15c0415c15",
+    "source_context": "The Committee's passage quotes c885 §2 and discusses persons baptized after attaining use of reason. That supports the scoped c883 n2 initiation connection by subject matter, without the newsletter expressly citing the latter item. No independent timing or validity rule is inferred."
+  },
+  "source_validation_status": "source_rechecked_only"
+}

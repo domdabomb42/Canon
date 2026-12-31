@@ -1,0 +1,78 @@
+{
+  "stable_id": "CIC:884:p1@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "cross_canon_witnesses": {
+    "CIC:882:main@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee",
+      "span": [
+        18529,
+        18726
+      ],
+      "excerpt": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris universalis aut peculiaris concessionis competentis auctoritatis instructus."
+    },
+    "CIC:883:main@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "cb9ec67d9372d4e46e5d0d3da6ee171c631cdaebef292e058271337119c9d58f",
+      "span": [
+        18738,
+        18793
+      ],
+      "excerpt": "Ipso iure facultate confirmationem ministrandi gaudent:"
+    },
+    "CIC:884:p2@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "77c081c13b36f3e6875443de473e6ec5cc6217e659e0b31cfbc365df4df28e6d",
+      "span": [
+        19408,
+        19637
+      ],
+      "excerpt": "Gravi de causa, Episcopus itemque presbyter, vi iuris aut peculiaris concessionis competentis auctoritatis facultate confirmandi donatus, possunt in singulis casibus presbyteros, ut et ipsi sacramentum administrent, sibi sociare."
+    },
+    "CIC:885:p1@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "d2378874891fb9a4db6e6811db493d50e6121ca6ab8d9110f4b0d319124791c1",
+      "span": [
+        19654,
+        19788
+      ],
+      "excerpt": "Episcopus dioecesanus obligatione tenetur curandi ut sacramentum confirmationis subditis rite et rationabiliter petentibus conferatur."
+    },
+    "CIC:885:p2@archive-853b93dd0ad7": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "c5032d69dc9a0781931eca2a761af28d6fc967f94c4227e95371a552037d685d",
+      "span": [
+        19794,
+        19896
+      ],
+      "excerpt": "Presbyter, qui hac facultate gaudet, eadem uti debet erga eos in quorum favorem facultas concessa est."
+    }
+  },
+  "ccc_1313": {
+    "url": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/v_the_minister_of_confirmation.html",
+    "cache_path": "c883i2-catechism-minister-en.html",
+    "source_sha256": "28049c4bd9c103f4b72dafe30f1a6084f26d7cac190118b04a0b3ba144836ccc",
+    "coordinate": "bs4_html_parser_visible_text_collapsed_whitespace",
+    "page_text_sha256": "79c3c0045997345935bb47e5508626fb148bd2317830495aa561e9dd8a7382ba",
+    "start": 1241,
+    "end": 1952,
+    "clause_sha256": "bd12cc2c1363169e3d373afc90c79ae14212acbabae748269362383260bd8853",
+    "text": "1313 In the Latin Rite, the ordinary minister of Confirmation is the bishop. 130 Although the bishop may for grave reasons concede to priests the faculty of administering Confirmation, 131 it is appropriate from the very meaning of the sacrament that he should confer it himself, mindful that the celebration of Confirmation has been temporally separated from Baptism for this reason. Bishops are the successors of the apostles. They have received the fullness of the sacrament of Holy Orders. the administration of this sacrament by them demonstrates clearly that its effect is to unite those who receive it more closely to the Church, to her apostolic origins, and to her mission of bearing witness to Christ."
+  },
+  "scope": "CCC n1313's explanatory encouragement and grave-reasons discussion do not replace the exact necessity condition about a diocesan bishop's faculty grant in this provision. Keep c884 §2's grave-cause single-case association distinct and retain c885 duties on own exact triggers."
+}

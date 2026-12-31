@@ -1,0 +1,71 @@
+{
+  "stable_id": "CIC:883:maini1@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "7b440b4f85fc3ca3cfd146b1179d9ee1e9a8e813b450cef178e8413e69ee48c0",
+    "span": [
+      18797,
+      18867
+    ],
+    "excerpt": "intra fines suae dicionis, qui iure Episcopo dioecesano aequiparantur;"
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "81ca8a8f93c7dff6ba9078e7a315561c6965e052d97144f31edd8fedd55f4983",
+    "span": [
+      2202,
+      2300
+    ],
+    "excerpt": "within the boundaries of their jurisdiction, those who are equivalent in law to a diocesan bishop;"
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 191,
+    "printed_page": 161,
+    "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+    "start": 278,
+    "end": 349,
+    "clause_text_sha256": "408b2d9d5e71bb48ec2ea4fc4346e63737aa746a6aa8f4b336865c51a8f99da9",
+    "text": "intra fines suae dicionis, qui iure Episcopo dioecesano aequiparantur ;",
+    "raster_name": "c883-i1-aas-1983-p161.png",
+    "raster_sha256": "43a9b4090b883e2c311a5df4af0916069ed14337e588bd9cb6e09e3e9ea64cd3"
+  },
+  "supplementary_jurisdiction_source": {
+    "url": "https://www.vatican.va/content/john-paul-ii/la/apost_constitutions/documents/hf_jp-ii_apc_19860421_spirituali-militum-curae.html",
+    "file": "c883i1-spirituali-militum-curae-la.html",
+    "raw_sha256": "6ba21a91b2d61636f5fb03278738684d586aba4d83785afc1f4f9995f97cdd41",
+    "coordinate": "source_parser.normalize(BeautifulSoup html.get_text space strip)",
+    "normalized_text_sha256": "1e531d4e3b42cc2f76ae98985ea3edda12371afc648c20482cd23c9af92a18f1",
+    "slices": [
+      {
+        "section": "I §1",
+        "start": 3570,
+        "end": 3975,
+        "clause_text_sha256": "60c92c6170ec621d12ee4ed1254faeab3d65f95d8fe2386e69b79b3bfe0d62ad"
+      },
+      {
+        "section": "II §1",
+        "start": 4116,
+        "end": 4379,
+        "clause_text_sha256": "995ea776bb0a8bc6c7d16723630a77b2f2ce2ab2c79bf27eafdf86404042e2a0"
+      },
+      {
+        "section": "IV",
+        "start": 5025,
+        "end": 5466,
+        "clause_text_sha256": "53127b24586ad68372540d70c55cc44e63a92f3b3dc679f5c55a85a10af55ad4"
+      }
+    ],
+    "scope": "The specific military ordinary may have a legally personal jurisdiction applicable even when members are abroad, while particular statutes and conventions can matter. It does not assign territorial or personal powers to an unrelated office or establish the facts of any particular celebration."
+  },
+  "cross_reference": "Canon 381 §2 references heads of particular churches under c368 with stated limitations; title or geography alone cannot support generic legal equivalence.",
+  "source_disposition": "Only punctuation spacing differs between AAS and pinned Latin. The registered English preserves jurisdictional boundaries rather than replacing them with generic civil territory."
+}

@@ -1,0 +1,42 @@
+{
+  "stable_id": "CIC:883:main@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "cb9ec67d9372d4e46e5d0d3da6ee171c631cdaebef292e058271337119c9d58f",
+    "span": [
+      18738,
+      18793
+    ],
+    "excerpt": "Ipso iure facultate confirmationem ministrandi gaudent:"
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "881896404f850d0f9b399c0d7279672d121e7b2d1af2ed278c782d10f928f6e3",
+    "span": [
+      2116,
+      2198
+    ],
+    "excerpt": "The following possess the faculty of administering confirmation by the law itself:"
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 191,
+    "printed_page": 161,
+    "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+    "start": 217,
+    "end": 273,
+    "clause_text_sha256": "d2fafbe21631b81446aa3f3fa63171840886fe9b5a6928d3b3e7b8abd96cf696",
+    "text": "Ipso iure facultate confirmationem ministrandi gaudent :",
+    "raster_name": "c883-main-aas-1983-p161.png",
+    "raster_sha256": "32a9c5749a5800606f41e97ebf0516e0207e2cd3d953c761ca7e8b968f4262db"
+  },
+  "source_disposition": "The archive and AAS differ only in whitespace before the colon. Both heading witnesses establish possession by law itself and introduce the following ordered three items, whose specific clauses are separate frozen identities."
+}

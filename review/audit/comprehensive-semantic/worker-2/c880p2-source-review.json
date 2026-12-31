@@ -1,0 +1,47 @@
+{
+  "stable_id": "CIC:880:p2@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "66b56f2339b0dd33cab33761b8c3bf4af1d3b1caaf63fc8d2c4a4400fbb98145",
+    "span": [
+      18163,
+      18292
+    ],
+    "excerpt": "Chrisma in sacramento confirmationis adhibendum debet esse ab Episcopo consecratum, etiamsi sacramentum a presbytero ministretur."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "2889b911429981c0d8ce2f96dfba80ec0302d556b3c341d95a933268c6581d91",
+    "span": [
+      1522,
+      1655
+    ],
+    "excerpt": "The chrism to be used in the sacrament of confirmation must be consecrated by a bishop even if a presbyter administers the sacrament."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 190,
+    "printed_page": 160,
+    "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+    "start": 1517,
+    "end": 1646,
+    "clause_text_sha256": "66b56f2339b0dd33cab33761b8c3bf4af1d3b1caaf63fc8d2c4a4400fbb98145",
+    "text": "Chrisma in sacramento confirmationis adhibendum debet esse ab Episcopo consecratum, etiamsi sacramentum a presbytero ministretur.",
+    "raster_name": "c880p2-aas-1983-p160.png",
+    "raster_sha256": "11593cbad39c8c5b1b94dd7366c9a0a0849493d0aa3655484d03ba6a08bafb91"
+  },
+  "cross_references": {
+    "c880p1": "Actual chrism identity and same conferral facts.",
+    "c847p1": "General oil conditions include authorized consecration/blessing and old oil necessity; condition c880p2 specifically requires bishop consecration for this chrism; no use of a priest-only blessing route in confirmation.",
+    "c999": "Its special blessing routes concern oil for anointing the sick, not substitution in confirmation."
+  },
+  "source_disposition": "Three clause witnesses agree, including the explicit presbyter boundary. Scope of another tradition or actual oil's identity or condition requires supplied review."
+}

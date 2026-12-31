@@ -1,0 +1,62 @@
+{
+  "stable_id": "CIC:882:main@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "canon144_exact_pinned_latin": {
+    "p1": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "source_lock_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "coordinate": "normalized_page_text",
+      "start": 46101,
+      "end": 46289,
+      "clause_text_sha256": "c9a57224a708f576c9e8b875f0d133984ab70a4636326cf4d9e95d54d66b1bd4",
+      "containing_canon_span": {
+        "start": 46085,
+        "end": 46379
+      },
+      "text": "In errore communi de facto aut de iure, itemque in dubio positivo et probabili sive iuris sive facti, supplet Ecclesia, pro foro tam externo quam interno, potestatem regiminis exsecutivam."
+    },
+    "p2": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+      "source_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "source_lock_sha256": "799c13a1647995cc2270036a22fbe5104c969a632d2cb7e3ef0f6b27642c21d0",
+      "coordinate": "normalized_page_text",
+      "start": 46295,
+      "end": 46378,
+      "clause_text_sha256": "b1d75eb81dd8abaee50e5d0a1c00d5e0477496c13d628e9e77d7ab9c22a87f62",
+      "containing_canon_span": {
+        "start": 46085,
+        "end": 46379
+      },
+      "text": "Eadem norma applicatur facultatibus de quibus in cann. 882, 883, 966, et 1111, § 1."
+    }
+  },
+  "canon887_exact_pinned_source": {
+    "latin": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+      "cache": "data/raw/32944061c9a7ac8d.html",
+      "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+      "clause_sha256": "748dcc88e7c981bcefaa1f75037ccb17712ddb146fd507feb16e84e676585dda",
+      "span": [
+        20261,
+        20528
+      ],
+      "excerpt": "Presbyter facultate confirmationem ministrandi gaudens, in territorio sibi designato hoc sacramentum extraneis quoque licite confert, nisi obstet proprii eorum Ordinarii vetitum; illud vero in alieno territorio nemini valide confert, salvo praescripto can. 883, n. 3."
+    },
+    "english": {
+      "status": "exact pinned source witness verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+      "cache": "data/raw/eb16b4dbf70cfbbe.html",
+      "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+      "clause_sha256": "7f1543b97aaecdbb0a748cc6c4d6a835c55be45d54ecb89c736f16abb166c5a7",
+      "span": [
+        3768,
+        4072
+      ],
+      "excerpt": "A presbyter who possesses the faculty of administering confirmation also confers this sacrament licitly on externs in the territory assigned to him unless their proper ordinary prohibits it; he cannot confer it validly on anyone in another territory, without prejudice to the prescript of can. 883, n. 3."
+    },
+    "scope": "Distinct presbyter exercise scope and validity limit outside assigned territory, preserving c883 n3."
+  },
+  "scope": "Cann. 144 §§1–2 are a source-specific route to supplied faculty in the circumstances presupposed by that rule; absence of ordinary faculty alone is insufficient. The referenced c882 and c883 scope must still match the same act and person. Territorial and liceity rules in c887 remain independent, including its c883 n3 saving clause."
+}

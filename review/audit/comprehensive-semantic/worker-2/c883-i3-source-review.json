@@ -1,0 +1,48 @@
+{
+  "stable_id": "CIC:883:maini3@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "11864e65394cb6db8082165cbd852d90664d4410143b6965864d231bacb49519",
+    "span": [
+      19062,
+      19140
+    ],
+    "excerpt": "quoad eos qui in periculo mortis versantur, parochus, immo quilibet presbyter."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "2c80a0f989c868d6988a3225b4f04672341df6702bb4dfb1b9f5e4a305f5ffa3",
+    "span": [
+      2533,
+      2613
+    ],
+    "excerpt": "as regards those who are in danger of death, the pastor or indeed any presbyter."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 191,
+    "printed_page": 161,
+    "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+    "start": 544,
+    "end": 622,
+    "clause_text_sha256": "11864e65394cb6db8082165cbd852d90664d4410143b6965864d231bacb49519",
+    "text": "quoad eos qui in periculo mortis versantur, parochus, immo quilibet presbyter.",
+    "raster_name": "c883-i3-aas-1983-p161.png",
+    "raster_sha256": "a18aabaac3d7a3487979c65fbc9ce34a5e27cabc9e6b33c8b001b78110786411"
+  },
+  "cross_references": {
+    "c887": "Its otherwise restrictive outside-territory presbyter rule expressly saves c883 n3; keep case danger and candidate the same when using that exception.",
+    "c885p2": "Separate duty to use a faculty for its beneficiaries; faculty possession and exercise not interchangeable.",
+    "c889p2_and_c891": "Each canon's own danger exception concerning recipient requirements or time remains source-specific, with no wholesale consequences from this provision alone.",
+    "CCC_1314": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_2/v_the_minister_of_confirmation.html confirms the nonregional and non-pastor-only readings when a Christian is in danger of death, while not deciding an individual case."
+  },
+  "source_disposition": "AAS and both archived clauses agree. Latin immo extends the actor set to every presbyter in the stated case; no availability check for a pastor is textually required."
+}

@@ -1,0 +1,47 @@
+{
+  "stable_id": "CIC:878:main@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "febc9963f9f1eca1acc6b1e0f2a0c6ba1879e2a35ce38d52df4fe95b26f03973",
+    "span": [
+      17353,
+      17600
+    ],
+    "excerpt": "Si baptismus neque a parocho neque eo praesente administratus fuerit, minister baptismi, quicumque est, de collato baptismo certiorem facere debet parochum paroeciae in qua baptismus administratus est, ut baptismum adnotet ad normam can. 877, § 1."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+    "cache": "data/raw/93c0edb1d6978e26.html",
+    "raw_sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "clause_sha256": "03e223bdbb6dd62157eb906403927a18bbb0922cf8ef944b860c9716903ca84e",
+    "span": [
+      19548,
+      19826
+    ],
+    "excerpt": "If the baptism was not administered by the pastor or in his presence, the minister of baptism, whoever it is, must inform the pastor of the parish in which it was administered of the conferral of the baptism, so that he records the baptism according to the norm of can. 877, §1."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 190,
+    "printed_page": 160,
+    "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+    "start": 786,
+    "end": 1033,
+    "clause_text_sha256": "febc9963f9f1eca1acc6b1e0f2a0c6ba1879e2a35ce38d52df4fe95b26f03973",
+    "text": "Si baptismus neque a parocho neque eo praesente administratus fuerit, minister baptismi, quicumque est, de collato baptismo certiorem facere debet parochum paroeciae in qua baptismus administratus est, ut baptismum adnotet ad normam can. 877, § 1.",
+    "raster_name": "c878-aas-1983-p160.png",
+    "raster_sha256": "f85d7ee68680c156f3a3edaea23d631e472957ea19d308dc87683288bd9dd503"
+  },
+  "cross_reference": {
+    "c877p1": "actual conferral in place supplies proper pastor's own duty to make complete and prompt entry",
+    "c878": "the minister who actually baptized under the statutory neither-pastor-nor-pastor-present trigger personally notifies that parish pastor of the same conferral",
+    "limitation": "The purpose of communication explains the separate pastor duty; completed downstream entry does not constitute the duty or performance of timely same-event notice. c895/c896 are distinct confirmation provisions still awaiting their ordered assessment."
+  },
+  "source_disposition": "AAS, archived Latin and English agree. Scope is actual administration and its record/notice consequences, with independent sacramental validity outside the claim."
+}

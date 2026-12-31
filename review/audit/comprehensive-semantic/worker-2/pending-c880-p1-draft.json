@@ -1,0 +1,35 @@
+{
+  "stable_id": "CIC:880:p1@archive-853b93dd0ad7",
+  "ordinal": 484,
+  "initial_severity": "MAJOR",
+  "proposed_final_severity": "pending_model_verification",
+  "primary_credit": 0,
+  "compile_status": "source_prepared_only",
+  "meaning": "For c880 §1's matter and form the same recipient's forehead is anointed with chrism by imposition of the hand, with the words prescribed in the applicable approved liturgical books.",
+  "model_gap": "ConfirmationChrismAndFormByCanon880p1 conjoins three broad propositions. It can use the preliminary collective laying on of hands, a different anointing or recipient, or words approved only in a different book to satisfy the clause. The mapped theorem tests words but does not enforce the hand imposition as the very manner of the forehead anointing.",
+  "model_plan": "Bind actual anointing, chrism, forehead, recipient, minister, contemporaneous words, and governing applicable approved book to the same event. Define direct applicable rite conformity without treating a preliminary collective imposition or a separate extended hand as the act of anointing. Keep the 1972 thumb clarification as explicit same-event manner sufficiency. In a separate reviewed scope model the 2020 instrument statement: the actual minister still performs the chrismation and says the approved words, instrument use alone supplies no disqualifying factor, and the historical letter expressly limited such practices to the then-current emergency. Do not equate an absent instrument disqualification to overall validity or an unrestricted permission. Independently model c880 §2 consecration and c882 minister authority.",
+  "regression_plan": [
+    "Matched rite, minister and recipient, same forehead anointing by hand, and actual prescribed words in applicable approved liturgical book yield c880 §1 matter/form.",
+    "Other site, non-chrism, unrelated recipient, separate common hand imposition only and unrelated words fail their respective gates.",
+    "Missing preliminary common imposition does not defeat the c880 §1 essential anointing predicate; check full rubrical conformity separately.",
+    "Formula in a different applicable scope does not establish approved words. Approved translation supplied can satisfy without verbatim Latin. No inference to sacramental validity.",
+    "Same minister's actual thumb anointing with no separate simultaneous extended hand and with approved words meets the narrow gesture/form branch. Collective prayer and hand imposition over other elect are irrelevant to that branch.",
+    "Covered 2020 same-minister instrument use is independent of bare skin contact. Different person applying chrism while the minister speaks, unrelated candidate or words from another case fails the modeled same-event route.",
+    "An emergency practice scope cannot be inferred from instrument use or a date alone. Unreviewed applicability, wrong formula, wrong material or no actual anointing remains unevaluated under this supplemental route."
+  ],
+  "source_proposal": "c880p1-source-review.json",
+  "source_evidence_sha256": "632f922883405106fac9e6e4eb6b55d596c1630e7b1d1e8406978c76b3b2f7ca",
+  "source_only_reverification": {
+    "pinned_latin_and_english_exact": true,
+    "aas_exact_equals_archive": true,
+    "aas_page_and_span": [
+      160,
+      1353,
+      1511
+    ],
+    "aas_clause_sha256": "d0f12a9687a14c6fa2ab3379a7d4ac48ce68858915642c75bbc212e3f645a77a",
+    "verified_supplementary_authority": "c880p1-anointing-manner-supplementary-source-review.json",
+    "verified_supplementary_authority_sha256": "0dfdebd98e9f81a59f2f10ad016ac63e04fb0d173ac4fbc60b7ba2d73afa64cd"
+  },
+  "source_validation_status": "source_rechecked_only"
+}

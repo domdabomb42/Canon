@@ -1,0 +1,115 @@
+{
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-881-MAIN",
+      "canon": 881,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p324 / PDF index354",
+      "original_text": {
+        "role": "original_clause",
+        "coordinate": "normalized_pdf_page_text",
+        "text": "Expedit ut confirmationis sacramentum in ecclesia, et quidem intra Missam celebretur; ex causa tamen iusta et rationabili, extra Missam et quolibet loco digno celebrari potest.",
+        "page_zero_based": 190,
+        "printed_page": 160,
+        "start": 1658,
+        "end": 1834,
+        "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+        "clause_text_sha256": "a185b8953825acbda7f3dad7fa23d1b2607b78e446fe85a7cf41ba88f97b52f0"
+      },
+      "erratum": {
+        "role": "published_erratum",
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "text": "Can.   881.             legatur:  intra Missam, celebretur;",
+        "page_zero_based": 354,
+        "printed_page": 324,
+        "start": 54,
+        "end": 113,
+        "page_text_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+        "clause_text_sha256": "34fabfc06ee46311157b13304298480bc9ecb1bbc70d95425b90180a27d75b53"
+      },
+      "replacements": [
+        {
+          "replacement_from": "intra Missam celebretur;",
+          "replacement_to": "intra Missam, celebretur;"
+        }
+      ],
+      "composed_corrected_text": "Expedit ut confirmationis sacramentum in ecclesia, et quidem intra Missam, celebretur; ex causa tamen iusta et rationabili, extra Missam et quolibet loco digno celebrari potest.",
+      "composed_sha256": "0c05dc800669d7be3f824227c5f757cd4a8ef15fccfe4aeac93534fc91c16cd3",
+      "pinned_archive_text": "Expedit ut confirmationis sacramentum in ecclesia, et quidem intra Missam, celebretur; ex causa tamen iusta et rationabili, extra Missam et quolibet loco digno celebrari potest.",
+      "pinned_archive_sha256": "0c05dc800669d7be3f824227c5f757cd4a8ef15fccfe4aeac93534fc91c16cd3",
+      "archive_matches_composed": true,
+      "direct_composite_verification_passed": true,
+      "visual_artifacts": [
+        {
+          "path": "c881-aas-1983-p160.png",
+          "sha256": "a3c7f64759bb3a9c469d189b9f9527a2a8df5eefce71be052331c1b678011d47"
+        },
+        {
+          "path": "c881-aas-1983-p324.png",
+          "sha256": "5d3074cd91b17c9a489bb7bda03a6377634285ee3b1d5520da9996fefab561bb"
+        }
+      ],
+      "review_limit": "Exact published erratum and corrected source. The frozen archive already complies. No new identity, correction credit, or operative-date certification."
+    }
+  ],
+  "stable_id": "CIC:881:main@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "0c05dc800669d7be3f824227c5f757cd4a8ef15fccfe4aeac93534fc91c16cd3",
+    "span": [
+      18304,
+      18481
+    ],
+    "excerpt": "Expedit ut confirmationis sacramentum in ecclesia, et quidem intra Missam, celebretur; ex causa tamen iusta et rationabili, extra Missam et quolibet loco digno celebrari potest."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "6dac5e4358202ee664632019a48db347c62ba36ac59035f325477c35c8b6fb65",
+    "span": [
+      1665,
+      1853
+    ],
+    "excerpt": "It is desirable to celebrate the sacrament of confirmation in a church and during Mass; for a just and reasonable cause, however, it can be celebrated outside Mass and in any worthy place."
+  },
+  "cross_references": {
+    "c932p1": {
+      "latin": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "d228cc7f0970f0fe701524492ae0e026b8604c98f04335ab149a7b005456d659",
+        "span": [
+          32420,
+          32573
+        ],
+        "excerpt": "Celebratio eucharistica peragatur in loco sacro, nisi in casu particulari necessitas aliud postulet; quo in casu, in loco honesto celebratio fieri debet."
+      },
+      "english": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+        "cache": "data/raw/eb16b4dbf70cfbbe.html",
+        "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+        "clause_sha256": "b2dfeb00e3092540a27c42cd85475f8f604cd0524813b502c986bc6d3be1de74",
+        "span": [
+          17223,
+          17410
+        ],
+        "excerpt": "The eucharistic celebration is to be carried out in a sacred place unless in a particular case necessity requires otherwise; in such a case the celebration must be done in a decent place."
+      },
+      "scope": "A separate Mass-place question; canon 881 alone does not establish a comprehensive assessment of Mass with confirmation at a nonchurch venue."
+    },
+    "Sacrosanctum_Concilium_71": {
+      "official_english_url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_en.html",
+      "scope": "Separately treats confirmation within and outside Mass as liturgical contexts; neither replaces actual c881's site and substantial cause terms."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "stable_id": "CIC:884:p2@archive-853b93dd0ad7",
+  "latin": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "cache": "data/raw/32944061c9a7ac8d.html",
+    "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "clause_sha256": "77c081c13b36f3e6875443de473e6ec5cc6217e659e0b31cfbc365df4df28e6d",
+    "span": [
+      19408,
+      19637
+    ],
+    "excerpt": "Gravi de causa, Episcopus itemque presbyter, vi iuris aut peculiaris concessionis competentis auctoritatis facultate confirmandi donatus, possunt in singulis casibus presbyteros, ut et ipsi sacramentum administrent, sibi sociare."
+  },
+  "english": {
+    "status": "exact pinned source witness verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann879-958_en.html",
+    "cache": "data/raw/eb16b4dbf70cfbbe.html",
+    "raw_sha256": "227ac896c0958d021147cf92192364157ddb44250ac8f1d71d0ade258a6973e4",
+    "clause_sha256": "f56416b0cb354efdd12ed38381576445d0e1fcdc76e24db0b8d999fd829609e4",
+    "span": [
+      2872,
+      3122
+    ],
+    "excerpt": "For a grave cause the bishop and even the presbyter endowed with the faculty of confirming in virtue of the law or the special grant of the competent authority can in single cases also associate presbyters with themselves to administer the sacrament."
+  },
+  "aas_historical_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 191,
+    "printed_page": 161,
+    "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+    "start": 890,
+    "end": 1119,
+    "clause_text_sha256": "71f405a1029b34e6d0bc582b67f38d4be0d1c9c1b882d090052dd4567a0917b5",
+    "text": "Gravi de causa, Episcopus itemque presbyter, vi iuris aut peculiaris concessionis competentis auctoritatis facultate Confirmandi donatus, possunt in singulis casibus presbyteros, ut et ipsi sacramentum administrent, sibi sociare.",
+    "raster_name": "c884-p2-aas-1983-p161.png",
+    "raster_sha256": "ca1cca4d36895d773c09726dde49749c15fd279c4c192a63187a22dfca615dcd"
+  },
+  "cross_references": {
+    "c884p1": "Separately permits necessity-based faculty grant by diocesan bishop to one or more specified presbyters. It is not the same as association with the principal under p2.",
+    "c882": "Associate-authorizing presbyter must himself hold effective confirmation faculty by law or particular grant of competent authority under same act/context.",
+    "Portuguese_Pontifical_source": {
+      "source_url": "https://www.liturgia.pt/pontificais/Confirmacao.pdf",
+      "paragraphs": "8, 9, 51",
+      "scope": "Official national liturgical office-hosted usage recognizes case cause e.g. large congregation, named categories of priests invited as a preference in n8, and separate selection criteria for the extraordinary minister in n51; those Portuguese book norms and preferences must not be added as standalone universal statutory validity conditions.",
+      "artifact_status": "HTML/PDF resource content corroborated through indexed PDF text. Direct raw download responded HTTP 403 with challenge; page bytes not locally locked and no separate model authority is inferred."
+    }
+  },
+  "source_disposition": "Original AAS capitalizes Confirmandi, while pinned Latin has confirmandi. No substantive variation. English faithfully conveys association with principal, in individual cases."
+}

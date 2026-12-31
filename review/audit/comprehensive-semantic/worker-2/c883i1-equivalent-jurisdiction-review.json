@@ -1,0 +1,118 @@
+{
+  "stable_id": "CIC:883:maini1@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "cross_canon_sources": {
+    "CIC:368:main@archive-be259afe3e25": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "raw_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "clause_sha256": "0811c6b3861a1405da5587112e45e508ad414647c0f05005869d256b8e0ec994",
+        "span": [
+          72922,
+          73213
+        ],
+        "excerpt": "Ecclesiae particulares, in quibus una et unica Ecclesia catholica exsistit, sunt imprimis dioeceses, quibus nisi aliud constet, assimilantur praelatura territorialis et abbatia territorialis, vicariatus apostolicus et praefectura apostolica necnon administratio apostolica stabiliter erecta."
+      },
+      "scope": "Enumerated counterpart particular churches with jurisdictional organization."
+    },
+    "CIC:381:p2@archive-be259afe3e25": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "raw_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "clause_sha256": "8f895fd047ae05d372caa2628909f69a737ea5b0a26a3474e0dca030f74a7457",
+        "span": [
+          78860,
+          79026
+        ],
+        "excerpt": "Qui praesunt aliis communitatibus fidelium, de quibus in can. 368, Episcopo dioecesano in iure aequiparantur, nisi ex rei natura aut iuris praescripto aliud appareat."
+      },
+      "scope": "Equivalence of presiding heads of c368 communities subject to exclusions from nature or legal provision."
+    },
+    "CIC:427:p1@archive-be259afe3e25": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "raw_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "clause_sha256": "f6f9cc85971be6e6e72889fcd4fc8cbcfa3bc5a9992deb7af955288900d07ece",
+        "span": [
+          98140,
+          98288
+        ],
+        "excerpt": "Administrator dioecesanus tenetur obligationibus et gaudet potestate Episcopi dioecesani, iis excludis quae ex rei natura aut ipso iure excipiuntur."
+      },
+      "scope": "A diocesan administrator's general powers are stated with express exclusions. A concrete administrator, applicability and faculty scope still require case review."
+    },
+    "CIC:887:main@archive-853b93dd0ad7": {
+      "latin_witness": {
+        "status": "exact pinned source witness verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "cache": "data/raw/32944061c9a7ac8d.html",
+        "raw_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "clause_sha256": "748dcc88e7c981bcefaa1f75037ccb17712ddb146fd507feb16e84e676585dda",
+        "span": [
+          20261,
+          20528
+        ],
+        "excerpt": "Presbyter facultate confirmationem ministrandi gaudens, in territorio sibi designato hoc sacramentum extraneis quoque licite confert, nisi obstet proprii eorum Ordinarii vetitum; illud vero in alieno territorio nemini valide confert, salvo praescripto can. 883, n. 3."
+      },
+      "scope": "Canonical territorial rule for valid exercise by a presbyter with the c883 n3 reservation. Equivalent personal jurisdiction alone does not decide this independent presbyter condition."
+    }
+  },
+  "military_ordinariate_source": {
+    "url": "https://www.vatican.va/content/john-paul-ii/la/apost_constitutions/documents/hf_jp-ii_apc_19860421_spirituali-militum-curae.html",
+    "file": "c883i1-spirituali-militum-curae-la.html",
+    "raw_sha256": "6ba21a91b2d61636f5fb03278738684d586aba4d83785afc1f4f9995f97cdd41",
+    "coordinate": "source_parser.normalize(BeautifulSoup html.get_text space strip)",
+    "normalized_text_sha256": "1e531d4e3b42cc2f76ae98985ea3edda12371afc648c20482cd23c9af92a18f1",
+    "slices": [
+      {
+        "section": "I §1",
+        "start": 3570,
+        "end": 3975,
+        "clause_text_sha256": "60c92c6170ec621d12ee4ed1254faeab3d65f95d8fe2386e69b79b3bfe0d62ad"
+      },
+      {
+        "section": "II §1",
+        "start": 4116,
+        "end": 4379,
+        "clause_text_sha256": "995ea776bb0a8bc6c7d16723630a77b2f2ce2ab2c79bf27eafdf86404042e2a0"
+      },
+      {
+        "section": "IV",
+        "start": 5025,
+        "end": 5466,
+        "clause_text_sha256": "53127b24586ad68372540d70c55cc44e63a92f3b3dc679f5c55a85a10af55ad4"
+      }
+    ],
+    "scope": "The specific military ordinary may have a legally personal jurisdiction applicable even when members are abroad, while particular statutes and conventions can matter. It does not assign territorial or personal powers to an unrelated office or establish the facts of any particular celebration."
+  },
+  "exact_military_sections": {
+    "I §1": {
+      "section": "I §1",
+      "start": 3570,
+      "end": 3975,
+      "clause_text_sha256": "60c92c6170ec621d12ee4ed1254faeab3d65f95d8fe2386e69b79b3bfe0d62ad",
+      "text": "I Par. 1 Ordinariatus militares, qui etiam castrenses vocari possunt, quique dioecesibus iuridice assimilantur, sunt peculiares circumscriptiones ecclesiasticae, quae propriis reguntur statutis ab Apostolica Sede conditis, in quibus pressius determinabuntur huius Constitutionis praescripta, servatis ubi exstent Conventionibus inter Sanctam Sedem et Nationes initis (Cfr. Codex Iuris Canonici , can. 3). "
+    },
+    "II §1": {
+      "section": "II §1",
+      "start": 4116,
+      "end": 4379,
+      "clause_text_sha256": "995ea776bb0a8bc6c7d16723630a77b2f2ce2ab2c79bf27eafdf86404042e2a0",
+      "text": "II Par. 1 Ordinariatui militari, ut proprius, praeficitur Ordinarius dignitate episcopali pro norma insignitus, qui omnibus gaudet iuribus Episcoporum dioecesanorum eorundemque obligationibus tenetur, nisi aliud ex rei natura vel statutis particularibus constet. "
+    },
+    "IV": {
+      "section": "IV",
+      "start": 5025,
+      "end": 5466,
+      "clause_text_sha256": "53127b24586ad68372540d70c55cc44e63a92f3b3dc679f5c55a85a10af55ad4",
+      "text": "IV Ordinarii militaris iurisdictio est: 1° personalis, ita ut exerceatur erga personas ad Ordinariatum pertinentes, etiam si quandoque versentur extra fines nationis; 2° ordinaria, tum fori interni tum fori externi; 3° propria sed cumulativa cum iurisdictione Episcopi dioecesani, nam personae ad Ordinariatum pertinentes esse pergunt fideles etiam illius Ecclesiae particularis cuius populi portionem ratione domicilii vel ritus efformant. "
+    }
+  },
+  "scope": "The military-ordinariate instrument demonstrates that personal and geographic scope are distinct possible legal facts, including as to persons abroad under the stated terms. It does not itself establish a particular actor's c883 faculty or c887 territorial validity."
+}
