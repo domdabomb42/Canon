@@ -1,0 +1,19 @@
+{
+  "stable_id": "CIC:889:p1@archive-853b93dd0ad7",
+  "correction_id": "WEB-889-P1",
+  "disposition": "source_correction_independently_verified_and_registered",
+  "worker_proposal_sha256": "9261012ae167a738f1b975b99613c4cef119d923245de30c972009d0a429a6e7",
+  "primary_credit_delta": 0,
+  "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "printed_page": 162,
+  "pdf_page_zero_based": 192,
+  "normalized_page_sha256": "30e005eaa2bf3e919aa99485eea300b3ab1c33411f9512bf7802413ac73dc8f5",
+  "normalized_span": [67, 150],
+  "clause_sha256": "994c76285b85be546487ea368a6386ab920a1b48f8a4d5fc0d943ddb59314217",
+  "aas_reading": "Confirmationis recipiendae capax est omnis et solus baptizatus, nondum confirmatus.",
+  "archive_reading": "Confirmationis recipiendae capax est omnis et solus baptizatus, non confirmatus.",
+  "visual_crop": "review/audit/comprehensive-semantic/integration/central-c889p1-aas-p162.png",
+  "visual_crop_sha256": "bf1428ccdb80e3c67ee95df1e7ab6dbf8c6311a9690bf26c7e3a38d1f45b07a8",
+  "verification": "Coordinator rehashed the locked AAS PDF, extracted the exact normalized page span, visually inspected the rendered line, compared the processed archive clause, regenerated Book IV coverage at 741/741 and passed 14 focused inventory/source tests including a shifted-span rejection.",
+  "limits": "The raw archive witness and stable ID remain separate. No new legislative version, individual eligibility decision, law-in-force certification, or primary assessment credit is inferred."
+}
