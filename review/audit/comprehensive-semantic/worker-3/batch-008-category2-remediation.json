@@ -1,0 +1,1476 @@
+{
+  "schema_version": 1,
+  "source_batch_commit": "2302d403a8f70d97696084879d515c211aa7109f",
+  "worker": 3,
+  "batch": 8,
+  "primary_credit_delta": 0,
+  "checkpoint_unchanged": 400,
+  "purpose": "Exact supplemental resolution evidence for the 15 Category 2 findings open at Batch 008 submission.",
+  "status": "verified_candidate_source_delta_pending_independent_registration",
+  "pymupdf_version": "1.28.2",
+  "page_normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+  "revised_translation_qualifications": [
+    {
+      "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1374-2021-moderatur-vs-takes-office-translation-scope",
+      "category": "CATEGORY_2",
+      "classification": "verified_source_witness_difference",
+      "latin_source": {
+        "source_path": "data/raw/instruments/pascite_2021_la.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 11,
+            "start": 254,
+            "end": 417,
+            "page_text_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+            "text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609"
+          }
+        ],
+        "text": "Qui nomen dat consociationi, quae contra Ecclesiam machinatur, iusta poena puniatur; qui autem eiusmodi consociationem promovet vel moderatur, interdicto puniatur.",
+        "text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609"
+      },
+      "english_source": {
+        "source_path": "data/raw/instruments/pascite_2021_en.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 15,
+            "start": 269,
+            "end": 465,
+            "page_text_sha256": "42357051c584c68a3ba3d3751d2d6efc65179e91f314ee456cefd3112145c9ea",
+            "text_sha256": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55"
+          }
+        ],
+        "text": "A person who joins an association which plots against the Church is to be punished with a just penalty; one who promotes or takes office in such an association is to be punished with an interdict.",
+        "text_sha256": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55"
+      },
+      "promulgated_latin_corroboration": {
+        "source_path": "data/raw/instruments/aas_113_2021_june.pdf",
+        "source_url": "https://www.vatican.va/content/dam/wss/archive/aas/documents/2021/acta-giugno2021.pdf",
+        "source_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 30,
+            "start": 615,
+            "end": 778,
+            "page_text_sha256": "05d3ef26256e78b91d9b454e1b6adce038918d27cdc14b32649420a1b5b5dc7c",
+            "text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609"
+          }
+        ],
+        "text": "Qui nomen dat consociationi, quae contra Ecclesiam machinatur, iusta poena puniatur; qui autem eiusmodi consociationem promovet vel moderatur, interdicto puniatur.",
+        "text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609"
+      },
+      "source_reading": "Actually promotes or directs/manages the plotting association.",
+      "english_reading": "Promotes or takes office in such an association; office could be read more broadly than actual managerial or directing role.",
+      "latin_phrase": "promovet vel moderatur",
+      "english_phrase": "promotes or takes office",
+      "source_effect": "The exact English PDF phrase takes office is preserved. Guide §108’s English illustrative wording uses directs and its explanation limits the position to management or promotion.",
+      "legal_boundary": "A holder's actual management or direction is supplied. A nonmanagerial title without active promotion or direction does not establish the second route.",
+      "guide_spans": [
+        {
+          "section": 108,
+          "printed_page": 121,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 120,
+              "start": 2131,
+              "end": 2191,
+              "page_text_sha256": "77ec2c21ee11ebdb64908b356945161a32e60d977b82f85744225aa6695caec9",
+              "text_sha256": "6aafd69048bcb9e6c9f58033eb610c88d8575113c34640817d48e5dcca670ae7"
+            }
+          ],
+          "text": "a person who promotes or directs an association of this kind",
+          "text_sha256": "6aafd69048bcb9e6c9f58033eb610c88d8575113c34640817d48e5dcca670ae7"
+        },
+        {
+          "section": 108,
+          "printed_page": 122,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 121,
+              "start": 334,
+              "end": 401,
+              "page_text_sha256": "1388b28c50a04dcaa6fb9913973b52a7503efa6536063bc9f953d8514344c2a8",
+              "text_sha256": "385c033f9f8b8772c0f2d484060a12ea3040891b665d5a88d353cee6bdf9aafa"
+            }
+          ],
+          "text": "to occupy managerial or promotional positions in such associations.",
+          "text_sha256": "385c033f9f8b8772c0f2d484060a12ea3040891b665d5a88d353cee6bdf9aafa"
+        },
+        {
+          "section": 108,
+          "printed_page": 122,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 121,
+              "start": 788,
+              "end": 884,
+              "page_text_sha256": "1388b28c50a04dcaa6fb9913973b52a7503efa6536063bc9f953d8514344c2a8",
+              "text_sha256": "960df507fb290522fbbf4f226c1a1c4f4c5bfd5e62372319c9caac16d77c51d3"
+            }
+          ],
+          "text": "in the case of managers or promoters the canon specifically determines the penalty to be imposed",
+          "text_sha256": "960df507fb290522fbbf4f226c1a1c4f4c5bfd5e62372319c9caac16d77c51d3"
+        }
+      ],
+      "frozen_Latin_coverage_witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+        "slices": [
+          {
+            "paragraph_index": 11,
+            "start": 247,
+            "end": 410,
+            "text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+            "registered_slice_sha256": "df34ad8c50c6fc94932fe8b47ad761c58688353a31c8a4239725b3c1e87a01f4"
+          }
+        ]
+      },
+      "frozen_English_coverage_witness": {
+        "text": "A person who joins an association which plots against the Church is to be punished with a just penalty; one who promotes or takes office in such an association is to be punished with an interdict.",
+        "source_id": "pascite_2021_en",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "text_sha256": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55",
+        "coordinate": "normalized_registered_block_text_slices",
+        "slices": [
+          {
+            "paragraph_index": 15,
+            "start": 269,
+            "end": 465,
+            "text_sha256": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55",
+            "registered_slice_sha256": "f97274d78ddb7ec5eaa0606882aeaa5cd71a45dac71f1aceb4cbed8410ee8524"
+          }
+        ],
+        "language_status": "language_unverified"
+      },
+      "recorded_source_qualifier": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+        "english_text_sha256": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55",
+        "latin_phrase": "promovet vel moderatur",
+        "english_phrase": "promotes or takes office",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          15
+        ],
+        "source_based_reading": "Actually promotes or directs/manages the plotting association.",
+        "english_reading": "Promotes or takes office in such an association; office could be read more broadly than actual managerial or directing role.",
+        "qualification": "The historical comparative English renders promotes or directs; the Dicastery Guide section 108 describes managerial or promotional positions. The model uses supplied actual promotion or direction rather than inferring direction from any title alone. A qualified actual managerial role can meet direction. Official revised English remains unchanged; independent translation review remains pending."
+      },
+      "revised_official_English_replacement": null
+    },
+    {
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1376p2-2021-English-omission-iusta-poena",
+      "category": "CATEGORY_2",
+      "classification": "verified_source_witness_difference",
+      "latin_source": {
+        "source_path": "data/raw/instruments/pascite_2021_la.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 11,
+            "start": 996,
+            "end": 1085,
+            "page_text_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+            "text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553"
+          }
+        ],
+        "text": "Iusta poena puniatur, non exclusa officii privatione, firma damnum reparandi obligatione:",
+        "text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553"
+      },
+      "english_source": {
+        "source_path": "data/raw/instruments/pascite_2021_en.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 15,
+            "start": 1176,
+            "end": 1308,
+            "page_text_sha256": "42357051c584c68a3ba3d3751d2d6efc65179e91f314ee456cefd3112145c9ea",
+            "text_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd"
+          }
+        ],
+        "text": "The following are to be punished, not excluding by deprivation of office, without prejudice to the obligation of repairing the harm:",
+        "text_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd"
+      },
+      "promulgated_latin_corroboration": {
+        "source_path": "data/raw/instruments/aas_113_2021_june.pdf",
+        "source_url": "https://www.vatican.va/content/dam/wss/archive/aas/documents/2021/acta-giugno2021.pdf",
+        "source_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 30,
+            "start": 1359,
+            "end": 1448,
+            "page_text_sha256": "05d3ef26256e78b91d9b454e1b6adce038918d27cdc14b32649420a1b5b5dc7c",
+            "text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553"
+          }
+        ],
+        "text": "Iusta poena puniatur, non exclusa officii privatione, firma damnum reparandi obligatione:",
+        "text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553"
+      },
+      "source_reading": "A just penalty is required, not excluding deprivation of office, without prejudice to repair obligation.",
+      "english_reading": "Punishment is required, not excluding deprivation of office; the express term just penalty is omitted.",
+      "latin_phrase": "Iusta poena puniatur",
+      "english_phrase": "The following are to be punished",
+      "source_effect": "The exact English heading omits a separate just-penalty term. The Latin and AAS require a just penalty while retaining the office-deprivation possibility and repair constraint. Latin comma-spacing is a separate same-byte extraction issue.",
+      "legal_boundary": "The source comparison does not select a penalty class. The independently accepted conditional Guide-versus-statute issue retains both reviewed readings.",
+      "guide_spans": [
+        {
+          "section": 111,
+          "printed_page": 125,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 124,
+              "start": 1432,
+              "end": 1509,
+              "page_text_sha256": "2800b4a65f51fb27ed230f1a31b6d60de7e81c457cb533a945fe926080cfce7c",
+              "text_sha256": "f3116a04293ce24eeea28ae4a25fc7115544193727b58ec36afcae2869211863"
+            }
+          ],
+          "text": "the law allows the one who is called to judge to determine the right penalty.",
+          "text_sha256": "f3116a04293ce24eeea28ae4a25fc7115544193727b58ec36afcae2869211863"
+        },
+        {
+          "section": 111,
+          "printed_page": 125,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 124,
+              "start": 1510,
+              "end": 1552,
+              "page_text_sha256": "2800b4a65f51fb27ed230f1a31b6d60de7e81c457cb533a945fe926080cfce7c",
+              "text_sha256": "b7e52393c38e307465355d9db2d2dbfc7d43cbf228189303f88e50690bc7af71"
+            }
+          ],
+          "text": "Such a penalty must be expiatory in nature",
+          "text_sha256": "b7e52393c38e307465355d9db2d2dbfc7d43cbf228189303f88e50690bc7af71"
+        }
+      ],
+      "frozen_Latin_coverage_witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_pymupdf_page_text",
+        "page_zero_based": 11,
+        "page_text_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+        "start": 996,
+        "end": 1085,
+        "clause_text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553"
+      },
+      "frozen_English_coverage_witness": {
+        "text": "The following are to be punished, not excluding by deprivation of office, without prejudice to the obligation of repairing the harm:",
+        "source_id": "pascite_2021_en",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "text_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+        "coordinate": "normalized_registered_block_text_slices",
+        "slices": [
+          {
+            "paragraph_index": 15,
+            "start": 1176,
+            "end": 1308,
+            "text_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+            "registered_slice_sha256": "9b9d7b86ab9ebdce46acb6b718f970d3b163a4a925354386da9d65668d87b882"
+          }
+        ],
+        "language_status": "language_unverified"
+      },
+      "recorded_source_qualifier": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
+        "english_text_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+        "latin_phrase": "Iusta poena puniatur",
+        "english_phrase": "The following are to be punished",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          15
+        ],
+        "source_based_reading": "A just penalty is required, not excluding deprivation of office, without prejudice to repair obligation.",
+        "english_reading": "Punishment is required, not excluding deprivation of office; the express term just penalty is omitted.",
+        "qualification": "The model preserves iusta poena and the express office-deprivation possibility from Latin. Exact official English text is retained; independent translation review pending. The original registered extraction of Latin privatione , is separately preserved under the same-byte spacing recovery. Guide section 111 expiatory-only guidance and c1349 selection scope remain a separate qualified interpretation question."
+      },
+      "revised_official_English_replacement": null,
+      "independent_source_review": {
+        "review_path": "review/audit/comprehensive-semantic/integration/central-c1376p2-source-review.json",
+        "commit": "f8710ad23d26d196e3588e5c57ee3a1a7a891021",
+        "git_blob_sha256": "1749209f3dcfae5de4ed93957a196e924ac14841f25c793575d57c453c07cfe9"
+      },
+      "separate_category1_disposition": {
+        "review_path": "review/audit/comprehensive-semantic/integration/central-c1376p2-category1-review.json",
+        "commit": "f8710ad23d26d196e3588e5c57ee3a1a7a891021",
+        "git_blob_sha256": "20bb920b1d9e41a4e052cf90c80d47d38591b15b02992039477f5bfda3bf5301"
+      }
+    },
+    {
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1377p1-2021-English-omission-active-iusta-poena",
+      "category": "CATEGORY_2",
+      "classification": "verified_source_witness_difference",
+      "latin_source": {
+        "source_path": "data/raw/instruments/pascite_2021_la.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 11,
+            "start": 1259,
+            "end": 1573,
+            "page_text_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+            "text_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927"
+          }
+        ],
+        "text": "Qui quidvis donat vel pollicetur ut aliquis officium vel munus in Ecclesia exercens, illegitime quid agat vel omittat, iusta poena puniatur ad normam can. 1336, §§ 2-4; item qui ea dona vel pollicitationes acceptat pro delicti gravitate puniatur, non exclusa officii privatione, firma damnum reparandi obligatione.",
+        "text_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927"
+      },
+      "english_source": {
+        "source_path": "data/raw/instruments/pascite_2021_en.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 15,
+            "start": 1526,
+            "end": 1948,
+            "page_text_sha256": "42357051c584c68a3ba3d3751d2d6efc65179e91f314ee456cefd3112145c9ea",
+            "text_sha256": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e"
+          }
+        ],
+        "text": "A person who gives or promises something so that someone who exercises an office or function in the Church would unlawfully act or fail to act is to be punished according to the provision of can. 1336 §§ 2-4; likewise, the person who accepts such gifts or promises is to be punished according to the gravity of the offence, not excluding by deprivation of office, without prejudice to the obligation of repairing the harm.",
+        "text_sha256": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e"
+      },
+      "promulgated_latin_corroboration": {
+        "source_path": "data/raw/instruments/aas_113_2021_june.pdf",
+        "source_url": "https://www.vatican.va/content/dam/wss/archive/aas/documents/2021/acta-giugno2021.pdf",
+        "source_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 30,
+            "start": 1624,
+            "end": 1938,
+            "page_text_sha256": "05d3ef26256e78b91d9b454e1b6adce038918d27cdc14b32649420a1b5b5dc7c",
+            "text_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927"
+          }
+        ],
+        "text": "Qui quidvis donat vel pollicetur ut aliquis officium vel munus in Ecclesia exercens, illegitime quid agat vel omittat, iusta poena puniatur ad normam can. 1336, §§ 2-4; item qui ea dona vel pollicitationes acceptat pro delicti gravitate puniatur, non exclusa officii privatione, firma damnum reparandi obligatione.",
+        "text_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927"
+      },
+      "source_reading": "The active giver/promisor is to be punished with a just penalty according to c.1336 §§2–4.",
+      "english_reading": "The active giver/promisor is to be punished according to c.1336 §§2–4; the explicit just penalty term is omitted.",
+      "latin_phrase": "iusta poena puniatur ad normam can. 1336",
+      "english_phrase": "is to be punished according to the provision of can. 1336",
+      "source_effect": "Only the active giver/promisor sentence segment loses the explicit iusta term in the exact English. Both witnesses retain mandatory punishment and the §§2–4 range. Passive acceptance and gravity-selected penalty remain separate.",
+      "legal_boundary": "The source model keeps reviewed justice in the statutory range. No different official translation or individualized sanction is inferred.",
+      "guide_spans": [
+        {
+          "section": 112,
+          "printed_page": 126,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 125,
+              "start": 1295,
+              "end": 1363,
+              "page_text_sha256": "3b10c01079c71b903c4ffb2c24e4d4d50c1612a620cc1c7aad47906f11a3f10b",
+              "text_sha256": "8a0e64ec38e20a05cf3daec23aa8606f788a6d7ba092c4ebce94447fa80cf5c3"
+            }
+          ],
+          "text": "the law entrusts the judge with the task of determining the penalty.",
+          "text_sha256": "8a0e64ec38e20a05cf3daec23aa8606f788a6d7ba092c4ebce94447fa80cf5c3"
+        },
+        {
+          "section": 112,
+          "printed_page": 126,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 125,
+              "start": 1398,
+              "end": 1504,
+              "page_text_sha256": "3b10c01079c71b903c4ffb2c24e4d4d50c1612a620cc1c7aad47906f11a3f10b",
+              "text_sha256": "b81ad9451005331e5d22138a908c1cec3aa6e47703b8ea3216e18ab5d5622384"
+            }
+          ],
+          "text": "can. 1377 §1 provides for the imposition of an expiatory penalty among those indicated in can. 1336 §§ 2-4",
+          "text_sha256": "b81ad9451005331e5d22138a908c1cec3aa6e47703b8ea3216e18ab5d5622384"
+        }
+      ],
+      "frozen_Latin_coverage_witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_pymupdf_page_text",
+        "page_zero_based": 11,
+        "page_text_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+        "start": 1259,
+        "end": 1573,
+        "clause_text_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927"
+      },
+      "frozen_English_coverage_witness": {
+        "text": "A person who gives or promises something so that someone who exercises an office or function in the Church would unlawfully act or fail to act is to be punished according to the provision of can. 1336 §§ 2-4; likewise, the person who accepts such gifts or promises is to be punished according to the gravity of the offence, not excluding by deprivation of office, without prejudice to the obligation of repairing the harm.",
+        "source_id": "pascite_2021_en",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "text_sha256": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e",
+        "coordinate": "normalized_registered_block_text_slices",
+        "slices": [
+          {
+            "paragraph_index": 15,
+            "start": 1526,
+            "end": 1948,
+            "text_sha256": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e",
+            "registered_slice_sha256": "ccea33611f4e45e2b3ae4c9a1fb660a470a58970539345efe36cd46cf151072a"
+          }
+        ],
+        "language_status": "language_unverified"
+      },
+      "recorded_source_qualifier": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927",
+        "english_text_sha256": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e",
+        "latin_phrase": "iusta poena puniatur ad normam can. 1336",
+        "english_phrase": "is to be punished according to the provision of can. 1336",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          15
+        ],
+        "source_based_reading": "The active giver/promisor is to be punished with a just penalty according to c.1336 §§2–4.",
+        "english_reading": "The active giver/promisor is to be punished according to c.1336 §§2–4; the explicit just penalty term is omitted.",
+        "qualification": "Both official texts retain the same restricted c.1336 range. The source-relative model retains reviewed just/applicable penalty selection. Exact English remains unchanged, independent qualified translation review pending. Registered Latin spacing before the hyphen is separately retained as the previous extraction."
+      },
+      "revised_official_English_replacement": null
+    },
+    {
+      "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1378p1-revised-english-deprivation-antecedent",
+      "category": "CATEGORY_2",
+      "classification": "verified_source_witness_difference",
+      "latin_source": {
+        "source_path": "data/raw/instruments/pascite_2021_la.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 11,
+            "start": 1843,
+            "end": 2049,
+            "page_text_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+            "text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d"
+          }
+        ],
+        "text": "Qui, praeter casus iure iam praevisos, ecclesiastica potestate, officio vel munere abutitur, pro actus vel omissionis gravitate puniatur, non exclusa eorundem privatione, firma damnum reparandi obligatione.",
+        "text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d"
+      },
+      "english_source": {
+        "source_path": "data/raw/instruments/pascite_2021_en.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 15,
+            "start": 2320,
+            "end": 2616,
+            "page_text_sha256": "42357051c584c68a3ba3d3751d2d6efc65179e91f314ee456cefd3112145c9ea",
+            "text_sha256": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5"
+          }
+        ],
+        "text": "A person who, apart from the cases already foreseen by the law, abuses ecclesiastical power, office, or function, is to be punished according to the gravity of the act or the omission, not excluding by deprivation of the power or office, without prejudice to the obligation of repairing the harm.",
+        "text_sha256": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5"
+      },
+      "promulgated_latin_corroboration": {
+        "source_path": "data/raw/instruments/aas_113_2021_june.pdf",
+        "source_url": "https://www.vatican.va/content/dam/wss/archive/aas/documents/2021/acta-giugno2021.pdf",
+        "source_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 30,
+            "start": 2208,
+            "end": 2414,
+            "page_text_sha256": "05d3ef26256e78b91d9b454e1b6adce038918d27cdc14b32649420a1b5b5dc7c",
+            "text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d"
+          }
+        ],
+        "text": "Qui, praeter casus iure iam praevisos, ecclesiastica potestate, officio vel munere abutitur, pro actus vel omissionis gravitate puniatur, non exclusa eorundem privatione, firma damnum reparandi obligatione.",
+        "text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d"
+      },
+      "source_reading": "Deprivation of the abused power, office, or function is not excluded; eorundem refers to the same listed alternatives.",
+      "english_reading": "The offense clause lists power, office, or function, but the explicit deprivation clauses list only power or office.",
+      "latin_phrase": "non exclusa eorundem privatione",
+      "english_phrase": "not excluding by deprivation of the power or office",
+      "source_effect": "Both witnesses identify power, office and function as offense targets. In the penalty clause English explicitly names power or office. Latin eorundem refers to the preceding list. Guide §114 repeats the English words and discusses office deprivation separately.",
+      "legal_boundary": "The Latin-source model checks the same reviewed capacity, including function where there is a lawful deprivation route. No inference treats every function as an office or confirms a penalty.",
+      "guide_spans": [
+        {
+          "section": 114,
+          "printed_page": 128,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 127,
+              "start": 1091,
+              "end": 1157,
+              "page_text_sha256": "d95b2a456d23d11921f4c79a08655b3ac2cac262350c69364ce7486831844820",
+              "text_sha256": "a4363a657c27ddc293283a54e7e0d2de6405635d8cdb3b45175db22b528c17b7"
+            }
+          ],
+          "text": "the holder of some managerial power, of an office or of a ministry",
+          "text_sha256": "a4363a657c27ddc293283a54e7e0d2de6405635d8cdb3b45175db22b528c17b7"
+        },
+        {
+          "section": 114,
+          "printed_page": 128,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 127,
+              "start": 1866,
+              "end": 1917,
+              "page_text_sha256": "d95b2a456d23d11921f4c79a08655b3ac2cac262350c69364ce7486831844820",
+              "text_sha256": "ef386fba0d059cf706fee37625a9c3087e8a8c13dc33eada876831a76a0b1862"
+            }
+          ],
+          "text": "not excluding by deprivation of the power or office",
+          "text_sha256": "ef386fba0d059cf706fee37625a9c3087e8a8c13dc33eada876831a76a0b1862"
+        },
+        {
+          "section": 114,
+          "printed_page": 129,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 128,
+              "start": 196,
+              "end": 282,
+              "page_text_sha256": "b9d1731394de4e046ed1132351ea8e5166c783df5d7efe367e202b1ae3d0d8a0",
+              "text_sha256": "105f1baa12cbe6c6b19aafbbef5715d0d8f88b6b1c2b95f94ce204d9ec38f362"
+            }
+          ],
+          "text": "For this delict, it is also possible to impose penal deprivation of office (can. 196).",
+          "text_sha256": "105f1baa12cbe6c6b19aafbbef5715d0d8f88b6b1c2b95f94ce204d9ec38f362"
+        }
+      ],
+      "frozen_Latin_coverage_witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+        "slices": [
+          {
+            "paragraph_index": 11,
+            "start": 1838,
+            "end": 2044,
+            "text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+            "registered_slice_sha256": "f5706f11034bb4cb4a7edb907acaa646ea7d2c91663db91e6785e8ab62fac9b1"
+          }
+        ]
+      },
+      "frozen_English_coverage_witness": {
+        "text": "A person who, apart from the cases already foreseen by the law, abuses ecclesiastical power, office, or function, is to be punished according to the gravity of the act or the omission, not excluding by deprivation of the power or office, without prejudice to the obligation of repairing the harm.",
+        "source_id": "pascite_2021_en",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "text_sha256": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5",
+        "coordinate": "normalized_registered_block_text_slices",
+        "slices": [
+          {
+            "paragraph_index": 15,
+            "start": 2321,
+            "end": 2617,
+            "text_sha256": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5",
+            "registered_slice_sha256": "ec60830ca01a39dfa71d6b529fd584ab099bd07c69a806e818c47558a9a0c847"
+          }
+        ],
+        "language_status": "language_unverified"
+      },
+      "recorded_source_qualifier": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+        "english_text_sha256": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5",
+        "latin_phrase": "non exclusa eorundem privatione",
+        "english_phrase": "not excluding by deprivation of the power or office",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          15
+        ],
+        "source_based_reading": "Deprivation of the abused power, office, or function is not excluded; eorundem refers to the same listed alternatives.",
+        "english_reading": "The offense clause lists power, office, or function, but the explicit deprivation clauses list only power or office.",
+        "qualification": "The model preserves the Latin antecedent and all three potential same-capacity deprivation targets, conditional on reviewed lawful sanction selection. The English official text is retained exactly. Whether an English use of office also encompasses a particular function requires independent qualified translation review."
+      },
+      "revised_official_English_replacement": null
+    },
+    {
+      "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1378p2-revised-english-just-penalty-phrase",
+      "category": "CATEGORY_2",
+      "classification": "verified_source_witness_difference",
+      "latin_source": {
+        "source_path": "data/raw/instruments/pascite_2021_la.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 11,
+            "start": 2055,
+            "end": 2292,
+            "page_text_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+            "text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb"
+          }
+        ],
+        "text": "Qui vero, ex culpabili neglegentia, ecclesiasticae potestatis vel officii vel muneris actum illegitime cum damno alieno vel scandalo ponit vel omittit, iusta poena puniatur ad normam can. 1336, §§ 2-4, firma damnum reparandi obligatione.",
+        "text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb"
+      },
+      "english_source": {
+        "source_path": "data/raw/instruments/pascite_2021_en.pdf",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 16,
+            "start": 5,
+            "end": 292,
+            "page_text_sha256": "41007bc45209c067376754e2ce5d818c0aeda5ec5a89aff0735939f8f384df57",
+            "text_sha256": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712"
+          }
+        ],
+        "text": "A person who, through culpable negligence, unlawfully and with harm to another or scandal, performs or omits an act of ecclesiastical power or office or function, is to be punished according to the provision of can. 1336 §§ 2-4, without prejudice to the obligation of repairing the harm.",
+        "text_sha256": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712"
+      },
+      "promulgated_latin_corroboration": {
+        "source_path": "data/raw/instruments/aas_113_2021_june.pdf",
+        "source_url": "https://www.vatican.va/content/dam/wss/archive/aas/documents/2021/acta-giugno2021.pdf",
+        "source_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a",
+        "coordinate": "normalized_pymupdf_page_text",
+        "spans": [
+          {
+            "page_zero_based": 30,
+            "start": 2420,
+            "end": 2571,
+            "page_text_sha256": "05d3ef26256e78b91d9b454e1b6adce038918d27cdc14b32649420a1b5b5dc7c",
+            "text_sha256": "d46bcc63fd11ec66d594651a29c7ccb6d574849cb63cc1faf339943fbf88c4c9"
+          },
+          {
+            "page_zero_based": 31,
+            "start": 48,
+            "end": 133,
+            "page_text_sha256": "f6a6423abab648d8fd6acc8c90e8e63ae8d539c92977456501850877395df500",
+            "text_sha256": "5317df2fcdd73597ea241832cdf818bea757bf155a86372444e862b3ebded479"
+          }
+        ],
+        "text": "Qui vero, ex culpabili neglegentia, ecclesiasticae potestatis vel officii vel muneris actum illegitime cum damno alieno vel scandalo ponit vel omittit, iusta poena puniatur ad normam can. 1336, §§ 2-4, firma damnum reparandi obligatione.",
+        "text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb"
+      },
+      "source_reading": "A just penalty according to c.1336 §§2–4 is required.",
+      "english_reading": "Punishment according to c.1336 §§2–4 is required; the express just penalty phrase is omitted.",
+      "latin_phrase": "iusta poena puniatur ad normam can. 1336",
+      "english_phrase": "is to be punished according to the provision of can. 1336",
+      "source_effect": "The updated English omits the express just-penalty phrase while retaining the c1336 range. Official Guide §115 explicitly describes the just expiatory selection. Joined promulgated AAS pp551–552 reproduces the complete Latin clause.",
+      "legal_boundary": "Reviewed just selection and the separate repair obligation remain in the source-relative model. Case determination requires qualified assessment.",
+      "guide_spans": [
+        {
+          "section": 115,
+          "printed_page": 129,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 128,
+              "start": 1677,
+              "end": 1759,
+              "page_text_sha256": "b9d1731394de4e046ed1132351ea8e5166c783df5d7efe367e202b1ae3d0d8a0",
+              "text_sha256": "95198c0dde867a493a1f4566cf64df7bcd382f9a261c2b38d5ecaec8badb60ed"
+            }
+          ],
+          "text": "choosing the most just expiatory penalty among those indicated in can. 1336 §§ 2-4",
+          "text_sha256": "95198c0dde867a493a1f4566cf64df7bcd382f9a261c2b38d5ecaec8badb60ed"
+        },
+        {
+          "section": 115,
+          "printed_page": 129,
+          "source_path": "data/raw/instruments/penal_guide_en.pdf",
+          "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+          "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+          "coordinate": "normalized_pymupdf_page_text",
+          "spans": [
+            {
+              "page_zero_based": 128,
+              "start": 1786,
+              "end": 1858,
+              "page_text_sha256": "b9d1731394de4e046ed1132351ea8e5166c783df5d7efe367e202b1ae3d0d8a0",
+              "text_sha256": "b45bc66b04a98dcd0ea7c09f88ec30f55527d1a1c548feefbbf66a8ce15c080c"
+            }
+          ],
+          "text": "it is always necessary to add the obligation to repair any damage caused",
+          "text_sha256": "b45bc66b04a98dcd0ea7c09f88ec30f55527d1a1c548feefbbf66a8ce15c080c"
+        }
+      ],
+      "frozen_Latin_coverage_witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+        "slices": [
+          {
+            "paragraph_index": 11,
+            "start": 2050,
+            "end": 2287,
+            "text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+            "registered_slice_sha256": "f5706f11034bb4cb4a7edb907acaa646ea7d2c91663db91e6785e8ab62fac9b1"
+          }
+        ]
+      },
+      "frozen_English_coverage_witness": {
+        "text": "A person who, through culpable negligence, unlawfully and with harm to another or scandal, performs or omits an act of ecclesiastical power or office or function, is to be punished according to the provision of can. 1336 §§ 2-4, without prejudice to the obligation of repairing the harm.",
+        "source_id": "pascite_2021_en",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+        "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+        "text_sha256": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712",
+        "coordinate": "normalized_registered_block_text_slices",
+        "slices": [
+          {
+            "paragraph_index": 16,
+            "start": 5,
+            "end": 292,
+            "text_sha256": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712",
+            "registered_slice_sha256": "1da34e692723f08b9e429225c427e4db682221323fe0bb26ef6530bd7dd031b1"
+          }
+        ],
+        "language_status": "language_unverified"
+      },
+      "recorded_source_qualifier": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+        "english_text_sha256": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712",
+        "latin_phrase": "iusta poena puniatur ad normam can. 1336",
+        "english_phrase": "is to be punished according to the provision of can. 1336",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          16
+        ],
+        "source_based_reading": "A just penalty according to c.1336 §§2–4 is required.",
+        "english_reading": "Punishment according to c.1336 §§2–4 is required; the express just penalty phrase is omitted.",
+        "qualification": "Both official witnesses retain the same c.1336 range, and the Guide §115 describes the most just listed expiatory penalty. The model preserves the qualified reviewed just-penalty condition; the exact English translation remains unchanged and independent review pending."
+      },
+      "revised_official_English_replacement": null
+    }
+  ],
+  "historical_registry_additions": [
+    {
+      "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p1-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 29,
+      "page_zero_based": 28,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        699,
+        540,
+        744
+      ],
+      "raw_text": "A priest who acts against the prescript of \ncan. 977 incurs a latae sententiae excom-\nmunication reserved to the Apostolic See. \n",
+      "raw_text_sha256": "ac6099000a5f354bfdfcf31d84c173e28a6998d5707d1e24fdb7e834136e1780",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "A priest who acts against the prescript of can. 977 incurs a latae sententiae excommunication reserved to the Apostolic See.",
+      "text_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "4eb9526d865463abaebef0e093c1d33f1824bb85aad5fbbfd3677e60bbb121b5",
+        "retained_model_latin_clause_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+        "latin_synopsis_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 24,
+        "latin_synopsis_clause_bbox": [
+          306,
+          602,
+          556,
+          643
+        ],
+        "qualification": "Historical official Latin synopsis text corresponds to pinned AAS c1378 §1 after exact removal of comparison column's leading structural marker §1. (raw comparison hash remains unmodified). Historical official English comparison aligns priest, c977 reference, latae sententiae excommunication, and reservation to the Apostolic See.",
+        "editorial_correction": null
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1378p1-1983-synopsis-marker-verified-proposal.json",
+        "git_blob_sha256": "774354d4c04cf8da4e67d1346347644b9baf304138f7290ac2fe27a771c6e906",
+        "first_english_clip": null
+      },
+      "independent_source_review": {
+        "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p1-historical-witness-review.json",
+        "commit": "2313200f0f07af9a7e39b58f6458b00489245967",
+        "git_blob_sha256": "0c3a5b3745ef7d1a02804495bb644d04355001c95a4a97a93c390de857c5b6d0"
+      }
+    },
+    {
+      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        486,
+        540,
+        529
+      ],
+      "raw_text": "The following incur a latae sententiae pen-\nalty of interdict or, if a cleric, a latae sen-\ntentiae penalty of suspension: \n",
+      "raw_text_sha256": "64837def89abf477e464a436e2fc7536cb462d6517f1ea037ba225bf61a5aadf",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "The following incur a latae sententiae penalty of interdict or, if a cleric, a latae sententiae penalty of suspension:",
+      "text_sha256": "821bc136d36cd75a150d251553a669f18263b6d1b36f40ff9ec0edde1e108efc",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "b7bae430b6ecca7f6558c5300419d6e1c71ad9ba07e0de701547890be5edee5a",
+        "retained_model_latin_clause_sha256": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
+        "latin_synopsis_sha256": "6a60a7a6278cbc12ae10ad2e62b30fb95a0276a2442b808183fa7d30e32da34e",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          306,
+          552,
+          556,
+          583
+        ],
+        "qualification": "Latin synopsis corresponds to original after exact §2. paragraph-label removal and comparing its incurrit: against AAS incurrit : as punctuation-spacing difference; both exact hashes preserved. Historical English reproduces local automatic interdict or suspension if cleric with no also.",
+        "editorial_correction": null
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1378p2-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "30eddad4c897780e39b6335e930f1dc57575e3152385448752d94ebab56deb7c",
+        "first_english_clip": null
+      },
+      "independent_source_review": {
+        "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p2-historical-witness-review.json",
+        "commit": "90e4e979227b40aafaf5d96893c74dc5e101784d",
+        "git_blob_sha256": "52f9e467ef794b6ababfd036002a1376bcf9f2ae4c2ae350793bcdae8de7f931"
+      }
+    },
+    {
+      "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2i1-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        529,
+        540,
+        574
+      ],
+      "raw_text": "1° a person who attempts the liturgical ac-\ntion of the Eucharistic sacrifice though not \npromoted to the sacerdotal order; \n",
+      "raw_text_sha256": "9ad1a11c591ad51c80561c886304460c31e2f3c2cc74c57cbf3fb23106d2b6ec",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "a person who attempts the liturgical action of the Eucharistic sacrifice though not promoted to the sacerdotal order;",
+      "text_sha256": "861f9810ae819744262918cb15bb929c0321cfa60e2f505287e2f468d3fc6325",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "82004c807d58fbc857543585e35f485615cffcbd1d91243336fa15df01a6669f",
+        "retained_model_latin_clause_sha256": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+        "latin_synopsis_sha256": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          306,
+          583,
+          556,
+          627
+        ],
+        "qualification": "After removing exact initial numbered item label and normalizing line wrap, historical Latin synopsis matches exact previously registered AAS clause text. Historical English explicitly matches lack of promotion to sacerdotal order and actual attempted liturgical action of Eucharistic Sacrifice.",
+        "editorial_correction": null
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1378p2i1-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "053d3401fd282c2affdca08824412efd885fc31ac1a2d1e437932e434b3e1659",
+        "first_english_clip": null
+      },
+      "structural_prefix": "1°",
+      "independent_source_review": {
+        "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p2i1-historical-witness-review.json",
+        "commit": "283146f501fc770aaff8654c16f10c8541834c4f",
+        "git_blob_sha256": "1b455576d75c0dfe13f3eaeb739f2bee42c05320a6f1f34638fe09c44ba4d4e8"
+      }
+    },
+    {
+      "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2i2-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        574,
+        540,
+        643
+      ],
+      "raw_text": "2° apart from the case mentioned in §1, a \nperson who, though unable to give sacra-\nmental absolution validly, attempts to im-\npart it or who hears sacramental confes-\nsion.\n",
+      "raw_text_sha256": "0ecbc1a311cc176ad779696486db33acc405d8ef4c4bd6d403de82422099fc87",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "apart from the case mentioned in §1, a person who, though unable to give sacramental absolution validly, attempts to impart it or who hears sacramental confession.",
+      "text_sha256": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "e5c5a4074005de94b44eb0138238d842fdbecb160d2e613de14ca31b7e021312",
+        "retained_model_latin_clause_sha256": "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
+        "latin_synopsis_sha256": "1037ba8fb74bffbbbdf2065f10c22bab363688c06c66be6e2aad44937516e452",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          306,
+          628,
+          556,
+          685
+        ],
+        "qualification": "Exact raw and clause hashes preserved. Apart from structural marker and spacing in §1 reference, Latin historical synopsis corresponds to pinned AAS. Historical English aligns outside §1, inability to give valid sacramental absolution, and actual attempted absolution or hearing sacramental confession.",
+        "editorial_correction": null
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1378p2i2-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "21c7313dad223136a6d486dcc4d28fad2e5eaeb639647bc99df7beda3225ffda",
+        "first_english_clip": null
+      },
+      "structural_prefix": "2°",
+      "independent_source_review": {
+        "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p2i2-historical-witness-review.json",
+        "commit": "c4b19c0e644fceec23b9dc6e78642d7e0197f701",
+        "git_blob_sha256": "377876a62f30e8861ce626e20fbbd452ccdca8ff58ef66a3b992e296fbe6239b"
+      }
+    },
+    {
+      "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p3-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        644,
+        540,
+        705
+      ],
+      "raw_text": "In the cases mentioned in §2, other penal-\nties, not excluding excommunication, can \nbe added according to the gravity of the de-\nlict.\n",
+      "raw_text_sha256": "224282438fb73b6257c462cffb7966d942e3724ec19f176f2c23e5411f29fd01",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "In the cases mentioned in §2, other penalties, not excluding excommunication, can be added according to the gravity of the delict.",
+      "text_sha256": "ec1699860be546fbd08313162958473971d832bd565f64522f743e7f96c1f50c",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "5ccaf46e56d790c2799fa948e6c5583edbcca56eb93dd2e454e6d8d61c757662",
+        "retained_model_latin_clause_sha256": "a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552",
+        "latin_synopsis_sha256": "a6f6dd486d8e126f4812746c349ff98c24739abc2b5a9d302a8a2caea0ac1c4f",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          306,
+          685,
+          556,
+          730
+        ],
+        "qualification": "Historical Latin synopsis matches AAS after exact marker removal and disclosed §2 versus § 2 reference-spacing comparison. English preserves permissive other sanctions including possible excommunication, same §2 cases and gravity of delict.",
+        "editorial_correction": null
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1378p3-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "feb32077a9678af7847c02612505e2e6685687af200560ab2a026d3a0b72be81",
+        "first_english_clip": null
+      },
+      "independent_source_review": {
+        "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p3-historical-witness-review.json",
+        "commit": "8213dc08db801d042cd45acfcc3eebfa09f33b21",
+        "git_blob_sha256": "d4c56bedd561ddff8280ac1e73de4d890b0a89c0ff72e6f1e21c53fb48d3f266"
+      }
+    },
+    {
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1379-1983-historical-english-registration-and-residual-scope",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 29,
+      "page_zero_based": 28,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        187,
+        540,
+        244
+      ],
+      "raw_text": "In addition to the cases mentioned in can. \n1378, a person who simulates the admin-\nistration of a sacrament is to be punished \nwith a just penalty.\n",
+      "raw_text_sha256": "810f6b2e090db24c54df45aa24c4c112af6f5791754fbcf85078be5849a6c116",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "In addition to the cases mentioned in can. 1378, a person who simulates the administration of a sacrament is to be punished with a just penalty.",
+      "text_sha256": "8bb17303f7116c6f31aaeea1a718b917951ee9b0ef618e251e777b47237dbaea",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": {
+        "status": "documented_source_scope_difference",
+        "latin_clause_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+        "latin_phrases": [
+          "praeter casus de quibus in can. 1378",
+          "sacramentum se administrare simulat"
+        ],
+        "english_phrases": [
+          "In addition to the cases mentioned in can. 1378",
+          "simulates the administration of a sacrament"
+        ],
+        "qualification": "The Latin defines a residual route for other cases and describes the actor pretending to administer a sacrament personally. Historical English can sound additive and does not express the reflexive construction explicitly. The wording evidence does not authorize the residual route for the same c1378 case. Revised c1379 §5 has different exceptions."
+      },
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "8a127e9c0b6991934e46a5f0569ecc61747ab35d238369786f82b5853b96fcea",
+        "retained_model_latin_clause_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+        "latin_synopsis_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 24,
+        "latin_synopsis_clause_bbox": [
+          306,
+          187,
+          556,
+          230
+        ],
+        "qualification": "Latin synopsis exact after line-end dehyphenation. Pinned AAS retypeset p239 renders sacramen / tum without hyphen; separate LEV 1983 p239 visually has the continuous word at line wrap marked with hyphen. Comparative English says In addition to while original Latin praeter explicitly defines the residual scope. This can be read as adding a distinct class of other cases; do not infer duplicate punishment of same c1378 case. The official comparative English remains exact, qualification retained.",
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
+          "replacement_from": "sacramen tum",
+          "replacement_to": "sacramentum",
+          "correction_method": "editorial_line_wrap_normalization",
+          "raw_observed_reading": "sacramen tum",
+          "normalized_reading": "sacramentum",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 239,
+              "leaf_number": 270,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+              "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                160,
+                1670,
+                1360,
+                1783
+              ]
+            },
+            "observed_corrected_reading": "sacramentum"
+          },
+          "rendered_pdf_page_zero_based": 269,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+          ],
+          "qualification": "Pinned AAS OCR-retypeset p. 239 renders sacramen at the end of one line and tum at the start of the next without a visible hyphen. The separate LEV 1983 printed edition p. 239 reads sacramen- / tum, and the official June 2022 historical Latin synopsis p. 25 independently reads sa- / cramentum. The existing normalized clause hash is preserved. Original AAS physical print remains unverified; independent review pending."
+        }
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1379-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "b088612b492b897313c8acc1180a50e1f11e943ef87dadb7c75f77855c9aa5f2",
+        "first_english_clip": null
+      }
+    },
+    {
+      "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1380-1983-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 29,
+      "page_zero_based": 28,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        266,
+        540,
+        312
+      ],
+      "raw_text": "A person who celebrates or receives a sac-\nrament through simony is to be punished \nwith an interdict or suspension. \n",
+      "raw_text_sha256": "23f3929cdd825ab0fda20c7db2fccca2128440638cadfcff581ea19c9fb713a1",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "A person who celebrates or receives a sacrament through simony is to be punished with an interdict or suspension.",
+      "text_sha256": "1af48eb585cd22c2673c89c1c6c7bbf0cbdd7ea6bc798f15fb96f8de8cc2e6ef",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "4c2b405e56ad37eb30629fa4d387df6a941cb3dd55120016f92f62549c9842bb",
+        "retained_model_latin_clause_sha256": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
+        "latin_synopsis_sha256": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 24,
+        "latin_synopsis_clause_bbox": [
+          306,
+          247,
+          556,
+          277
+        ],
+        "qualification": "Historical synopsis Latin agrees exactly with normalized AAS c1380. Historical comparative English agrees on celebration/reception through simony and the interdict/suspension alternative. The edition evidence does not settle current applicability.",
+        "editorial_correction": null
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1380-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "9aea338d8d5e68b05eb088ee43fff7bd452d130fd1787486f951b982b7705fe2",
+        "first_english_clip": null
+      }
+    },
+    {
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1381p1-1983-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        186,
+        540,
+        217
+      ],
+      "raw_text": "Whoever usurps an ecclesiastical office is \nto be punished with a just penalty.\n",
+      "raw_text_sha256": "be9f2089597b268846519b64b4bf8351df7739f6e95ef30eb9f769912ba1ac57",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "Whoever usurps an ecclesiastical office is to be punished with a just penalty.",
+      "text_sha256": "f054ca7b61301657eb7272be01373474f2a2748ada9f33b581ff6fde5146d154",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "8fe6c28c4e37f984e6335eba5f09ad7fdc9ecf27db0a6d22678c8584a7716792",
+        "retained_model_latin_clause_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+        "latin_synopsis_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 22,
+        "latin_synopsis_clause_bbox": [
+          300,
+          440,
+          565,
+          472
+        ],
+        "qualification": "Read historical usurpat in LEV 1983 printed p239 and right-column DLT historical Latin p23. The AAS retypeset p239 visibly shows usurpât and its exact OCR/normalized spans remain locked. Historical English agrees as to an actual usurpation, ecclesiastical office and just-penalty obligation. This aligns only the historical witnesses and does not determine the applicable law.",
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+          "replacement_from": "usurpât",
+          "replacement_to": "usurpat",
+          "correction_method": "editorial_diacritic_normalization",
+          "raw_observed_reading": "usurpât",
+          "normalized_reading": "usurpat",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 239,
+              "leaf_number": 270,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+              "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                160,
+                1890,
+                1360,
+                1995
+              ]
+            },
+            "observed_corrected_reading": "usurpat"
+          },
+          "rendered_pdf_page_zero_based": 269,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+          ],
+          "qualification": "The pinned AAS OCR-retypeset p. 239 visibly renders usurpât. Separate LEV 1983 printed p. 239 and official Dicastery historical synopsis Latin p. 23 both read usurpat. Normalization is qualified and does not assert physical AAS print verification."
+        }
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1381p1-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "b8651327415ac55e13c4ee2469ae6c590e0dd46cf392ec88d29d0af3282dbb7b",
+        "first_english_clip": {
+          "clause_bbox": [
+            300,
+            186,
+            540,
+            217
+          ],
+          "raw_text": "§1.\nWhoever usurps an ecclesiastical office is \nto be punished with a just penalty.\n",
+          "raw_text_sha256": "11cbf348c8e25c5f721ac0535fc9958ab5b0470ef8872256a84537f3cbdd5a05"
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1381p2-1983-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        217,
+        540,
+        262
+      ],
+      "raw_text": "Illegitimate retention of a function after its \nprivation or cessation is equivalent to usur-\npation\n",
+      "raw_text_sha256": "71682ec6c81177651dead2c2115b8cf262b7de26eae0bbab954c031a6874a0ac",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "Illegitimate retention of a function after its privation or cessation is equivalent to usurpation",
+      "text_sha256": "21cde6b92c0898501657c37964770a7fb0fde03c9ca87e8a3fe7a9793113db77",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "29504449fb24358f8237a7add55101bb1b0ab6116fc078e40fb70a5edd48b246",
+        "retained_model_latin_clause_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+        "latin_synopsis_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 22,
+        "latin_synopsis_clause_bbox": [
+          300,
+          473,
+          565,
+          516
+        ],
+        "qualification": "The locked original OCR text and LEV p239 agree with the historical Latin Synopsis after printed line-end dehyphenation. AAS raw span extends into the p240 header; operative text is on p239. Exact English has no terminal punctuation and preserves the two earlier-loss alternatives, illegitimacy, and equivalence. Its wording alone does not determine when a loss takes effect.",
+        "editorial_correction": null
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1381p2-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "626bacd2f5a7e5a742969644508cfc6bcebe026c3748b3ef11d14e8a2561a7dc",
+        "first_english_clip": {
+          "clause_bbox": [
+            300,
+            217,
+            540,
+            262
+          ],
+          "raw_text": "§2.\nIllegitimate retention of a function after its \nprivation or cessation is equivalent to usur-\npation\n",
+          "raw_text_sha256": "5963898fc9d4e336eb1476b3138a041ac1c6f157f44ecff85e52111deb6793fe"
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1382-1983-historical-english-registration",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 30,
+      "page_zero_based": 29,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        535,
+        540,
+        607
+      ],
+      "raw_text": "A bishop who consecrates some one a \nbishop without a pontifical mandate and \nthe person who receives the consecration \nfrom him incur a latae sententiae excom-\nmunication reserved to the Apostolic See. \n",
+      "raw_text_sha256": "4b6851939263f6c2441730dad8105be95faab3e34ea82e22f0bcd0e46cd8b4de",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "A bishop who consecrates some one a bishop without a pontifical mandate and the person who receives the consecration from him incur a latae sententiae excommunication reserved to the Apostolic See.",
+      "text_sha256": "123e93e183c3f348a40b7ed892208a27faa62949e061e7e8e68e5ad8c51b8c7f",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "b2f61797d246c6204f1dd8fbf0612b18529d5a508d87fa1525510476604e7735",
+        "retained_model_latin_clause_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+        "latin_synopsis_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 25,
+        "latin_synopsis_clause_bbox": [
+          306,
+          311,
+          556,
+          382
+        ],
+        "qualification": "Exact DLT historical Latin matches locked AAS p240 after printed line-end dehyphenation. The DLT English column includes historical some one spelling as printed and agrees on the paired acts, actors, absent mandate, automatic excommunication, and Apostolic See reservation.",
+        "editorial_correction": null
+      },
+      "prior_worker_collation": {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1382-1983-synopsis-translation-proposal.json",
+        "git_blob_sha256": "aa13b5ce3d24defd05dc1d56e5bcb9af66e474a8f6d481c29b633c011f15a9c1",
+        "first_english_clip": null
+      }
+    }
+  ]
+}
