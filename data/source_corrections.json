@@ -3302,6 +3302,102 @@
         "path": "c889p1-aas-1983-p162.png",
         "sha256": "bf1428ccdb80e3c67ee95df1e7ab6dbf8c6311a9690bf26c7e3a38d1f45b07a8"
       }
+    },
+    {
+      "id": "WEB-234-P1",
+      "canon": "234",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "humanística et scientifica tradatur; immo ubi",
+      "editorial_reading": "humanistica et scientifica tradatur; immo, ubi",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF zero-based p68, printed p38",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR confirms unaccented humanistica and comma after immo; archival accent and missing comma preserved. No physical-print or individual law-in-force certification.",
+      "controlling_witness_latin_text": "Serventur, ubi exsistunt, atque foveantur seminaria minora aliave instituta id genus, in quibus nempe, vocationum fovendarum gratia, provideatur ut peculiaris formatio religiosa una cum institutione humanistica et scientifica tradatur; immo, ubi id expedire iudicaverit Episcopus dioecesanus, seminarii minoris similisve instituti erectioni prospiciat.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 68,
+        "page_text_sha256": "31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79",
+        "start": 952,
+        "end": 1304,
+        "clause_text_sha256": "be45b390eadc01b53438b94269eb6f9f6826eacc0bf59e24ce91c32c59282316",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "central_source_review": {
+        "reviewer": "coordinator",
+        "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+        "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+        "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+      }
+    },
+    {
+      "id": "WEB-234-P2",
+      "canon": "234",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "adiuncta suadeant",
+      "editorial_reading": "adiuncta aliud suadeant",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF zero-based p68, printed p38",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR confirms omitted aliud; the pinned Vatican English indicate otherwise corroborates. Raw HTML and stable identity retained; no physical print or applicability certification.",
+      "controlling_witness_latin_text": "Nisi certis in casibus adiuncta aliud suadeant, iuvenes quibus animus est ad sacerdotium ascendere, ea ornentur humanistica et scientifica formatione, qua iuvenes in sua quisque regione ad studia superiora peragenda praeparantur.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 68,
+        "page_text_sha256": "31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79",
+        "start": 1310,
+        "end": 1539,
+        "clause_text_sha256": "48ba368eb87ec7e5a0dbf1b498a02a4b050ce3e812c90844109a8b97a7ce023e",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "central_source_review": {
+        "reviewer": "coordinator",
+        "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+        "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+        "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+      }
+    },
+    {
+      "id": "WEB-242-P1",
+      "canon": "242",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda novis quoque adiunctis, approb ante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae.",
+      "editorial_reading": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda, novis quoque adiunctis, approbante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF zero-based p70, printed p40",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.wipo.int/wipolex/en/legislation/details/9033",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR confirms two punctuation changes, approbante and provinciae. Keep exact archive Latin independently; the archive English matches the later official 2022 replacement and is not historical corroboration. No physical print or applicability certification.",
+      "controlling_witness_latin_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda, novis quoque adiunctis, approbante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 70,
+        "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+        "start": 601,
+        "end": 1030,
+        "clause_text_sha256": "dd1d229b4a0b70078ede324f36e6276ea0638477cf0e9286393734a416aa19d8",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf"
+      },
+      "central_source_review": {
+        "reviewer": "coordinator",
+        "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+        "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+        "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+      }
     }
   ],
   "official_errata_witnesses": [
@@ -4144,6 +4240,117 @@
       "status": "official_erratum_exact_locked_ocr_original_and_appendix_collated",
       "current_law_certified": false,
       "review_limit": "Independent source review verified original and erratum coordinates and composition. Corrects only archive transcription punctuation/ending; does not certify physical printing, effective date, current law or qualified interpretation."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-222-P1",
+      "canon": 222,
+      "provision": "p1",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 65,
+        "page_text_sha256": "672d0f3376d0f2cf9af9eec090254e54d7089da772576a8b3d062c29c32a538e",
+        "start": 1723,
+        "end": 1937,
+        "clause_text_sha256": "7eb8431b4c7295a41a3c99082d6f2f35e75b29aa16c1594b172b8d0a203905ff",
+        "text": "Christifideles obligatione tenentur necessitatibus subveniendi Ecclesiae, ut eidem praesto sint quae ad cultum divinum, ad opera apostolica et caritatis atque ad honestam ministrorum sustentationem necessaria sunt."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 679,
+        "end": 696,
+        "clause_text_sha256": "9390c2665c09fcd6e346ef556afe5e5ccbf37717b25b7c097668291e875061a4",
+        "text": "opera apostolatus"
+      },
+      "original_reading": "opera apostolica",
+      "corrected_reading": "opera apostolatus",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Visual original and appendix row c222 confirmed. Vatican HTML already corrected. Raw appendix column association confirmed visually; sorted normalized appendix row [605,631) explicitly associates c222 with opera apostolatus. Physical print, effect date applicability and interpretation pending.",
+      "central_source_review": {
+        "reviewer": "coordinator",
+        "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+        "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+        "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+      }
+    },
+    {
+      "id": "AAS-1983-ERRATUM-236-MAINI2",
+      "canon": 236,
+      "provision": "maini2",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 69,
+        "page_text_sha256": "bc1e81b5e6b14d9357c55d52a5c8e8ca14f3ce874bc4430d960e05e9440e360b",
+        "start": 340,
+        "end": 472,
+        "clause_text_sha256": "b1aab2a9f0abc24bbaacf298fc43bed889317b8465dca90a06da7677de599fed",
+        "text": "maturioris aetatis viri, sive coelibes sive coniugati, ratione ad tres annos protracta et ab eadem Episcoporum conferentia definita."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 698,
+        "end": 706,
+        "clause_text_sha256": "1f9e7369c8480ecc127dd100872aadc7d7737bb44bc78844c902997d95a1f229",
+        "text": "caelibes"
+      },
+      "original_reading": "coelibes",
+      "corrected_reading": "caelibes",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Visually confirmed c236 n2 and caelibes on the same official AAS OCR retypeset appendix row. Orthographic correction only; Vatican Latin archive is already aligned. No amended semantic scope, physical print or independent current applicability certification.",
+      "central_source_review": {
+        "reviewer": "coordinator",
+        "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+        "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+        "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+      }
+    },
+    {
+      "id": "AAS-1983-ERRATUM-241-P2",
+      "canon": 241,
+      "provision": "p2",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 70,
+        "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+        "start": 208,
+        "end": 378,
+        "clause_text_sha256": "05a2efa4bad3a7403c3622b8d5f9407a2310f0d71ec2936459c75f9aec2097d4",
+        "text": "Antequam recipiantur, documenta exhibere debent de susceptis baptismo et confirmatione aliaque quae, secundum praescripta institutionis sacerdotalis Rationis requiruntur."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 708,
+        "end": 721,
+        "clause_text_sha256": "dbc262d30c67ae689f54e6a1ca8f03df6c1b229bf0074e34d02d47dd1cb98731",
+        "text": "quae secundum"
+      },
+      "original_reading": "quae, secundum",
+      "corrected_reading": "quae secundum",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_text_collated",
+      "current_law_certified": false,
+      "review_limit": "Rendered original p40 and appendix row independently checked; archival Latin incorporates punctuation correction. No material semantic effect or current applicability determination.",
+      "central_source_review": {
+        "reviewer": "coordinator",
+        "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+        "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+        "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+      }
     }
   ]
 }
