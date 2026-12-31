@@ -1,0 +1,9 @@
+'CanonLaw.Stage4.SacramentalFoundations.SacredOrderDegreeByCanon845' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.SacramentalCharacterKindByCanon845' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.CharacterBearingSacramentByCanon845' does not depend on any axioms
+'CanonLaw.Stage4.SacramentalFoundations.CharacterBearingSacramentByCanon845.characterKind' depends on axioms: [propext]
+'CanonLaw.Stage4.SacramentalFoundations.CharacterBearingSacramentByCanon845.baptismConfirmationOrOrders' depends on axioms: [propext]
+'CanonLaw.Stage4.SacramentalFoundations.CharacterBearingSacramentByCanon845.sacramentalCharacterImprinted' depends on axioms: [propext]
+'CanonLaw.Stage4.SacramentalFoundations.NonRepeatableSacramentByCanon845p1' depends on axioms: [propext]
+'CanonLaw.Stage4.SacramentalFoundations.canon845p1_character_bearing_sacrament_is_not_repeated' depends on axioms: [propext]
+'CanonLaw.Stage4.BookIVSubstantive.canon845p1_repetition_blocks_nonrepeatable_character_route' depends on axioms: [propext]

@@ -1,0 +1,14 @@
+{
+  "attempt": 1,
+  "status": "failed_and_stopped_for_corrective_regeneration",
+  "command": "lake build (default parallelism)",
+  "log": "review/audit/comprehensive-semantic/integration/worker-2-batch-009/lake-build-attempt-001.log",
+  "log_sha256": "30c816345ca97e63ca44f9b8f91670c677b2d9459cfb5d1f6e1dde78299b6873",
+  "built_targets_before_stop": 758,
+  "error_markers": 42,
+  "failure_classes": [
+    "generated CanonLaw.BookI.Generated/BookII.Generated and other derived modules were absent in the fresh worktree before prerequisite generators ran",
+    "multiple Lean jobs reported memory allocation failure under default parallelism"
+  ],
+  "claim": "No central build pass is claimed. The next attempt will regenerate derived Stage4 inputs first and use reduced parallelism."
+}

@@ -12,10 +12,10 @@
     "complete_clause_witnesses": 741,
     "partial_clause_witnesses": 0,
     "source_linked_clause_models": 729,
-    "substantive_mapped_theorems": 755,
+    "substantive_mapped_theorems": 768,
     "coverage_rate": 1.0,
-    "stage4_theorem_declarations": 1269,
-    "distinct_mapped_theorems": 1235
+    "stage4_theorem_declarations": 1350,
+    "distinct_mapped_theorems": 1306
   },
   "source_certification": {
     "pinned_hashes_and_spans_verified": true,
@@ -786,7 +786,8 @@
       "lean_declarations": [
         "LiturgicalModerationByCanon838p1",
         "canon838p1_missing_liturgical_authority_blocks_moderation",
-        "canon838p1_missing_liturgical_authority_blocks_moderation"
+        "canon838p1_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_archive_allocates_liturgical_moderation_authority"
       ],
       "declaration_locations": [
         {
@@ -798,11 +799,17 @@
           "name": "canon838p1_missing_liturgical_authority_blocks_moderation",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon838p1_archive_allocates_liturgical_moderation_authority",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon838p1_missing_liturgical_authority_blocks_moderation",
-        "canon838p1_missing_liturgical_authority_blocks_moderation"
+        "canon838p1_missing_liturgical_authority_blocks_moderation",
+        "canon838p1_archive_allocates_liturgical_moderation_authority"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
@@ -860,6 +867,7 @@
       "lean_declarations": [
         "UniversalLiturgicalAuthorityByCanon838p2",
         "canon838p2_missing_universal_see_authority_blocks_rule",
+        "canon838p2_archive_see_competence_for_lawfully_approved_adaptation",
         "canon838p2_missing_universal_see_authority_blocks_rule"
       ],
       "declaration_locations": [
@@ -872,10 +880,16 @@
           "name": "canon838p2_missing_universal_see_authority_blocks_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon838p2_archive_see_competence_for_lawfully_approved_adaptation",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon838p2_missing_universal_see_authority_blocks_rule",
+        "canon838p2_archive_see_competence_for_lawfully_approved_adaptation",
         "canon838p2_missing_universal_see_authority_blocks_rule"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -934,6 +948,7 @@
       "lean_declarations": [
         "ConferenceLiturgicalAuthorityByCanon838p3",
         "canon838p3_missing_confirmation_blocks_regional_publication",
+        "canon838p3_archive_conference_publication_needs_prior_confirmation",
         "canon838p3_missing_confirmation_blocks_regional_publication"
       ],
       "declaration_locations": [
@@ -946,10 +961,16 @@
           "name": "canon838p3_missing_confirmation_blocks_regional_publication",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon838p3_archive_conference_publication_needs_prior_confirmation",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon838p3_missing_confirmation_blocks_regional_publication",
+        "canon838p3_archive_conference_publication_needs_prior_confirmation",
         "canon838p3_missing_confirmation_blocks_regional_publication"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -1008,7 +1029,8 @@
       "lean_declarations": [
         "DiocesanLiturgicalAuthorityByCanon838p4",
         "canon838p4_missing_diocesan_norms_blocks_local_rule",
-        "canon838p4_missing_diocesan_norms_blocks_local_rule"
+        "canon838p4_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_archive_bishop_issues_binding_norms_within_competence"
       ],
       "declaration_locations": [
         {
@@ -1020,11 +1042,17 @@
           "name": "canon838p4_missing_diocesan_norms_blocks_local_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon838p4_archive_bishop_issues_binding_norms_within_competence",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon838p4_missing_diocesan_norms_blocks_local_rule",
-        "canon838p4_missing_diocesan_norms_blocks_local_rule"
+        "canon838p4_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_archive_bishop_issues_binding_norms_within_competence"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
@@ -1495,12 +1523,18 @@
       ],
       "lean_declarations": [
         "FullInitiation",
+        "InitiationSacramentsByCanon842p2",
         "canon842p2_full_initiation_names_baptism_confirmation_and_eucharist",
         "canon842p2_missing_baptism_blocks_full_initiation"
       ],
       "declaration_locations": [
         {
           "name": "FullInitiation",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "InitiationSacramentsByCanon842p2",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
           "kind": "def"
         },
@@ -1729,12 +1763,67 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/SacramentalFoundations.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/SacramentalFoundations.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "CatholicOnlySacramentalLiceityByCanon844p1",
+        "Canon844p2Exception",
+        "Canon844p3Exception",
+        "Canon844p4Exception",
+        "PreservedBaptismMinisterRouteByCanon844p1",
+        "PreservedBaptismRecipientRouteByCanon844p1",
+        "PreservedMixedMarriageRouteByCanon844p1",
+        "canon844p1_catholic_administration_preserves_statutory_exceptions",
+        "canon844p1_catholic_reception_preserves_statutory_exceptions",
         "canon844p1_non_catholic_route_is_not_licit_under_default_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "CatholicOnlySacramentalLiceityByCanon844p1",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "Canon844p2Exception",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "Canon844p3Exception",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "Canon844p4Exception",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "PreservedBaptismMinisterRouteByCanon844p1",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "PreservedBaptismRecipientRouteByCanon844p1",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "PreservedMixedMarriageRouteByCanon844p1",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon844p1_catholic_administration_preserves_statutory_exceptions",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon844p1_catholic_reception_preserves_statutory_exceptions",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon844p1_non_catholic_route_is_not_licit_under_default_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -1742,6 +1831,8 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon844p1_catholic_administration_preserves_statutory_exceptions",
+        "canon844p1_catholic_reception_preserves_statutory_exceptions",
         "canon844p1_non_catholic_route_is_not_licit_under_default_rule"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -1793,12 +1884,31 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/SacramentalFoundations.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/SacramentalFoundations.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "Canon844p2Exception",
+        "NonCatholicMinisterReceptionByCanon844p2",
+        "canon844p2_qualified_catholic_reception_is_permitted",
         "canon844p2_non_catholic_reception_requires_necessity_and_valid_sacrament"
       ],
       "declaration_locations": [
+        {
+          "name": "Canon844p2Exception",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "NonCatholicMinisterReceptionByCanon844p2",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon844p2_qualified_catholic_reception_is_permitted",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon844p2_non_catholic_reception_requires_necessity_and_valid_sacrament",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -1806,6 +1916,7 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon844p2_qualified_catholic_reception_is_permitted",
         "canon844p2_non_catholic_reception_requires_necessity_and_valid_sacrament"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -1857,20 +1968,47 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/SacramentalFoundations.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/SacramentalFoundations.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
-        "canon844p3_eastern_nonfull_communion_route_requires_own_request_and_disposition"
+        "Canon844p3Exception",
+        "EasternChurchCatholicMinisterByCanon844p3",
+        "canon844p3_named_church_member_has_scoped_administration_permission",
+        "canon844p3_eastern_nonfull_communion_route_requires_own_request_and_disposition",
+        "canon844p3_qualified_case_without_permission_fails"
       ],
       "declaration_locations": [
         {
+          "name": "Canon844p3Exception",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "EasternChurchCatholicMinisterByCanon844p3",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon844p3_named_church_member_has_scoped_administration_permission",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon844p3_eastern_nonfull_communion_route_requires_own_request_and_disposition",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon844p3_qualified_case_without_permission_fails",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon844p3_eastern_nonfull_communion_route_requires_own_request_and_disposition"
+        "canon844p3_named_church_member_has_scoped_administration_permission",
+        "canon844p3_eastern_nonfull_communion_route_requires_own_request_and_disposition",
+        "canon844p3_qualified_case_without_permission_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
@@ -1921,25 +2059,65 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/SacramentalFoundations.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/SacramentalFoundations.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
-        "canon844p4_other_christian_route_requires_necessity_faith_and_disposition"
+        "Canon844p4Exception",
+        "OtherChristianDangerReceptionByCanon844p4",
+        "canon844p4_qualified_recipient_has_scoped_administration_permission",
+        "canon844p4_other_christian_route_requires_necessity_faith_and_disposition",
+        "canon844p4_qualified_case_without_permission_fails"
       ],
       "declaration_locations": [
         {
+          "name": "Canon844p4Exception",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "OtherChristianDangerReceptionByCanon844p4",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon844p4_qualified_recipient_has_scoped_administration_permission",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon844p4_other_christian_route_requires_necessity_faith_and_disposition",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon844p4_qualified_case_without_permission_fails",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon844p4_other_christian_route_requires_necessity_faith_and_disposition"
+        "canon844p4_qualified_recipient_has_scoped_administration_permission",
+        "canon844p4_other_christian_route_requires_necessity_faith_and_disposition",
+        "canon844p4_qualified_case_without_permission_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
         "canon844p4_other_christian_route_requires_necessity_faith_and_disposition"
       ],
+      "source_correction_id": "WEB-844-P4",
+      "controlling_latin_text": "Si adsit periculum mortis aut, iudicio Episcopi dioecesani aut Episcoporum conferentiae, alia urgeat gravis necessitas, ministri catholici licite eadem sacramenta administrant ceteris quoque christianis plenam communionem cum Ecclesia catholica non habentibus, qui ad suae communitatis ministrum accedere nequeant atque sponte id petant, dummodo quoad eadem sacramenta fidem catholicam manifestent et rite sint dispositi.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 184,
+        "page_text_sha256": "ab43e9ac91394086f952cf470a61612001e073d60bd1a618e4232974b1c82a43",
+        "start": 1986,
+        "end": 2407,
+        "clause_text_sha256": "9d5d61ec460660cb159a7570248dfd773463dc43ea54601f12e0de6cfdad6c21"
+      },
+      "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
       "blocker": null,
       "source_anomaly": null,
       "agent_visual_collation": null
@@ -1985,12 +2163,31 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/SacramentalFoundations.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/SacramentalFoundations.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "GeneralSacramentalNormByCanon844p5",
+        "NonCatholicConsultationByCanon844p5",
+        "canon844p5_actual_general_norm_requires_each_interested_authority_consulted_prior",
         "canon844p5_general_norms_without_non_catholic_consultation_fail"
       ],
       "declaration_locations": [
+        {
+          "name": "GeneralSacramentalNormByCanon844p5",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "NonCatholicConsultationByCanon844p5",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon844p5_actual_general_norm_requires_each_interested_authority_consulted_prior",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon844p5_general_norms_without_non_catholic_consultation_fail",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -1998,12 +2195,46 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon844p5_actual_general_norm_requires_each_interested_authority_consulted_prior",
         "canon844p5_general_norms_without_non_catholic_consultation_fail"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
         "canon844p5_general_norms_without_non_catholic_consultation_fail"
       ],
+      "source_correction_id": "WEB-844-P5",
+      "controlling_latin_text": "Pro casibus de quibus in §§2, 3 et 4, Episcopus dioecesanus aut Episcoporum conferentia generales normas ne ferant, nisi post consultationem cum auctoritate competenti saltem locali Ecclesiae vel communitatis non catholicae, cuius interest.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text_joined",
+        "join_rule": "join_ordered_adjacent_page_slices_with_single_space",
+        "clause_text_sha256": "86d55efa06bcb087ebb0a71547c280d40dd4c7ccdc4d198e88aee63dda93d930",
+        "slices": [
+          {
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 184,
+            "printed_page": 154,
+            "page_text_sha256": "ab43e9ac91394086f952cf470a61612001e073d60bd1a618e4232974b1c82a43",
+            "start": 2413,
+            "end": 2538,
+            "clause_text_sha256": "6aa24805d80ef2dcaab4d5dfa22e0a83928a9fc276077b181740f3f59c78c57c",
+            "text": "Pro casibus de quibus in §§2, 3 et 4, Episcopus dioecesanus aut Episcoporum conferentia generales normas ne ferant, nisi post"
+          },
+          {
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 185,
+            "printed_page": 155,
+            "page_text_sha256": "dd4101f2699245a8aa051605c27151fd53b75a04fee814d9d9371aee5fcb3b09",
+            "excluded_page_header": "PAUS I - De sacramentis ",
+            "start": 24,
+            "end": 138,
+            "clause_text_sha256": "9463f27325f95a0856a64d7ed557406bede63b959d7310b8937c51d58fd74d94",
+            "text": "consultationem cum auctoritate competenti saltem locali Ecclesiae vel communitatis non catholicae, cuius interest."
+          }
+        ]
+      },
+      "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
       "blocker": null,
       "source_anomaly": null,
       "agent_visual_collation": null
@@ -2053,11 +2284,29 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "SacredOrderDegreeByCanon845",
+        "SacramentalCharacterKindByCanon845",
+        "CharacterBearingSacramentByCanon845",
         "NonRepeatableSacramentByCanon845p1",
         "canon845p1_character_bearing_sacrament_is_not_repeated",
         "canon845p1_repetition_blocks_nonrepeatable_character_route"
       ],
       "declaration_locations": [
+        {
+          "name": "SacredOrderDegreeByCanon845",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "SacramentalCharacterKindByCanon845",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "CharacterBearingSacramentByCanon845",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "structure"
+        },
         {
           "name": "NonRepeatableSacramentByCanon845p1",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
@@ -2131,11 +2380,19 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "CharacterBearingSacramentByCanon845",
         "ConditionalConferralByCanon845p2",
         "canon845p2_prudent_residual_doubt_uses_conditional_conferral",
-        "canon845p2_unconditional_conferral_blocks_doubt_route"
+        "canon845p2_actual_attempt_with_prudent_residual_doubt_is_conditional",
+        "canon845p2_unconditional_conferral_blocks_doubt_route",
+        "canon845p2_missing_conditional_conferral_duty_blocks_doubt_route"
       ],
       "declaration_locations": [
+        {
+          "name": "CharacterBearingSacramentByCanon845",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "structure"
+        },
         {
           "name": "ConditionalConferralByCanon845p2",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
@@ -2147,14 +2404,26 @@
           "kind": "theorem"
         },
         {
+          "name": "canon845p2_actual_attempt_with_prudent_residual_doubt_is_conditional",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon845p2_unconditional_conferral_blocks_doubt_route",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon845p2_missing_conditional_conferral_duty_blocks_doubt_route",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon845p2_prudent_residual_doubt_uses_conditional_conferral",
-        "canon845p2_unconditional_conferral_blocks_doubt_route"
+        "canon845p2_actual_attempt_with_prudent_residual_doubt_is_conditional",
+        "canon845p2_unconditional_conferral_blocks_doubt_route",
+        "canon845p2_missing_conditional_conferral_duty_blocks_doubt_route"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
@@ -2209,11 +2478,18 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "ApprovedRitualByCanon846",
         "ApprovedBooksAndNoPrivateAlterationByCanon846p1",
         "canon846p1_minister_may_not_add_omit_or_change_approved_rite",
+        "canon846p1_each_governing_book_is_approved_and_observed_faithfully",
         "canon846p1_private_addition_blocks_approved_rite"
       ],
       "declaration_locations": [
+        {
+          "name": "ApprovedRitualByCanon846",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "structure"
+        },
         {
           "name": "ApprovedBooksAndNoPrivateAlterationByCanon846p1",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
@@ -2225,6 +2501,11 @@
           "kind": "theorem"
         },
         {
+          "name": "canon846p1_each_governing_book_is_approved_and_observed_faithfully",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon846p1_private_addition_blocks_approved_rite",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
@@ -2232,6 +2513,7 @@
       ],
       "proved_theorem_declarations": [
         "canon846p1_minister_may_not_add_omit_or_change_approved_rite",
+        "canon846p1_each_governing_book_is_approved_and_observed_faithfully",
         "canon846p1_private_addition_blocks_approved_rite"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -2287,11 +2569,17 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "ApprovedRitualByCanon846",
         "MinisterUsesProperRiteByCanon846p2",
         "canon846p2_minister_observes_own_rite",
         "canon846p2_wrong_rite_blocks_proper_rite_route"
       ],
       "declaration_locations": [
+        {
+          "name": "ApprovedRitualByCanon846",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "structure"
+        },
         {
           "name": "MinisterUsesProperRiteByCanon846p2",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
@@ -2364,11 +2652,18 @@
         "CanonLaw/Stage4/SacramentalFoundations.lean"
       ],
       "lean_declarations": [
+        "SacredOilUseByCanon847",
         "SacredOilUseByCanon847p1",
         "canon847p1_old_oil_is_confined_to_necessity_exception",
-        "canon847p1_non_old_oil_must_be_recent"
+        "canon847p1_non_old_oil_must_be_recent",
+        "canon847p1_used_oil_must_be_plant_oil_with_specific_blessing_authority"
       ],
       "declaration_locations": [
+        {
+          "name": "SacredOilUseByCanon847",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "structure"
+        },
         {
           "name": "SacredOilUseByCanon847p1",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
@@ -2383,11 +2678,17 @@
           "name": "canon847p1_non_old_oil_must_be_recent",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon847p1_used_oil_must_be_plant_oil_with_specific_blessing_authority",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon847p1_old_oil_is_confined_to_necessity_exception",
-        "canon847p1_non_old_oil_must_be_recent"
+        "canon847p1_non_old_oil_must_be_recent",
+        "canon847p1_used_oil_must_be_plant_oil_with_specific_blessing_authority"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
@@ -2443,11 +2744,18 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "SacredOilCustodyCaseByCanon847p2",
         "SacredOilCustodyByCanon847p2",
         "canon847p2_pastor_obtains_and_carefully_preserves_sacred_oils",
+        "canon847p2_needed_oil_procurement_duty_exists_without_actual_acquisition",
         "canon847p2_missing_oil_custody_blocks_custody_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "SacredOilCustodyCaseByCanon847p2",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "structure"
+        },
         {
           "name": "SacredOilCustodyByCanon847p2",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
@@ -2459,6 +2767,11 @@
           "kind": "theorem"
         },
         {
+          "name": "canon847p2_needed_oil_procurement_duty_exists_without_actual_acquisition",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon847p2_missing_oil_custody_blocks_custody_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
@@ -2466,6 +2779,7 @@
       ],
       "proved_theorem_declarations": [
         "canon847p2_pastor_obtains_and_carefully_preserves_sacred_oils",
+        "canon847p2_needed_oil_procurement_duty_exists_without_actual_acquisition",
         "canon847p2_missing_oil_custody_blocks_custody_rule"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -2520,10 +2834,18 @@
         "CanonLaw/Stage4/SacramentalFoundations.lean"
       ],
       "lean_declarations": [
+        "SacramentalOfferingByCanon848",
         "SacramentalOfferingRule",
-        "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid"
+        "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid",
+        "canon848_actual_offering_requests_must_be_defined_by_competent_authority",
+        "canon848_unauthorized_request_blocks_offering_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "SacramentalOfferingByCanon848",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "structure"
+        },
         {
           "name": "SacramentalOfferingRule",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
@@ -2533,10 +2855,22 @@
           "name": "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon848_actual_offering_requests_must_be_defined_by_competent_authority",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon848_unauthorized_request_blocks_offering_rule",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid"
+        "canon848_poverty_cannot_be_a_ground_to_deny_sacramental_aid",
+        "canon848_actual_offering_requests_must_be_defined_by_competent_authority",
+        "canon848_unauthorized_request_blocks_offering_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
@@ -2591,15 +2925,32 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismConferralByCanon849",
         "BaptismNatureByCanon849",
-        "canon849_missing_true_water_or_verbal_form_blocks_baptism_model",
+        "canon849_recognized_valid_conferral_requires_washing_true_water_and_due_words",
+        "canon849_baptism_has_stated_doctrinal_effects",
         "canon849_missing_true_water_or_verbal_form_blocks_baptism_model"
       ],
       "declaration_locations": [
         {
+          "name": "BaptismConferralByCanon849",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
           "name": "BaptismNatureByCanon849",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
+        },
+        {
+          "name": "canon849_recognized_valid_conferral_requires_washing_true_water_and_due_words",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon849_baptism_has_stated_doctrinal_effects",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         },
         {
           "name": "canon849_missing_true_water_or_verbal_form_blocks_baptism_model",
@@ -2608,12 +2959,12 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon849_missing_true_water_or_verbal_form_blocks_baptism_model",
+        "canon849_recognized_valid_conferral_requires_washing_true_water_and_due_words",
+        "canon849_baptism_has_stated_doctrinal_effects",
         "canon849_missing_true_water_or_verbal_form_blocks_baptism_model"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon849_missing_true_water_or_verbal_form_blocks_baptism_model",
         "canon849_missing_true_water_or_verbal_form_blocks_baptism_model"
       ],
       "blocker": null,
@@ -2665,11 +3016,18 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismalOrderCaseByCanon850",
         "BaptismalOrderByCanon850",
         "canon850_approved_order_is_default_and_necessity_retains_essentials",
+        "canon850_urgent_case_missing_essential_requirement_blocks_route",
         "canon850_missing_approved_order_blocks_default_route"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismalOrderCaseByCanon850",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
         {
           "name": "BaptismalOrderByCanon850",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -2681,6 +3039,11 @@
           "kind": "theorem"
         },
         {
+          "name": "canon850_urgent_case_missing_essential_requirement_blocks_route",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon850_missing_approved_order_blocks_default_route",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
@@ -2688,6 +3051,7 @@
       ],
       "proved_theorem_declarations": [
         "canon850_approved_order_is_default_and_necessity_retains_essentials",
+        "canon850_urgent_case_missing_essential_requirement_blocks_route",
         "canon850_missing_approved_order_blocks_default_route"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -2743,34 +3107,40 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismPreparationCaseByCanon851",
         "BaptismPreparationByCanon851",
-        "canon851_baptism_is_prepared_through_catechumenate_and_instruction",
-        "canon851_missing_catechumenate_blocks_preparation"
+        "canon851_due_preparation_owed_for_planned_or_attempted_baptism",
+        "canon851_actual_celebration_missing_due_preparation_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismPreparationCaseByCanon851",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
         {
           "name": "BaptismPreparationByCanon851",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
         },
         {
-          "name": "canon851_baptism_is_prepared_through_catechumenate_and_instruction",
+          "name": "canon851_due_preparation_owed_for_planned_or_attempted_baptism",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "theorem"
         },
         {
-          "name": "canon851_missing_catechumenate_blocks_preparation",
+          "name": "canon851_actual_celebration_missing_due_preparation_fails",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon851_baptism_is_prepared_through_catechumenate_and_instruction",
-        "canon851_missing_catechumenate_blocks_preparation"
+        "canon851_due_preparation_owed_for_planned_or_attempted_baptism",
+        "canon851_actual_celebration_missing_due_preparation_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon851_missing_catechumenate_blocks_preparation"
+        "canon851_actual_celebration_missing_due_preparation_fails"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -2821,11 +3191,18 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "AdultCatechumenateCaseByCanon851maini1",
         "AdultCatechumenateByCanon851maini1",
         "canon851maini1_adult_is_admitted_to_catechumenate_and_led_through_initiation",
+        "canon851maini1_actual_progression_observes_the_relevant_conference_order_and_norms",
         "canon851maini1_missing_initiation_stage_blocks_adult_route"
       ],
       "declaration_locations": [
+        {
+          "name": "AdultCatechumenateCaseByCanon851maini1",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
         {
           "name": "AdultCatechumenateByCanon851maini1",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -2837,6 +3214,11 @@
           "kind": "theorem"
         },
         {
+          "name": "canon851maini1_actual_progression_observes_the_relevant_conference_order_and_norms",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon851maini1_missing_initiation_stage_blocks_adult_route",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
@@ -2844,6 +3226,7 @@
       ],
       "proved_theorem_declarations": [
         "canon851maini1_adult_is_admitted_to_catechumenate_and_led_through_initiation",
+        "canon851maini1_actual_progression_observes_the_relevant_conference_order_and_norms",
         "canon851maini1_missing_initiation_stage_blocks_adult_route"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -2899,11 +3282,19 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "InfantPreparationCaseByCanon851maini2",
         "InfantPreparationByCanon851maini2",
         "canon851maini2_parents_and_sponsors_receive_preparation",
+        "canon851maini2_pastor_ensures_parent_advice_and_common_prayer_personally_or_through_others",
+        "canon851maini2_possible_family_visit_is_owed",
         "canon851maini2_missing_parent_instruction_blocks_infant_route"
       ],
       "declaration_locations": [
+        {
+          "name": "InfantPreparationCaseByCanon851maini2",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
         {
           "name": "InfantPreparationByCanon851maini2",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -2915,6 +3306,16 @@
           "kind": "theorem"
         },
         {
+          "name": "canon851maini2_pastor_ensures_parent_advice_and_common_prayer_personally_or_through_others",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon851maini2_possible_family_visit_is_owed",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon851maini2_missing_parent_instruction_blocks_infant_route",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
@@ -2922,6 +3323,8 @@
       ],
       "proved_theorem_declarations": [
         "canon851maini2_parents_and_sponsors_receive_preparation",
+        "canon851maini2_pastor_ensures_parent_advice_and_common_prayer_personally_or_through_others",
+        "canon851maini2_possible_family_visit_is_owed",
         "canon851maini2_missing_parent_instruction_blocks_infant_route"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -2977,15 +3380,27 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismalDiscipline.adultRecipient",
         "AdultNormsByCanon852p1",
+        "canon852p1_adult_route_needs_completed_seven_and_attained_reason",
         "canon852p1_adult_baptism_norms_apply_after_infancy_and_rational_use",
         "canon852p1_missing_adult_norms_blocks_adult_route"
       ],
       "declaration_locations": [
         {
+          "name": "BaptismalDiscipline.adultRecipient",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
           "name": "AdultNormsByCanon852p1",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
+        },
+        {
+          "name": "canon852p1_adult_route_needs_completed_seven_and_attained_reason",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         },
         {
           "name": "canon852p1_adult_baptism_norms_apply_after_infancy_and_rational_use",
@@ -2999,6 +3414,7 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon852p1_adult_route_needs_completed_seven_and_attained_reason",
         "canon852p1_adult_baptism_norms_apply_after_infancy_and_rational_use",
         "canon852p1_missing_adult_norms_blocks_adult_route"
       ],
@@ -3133,15 +3549,33 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismalWaterCaseByCanon853",
+        "BaptismalWaterCaseByCanon853.coherentActualWater",
         "BaptismalWaterByCanon853",
+        "canon853_water_to_be_used_owes_blessing_according_to_liturgical_books",
         "canon853_water_is_blessed_outside_necessity",
-        "canon853_unblessed_water_blocks_nonurgent_baptism"
+        "canon853_unblessed_or_improperly_blessed_water_violates_nonnecessity_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismalWaterCaseByCanon853",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "BaptismalWaterCaseByCanon853.coherentActualWater",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "BaptismalWaterByCanon853",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
+        },
+        {
+          "name": "canon853_water_to_be_used_owes_blessing_according_to_liturgical_books",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         },
         {
           "name": "canon853_water_is_blessed_outside_necessity",
@@ -3149,18 +3583,19 @@
           "kind": "theorem"
         },
         {
-          "name": "canon853_unblessed_water_blocks_nonurgent_baptism",
+          "name": "canon853_unblessed_or_improperly_blessed_water_violates_nonnecessity_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
+        "canon853_water_to_be_used_owes_blessing_according_to_liturgical_books",
         "canon853_water_is_blessed_outside_necessity",
-        "canon853_unblessed_water_blocks_nonurgent_baptism"
+        "canon853_unblessed_or_improperly_blessed_water_violates_nonnecessity_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon853_unblessed_water_blocks_nonurgent_baptism"
+        "canon853_unblessed_or_improperly_blessed_water_violates_nonnecessity_rule"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3211,11 +3646,25 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismModeCaseByCanon854",
+        "BaptismModeCaseByCanon854.actualBaptismModeRelevant",
         "BaptismalModeByCanon854",
         "canon854_immersion_or_infusion_observes_conference_prescripts",
-        "canon854_missing_baptismal_mode_blocks_mode_rule"
+        "canon854_intended_baptism_owes_mode_and_conference_prescripts",
+        "canon854_missing_baptismal_mode_blocks_mode_rule",
+        "canon854_missing_applicable_conference_prescript_blocks_mode_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismModeCaseByCanon854",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "BaptismModeCaseByCanon854.actualBaptismModeRelevant",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "BaptismalModeByCanon854",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -3227,18 +3676,31 @@
           "kind": "theorem"
         },
         {
+          "name": "canon854_intended_baptism_owes_mode_and_conference_prescripts",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon854_missing_baptismal_mode_blocks_mode_rule",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon854_missing_applicable_conference_prescript_blocks_mode_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon854_immersion_or_infusion_observes_conference_prescripts",
-        "canon854_missing_baptismal_mode_blocks_mode_rule"
+        "canon854_intended_baptism_owes_mode_and_conference_prescripts",
+        "canon854_missing_baptismal_mode_blocks_mode_rule",
+        "canon854_missing_applicable_conference_prescript_blocks_mode_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon854_missing_baptismal_mode_blocks_mode_rule"
+        "canon854_missing_baptismal_mode_blocks_mode_rule",
+        "canon854_missing_applicable_conference_prescript_blocks_mode_rule"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3289,15 +3751,40 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismalNameCaseByCanon855",
+        "BaptismalNameCaseByCanon855.responsibleForName",
         "BaptismalNameByCanon855",
+        "BaptismalNameOutcomeByCanon855",
+        "canon855_responsible_persons_owe_care_for_baptismal_name",
         "canon855_baptismal_name_is_not_alien_to_christian_sense",
-        "canon855_missing_christian_name_blocks_name_rule"
+        "canon855_missing_responsible_person_care_violates_name_care_rule",
+        "canon855_alien_actual_name_fails_stated_objective"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismalNameCaseByCanon855",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "BaptismalNameCaseByCanon855.responsibleForName",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "BaptismalNameByCanon855",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
+        },
+        {
+          "name": "BaptismalNameOutcomeByCanon855",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon855_responsible_persons_owe_care_for_baptismal_name",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         },
         {
           "name": "canon855_baptismal_name_is_not_alien_to_christian_sense",
@@ -3305,18 +3792,26 @@
           "kind": "theorem"
         },
         {
-          "name": "canon855_missing_christian_name_blocks_name_rule",
+          "name": "canon855_missing_responsible_person_care_violates_name_care_rule",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon855_alien_actual_name_fails_stated_objective",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
+        "canon855_responsible_persons_owe_care_for_baptismal_name",
         "canon855_baptismal_name_is_not_alien_to_christian_sense",
-        "canon855_missing_christian_name_blocks_name_rule"
+        "canon855_missing_responsible_person_care_violates_name_care_rule",
+        "canon855_alien_actual_name_fails_stated_objective"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon855_missing_christian_name_blocks_name_rule"
+        "canon855_missing_responsible_person_care_violates_name_care_rule",
+        "canon855_alien_actual_name_fails_stated_objective"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3367,15 +3862,28 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismalDayCaseByCanon856",
         "BaptismalDayByCanon856",
+        "canon856_any_day_permitted_as_far_as_day_criterion",
         "canon856_sunday_or_easter_vigil_is_recommended_ordinary_timing",
-        "canon856_missing_ordinary_day_blocks_day_rule"
+        "canon856_day_restriction_contradicts_day_permission",
+        "canon856_missing_recommendation_fails_source_model"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismalDayCaseByCanon856",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
         {
           "name": "BaptismalDayByCanon856",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
+        },
+        {
+          "name": "canon856_any_day_permitted_as_far_as_day_criterion",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         },
         {
           "name": "canon856_sunday_or_easter_vigil_is_recommended_ordinary_timing",
@@ -3383,18 +3891,26 @@
           "kind": "theorem"
         },
         {
-          "name": "canon856_missing_ordinary_day_blocks_day_rule",
+          "name": "canon856_day_restriction_contradicts_day_permission",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon856_missing_recommendation_fails_source_model",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
+        "canon856_any_day_permitted_as_far_as_day_criterion",
         "canon856_sunday_or_easter_vigil_is_recommended_ordinary_timing",
-        "canon856_missing_ordinary_day_blocks_day_rule"
+        "canon856_day_restriction_contradicts_day_permission",
+        "canon856_missing_recommendation_fails_source_model"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon856_missing_ordinary_day_blocks_day_rule"
+        "canon856_day_restriction_contradicts_day_permission",
+        "canon856_missing_recommendation_fails_source_model"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3445,11 +3961,18 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismalPlaceCaseByCanon857p1",
         "BaptismalPlaceByCanon857p1",
         "canon857p1_proper_baptism_place_is_church_or_oratory_except_necessity",
-        "canon857p1_missing_proper_place_blocks_nonurgent_place_route"
+        "canon857p1_actual_place_proper_category_requires_church_or_oratory",
+        "canon857p1_mislabeled_proper_place_category_fails_source_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismalPlaceCaseByCanon857p1",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
         {
           "name": "BaptismalPlaceByCanon857p1",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -3461,18 +3984,24 @@
           "kind": "theorem"
         },
         {
-          "name": "canon857p1_missing_proper_place_blocks_nonurgent_place_route",
+          "name": "canon857p1_actual_place_proper_category_requires_church_or_oratory",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon857p1_mislabeled_proper_place_category_fails_source_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon857p1_proper_baptism_place_is_church_or_oratory_except_necessity",
-        "canon857p1_missing_proper_place_blocks_nonurgent_place_route"
+        "canon857p1_actual_place_proper_category_requires_church_or_oratory",
+        "canon857p1_mislabeled_proper_place_category_fails_source_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon857p1_missing_proper_place_blocks_nonurgent_place_route"
+        "canon857p1_mislabeled_proper_place_category_fails_source_rule"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3523,15 +4052,40 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismalDiscipline.adultRouteForBaptism",
+        "BaptismalDiscipline.infantRouteForBaptism",
+        "BaptismalParishCaseByCanon857p2",
         "BaptismalParishByCanon857p2",
+        "canon857p2_reviewed_baptism_routes_are_disjoint",
         "canon857p2_parish_assignment_distinguishes_adult_and_infant",
-        "canon857p2_adult_without_parish_or_cause_blocks_place_route"
+        "canon857p2_adult_without_parish_or_cause_blocks_place_route",
+        "canon857p2_infant_without_parents_parish_or_cause_blocks_place_route"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismalDiscipline.adultRouteForBaptism",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "BaptismalDiscipline.infantRouteForBaptism",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "BaptismalParishCaseByCanon857p2",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
         {
           "name": "BaptismalParishByCanon857p2",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
+        },
+        {
+          "name": "canon857p2_reviewed_baptism_routes_are_disjoint",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         },
         {
           "name": "canon857p2_parish_assignment_distinguishes_adult_and_infant",
@@ -3542,15 +4096,23 @@
           "name": "canon857p2_adult_without_parish_or_cause_blocks_place_route",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon857p2_infant_without_parents_parish_or_cause_blocks_place_route",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
+        "canon857p2_reviewed_baptism_routes_are_disjoint",
         "canon857p2_parish_assignment_distinguishes_adult_and_infant",
-        "canon857p2_adult_without_parish_or_cause_blocks_place_route"
+        "canon857p2_adult_without_parish_or_cause_blocks_place_route",
+        "canon857p2_infant_without_parents_parish_or_cause_blocks_place_route"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon857p2_adult_without_parish_or_cause_blocks_place_route"
+        "canon857p2_adult_without_parish_or_cause_blocks_place_route",
+        "canon857p2_infant_without_parents_parish_or_cause_blocks_place_route"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3601,15 +4163,28 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "ParishFontCaseByCanon858p1",
         "ParishFontByCanon858p1",
+        "canon858p1_every_parish_church_owes_and_has_font",
         "canon858p1_parish_font_preserves_acquired_other_font_rights",
-        "canon858p1_missing_parish_font_blocks_font_rule"
+        "canon858p1_missing_parish_font_blocks_font_rule",
+        "canon858p1_failure_to_preserve_acquired_right_blocks_font_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "ParishFontCaseByCanon858p1",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
         {
           "name": "ParishFontByCanon858p1",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
+        },
+        {
+          "name": "canon858p1_every_parish_church_owes_and_has_font",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         },
         {
           "name": "canon858p1_parish_font_preserves_acquired_other_font_rights",
@@ -3620,15 +4195,23 @@
           "name": "canon858p1_missing_parish_font_blocks_font_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon858p1_failure_to_preserve_acquired_right_blocks_font_rule",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
+        "canon858p1_every_parish_church_owes_and_has_font",
         "canon858p1_parish_font_preserves_acquired_other_font_rights",
-        "canon858p1_missing_parish_font_blocks_font_rule"
+        "canon858p1_missing_parish_font_blocks_font_rule",
+        "canon858p1_failure_to_preserve_acquired_right_blocks_font_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon858p1_missing_parish_font_blocks_font_rule"
+        "canon858p1_missing_parish_font_blocks_font_rule",
+        "canon858p1_failure_to_preserve_acquired_right_blocks_font_rule"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3679,11 +4262,26 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "AdditionalFontCaseByCanon858p2",
+        "AdditionalFontCaseByCanon858p2.facultyConditions",
         "AdditionalFontByCanon858p2",
         "canon858p2_ordinary_may_order_or_permit_other_font_after_hearing_pastor",
-        "canon858p2_missing_permission_blocks_additional_font"
+        "canon858p2_claimed_source_faculty_requires_conditions",
+        "canon858p2_actual_source_route_requires_conditions",
+        "canon858p2_missing_faculty_under_conditions_fails_source_model",
+        "canon858p2_actual_permit_or_order_without_conditions_fails_source_route"
       ],
       "declaration_locations": [
+        {
+          "name": "AdditionalFontCaseByCanon858p2",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AdditionalFontCaseByCanon858p2.facultyConditions",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "AdditionalFontByCanon858p2",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -3695,18 +4293,37 @@
           "kind": "theorem"
         },
         {
-          "name": "canon858p2_missing_permission_blocks_additional_font",
+          "name": "canon858p2_claimed_source_faculty_requires_conditions",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon858p2_actual_source_route_requires_conditions",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon858p2_missing_faculty_under_conditions_fails_source_model",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon858p2_actual_permit_or_order_without_conditions_fails_source_route",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon858p2_ordinary_may_order_or_permit_other_font_after_hearing_pastor",
-        "canon858p2_missing_permission_blocks_additional_font"
+        "canon858p2_claimed_source_faculty_requires_conditions",
+        "canon858p2_actual_source_route_requires_conditions",
+        "canon858p2_missing_faculty_under_conditions_fails_source_model",
+        "canon858p2_actual_permit_or_order_without_conditions_fails_source_route"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon858p2_missing_permission_blocks_additional_font"
+        "canon858p2_missing_faculty_under_conditions_fails_source_model",
+        "canon858p2_actual_permit_or_order_without_conditions_fails_source_route"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3757,11 +4374,39 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismAccessCaseByCanon859",
+        "BaptismAccessCaseByCanon859.ordinaryReference",
+        "BaptismAccessCaseByCanon859.graveAccessTrigger",
+        "BaptismAccessCaseByCanon859.qualifyingAlternative",
         "InconvenientDistanceByCanon859",
         "canon859_serious_access_inconvenience_routes_to_nearer_decent_place",
-        "canon859_no_nearer_decent_place_blocks_inconvenience_route"
+        "canon859_qualifying_case_owes_alternative_baptism",
+        "canon859_location_permission_requires_access_trigger_and_alternative",
+        "canon859_due_actual_administration_required_in_qualifying_case",
+        "canon859_no_nearer_decent_place_blocks_inconvenience_route",
+        "canon859_missing_obligation_violates_inconvenience_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismAccessCaseByCanon859",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "BaptismAccessCaseByCanon859.ordinaryReference",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "BaptismAccessCaseByCanon859.graveAccessTrigger",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "BaptismAccessCaseByCanon859.qualifyingAlternative",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "InconvenientDistanceByCanon859",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -3773,18 +4418,43 @@
           "kind": "theorem"
         },
         {
+          "name": "canon859_qualifying_case_owes_alternative_baptism",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon859_location_permission_requires_access_trigger_and_alternative",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon859_due_actual_administration_required_in_qualifying_case",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon859_no_nearer_decent_place_blocks_inconvenience_route",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon859_missing_obligation_violates_inconvenience_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon859_serious_access_inconvenience_routes_to_nearer_decent_place",
-        "canon859_no_nearer_decent_place_blocks_inconvenience_route"
+        "canon859_qualifying_case_owes_alternative_baptism",
+        "canon859_location_permission_requires_access_trigger_and_alternative",
+        "canon859_due_actual_administration_required_in_qualifying_case",
+        "canon859_no_nearer_decent_place_blocks_inconvenience_route",
+        "canon859_missing_obligation_violates_inconvenience_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon859_no_nearer_decent_place_blocks_inconvenience_route"
+        "canon859_no_nearer_decent_place_blocks_inconvenience_route",
+        "canon859_missing_obligation_violates_inconvenience_rule"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3835,34 +4505,59 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "PrivateHomeBaptismCaseByCanon860p1",
+        "PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission",
+        "PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration",
         "PrivateHomeBaptismByCanon860p1",
-        "canon860p1_private_home_baptism_requires_ordinary_permission_for_grave_cause",
-        "canon860p1_missing_grave_cause_blocks_home_baptism"
+        "canon860p1_private_home_baptism_requires_necessity_or_prior_grave_cause_permission",
+        "canon860p1_nonnecessity_home_baptism_requires_ordinary_permission_for_grave_cause",
+        "canon860p1_home_baptism_without_necessity_or_grave_cause_permission_fails_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "PrivateHomeBaptismCaseByCanon860p1",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "PrivateHomeBaptismCaseByCanon860p1.priorGraveCausePermission",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "PrivateHomeBaptismCaseByCanon860p1.actualPrivateHomeAdministration",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "PrivateHomeBaptismByCanon860p1",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
         },
         {
-          "name": "canon860p1_private_home_baptism_requires_ordinary_permission_for_grave_cause",
+          "name": "canon860p1_private_home_baptism_requires_necessity_or_prior_grave_cause_permission",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "theorem"
         },
         {
-          "name": "canon860p1_missing_grave_cause_blocks_home_baptism",
+          "name": "canon860p1_nonnecessity_home_baptism_requires_ordinary_permission_for_grave_cause",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon860p1_home_baptism_without_necessity_or_grave_cause_permission_fails_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon860p1_private_home_baptism_requires_ordinary_permission_for_grave_cause",
-        "canon860p1_missing_grave_cause_blocks_home_baptism"
+        "canon860p1_private_home_baptism_requires_necessity_or_prior_grave_cause_permission",
+        "canon860p1_nonnecessity_home_baptism_requires_ordinary_permission_for_grave_cause",
+        "canon860p1_home_baptism_without_necessity_or_grave_cause_permission_fails_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon860p1_missing_grave_cause_blocks_home_baptism"
+        "canon860p1_home_baptism_without_necessity_or_grave_cause_permission_fails_rule"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3913,15 +4608,40 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "HospitalBaptismCaseByCanon860p2",
+        "HospitalBaptismCaseByCanon860p2.applicableDetermination",
+        "HospitalBaptismCaseByCanon860p2.actualHospitalAdministration",
         "HospitalBaptismByCanon860p2",
+        "canon860p2_default_hospital_baptism_requires_necessity_or_compelling_pastoral_reason",
         "canon860p2_hospital_baptism_observes_bishop_rule_and_exceptions",
-        "canon860p2_hospital_without_exception_blocks_hospital_route"
+        "canon860p2_hospital_without_exception_blocks_hospital_route",
+        "canon860p2_hospital_nonconformity_to_applicable_determination_fails_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "HospitalBaptismCaseByCanon860p2",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "HospitalBaptismCaseByCanon860p2.applicableDetermination",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "HospitalBaptismCaseByCanon860p2.actualHospitalAdministration",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "HospitalBaptismByCanon860p2",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
+        },
+        {
+          "name": "canon860p2_default_hospital_baptism_requires_necessity_or_compelling_pastoral_reason",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         },
         {
           "name": "canon860p2_hospital_baptism_observes_bishop_rule_and_exceptions",
@@ -3932,15 +4652,23 @@
           "name": "canon860p2_hospital_without_exception_blocks_hospital_route",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon860p2_hospital_nonconformity_to_applicable_determination_fails_rule",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
+        "canon860p2_default_hospital_baptism_requires_necessity_or_compelling_pastoral_reason",
         "canon860p2_hospital_baptism_observes_bishop_rule_and_exceptions",
-        "canon860p2_hospital_without_exception_blocks_hospital_route"
+        "canon860p2_hospital_without_exception_blocks_hospital_route",
+        "canon860p2_hospital_nonconformity_to_applicable_determination_fails_rule"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon860p2_hospital_without_exception_blocks_hospital_route"
+        "canon860p2_hospital_without_exception_blocks_hospital_route",
+        "canon860p2_hospital_nonconformity_to_applicable_determination_fails_rule"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -3991,11 +4719,25 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "OrdinaryBaptismMinisterCaseByCanon861p1",
+        "OrdinaryBaptismMinisterCaseByCanon861p1.hasListedOrder",
         "OrdinaryBaptismMinisterByCanon861p1",
         "canon861p1_ordinary_baptism_minister_is_bishop_presbyter_or_deacon",
-        "canon861p1_missing_ordinary_minister_blocks_ordinary_route"
+        "canon861p1_preserves_baptism_entrustment_to_actual_parish_pastor",
+        "canon861p1_ordinary_claim_without_listed_order_fails_classification",
+        "canon861p1_pastor_entrustment_omission_fails_saving_clause"
       ],
       "declaration_locations": [
+        {
+          "name": "OrdinaryBaptismMinisterCaseByCanon861p1",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "OrdinaryBaptismMinisterCaseByCanon861p1.hasListedOrder",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "OrdinaryBaptismMinisterByCanon861p1",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -4007,18 +4749,31 @@
           "kind": "theorem"
         },
         {
-          "name": "canon861p1_missing_ordinary_minister_blocks_ordinary_route",
+          "name": "canon861p1_preserves_baptism_entrustment_to_actual_parish_pastor",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon861p1_ordinary_claim_without_listed_order_fails_classification",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon861p1_pastor_entrustment_omission_fails_saving_clause",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon861p1_ordinary_baptism_minister_is_bishop_presbyter_or_deacon",
-        "canon861p1_missing_ordinary_minister_blocks_ordinary_route"
+        "canon861p1_preserves_baptism_entrustment_to_actual_parish_pastor",
+        "canon861p1_ordinary_claim_without_listed_order_fails_classification",
+        "canon861p1_pastor_entrustment_omission_fails_saving_clause"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon861p1_missing_ordinary_minister_blocks_ordinary_route"
+        "canon861p1_ordinary_claim_without_listed_order_fails_classification",
+        "canon861p1_pastor_entrustment_omission_fails_saving_clause"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -4068,11 +4823,62 @@
         "CanonLaw/Stage4/BaptismAndConfirmation.lean"
       ],
       "lean_declarations": [
+        "BaptismDeputationReadingByCanon861p2",
+        "SubstituteBaptismCaseByCanon861p2",
+        "SubstituteBaptismCaseByCanon861p2.ordinaryUnavailable",
+        "SubstituteBaptismCaseByCanon861p2.qualifyingDeputation",
+        "SubstituteBaptismCaseByCanon861p2.wasDeputized",
+        "SubstituteBaptismCaseByCanon861p2.substituteRoute",
+        "SubstituteBaptismCaseByCanon861p2.necessityRoute",
+        "BaptismInstructionCareByCanon861p2",
         "SubstituteBaptismMinisterByCanon861p2",
         "canon861p2_substitute_minister_route_requires_absence_and_deputation",
-        "canon861p2_any_person_may_baptize_in_necessity_with_right_intention"
+        "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
+        "canon861p2_other_only_reading_preserves_distinct_catechist_route",
+        "canon861p2_claimed_actual_minister_needs_one_source_route",
+        "canon861p2_pastoral_instruction_care_applies_independently"
       ],
       "declaration_locations": [
+        {
+          "name": "BaptismDeputationReadingByCanon861p2",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "SubstituteBaptismCaseByCanon861p2",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "SubstituteBaptismCaseByCanon861p2.ordinaryUnavailable",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "SubstituteBaptismCaseByCanon861p2.qualifyingDeputation",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "SubstituteBaptismCaseByCanon861p2.wasDeputized",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "SubstituteBaptismCaseByCanon861p2.substituteRoute",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "SubstituteBaptismCaseByCanon861p2.necessityRoute",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "BaptismInstructionCareByCanon861p2",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "SubstituteBaptismMinisterByCanon861p2",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -4087,11 +4893,29 @@
           "name": "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon861p2_other_only_reading_preserves_distinct_catechist_route",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon861p2_claimed_actual_minister_needs_one_source_route",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon861p2_pastoral_instruction_care_applies_independently",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon861p2_substitute_minister_route_requires_absence_and_deputation",
-        "canon861p2_any_person_may_baptize_in_necessity_with_right_intention"
+        "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
+        "canon861p2_other_only_reading_preserves_distinct_catechist_route",
+        "canon861p2_claimed_actual_minister_needs_one_source_route",
+        "canon861p2_pastoral_instruction_care_applies_independently"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
@@ -4147,11 +4971,29 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "TerritorialBaptismCaseByCanon862",
+        "TerritorialBaptismCaseByCanon862.actualAdministration",
+        "TerritorialBaptismCaseByCanon862.dueTerritorialLicense",
         "TerritorialFacultyByCanon862",
         "canon862_other_territory_requires_license_outside_necessity",
         "canon862_missing_territorial_license_blocks_other_territory"
       ],
       "declaration_locations": [
+        {
+          "name": "TerritorialBaptismCaseByCanon862",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "TerritorialBaptismCaseByCanon862.actualAdministration",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "TerritorialBaptismCaseByCanon862.dueTerritorialLicense",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "TerritorialFacultyByCanon862",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -4224,10 +5066,42 @@
         "CanonLaw/Stage4/BaptismAndConfirmation.lean"
       ],
       "lean_declarations": [
+        "AdultReferralCaseByCanon863",
+        "AdultReferralCaseByCanon863.actualAdministration",
+        "AdultReferralCaseByCanon863.adultBaptismRelevant",
+        "AdultReferralCaseByCanon863.timelyReferralToBishop",
+        "AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient",
         "AdultReferralByCanon863",
-        "canon863_adult_at_fourteen_is_referred_for_bishop_judgment"
+        "canon863_adult_at_fourteen_is_referred_for_bishop_judgment",
+        "canon863_bishop_positive_judgment_owes_personal_administration",
+        "canon863_due_personal_administration_uses_same_bishop"
       ],
       "declaration_locations": [
+        {
+          "name": "AdultReferralCaseByCanon863",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AdultReferralCaseByCanon863.actualAdministration",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "AdultReferralCaseByCanon863.adultBaptismRelevant",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "AdultReferralCaseByCanon863.timelyReferralToBishop",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "AdultReferralCaseByCanon863.bishopJudgedPersonalAdministrationExpedient",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
         {
           "name": "AdultReferralByCanon863",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
@@ -4237,10 +5111,22 @@
           "name": "canon863_adult_at_fourteen_is_referred_for_bishop_judgment",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon863_bishop_positive_judgment_owes_personal_administration",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon863_due_personal_administration_uses_same_bishop",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon863_adult_at_fourteen_is_referred_for_bishop_judgment"
+        "canon863_adult_at_fourteen_is_referred_for_bishop_judgment",
+        "canon863_bishop_positive_judgment_owes_personal_administration",
+        "canon863_due_personal_administration_uses_same_bishop"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
@@ -4295,13 +5181,33 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "BaptismCapacityCaseByCanon864",
+        "BaptismCapacityCaseByCanon864.priorValidBaptism",
         "CandidateEligibleByCanon864",
+        "CandidateCapacityEstablishedByCanon864",
         "canon864_baptism_candidate_is_human_and_not_previously_baptized",
-        "canon864_already_baptized_candidate_is_excluded"
+        "canon864_established_capacity_has_reviewed_status",
+        "canon864_already_baptized_candidate_is_excluded",
+        "canon864_nonhuman_candidate_is_excluded"
       ],
       "declaration_locations": [
         {
+          "name": "BaptismCapacityCaseByCanon864",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "BaptismCapacityCaseByCanon864.priorValidBaptism",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
           "name": "CandidateEligibleByCanon864",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "def"
+        },
+        {
+          "name": "CandidateCapacityEstablishedByCanon864",
           "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
           "kind": "def"
         },
@@ -4311,18 +5217,31 @@
           "kind": "theorem"
         },
         {
+          "name": "canon864_established_capacity_has_reviewed_status",
+          "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon864_already_baptized_candidate_is_excluded",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon864_nonhuman_candidate_is_excluded",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon864_baptism_candidate_is_human_and_not_previously_baptized",
-        "canon864_already_baptized_candidate_is_excluded"
+        "canon864_established_capacity_has_reviewed_status",
+        "canon864_already_baptized_candidate_is_excluded",
+        "canon864_nonhuman_candidate_is_excluded"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon864_already_baptized_candidate_is_excluded"
+        "canon864_already_baptized_candidate_is_excluded",
+        "canon864_nonhuman_candidate_is_excluded"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -30394,18 +31313,24 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageAssistanceOrganizationCase",
         "OrganizedMarriageAssistanceByCanon1064",
-        "canon1064_ordinary_organizes_assistance_and_consults_expertise_when_useful",
+        "canon1064_ordinary_owes_due_organization_and_opportune_expert_hearing",
         "canon1064_missing_ordinary_assistance_blocks_marriage_care"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageAssistanceOrganizationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "OrganizedMarriageAssistanceByCanon1064",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1064_ordinary_organizes_assistance_and_consults_expertise_when_useful",
+          "name": "canon1064_ordinary_owes_due_organization_and_opportune_expert_hearing",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -30416,7 +31341,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1064_ordinary_organizes_assistance_and_consults_expertise_when_useful",
+        "canon1064_ordinary_owes_due_organization_and_opportune_expert_hearing",
         "canon1064_missing_ordinary_assistance_blocks_marriage_care"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -30472,34 +31397,40 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "ConfirmationBeforeMarriageCase",
         "ConfirmationBeforeMarriageByCanon1065p1",
-        "canon1065p1_confirmation_precedes_marriage_when_possible_without_grave_inconvenience",
-        "canon1065p1_possible_confirmation_without_confirmation_fails"
+        "canon1065p1_owes_confirmation_before_admission_if_possible",
+        "canon1065p1_missing_prior_confirmation_duty_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "ConfirmationBeforeMarriageCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "ConfirmationBeforeMarriageByCanon1065p1",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1065p1_confirmation_precedes_marriage_when_possible_without_grave_inconvenience",
+          "name": "canon1065p1_owes_confirmation_before_admission_if_possible",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
         {
-          "name": "canon1065p1_possible_confirmation_without_confirmation_fails",
+          "name": "canon1065p1_missing_prior_confirmation_duty_fails",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon1065p1_confirmation_precedes_marriage_when_possible_without_grave_inconvenience",
-        "canon1065p1_possible_confirmation_without_confirmation_fails"
+        "canon1065p1_owes_confirmation_before_admission_if_possible",
+        "canon1065p1_missing_prior_confirmation_duty_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon1065p1_possible_confirmation_without_confirmation_fails"
+        "canon1065p1_missing_prior_confirmation_duty_fails"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -30550,11 +31481,17 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageSacramentsRecommendationCase",
         "MarriagePreparationSacramentsByCanon1065p2",
         "canon1065p2_penitential_and_eucharistic_preparation_is_commended",
         "canon1065p2_missing_penitential_eucharistic_preparation_blocks_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageSacramentsRecommendationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "MarriagePreparationSacramentsByCanon1065p2",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -30628,34 +31565,40 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "PreMarriageInvestigationCase",
         "PreMarriageInvestigationByCanon1066",
-        "canon1066_investigation_establishes_no_known_obstacle_before_celebration",
-        "canon1066_known_obstacle_blocks_pre_marriage_investigation"
+        "canon1066_proceeding_requires_established_validity_and_liceity_clearance",
+        "canon1066_missing_established_liceity_blocks_proceeding"
       ],
       "declaration_locations": [
+        {
+          "name": "PreMarriageInvestigationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "PreMarriageInvestigationByCanon1066",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1066_investigation_establishes_no_known_obstacle_before_celebration",
+          "name": "canon1066_proceeding_requires_established_validity_and_liceity_clearance",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
         {
-          "name": "canon1066_known_obstacle_blocks_pre_marriage_investigation",
+          "name": "canon1066_missing_established_liceity_blocks_proceeding",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon1066_investigation_establishes_no_known_obstacle_before_celebration",
-        "canon1066_known_obstacle_blocks_pre_marriage_investigation"
+        "canon1066_proceeding_requires_established_validity_and_liceity_clearance",
+        "canon1066_missing_established_liceity_blocks_proceeding"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon1066_known_obstacle_blocks_pre_marriage_investigation"
+        "canon1066_missing_established_liceity_blocks_proceeding"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -30706,11 +31649,17 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageInvestigationProcedureCase",
         "InvestigationProcedureByCanon1067",
         "canon1067_conference_sets_marriage_investigation_procedure",
         "canon1067_missing_conference_procedure_blocks_investigation"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageInvestigationProcedureCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "InvestigationProcedureByCanon1067",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -30784,11 +31733,24 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "DeathDangerMarriageProofCase",
+        "QualifiedMarriageAffirmationByCanon1068",
         "DeathDangerMarriageProofByCanon1068",
         "canon1068_death_danger_uses_party_affirmation_when_other_proof_absent",
-        "canon1068_death_danger_without_party_affirmation_fails"
+        "canon1068_qualified_affirmation_without_sufficiency_fails",
+        "canon1068_contrary_indications_exclude_source_specific_sufficiency"
       ],
       "declaration_locations": [
+        {
+          "name": "DeathDangerMarriageProofCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "QualifiedMarriageAffirmationByCanon1068",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "DeathDangerMarriageProofByCanon1068",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -30800,18 +31762,24 @@
           "kind": "theorem"
         },
         {
-          "name": "canon1068_death_danger_without_party_affirmation_fails",
+          "name": "canon1068_qualified_affirmation_without_sufficiency_fails",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1068_contrary_indications_exclude_source_specific_sufficiency",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
         "canon1068_death_danger_uses_party_affirmation_when_other_proof_absent",
-        "canon1068_death_danger_without_party_affirmation_fails"
+        "canon1068_qualified_affirmation_without_sufficiency_fails",
+        "canon1068_contrary_indications_exclude_source_specific_sufficiency"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon1068_death_danger_without_party_affirmation_fails"
+        "canon1068_qualified_affirmation_without_sufficiency_fails"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -30862,18 +31830,36 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentReportingCase",
+        "ImpedimentDisclosureRecipient",
+        "EligibleDisclosureRecipientByCanon1069",
         "ImpedimentReportingByCanon1069",
-        "canon1069_known_impediment_is_reported_before_marriage",
+        "canon1069_faithful_owes_known_impediment_disclosure",
         "canon1069_known_impediment_without_report_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentReportingCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ImpedimentDisclosureRecipient",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "inductive"
+        },
+        {
+          "name": "EligibleDisclosureRecipientByCanon1069",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "ImpedimentReportingByCanon1069",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1069_known_impediment_is_reported_before_marriage",
+          "name": "canon1069_faithful_owes_known_impediment_disclosure",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -30884,7 +31870,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1069_known_impediment_is_reported_before_marriage",
+        "canon1069_faithful_owes_known_impediment_disclosure",
         "canon1069_known_impediment_without_report_fails"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -30940,18 +31926,24 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageInvestigationNoticeCase",
         "InvestigationNoticeByCanon1070",
-        "canon1070_investigation_is_authentically_reported_to_assisting_pastor",
+        "canon1070_investigator_owes_prompt_authentic_result_notice",
         "canon1070_non_assisting_investigator_without_notice_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageInvestigationNoticeCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "InvestigationNoticeByCanon1070",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1070_investigation_is_authentically_reported_to_assisting_pastor",
+          "name": "canon1070_investigator_owes_prompt_authentic_result_notice",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -30962,7 +31954,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1070_investigation_is_authentically_reported_to_assisting_pastor",
+        "canon1070_investigator_owes_prompt_authentic_result_notice",
         "canon1070_non_assisting_investigator_without_notice_fails"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -31018,11 +32010,29 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
+        "RestrictedMarriageCaseByCanon1071",
+        "AssistanceLicenseConditionByCanon1071",
         "MarriageAssistanceLicenseByCanon1071",
         "canon1071_restricted_marriage_cases_require_ordinary_license_or_necessity",
         "canon1071p1_any_restricted_case_without_license_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "RestrictedMarriageCaseByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "AssistanceLicenseConditionByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "MarriageAssistanceLicenseByCanon1071",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -31096,11 +32106,23 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
         "VagrantMarriageByCanon1071p1i1",
         "canon1071p1i1_vagrant_marriage_requires_license_or_necessity",
         "canon1071p1_vagrant_marriage_without_license_or_necessity_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AssistanceLicenseConditionByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "VagrantMarriageByCanon1071p1i1",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -31174,11 +32196,23 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
         "CivillyBarredMarriageByCanon1071p1i2",
         "canon1071p1i2_civilly_unrecognized_marriage_requires_license_or_necessity",
         "canon1071p1_civilly_barred_marriage_without_route_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AssistanceLicenseConditionByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "CivillyBarredMarriageByCanon1071p1i2",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -31252,11 +32286,23 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
         "PriorNaturalObligationsByCanon1071p1i3",
         "canon1071p1i3_prior_natural_obligations_require_license_or_necessity",
         "canon1071p1i3_prior_obligation_without_license_or_necessity_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AssistanceLicenseConditionByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "PriorNaturalObligationsByCanon1071p1i3",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -31330,11 +32376,23 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
         "PublicApostateMarriageByCanon1071p1i4",
         "canon1071p1i4_public_apostate_marriage_requires_license_or_necessity",
         "canon1071p1i4_public_apostasy_without_license_or_necessity_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AssistanceLicenseConditionByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "PublicApostateMarriageByCanon1071p1i4",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -31408,11 +32466,23 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
         "CensuredPartyMarriageByCanon1071p1i5",
         "canon1071p1i5_censured_party_marriage_requires_license_or_necessity",
         "canon1071p1_censured_party_without_route_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AssistanceLicenseConditionByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "CensuredPartyMarriageByCanon1071p1i5",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -31486,11 +32556,23 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
         "MinorMarriageByCanon1071p1i6",
         "canon1071p1i6_minor_marriage_requires_license_or_necessity",
         "canon1071p1i6_minor_marriage_without_license_or_necessity_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AssistanceLicenseConditionByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "MinorMarriageByCanon1071p1i6",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -31564,34 +32646,40 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
         "MarriageOfApostateLicenseByCanon1071p2",
-        "canon1071p2_public_apostate_marriage_requires_ordinary_license_and_c1125_norms",
-        "canon1071p2_public_apostate_without_license_or_norms_fails"
+        "canon1071p2_apostate_marriage_license_requires_adapted_canon1125_norms",
+        "canon1071p2_license_granted_without_adapted_canon1125_norms_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "MarriageOfApostateLicenseByCanon1071p2",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1071p2_public_apostate_marriage_requires_ordinary_license_and_c1125_norms",
+          "name": "canon1071p2_apostate_marriage_license_requires_adapted_canon1125_norms",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
         {
-          "name": "canon1071p2_public_apostate_without_license_or_norms_fails",
+          "name": "canon1071p2_license_granted_without_adapted_canon1125_norms_fails",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon1071p2_public_apostate_marriage_requires_ordinary_license_and_c1125_norms",
-        "canon1071p2_public_apostate_without_license_or_norms_fails"
+        "canon1071p2_apostate_marriage_license_requires_adapted_canon1125_norms",
+        "canon1071p2_license_granted_without_adapted_canon1125_norms_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon1071p2_public_apostate_without_license_or_norms_fails"
+        "canon1071p2_license_granted_without_adapted_canon1125_norms_fails"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -31642,34 +32730,46 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "RestrictedMarriageAssistanceCase",
+        "AssistanceLicenseConditionByCanon1071",
         "ProxyMarriageByCanon1071p1i7",
-        "canon1071p1i7_proxy_marriage_observes_proxy_form_and_assistance_license",
-        "canon1071p1i7_proxy_marriage_without_canon1105_or_license_fails"
+        "canon1071p1i7_proxy_marriage_assistance_needs_license_or_necessity",
+        "canon1071p1i7_proxy_marriage_assistance_without_route_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "RestrictedMarriageAssistanceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "AssistanceLicenseConditionByCanon1071",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "ProxyMarriageByCanon1071p1i7",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1071p1i7_proxy_marriage_observes_proxy_form_and_assistance_license",
+          "name": "canon1071p1i7_proxy_marriage_assistance_needs_license_or_necessity",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
         {
-          "name": "canon1071p1i7_proxy_marriage_without_canon1105_or_license_fails",
+          "name": "canon1071p1i7_proxy_marriage_assistance_without_route_fails",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon1071p1i7_proxy_marriage_observes_proxy_form_and_assistance_license",
-        "canon1071p1i7_proxy_marriage_without_canon1105_or_license_fails"
+        "canon1071p1i7_proxy_marriage_assistance_needs_license_or_necessity",
+        "canon1071p1i7_proxy_marriage_assistance_without_route_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon1071p1i7_proxy_marriage_without_canon1105_or_license_fails"
+        "canon1071p1i7_proxy_marriage_assistance_without_route_fails"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -31725,18 +32825,24 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "PrematureMarriagePastoralCounselCase",
         "PrematureMarriagePastoralCounselByCanon1072",
-        "canon1072_pastors_discourage_marriage_before_customary_local_age",
+        "canon1072_pastors_owe_care_to_dissuade_underage_youth",
         "canon1072_premature_marriage_without_discouragement_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "PrematureMarriagePastoralCounselCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "PrematureMarriagePastoralCounselByCanon1072",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1072_pastors_discourage_marriage_before_customary_local_age",
+          "name": "canon1072_pastors_owe_care_to_dissuade_underage_youth",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -31747,7 +32853,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1072_pastors_discourage_marriage_before_customary_local_age",
+        "canon1072_pastors_owe_care_to_dissuade_underage_youth",
         "canon1072_premature_marriage_without_discouragement_fails"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -31799,37 +32905,44 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/Matrimony.lean",
       "supporting_lean_modules": [
-        "CanonLaw/Stage4/Matrimony.lean"
+        "CanonLaw/Stage4/Matrimony.lean",
+        "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
-        "ProhibitionScopeByCanon1073",
-        "canon1073_prohibition_scope_is_subject_or_actual_resident",
-        "canon1073_no_prohibition_over_unrelated_nonresident"
+        "DirimentMarriageImpedimentCase",
+        "DirimentEffectByCanon1073",
+        "canon1073_diriment_impediment_renders_party_incapable_of_valid_contracting",
+        "canon1073_diriment_impediment_without_incapacity_fails"
       ],
       "declaration_locations": [
         {
-          "name": "ProhibitionScopeByCanon1073",
+          "name": "DirimentMarriageImpedimentCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DirimentEffectByCanon1073",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1073_prohibition_scope_is_subject_or_actual_resident",
+          "name": "canon1073_diriment_impediment_renders_party_incapable_of_valid_contracting",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
         {
-          "name": "canon1073_no_prohibition_over_unrelated_nonresident",
-          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "name": "canon1073_diriment_impediment_without_incapacity_fails",
+          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon1073_prohibition_scope_is_subject_or_actual_resident",
-        "canon1073_no_prohibition_over_unrelated_nonresident"
+        "canon1073_diriment_impediment_renders_party_incapable_of_valid_contracting",
+        "canon1073_diriment_impediment_without_incapacity_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon1073_no_prohibition_over_unrelated_nonresident"
+        "canon1073_diriment_impediment_without_incapacity_fails"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -31881,7 +32994,9 @@
       ],
       "lean_declarations": [
         "PublicImpedimentByCanon1074",
+        "OccultImpedimentByCanon1074",
         "canon1074_public_impediment_is_provable_externally",
+        "canon1074_impediment_not_provable_externally_is_occult",
         "canon1074_unprovable_impediment_is_not_public"
       ],
       "declaration_locations": [
@@ -31891,7 +33006,17 @@
           "kind": "def"
         },
         {
+          "name": "OccultImpedimentByCanon1074",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
           "name": "canon1074_public_impediment_is_provable_externally",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1074_impediment_not_provable_externally_is_occult",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -31903,6 +33028,7 @@
       ],
       "proved_theorem_declarations": [
         "canon1074_public_impediment_is_provable_externally",
+        "canon1074_impediment_not_provable_externally_is_occult",
         "canon1074_unprovable_impediment_is_not_public"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -31958,18 +33084,24 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentAuthorityCase",
         "DivineProhibitionDeclarationByCanon1075p1",
-        "canon1075p1_divine_marriage_prohibitions_are_authentically_declared_by_supreme_authority",
+        "canon1075p1_supreme_authority_alone_can_declare_divine_prohibition_or_diriment",
         "canon1075p1_missing_supreme_declaration_blocks_divine_prohibition"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentAuthorityCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "DivineProhibitionDeclarationByCanon1075p1",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1075p1_divine_marriage_prohibitions_are_authentically_declared_by_supreme_authority",
+          "name": "canon1075p1_supreme_authority_alone_can_declare_divine_prohibition_or_diriment",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -31980,7 +33112,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1075p1_divine_marriage_prohibitions_are_authentically_declared_by_supreme_authority",
+        "canon1075p1_supreme_authority_alone_can_declare_divine_prohibition_or_diriment",
         "canon1075p1_missing_supreme_declaration_blocks_divine_prohibition"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -32036,18 +33168,24 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentAuthorityCase",
         "NewBaptizedImpedimentByCanon1075p2",
-        "canon1075p2_only_supreme_authority_establishes_other_baptized_impediments",
+        "canon1075p2_only_supreme_authority_can_establish_other_baptized_impediments",
         "canon1075p2_missing_supreme_authority_blocks_new_impediment"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentAuthorityCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "NewBaptizedImpedimentByCanon1075p2",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1075p2_only_supreme_authority_establishes_other_baptized_impediments",
+          "name": "canon1075p2_only_supreme_authority_can_establish_other_baptized_impediments",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -32058,7 +33196,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1075p2_only_supreme_authority_establishes_other_baptized_impediments",
+        "canon1075p2_only_supreme_authority_can_establish_other_baptized_impediments",
         "canon1075p2_missing_supreme_authority_blocks_new_impediment"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -32192,11 +33330,17 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "TemporaryMarriageProhibitionCase",
         "TemporaryMarriageProhibitionByCanon1077p1",
         "canon1077p1_ordinary_prohibition_is_temporary_and_grave_cause_limited",
         "canon1077p1_temporary_prohibition_without_grave_cause_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "TemporaryMarriageProhibitionCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "TemporaryMarriageProhibitionByCanon1077p1",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -32270,18 +33414,24 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentAuthorityCase",
         "DirimentClauseAuthorityByCanon1077p2",
-        "canon1077p2_only_supreme_authority_adds_diriment_clause",
+        "canon1077p2_only_supreme_authority_can_add_diriment_clause",
         "canon1077p2_missing_supreme_diriment_authority_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentAuthorityCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "DirimentClauseAuthorityByCanon1077p2",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1077p2_only_supreme_authority_adds_diriment_clause",
+          "name": "canon1077p2_only_supreme_authority_can_add_diriment_clause",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -32292,7 +33442,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1077p2_only_supreme_authority_adds_diriment_clause",
+        "canon1077p2_only_supreme_authority_can_add_diriment_clause",
         "canon1077p2_missing_supreme_diriment_authority_fails"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -32348,11 +33498,30 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentDispensationCase",
+        "ReservedMarriageImpedimentsByCanon1078p2",
+        "ConsanguinityExcludedFromDispensationByCanon1078p3",
         "OrdinaryDispensationScopeByCanon1078p1",
         "canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments",
+        "canon1078p1_faculty_scope_independent_of_actual_or_lawful_grant",
         "canon1078p1_reserved_impediment_blocks_ordinary_dispensation"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentDispensationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ReservedMarriageImpedimentsByCanon1078p2",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "ConsanguinityExcludedFromDispensationByCanon1078p3",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "OrdinaryDispensationScopeByCanon1078p1",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -32364,6 +33533,11 @@
           "kind": "theorem"
         },
         {
+          "name": "canon1078p1_faculty_scope_independent_of_actual_or_lawful_grant",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
+        {
           "name": "canon1078p1_reserved_impediment_blocks_ordinary_dispensation",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
@@ -32371,6 +33545,7 @@
       ],
       "proved_theorem_declarations": [
         "canon1078p1_ordinary_dispensing_power_excludes_reserved_impediments",
+        "canon1078p1_faculty_scope_independent_of_actual_or_lawful_grant",
         "canon1078p1_reserved_impediment_blocks_ordinary_dispensation"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -32422,12 +33597,31 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/Matrimony.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/Matrimony.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentDispensationCase",
+        "ReservedMarriageImpedimentsByCanon1078p2",
+        "canon1078p2_reserved_impediment_is_one_of_the_listed_classes",
         "canon1078p2_missing_both_reserved_impediment_routes_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentDispensationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ReservedMarriageImpedimentsByCanon1078p2",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1078p2_reserved_impediment_is_one_of_the_listed_classes",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon1078p2_missing_both_reserved_impediment_routes_fails",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -32435,6 +33629,7 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon1078p2_reserved_impediment_is_one_of_the_listed_classes",
         "canon1078p2_missing_both_reserved_impediment_routes_fails"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -32490,11 +33685,17 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentDispensationCase",
         "ReservedImpedimentByCanon1078p2i1",
         "canon1078p2i1_orders_and_pontifical_vows_are_reserved",
         "canon1078p2i1_missing_reserved_order_or_vow_route_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentDispensationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "ReservedImpedimentByCanon1078p2i1",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -32568,11 +33769,17 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentDispensationCase",
         "ReservedImpedimentByCanon1078p2i2",
         "canon1078p2i2_crime_impediment_is_reserved",
         "canon1078p2i2_missing_crime_impediment_route_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentDispensationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "ReservedImpedimentByCanon1078p2i2",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -32646,18 +33853,30 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpedimentDispensationCase",
+        "ConsanguinityExcludedFromDispensationByCanon1078p3",
         "NonDispensableConsanguinityByCanon1078p3",
-        "canon1078p3_direct_and_second_degree_consanguinity_are_not_dispensed",
+        "canon1078p3_direct_and_second_degree_consanguinity_cannot_be_dispensed",
         "canon1078p3_consanguinity_with_dispensation_fails_non_dispensability"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpedimentDispensationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "ConsanguinityExcludedFromDispensationByCanon1078p3",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "NonDispensableConsanguinityByCanon1078p3",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1078p3_direct_and_second_degree_consanguinity_are_not_dispensed",
+          "name": "canon1078p3_direct_and_second_degree_consanguinity_cannot_be_dispensed",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -32668,7 +33887,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1078p3_direct_and_second_degree_consanguinity_are_not_dispensed",
+        "canon1078p3_direct_and_second_degree_consanguinity_cannot_be_dispensed",
         "canon1078p3_consanguinity_with_dispensation_fails_non_dispensability"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -33058,24 +34277,49 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/Matrimony.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/Matrimony.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
-        "canon1080p1_prepared_danger_case_requires_emergency_power"
+        "ImmediateMarriageDispensationCase",
+        "CompetentActorByCanon1080",
+        "DispensableImpedimentByCanon1080",
+        "ImmediateMarriageDispensationByCanon1080p1",
+        "canon1080p1_qualified_prepared_danger_case_has_emergency_faculty"
       ],
       "declaration_locations": [
         {
-          "name": "canon1080p1_prepared_danger_case_requires_emergency_power",
+          "name": "ImmediateMarriageDispensationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CompetentActorByCanon1080",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "DispensableImpedimentByCanon1080",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "ImmediateMarriageDispensationByCanon1080p1",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1080p1_qualified_prepared_danger_case_has_emergency_faculty",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon1080p1_prepared_danger_case_requires_emergency_power"
+        "canon1080p1_qualified_prepared_danger_case_has_emergency_faculty"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon1080p1_prepared_danger_case_requires_emergency_power"
+        "canon1080p1_qualified_prepared_danger_case_has_emergency_faculty"
       ],
       "blocker": null,
       "source_anomaly": null,
@@ -33122,12 +34366,49 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/Matrimony.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/Matrimony.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "ImmediateMarriageDispensationCase",
+        "CompetentActorByCanon1080",
+        "DispensableImpedimentByCanon1080",
+        "NoTimelyCompetentRecourseByCanon1080p2",
+        "MarriageConvalidationDispensationByCanon1080p2",
+        "canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty",
         "canon1080p2_convalidation_danger_without_emergency_power_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "ImmediateMarriageDispensationCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "CompetentActorByCanon1080",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "DispensableImpedimentByCanon1080",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "NoTimelyCompetentRecourseByCanon1080p2",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "MarriageConvalidationDispensationByCanon1080p2",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon1080p2_convalidation_danger_without_emergency_power_fails",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -33135,12 +34416,47 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon1080p2_qualified_convalidation_case_has_same_dispensation_faculty",
         "canon1080p2_convalidation_danger_without_emergency_power_fails"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
         "canon1080p2_convalidation_danger_without_emergency_power_fails"
       ],
+      "source_correction_id": "WEB-1080-P2",
+      "controlling_latin_text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet.",
+      "controlling_source_witness": {
+        "coordinate": "official_erratum_composite",
+        "join_rule": "replace_original_reading_with_official_erratum_and_normalize_punctuation_spacing",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "clause_text_sha256": "814b318626e01a98c88aa1413aab9fdc39dac8846c6a9e3856bf74c64ef03248",
+        "replacement_from": "Apostolicam, vel",
+        "replacement_to": "Apostolicam vel",
+        "slices": [
+          {
+            "role": "original_clause",
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 220,
+            "page_text_sha256": "e40d47c3e3a3ba1387b09bf4ddb7588c4493c54e8e3ce5054e0291c923ee14a8",
+            "start": 1723,
+            "end": 1940,
+            "clause_text_sha256": "f8bc4517f1958e7113d2ef384574570b59e083ac12a4dc60c2c6b64a5079d94f",
+            "text": "Haec potestas valet etiam ad matrimonium convalidandum, si idem periculum sit in mora nec tempus suppetat recurrendi ad Sedem Apostolicam, vel ad loci Ordinarium, quod attinet ad impedimenta a quibus dispensare valet."
+          },
+          {
+            "role": "published_erratum",
+            "coordinate": "raw_sorted_PyMuPDF_page_text",
+            "page_zero_based": 354,
+            "page_text_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+            "start": 479,
+            "end": 527,
+            "clause_text_sha256": "9e92c9dcf8810d71a95b9624f3863ddeb0499c1c865eb5cf9c746f23eebffa25",
+            "text": "1080,   2             ))    Apostolicam   vel  »"
+          }
+        ]
+      },
+      "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
       "blocker": null,
       "source_anomaly": null,
       "agent_visual_collation": null
@@ -33190,18 +34506,24 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "ExternalMarriageDispensationRecordCase",
         "DispensationRecordByCanon1081",
-        "canon1081_external_dispensation_is_reported_and_registered",
+        "canon1081_owes_immediate_external_dispensation_report_and_registration",
         "canon1081_missing_dispensation_report_blocks_record"
       ],
       "declaration_locations": [
+        {
+          "name": "ExternalMarriageDispensationRecordCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "DispensationRecordByCanon1081",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1081_external_dispensation_is_reported_and_registered",
+          "name": "canon1081_owes_immediate_external_dispensation_report_and_registration",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -33212,7 +34534,7 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1081_external_dispensation_is_reported_and_registered",
+        "canon1081_owes_immediate_external_dispensation_report_and_registration",
         "canon1081_missing_dispensation_report_blocks_record"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -33268,18 +34590,30 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "InternalMarriageDispensationRecordCase",
         "InternalForumDispensationRecordByCanon1082",
-        "canon1082_internal_forum_occult_dispensation_uses_secret_register",
+        "canon1082_nonsacramental_internal_dispensation_requires_secret_register",
+        "canon1082_later_publicity_needs_no_additional_external_grant_absent_applicable_override",
         "canon1082_internal_dispensation_without_secret_register_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "InternalMarriageDispensationRecordCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "InternalForumDispensationRecordByCanon1082",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "def"
         },
         {
-          "name": "canon1082_internal_forum_occult_dispensation_uses_secret_register",
+          "name": "canon1082_nonsacramental_internal_dispensation_requires_secret_register",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1082_later_publicity_needs_no_additional_external_grant_absent_applicable_override",
           "module": "CanonLaw/Stage4/Matrimony.lean",
           "kind": "theorem"
         },
@@ -33290,7 +34624,8 @@
         }
       ],
       "proved_theorem_declarations": [
-        "canon1082_internal_forum_occult_dispensation_uses_secret_register",
+        "canon1082_nonsacramental_internal_dispensation_requires_secret_register",
+        "canon1082_later_publicity_needs_no_additional_external_grant_absent_applicable_override",
         "canon1082_internal_dispensation_without_secret_register_fails"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -33346,11 +34681,23 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageAgeRuleCase",
+        "MarriageAgeThresholdMetByCanon1083p1",
         "MarriageAgeByCanon1083p1",
         "canon1083p1_minimum_age_thresholds_are_separate_by_sex",
         "canon1083p1_underage_male_party_fails_marriage_age_rule"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageAgeRuleCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "MarriageAgeThresholdMetByCanon1083p1",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
         {
           "name": "MarriageAgeByCanon1083p1",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -33424,11 +34771,17 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "ConferenceMarriageAgeRuleCase",
         "HigherMarriageAgeByCanon1083p2",
         "canon1083p2_conference_higher_age_is_a_liceity_rule",
         "canon1083p2_higher_conference_age_without_requirement_fails"
       ],
       "declaration_locations": [
+        {
+          "name": "ConferenceMarriageAgeRuleCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
         {
           "name": "HigherMarriageAgeByCanon1083p2",
           "module": "CanonLaw/Stage4/Matrimony.lean",
@@ -33498,12 +34851,37 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/Matrimony.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/Matrimony.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpotenceCase",
+        "QualifiedDirimentImpotenceByCanon1084p1",
+        "ImpotenceByCanon1084p1",
+        "canon1084p1_qualified_antecedent_perpetual_impotence_diriments_marriage",
         "canon1084p1_antecedent_perpetual_impotence_requires_invalidity"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpotenceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "QualifiedDirimentImpotenceByCanon1084p1",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "ImpotenceByCanon1084p1",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1084p1_qualified_antecedent_perpetual_impotence_diriments_marriage",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon1084p1_antecedent_perpetual_impotence_requires_invalidity",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -33511,6 +34889,7 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon1084p1_qualified_antecedent_perpetual_impotence_diriments_marriage",
         "canon1084p1_antecedent_perpetual_impotence_requires_invalidity"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -33562,12 +34941,31 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/Matrimony.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/Matrimony.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageImpotenceCase",
+        "DoubtfulImpotenceByCanon1084p2",
+        "canon1084p2_persisting_legal_or_factual_impotence_doubt_blocks_action_on_that_ground",
         "canon1084p2_doubtful_impotence_does_not_support_impediment_or_nullity"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageImpotenceCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "DoubtfulImpotenceByCanon1084p2",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1084p2_persisting_legal_or_factual_impotence_doubt_blocks_action_on_that_ground",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon1084p2_doubtful_impotence_does_not_support_impediment_or_nullity",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -33575,6 +34973,7 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon1084p2_persisting_legal_or_factual_impotence_doubt_blocks_action_on_that_ground",
         "canon1084p2_doubtful_impotence_does_not_support_impediment_or_nullity"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -33626,12 +35025,37 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/Matrimony.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/Matrimony.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "MarriageSterilityCase",
+        "SterilityByCanon1084p3",
+        "canon1084p3_sterility_itself_neither_prohibits_nor_invalidates",
+        "canon1084p3_preserves_independent_canon1098_invalidity_ground",
         "canon1084p3_sterility_does_not_prohibit_or_invalidate"
       ],
       "declaration_locations": [
+        {
+          "name": "MarriageSterilityCase",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "structure"
+        },
+        {
+          "name": "SterilityByCanon1084p3",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1084p3_sterility_itself_neither_prohibits_nor_invalidates",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
+        {
+          "name": "canon1084p3_preserves_independent_canon1098_invalidity_ground",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon1084p3_sterility_does_not_prohibit_or_invalidate",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -33639,6 +35063,8 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon1084p3_sterility_itself_neither_prohibits_nor_invalidates",
+        "canon1084p3_preserves_independent_canon1098_invalidity_ground",
         "canon1084p3_sterility_does_not_prohibit_or_invalidate"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -33690,12 +35116,25 @@
       "source_linked_clause_model": true,
       "lean_module": "CanonLaw/Stage4/Matrimony.lean",
       "supporting_lean_modules": [
+        "CanonLaw/Stage4/Matrimony.lean",
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
+        "PriorBondByCanon1085p1",
+        "canon1085p1_prior_bond_precludes_valid_marriage_attempt",
         "canon1085p1_prior_marriage_bond_requires_invalidity_of_attempt"
       ],
       "declaration_locations": [
+        {
+          "name": "PriorBondByCanon1085p1",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "def"
+        },
+        {
+          "name": "canon1085p1_prior_bond_precludes_valid_marriage_attempt",
+          "module": "CanonLaw/Stage4/Matrimony.lean",
+          "kind": "theorem"
+        },
         {
           "name": "canon1085p1_prior_marriage_bond_requires_invalidity_of_attempt",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
@@ -33703,6 +35142,7 @@
         }
       ],
       "proved_theorem_declarations": [
+        "canon1085p1_prior_bond_precludes_valid_marriage_attempt",
         "canon1085p1_prior_marriage_bond_requires_invalidity_of_attempt"
       ],
       "assumed_rule_theorem_declarations": [],
@@ -54567,33 +56007,35 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
-        "UniversalLiturgicalAuthorityByCanon838p2",
-        "canon838p2_missing_universal_see_authority_blocks_rule",
-        "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule"
+        "UniversalLiturgicalAuthorityByCanon838p2_2017",
+        "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule",
+        "canon838p2_magnum_principium_2017_see_competence_and_recognitio"
       ],
       "declaration_locations": [
         {
-          "name": "UniversalLiturgicalAuthorityByCanon838p2",
+          "name": "UniversalLiturgicalAuthorityByCanon838p2_2017",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
           "kind": "def"
-        },
-        {
-          "name": "canon838p2_missing_universal_see_authority_blocks_rule",
-          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
-          "kind": "theorem"
         },
         {
           "name": "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon838p2_magnum_principium_2017_see_competence_and_recognitio",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule"
+        "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule",
+        "canon838p2_magnum_principium_2017_see_competence_and_recognitio"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule"
+        "canon838p2_magnum_principium_2017_missing_universal_see_authority_blocks_rule",
+        "canon838p2_magnum_principium_2017_see_competence_and_recognitio"
       ],
       "blocker": null
     },
@@ -54643,33 +56085,35 @@
         "CanonLaw/Stage4/BookIVSubstantive.lean"
       ],
       "lean_declarations": [
-        "ConferenceLiturgicalAuthorityByCanon838p3",
-        "canon838p3_missing_confirmation_blocks_regional_publication",
-        "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication"
+        "ConferenceLiturgicalAuthorityByCanon838p3_2017",
+        "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication",
+        "canon838p3_magnum_principium_2017_conference_publication_needs_prior_confirmation"
       ],
       "declaration_locations": [
         {
-          "name": "ConferenceLiturgicalAuthorityByCanon838p3",
+          "name": "ConferenceLiturgicalAuthorityByCanon838p3_2017",
           "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
           "kind": "def"
-        },
-        {
-          "name": "canon838p3_missing_confirmation_blocks_regional_publication",
-          "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
-          "kind": "theorem"
         },
         {
           "name": "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon838p3_magnum_principium_2017_conference_publication_needs_prior_confirmation",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication"
+        "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication",
+        "canon838p3_magnum_principium_2017_conference_publication_needs_prior_confirmation"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication"
+        "canon838p3_magnum_principium_2017_missing_confirmation_blocks_regional_publication",
+        "canon838p3_magnum_principium_2017_conference_publication_needs_prior_confirmation"
       ],
       "blocker": null
     },
@@ -54721,7 +56165,8 @@
       "lean_declarations": [
         "DiocesanLiturgicalAuthorityByCanon838p4",
         "canon838p4_missing_diocesan_norms_blocks_local_rule",
-        "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule"
+        "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_magnum_principium_2017_bishop_issues_binding_norms_within_competence"
       ],
       "declaration_locations": [
         {
@@ -54738,14 +56183,21 @@
           "name": "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule",
           "module": "CanonLaw/Stage4/BookIVSubstantive.lean",
           "kind": "theorem"
+        },
+        {
+          "name": "canon838p4_magnum_principium_2017_bishop_issues_binding_norms_within_competence",
+          "module": "CanonLaw/Stage4/SacramentalFoundations.lean",
+          "kind": "theorem"
         }
       ],
       "proved_theorem_declarations": [
-        "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule"
+        "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_magnum_principium_2017_bishop_issues_binding_norms_within_competence"
       ],
       "assumed_rule_theorem_declarations": [],
       "substantive_theorem_declarations": [
-        "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule"
+        "canon838p4_magnum_principium_2017_missing_diocesan_norms_blocks_local_rule",
+        "canon838p4_magnum_principium_2017_bishop_issues_binding_norms_within_competence"
       ],
       "blocker": null
     },

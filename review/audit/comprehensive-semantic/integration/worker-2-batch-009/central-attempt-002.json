@@ -1,0 +1,10 @@
+{
+  "attempt": 2,
+  "status": "stopped_invalid_environment",
+  "stage": "lake-build",
+  "reason": "The isolated worktree lacked structural Book I–VII Generated.lean modules. Lake reported missing imports and continued compiling independent modules; the coordinator stopped the guaranteed failing run before claiming a build result.",
+  "log_path": "lake-build-attempt-002.log",
+  "log_sha256": "1a0557fc9e9dd74182da27d9a645b9fd2f70bc6fed61c06d0d74497f039b7d74",
+  "corrective_action": "Run tools/generate_lean.py and tools/generate_versions.py, then rerun central verification from the existing Lake cache with LEAN_NUM_THREADS=2.",
+  "passing_claim": false
+}
