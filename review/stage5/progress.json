@@ -216040,13 +216040,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "5f666ef817d935d419adc17e6e60ed1018a4087c16196eb92f75b0d568f4253c",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "5f666ef817d935d419adc17e6e60ed1018a4087c16196eb92f75b0d568f4253c",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 28592,
@@ -216059,7 +216065,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",

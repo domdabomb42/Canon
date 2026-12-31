@@ -1,0 +1,25 @@
+{
+  "worker": 3,
+  "batch": 9,
+  "primary_credit_delta": 0,
+  "worker_source_proposal_commit": "3f74f9d796a3504d185a0f58aa7010c2f7a9773b",
+  "central_source_review_status": "exact_historical_comparative_english_registered",
+  "registered_id": "CIC:1385:main@1983-aas-85cd71a9fcf1",
+  "historical_latin_clause_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
+  "historical_english_clause_sha256": "5f666ef817d935d419adc17e6e60ed1018a4087c16196eb92f75b0d568f4253c",
+  "locked_pdf_sha256": {
+    "latin_synopsis": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+    "english_synopsis": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b"
+  },
+  "review": "Independently replayed both locked PDF page clips, their exact raw text and normalized clause hashes, and the separate 1385 headings; inspected both committed visual crops. The historical English preserves the illegitimate-profit condition and the censure-or-other-just-penalty alternatives. The Latin source remains the 1983 AAS witness.",
+  "verification": {
+    "historical_english_witness_total": 18,
+    "frozen_primary_identities": 3770,
+    "focused_python_tests_passed": 93,
+    "focused_tests_command": "python -m pytest -q tests/test_stage4_book6_inventory.py tests/test_stage5_applicability_review.py",
+    "historical_translation_registry_sha256": "a0ddcfcbf0784f07ee1e059f1f15d7107987ff2866fbaa15e26ea201702cf59f",
+    "stage4_book6_coverage_sha256": "6e3f9d1642a92380c5252669b1a83f736e56a061ff025ea59b5e792de65e4542",
+    "stage5_progress_sha256": "87ca845df2a43d09f21d09afcce1c5aae74edebe0aa523829aa48764c453c21e"
+  },
+  "limits": "Zero-credit historical comparative translation only. No new primary assessment, current-law applicability, individual sanction, or full semantic verification is certified."
+}

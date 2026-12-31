@@ -63,7 +63,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                 (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
             )["witnesses"]
         }
-        self.assertEqual(len(registered_historical), 17)
+        self.assertEqual(len(registered_historical), 18)
         original = []
         for row in self.rows:
             if row["version_track"] != "pinned_1983_archive_witness":
@@ -126,7 +126,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
 
-    def test_canons1383_and1384_historical_comparative_english_is_exact_and_scoped(self):
+    def test_canons1383_through1385_historical_comparative_english_is_exact_and_scoped(self):
         registered = {
             entry["stable_id"]: entry for entry in json.loads(
                 (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
@@ -135,6 +135,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         for canon, expected_hash in (
             (1383, "8554ad91668b8791f2584aaa70e43277ab845b6c03cf352fd26d3905c4d952c8"),
             (1384, "03692769bb76d9b98a409e8b301d094bf363ede7e0318f8ae041c19d8c4b1af9"),
+            (1385, "5f666ef817d935d419adc17e6e60ed1018a4087c16196eb92f75b0d568f4253c"),
         ):
             stable_id = f"CIC:{canon}:main@1983-aas-85cd71a9fcf1"
             with self.subTest(stable_id=stable_id):
