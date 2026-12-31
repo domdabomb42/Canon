@@ -1,0 +1,18 @@
+{
+  "stable_id": "CIC:835:p4@archive-853b93dd0ad7",
+  "related_official_erratum": "AAS-1983-ERRATUM-835-P4",
+  "primary_credit": 0,
+  "defect": "When the obsolete direct AAS correction is removed, stale corpus or inventory data may still supply its substituted Latin alongside the exact raw Latin. Making raw selection conditional on a live registry entry yields a spurious archive-unspanned row.",
+  "repair": "Choose the retained exact raw archive clause before matching its exact pinned span, independently of which alternate source is registered. Preserve explicit known split recovery and verify the alternate only when separately registered.",
+  "regression_before_repair": {
+    "result": "3 failed",
+    "symptom": "Stable ID omitted after obsolete correction removal with raw Latin kept in inventory only, corpus only, or both."
+  },
+  "regression_after_repair": {
+    "result": "15 passed",
+    "log_sha256": "d05448b43b5fe32c9a018edc64e12ea5fa6a0a6c3edd3e0665bbbbc5fb8c55c4"
+  },
+  "source_history": "Original AAS p152 [1032,1341) and published 1983 erratum p323 [1812,1984) compose to the exact pinned archive text, SHA-256 d961d71868baa4329c2a5550cdb75a040d212154cad9df88327d8ecb64f152af. The obsolete direct proposal is historically preserved and must remain withdrawn from active use.",
+  "source_registry": "No worker registry change. Central withdrawal and independent issue review remain pending.",
+  "test_sha256": "b9abf30968fb5883c3aff91df36fdad60c4e6154857d92ea17bd01f02cdbd8a8"
+}

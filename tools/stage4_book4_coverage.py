@@ -2505,13 +2505,11 @@ def build() -> dict:
             selected = rc[cid]
             selected, split_recovery = recover_known_split(n, cid, selected, canon)
             correction = aas_corrections.get((n, cid))
-            if correction:
-                # An editorial correction does not replace the frozen archive witness.
-                selected = dict(selected)
-                selected["latin_text"] = (
-                    selected.get("raw_latin_text") or clause.get("raw_latin_text")
-                    or selected["latin_text"]
-                )
+            # Generated inputs can retain corrected text after its registry entry is withdrawn.
+            # Resolve the archive witness from its raw text independently of any controlling alternate.
+            archive_latin = selected.get("raw_latin_text") or clause.get("raw_latin_text")
+            if archive_latin and not split_recovery:
+                selected = {**selected, "latin_text": archive_latin}
             parent_spans = {}
             errors = []
             for lang, field in (("la", "latin_text"), ("en", "english_text")):
