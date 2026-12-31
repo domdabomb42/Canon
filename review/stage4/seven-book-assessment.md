@@ -17,7 +17,7 @@ The local inventories and Stage 5 contain 3770 deduplicated versioned clause wit
 ## Reconciliation
 
 - The denominator includes 33 registered amendment witnesses previously absent from Stage 4; 33 have verified mappings and 0 remain unfinished. Stage 5 witnesses still absent: 0.
-- Book VI's former 261 pseudo-historical rows came from a live consolidated Code page and have been replaced with 201 OCR-derived clauses from the original 1983 AAS PDF. 188 have agent visual collation; 7 editorial source reviews remain pending. 15 historical comparative English witnesses are registered with their original Latin retained; these do not certify interpretation or current applicability.
+- Book VI's former 261 pseudo-historical rows came from a live consolidated Code page and have been replaced with 201 OCR-derived clauses from the original 1983 AAS PDF. 188 have agent visual collation; 7 editorial source reviews remain pending. 17 historical comparative English witnesses are registered with their original Latin retained; these do not certify interpretation or current applicability.
 - Book VII has 786/786 tracked complete witnesses after merging reviewed parallel mappings; 0 remain open in its current inventory.
 - Three Book VII item spans (1572 item 4, 1622 item 6, and 1641 item 4) were recovered from the pinned Latin page with exact offsets and clause hashes. Their Stage 5 `archive-unspanned` IDs alias the recovered archive witness; no extra legislative version was created.
 - Every Book I tracked-complete row has a resolvable theorem mapping in the current elaborated declaration registry.

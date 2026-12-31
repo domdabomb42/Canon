@@ -16,6 +16,7 @@ from stage4_book6_coverage import (registered_clauses, registered_translation,
     ORIGINAL_AUTHENTIC_INTERPRETATION_WITNESSES, verified_original_authentic_interpretation_witness)  # noqa: E402
 from book6_1983_witnesses import (SOURCE, SOURCE_SHA256, PAGE_RANGE, digest,
     normalize_fragment, AGENT_VISUALLY_COLLATED, EDITORIALLY_NORMALIZED_TEXT)  # noqa: E402
+from book6_translation_witness import verify_historical_translation  # noqa: E402
 
 
 class Book6InventoryRegressionTests(unittest.TestCase):
@@ -62,7 +63,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                 (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
             )["witnesses"]
         }
-        self.assertEqual(len(registered_historical), 15)
+        self.assertEqual(len(registered_historical), 17)
         original = []
         for row in self.rows:
             if row["version_track"] != "pinned_1983_archive_witness":
@@ -124,6 +125,38 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), len(EDITORIALLY_NORMALIZED_TEXT))
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
+
+    def test_canons1383_and1384_historical_comparative_english_is_exact_and_scoped(self):
+        registered = {
+            entry["stable_id"]: entry for entry in json.loads(
+                (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
+            )["witnesses"]
+        }
+        for canon, expected_hash in (
+            (1383, "8554ad91668b8791f2584aaa70e43277ab845b6c03cf352fd26d3905c4d952c8"),
+            (1384, "03692769bb76d9b98a409e8b301d094bf363ede7e0318f8ae041c19d8c4b1af9"),
+        ):
+            stable_id = f"CIC:{canon}:main@1983-aas-85cd71a9fcf1"
+            with self.subTest(stable_id=stable_id):
+                entry = registered[stable_id]
+                row = self.by_id[stable_id]
+                self.assertEqual(entry["text_sha256"], expected_hash)
+                self.assertEqual(verify_historical_translation(ROOT, entry), entry["text"])
+                self.assertEqual(row["english_text"], entry["text"])
+                self.assertEqual(row["translation_witness"]["language_status"],
+                                 "verified_historical_comparative_translation")
+                self.assertEqual(row["translation_witness"]["text_sha256"], expected_hash)
+                self.assertEqual(entry["source_comparison"]["retained_model_latin_clause_sha256"],
+                                 digest(row["latin_text"]))
+                self.assertFalse(row["legislative_applicability"] == "certified_in_force")
+                shifted = dict(entry)
+                shifted["clause_bbox"] = [entry["clause_bbox"][0] + 65,
+                                          *entry["clause_bbox"][1:]]
+                with self.assertRaises(ValueError):
+                    verify_historical_translation(ROOT, shifted)
+        self.assertEqual(registered["CIC:1384:main@1983-aas-85cd71a9fcf1"]
+                         ["translation_difference"]["status"],
+                         "documented_source_scope_difference")
 
     def test_canon1373_historical_comparative_translation_rebuilds_exactly(self):
         row = next(r for r in self.rows if r["stable_id"] ==

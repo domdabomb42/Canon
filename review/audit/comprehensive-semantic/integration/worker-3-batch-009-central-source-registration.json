@@ -1,0 +1,43 @@
+{
+  "worker": 3,
+  "batch": 9,
+  "primary_credit_delta": 0,
+  "worker_source_proposal_commit": "480ecac2d644ba4eb15783698358d319689e89b4",
+  "central_source_review_status": "exact_historical_comparative_english_registered",
+  "registered_ids": [
+    "CIC:1383:main@1983-aas-85cd71a9fcf1",
+    "CIC:1384:main@1983-aas-85cd71a9fcf1"
+  ],
+  "source_pdf_sha256": {
+    "english": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+    "latin": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21"
+  },
+  "english_clause_sha256": {
+    "CIC:1383:main@1983-aas-85cd71a9fcf1": "8554ad91668b8791f2584aaa70e43277ab845b6c03cf352fd26d3905c4d952c8",
+    "CIC:1384:main@1983-aas-85cd71a9fcf1": "03692769bb76d9b98a409e8b301d094bf363ede7e0318f8ae041c19d8c4b1af9"
+  },
+  "latin_original_clause_sha256": {
+    "CIC:1383:main@1983-aas-85cd71a9fcf1": "194799eab8ebcbe652ffed384eb199649346cd559691418fb08182d4310c9f92",
+    "CIC:1384:main@1983-aas-85cd71a9fcf1": "dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb"
+  },
+  "c1384_latin_synopsis_spacing_difference": "Synopsis extraction inserts a space in cann. 1378- 1383 after a line break; original AAS/reference source and model preserve cann. 1378-1383. No source word or legal clause is invented.",
+  "visual_and_raw_checks": [
+    "Four official PDF raw clipped clauses, page/column bounds, SHA256 hashes and normalized clause hashes replayed independently.",
+    "Four committed visual crops inspected, with historical right-column identity and heading 1383 or 1384 visually confirmed.",
+    "Both English entries passed verify_historical_translation; shifted clip tamper regressions are rejected."
+  ],
+  "generated_sha256": {
+    "historical_translation_registry": "a2cd20219edd42b979c9cf8afd055bdc1e8270db8038145fad57395796cfd8e7",
+    "stage4_book6_coverage": "3bb1cf64f757a4b0c3009a6ef9909385abe98d31a43e6cf170165c8e13662de7",
+    "stage5_progress": "7e25ea922bc39680fe53f0a9f86d05a15a5c769c8f632a894222782819df9839",
+    "stage4_reconciliation": "ffe15782577529c856786e3d6f8909c75616347d532bd9af82e8e8017f0252aa",
+    "seven_book_assessment": "eb64cef8b74665007d7d92563f291aa28aa84ae2a277e1dc34b733d4ca70bec6"
+  },
+  "frozen_primary_identities": 3770,
+  "supplemental_1998_candidates": 1,
+  "historical_english_witness_total": 17,
+  "focused_python_tests_passed": 90,
+  "initial_test_failure_and_resolution": "Initial Stage5 assertion failed because saved Stage5 metadata still reflected 15 historical translations; after reviewed source/version sync, 90 targeted tests passed. The existing exact 1998 version-delta review authorized the version-inventory flag.",
+  "version_delta_review": "review/audit/comprehensive-semantic/integration/worker-3-batch-007-1998-version-inventory-review.json",
+  "limits": "Comparative translation registration only. No primary receipt, current-law applicability, particular penal result or additional Category1 disposition is certified."
+}

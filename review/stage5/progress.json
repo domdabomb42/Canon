@@ -1121,8 +1121,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 2775,
@@ -1156,7 +1156,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -1168,7 +1167,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -1410,8 +1408,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 3349,
@@ -1448,7 +1446,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "jurisdiction_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
@@ -1461,7 +1458,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "jurisdiction_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -2202,8 +2198,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 5227,
@@ -2236,7 +2232,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -2248,7 +2243,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -15263,8 +15257,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 37876,
@@ -15305,7 +15299,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
@@ -15318,7 +15311,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -15780,8 +15772,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 39616,
@@ -15819,7 +15811,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -15831,7 +15822,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -18579,8 +18569,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 46911,
@@ -18619,7 +18609,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "authority_requires_case_review",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
@@ -18632,7 +18621,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "authority_requires_case_review",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
@@ -19743,8 +19731,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 49590,
@@ -19786,7 +19774,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
@@ -19873,7 +19860,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -20185,8 +20171,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 50552,
@@ -20225,7 +20211,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review",
@@ -20238,7 +20223,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -20294,8 +20278,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 50764,
@@ -20337,7 +20321,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "authority_requires_case_review",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
@@ -20351,7 +20334,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "authority_requires_case_review",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
@@ -20407,8 +20389,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "editorial_source_correction": {
             "correction_id": "WEB-163-MAIN",
             "raw_web_provenance": {
@@ -20498,7 +20480,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "source_transcription_review_pending",
@@ -20512,7 +20493,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "source_transcription_review_pending",
@@ -21247,8 +21227,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 53341,
@@ -21286,7 +21266,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -21556,7 +21535,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -21661,8 +21639,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "editorial_source_correction": {
             "correction_id": "WEB-172-P1I1",
             "raw_web_provenance": {
@@ -21751,7 +21729,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "source_transcription_review_pending",
@@ -21871,7 +21848,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "source_transcription_review_pending",
@@ -22752,8 +22728,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 56019,
@@ -22791,7 +22767,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review",
@@ -22804,7 +22779,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "temporal_requires_case_review",
@@ -23685,8 +23659,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 58183,
@@ -23728,7 +23702,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
@@ -23854,7 +23827,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "authority_requires_case_review",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
@@ -24480,8 +24452,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 59891,
@@ -24517,7 +24489,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -24529,7 +24500,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -26449,8 +26419,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 63830,
@@ -26484,7 +26454,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -26496,7 +26465,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -30790,8 +30758,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 10399,
@@ -30824,7 +30792,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -30836,7 +30803,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -31130,8 +31096,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": false,
-          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
+          "alternate_english_span_verified": true,
+          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
           "editorial_source_correction": {
             "correction_id": "WEB-234-P1",
             "raw_web_provenance": {
@@ -31182,7 +31148,6 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
-            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "source_transcription_review_pending",
@@ -31281,7 +31246,6 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
-        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -207736,7 +207700,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1358p2_1983_remitter_may_add_remedy_or_penance"
+            "CanonLaw.Stage4.PenalLaw.canon1358p2_1983_remitter_may_add_remedy_or_penance",
+            "CanonLaw.Stage4.PenalLaw.canon1358p2_1983_competence_without_actual_remission_does_not_establish_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -207836,7 +207801,9 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1359_explicit_remission_does_not_remit_unlisted_penalty",
-            "CanonLaw.Stage4.PenalLaw.canon1359_general_remission_excludes_maliciously_omitted_penalties"
+            "CanonLaw.Stage4.PenalLaw.canon1359_general_remission_excludes_maliciously_omitted_penalties",
+            "CanonLaw.Stage4.PenalLaw.canon1359_general_remission_includes_held_penalty_not_bad_faith_concealed",
+            "CanonLaw.Stage4.PenalLaw.canon1359_particular_remission_includes_same_held_expressly_named_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -207884,7 +207851,9 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1359_1983_general_remission_excludes_bad_faith_omission",
-            "CanonLaw.Stage4.PenalLaw.canon1359_explicit_remission_does_not_remit_unlisted_penalty"
+            "CanonLaw.Stage4.PenalLaw.canon1359_explicit_remission_does_not_remit_unlisted_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1359_general_remission_includes_held_penalty_not_bad_faith_concealed",
+            "CanonLaw.Stage4.PenalLaw.canon1359_particular_remission_includes_same_held_expressly_named_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208128,8 +208097,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1361p1_absent_recipient_is_independent_of_conditional_grant",
+            "CanonLaw.Stage4.PenalLaw.canon1361p1_conditional_grant_is_independent_of_recipient_absence"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -208212,7 +208184,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1361p2_external_forum_remission_requires_writing_without_grave_cause"
+            "CanonLaw.Stage4.PenalLaw.canon1361p2_external_forum_remission_requires_writing_without_grave_cause",
+            "CanonLaw.Stage4.PenalLaw.canon1361p2_external_writing_establishes_form_condition",
+            "CanonLaw.Stage4.PenalLaw.canon1361p2_grave_cause_recommending_other_form_is_exception"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208298,7 +208272,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1361p3_disclosure_without_reputation_or_scandal_reason_is_forbidden"
+            "CanonLaw.Stage4.PenalLaw.canon1361p3_disclosure_without_reputation_or_scandal_reason_is_forbidden",
+            "CanonLaw.Stage4.PenalLaw.canon1361p3_covered_matter_disclosure_allowed_with_qualified_exception",
+            "CanonLaw.Stage4.PenalLaw.canon1361p3_covered_actual_disclosure_without_exception_fails_confidentiality"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208388,7 +208364,9 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1361p4_unrepaired_damage_blocks_remission",
-            "CanonLaw.Stage4.PenalLaw.canon1361p4_reparation_can_be_compelled_even_after_censure_is_remitted"
+            "CanonLaw.Stage4.PenalLaw.canon1361p4_reparation_condition_when_no_harm_or_prudently_judged_repaired",
+            "CanonLaw.Stage4.PenalLaw.canon1361p4_reparation_can_be_compelled_even_after_censure_is_remitted",
+            "CanonLaw.Stage4.PenalLaw.canon1361p4_dismissal_not_in_referenced_paragraphs"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208488,7 +208466,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1361p2_1983_external_forum_needs_writing_or_grave_cause"
+            "CanonLaw.Stage4.PenalLaw.canon1361p2_1983_external_forum_needs_writing_or_grave_cause",
+            "CanonLaw.Stage4.PenalLaw.canon1361p2_1983_external_writing_establishes_form_condition",
+            "CanonLaw.Stage4.PenalLaw.canon1361p2_1983_grave_cause_recommending_other_form_is_exception"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208540,7 +208520,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1361p3_1983_disclosure_needs_reputation_or_scandal_reason"
+            "CanonLaw.Stage4.PenalLaw.canon1361p3_1983_disclosure_needs_reputation_or_scandal_reason",
+            "CanonLaw.Stage4.PenalLaw.canon1361p3_1983_covered_actual_disclosure_without_exception_fails_confidentiality",
+            "CanonLaw.Stage4.PenalLaw.canon1361p3_1983_covered_matter_disclosure_allowed_with_qualified_exception"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208646,7 +208628,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1362p1_general_action_period_is_three_years"
+            "CanonLaw.Stage4.PenalLaw.canon1362p1_general_action_period_is_three_years",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1_any_applicable_revised_exception_excludes_general_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208810,7 +208793,8 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1362p1_enumerated_action_period_is_seven_years",
-            "CanonLaw.Stage4.PenalLaw.canon1362p1_canon1398p1_action_period_is_twenty_years"
+            "CanonLaw.Stage4.PenalLaw.canon1362p1_canon1398p1_action_period_is_twenty_years",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i2_actual_listed_offense_excludes_general_even_if_label_inconsistent"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208891,7 +208875,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1362p1_particular_law_period_is_preserved_as_an_explicit_parameter"
+            "CanonLaw.Stage4.PenalLaw.canon1362p1_particular_law_period_is_preserved_as_an_explicit_parameter",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i3_actual_particular_term_excludes_general_even_if_label_inconsistent",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i3_nonreserved_action_extinguished_after_particular_term"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208981,7 +208967,9 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1362p2_permanent_or_habitual_offense_starts_at_cessation",
-            "CanonLaw.Stage4.PenalLaw.canon1362p2_completed_offense_starts_on_commission_day"
+            "CanonLaw.Stage4.PenalLaw.canon1362p2_completed_offense_starts_on_commission_day",
+            "CanonLaw.Stage4.PenalLaw.canon1362p2_applicable_different_start_rule_displaces_default",
+            "CanonLaw.Stage4.PenalLaw.canon1362p2_actual_reviewed_alternative_start_day_controls"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209073,7 +209061,8 @@
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1362p3_no_book_vii_trigger_no_suspension",
             "CanonLaw.Stage4.PenalLaw.canon1362p3_suspension_expires_after_three_years",
-            "CanonLaw.Stage4.PenalLaw.canon1362p3_process_cessation_resumes_prescription_clock"
+            "CanonLaw.Stage4.PenalLaw.canon1362p3_process_cessation_resumes_prescription_clock",
+            "CanonLaw.Stage4.PenalLaw.canon1362p3_prescription_resumption_preserves_previous_elapsed_time"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209124,7 +209113,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1362p1_1983_general_action_has_three_year_term"
+            "CanonLaw.Stage4.PenalLaw.canon1362p1_1983_general_action_has_three_year_term",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1_1983_any_applicable_exception_excludes_general_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209219,7 +209209,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1362p1i2_1983_four_listed_canons_have_five_year_term"
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i2_1983_four_listed_canons_have_five_year_term",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i2_1983_actual_listed_offense_excludes_general_even_if_label_inconsistent",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i2_1983_nonreserved_listed_action_extinguished_after_five_year_term"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209266,7 +209258,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1362p1i3_1983_particular_law_supplies_its_own_term"
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i3_1983_particular_law_supplies_its_own_term",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i3_1983_actual_particular_term_excludes_general_even_if_label_inconsistent",
+            "CanonLaw.Stage4.PenalLaw.canon1362p1i3_1983_nonreserved_action_extinguished_after_particular_term"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209318,7 +209312,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1362p2_1983_permanent_or_habitual_clock_begins_at_cessation"
+            "CanonLaw.Stage4.PenalLaw.canon1362p2_1983_permanent_or_habitual_clock_begins_at_cessation",
+            "CanonLaw.Stage4.PenalLaw.canon1362p2_1983_noncontinuing_offense_clock_begins_at_commission_day",
+            "CanonLaw.Stage4.PenalLaw.canon1362p2_1983_continuing_offense_without_cessation_has_no_established_start"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209507,7 +209503,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1363_extra_judicial_penalty_uses_same_execution_limitation"
+            "CanonLaw.Stage4.PenalLaw.canon1363_extra_judicial_penalty_uses_same_execution_limitation",
+            "CanonLaw.Stage4.PenalLaw.canon1363p2_timely_adapted_notice_blocks_extrajudicial_extinction"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209559,7 +209556,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1363p1_1983_unnotified_execution_after_original_term_extinguishes_action"
+            "CanonLaw.Stage4.PenalLaw.canon1363p1_1983_unnotified_execution_after_original_term_extinguishes_action",
+            "CanonLaw.Stage4.PenalLaw.canon1363p1_1983_timely_same_sentence_execution_notice_excludes_judicial_expiry"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209706,7 +209704,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1364p1_unestablished_offense_does_not_trigger_automatic_excommunication"
+            "CanonLaw.Stage4.PenalLaw.canon1364p1_named_faith_offense_with_imputability_and_automatic_conditions_incurs_censure",
+            "CanonLaw.Stage4.PenalLaw.canon1364p1_unestablished_offense_does_not_trigger_automatic_excommunication",
+            "CanonLaw.Stage4.PenalLaw.canon1364p1_2021_supplemental_penalty_within_referenced_paragraphs_is_available"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209787,7 +209787,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1364p2_no_prolonged_contumacy_or_grave_scandal_no_additional_penalty_route"
+            "CanonLaw.Stage4.PenalLaw.canon1364p2_no_prolonged_contumacy_or_grave_scandal_no_additional_penalty_route",
+            "CanonLaw.Stage4.PenalLaw.canon1364p2_2021_qualified_defiant_or_scandalous_faith_offense_permits_addition"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -209834,6 +209835,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1364p1_1983_established_faith_offense_and_automatic_conditions_incurs_excommunication",
             "CanonLaw.Stage4.PenalLaw.canon1364p1_1983_original_three_supplemental_penalty_families_are_clerical"
           ],
           "stage4_formalization_status": "complete",
@@ -209881,7 +209883,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1364p2_1983_no_contumacy_or_grave_scandal_blocks_addition"
+            "CanonLaw.Stage4.PenalLaw.canon1364p2_1983_no_contumacy_or_grave_scandal_blocks_addition",
+            "CanonLaw.Stage4.PenalLaw.canon1364p2_1983_qualified_defiant_or_scandalous_faith_offense_permits_addition"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -210423,7 +210426,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1368_public_expression_with_listed_offense_creates_just_penalty_directive"
+            "CanonLaw.Stage4.PenalLaw.canon1368_public_expression_with_listed_offense_creates_just_penalty_directive",
+            "CanonLaw.Stage4.PenalLaw.canon1368_no_actual_listed_medium_no_public_offense_penalty_directive"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -210714,8 +210718,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1370p1_force_against_actual_pontiff_with_automatic_conditions_yields_reserved_excommunication",
+            "CanonLaw.Stage4.PenalLaw.canon1370p1_2021_cleric_additional_penalty_depends_on_delict_gravity"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -210794,6 +210801,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1370p2_2021_episcopal_character_violence_with_automatic_conditions_triggers_interdict",
             "CanonLaw.Stage4.PenalLaw.canon1370p2_force_against_bishop_gives_interdict_and_clerical_suspension"
           ],
           "stage4_formalization_status": "complete",
@@ -210875,7 +210883,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1370p3_force_without_ecclesial_contempt_motive_yields_no_rule_effect"
+            "CanonLaw.Stage4.PenalLaw.canon1370p3_force_without_ecclesial_contempt_motive_yields_no_rule_effect",
+            "CanonLaw.Stage4.PenalLaw.canon1370p3_2021_protected_victim_violence_from_ecclesial_contempt_requires_just_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -210970,6 +210979,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1370p2_1983_episcopal_character_violence_with_automatic_conditions_triggers_interdict",
             "CanonLaw.Stage4.PenalLaw.canon1370p2_1983_bishop_violence_triggers_interdict_and_cleric_suspension"
           ],
           "stage4_formalization_status": "complete",
@@ -211122,8 +211132,11 @@
           },
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1371p1_2021_warned_disobedience_requires_gravity_appropriate_listed_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1371p1_2021_reviewed_listed_gravity_appropriate_candidate_is_available"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211203,8 +211216,10 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1371p2_2021_penal_obligation_violation_requires_listed_penalty"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211282,8 +211297,10 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1371p3_2021_perjury_in_assertion_or_promise_requires_just_penalty"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211361,8 +211378,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1371p4_2021_violation_of_actual_pontifical_secret_requires_listed_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1371p4_2019_instruction_excluded_information_has_no_source_trigger"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211440,8 +211460,10 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1371p5_2021_breach_of_executable_sentence_or_penal_decree_requires_just_penalty"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211529,7 +211551,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1371p6_no_canonical_reporting_duty_no_reporting_offense"
+            "CanonLaw.Stage4.PenalLaw.canon1371p6_no_canonical_reporting_duty_no_reporting_offense",
+            "CanonLaw.Stage4.PenalLaw.canon1371p6_2021_negligent_failure_to_report_requires_listed_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1371p6_required_additional_penalty_must_be_distinct_and_imposed"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -211790,6 +211814,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1372_2021_listed_interference_requires_penalty",
             "CanonLaw.Stage4.PenalLaw.canon1372_offense_uses_canon1336_expiatory_penalty_range",
             "CanonLaw.Stage4.PenalLaw.canon1372_main_revised_trigger_is_either_interference_route"
           ],
@@ -211872,6 +211897,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1372p1i1_2021_ministry_or_use_interference_requires_listed_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1372p1i1_intimidation_requires_subsequent_actual_exercise",
             "CanonLaw.Stage4.PenalLaw.canon1372p1i1_revised_trigger_is_ministry_impediment_or_intimidation"
           ],
           "stage4_formalization_status": "complete",
@@ -211954,7 +211981,8 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1372p1i2_no_interference_or_intimidation_no_election_offense",
-            "CanonLaw.Stage4.PenalLaw.canon1372p1i2_revised_trigger_is_election_impediment_or_intimidation"
+            "CanonLaw.Stage4.PenalLaw.canon1372p1i2_revised_trigger_is_election_impediment_or_intimidation",
+            "CanonLaw.Stage4.PenalLaw.canon1372p1i2_2021_election_interference_requires_listed_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212099,7 +212127,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1373_nonpublic_conduct_does_not_meet_public_incitement_trigger"
+            "CanonLaw.Stage4.PenalLaw.canon1373_nonpublic_conduct_does_not_meet_public_incitement_trigger",
+            "CanonLaw.Stage4.PenalLaw.canon1373_2021_hostility_or_disobedience_requires_interdict_or_other_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1373_revised_trigger_is_public_hostility_or_disobedience"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212152,7 +212182,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1373_1983_hatred_or_disobedience_creates_interdict_or_just_penalty_duty"
+            "CanonLaw.Stage4.PenalLaw.canon1373_1983_hatred_or_disobedience_creates_interdict_or_just_penalty_duty",
+            "CanonLaw.Stage4.PenalLaw.canon1373_1983_unreviewed_scope_does_not_establish_hostility_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212248,7 +212279,10 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1374_no_association_plot_no_membership_or_promotion_offense"
+            "CanonLaw.Stage4.PenalLaw.canon1374_no_association_plot_no_membership_or_promotion_offense",
+            "CanonLaw.Stage4.PenalLaw.canon1374_2021_member_just_penalty_route",
+            "CanonLaw.Stage4.PenalLaw.canon1374_2021_promoter_or_director_interdict_route",
+            "CanonLaw.Stage4.PenalLaw.canon1374_revised_trigger_is_joining_or_promotion_or_direction"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212415,6 +212449,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1375p1_2021_actual_usurpation_requires_just_penalty",
             "CanonLaw.Stage4.PenalLaw.canon1375p1_revised_trigger_is_illegitimate_office_usurpation"
           ],
           "stage4_formalization_status": "complete",
@@ -212500,7 +212535,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1375p2_2021_equivalent_usurpation_requires_same_kind_of_penalty",
             "CanonLaw.Stage4.PenalLaw.canon1375p2_no_illegal_retention_after_deprivation_no_equivalent_usurpation",
+            "CanonLaw.Stage4.PenalLaw.canon1375p2_no_effective_loss_before_retention_no_equivalence",
             "CanonLaw.Stage4.PenalLaw.canon1375p2_revised_trigger_is_illegal_retention_after_deprivation_or_cessation"
           ],
           "stage4_formalization_status": "complete",
@@ -212554,8 +212591,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1375_1983_listed_interference_permits_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1375_1983_prior_exercise_must_precede_intimidation"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -212650,7 +212690,10 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1376p1_revised_trigger_selects_appropriation_or_unauthorized_administration"
+            "CanonLaw.Stage4.PenalLaw.canon1376p1_revised_trigger_selects_appropriation_or_unauthorized_administration",
+            "CanonLaw.Stage4.PenalLaw.canon1376p1_established_deliberate_goods_offense_requires_c1336_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1376p1_listed_penalty_excludes_c1336p5",
+            "CanonLaw.Stage4.PenalLaw.canon1376p1_penalty_does_not_discharge_unrepaired_harm"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212731,7 +212774,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1376p1i1_revised_appropriation_trigger_is_subtraction_or_obstruction"
+            "CanonLaw.Stage4.PenalLaw.canon1376p1i1_revised_appropriation_trigger_is_subtraction_or_obstruction",
+            "CanonLaw.Stage4.PenalLaw.canon1376p1i1_2021_actual_subtraction_or_obstruction_requires_listed_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212818,7 +212862,8 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1376p1i2_no_missing_legal_requirement_no_unauthorized_administration_trigger",
-            "CanonLaw.Stage4.PenalLaw.canon1376p1i2_revised_administration_trigger_requires_act_and_missing_validity_or_liceity_requirement"
+            "CanonLaw.Stage4.PenalLaw.canon1376p1i2_revised_administration_trigger_requires_act_and_missing_validity_or_liceity_requirement",
+            "CanonLaw.Stage4.PenalLaw.canon1376p1i2_2021_actual_unauthorized_alienation_or_administration_requires_listed_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212943,7 +212988,10 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1376p2_revised_trigger_is_grave_fault_or_grave_negligence"
+            "CanonLaw.Stage4.PenalLaw.canon1376p2_revised_trigger_is_grave_fault_or_grave_negligence",
+            "CanonLaw.Stage4.PenalLaw.canon1376p2_established_grave_fault_or_negligence_requires_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1376p2_guide_scope_excludes_censure_candidate",
+            "CanonLaw.Stage4.PenalLaw.canon1376p2_penalty_does_not_discharge_unrepaired_harm"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213079,7 +213127,8 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1376p2i1_grave_culpability_is_required_for_the_grave_fault_route",
-            "CanonLaw.Stage4.PenalLaw.canon1376p2i1_revised_grave_fault_requires_unauthorized_act_and_grave_culpability"
+            "CanonLaw.Stage4.PenalLaw.canon1376p2i1_revised_grave_fault_requires_unauthorized_act_and_grave_culpability",
+            "CanonLaw.Stage4.PenalLaw.canon1376p2i1_2021_actual_grave_personal_fault_requires_just_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213160,7 +213209,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1376p2i2_revised_grave_negligence_is_separate_route"
+            "CanonLaw.Stage4.PenalLaw.canon1376p2i2_revised_grave_negligence_is_separate_route",
+            "CanonLaw.Stage4.PenalLaw.canon1376p2i2_2021_actual_other_grave_negligence_requires_just_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213268,7 +213318,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1376_1983_profanation_of_sacred_thing_requires_just_penalty"
+            "CanonLaw.Stage4.PenalLaw.canon1376_1983_profanation_of_sacred_thing_requires_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1376_1983_no_same_object_profanation_no_duty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213368,7 +213419,12 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1377p1_no_illicit_intent_no_bribery_offer_trigger",
-            "CanonLaw.Stage4.PenalLaw.canon1377p1_revised_trigger_requires_office_intent_and_offer_or_acceptance"
+            "CanonLaw.Stage4.PenalLaw.canon1377p1_revised_trigger_requires_office_intent_and_offer_or_acceptance",
+            "CanonLaw.Stage4.PenalLaw.canon1377p1_2021_active_offer_requires_listed_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1377p1_2021_passive_acceptance_requires_gravity_selected_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1377p1_active_penalty_excludes_c1336p5",
+            "CanonLaw.Stage4.PenalLaw.canon1377p1_active_penalty_preserves_outstanding_repair",
+            "CanonLaw.Stage4.PenalLaw.canon1377p1_passive_penalty_preserves_outstanding_repair"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213458,7 +213514,10 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1377p2_revised_trigger_is_excess_charge_or_personal_benefit"
+            "CanonLaw.Stage4.PenalLaw.canon1377p2_revised_trigger_is_excess_charge_or_personal_benefit",
+            "CanonLaw.Stage4.PenalLaw.canon1377p2_no_excess_if_offering_does_not_exceed_established",
+            "CanonLaw.Stage4.PenalLaw.canon1377p2_2021_actual_excess_charge_requires_appropriate_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1377p2_penalty_preserves_outstanding_repair"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213570,7 +213629,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1377_1983_unlicensed_alienation_requires_just_penalty"
+            "CanonLaw.Stage4.PenalLaw.canon1377_1983_unlicensed_alienation_requires_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1377_1983_no_missing_prescribed_licence_no_duty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213675,7 +213735,9 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1378p1_revised_abuse_trigger_excludes_cases_already_provided_for"
+            "CanonLaw.Stage4.PenalLaw.canon1378p1_revised_abuse_trigger_excludes_cases_already_provided_for",
+            "CanonLaw.Stage4.PenalLaw.canon1378p1_2021_actual_abuse_requires_gravity_selected_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1378p1_2021_abuse_penalty_preserves_outstanding_repair"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213775,7 +213837,9 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1378p2_revised_negligent_route_requires_culpability_illicitness_and_harm_or_scandal",
-            "CanonLaw.Stage4.PenalLaw.canon1378p2_no_damage_or_scandal_no_negligent_abuse_route"
+            "CanonLaw.Stage4.PenalLaw.canon1378p2_no_damage_or_scandal_no_negligent_abuse_route",
+            "CanonLaw.Stage4.PenalLaw.canon1378p2_2021_culpably_negligent_abuse_requires_listed_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1378p2_2021_negligent_abuse_penalty_preserves_outstanding_repair"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213844,7 +213908,9 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1378p1_1983_reviewed_c977_violation_triggers_reserved_excommunication"
+            "CanonLaw.Stage4.PenalLaw.canon1378p1_1983_reviewed_c977_violation_triggers_reserved_excommunication",
+            "CanonLaw.Stage4.PenalLaw.canon1378p1_1983_danger_of_death_excludes_c977_route",
+            "CanonLaw.Stage4.PenalLaw.canon1378p1_1983_known_general_exclusion_blocks_automatic_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213950,8 +214016,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1378p2i1_1983_nonpriest_eucharistic_attempt_is_listed_offense",
+            "CanonLaw.Stage4.PenalLaw.canon1378p2i1_1983_actual_priesthood_excludes_nonpriest_attempt_route"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214005,8 +214074,12 @@
           },
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1378p2i2_1983_incapacity_and_actual_conduct_outside_p1_is_listed_offense",
+            "CanonLaw.Stage4.PenalLaw.canon1378p2i2_1983_known_p1_case_excludes_incapacity_offense",
+            "CanonLaw.Stage4.PenalLaw.canon1378p2i2_1983_same_case_reviewed_capacity_excludes_offense"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214058,7 +214131,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1378p3_1983_gravity_permits_additional_penalty_after_p2"
+            "CanonLaw.Stage4.PenalLaw.canon1378p3_1983_gravity_permits_additional_penalty_after_p2",
+            "CanonLaw.Stage4.PenalLaw.canon1378p3_1983_excommunication_candidate_included_with_censure_conditions"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -214157,8 +214231,13 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1379p1_2021_cumulative_reading_supports_both_reviewed_clerical_censures",
+            "CanonLaw.Stage4.PenalLaw.canon1379p1_2021_status_specific_reading_supports_reviewed_censure",
+            "CanonLaw.Stage4.PenalLaw.canon1379p1_2021_status_specific_reading_excludes_clerical_interdict",
+            "CanonLaw.Stage4.PenalLaw.canon1379p1_2021_no_reviewed_reading_no_automatic_censure_route"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214236,8 +214315,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1379p1i1_2021_established_priesthood_excludes_nonpriest_attempt",
+            "CanonLaw.Stage4.PenalLaw.canon1379p1i1_2021_reviewed_nonpriest_actual_attempt_is_listed"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214312,8 +214394,12 @@
           },
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1379p1i2_2021_known_canon1384_case_excludes_penance_route",
+            "CanonLaw.Stage4.PenalLaw.canon1379p1i2_2021_same_case_reviewed_capacity_excludes_incapacity_offense",
+            "CanonLaw.Stage4.PenalLaw.canon1379p1i2_2021_incapacity_outside_c1384_and_actual_conduct_is_listed_offense"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214392,8 +214478,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1379p2_2021_gravity_allows_reviewed_additional_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1379p2_2021_excommunication_included_with_reviewed_censure_conditions"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214471,8 +214560,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1379p3_2021_each_actual_attempt_has_own_reviewed_excommunication_route",
+            "CanonLaw.Stage4.PenalLaw.canon1379p3_2021_reviewed_cleric_may_receive_dismissal"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214550,8 +214642,11 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1379p4_2021_deliberate_administration_requires_suspension",
+            "CanonLaw.Stage4.PenalLaw.canon1379p4_2021_addition_keeps_suspension_and_excludes_c1336p5"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214626,8 +214721,11 @@
           },
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [],
-          "stage4_formalization_status": "mapping_pending",
+          "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1379p5_2021_simulation_outside_specific_cases_requires_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1379p5_2021_known_specific_same_act_excludes_residual_simulation"
+          ],
+          "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214683,7 +214781,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1379_1983_other_sacrament_simulation_requires_just_penalty"
+            "CanonLaw.Stage4.PenalLaw.canon1379_1983_other_sacrament_simulation_requires_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1379_1983_known_same_canon1378_case_excludes_residual_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -214842,7 +214941,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1380_simoniacal_sacramental_act_enters_enumerated_penalty_range"
+            "CanonLaw.Stage4.PenalLaw.canon1380_simoniacal_sacramental_act_enters_enumerated_penalty_range",
+            "CanonLaw.Stage4.PenalLaw.canon1380_2021_section_five_excluded_from_simony_penalty_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -214895,7 +214995,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1380_1983_simony_in_sacrament_requires_interdict_or_suspension"
+            "CanonLaw.Stage4.PenalLaw.canon1380_1983_simony_in_sacrament_requires_interdict_or_suspension",
+            "CanonLaw.Stage4.PenalLaw.canon1380_1983_suspension_route_requires_reviewed_cleric"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -214993,7 +215094,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1381_established_forbidden_sacred_communication_requires_just_penalty"
+            "CanonLaw.Stage4.PenalLaw.canon1381_established_forbidden_sacred_communication_requires_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1381_2021_known_permission_for_same_participation_excludes_offense"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -215062,7 +215164,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1381p1_1983_office_usurpation_requires_just_penalty"
+            "CanonLaw.Stage4.PenalLaw.canon1381p1_1983_office_usurpation_requires_just_penalty",
+            "CanonLaw.Stage4.PenalLaw.canon1381p1_1983_absent_actual_occupation_blocks_usurpation"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -215176,7 +215279,8 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1381p2_1983_illegitimate_retention_counts_as_usurpation"
+            "CanonLaw.Stage4.PenalLaw.canon1381p2_1983_illegitimate_retention_counts_as_usurpation",
+            "CanonLaw.Stage4.PenalLaw.canon1381p2_1983_requires_retention_strictly_after_effective_loss"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -215278,7 +215382,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1382p1_sacrilegious_disposition_incur_reserved_excommunication"
+            "CanonLaw.Stage4.PenalLaw.canon1382p1_sacrilegious_disposition_incur_reserved_excommunication",
+            "CanonLaw.Stage4.PenalLaw.canon1382p1_2021_reviewed_distinct_clerical_addition_is_permitted"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -215428,7 +215533,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1382_1983_unmandated_episcopal_consecration_triggers_reserved_excommunication"
+            "CanonLaw.Stage4.PenalLaw.canon1382_1983_unmandated_episcopal_consecration_triggers_reserved_excommunication",
+            "CanonLaw.Stage4.PenalLaw.canon1382_1983_known_same_mandate_excludes_local_automatic_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -215554,13 +215660,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "194799eab8ebcbe652ffed384eb199649346cd559691418fb08182d4310c9f92",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "8554ad91668b8791f2584aaa70e43277ab845b6c03cf352fd26d3905c4d952c8",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "8554ad91668b8791f2584aaa70e43277ab845b6c03cf352fd26d3905c4d952c8",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 28189,
@@ -215573,7 +215685,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {
             "temporal": [
               "annum"
@@ -215707,13 +215819,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "03692769bb76d9b98a409e8b301d094bf363ede7e0318f8ae041c19d8c4b1af9",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "03692769bb76d9b98a409e8b301d094bf363ede7e0318f8ae041c19d8c4b1af9",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 28429,
@@ -215726,7 +215844,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {
             "precedence_or_conflict": [
               "praeter"
