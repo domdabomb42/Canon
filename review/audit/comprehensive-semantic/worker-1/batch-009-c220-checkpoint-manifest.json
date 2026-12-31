@@ -1,0 +1,35 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "primary_assessments_added": 1,
+  "completed_batch_credit": 0,
+  "parent_commit": "24b130d268cd316dc50eab1cf4205086e1425cc3",
+  "assigned_ordinal": 401,
+  "stable_id": "CIC:220:main@archive-be259afe3e25",
+  "next_id": "CIC:221:p1@archive-be259afe3e25",
+  "status": "paused_partial_batch_before_next_provision",
+  "file_hashes": {
+    "CanonLaw/Stage4/FaithfulRights.lean": "554803aa31c3a6691c5ae734e5dc3197783d1253cc062a11d7d64aedba23bae9",
+    "tools/stage4_book2_coverage.py": "1455e67b91d5db4c2798b24a95dcf3add614859a4eb02730a1d2019910479878",
+    "tests/fixtures/comprehensive_semantic_worker_1_batch_009.lean": "86fd7a3c1e7b9aa2e07a277ba5135276f77e0e043b470f48e5415e6bd676cd53",
+    "review/audit/comprehensive-semantic/worker-1/assessments.jsonl": "6df1d97aeaa9718f9add06f3b09ec07bd97855e191976e122559e813beaf81a0",
+    "review/audit/comprehensive-semantic/worker-1/checkpoint.json": "39bc87bc821da1fec4093138eca019043d1a9331510ac7c09dea800322eefd79",
+    "review/audit/comprehensive-semantic/worker-1/progress.md": "8b3e0bd960cb7ae552aa45e0ed2d92d0008445e062713179697666c1e90fac64",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c220-individual-regression.log": "ca7f71ff8e43ccaef9abb62b52e4d75471cd632d5d9b214ba0a62457811bf8e7",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c220-source-evidence.json": "8d9cfa6ff4e003b62ce93bf988553309d0ad75e6ce3d4239a178143e979594ed",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c220-source-link-check.lean": "0e8651113587ab9ad17625d0bf1fd4f2f302d7ff482a18a1227078c128646e3d",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c220-source-link-check.log": "0b3b60294d7146cef008e076bf6f95fb51b8cde76692ff67b169f5a2db7526f6"
+  },
+  "file_hashes_worktree": {
+    "CanonLaw/Stage4/FaithfulRights.lean": "2f98882ce989259869fe2af70dc229544659b77fa35ab9de2519224742915b11",
+    "tools/stage4_book2_coverage.py": "69e03f07a70256d9e9edcaf492015df8c0bab50325d63e373b0ed5fbad766d00",
+    "tests/fixtures/comprehensive_semantic_worker_1_batch_009.lean": "f20c590fb81252946863125e76a55cbfdb067c9af5a728f09b2f66f4e9d39c62",
+    "review/audit/comprehensive-semantic/worker-1/assessments.jsonl": "bcc9b135d875113a99edc6e736661b5edfcda57b87f6bec222796b2f1c24efc9",
+    "review/audit/comprehensive-semantic/worker-1/checkpoint.json": "6bf9578cc45c2602aee8719dc95539a9d51011a44748840ae23dc91aa4825554",
+    "review/audit/comprehensive-semantic/worker-1/progress.md": "e237affc9daf652ebc58670328134780ce0cc8f3ff9024a9a3073b4e18fbe06f",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c220-individual-regression.log": "ba5bbfaef6a71e9ec7777eee41a9d8675baf06dcd9ca510d5f7d94f117715f8f",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c220-source-evidence.json": "5259bb3b1d53efad1c40ff1ef3e5b0a651c6acea890c7b7055d1154de6b90bc3",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c220-source-link-check.lean": "6ec08d33bdf36844d9e43b50aeea27eebf57b890592b641b955c6ed139eb59c8",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-c220-source-link-check.log": "78826ca0e551138157d02f140c28fb4b0666d5beaf378f7e0073fe87fb54ecdc"
+  }
+}

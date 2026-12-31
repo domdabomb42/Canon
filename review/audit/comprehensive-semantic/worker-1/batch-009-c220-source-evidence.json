@@ -1,0 +1,49 @@
+{
+  "stable_id": "CIC:220:main@archive-be259afe3e25",
+  "archive_latin": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "cache": "data/raw/866548292b71c90c.html",
+    "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "locked": true,
+    "span": {
+      "start": 5110,
+      "end": 5239
+    },
+    "exact_span": "Nemini licet bonam famam, qua quis gaudet, illegitime laedere, nec ius cuiusque personae ad propriam intimitatem tuendam violare.",
+    "text": "Nemini licet bonam famam, qua quis gaudet, illegitime laedere, nec ius cuiusque personae ad propriam intimitatem tuendam violare."
+  },
+  "archive_english": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "cache": "data/raw/61e2579983c889b1.html",
+    "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "locked": true,
+    "span": {
+      "start": 4477,
+      "end": 4637
+    },
+    "exact_span": "No one is permitted to harm illegitimately the good reputation which a person possesses nor to injure the right of any person to protect his or her own privacy.",
+    "text": "No one is permitted to harm illegitimately the good reputation which a person possesses nor to injure the right of any person to protect his or her own privacy."
+  },
+  "aas_exact": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 65,
+    "start": 1170,
+    "end": 1299,
+    "page_text_sha256": "672d0f3376d0f2cf9af9eec090254e54d7089da772576a8b3d062c29c32a538e",
+    "clause_text_sha256": "83b7c24871d2835d260ee9fb50bd3dad34a8b3d8b2589203c4d2664068fb1fe7",
+    "review_limit": "Rendered OCR authoritative-domain witness supports archived clause. No physical print or law-in-force certification."
+  },
+  "verification": {
+    "targeted_module": "CanonLaw.Stage4.FaithfulRights",
+    "lake_jobs": 104,
+    "lake_exit": 0,
+    "regressions": 4,
+    "direct_mapped_names": 9,
+    "allowed_axioms_only": true
+  },
+  "batch_verified": false
+}

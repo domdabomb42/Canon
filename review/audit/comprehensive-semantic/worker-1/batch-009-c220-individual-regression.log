@@ -1,0 +1,10 @@
+'worker1_c220_actual_illegitimate_reputational_harm_violation' does not depend on any axioms
+'worker1_c220_privacy_protection_independent_of_reputation' does not depend on any axioms
+tmp\worker1-current.lean:33:5: warning: Variable name `actual` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _actual
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'worker1_c220_harm_without_illegitimacy_not_proven_violation' does not depend on any axioms
+'worker1_c220_future_action_not_actual_violation' does not depend on any axioms
