@@ -38,6 +38,22 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         ref = source_ref(row, {})
         self.assertEqual(ref["english_text_sha256"], row["translation_witness"]["text_sha256"])
 
+    def test_c861p2_separates_exact_statute_from_conflicting_article11_example(self):
+        provision = next(p for record in self.state["records"]
+                         for p in record["provisions"]
+                         if p["stable_id"] == "CIC:861:p2@archive-853b93dd0ad7")
+        conflict = provision["supplementary_authority_source_conflict"]
+        self.assertEqual(conflict["minister_role_translation_status"],
+                         "conflicting_in_example_paragraph")
+        self.assertEqual(conflict["example_paragraph_model_declarations"], [])
+        self.assertFalse(conflict["example_translation_usable_for_model"])
+        self.assertFalse(conflict["law_in_force_certified"])
+        self.assertNotIn("source_transcription_review_pending",
+                         provision["unresolved_applicability"])
+        self.assertNotIn("source_witness_conflict_review_pending",
+                         provision["unresolved_applicability"])
+        self.assertIn("authority_requires_case_review", provision["unresolved_applicability"])
+
     def test_recovered_source_spans_are_distinct_from_independent_review(self):
         rows = self.state["records"]
         self.assertTrue(all(not r["fully_integrated"] for r in rows))

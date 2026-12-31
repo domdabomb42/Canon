@@ -1,0 +1,26 @@
+{
+  "reviewer": "coordinator",
+  "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+  "issue_id": "W2-c861p2-article11-example-role-source",
+  "category": "CATEGORY_2",
+  "decision": "accepted_resolved_source_translation_discrepancy",
+  "primary_credit_delta": 0,
+  "worker_source_commit": "306f19c6aa743b5ec8d2170716c249f47e96b3a3",
+  "source_evidence": {
+    "original_aas_latin_sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+    "official_english_sha256": "981aa4de64e61b10ea54b8fa06695116db3c5a0aabb48f462d016925fd9c8cc6",
+    "original_example_minister_role": "ministri extraordinarii",
+    "english_example_minister_role": "ordinary minister",
+    "exact_review": "Both complete locked documents and all six opening/example/approval slices passed page or HTML block hashes after transfer to the isolated integration worktree. The AAS printed p874 was visually checked. No missing authoritative source is required to document the mismatch. No official erratum or harmonized translation was invented."
+  },
+  "stage4_disposition": "The c861 p2 Book IV row now preserves the original Article 11 Latin and conflicting official English as separate supplementary witnesses. Only the uncontested opening paragraph has declaration links. The disputed example has an empty declaration list and is marked unusable for model premises; the statutory c861 p2 source and original archive identity remain separate.",
+  "stage5_disposition": "The exact WEB-861-P2 statutory AAS correction and raw archive are both hash-checked. Stage 5 now carries a narrow Article 11 source-conflict record and removes the two stale source-transcription/conflict-pending flags for this provision only. Authority, jurisdiction, legislative history and effective scope remain open to case-specific review. No law-in-force status is certified.",
+  "verification": {
+    "book4_coverage_provisions": 741,
+    "stage5_frozen_primary_identities": 3770,
+    "focused_source_and_stage5_python_tests": 37,
+    "new_c861_source_tests": 4,
+    "separate_preexisting_test_failure": "Two parametrizations in the prior c835p4 alternate-source test initially failed because a registry-removal fixture dropped the archive identity. This is a separate fixable source-generator defect; Worker 2 supplied source-only repair 4309d779, which awaits central integration and registry withdrawal. It is not attributed to the c861 repair."
+  },
+  "remaining_legal_review": "The canonical classification of a concrete nonordained minister and applicability of the 1997 instruction remain conditional. This source repair does not select a c861 p2 Category 1 reading or certify a case outcome."
+}

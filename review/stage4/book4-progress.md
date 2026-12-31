@@ -23,6 +23,6 @@ Completion requires an exact Latin witness span and a substantive derived theore
 ## Verification
 
 - Full `lake build`: passed (1,952 jobs).
-- `python tools/audit.py`: passed (21,986 declarations, 9,973 theorems, zero violations).
+- `python tools/audit.py`: passed (22,800 declarations, 10,076 theorems, zero violations).
 - `python -m pytest tests -q`: passed (102 tests).
 - `python tools/stage4_book4_coverage.py`: passed source-hash/span and source-to-declaration checks for all 741 clause witnesses; split archive fragments are recovered from their pinned containing-canon witnesses and recorded in the coverage JSON.

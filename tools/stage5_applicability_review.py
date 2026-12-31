@@ -1491,6 +1491,39 @@ def main() -> None:
                 provision.update(translation_provenance)
                 if "translation_semantic_discrepancy" not in translation_provenance:
                     provision.pop("translation_semantic_discrepancy", None)
+                if stable == "CIC:861:p2@archive-853b93dd0ad7":
+                    supplement = row.get("article11_supplementary_source_provenance") or {}
+                    witnesses = supplement.get("source_witnesses") or {}
+                    original = witnesses.get("promulgated_aas_latin_original") or {}
+                    english = witnesses.get("official_conflicting_english_translation") or {}
+                    if (row.get("source_correction_id") != "WEB-861-P2" or
+                            row.get("source_transcription_status") != "exact_clause_span_hash_verified" or
+                            row.get("source_witness", {}).get("clause_text_sha256") != hashlib.sha256(row["latin_text"].encode("utf-8")).hexdigest() or
+                            row.get("controlling_source_witness", {}).get("clause_text_sha256") != provision["latin_excerpt_sha256"] or
+                            original.get("verification") != "exact_document_and_slices_verified" or
+                            english.get("verification") != "exact_document_and_slices_verified" or
+                            supplement.get("example_translation_usable_for_model") is not False or
+                            supplement.get("example_paragraph_model_declarations") != []):
+                        raise SystemExit("c861 p2 exact statutory and Article 11 source review is incomplete")
+                    provision["supplementary_authority_source_conflict"] = {
+                        "instrument": supplement["instrument"],
+                        "article": supplement["article"],
+                        "evidence_path": supplement["evidence_path"],
+                        "raw_archive_latin_clause_sha256": row["source_witness"]["clause_text_sha256"],
+                        "controlling_aas_latin_clause_sha256": row["controlling_source_witness"]["clause_text_sha256"],
+                        "original_latin_sha256": original["sha256"],
+                        "conflicting_english_sha256": english["sha256"],
+                        "minister_role_translation_status": supplement["minister_role_translation_status"],
+                        "opening_paragraph_model_declarations": supplement["opening_paragraph_model_declarations"],
+                        "example_paragraph_model_declarations": [],
+                        "example_translation_usable_for_model": False,
+                        "law_in_force_certified": False,
+                    }
+                    provision["unresolved_applicability"] = sorted(
+                        set(provision["unresolved_applicability"]) - {
+                            "source_transcription_review_pending",
+                            "source_witness_conflict_review_pending",
+                        })
                 if "@1983-aas-" in stable and record["book"] == 6:
                     new_source = source_ref(row, roster[record["canon"] - 1])
                     new_text_hash = hashlib.sha256(row["latin_text"].encode()).hexdigest()
