@@ -1,0 +1,28 @@
+{
+  "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+  "disposition": "CATEGORY_1_accepted_conditional_only",
+  "primary_credit_delta": 0,
+  "technical_verification": "pending_worker_3_ordinal_387",
+  "worker_proposal_sha256": "c2392a85802583d6e017cd0554338e01bb8d0b5799adac0f964855b6c2eec281",
+  "worker_source_supplement_sha256": "b1954f9c9e536386f4b535e3b07a3b1612690af66d6e223e9bd6393463b23c4e",
+  "independent_source_checks": {
+    "promulgation_pdf_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a",
+    "canon_1379_page_31_normalized_sha256": "f6a6423abab648d8fd6acc8c90e8e63ae8d539c92977456501850877395df500",
+    "canon_1379_heading_span_sha256": "fc10727a0ae23ec69291c5f986325db540beb2c9720f3d0e839d0cee6fe1562a",
+    "canon_1370_parallel_text": "et, si sit clericus, etiam",
+    "canon_1390_page_32_normalized_sha256": "f7f8d68e5c9c754c1cd086849d223f8ac9984ed1a9ffec9789bfcb60a1920474",
+    "canon_1390_conjunctive_span_sha256": "d60096129202247e684ea46411720c5e716d548f5a3d87bedb8c0114538bf15a",
+    "dicastery_english_guide_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+    "dicastery_italian_guide_sha256": "0b8580f76a132ba6438eba1a4fc18c50e383860a73e0272ccd7ee144b9ff7771",
+    "guide_observation": "English section 119 describes the cleric route with or; Italian section 119 says a cui si aggiunge anche la sospensione. These advisory witnesses do not themselves settle the statutory operator."
+  },
+  "exact_uncertainty": "For one otherwise qualifying cleric under revised canon 1379 paragraph 1, does vel, si clericus sit, etiam suspensionis make automatic interdict plus suspension available, or suspension alone?",
+  "competing_readings": [
+    "Cumulative: interdict is the base censure and a cleric additionally incurs suspension when each sanction's general conditions are independently met.",
+    "Status-specific: vel selects the interdict route for a noncleric and the suspension route for a cleric; the heading supplies no additional interdict for that cleric."
+  ],
+  "resolution_attempts": "Compared exact 2021 Latin and official English, the revised canon 1370 and 1390 conjunctive parallels, canons 14 and 16-18, Dicastery guide sections 117-119 across languages, the indexed authentic and particular responses, and the cited secondary cumulative reception. No reviewed controlling clarification resolves this narrow clash.",
+  "reason_further_resolution_unjustified": "Selecting one route would decide a second automatic penal censure despite a defensible alternative. That legal classification requires qualified penal canon-law review or further controlling authority. More compilation or additional Boolean tests cannot decide the meaning of the promulgated vel/etiam phrase.",
+  "model_constraint": "Preserve both routes as explicit conditional alternatives; leave the interpretation selection unset; require all separate censure and exclusion premises; derive no actual penalty or law-in-force conclusion.",
+  "limits": "This accepts only the existence of a genuine interpretation uncertainty. It does not approve the pending worker model, proof, receipt, application to an individual, or present law-in-force status. Category 2 source defects and Category 3 verification defects remain independently actionable."
+}
