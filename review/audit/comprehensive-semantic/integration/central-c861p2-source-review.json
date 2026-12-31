@@ -1,0 +1,37 @@
+{
+  "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+  "proposal_id": "WEB-861-P2",
+  "disposition": "source_correction_independently_verified_pending_batch_integration",
+  "primary_credit_delta": 0,
+  "finding": "The pinned Vatican archive Latin has 'baptismus confert' and a comma between the emergency-minister route and pastoral duty. The Vatican-hosted AAS OCR-retypeset source has 'baptismum confert' and a semicolon. The official English text and the rendered AAS page corroborate the distinct pastoral-duty clause.",
+  "controlling_witness": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "page_zero_based": 187,
+    "raw_page_sha256": "11244c1c27583fb94610c7dd5532670074e9d18bec100723743a67058edee8c7",
+    "normalized_page_sha256": "cc79e356f01d50cc4ca24b96927cb3114954912614f512be050e4e0b303c5549",
+    "normalized_span": [617, 920],
+    "clause_sha256": "61fd3987fd3af8b2d346cc2b8abd12693df18d3db159a61d66019ee75d47b108",
+    "text": "Absente aut impedito ministro ordinario, licite baptismum confert catechista aliusve ad hoc munus ab Ordinario loci deputatus, immo, in casu necessitatis, quilibet homo debita intentione motus; solliciti sint animarum pastores, praesertim parochus, ut christifideles de recto baptizandi modo edoceantur.",
+    "visual_excerpt": {
+      "path": "review/audit/comprehensive-semantic/integration/central-c861p2-aas-p157.png",
+      "sha256": "2e873e29c01f90fc59128643934bc1607ff7359d5344bd9e5575bcedb4c6370b"
+    }
+  },
+  "archive_witness": {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "observed_variant": "baptismus confert ... motus solliciti sint"
+  },
+  "english_corroboration": {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+    "source_sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "text": "When an ordinary minister is absent or impeded, a catechist or another person designated for this function by the local ordinary, or in a case of necessity any person with the right intention, confers baptism licitly. Pastors of souls, especially the pastor of a parish, are to be concerned that the Christian faithful are taught the correct way to baptize.",
+    "review_scope": "The English witness separates the baptism-minister rule from the pastoral-care instruction; it is corroborative and does not replace the Latin source."
+  },
+  "limits": [
+    "The AAS source is an OCR-retypeset PDF; physical-print collation is not certified here.",
+    "This correction does not decide the scope of 'aliusve ad hoc munus' or certify a case-specific permission, validity, or licitness finding.",
+    "This source review does not certify current law-in-force status."
+  ]
+}
