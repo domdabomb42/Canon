@@ -1,0 +1,40 @@
+{
+  "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+  "disposition": "historical_translation_witness_independently_verified_pending_batch_integration",
+  "primary_credit_delta": 0,
+  "source_scope": "1983 comparative English only; no current law-in-force claim or case-specific penalty conclusion.",
+  "latin_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+    "sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+    "page_zero_based": 23,
+    "clip": [306, 685, 556, 730],
+    "raw_sha256": "f09b45f5df33a9cb3eb713dd542b352cf7739ae7b25e2d10535fc54e3fa17299",
+    "marker_codepoints": ["U+00A7", "U+0033", "U+002E", "U+0020"],
+    "normalized_clause_sha256_after_marker_removal": "a6f6dd486d8e126f4812746c349ff98c24739abc2b5a9d302a8a2caea0ac1c4f",
+    "text": "In casibus de quibus in §2, pro delicti gravitate, aliae poenae, non exclusa excommunicatione, addi possunt."
+  },
+  "english_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+    "sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+    "page_zero_based": 27,
+    "clip": [326, 644, 540, 705],
+    "raw_sha256": "224282438fb73b6257c462cffb7966d942e3724ec19f176f2c23e5411f29fd01",
+    "normalized_clause_sha256": "ec1699860be546fbd08313162958473971d832bd565f64522f743e7f96c1f50c",
+    "text": "In the cases mentioned in §2, other penalties, not excluding excommunication, can be added according to the gravity of the delict."
+  },
+  "visual_evidence": [
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p3-synopsis-la.png",
+      "sha256": "f2826b2ff1ffb962f5051f80a2673295e538c9970786a06adca29bf25f8936da"
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p3-synopsis-en.png",
+      "sha256": "224ee733c43589f0ba0066222c8a9121e53b612274ca9ce7712c1ec75a2781ea"
+    }
+  ],
+  "review_checks": [
+    "Recomputed both official PDF hashes and exact clipped raw extraction hashes from local bytes.",
+    "Verified the Latin paragraph label is U+00A7 U+0033 U+002E U+0020 and removed only that structural label for comparison.",
+    "Visually inspected the Latin and English excerpts and retained both historical witness hashes."
+  ]
+}
