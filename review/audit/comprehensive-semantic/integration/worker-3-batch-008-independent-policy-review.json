@@ -1,0 +1,940 @@
+{
+  "reviewer": "coordinator",
+  "worker": 3,
+  "batch": 8,
+  "primary_commit": "2302d403a8f70d97696084879d515c211aa7109f",
+  "latest_triage_commit": "4746a1e",
+  "primary_receipts": 50,
+  "findings_reviewed": {
+    "CATEGORY_1": 3,
+    "CATEGORY_2": 37,
+    "CATEGORY_3": 0
+  },
+  "independent_category_1_reviews": [
+    {
+      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1373-1983-historical-public-or-subject-scope",
+      "decision": "accept_genuine_conditional_uncertainty",
+      "exact_uncertainty": "Whether publice aut subditorum in the original first hostility-incitement route requires both publicity and subject audience or permits either one.",
+      "competing_readings": [
+        "Both publicity and subject audience are required, as the exact historical comparative English suggests.",
+        "The original Latin aut makes publicity and subject audience alternatives, with all other offense and penalty conditions independently required."
+      ],
+      "evidence_and_attempts": "The original AAS Latin, official historical Latin/English synopsis clips, canon 18's strict penal construction and the Dicastery Guide section 107 for the revised wording were compared independently and recorded in central-c1373-source-and-category1-review.json. The historical comparative translation is now registered; it does not erase original aut or decide its syntactic reach.",
+      "why_unresolved": "Neither cross-canon strict construction nor the Guide's revised-canon explanation controls this original audience operator. A qualified penal canonist must choose a reading for application.",
+      "model_boundary": "Both readings remain explicit, no default branch and no individual penal conclusion. The separate disobedience route remains distinct."
+    },
+    {
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1376p2-2021-just-penalty-vs-official-guide-expiatory-scope",
+      "decision": "accept_genuine_conditional_uncertainty",
+      "exact_uncertainty": "Whether the promulgated generic iusta poena permits a separately qualified censure candidate or the official Dicastery Guide section 111 confines this offense class to expiatory penalties.",
+      "competing_readings": [
+        "A nonperpetual censure can be considered only after the separate canon 1349, canon 1347 and all penal conditions are satisfied; this asserts no actual lawful censure.",
+        "The Guide's expiatory-only explanation excludes the same nonexpiatory candidate even if general conditions are met."
+      ],
+      "evidence_and_attempts": "The corrected Latin clause hash 40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553 replaces the earlier extraction-spacing hash in the prior central review. The official English omission is separately registered. The independent review compared the exact Latin and English, the Guide section 111 in English, Italian and Spanish, and revised canons 1347 and 1349. No authentic interpretation settling this class was identified.",
+      "why_unresolved": "The explanatory Guide consistently narrows the class but the promulgated general wording does not expressly exclude a nonexpiatory candidate. Choosing legal force for that guidance requires qualified canonical interpretation.",
+      "model_boundary": "The same candidate identity and separate warning, contumacy, duration and competence checks are modeled; neither branch asserts a lawful actual penalty."
+    },
+    {
+      "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p1-revised-cleric-automatic-censure-combination",
+      "decision": "accept_genuine_conditional_uncertainty",
+      "exact_uncertainty": "Whether revised vel, si clericus sit, etiam suspensionis gives a qualifying cleric interdict plus suspension or suspension alone.",
+      "competing_readings": [
+        "Interdict is the base censure with suspension added for a cleric, subject to each censure's separate incurrence conditions.",
+        "The vel selects status-specific routes, with suspension for a cleric and no additional interdict inferred from this clause."
+      ],
+      "evidence_and_attempts": "The exact promulgated Latin, official English, parallel revised canons 1370 and 1390, canons 14 and 16–18, and Dicastery Guide sections 117–119 in English and Italian were independently compared in central-c1379p1-category1-review.json. The Guide descriptions differ across languages/sections. Batch008 model and fixture now compile, removing the earlier technical-verification caveat in that central review.",
+      "why_unresolved": "Choosing one reading changes whether a second automatic censure attaches. No reviewed controlling clarification resolves vel with etiam for this clause; qualified penal canonical interpretation is required.",
+      "model_boundary": "The two sanction routes remain conditional; actual offender, offense, exclusions and incurrence are not inferred."
+    }
+  ],
+  "category_2_reviews": [
+    {
+      "stable_id": "CIC:1371:p2@CIC:1371:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1371p2-2021-exact-Latin-spacing",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Registered Latin pypdf extraction inserted a space into numeric paragraph range 2 -4; rendered official PDF reads 2-4.",
+      "evidence_reviewed": [
+        "Book VI generation complete; 2 focused pytest passed; targeted PenalLaw build and individual Batch008 fixture passed."
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1371p5-2021-Latin-penal-decree-English-scope-omission",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Official English translation lists executive sentence only; authoritative Latin separately names executable penal decree. Prior mapping did not preserve the exact documented discrepancy.",
+      "evidence_reviewed": [
+        "Book VI coverage regenerated and exact discrepancy hash verified; 9 mapped axiom probes passed with zero dependencies; cumulative Batch008 fixture compiled with executable sentence, executable penal decree, nonexecutability, wrong decision and censure/other just penalty positive/negative routes."
+      ],
+      "independent_central_check": "The exact Latin and English are kept as separate witnesses, the material translation scope difference is explicit in generated metadata and source-relative model/test, and no English wording is silently substituted for Latin.",
+      "evidence_group": "translation_scope"
+    },
+    {
+      "stable_id": "CIC:1371:p6@CIC:1371:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1371p6-2021-English-exact-alternate-extraction",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Registered extraction inserted internal space in printed 2-4.",
+      "evidence_reviewed": [
+        "Book VI regeneration and 33 inventory tests passed; source-bound mapped 10 declarations probed without axioms and cumulative Batch008 fixture compiled."
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1373-1983-comparative-English-historical-witness-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Historical English is marked unavailable in the frozen provision despite a precise historical comparative English rendering in official June 2022 synopsis. Narrow registration is proposed; independent coordinator acceptance and registry update remain pending.",
+      "evidence_reviewed": [
+        "Central integration review/audit/comprehensive-semantic/integration/central-c1373-source-and-category1-review.json SHA256 982ebed018c484e3c78f641f09b8560a85dd47e29ce68d8ea095c4a8b83c7a1c",
+        "Central integration working tree data/historical_translation_witnesses.json SHA256 12f25d58bda02da7fb1a8aaf31c538df9ea19eeed7c2b49b4eb9a0911531bc6a",
+        "Central integration working tree tools/stage4_book6_coverage.py SHA256 750fffc4ffa214619f687fa237c8ae2a634a54ae7af98abe7059e1ee557fe8f5",
+        "Central integration working tree review/stage4/book6-coverage.json SHA256 3ee80ed2a362c3ab9dc7320bb60ebd1d2fddd1f471afe8968f7c48edfd96cc88",
+        "Central integration working tree review/stage5/progress.json SHA256 62c42673538cf8b17e2a4c3b5ffd6c6e3a857615dbd7c08cd86adbfac565d2e1",
+        "Coordinator reports exact-source verification, regenerated Book VI and synced Stage 5, 31/31 focused central inventory tests passed. Primary batch integration still pending."
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1374:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1374-1983-comparative-English-historical-witness-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "The frozen historical English is null despite official comparative translation printed in the original right column. Model defects corrected with scope and explicit penalty conditions; separate source registration pending.",
+      "evidence_reviewed": [
+        "Central integration review/audit/comprehensive-semantic/integration/central-c1374-historical-translation-review.json SHA256 b67d8e35cb8d578f52ebc0d658a3b4e37b92b9f35532ed962fb28f4870b875a4",
+        "Central integration working tree data/historical_translation_witnesses.json SHA256 12f25d58bda02da7fb1a8aaf31c538df9ea19eeed7c2b49b4eb9a0911531bc6a",
+        "Central integration working tree tools/stage4_book6_coverage.py SHA256 750fffc4ffa214619f687fa237c8ae2a634a54ae7af98abe7059e1ee557fe8f5",
+        "Central integration working tree review/stage4/book6-coverage.json SHA256 3ee80ed2a362c3ab9dc7320bb60ebd1d2fddd1f471afe8968f7c48edfd96cc88",
+        "Central integration working tree review/stage5/progress.json SHA256 62c42673538cf8b17e2a4c3b5ffd6c6e3a857615dbd7c08cd86adbfac565d2e1",
+        "Coordinator reports exact-source verification, regenerated Book VI and synced Stage 5, 31/31 focused central inventory tests passed. Primary batch integration still pending."
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1374-2021-moderatur-vs-takes-office-translation-scope",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "The unchanged Latin moderatur is modeled as actual direction/management, while revised official English takes office can be read as any office, even nonmanagerial. Exact official historical comparative English says directs. No source-supported inference every office automatically constitutes directing.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+          "registry_application_pending": false,
+          "english_source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+          "english_clause_sha256": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55",
+          "latin_clause_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+          "promulgation_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        }
+      ],
+      "independent_central_check": "The exact Latin and English are kept as separate witnesses, the material translation scope difference is explicit in generated metadata and source-relative model/test, and no English wording is silently substituted for Latin.",
+      "evidence_group": "translation_scope"
+    },
+    {
+      "stable_id": "CIC:1375:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1375-1983-comparative-English-historical-witness-registration-and-tense-intensity",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen registered historical English null despite exact official historic right-column translation. Comparative English uses exercises and greatly intimidate; Latin actual earlier exercuit and perterrent retained. Both historical sources agree permissive consequence; prior mandatory Lean duty contradicted them.",
+      "evidence_reviewed": [
+        "Central integration review/audit/comprehensive-semantic/integration/central-c1375-historical-translation-review.json SHA256 67d53cf6df2eeef845b4ff5ca457dc23e3d130f3c499eb463f416cd2c1e8ecac",
+        "Central integration working tree data/historical_translation_witnesses.json SHA256 12f25d58bda02da7fb1a8aaf31c538df9ea19eeed7c2b49b4eb9a0911531bc6a",
+        "Central integration working tree tools/stage4_book6_coverage.py SHA256 750fffc4ffa214619f687fa237c8ae2a634a54ae7af98abe7059e1ee557fe8f5",
+        "Central integration working tree review/stage4/book6-coverage.json SHA256 3ee80ed2a362c3ab9dc7320bb60ebd1d2fddd1f471afe8968f7c48edfd96cc88",
+        "Central integration working tree review/stage5/progress.json SHA256 62c42673538cf8b17e2a4c3b5ffd6c6e3a857615dbd7c08cd86adbfac565d2e1",
+        "Coordinator reports exact-source verification, regenerated Book VI and synced Stage 5, 31/31 focused central inventory tests passed. Primary batch integration still pending."
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1376-1983-AAS-OCR-profanat-editorial-diacritic",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Pinned OCR retypeset AAS reads profanât; separate official printed LEV and official historical Latin comparative witness read profanat. Corrected editorial reading with original physical AAS print unverified.",
+      "evidence_reviewed": [
+        "tools/book6_1983_witnesses.py editorial_diacritic_normalization with raw and corrected hashes and exact LEV witness; regenerated review/stage4/book6-1983-source-witnesses.json and review/stage4/book6-coverage.json.",
+        "36 focused source tests passed; 8 mapped declarations no axioms, cumulative fixture verified. Corrected normalized clause SHA c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438; frozen normalized SHA d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc."
+      ],
+      "independent_central_check": "The raw original extraction is retained with the corrected editorial reading corroborated by separate printed or comparative Latin witnesses; source-bound hash and tamper checks pass.",
+      "evidence_group": "historical_ocr_or_editorial"
+    },
+    {
+      "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1376-1983-comparative-English-historical-witness-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen historical English null despite exact official comparative historical right-column text; central registration proposed, independent source review pending.",
+      "evidence_reviewed": [
+        {
+          "path": "review/audit/comprehensive-semantic/integration/central-c1376-source-review.json",
+          "worktree": "Canon-central-integration",
+          "sha256": "a77ecfde279ae8c4eab6f9cab2f66eb8bb26ea2899789d10bf8bb5d978e627ad"
+        },
+        {
+          "path": "data/historical_translation_witnesses.json",
+          "worktree": "Canon-central-integration",
+          "sha256": "f06dd57870e6bad4674f699c51c1f6e5d3835931b1de66aa38d87818be634f86"
+        },
+        {
+          "path": "review/stage4/book6-coverage.json",
+          "worktree": "Canon-central-integration",
+          "sha256": "0ee588055d2e125668a7e92099a99f89ce47de145f6f2f9c07fec2df2d113336"
+        },
+        {
+          "path": "review/stage5/progress.json",
+          "worktree": "Canon-central-integration",
+          "sha256": "264eab76595779034782365ea858c4b9822e8469f71df5b70430b4b03cc3b8c4"
+        },
+        {
+          "historical_translation_text_sha256": "1cc0ff0261fe134877c50e1acd18abd5f84d3e79fab9e3160cac580ff718d71b",
+          "scope": "Same stable ID exact historical comparative witness independently verified, registered and propagated. Latin source remains primary."
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1376p2-2021-Latin-comma-spacing-extraction",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen Latin privatione , extraction has internal space before punctuation; same official PDF bytes independently normalize privatione,.",
+      "evidence_reviewed": [
+        "Registered spacing recovery retains Latin old SHA 058ba2ff… and corrected clause 40d90542… at same PDF index11 [996,1085); Book VI regenerated and 37 focused source tests pass including tamper regression.",
+        "25 exact mapped declarations no axioms, cumulative Batch008 fixture compiled."
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1376p2-2021-English-omission-iusta-poena",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Official English omits express Latin just penalty, while retaining general punishment, office deprivation not excluded and repair obligation. Exact official strings and hashes are preserved; local model uses Latin.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+          "registry_application_pending": false,
+          "english_source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+          "english_clause_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+          "latin_clause_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
+          "promulgation_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a",
+          "prior_independent_source_review": {
+            "review_path": "review/audit/comprehensive-semantic/integration/central-c1376p2-source-review.json",
+            "commit": "f8710ad23d26d196e3588e5c57ee3a1a7a891021",
+            "git_blob_sha256": "1749209f3dcfae5de4ed93957a196e924ac14841f25c793575d57c453c07cfe9"
+          }
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        }
+      ],
+      "independent_central_check": "The exact Latin and English are kept as separate witnesses, the material translation scope difference is explicit in generated metadata and source-relative model/test, and no English wording is silently substituted for Latin.",
+      "evidence_group": "translation_scope"
+    },
+    {
+      "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1377-1983-AAS-OCR-alienat-editorial-diacritics",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Pinned OCR retypeset AAS reads aliénât; separate 1983 LEV and official historical Latin comparative witness read alienat. No substantive difference from anomalous accents. Corrected and reverified locally.",
+      "evidence_reviewed": [
+        "Editorial diacritic normalization in tools/book6_1983_witnesses.py, generated source/coverage exact stable ID, 8 editorial source records and 188 agent visual rows. Corrected SHA 150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96, original normalized SHA 6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b.",
+        "37 focused source tests passed, eight exact mapped declarations no axioms, cumulative Batch008 fixture verification passed."
+      ],
+      "independent_central_check": "The raw original extraction is retained with the corrected editorial reading corroborated by separate printed or comparative Latin witnesses; source-bound hash and tamper checks pass.",
+      "evidence_group": "historical_ocr_or_editorial"
+    },
+    {
+      "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1377-1983-comparative-English-historical-witness-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Exact official historical comparative English text located; original frozen registered translation null. Central narrow registration proposed.",
+      "evidence_reviewed": [
+        {
+          "path": "review/audit/comprehensive-semantic/integration/central-c1377-source-review.json",
+          "worktree": "Canon-central-integration",
+          "sha256": "b1f95276b563c703c8fa76fc6ecaf0c66eb21d3a9ceed01185bada61f47950c1"
+        },
+        {
+          "path": "data/historical_translation_witnesses.json",
+          "worktree": "Canon-central-integration",
+          "sha256": "f06dd57870e6bad4674f699c51c1f6e5d3835931b1de66aa38d87818be634f86"
+        },
+        {
+          "path": "review/stage4/book6-coverage.json",
+          "worktree": "Canon-central-integration",
+          "sha256": "0ee588055d2e125668a7e92099a99f89ce47de145f6f2f9c07fec2df2d113336"
+        },
+        {
+          "path": "review/stage5/progress.json",
+          "worktree": "Canon-central-integration",
+          "sha256": "264eab76595779034782365ea858c4b9822e8469f71df5b70430b4b03cc3b8c4"
+        },
+        {
+          "historical_translation_text_sha256": "4a4000eebaf11d43e7daff64eea6629804abf7f9db883983dac75a9b46014056",
+          "scope": "Same stable ID exact historical comparative witness independently verified, registered and propagated. Latin source remains primary."
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1377p1-2021-Latin-hyphen-spacing-extraction",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Original Latin registered 2 -4 extraction spacing; same-byte exact alternate 2-4 verified and preserved prior normalized source anchor.",
+      "evidence_reviewed": [
+        "Source extractor alternate recovered original SHA 4b056d11a95aeb1c21d8b459aea3b1a9eb3a2c0d3e4e6bdd080e77bcdc466801 and exact corrected SHA c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927, source page idx11 [1259,1573). Book VI regenerated, 38 focused tests passed including new source/tamper regression.",
+        "All 32 mapped declarations no axioms, cumulative fixture exit0."
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1377p1-2021-English-omission-active-iusta-poena",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Official English omits express active just penalty adjective but keeps same c1336 §§2–4 range. Exact Latin model preserves reviewed just and applicable candidate classification.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+          "registry_application_pending": false,
+          "english_source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+          "english_clause_sha256": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e",
+          "latin_clause_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927",
+          "promulgation_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        }
+      ],
+      "independent_central_check": "The exact Latin and English are kept as separate witnesses, the material translation scope difference is explicit in generated metadata and source-relative model/test, and no English wording is silently substituted for Latin.",
+      "evidence_group": "translation_scope"
+    },
+    {
+      "stable_id": "CIC:1377:p2@CIC:1377:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1377p2-revised-english-spacing",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Registered official English PDF extraction inserts a space inside penalties.",
+      "evidence_reviewed": [
+        "tools/stage4_book6_coverage.py REVISED_ENGLISH_SPACING_RECOVERY for c1377p2",
+        "tests/test_stage4_book6_inventory.py test_canon1377_p2_retains_both_exact_english_extractions plus tampered hash checks; 39 passed",
+        "review/stage4/book6-coverage.json exact recovered and prior source strings"
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p1-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen historical English unavailable; official historical comparative English exact witness identified but central independent source registration pending.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "ac6099000a5f354bfdfcf31d84c173e28a6998d5707d1e24fdb7e834136e1780",
+          "english_clause_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
+          "latin_clause_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+          "prior_independent_source_review": {
+            "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p1-historical-witness-review.json",
+            "commit": "2313200f0f07af9a7e39b58f6458b00489245967",
+            "git_blob_sha256": "0c3a5b3745ef7d1a02804495bb644d04355001c95a4a97a93c390de857c5b6d0"
+          }
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1378p1-historical-english-registration",
+          "english_raw_sha256": "ac6099000a5f354bfdfcf31d84c173e28a6998d5707d1e24fdb7e834136e1780",
+          "english_clause_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1378p1-revised-english-deprivation-antecedent",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "English expressly lists deprivation of power or office after naming three abused capacities. Latin eorundem refers to power, office and function. Exact official English maintained and model uses Latin.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+          "registry_application_pending": false,
+          "english_source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+          "english_clause_sha256": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5",
+          "latin_clause_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+          "promulgation_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        }
+      ],
+      "independent_central_check": "The exact Latin and English are kept as separate witnesses, the material translation scope difference is explicit in generated metadata and source-relative model/test, and no English wording is silently substituted for Latin.",
+      "evidence_group": "translation_scope"
+    },
+    {
+      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Historical frozen English unavailable, exact official historical synopsis available pending central source registration.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "64837def89abf477e464a436e2fc7536cb462d6517f1ea037ba225bf61a5aadf",
+          "english_clause_sha256": "821bc136d36cd75a150d251553a669f18263b6d1b36f40ff9ec0edde1e108efc",
+          "latin_clause_sha256": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
+          "prior_independent_source_review": {
+            "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p2-historical-witness-review.json",
+            "commit": "90e4e979227b40aafaf5d96893c74dc5e101784d",
+            "git_blob_sha256": "52f9e467ef794b6ababfd036002a1376bcf9f2ae4c2ae350793bcdae8de7f931"
+          }
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1378p2-historical-english-registration",
+          "english_raw_sha256": "64837def89abf477e464a436e2fc7536cb462d6517f1ea037ba225bf61a5aadf",
+          "english_clause_sha256": "821bc136d36cd75a150d251553a669f18263b6d1b36f40ff9ec0edde1e108efc",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1378p2-revised-english-just-penalty-phrase",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Both exact official sources retain c1336 §§2–4, while English omits Latin iusta poena's express qualification. Independent translation review remains pending.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+          "registry_application_pending": false,
+          "english_source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+          "english_clause_sha256": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712",
+          "latin_clause_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+          "promulgation_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        }
+      ],
+      "independent_central_check": "The exact Latin and English are kept as separate witnesses, the material translation scope difference is explicit in generated metadata and source-relative model/test, and no English wording is silently substituted for Latin.",
+      "evidence_group": "translation_scope"
+    },
+    {
+      "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2i1-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen 1983 English unavailable; exact same clause official comparative historical English available, independent central registration pending.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "9ad1a11c591ad51c80561c886304460c31e2f3c2cc74c57cbf3fb23106d2b6ec",
+          "english_clause_sha256": "861f9810ae819744262918cb15bb929c0321cfa60e2f505287e2f468d3fc6325",
+          "latin_clause_sha256": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+          "prior_independent_source_review": {
+            "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p2i1-historical-witness-review.json",
+            "commit": "283146f501fc770aaff8654c16f10c8541834c4f",
+            "git_blob_sha256": "1b455576d75c0dfe13f3eaeb739f2bee42c05320a6f1f34638fe09c44ba4d4e8"
+          }
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1378p2i1-historical-english-registration",
+          "english_raw_sha256": "9ad1a11c591ad51c80561c886304460c31e2f3c2cc74c57cbf3fb23106d2b6ec",
+          "english_clause_sha256": "861f9810ae819744262918cb15bb929c0321cfa60e2f505287e2f468d3fc6325",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2i2-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen 1983 English unavailable; exact official comparative historical translation identified and awaiting central registration.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "0ecbc1a311cc176ad779696486db33acc405d8ef4c4bd6d403de82422099fc87",
+          "english_clause_sha256": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
+          "latin_clause_sha256": "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
+          "prior_independent_source_review": {
+            "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p2i2-historical-witness-review.json",
+            "commit": "c4b19c0e644fceec23b9dc6e78642d7e0197f701",
+            "git_blob_sha256": "377876a62f30e8861ce626e20fbbd452ccdca8ff58ef66a3b992e296fbe6239b"
+          }
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1378p2i2-historical-english-registration",
+          "english_raw_sha256": "0ecbc1a311cc176ad779696486db33acc405d8ef4c4bd6d403de82422099fc87",
+          "english_clause_sha256": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p3-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen historical English unavailable; exact 1983 comparative translation pending central registration.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "224282438fb73b6257c462cffb7966d942e3724ec19f176f2c23e5411f29fd01",
+          "english_clause_sha256": "ec1699860be546fbd08313162958473971d832bd565f64522f743e7f96c1f50c",
+          "latin_clause_sha256": "a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552",
+          "prior_independent_source_review": {
+            "review_path": "review/audit/comprehensive-semantic/integration/central-c1378p3-historical-witness-review.json",
+            "commit": "8213dc08db801d042cd45acfcc3eebfa09f33b21",
+            "git_blob_sha256": "d4c56bedd561ddff8280ac1e73de4d890b0a89c0ff72e6f1e21c53fb48d3f266"
+          }
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1378p3-historical-english-registration",
+          "english_raw_sha256": "224282438fb73b6257c462cffb7966d942e3724ec19f176f2c23e5411f29fd01",
+          "english_clause_sha256": "ec1699860be546fbd08313162958473971d832bd565f64522f743e7f96c1f50c",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1379-1983-original-sacramentum-line-wrap",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "AAS retypeset original line wrap renders split word without visible hyphen; existing normalized word was classified visual. Separate historical LEV and official Latin comparative witnesses corroborate normalization.",
+      "evidence_reviewed": [
+        "tools/book6_1983_witnesses.py editorial_line_wrap_normalization",
+        "review/stage4/book6-1983-source-witnesses.json and book6-coverage.json exact unchanged hashes",
+        "tests/test_stage4_book6_inventory.py source normalization and historical source tests, 47 passed"
+      ],
+      "independent_central_check": "The raw original extraction is retained with the corrected editorial reading corroborated by separate printed or comparative Latin witnesses; source-bound hash and tamper checks pass.",
+      "evidence_group": "historical_ocr_or_editorial"
+    },
+    {
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1379-1983-historical-english-registration-and-residual-scope",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Historical exact comparative English witness awaiting registration; wording In addition to can obscure the Latin residual scope.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "810f6b2e090db24c54df45aa24c4c112af6f5791754fbcf85078be5849a6c116",
+          "english_clause_sha256": "8bb17303f7116c6f31aaeea1a718b917951ee9b0ef618e251e777b47237dbaea",
+          "latin_clause_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1379-1983-historical-english-registration-and-residual-scope",
+          "english_raw_sha256": "810f6b2e090db24c54df45aa24c4c112af6f5791754fbcf85078be5849a6c116",
+          "english_clause_sha256": "8bb17303f7116c6f31aaeea1a718b917951ee9b0ef618e251e777b47237dbaea",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p1i2-2021-latin-spacing",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen Latin PDF extraction inserted internal space in exact clause.",
+      "evidence_reviewed": [
+        "tools/stage4_book6_coverage.py registered dual same-byte alternate recovery; tests/test_stage4_book6_inventory.py revised c1379 §1 n.2 exact recovery and tamper regression"
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p1i2-2021-english-spacing",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen English PDF extraction inserted internal space in exact clause.",
+      "evidence_reviewed": [
+        "tools/stage4_book6_coverage.py registered dual same-byte alternate recovery; tests/test_stage4_book6_inventory.py revised c1379 §1 n.2 exact recovery and tamper regression"
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1379:p4@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p4-2021-latin-spacing",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Registered revised PDF extraction inserted a space inside sacramentum.",
+      "evidence_reviewed": [
+        "Guarded revised Book VI coverage; inventory tamper tests, 49 passed."
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p5-2021-latin-spacing",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "The frozen latin extraction has spacing artifacts: §§ 1 -4.",
+      "evidence_reviewed": [
+        "Guarded Book VI mapping carries old and alternate coordinates and hashes; inventory tamper regressions (49 passed)."
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p5-2021-english-spacing",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "The frozen english extraction has spacing artifacts: a part; §§ 1 -4.",
+      "evidence_reviewed": [
+        "Guarded Book VI mapping carries old and alternate coordinates and hashes; inventory tamper regressions (49 passed)."
+      ],
+      "independent_central_check": "Raw and corrected extractions are separately anchored to the same official source bytes, with exact clause hashes; the regenerated inventory and shifted or tampered hash checks pass.",
+      "evidence_group": "same_source_extraction"
+    },
+    {
+      "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1380-1983-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Historical English mapping missing in frozen inventory despite exact DLT comparison witness.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "23f3929cdd825ab0fda20c7db2fccca2128440638cadfcff581ea19c9fb713a1",
+          "english_clause_sha256": "1af48eb585cd22c2673c89c1c6c7bbf0cbdd7ea6bc798f15fb96f8de8cc2e6ef",
+          "latin_clause_sha256": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1380-1983-historical-english-registration",
+          "english_raw_sha256": "23f3929cdd825ab0fda20c7db2fccca2128440638cadfcff581ea19c9fb713a1",
+          "english_clause_sha256": "1af48eb585cd22c2673c89c1c6c7bbf0cbdd7ea6bc798f15fb96f8de8cc2e6ef",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1381-2021-technical-translation-scope",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Generic English phrase may obscure the technical Latin category even while correctly used in context.",
+      "evidence_reviewed": [
+        "tools/stage4_book6_coverage.py guarded translation metadata, generated review/stage4/book6-coverage.json and source-scope inventory regression (50 passed)."
+      ],
+      "independent_central_check": "The exact Latin and English are kept as separate witnesses, the material translation scope difference is explicit in generated metadata and source-relative model/test, and no English wording is silently substituted for Latin.",
+      "evidence_group": "translation_scope"
+    },
+    {
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1381p1-1983-diacritic-retypeset",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "AAS retypeset displays usurpât; guarded editorial reading usurpat corroborated by LEV printed p239 and historical official synopsis.",
+      "evidence_reviewed": [
+        "tools/book6_1983_witnesses.py guarded correction anchor and metadata; 50 Book VI tests passed."
+      ],
+      "independent_central_check": "The raw original extraction is retained with the corrected editorial reading corroborated by separate printed or comparative Latin witnesses; source-bound hash and tamper checks pass.",
+      "evidence_group": "historical_ocr_or_editorial"
+    },
+    {
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1381p1-1983-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Separate DLT historical English witness absent from frozen archive mapping.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "be9f2089597b268846519b64b4bf8351df7739f6e95ef30eb9f769912ba1ac57",
+          "english_clause_sha256": "f054ca7b61301657eb7272be01373474f2a2748ada9f33b581ff6fde5146d154",
+          "latin_clause_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1381p1-1983-historical-english-registration",
+          "english_raw_sha256": "be9f2089597b268846519b64b4bf8351df7739f6e95ef30eb9f769912ba1ac57",
+          "english_clause_sha256": "f054ca7b61301657eb7272be01373474f2a2748ada9f33b581ff6fde5146d154",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1381p2-1983-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen archived row lacks exact historical English comparison witness.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "71682ec6c81177651dead2c2115b8cf262b7de26eae0bbab954c031a6874a0ac",
+          "english_clause_sha256": "21cde6b92c0898501657c37964770a7fb0fde03c9ca87e8a3fe7a9793113db77",
+          "latin_clause_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1381p2-1983-historical-english-registration",
+          "english_raw_sha256": "71682ec6c81177651dead2c2115b8cf262b7de26eae0bbab954c031a6874a0ac",
+          "english_clause_sha256": "21cde6b92c0898501657c37964770a7fb0fde03c9ca87e8a3fe7a9793113db77",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1382-1983-historical-english-registration",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Frozen archival row has no historical English mapping; exact 1983 comparative column has been verified.",
+      "evidence_reviewed": [
+        {
+          "proposal_path": "review/audit/comprehensive-semantic/worker-3/batch-008-category2-remediation.json",
+          "proposal_git_blob_sha256": "1df2a3cf42e302fb7ed7b9f2e1fe8a6042805cc89f97bf491fa272af4a5446b0",
+          "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+          "registry_application_pending": true,
+          "english_source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "english_raw_clause_sha256": "4b6851939263f6c2441730dad8105be95faab3e34ea82e22f0bcd0e46cd8b4de",
+          "english_clause_sha256": "123e93e183c3f348a40b7ed892208a27faa62949e061e7e8e68e5ad8c51b8c7f",
+          "latin_clause_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367"
+        },
+        {
+          "focused_regressions": "tests/test_stage4_book6_batch008_category2.py",
+          "focused_and_inventory_tests_passed": 86
+        },
+        {
+          "path": "review/audit/comprehensive-semantic/worker-3/batch-008-historical-translation-registration-closure.json",
+          "git_blob_sha256": "becc8f75cda0dccb4573e4cd95a6a6ef4c17002dd5c8399fb03034ab17a033a0",
+          "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65",
+          "central_registration_report": {
+            "path": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+            "git_blob_sha256": "fdae1fb6072ad1d079121f6e781b42ea04ba4b78b37dabf51d1d0bedbebc094a",
+            "central_registration_commit": "3bd62cd733c73736f060cd186fd705802cd6aa65"
+          },
+          "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+          "issue_id": "c1382-1983-historical-english-registration",
+          "english_raw_sha256": "4b6851939263f6c2441730dad8105be95faab3e34ea82e22f0bcd0e46cd8b4de",
+          "english_clause_sha256": "123e93e183c3f348a40b7ed892208a27faa62949e061e7e8e68e5ad8c51b8c7f",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "stage4_exact_source_slice_and_scope_passed": true,
+          "shifted_clip_rejected": true,
+          "stage5_english_source_link_passed": true
+        }
+      ],
+      "independent_central_check": "The separately registered exact historical comparative English is linked to the same original Latin clause. Its translation-specific wording and no-precedence qualification are retained; the original Latin is not overwritten.",
+      "evidence_group": "historical_comparative_english"
+    },
+    {
+      "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1382p1-2021-abicere-translation-scope",
+      "decision": "accepted_resolved",
+      "defect_reviewed": "Throws away viewed in isolation does not express the Guide's broader abicere meaning.",
+      "evidence_reviewed": [
+        "Book VI guarded metadata and focused inventory regression preserving both exact source strings; 51 tests passed."
+      ],
+      "independent_central_check": "The exact Latin and English are kept as separate witnesses, the material translation scope difference is explicit in generated metadata and source-relative model/test, and no English wording is silently substituted for Latin.",
+      "evidence_group": "translation_scope"
+    }
+  ],
+  "central_verification": "review/audit/comprehensive-semantic/integration/worker-3-batch-008/main-verification.json",
+  "central_source_registration": "review/audit/comprehensive-semantic/integration/worker-3-batch-008-central-source-registration.json",
+  "limits": "Accepted issues are source-relative. Historical comparative translations do not override promulgated Latin, and none of these reviews certifies current law or a case outcome."
+}
