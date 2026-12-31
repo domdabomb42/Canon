@@ -1,0 +1,63 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+  "primary_credit": 0,
+  "category": "CATEGORY_2",
+  "issue_id": "worker1-c242p1-2022-published-latin-article2-provinciale-provinciae",
+  "status": "open",
+  "verification": "exact source collation complete; central source disposition pending until generator policy distinguishes completed collation from unresolved legal precedence",
+  "applies_to": "Revised Competentias Art. 2 version only; archive correction WEB-242-P1 is a separate finding.",
+  "exact_latin_witnesses": [
+    {
+      "role": "registered_official_papal_latin_html",
+      "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "cache_path": "data/raw/instruments/competentias_2022_la.html",
+      "source_bytes_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+      "coordinate": "normalized_registered_block_text",
+      "block_text_sha256": "c311e54ac70cf3b98f8b4ccf9a354eb216c633e5bbd8e5a26ad3082bad2cd5c7",
+      "paragraph_index": 14,
+      "start": 5,
+      "end": 438,
+      "text_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007",
+      "reading": "provinciale"
+    },
+    {
+      "role": "signed_instrument_15_february_press_bulletin_latin",
+      "source_url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/02/15/0109/00219.html",
+      "cache_path": "data/raw/supplemental/competentias-2022-press-bulletin-0109.html",
+      "source_bytes_sha256": "d141c080b36b95cd51036491411171a16beb961e1fe85d709e44b57b143878a7",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_text_sha256": "fa9894bf81db71b2e62ff87828ad731afd52af208e1720cdc68aeea0584dcfde",
+      "start": 3041,
+      "end": 3474,
+      "text_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007",
+      "reading": "provinciale"
+    },
+    {
+      "role": "later_4_march_2022_official_aas_latin",
+      "source_url": "https://www.vatican.va/archive/aas/documents/2022/acta-marzo2022.pdf",
+      "cache_path": "data/raw/supplemental/competentias-2022-official-aas114-03.pdf",
+      "source_bytes_sha256": "030466eeff14b30dc204f15c621c5cfbda9cc3bbaa168199bc4027d2ab34cc92",
+      "coordinate": "PyMuPDF page.get_text() default order, Unicode codepoint offsets; end exclusive.",
+      "raw_page_text_sha256": "ff22ab36c3a6f6709dfdf78f7c0b917e8edcc9193570f3fde204f4fd18695841",
+      "zero_based_page": 4,
+      "printed_page": 291,
+      "start": 253,
+      "end": 691,
+      "raw_text_sha256": "7a5962aa15a32464ae4b08cacb6a3bcfe29d1656cc98fbc6a57d76eda1a1dff1",
+      "normalized_text_sha256": "ebb134f9282ace96e0728b34e95b79d285e44dcb00a577ef1dcec194b85e8c22",
+      "render_sha256": "70a662ec00d680d0dadc6a2995b48ee279da482322ed093e18bc84038999cd0f",
+      "reading": "provinciae"
+    }
+  ],
+  "structural_comparison": "Registered Latin and 15 February official press Latin are exact normalized matches. Later AAS has Ratio, and provinciae, where those witnesses have Ratio , and provinciale,. Distinct published wording is retained without selecting precedence.",
+  "corroboration_limit": "The separately locked named publisher's Italian reading and registered English refer to region or province. They corroborate the grammar and modeled purpose, not precedence among the Latin witnesses.",
+  "current_stage4_state": {
+    "source_review_pending": true,
+    "registered_text_preserved": true,
+    "exact_later_aas_witness_preserved": true
+  },
+  "scope_limit": "This source comparison does not choose legal precedence, enter an editorial substitution, infer operative law or current applicability, or alter the confirmation rule.",
+  "law_in_force_certified": false
+}
