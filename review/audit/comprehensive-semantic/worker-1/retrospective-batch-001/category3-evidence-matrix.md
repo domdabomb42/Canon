@@ -2,7 +2,7 @@
 
 Reviewed 31 existing proposals against d033be9c7b5b88a39a49977cc09503fda2895e94. The original 50 receipts and grades are preserved. This review has zero primary credit and does not record central acceptance.
 
-Matrix SHA-256 877b7b9c9488d85f9ce339c23aee97ea7dd6cdd9e031352a0b0f494277067823. Existing axiom output and exact witness coordinates are in the JSON artifact. No Lean commands ran.
+Matrix SHA-256 ea4bff91f72f0937403d255a4087eb9b17f244b5932b5529301e67275f6110ac (central raw-file recomputation; the worker's earlier displayed digest did not match the committed JSON). Existing axiom output and exact witness coordinates are in the JSON artifact. No Lean commands ran for this retrospective matrix.
 
 | Provision | Result | Positive / negative / boundary | Proposed repair |
 | --- | --- | --- | --- |

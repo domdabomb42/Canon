@@ -1,0 +1,29 @@
+{
+  "worker": 1,
+  "batch": 1,
+  "primary_credit_delta": 0,
+  "matrix_path": "review/audit/comprehensive-semantic/worker-1/retrospective-batch-001/category3-evidence-matrix.json",
+  "matrix_raw_sha256": "ea4bff91f72f0937403d255a4087eb9b17f244b5932b5529301e67275f6110ac",
+  "decision": "accept_only_seven_supported_category3_resolutions",
+  "accepted_stable_ids": [
+    "CIC:5:p1@reconciled",
+    "CIC:8:p2@reconciled",
+    "CIC:9:main@reconciled",
+    "CIC:10:main@reconciled",
+    "CIC:17:main@reconciled",
+    "CIC:20:main@reconciled",
+    "CIC:27:main@reconciled"
+  ],
+  "central_checks": [
+    "All seven Latin and English source cache file hashes, normalized page hashes, exact spans, and clause inclusion independently replayed against pinned local witnesses.",
+    "All seven current Lean module git blobs match the module hashes recorded in the worker matrix; no Lean source has changed since the previous passing central build and proof audit.",
+    "All three cited fixture files match the exact raw SHA-256 hashes in the matrix. Every named positive, negative and boundary regression has a corresponding declaration and recorded proof output. All require no axioms except c17's positive regression, which uses only Lean's standard propext.",
+    "The seven source-relative scope statements were independently reviewed. c8 calendar results remain relative to the supplied calendar contract; c20 and c27 technical closure does not choose an interpretive reading or certify legal applicability."
+  ],
+  "remaining_category3_findings_in_batch": {
+    "test_gaps": 14,
+    "technical_gaps": 10,
+    "status": "open_pending_source_specific_remediation_and_reverification"
+  },
+  "limits": "The seven accepted items resolve only their specific Category 3 proposals. They add no primary assessment credit and do not certify source transcription beyond the replayed locked witnesses, law-in-force status, or legal interpretation. The 24 remaining Category 3 findings remain completion blockers."
+}
