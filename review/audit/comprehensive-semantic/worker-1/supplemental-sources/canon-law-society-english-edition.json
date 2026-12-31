@@ -400,6 +400,24 @@
         "page_text_sha256": "3fec33d8f9bb5dbfa210b6ed32ede2a8392d1437f4aee22f563300f57b579893",
         "slice_sha256": "7df5f13bc8ce6fcab7fb1b04c8c30e2f87b8d1561df63f66b82430c6918114f1"
       }
+    ],
+    "CIC:231:p2@archive-be259afe3e25": [
+      {
+        "page_index": 42,
+        "start": 1745,
+        "end": 2125,
+        "page_text_sha256": "b588ac19b624a028c6ceda7fec9640a70a8c9ff225d37cc79e30d8201b510754",
+        "slice_sha256": "ff0a0767c89f907fe6a7f8fa910de5b2e2e0ba0bed726262374e03a5be115b3f"
+      }
+    ],
+    "CIC:234:p1@archive-be259afe3e25": [
+      {
+        "page_index": 43,
+        "start": 1066,
+        "end": 1426,
+        "page_text_sha256": "dbf3cd4add46dd40dda96491d2256fa708533ece3e9e27944b5868dc328a0516",
+        "slice_sha256": "a1fc6894405e1afd7c3d5b57fbafed3e0e94b9feb34b98558720ceef52095c5a"
+      }
     ]
   },
   "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."

@@ -1,0 +1,37 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "primary_credit": 0,
+  "parent_commit": "ca7ce8e7bf69380f0f679b0658d80ef95c49a273",
+  "checkpoint_completed": 450,
+  "next_id": "CIC:242:p2@archive-be259afe3e25",
+  "assessments_unchanged_sha256": "ba23e39e47b0ba509d04cad563c5e38702435b8c22b20466d51ce5bb2dfbe3d2",
+  "scope": "Worker source remediation, central acceptance pending.",
+  "central_overlay_code_base": "4b811d021ab914b8ac543fc9d4610f979e86ab23",
+  "central_registry_verified_commit": "312b9fb",
+  "category_2_issues": 13,
+  "category_2_reverified": 12,
+  "category_2_inventory_pending": 1,
+  "new_category_3_issues": 1,
+  "gates": {
+    "focused_pytest_count": 27,
+    "authentic_effects": 7,
+    "authentic_exact_witnesses": 15,
+    "book_ii_rows": 1127,
+    "staged_stage5_provenance": "targeted scratch assessment, no final central verification",
+    "lean_run": false
+  },
+  "file_hashes": {
+    "review/audit/comprehensive-semantic/worker-1/batch-009-central-source-attachment.patch": "b0722f87d73539afe1fae0c9fae80f46d58c8f724afd84191cbe008794ae7617",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-source-remediation-proposal.json": "fb73915330b567a6136691730a5f97bc79135de18a6b170c4275736ab2ddae76",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-source-remediation-pytest.log": "b0f1d66da3a11408adbd6269fb00ab51fc70c16d6427efc0f0987938737f7747",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-source-remediation-report.md": "39a36cd1c76bad24af257fdcfb7bac03c53d13e6dc54f17ab577d675fb010d4f",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-source-remediation-stage5.log": "2abb5cbde6ade3d1b051e96d0803eefc7df0661af6344fdfc97af49c18e9a8b3",
+    "review/audit/comprehensive-semantic/worker-1/batch-009-source-remediation-status.json": "9d7bcdd15e105fd86b642755c5addd0289309689ba1cd547680e41e34ef8e74d",
+    "review/audit/comprehensive-semantic/worker-1/supplemental-sources/canon-law-society-english-edition.json": "855056cb2ea036a98875845549ec20caa518f62a839124f835c7de0fcde64e81",
+    "review/audit/comprehensive-semantic/worker-1/unresolved_triage.jsonl": "a00cc04f6f876b3c659b8532c887c022004d200730c97d249bf89eb04fd751fb",
+    "tests/test_comprehensive_semantic_worker1_batch009_source_remediation.py": "7fa5b3be67422de807346ecf7d801b5e0a60cd0be8d140586e8fb3863a2ecdbf",
+    "tools/book2_source_supplements.py": "ec0b598d0c8bdbe8372f2e42c76065c45b447fa0f2792603b44bc2cba4ad7453",
+    "tools/stage4_book2_coverage.py": "638e427a4389a00d7ff69232b79f75758aee619fd99029b71c2985351907f7dd"
+  }
+}

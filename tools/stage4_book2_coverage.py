@@ -2143,6 +2143,8 @@ def build() -> dict:
             })
     historical_effects = [entry["id"] for entry in authentic_registry["effects"]
                           if entry.get("current_applicability") == "not_established_no_1983_provision_version_in_frozen_inventory"]
+    from book2_source_supplements import attach_book2_source_supplements
+    attach_book2_source_supplements(ROOT, rows)
     complete = sum(x["mathematical_formalization"] == "complete" for x in rows)
     partial_rows = [x for x in rows if x["mathematical_formalization"] != "complete"]
     mapped_theorems = {d for x in rows for d in x.get("proved_theorem_declarations", [])}

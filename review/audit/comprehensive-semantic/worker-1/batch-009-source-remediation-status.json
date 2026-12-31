@@ -1,0 +1,161 @@
+{
+  "batch": 9,
+  "worker": 1,
+  "primary_credit": 0,
+  "primary_checkpoint": 450,
+  "base_worker_commit": "ca7ce8e7bf69380f0f679b0658d80ef95c49a273",
+  "central_registry_commit": "312b9fb",
+  "raw_witness_blockers": [],
+  "category_2_issue_count": 13,
+  "category_2_locally_or_centrally_reverified": 12,
+  "category_2_inventory_pending": 1,
+  "issues": [
+    {
+      "stable_id": "CIC:222:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c222p1-official-1983-erratum-unregistered-history",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "central_source_registry_reverified",
+      "evidence": "AAS-1983-ERRATUM-222-P1",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:229:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c229p2-archive-scientiarium-spelling",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "central_source_registry_reverified",
+      "evidence": "WEB-229-P2",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:230:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c230p1-missing-original-1983-version-inventory-proposal",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "disposition": "source_verified_inventory_reconciliation_pending",
+      "evidence": "supplemental-sources/c230p1-missing-original-version-proposal.json",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:230:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c230p2-nontextual-authentic-interpretation-registration",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "isolated_stage4_stage5_reverified",
+      "evidence": "authentic_interpretation_230p2_1992",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:231:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c231p2-civil-law-relative-clause-translation-scope",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "isolated_stage4_stage5_reverified",
+      "evidence": "exact aligned alternate English scope and separate translation metadata",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c234p1-archive-accent-punctuation-WEB-234-P1",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "central_source_registry_reverified",
+      "evidence": "WEB-234-P1",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c234p1-formation-and-erection-duty-translation-scope",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "isolated_stage4_stage5_reverified",
+      "evidence": "exact aligned alternate English scope and separate translation metadata",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:234:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c234p2-missing-aliud-WEB-234-P2",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "central_source_registry_reverified",
+      "evidence": "WEB-234-P2",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:236:maini2@archive-be259afe3e25",
+      "issue_id": "worker1-c236n2-official-orthographic-erratum-mapping",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "central_source_registry_reverified",
+      "evidence": "AAS-1983-ERRATUM-236-MAINI2",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "issue_id": "worker1-c237p2-2022-exact-english-and-publication-propagation",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "isolated_stage4_stage5_and_ledger_reverified",
+      "evidence": "exact bilingual version / named publication date and official AAS chronology",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:241:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c241p2-official-punctuation-erratum-link",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "central_source_registry_reverified",
+      "evidence": "AAS-1983-ERRATUM-241-P2",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+      "issue_id": "worker1-c242p1-2022-exact-english-and-publication-propagation",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "isolated_stage4_stage5_and_ledger_reverified",
+      "evidence": "exact 2022 English, named publication and preserved provincial Latin conflict with exact later AAS variant",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    },
+    {
+      "stable_id": "CIC:242:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c242p1-archive-text-WEB-242-P1",
+      "category": "CATEGORY_2",
+      "status": "resolved",
+      "disposition": "central_source_registry_reverified",
+      "evidence": "WEB-242-P1",
+      "coordinator_review": "pending",
+      "primary_credit": 0
+    }
+  ],
+  "additional_category_3_issue": {
+    "issue_id": "worker1-c230p2-2001-letter-noncompulsion-and-nonexclusion-model-scope",
+    "category": "CATEGORY_3",
+    "status": "open",
+    "specific_reason": "Published 2001 application letter adds authorization limits prohibiting compelled use of women servers by diocesan priests and exclusion of men or boys. Stage 4 explicitly models neither restriction as a scoped consequence of the actual authorization event.",
+    "supporting_evidence": [
+      "Official Notitiae 37 (2001) printed p398, PDF zero-based p95 and SHA 085afb782f4d515708ba9f0cdae24a958f7172f88aacd80cee8b8c592ec42e7e; normalized page hash 46d4391b9733a11d01e8f4a0703710ee43f96cba9f8b9da55974aa9713d2044d; exact noncompulsion/nonexclusion span hashes and coordinates are in the source remediation proposal.",
+      "TemporaryLiturgicalCase and AltarServicePermissionByAuthenticInterpretation230p2 in FaithfulRights.lean assume qualified local policy; their typed dependencies do not expose the separate 2001 limits. Ancillary group support and candidate entitlement concern different legal relations."
+    ],
+    "attempted_resolutions": [
+      "Verified locked official PDF spans and visually read printed pp397?399.",
+      "Separated the 1992 authentic response, 1994 instructions and 2001 application letter in Book II/Stage5 models' source metadata."
+    ],
+    "competing_interpretations": [],
+    "reason_resolution_unjustified": "Source-only task with no Lean slot. Targeted separate conditional model and regression review pending; current law or broader prohibitory validity not inferred.",
+    "coordinator_review": "pending"
+  }
+}
