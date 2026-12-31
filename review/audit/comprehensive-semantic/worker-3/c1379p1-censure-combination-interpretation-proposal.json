@@ -1,0 +1,342 @@
+{
+  "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+  "proposal_status": "pending_independent_Category1_review",
+  "primary_credit_delta": 0,
+  "specific_reason": "For a cleric proven to have committed a listed §1 delict and otherwise meeting each automatic-incurrence condition, vel ... etiam does not unambiguously establish from reviewed sources whether interdict also attaches with suspension or only suspension is prescribed for clerics. The printed official Guide gives mutually discordant status descriptions by section and language.",
+  "authoritative_bilingual_witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "page_zero_based": 11,
+      "start": 2310,
+      "end": 2398,
+      "page_text_sha256": "4dee5fac24b36bb75ad461b1ebd78f8f96dcc49d5448cf420ae46676fdf98330",
+      "clause_text_sha256": "fc10727a0ae23ec69291c5f986325db540beb2c9720f3d0e839d0cee6fe1562a",
+      "text": "In poenam latae sententiae interdicti vel, si clericus sit, etiam suspensionis incurrit:"
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "page_zero_based": 16,
+      "start": 310,
+      "end": 411,
+      "page_text_sha256": "41007bc45209c067376754e2ce5d818c0aeda5ec5a89aff0735939f8f384df57",
+      "clause_text_sha256": "ad34bc409dd534f93afb9c50e149d2c9b7f530a998688b13418a99bfed2741e5",
+      "text": "The following incur a latae sententiae interdict or, if a cleric, also a latae sententiae suspension:"
+    }
+  ],
+  "guide_witnesses": [
+    {
+      "language": "en",
+      "section": 117,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+      "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+      "source_byte_count": 934770,
+      "page_zero_based": 130,
+      "printed_page": 131,
+      "raw_page_text_sha256": "b7392f9e82041485844d500c84e229d525f07c10da100cb052dc49cc7d40ae78",
+      "page_text_sha256": "ddcfa21ce2c9deecd4d5d3aa30ea349fa7d79476f128c3b6119c509bce07f0e6",
+      "start": 636,
+      "end": 687,
+      "span_sha256": "252cfd9982f1666e750dc45785c0424720d89ac6a6608509f69043996a519fb5",
+      "material_phrase": "or suspension (cf. n. 39), in the case of a deacon.",
+      "scope": "status alternative"
+    },
+    {
+      "language": "en",
+      "section": 118,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+      "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+      "source_byte_count": 934770,
+      "page_zero_based": 131,
+      "printed_page": 132,
+      "raw_page_text_sha256": "e988d0928cdaa0e4c5e693f00d1d6b3977c4d08ae1bcf7cb2bf31becdb584bf0",
+      "page_text_sha256": "2dc7a12113077dffb7ac72470e496b566961a582dc176498fd90c783bbc925b2",
+      "start": 476,
+      "end": 558,
+      "span_sha256": "88f30f4a9cf00c2dd8580fd038cac63d645c6a5c8be7afa8e5293eb85864598b",
+      "material_phrase": "in the case of a lay faithful, or suspension (cf. n. 39), in the case of a cleric.",
+      "scope": "status alternative"
+    },
+    {
+      "language": "en",
+      "section": 119,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+      "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+      "source_byte_count": 934770,
+      "page_zero_based": 131,
+      "printed_page": 132,
+      "raw_page_text_sha256": "e988d0928cdaa0e4c5e693f00d1d6b3977c4d08ae1bcf7cb2bf31becdb584bf0",
+      "page_text_sha256": "2dc7a12113077dffb7ac72470e496b566961a582dc176498fd90c783bbc925b2",
+      "start": 1442,
+      "end": 1518,
+      "span_sha256": "8bfd50a32a93d9c17fb96bf6e644e469c05f58409f3955fadecb429c0cd39cc3",
+      "material_phrase": "if it concerns a lay faithful, or suspension, if he is a cleric (cf. n. 39).",
+      "scope": "status alternative"
+    },
+    {
+      "language": "it",
+      "section": 117,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Sanzioni%20penali%20Sussidio.pdf",
+      "source_sha256": "0b8580f76a132ba6438eba1a4fc18c50e383860a73e0272ccd7ee144b9ff7771",
+      "source_byte_count": 1050419,
+      "page_zero_based": 136,
+      "printed_page": 137,
+      "raw_page_text_sha256": "8ad9f93257e0d64b0c9867bc0da021d02e3f7cdc893b6d0abac5c5d2ddfc60d7",
+      "page_text_sha256": "7aad6407827fd7bb312083de259a03affe1a4b118cb2bb71e77336d84d42bfeb",
+      "start": 232,
+      "end": 295,
+      "span_sha256": "fb8c3de8bb551664643b3281e09e0e66ddcc7b1861c4b45c3520e9de1ae39c74",
+      "material_phrase": "o di sospensione (cfr. n. 39), qualora si tratti di un diacono.",
+      "scope": "status alternative"
+    },
+    {
+      "language": "it",
+      "section": 118,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Sanzioni%20penali%20Sussidio.pdf",
+      "source_sha256": "0b8580f76a132ba6438eba1a4fc18c50e383860a73e0272ccd7ee144b9ff7771",
+      "source_byte_count": 1050419,
+      "page_zero_based": 136,
+      "printed_page": 137,
+      "raw_page_text_sha256": "8ad9f93257e0d64b0c9867bc0da021d02e3f7cdc893b6d0abac5c5d2ddfc60d7",
+      "page_text_sha256": "7aad6407827fd7bb312083de259a03affe1a4b118cb2bb71e77336d84d42bfeb",
+      "start": 2074,
+      "end": 2111,
+      "span_sha256": "3c84f99642297abb9f2a84cd467d0f5b89bd2fa67a56482eea324e6509f100fb",
+      "material_phrase": "se si tratta di un fedele laico, o di",
+      "scope": "status alternative begins at page end"
+    },
+    {
+      "language": "it",
+      "section": 118,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Sanzioni%20penali%20Sussidio.pdf",
+      "source_sha256": "0b8580f76a132ba6438eba1a4fc18c50e383860a73e0272ccd7ee144b9ff7771",
+      "source_byte_count": 1050419,
+      "page_zero_based": 137,
+      "printed_page": 138,
+      "raw_page_text_sha256": "ff830c876a36ecec378b30a81168e0d221303de4b24857bc1d009c95a0917572",
+      "page_text_sha256": "2301263dfe2af30e3cf0898dec52a095b8ab25f3954051880fe859d0e4966e06",
+      "start": 50,
+      "end": 109,
+      "span_sha256": "63374027be7ebba872bce62d797c440a5d6d63022c28656c957878333559b6a8",
+      "material_phrase": "sospensione (cfr. n. 39), qualora si tratti di un chierico.",
+      "scope": "status alternative continues"
+    },
+    {
+      "language": "it",
+      "section": 119,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Sanzioni%20penali%20Sussidio.pdf",
+      "source_sha256": "0b8580f76a132ba6438eba1a4fc18c50e383860a73e0272ccd7ee144b9ff7771",
+      "source_byte_count": 1050419,
+      "page_zero_based": 137,
+      "printed_page": 138,
+      "raw_page_text_sha256": "ff830c876a36ecec378b30a81168e0d221303de4b24857bc1d009c95a0917572",
+      "page_text_sha256": "2301263dfe2af30e3cf0898dec52a095b8ab25f3954051880fe859d0e4966e06",
+      "start": 1048,
+      "end": 1101,
+      "span_sha256": "83f1595f7352639d480117aeaa45be50e33530f1d919a15a6fb2e70c35799a26",
+      "material_phrase": "a cui si aggiunge anche la sospensione, se è chierico",
+      "scope": "additive phrasing"
+    },
+    {
+      "language": "es",
+      "section": 117,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Subsidio%20penal%20ES.pdf",
+      "source_sha256": "fc239f5ccaaa6933f6e115d13d729df8fd8b05267d9906d4da458a373248556a",
+      "source_byte_count": 1044622,
+      "page_zero_based": 137,
+      "printed_page": 138,
+      "raw_page_text_sha256": "f17a747cbe5f01d03d0df7e5f7b94c2eb1a9866f11254d60013dc20c2acc3948",
+      "page_text_sha256": "51143a5a2b08236954cee0f02a0204198a8bce8380643bf72ee53b7c3ceaded4",
+      "start": 812,
+      "end": 875,
+      "span_sha256": "b885c32d008fada52e9e83a4f3b4fdbb041213be70914a3ac964a57142c4254f",
+      "material_phrase": "o de suspensión (cfr. n. 39) en caso de tratarse de un diácono.",
+      "scope": "status alternative"
+    },
+    {
+      "language": "es",
+      "section": 118,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Subsidio%20penal%20ES.pdf",
+      "source_sha256": "fc239f5ccaaa6933f6e115d13d729df8fd8b05267d9906d4da458a373248556a",
+      "source_byte_count": 1044622,
+      "page_zero_based": 138,
+      "printed_page": 139,
+      "raw_page_text_sha256": "7ef46d01980975af726fd53ff0653393f81452bb37b64819010b873d6ae0a41a",
+      "page_text_sha256": "d56a422e60130311854eef29e4b70d57d4ea2707b2b607d5efc30e9413b76e18",
+      "start": 1267,
+      "end": 1335,
+      "span_sha256": "4a84f10fc154f2d365f6305f216b66ab0e3d30814ae0cc83b97f1a1627c60da6",
+      "material_phrase": "o de suspensión (cfr. n. 39), si se trata, en cambio, de un clérigo.",
+      "scope": "status alternative"
+    },
+    {
+      "language": "es",
+      "section": 119,
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Subsidio%20penal%20ES.pdf",
+      "source_sha256": "fc239f5ccaaa6933f6e115d13d729df8fd8b05267d9906d4da458a373248556a",
+      "source_byte_count": 1044622,
+      "page_zero_based": 139,
+      "printed_page": 140,
+      "raw_page_text_sha256": "7cef4097200fd089543cb9bef4c38c24fdf2a60bd390c9cf77f1ff95bbbc8078",
+      "page_text_sha256": "c491c78ac3eee61bd14109352cb27edc9d7be0b191e656d572e469eb2bf0a8d3",
+      "start": 433,
+      "end": 504,
+      "span_sha256": "b57fbfcf3a73e50799f6d48e4e2262f97eecd9a1808fc237665258a88ff5a124",
+      "material_phrase": "a la que se le añade también la de suspensión si se trata de un clérigo",
+      "scope": "additive phrasing"
+    }
+  ],
+  "guide_normalization": {
+    "pymupdf_version": "1.28.2",
+    "exact_call": "page.get_text(sort=False), default flags",
+    "exact_normalization": "re.sub(r'\\s+', ' ', re.sub(r'-\\s*\\n\\s*(?=[a-z])', '', raw)).strip()",
+    "page_hash_encoding": "UTF-8, no trailing newline after normalizer",
+    "span_coordinates": "Python Unicode string [start,end), not UTF-8 byte offsets"
+  },
+  "context_witnesses": [
+    {
+      "stable_id": "CIC:18:main@reconciled",
+      "latin_text": "Leges quae poenam statuunt aut liberum iurium exercitum coarctant aut exceptionem a lege continent, strictae subsunt interpretationi.",
+      "clause_text_sha256": "65772fc7820a671caf7924e613529384707009d0cced86b27f8b03d0b47be359",
+      "witness": {
+        "inventory": "data/processed/reconciled-candidate-inventory.json",
+        "canon": "18",
+        "clause": "main",
+        "latin_source_span": {
+          "start": 5490,
+          "end": 5634,
+          "coordinate": "normalized_page_text"
+        },
+        "english_source_span": {
+          "start": 4165,
+          "end": 4318,
+          "coordinate": "normalized_page_text"
+        },
+        "alignment_status": "unreviewed_same_id",
+        "english_language_status": "language_unverified"
+      }
+    },
+    {
+      "stable_id": "CIC:1314:main@CIC:1314:whole:pascite_gregem_dei_2021",
+      "latin_text": "Poena ordinarie est ferendae sententiae, ita ut reum non teneat, nisi postquam irrogata sit; est autem latae sententiae si lex vel praeceptum id expresse statuat, ita ut in eam incurratur ipso facto commissi delicti.",
+      "clause_text_sha256": "2052e0cfea446ac1ddbee89ddb51c2da1e692cf8f3107c0794f18ccf25f05573",
+      "witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "2052e0cfea446ac1ddbee89ddb51c2da1e692cf8f3107c0794f18ccf25f05573",
+        "slices": [
+          {
+            "paragraph_index": 0,
+            "start": 1410,
+            "end": 1626,
+            "text_sha256": "2052e0cfea446ac1ddbee89ddb51c2da1e692cf8f3107c0794f18ccf25f05573",
+            "registered_slice_sha256": "88132cfb1702e7a00ade16b99194baa444a0043fe882d7ed674e5fd08f80bb66"
+          }
+        ]
+      }
+    },
+    {
+      "stable_id": "CIC:1324:p3@CIC:1324:whole:pascite_gregem_dei_2021",
+      "latin_text": "In circumstantiis, de quibus in § 1, reus poena latae sententiae non tenetur, attamen ad resipiscentiam vel ad scandali reparationem, ipsi poenae mitiores irrogari vel poenitentiae applicari possunt.",
+      "clause_text_sha256": "a36ff14830b0c4dcb65781ebabccee1d1fa3cd91303e3aae522bd38bb12256e9",
+      "witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "a36ff14830b0c4dcb65781ebabccee1d1fa3cd91303e3aae522bd38bb12256e9",
+        "slices": [
+          {
+            "paragraph_index": 2,
+            "start": 1191,
+            "end": 1390,
+            "text_sha256": "a36ff14830b0c4dcb65781ebabccee1d1fa3cd91303e3aae522bd38bb12256e9",
+            "registered_slice_sha256": "1951d680b932ce6d0c2d2fdd2814ae59b87ff67bf10fb3b4c919ba4c87fe8592"
+          }
+        ]
+      }
+    },
+    {
+      "stable_id": "CIC:1370:p2@CIC:1370:whole:pascite_gregem_dei_2021",
+      "latin_text": "Qui id agit in eum qui episcopali charactere pollet, in interdictum latae sententiae et, si sit clericus, etiam in suspensionem latae sententiae incurrit.",
+      "clause_text_sha256": "e3a79efd30079048851feee035da4d978577c0cbbfd989785e36a7c3632e49fa",
+      "witness": {
+        "source_id": "pascite_2021_la",
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberVI_la.pdf",
+        "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+        "coordinate": "normalized_registered_block_text_slices",
+        "clause_text_sha256": "e3a79efd30079048851feee035da4d978577c0cbbfd989785e36a7c3632e49fa",
+        "slices": [
+          {
+            "paragraph_index": 10,
+            "start": 1006,
+            "end": 1160,
+            "text_sha256": "e3a79efd30079048851feee035da4d978577c0cbbfd989785e36a7c3632e49fa",
+            "registered_slice_sha256": "f9f5d155ec8a615a004603f581317f759f05f96baeafabfa95ad0046447e613e"
+          }
+        ]
+      }
+    },
+    {
+      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+      "latin_text": "In poenam latae sententiae interdicti vel, si sit clericus, suspensionis incurrit :",
+      "clause_text_sha256": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
+      "witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "pdf_page_start_zero_based": 269,
+        "pdf_page_end_zero_based": 269,
+        "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+        "ocr_clause_start": 27053,
+        "ocr_clause_end": 27141,
+        "canon_pdf_page_start_zero_based": 269,
+        "canon_pdf_page_end_zero_based": 269,
+        "canon_extracted_text_sha256": "0ed9de063190bee567d7afd9a59f90a5d16c58932f657a62bb7ba19af432dd58",
+        "ocr_clause_fragment_sha256": "b7bae430b6ecca7f6558c5300419d6e1c71ad9ba07e0de701547890be5edee5a",
+        "visual_correction": null,
+        "normalized_clause_sha256": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
+        "clause_text_sha256": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d"
+      }
+    }
+  ],
+  "context_analysis": "Original c1378 §2 lacks etiam. Revised c1370 §2 explicitly couples et with etiam for cumulative local wording, while revised c1379 §1 retains vel and adds etiam. Canon 18 strictly interprets penal laws; it prevents unreviewed expansion, but by itself does not decide which formal scope is intended. c1314 express automatic nature and revised c1324 §3 exclusion condition remain separate and do not decide the censure combination.",
+  "authoritative_discovery": [
+    {
+      "url": "https://www.delegumtextibus.va/content/testilegislativi/it/testi-normativi/cic/nuovo-libro-vi-cic/la-nuovo-libro-vi-sinossi.html",
+      "role": "Official side-by-side wording, explicitly vel ... etiam versus original without etiam."
+    },
+    {
+      "url": "https://www.delegumtextibus.va/content/testilegislativi/it/testi-normativi/cic/nuovo-libro-vi-cic/en-nuovo-libro-vi-sinossi.html",
+      "role": "Official side-by-side English similarly adds also for revised wording."
+    },
+    {
+      "url": "https://www.canonlawsocietyofindia.org/wp-content/uploads/2025/09/Canonical-Studies-2024-Penalties-and-Punishments.pdf#page=35",
+      "role": "Nonbinding Canon Law Society of India Canonical Studies 2024, p. 34, §9.2 ii–iii explicitly describes clerical suspension as additional to interdict in both listed delicts."
+    }
+  ],
+  "competing_interpretations": [
+    {
+      "id": "cumulative_for_cleric",
+      "reading": "Latae sententiae interdict is the base §1 sanction. Cleric gains additional latae sententiae suspension when the separate conditions for each sanction are reviewed.",
+      "support": "2021 insertion etiam, official English also, additive wording of Dicastery IT/ES Guide §119, and secondary cumulative reading."
+    },
+    {
+      "id": "status_specific",
+      "reading": "The alternative vel selects interdict for a reviewed noncleric, suspension for a reviewed cleric. Cleric case does not establish an additional interdict from this heading.",
+      "support": "The contrast with the explicitly conjunctive et ... etiam in revised c1370 §2, Guide §§117–118 across languages and §119 English alternative formulation, and strict interpretation c18 under disputed additional penalty authority."
+    }
+  ],
+  "discriminating_case": "Same established cleric committing a listed §1 Eucharistic, incapable-absolution or confession-hearing delict with matching reviewed automatic conditions for both censure kinds and no known exclusions. Cumulative reading supports both; status-specific supports suspension only; no reading selected supports neither conclusion in this model. Both readings support the positively reviewed noncleric interdict case only.",
+  "attempted_resolutions": [
+    "Read exact promulgated revised Latin and official English and exact historical heading. Compared revised c1370 §2 parallel, reviewed c18 and general c1314/c1324 gates. Checked official Dicastery Guide §§117–119 in EN, IT and ES with exact raw page and normalized anchor hashes; significant differences retained.",
+    "Searched official Holy See/Dicastery interpretation listings and authoritative sources for controlling authentic clarification; scoped search returned statutory/advisory sources, no directly resolving promulgated interpretation located. One secondary publication supports cumulative scope. Evidence does not treat advisory prose as promulgation."
+  ],
+  "reason_resolution_unjustified": "The clear statutory addition etiam is paired with vel rather than the unambiguous conjunction used elsewhere, and official explanatory evidence does not give a consistent cross-language or cross-section outcome. Choosing a reading changes whether a second automatic censure attaches to one cleric. A qualified penal canon-law reviewer must decide the controlling interpretation for intended case use or identify a binding clarification.",
+  "legal_review_required": true,
+  "law_in_force_certified": false
+}

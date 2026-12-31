@@ -1,0 +1,268 @@
+{
+  "worker": 3,
+  "batch": 8,
+  "assignment_generation": "six-worker-v2-20261220",
+  "count": 50,
+  "ordinal_range_inclusive": [
+    351,
+    400
+  ],
+  "first_id": "CIC:1371:maini2@1983-aas-85cd71a9fcf1",
+  "last_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+  "next_id": "CIC:1382:p2@CIC:1382:whole:pascite_gregem_dei_2021",
+  "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "initial_severity": {
+    "MAJOR": 50
+  },
+  "final_severity": {
+    "PASS": 29,
+    "UNRESOLVED": 21
+  },
+  "corrected_witnesses": 50,
+  "corrected_witness_primary_repair_kinds": {
+    "substantive_model": 5,
+    "combined": 45
+  },
+  "primary_repair_groups": {
+    "c1371i2-1983-same-directive-warning-and-persistence": "substantive_model",
+    "c1371p1-2021-same-warning-gravity-penalty-range": "substantive_model",
+    "c1371p2-2021-same-penalty-obligation-and-listed-penalty": "combined",
+    "c1371p3-2021-same-assertion-promise-perjury-just-penalty": "substantive_model",
+    "c1371p4-2021-pontifical-secret-scope-and-penalty-range": "substantive_model",
+    "c1371p5-2021-executable-decision-alternatives-and-censure": "combined",
+    "c1371p6-2021-same-reporting-duty-and-specified-gravity-penalties": "combined",
+    "c1372-1983-scoped-pontifical-recourse-censure": "combined",
+    "c1372-main-2021-same-listed-offense-and-penalty-descriptor": "combined",
+    "c1372i1-2021-scoped-ministry-power-lawful-use-and-prior-exercise-intimidation": "combined",
+    "c1372i2-2021-same-canonical-election-and-actual-intimidated-elector-elected": "combined",
+    "c1373-1983-conditional-audience-scope-and-actual-offense-penalty": "combined",
+    "c1373-2021-independent-disobedience-route-and-alternative-penalty-duty": "combined",
+    "c1374-1983-same-association-actual-joining-promoting-directing-and-penalty-duty": "combined",
+    "c1374-2021-actual-membership-promotion-direction-and-specific-penalty": "combined",
+    "c1375-1983-actual-list-offenses-permissive-penalty-not-duty": "combined",
+    "c1375p1-2021-actual-same-ecclesiastical-office-unjust-occupation-duty": "combined",
+    "c1375p2-2021-effective-prior-loss-same-office-and-equivalent-penalty-duty": "combined",
+    "c1376-1983-original-sacred-object-profanation-and-editorial-diacritic": "combined",
+    "c1376p1-2021-typed-listed-penalty-and-independent-repair-heading": "combined",
+    "c1376p1i1-2021-same-ecclesiastical-goods-proceeds-and-entitled-recipient": "combined",
+    "c1376p1i2-2021-same-act-and-existential-actual-unmet-requirement": "combined",
+    "c1376p2-2021-conditional-just-penalty-and-independent-repair-heading": "combined",
+    "c1376p2i1-2021-same-actual-omitted-requirement-grave-personal-culpa": "combined",
+    "c1376p2i2-2021-same-responsible-administration-other-grave-negligence": "combined",
+    "c1377-1983-actual-missing-prescribed-licence-and-editorial-diacritics": "combined",
+    "c1377p1-2021-distinct-actual-active-passive-bribery-and-penalties": "combined",
+    "c1377p2-excess-charge-actor-demand-penalty-repair": "combined",
+    "c1378p1-original-c977-exception-automatic-conditions": "combined",
+    "c1378p1-revised-identity-subsidiarity-penalty-and-function-deprivation": "combined",
+    "c1378p2-1983-status-specific-reviewed-automatic-censure": "combined",
+    "c1378p2-causal-culpable-negligence-just-penalty-repair": "combined",
+    "c1378p2i1-original-actual-nonpriest-eucharistic-attempt": "combined",
+    "c1378p2i2-original-exact-penitent-actual-conduct-capacity-and-p1-exclusion": "combined",
+    "c1378p3-original-additional-permission-gravity-selection": "combined",
+    "c1379-original-residual-sacramental-simulation-just-penalty": "combined",
+    "c1379p1-revised-conditional-censure-combination-and-incurrence-grounds": "combined",
+    "c1379p1i1-revised-actual-nonpriest-attempt-heading-link": "combined",
+    "c1379p1i2-revised-c1384-exclusion-incapacity-actual-penance": "combined",
+    "c1379p2-revised-discretionary-gravity-additional-sanction": "combined",
+    "c1379p3-revised-separated-attempt-parties-reserved-censure-dismissal": "combined",
+    "c1379p4-deliberate-prohibited-recipient-suspension-and-optional-addition": "combined",
+    "c1379p5-revised-residual-simulation-all-specific-cases": "combined",
+    "c1380-1983-simony-actual-act-and-censure-routes": "combined",
+    "c1380-2021-typed-simony-penalty-alternatives": "substantive_model",
+    "c1381-2021-actual-prohibited-sacred-sharing-and-just-penalty": "combined",
+    "c1381p1-1983-office-usurpation-actual-and-source-diacritic": "combined",
+    "c1381p2-1983-same-function-effective-loss-and-retention": "combined",
+    "c1382-1983-actual-unmandated-consecration-participant-routes": "combined",
+    "c1382p1-2021-abicere-and-reserved-excommunication-distinct-addition": "combined"
+  },
+  "primary_repair_group_count": 50,
+  "triage_latest_issue_counts": {
+    "CATEGORY_2 resolved": 22,
+    "CATEGORY_1 open": 3,
+    "CATEGORY_2 open": 15
+  },
+  "triage_coordinator_status": "Recorded dispositions retain original primary receipt grades. Source registration or metadata reviews remain centrally pending unless separately accepted. Category 1 models preserve conditional alternatives.",
+  "triage_open_issues": [
+    {
+      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_1",
+      "issue_id": "c1373-1983-historical-public-or-subject-scope",
+      "review_disposition": "Independently accepted by coordinator on narrowly conditional scope; historical wording preserved, no legal choice."
+    },
+    {
+      "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+      "category": "CATEGORY_2",
+      "issue_id": "c1374-2021-moderatur-vs-takes-office-translation-scope"
+    },
+    {
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "category": "CATEGORY_1",
+      "issue_id": "c1376p2-2021-just-penalty-vs-official-guide-expiatory-scope"
+    },
+    {
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "category": "CATEGORY_2",
+      "issue_id": "c1376p2-2021-English-omission-iusta-poena"
+    },
+    {
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "category": "CATEGORY_2",
+      "issue_id": "c1377p1-2021-English-omission-active-iusta-poena"
+    },
+    {
+      "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1378p1-historical-english-registration"
+    },
+    {
+      "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+      "category": "CATEGORY_2",
+      "issue_id": "c1378p1-revised-english-deprivation-antecedent"
+    },
+    {
+      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1378p2-historical-english-registration"
+    },
+    {
+      "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+      "category": "CATEGORY_2",
+      "issue_id": "c1378p2-revised-english-just-penalty-phrase"
+    },
+    {
+      "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1378p2i1-historical-english-registration"
+    },
+    {
+      "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1378p2i2-historical-english-registration"
+    },
+    {
+      "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1378p3-historical-english-registration"
+    },
+    {
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1379-1983-historical-english-registration-and-residual-scope"
+    },
+    {
+      "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+      "category": "CATEGORY_1",
+      "issue_id": "c1379p1-revised-cleric-automatic-censure-combination",
+      "review_disposition": "Independently accepted conditional-only at central commit 92efe7e5399996f9be67afb742d3e8346f2c2a61."
+    },
+    {
+      "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1380-1983-historical-english-registration"
+    },
+    {
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1381p1-1983-historical-english-registration"
+    },
+    {
+      "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1381p2-1983-historical-english-registration"
+    },
+    {
+      "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+      "category": "CATEGORY_2",
+      "issue_id": "c1382-1983-historical-english-registration"
+    }
+  ],
+  "closure_status": "Local batch gates passed. Central integration, pending source dispositions, and ongoing independent canonical review remain separate.",
+  "builds": {
+    "affected_module": {
+      "command": "lake -Kjobs=1 build CanonLaw.Stage4.PenalLaw",
+      "jobs": 107,
+      "exit_code": 0,
+      "linter_warnings": 2
+    }
+  },
+  "regression": {
+    "fixture": "Batch008.lean",
+    "command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch008.lean",
+    "example_count": 557,
+    "exit_code": 0,
+    "earlier_affected_fixture": "tests/fixtures/stage4_audit_semantic_repairs.lean",
+    "earlier_affected_fixture_exit_code": 0,
+    "source_command": "python -X utf8 -m pytest tests/test_stage4_book6_inventory.py -q",
+    "source_tests_passed": 51
+  },
+  "proof_verification": {
+    "module_probe_count": 2710,
+    "source_mapping_count": 518,
+    "recorded_individual_probe_mapping_instances": 484,
+    "unapproved_axiom_dependencies": 0,
+    "missing_probes": 0
+  },
+  "source_verification": {
+    "frozen_links_checked": 50,
+    "historical_proposal_pairs_reproduced": 15,
+    "qualification": "Direct PDF clips and exact previous/retained textual identities reproduced. Fifteen proposals supply zero additional primary credit. Witness registration and independently qualified source review are separate."
+  },
+  "worktree_parent_commit": "b7185a45aa12655443edbe0b99b7daae859495c1",
+  "artifacts": {
+    "Batch008.lean": {
+      "sha256": "7181dc2bdad631fe11fa77163d719cb1bc075835e724700c8c59cb7b485d40c4",
+      "bytes": 248030,
+      "git_blob_sha256": "3ea879c39c4b3cbd090f112d785b948de7e32c9a404309482af70a4b560d0aa7"
+    },
+    "assessments.jsonl": {
+      "sha256": "a4ebf9559c4c928d1ab23fa8f8bbc7fbb3d6cdde1d2c0713641cd31d14e041c3",
+      "bytes": 2348960,
+      "git_blob_sha256": "42daa72a7bb1a6e5fbbe404f5e30997ca370ac9513f237724c9a3a4675eb9485"
+    },
+    "unresolved_triage.jsonl": {
+      "sha256": "0b8119a658105e1760fd1a66da53392e5b8329e2fdbc5811828c695a5943e103",
+      "bytes": 423516,
+      "git_blob_sha256": "98c5b0c3f5108bd8d1fe1aad561cf18d8b47b6fcbe9b9bd644dcd16c8c83dc01"
+    },
+    "batch-008-source-link-inspection.json": {
+      "sha256": "957aa9b994721f7259747eb68e91cb5a0b8e97cd905842a440028c282bc06ec2",
+      "bytes": 57359,
+      "git_blob_sha256": "859fc2f1737535cfd787e6aec70be7ee3c9244ae826822f157799b27693bd342"
+    },
+    "batch-008-proof-inspection.json": {
+      "sha256": "a3e2b34d8cf905e19913fca1d9432b8f3630682b964140a1e1b97a411a520991",
+      "bytes": 465,
+      "git_blob_sha256": "b4266fb0e4134cc8ae5e875a3d2fcd4226c854c47e8820b51d94c3c5e0de0a6d"
+    },
+    "batch-008-proof-inspection.lean": {
+      "sha256": "95baec7187edd8357a049425903cecf7df775511dcd879e13882eaddc02c8287",
+      "bytes": 242027,
+      "git_blob_sha256": "d548474b4dfbe5664836397b1cf5fb8de81388cd7145f8968c1d87e914d9cbfe"
+    },
+    "batch-008-proof-inspection.log": {
+      "sha256": "cbcfcbd784a050b2fc8eed64f2c6ba8d7701a6b0b103f9225d698542d09e92b4",
+      "bytes": 290645,
+      "git_blob_sha256": "a1663e6489f1142509154ec32d11924d914c365a40534f63641db92ea27ff25e"
+    },
+    "batch-008-affected-build.log": {
+      "sha256": "a3afab08f5ec94605fcc23852097bb73eccbd170e20c74aa2680d0679e65442b",
+      "bytes": 1604,
+      "git_blob_sha256": "a3afab08f5ec94605fcc23852097bb73eccbd170e20c74aa2680d0679e65442b"
+    },
+    "batch-008-regression.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "git_blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "batch-008-prior-regression.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "git_blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checkpoint.json": {
+      "sha256": "770028e43931c3083f9286d2656a2dc1767faadf1071a25f7b3dca5fcd345a87",
+      "bytes": 278,
+      "git_blob_sha256": "f751ce6320367aee1871c0b7ba86d2126b1eaa5db67a1069ea6ab501c6deeaed"
+    }
+  }
+}

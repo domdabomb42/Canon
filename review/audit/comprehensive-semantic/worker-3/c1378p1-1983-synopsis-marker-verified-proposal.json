@@ -1,0 +1,168 @@
+{
+  "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Historical comparative English witness, distinct from revised c1384 and independently registered Latin AAS original. No law-in-force certification.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 25,
+      "page_zero_based": 24,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        306,
+        602,
+        556,
+        643
+      ],
+      "heading_bbox": [
+        306,
+        585,
+        556,
+        601
+      ],
+      "heading_raw": " \nCan. 1378 \n",
+      "heading_raw_sha256": "15b3d0d28ca1c1269ed53ec507ac0551820a2246139bb3ed3c22f8b7573a0f6a",
+      "raw_clause_text": "§1. Sacerdos qui contra praescriptum can. 977 agit, \nin excommunicationem latae sententiae Sedi \nApostolicae reservatam incurrit. \n",
+      "raw_clause_sha256": "30db6361f512372ae34131821ee26d2e84c717d98cf3f59182908c08011d8355",
+      "normalized_text": "Sacerdos qui contra praescriptum can. 977 agit, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit.",
+      "normalized_clause_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1378p1-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1378p1-synopsis-visual/c1378p1-synopsis-la-crop.png",
+          "page_zero_based": 24,
+          "sha256": "c8668734d2fd95576a633e252a3aaea2a26fa7a59abb249e39552340387db766",
+          "pixel_dimensions": [
+            750,
+            174
+          ],
+          "clip_points": [
+            306,
+            585,
+            556,
+            643
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw) (unchanged shared source extractor; line-end dehyphenation and whitespace collapse). Remove initial printed paragraph label '§1.' and following space, preserving raw hash.",
+      "paragraph_marker_alignment": {
+        "raw_marker_codepoints": [
+          "U+00A7",
+          "U+0031",
+          "U+002E",
+          "U+0020"
+        ],
+        "raw_clause_begins_with": "§1. ",
+        "exact_transform": "normalized = normalize_fragment(raw); assert normalized.startswith(chr(167) + '1. '); normalized = normalized[4:]",
+        "reason": "Historical comparison clip includes its own structural paragraph label, whereas frozen original clause identity excludes §1. Raw comparison clip hash includes the label; normalized clause hash compares only provision words."
+      }
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 29,
+      "page_zero_based": 28,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        326,
+        699,
+        540,
+        744
+      ],
+      "heading_bbox": [
+        326,
+        682,
+        540,
+        699
+      ],
+      "heading_raw": "Can. 1378 \n",
+      "heading_raw_sha256": "0104118c71ac2925930437fe7a61b12ef481e46ea7d712690df35d6de90540c4",
+      "raw_clause_text": "A priest who acts against the prescript of \ncan. 977 incurs a latae sententiae excom-\nmunication reserved to the Apostolic See. \n",
+      "raw_clause_sha256": "ac6099000a5f354bfdfcf31d84c173e28a6998d5707d1e24fdb7e834136e1780",
+      "normalized_text": "A priest who acts against the prescript of can. 977 incurs a latae sententiae excommunication reserved to the Apostolic See.",
+      "normalized_clause_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1378p1-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1378p1-synopsis-visual/c1378p1-synopsis-en-crop.png",
+          "page_zero_based": 28,
+          "sha256": "1d81e1a3c657d20d1f6516a66d25bdab1ad7d3e498dc2c02a50ec9a8dce6132c",
+          "pixel_dimensions": [
+            642,
+            186
+          ],
+          "clip_points": [
+            326,
+            682,
+            540,
+            744
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw) (unchanged shared source extractor; line-end dehyphenation and whitespace collapse)."
+    }
+  ],
+  "comparison": "Historical official Latin synopsis text corresponds to pinned AAS c1378 §1 after exact removal of comparison column's leading structural marker §1. (raw comparison hash remains unmodified). Historical official English comparison aligns priest, c977 reference, latae sententiae excommunication, and reservation to the Apostolic See.",
+  "normalization_scope": "Exact original source remains pinned; 2022 comparative translation only."
+}

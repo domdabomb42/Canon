@@ -1,0 +1,12 @@
+CanonLaw/Stage4/PenalLaw.lean:128:5: warning: Variable name `omission` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _omission
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CanonLaw/Stage4/PenalLaw.lean:3148:5: warning: Variable name `resumed` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _resumed
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

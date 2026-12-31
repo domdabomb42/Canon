@@ -1,0 +1,20 @@
+'CanonLaw.Stage4.PenalLaw.EcclesialExcessChargeByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargeTriggerByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.canon1377p2_revised_trigger_is_excess_charge_or_personal_benefit' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessOfferingDemandByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AdditionalSumDemandByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.PersonalBenefitDemandByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargePenaltyDutyByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargeRepairObligationByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.OutstandingExcessChargeRepairObligationByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.canon1377p2_no_excess_if_offering_does_not_exceed_established' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargePenaltyKindByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargePenaltyClassByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargePenaltyResponseByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargePenaltyShapeByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargeCensureConditionByCanon1377p2' depends on axioms: [propext]
+'CanonLaw.Stage4.PenalLaw.ExcessChargePenaltySelectionByCanon1377p2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ExcessChargePenaltyRouteByCanon1377p2' depends on axioms: [propext]
+'CanonLaw.Stage4.PenalLaw.ExcessChargePenaltyDutyFulfilledByCanon1377p2' depends on axioms: [propext]
+'CanonLaw.Stage4.PenalLaw.canon1377p2_2021_actual_excess_charge_requires_appropriate_penalty' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.canon1377p2_penalty_preserves_outstanding_repair' depends on axioms: [propext]

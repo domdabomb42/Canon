@@ -1,0 +1,160 @@
+{
+  "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Separate historical 1983 c1381 p1 comparative English translation.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 23,
+      "page_zero_based": 22,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        300,
+        440,
+        565,
+        472
+      ],
+      "heading_bbox": [
+        300,
+        425,
+        565,
+        440
+      ],
+      "heading_raw": "Can. 1381 \n",
+      "heading_raw_sha256": "64839cca0d53747e5fd5582b282f2ba6e0cf1e94c0980b9ae6998cbd55975441",
+      "raw_clause_text": "§1. Quicumque officium ecclesiasticum usurpat, \niusta poena puniatur. \n",
+      "raw_clause_sha256": "30c685f43f47044d8384b8dd6f125cd055a95c6b71ef2f7d7b114db69656df16",
+      "normalized_text": "Quicumque officium ecclesiasticum usurpat, iusta poena puniatur.",
+      "normalized_clause_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1381p1-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1381p1-synopsis-visual/c1381p1-synopsis-la-crop.png",
+          "page_zero_based": 22,
+          "sha256": "e51707d92223bef541cfbd61583ece3adab045cb774593421255ddc6b9681866",
+          "pixel_dimensions": [
+            795,
+            141
+          ],
+          "clip_points": [
+            300,
+            425,
+            565,
+            472
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": "^§\\s*1\\.\\s*"
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        300,
+        186,
+        540,
+        217
+      ],
+      "heading_bbox": [
+        300,
+        170,
+        540,
+        186
+      ],
+      "heading_raw": "Can. 1381 \n",
+      "heading_raw_sha256": "64839cca0d53747e5fd5582b282f2ba6e0cf1e94c0980b9ae6998cbd55975441",
+      "raw_clause_text": "§1.\nWhoever usurps an ecclesiastical office is \nto be punished with a just penalty.\n",
+      "raw_clause_sha256": "11cbf348c8e25c5f721ac0535fc9958ab5b0470ef8872256a84537f3cbdd5a05",
+      "normalized_text": "Whoever usurps an ecclesiastical office is to be punished with a just penalty.",
+      "normalized_clause_sha256": "f054ca7b61301657eb7272be01373474f2a2748ada9f33b581ff6fde5146d154",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1381p1-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1381p1-synopsis-visual/c1381p1-synopsis-en-crop.png",
+          "page_zero_based": 26,
+          "sha256": "ca21feb14c321bb765ee34e39bb3df71767c03ba4f1f839725cba759920b96a4",
+          "pixel_dimensions": [
+            720,
+            141
+          ],
+          "clip_points": [
+            300,
+            170,
+            540,
+            217
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": "^§\\s*1\\.\\s*"
+    }
+  ],
+  "comparison": "Read historical usurpat in LEV 1983 printed p239 and right-column DLT historical Latin p23. The AAS retypeset p239 visibly shows usurpât and its exact OCR/normalized spans remain locked. Historical English agrees as to an actual usurpation, ecclesiastical office and just-penalty obligation. This aligns only the historical witnesses and does not determine the applicable law."
+}

@@ -114,7 +114,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(sum(row["agent_visual_collation"] is not None for row in original),
                          len(AGENT_VISUALLY_COLLATED))
         self.assertEqual(self.coverage["mathematical_coverage"]["historical_agent_visually_collated_witnesses"], len(AGENT_VISUALLY_COLLATED))
-        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 14)
+        self.assertEqual(self.coverage["mathematical_coverage"]["revised_agent_visually_collated_witnesses"], 20)
         self.assertEqual(sum(bool(row["source_witness"].get("editorial_correction")) for row in original), len(EDITORIALLY_NORMALIZED_TEXT))
         self.assertEqual([r["clause"] for r in original if r["canon"] == 1311], ["main"])
         self.assertIn("delinquentes", next(r for r in original if r["canon"] == 1311)["latin_text"])
@@ -321,6 +321,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             (1350, "p2", 10, "dis missed", "dismissed"),
             (1357, "p2", 11, "to t he extent", "to the extent"),
             (1367, "main", 13, "non -Catholic", "non-Catholic"),
+            (1371, "p6", 14, "2 -4", "2-4"),
         ):
             row = self.by_id[f"CIC:{canon}:{clause}@CIC:{canon}:whole:pascite_gregem_dei_2021"]
             witness = row["translation_witness"]
@@ -357,6 +358,18 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, "spacing-recovery source anchor changed|Exact alternate"):
                             build()
 
+    def test_revised_c1371p6_english_alternate_rejects_tampered_hashes(self):
+        version_id = "CIC:1371:whole:pascite_gregem_dei_2021"
+        version = next(v for v in self.versions if v["id"] == version_id)
+        key = (version_id, "p6")
+        original = REVISED_ENGLISH_SPACING_RECOVERY[key]
+        for index in (3, 4):
+            tampered = list(original)
+            tampered[index] = "0" * 64
+            with patch.dict(REVISED_ENGLISH_SPACING_RECOVERY, {key: tuple(tampered)}):
+                with self.assertRaisesRegex(ValueError, "spacing-recovery source anchor changed|Exact alternate"):
+                    registered_translation(version, self.registry, {"clause": "p6"})
+
     def test_canon1342p3_translation_scope_difference_retains_pinned_text(self):
         row = self.by_id["CIC:1342:p3@CIC:1342:whole:pascite_gregem_dei_2021"]
         discrepancy = row["translation_semantic_discrepancy"]
@@ -376,8 +389,29 @@ class Book6InventoryRegressionTests(unittest.TestCase):
 
         self.assertIn("law/precept", discrepancy["qualification"])
 
+    def test_canon1371p5_retains_latins_executable_penal_decree_route(self):
+        row = self.by_id["CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021"]
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertEqual(discrepancy["status"], "documented_source_scope_difference")
+        self.assertIn("sententiam exsecutivam vel decretum poenale exsecutivum", row["latin_text"])
+        self.assertIn("an executive sentence", row["english_text"])
+        self.assertNotIn("decree", row["english_text"])
+        self.assertEqual(digest(row["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(row["english_text"]), discrepancy["english_text_sha256"])
+        witness = row["translation_witness"]
+        self.assertEqual([(w["paragraph_index"], w["start"], w["end"]) for w in witness["slices"]], [(14,1494,1629)])
+        self.assertEqual(witness["text_sha256"], "89f7294240b593d64abe25b4e23977f059b9df1b87b8159f079fe46e572ccb77")
+
     def test_single_language_spacing_recoveries_reject_tampered_hashes(self):
         for canon, clause, table in ((1342, "p1", REVISED_ENGLISH_SPACING_RECOVERY),
+                                     (1376, "p2", REVISED_SPACING_RECOVERY),
+                                     (1377, "p1", REVISED_SPACING_RECOVERY),
+                                     (1377, "p2", REVISED_ENGLISH_SPACING_RECOVERY),
+                                     (1379, "p1i2", REVISED_SPACING_RECOVERY),
+                                     (1379, "p4", REVISED_SPACING_RECOVERY),
+                                     (1379, "p5", REVISED_SPACING_RECOVERY),
+                                     (1379, "p5", REVISED_ENGLISH_SPACING_RECOVERY),
+                                     (1379, "p1i2", REVISED_ENGLISH_SPACING_RECOVERY),
                                      (1343, "main", REVISED_SPACING_RECOVERY),
                                      (1347, "p2", REVISED_ENGLISH_SPACING_RECOVERY),
                                      (1350, "p2", REVISED_ENGLISH_SPACING_RECOVERY),
@@ -389,6 +423,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                                      (1367, "main", REVISED_ENGLISH_SPACING_RECOVERY),
                                      (1362, "p1i1", REVISED_SPACING_RECOVERY),
                                      (1362, "p3", REVISED_SPACING_RECOVERY),
+                                     (1371, "p2", REVISED_SPACING_RECOVERY),
                                      (1368, "main", REVISED_SPACING_RECOVERY)):
             version_id = f"CIC:{canon}:whole:pascite_gregem_dei_2021"
             version = next(v for v in self.versions if v["id"] == version_id)
@@ -403,6 +438,187 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                             registered_translation(version, self.registry, {"clause": clause})
                         else:
                             registered_clauses(version, self.registry)
+
+    def test_revised_canon1379_p1_item2_preserves_both_spacing_histories(self):
+        row = self.by_id["CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021"]
+        self.assertIn("sacramentalem absolutionem", row["latin_text"])
+        self.assertIn("sacramen talem", row["source_anomaly"]["previous_extraction_text"])
+        self.assertIn("the case mentioned", row["english_text"])
+        self.assertIn("the ca se", row["translation_witness"]["source_anomaly"]["previous_extraction_text"])
+        self.assertIn("RevisedIncapablePenanceCensureRouteByCanon1379p1i2", row["lean_declarations"])
+
+    def test_canon1379_revised_heading_maps_both_conditioned_censure_readings(self):
+        row = self.by_id["CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021"]
+        self.assertIn("vel, si clericus sit, etiam suspensionis", row["latin_text"])
+        self.assertIn("or, if a cleric, also", row["english_text"])
+        declarations = row["substantive_theorem_declarations"]
+        self.assertIn("canon1379p1_2021_cumulative_reading_supports_both_reviewed_clerical_censures", declarations)
+        self.assertIn("canon1379p1_2021_status_specific_reading_supports_reviewed_censure", declarations)
+        self.assertIn("canon1379p1_2021_no_reviewed_reading_no_automatic_censure_route", declarations)
+        self.assertFalse(row["assumed_consequence_theorem_declarations"])
+
+    def test_canon1379_original_translation_preserves_residual_latin_scope(self):
+        proposal = json.loads((ROOT / "review/audit/comprehensive-semantic/worker-3/c1379-1983-synopsis-translation-proposal.json").read_text(encoding="utf8"))
+        for w in proposal["witnesses"]:
+            pdf = ROOT / w["local_raw_path"]
+            self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), w["source_sha256"])
+            with pymupdf.open(pdf) as doc:
+                raw = doc[w["page_zero_based"]].get_text(clip=pymupdf.Rect(w["clause_bbox"]), sort=False)
+            self.assertEqual(digest(raw), w["raw_clause_sha256"])
+            item = normalize_fragment(raw)
+            self.assertEqual(digest(item), w["normalized_clause_sha256"])
+            if w["language"] == "la":
+                self.assertEqual(digest(item), proposal["existing_latin_clause_sha256"])
+                self.assertIn("praeter casus de quibus in can. 1378", item)
+            else:
+                self.assertIn("In addition to the cases mentioned in can. 1378", item)
+        self.assertIn("OriginalResidualSacramentSimulationByCanon1379", self.by_id[proposal["stable_id"]]["lean_declarations"])
+
+    def test_canon1378_original_p3_keeps_optional_addition_and_separate_source(self):
+        proposal = json.loads((ROOT / "review/audit/comprehensive-semantic/worker-3/c1378p3-1983-synopsis-translation-proposal.json").read_text(encoding="utf8"))
+        for w in proposal["witnesses"]:
+            pdf = ROOT / w["local_raw_path"]
+            self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), w["source_sha256"])
+            with pymupdf.open(pdf) as doc:
+                raw = doc[w["page_zero_based"]].get_text(clip=pymupdf.Rect(w["clause_bbox"]), sort=False)
+            self.assertEqual(digest(raw), w["raw_clause_sha256"])
+            normalized = normalize_fragment(raw)
+            if w["language"] == "la":
+                self.assertEqual([ord(c) for c in normalized[:4]], [0xA7, 0x33, 0x2E, 0x20])
+                normalized = normalized[4:]
+                self.assertEqual(digest(normalized.replace("§2", "§ 2")), proposal["existing_latin_clause_sha256"])
+            else:
+                self.assertIn("not excluding excommunication, can be added", normalized)
+            self.assertEqual(digest(normalized), w["normalized_clause_sha256"])
+        declarations = self.by_id[proposal["stable_id"]]["lean_declarations"]
+        self.assertIn("OriginalAdditionalPenaltyPermittedByCanon1378p3", declarations)
+        self.assertIn("OriginalAdditionalPenaltyActuallyImposedByCanon1378p3", declarations)
+
+    def test_canon1378_original_p2_item2_keeps_reference_and_actual_alternatives(self):
+        proposal = json.loads((ROOT / "review/audit/comprehensive-semantic/worker-3/c1378p2i2-1983-synopsis-translation-proposal.json").read_text(encoding="utf8"))
+        for w in proposal["witnesses"]:
+            pdf = ROOT / w["local_raw_path"]
+            self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), w["source_sha256"])
+            with pymupdf.open(pdf) as doc:
+                raw = doc[w["page_zero_based"]].get_text(clip=pymupdf.Rect(w["clause_bbox"]), sort=False)
+            self.assertEqual(digest(raw), w["raw_clause_sha256"])
+            normalized = normalize_fragment(raw)
+            self.assertEqual([ord(c) for c in normalized[:3]], [0x32, 0xB0, 0x20])
+            item = normalized[3:]
+            self.assertEqual(digest(item), w["normalized_clause_sha256"])
+            if w["language"] == "la":
+                self.assertNotEqual(digest(item), proposal["existing_latin_clause_sha256"])
+                self.assertEqual(digest(item.replace("§1", "§ 1")), proposal["existing_latin_clause_sha256"])
+            else:
+                self.assertIn("apart from the case mentioned in §1", item)
+                self.assertIn("attempts to impart it or who hears sacramental confession", item)
+        self.assertIn("OriginalAbsolutionOrConfessionOffenseByCanon1378p2i2",
+                      self.by_id[proposal["stable_id"]]["lean_declarations"])
+
+    def test_canon1378_original_p2_item1_uses_exact_independent_numbered_slice(self):
+        proposal = json.loads((ROOT / "review/audit/comprehensive-semantic/worker-3/c1378p2i1-1983-synopsis-translation-proposal.json").read_text(encoding="utf8"))
+        frozen_latin_hash = proposal["existing_latin_clause_sha256"]
+        for w in proposal["witnesses"]:
+            pdf = ROOT / w["local_raw_path"]
+            self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), w["source_sha256"])
+            with pymupdf.open(pdf) as doc:
+                raw = doc[w["page_zero_based"]].get_text(clip=pymupdf.Rect(w["clause_bbox"]), sort=False)
+            self.assertEqual(digest(raw), w["raw_clause_sha256"])
+            normalized = normalize_fragment(raw)
+            self.assertEqual([ord(c) for c in normalized[:3]], [0x31, 0xB0, 0x20])
+            item = normalized[3:]
+            self.assertEqual(digest(item), w["normalized_clause_sha256"])
+            if w["language"] == "la":
+                self.assertEqual(digest(item), frozen_latin_hash)
+            else:
+                self.assertIn("not promoted to the sacerdotal order", item)
+                self.assertNotIn("penalty of suspension", item)
+        self.assertIn("OriginalNonpriestEucharisticAttemptByCanon1378p2i1",
+                      self.by_id[proposal["stable_id"]]["lean_declarations"])
+
+    def test_canon1378_original_p2_synopsis_preserves_historical_alternative(self):
+        proposal = json.loads((ROOT / "review/audit/comprehensive-semantic/worker-3/c1378p2-1983-synopsis-translation-proposal.json").read_text(encoding="utf8"))
+        witnesses = {w["language"]: w for w in proposal["witnesses"]}
+        for lang, w in witnesses.items():
+            pdf = ROOT / w["local_raw_path"]
+            self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), w["source_sha256"])
+            with pymupdf.open(pdf) as doc:
+                raw = doc[w["page_zero_based"]].get_text(clip=pymupdf.Rect(w["clause_bbox"]), sort=False)
+            self.assertEqual(raw, w["raw_clause_text"])
+            self.assertEqual(digest(raw), w["raw_clause_sha256"])
+            normalized = normalize_fragment(raw)
+            if lang == "la":
+                self.assertEqual([ord(c) for c in normalized[:4]], [0xA7, 0x32, 0x2E, 0x20])
+                normalized = normalized[4:]
+            self.assertEqual(normalized, w["normalized_text"])
+            self.assertEqual(digest(normalized), w["normalized_clause_sha256"])
+        latin = witnesses["la"]["normalized_text"]
+        self.assertNotEqual(digest(latin), proposal["existing_latin_clause_sha256"])
+        self.assertEqual(digest(latin.replace("incurrit:", "incurrit :")), proposal["existing_latin_clause_sha256"])
+        self.assertIn("or, if a cleric", witnesses["en"]["normalized_text"])
+        self.assertNotIn("also", witnesses["en"]["normalized_text"])
+        row = self.by_id[proposal["stable_id"]]
+        self.assertIn("OriginalAutomaticCensureRouteByCanon1378p2", row["lean_declarations"])
+
+    def test_canon1378_revised_p2_preserves_exact_just_penalty_omission(self):
+        row = self.by_id["CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021"]
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertIn("iusta poena puniatur", row["latin_text"])
+        self.assertIn("is to be punished according to the provision of can. 1336", row["english_text"])
+        self.assertNotIn("just penalty", row["english_text"])
+        self.assertEqual(digest(row["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(row["english_text"]), discrepancy["english_text_sha256"])
+        self.assertIn("NegligentAbusePenaltyDutyFulfilledByCanon1378p2", row["lean_declarations"])
+
+    def test_canon1378_revised_p1_preserves_latin_and_english_deprivation_scope(self):
+        row = self.by_id["CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021"]
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertIn("officio vel munere", row["latin_text"])
+        self.assertIn("non exclusa eorundem privatione", row["latin_text"])
+        self.assertIn("power, office, or function", row["english_text"])
+        self.assertIn("deprivation of the power or office", row["english_text"])
+        self.assertEqual(digest(row["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(row["english_text"]), discrepancy["english_text_sha256"])
+        self.assertIn("AbuseDeprivationOfSameCapacityRouteByCanon1378p1", row["lean_declarations"])
+
+    def test_canon1378_original_p1_historical_synopsis_paragraph_marker_alignment(self):
+        proposal = json.loads((ROOT / "review/audit/comprehensive-semantic/worker-3/c1378p1-1983-synopsis-marker-verified-proposal.json").read_text(encoding="utf8"))
+        latin = next(w for w in proposal["witnesses"] if w["language"] == "la")
+        pdf = ROOT / latin["local_raw_path"]
+        self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(), latin["source_sha256"])
+        with pymupdf.open(pdf) as doc:
+            raw = doc[latin["page_zero_based"]].get_text(clip=pymupdf.Rect(latin["clause_bbox"]), sort=False)
+        self.assertEqual(digest(raw), latin["raw_clause_sha256"])
+        self.assertEqual(raw, latin["raw_clause_text"])
+        normalized = normalize_fragment(raw)
+        self.assertEqual([ord(c) for c in normalized[:4]], [0xA7, 0x31, 0x2E, 0x20])
+        self.assertNotEqual(digest(normalized), proposal["existing_latin_clause_sha256"])
+        self.assertEqual(digest(normalized[4:]), proposal["existing_latin_clause_sha256"])
+        self.assertEqual(normalized[4:], latin["normalized_text"])
+
+    def test_canon1377_p2_retains_both_exact_english_extractions(self):
+        row = self.by_id["CIC:1377:p2@CIC:1377:whole:pascite_gregem_dei_2021"]
+        witness = row["translation_witness"]
+        anomaly = witness["source_anomaly"]
+        self.assertIn("other penalties", row["english_text"])
+        self.assertIn("other pen alties", anomaly["previous_extraction_text"])
+        self.assertEqual(witness["text_sha256"], "b7868b0f0c42e8f5a9b26ccf7214c31ac2162eba42ec4e8eef86718872d0432e")
+        self.assertEqual(anomaly["previous_extraction_witness"]["text_sha256"], "c2e0248ceff1c66a76b75291173ef388af4fd71c00fa34200b3851d2c771e969")
+        self.assertEqual(witness["source_sha256"], anomaly["previous_extraction_witness"]["source_sha256"])
+        self.assertFalse(anomaly["semantic_effect_identified"])
+        self.assertIn("ExcessChargePenaltyDutyFulfilledByCanon1377p2", row["lean_declarations"])
+
+    def test_canon1371_p2_retains_exact_registered_and_corrected_spacing(self):
+        row = self.by_id["CIC:1371:p2@CIC:1371:whole:pascite_gregem_dei_2021"]
+        self.assertIn("2-4", row["latin_text"])
+        self.assertIn("2 -4", row["source_anomaly"]["previous_extraction_text"])
+        self.assertEqual(row["source_witness"]["coordinate"], "normalized_pymupdf_page_text")
+        self.assertEqual(row["source_witness"]["page_zero_based"], 10)
+        self.assertEqual(row["source_witness"]["clause_text_sha256"],
+                         "2e86e353e174d4ebbc5ff3a7603c22c04237af695da9fd7b38ad1d4a34ce69b5")
+        self.assertEqual(row["source_anomaly"]["previous_extraction_witness"]["clause_text_sha256"],
+                         "cf4321ef6b233815be503562b7246202404e46556842da41323e8fa5bf3b2c56")
+        self.assertFalse(row["source_anomaly"]["semantic_effect_identified"])
 
     def test_canon1336_p3i6_uses_correct_word_from_visual_pdf_source(self):
         row = self.by_id["CIC:1336:p3i6@CIC:1336:whole:pascite_gregem_dei_2021"]
@@ -592,6 +808,9 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             (1342, "p3", "corroborated_editorial_normalization", "alitfer", "aliter"),
             (1354, "p3", "editorial_punctuation_normalization", "reservaverit.,", "reservaverit,"),
             (1356, "p1i1", "editorial_punctuation_normalization", "Ordinarius'", "Ordinarius"),
+            (1376, "main", "editorial_diacritic_normalization", "profanât", "profanat"),
+            (1377, "main", "editorial_diacritic_normalization", "aliénât", "alienat"),
+            (1381, "p1", "editorial_diacritic_normalization", "usurpât", "usurpat"),
         ):
             original = self.by_id[f"CIC:{canon}:{clause}@1983-aas-85cd71a9fcf1"]
             correction = original["source_witness"]["editorial_correction"]
@@ -606,7 +825,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             self.assertEqual(printed["observed_corrected_reading"], normalized)
             self.assertIn("distinct_authoritative_printed_edition_collated",
                           original["source_transcription_status"])
-            expected_page = {1323: 229, 1326: 230, 1327: 230, 1342: 234, 1354: 235, 1356: 236}[canon]
+            expected_page = {1323: 229, 1326: 230, 1327: 230, 1342: 234, 1354: 235, 1356: 236, 1376: 239, 1377: 239, 1381: 239}[canon]
             page = printed["clause_page"]
             self.assertEqual(page["printed_page"], expected_page)
             self.assertEqual(page["leaf_number"], expected_page + 31)
@@ -795,7 +1014,12 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                             for name in p2["substantive_theorem_declarations"]))
         original_1379 = self.by_id["CIC:1379:main@1983-aas-85cd71a9fcf1"]
         self.assertIn("sacramentum", original_1379["latin_text"])
-        self.assertIsNotNone(original_1379["source_witness"]["visual_correction"])
+        self.assertIsNone(original_1379["source_witness"]["visual_correction"])
+        editorial = original_1379["source_witness"]["editorial_correction"]
+        self.assertEqual(editorial["correction_method"], "editorial_line_wrap_normalization")
+        self.assertEqual(editorial["raw_observed_reading"], "sacramen tum")
+        self.assertEqual(editorial["normalized_reading"], "sacramentum")
+        self.assertFalse(editorial["original_print_verified"])
         original_1383 = self.by_id["CIC:1383:main@1983-aas-85cd71a9fcf1"]
         self.assertEqual(len(original_1383["substantive_theorem_declarations"]), 2)
 
@@ -937,6 +1161,131 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                       revised["proved_theorem_declarations"])
         self.assertIn("canon1355p1_promoter_route_requires_promoting_ordinary_to_promote",
                       revised["proved_theorem_declarations"])
+
+
+    def test_canon1373_versions_preserve_distinct_audience_scope_and_penalty_models(self):
+        original = self.by_id["CIC:1373:main@1983-aas-85cd71a9fcf1"]
+        revised = self.by_id["CIC:1373:main@CIC:1373:whole:pascite_gregem_dei_2021"]
+        self.assertIn("publice aut subditorum", original["latin_text"])
+        self.assertIn("subditos ad inoboedientiam", original["latin_text"])
+        self.assertIn("publice simultates", revised["latin_text"])
+        self.assertIn("officii vel muneris ecclesiastici actum", revised["latin_text"])
+        self.assertNotIn("subditorum", revised["latin_text"])
+        self.assertNotIn("subditos", revised["latin_text"])
+        original_declarations = set(original["lean_declarations"])
+        revised_declarations = set(revised["lean_declarations"])
+        self.assertTrue({
+            "OriginalIncitementAudienceScopeByCanon1373",
+            "OriginalHostilityIncitementByCanon1373",
+            "OriginalSubjectDisobedienceProvocationByCanon1373",
+            "OriginalInterdictOrJustPenaltyDutyByCanon1373",
+            "OriginalInterdictOrJustPenaltyDutyFulfilledByCanon1373",
+        } <= original_declarations)
+        self.assertTrue({
+            "RevisedPublicHostilityIncitementByCanon1373",
+            "RevisedDisobedienceProvocationByCanon1373",
+            "RevisedInterdictOrJustPenaltyDutyByCanon1373",
+            "RevisedInterdictOrJustPenaltyDutyFulfilledByCanon1373",
+        } <= revised_declarations)
+        self.assertFalse(original_declarations & revised_declarations)
+
+
+    def test_canon1374_revised_translation_scope_and_penalty_routes_are_source_bound(self):
+        original = self.by_id["CIC:1374:main@1983-aas-85cd71a9fcf1"]
+        revised = self.by_id["CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021"]
+        discrepancy = revised["translation_semantic_discrepancy"]
+        self.assertEqual(discrepancy["status"], "documented_source_scope_difference")
+        self.assertEqual(original["latin_text"].replace("puniatur ;", "puniatur;"), revised["latin_text"])
+        self.assertIn("promovet vel moderatur", revised["latin_text"])
+        self.assertIn("promotes or takes office", revised["english_text"])
+        self.assertEqual(digest(revised["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(revised["english_text"]), discrepancy["english_text_sha256"])
+        self.assertEqual(discrepancy["english_pdf_pages_zero_based"], [15])
+        witness = revised["translation_witness"]
+        self.assertEqual([(w["paragraph_index"], w["start"], w["end"]) for w in witness["slices"]], [(15,269,465)])
+        self.assertEqual(witness["text_sha256"], discrepancy["english_text_sha256"])
+        self.assertTrue({"OriginalAssociationMembershipOffenseByCanon1374",
+                         "OriginalAssociationPromotionOrDirectionOffenseByCanon1374",
+                         "OriginalAssociationPenaltyDutiesFulfilledByCanon1374"} <= set(original["lean_declarations"]))
+        self.assertTrue({"RevisedAssociationMembershipOffenseByCanon1374",
+                         "RevisedAssociationPromotionOrDirectionOffenseByCanon1374",
+                         "RevisedAssociationPenaltyDutiesFulfilledByCanon1374"} <= set(revised["lean_declarations"]))
+        self.assertFalse(set(original["lean_declarations"]) & set(revised["lean_declarations"]))
+
+
+    def test_original_canon1375_preserves_permission_and_distinct_conduct_from_revised_canon1372(self):
+        original = self.by_id["CIC:1375:main@1983-aas-85cd71a9fcf1"]
+        revised = self.by_id["CIC:1372:main@CIC:1372:whole:pascite_gregem_dei_2021"]
+        self.assertIn("iusta poena puniri possunt", original["latin_text"])
+        self.assertIn("bonorum sacrorum aliorumve ecclesiasticorum bonorum", original["latin_text"])
+        self.assertIn("perterrent electorem vel electum vel eum", original["latin_text"])
+        self.assertIn("exercuit", original["latin_text"])
+        self.assertIn("Puniantur ad normam", revised["latin_text"])
+        self.assertTrue({"OriginalMinistryPowerOrGoodsImpedimentByCanon1375",
+                         "OriginalElectionFreedomImpedimentByCanon1375",
+                         "OriginalElectionParticipantIntimidationByCanon1375",
+                         "OriginalPriorMinistryOrPowerIntimidationByCanon1375",
+                         "OriginalJustPenaltyPermittedByCanon1375",
+                         "OriginalPermittedJustPenaltyActuallyImposedByCanon1375"} <= set(original["lean_declarations"]))
+        self.assertNotIn("OriginalJustPenaltyDutyByCanon1375", original["lean_declarations"])
+        self.assertNotIn("OriginalJustPenaltyPermittedByCanon1375", revised["lean_declarations"])
+        self.assertIn("RevisedLibertyInterferencePenaltyDutyByCanon1372", revised["lean_declarations"])
+
+
+    def test_canon1376p2_preserves_just_penalty_and_both_latin_extractions(self):
+        row = self.by_id["CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021"]
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertIn("Iusta poena puniatur", row["latin_text"])
+        self.assertNotIn("just penalty", row["english_text"])
+        self.assertEqual(digest(row["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(row["english_text"]), discrepancy["english_text_sha256"])
+        self.assertEqual(row["source_witness"]["coordinate"], "normalized_pymupdf_page_text")
+        self.assertEqual((row["source_witness"]["page_zero_based"], row["source_witness"]["start"], row["source_witness"]["end"]), (11, 996, 1085))
+        anomaly = row["source_anomaly"]
+        self.assertIn("privatione ,", anomaly["previous_extraction_text"])
+        self.assertEqual(digest(anomaly["previous_extraction_text"]), "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed")
+        self.assertEqual([(x["paragraph_index"], x["start"], x["end"]) for x in row["translation_witness"]["slices"]], [(15,1176,1308)])
+
+
+    def test_canon1377p1_preserves_active_just_penalty_and_distinct_passive_scope(self):
+        row = self.by_id["CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021"]
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertIn("iusta poena puniatur ad normam can. 1336", row["latin_text"])
+        self.assertNotIn("just penalty", row["english_text"])
+        self.assertEqual(digest(row["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(row["english_text"]), discrepancy["english_text_sha256"])
+        self.assertEqual((row["source_witness"]["page_zero_based"], row["source_witness"]["start"], row["source_witness"]["end"]), (11,1259,1573))
+        self.assertIn("2 -4", row["source_anomaly"]["previous_extraction_text"])
+        self.assertEqual(digest(row["source_anomaly"]["previous_extraction_text"]), "4b056d11a95aeb1c21d8b459aea3b1a9eb3a2c0d3e4e6bdd080e77bcdc466801")
+        self.assertTrue({"ActiveBriberyPenaltyDutyByCanon1377p1", "PassiveBriberyPenaltyDutyByCanon1377p1",
+                         "ActiveBriberyPenaltyRouteByCanon1377p1", "PassiveBriberyPenaltyRouteByCanon1377p1",
+                         "OutstandingBriberyRepairObligationByCanon1377p1"} <= set(row["lean_declarations"]))
+
+
+    def test_canon1381_preserves_technical_sacred_communication_in_both_witnesses(self):
+        row = self.by_id["CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021"]
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertEqual(discrepancy["latin_phrase"], "vetitae communicationis in sacris")
+        self.assertEqual(discrepancy["english_phrase"], "prohibited participation in religious rites")
+        self.assertEqual(digest(row["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(row["english_text"]), discrepancy["english_text_sha256"])
+        self.assertIn("c844 permissions", discrepancy["qualification"])
+        self.assertIn("canon1381_2021_known_permission_for_same_participation_excludes_offense",
+                      row["substantive_theorem_declarations"])
+
+
+    def test_canon1382p1_preserves_historical_abicere_scope_without_substituting_translation(self):
+        revised = self.by_id["CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021"]
+        original = self.by_id["CIC:1382:main@1983-aas-85cd71a9fcf1"]
+        discrepancy = revised["translation_semantic_discrepancy"]
+        self.assertEqual(discrepancy["latin_phrase"], "species consecratas abicit")
+        self.assertEqual(discrepancy["english_phrase"], "throws away the consecrated species")
+        self.assertEqual(digest(revised["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(revised["english_text"]), discrepancy["english_text_sha256"])
+        self.assertIn("directly interprets historical c1367", discrepancy["qualification"])
+        self.assertIn("RevisedAbicereScopeByCanon1382p1", revised["lean_declarations"])
+        self.assertIn("OriginalUnmandatedEpiscopalConsecrationByCanon1382", original["lean_declarations"])
+        self.assertNotIn("RevisedAbicereScopeByCanon1382p1", original["lean_declarations"])
 
 
 if __name__ == "__main__":

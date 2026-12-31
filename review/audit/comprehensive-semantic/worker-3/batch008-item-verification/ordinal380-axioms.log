@@ -1,0 +1,19 @@
+'CanonLaw.Stage4.PenalLaw.EcclesiasticalAbuseByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbuseTriggerByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.canon1378p1_revised_abuse_trigger_excludes_cases_already_provided_for' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbusedEcclesiasticalCapacityByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbuseConductByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbusePenaltyDutyByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbuseRepairObligationByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.OutstandingAbuseRepairObligationByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbusePenaltyKindByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbusePenaltyClassByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbusePenaltyResponseByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbusePenaltyShapeByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbuseCensureConditionByCanon1378p1' depends on axioms: [propext]
+'CanonLaw.Stage4.PenalLaw.AbusePenaltySelectionByCanon1378p1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.AbusePenaltyRouteByCanon1378p1' depends on axioms: [propext]
+'CanonLaw.Stage4.PenalLaw.AbusePenaltyDutyFulfilledByCanon1378p1' depends on axioms: [propext]
+'CanonLaw.Stage4.PenalLaw.AbuseDeprivationOfSameCapacityRouteByCanon1378p1' depends on axioms: [propext]
+'CanonLaw.Stage4.PenalLaw.canon1378p1_2021_actual_abuse_requires_gravity_selected_penalty' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.canon1378p1_2021_abuse_penalty_preserves_outstanding_repair' depends on axioms: [propext]

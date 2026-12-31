@@ -1,0 +1,160 @@
+{
+  "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Separate historical 1983 c1381 p2 comparative English translation.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 23,
+      "page_zero_based": 22,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        300,
+        473,
+        565,
+        516
+      ],
+      "heading_bbox": [
+        300,
+        425,
+        565,
+        440
+      ],
+      "heading_raw": "Can. 1381 \n",
+      "heading_raw_sha256": "64839cca0d53747e5fd5582b282f2ba6e0cf1e94c0980b9ae6998cbd55975441",
+      "raw_clause_text": "§2. Usurpationi aequiparatur illegitima, post priva-\ntionem vel cessationem a munere, eiusdem re-\ntentio.\n",
+      "raw_clause_sha256": "f571ad591bf8ed685d6d0e2cc975c1bc4c7dc168d5fe532c07a77c50beb4205f",
+      "normalized_text": "Usurpationi aequiparatur illegitima, post privationem vel cessationem a munere, eiusdem retentio.",
+      "normalized_clause_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1381p2-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1381p2-synopsis-visual/c1381p2-synopsis-la-crop.png",
+          "page_zero_based": 22,
+          "sha256": "6b7b096486f3e4c292a3a08f045818998d92c244fdb548669340b66fbaeadb21",
+          "pixel_dimensions": [
+            795,
+            129
+          ],
+          "clip_points": [
+            300,
+            473,
+            565,
+            516
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": "^§\\s*2\\.\\s*"
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        300,
+        217,
+        540,
+        262
+      ],
+      "heading_bbox": [
+        300,
+        170,
+        540,
+        186
+      ],
+      "heading_raw": "Can. 1381 \n",
+      "heading_raw_sha256": "64839cca0d53747e5fd5582b282f2ba6e0cf1e94c0980b9ae6998cbd55975441",
+      "raw_clause_text": "§2.\nIllegitimate retention of a function after its \nprivation or cessation is equivalent to usur-\npation\n",
+      "raw_clause_sha256": "5963898fc9d4e336eb1476b3138a041ac1c6f157f44ecff85e52111deb6793fe",
+      "normalized_text": "Illegitimate retention of a function after its privation or cessation is equivalent to usurpation",
+      "normalized_clause_sha256": "21cde6b92c0898501657c37964770a7fb0fde03c9ca87e8a3fe7a9793113db77",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1381p2-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1381p2-synopsis-visual/c1381p2-synopsis-en-crop.png",
+          "page_zero_based": 26,
+          "sha256": "1fc95dc3acaf80ce1a7b52813c75673814743f2e7f7343e50afb0ea0ff3d41f1",
+          "pixel_dimensions": [
+            720,
+            135
+          ],
+          "clip_points": [
+            300,
+            217,
+            540,
+            262
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": "^§\\s*2\\.\\s*"
+    }
+  ],
+  "comparison": "The locked original OCR text and LEV p239 agree with the historical Latin Synopsis after printed line-end dehyphenation. AAS raw span extends into the p240 header; operative text is on p239. Exact English has no terminal punctuation and preserves the two earlier-loss alternatives, illegitimacy, and equivalence. Its wording alone does not determine when a loss takes effect."
+}

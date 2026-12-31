@@ -26,13 +26,22 @@ VISUALLY_CORRECTED_TEXT = {
     (1312, "p1"): (
         "de77c2fee761fe4ac1533b9dfa5f76086733ecd6db4786ff072c739a9330c917",
         "I o", "1\u00b0"),
-    (1379, "main"): (
-        "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
-        "sacramen tum", "sacramentum"),
 }
 # OCR-retypeset AAS page 259 renders "maius"; independent historical
 # witnesses corroborate the editorial "malus". The original print is unverified.
 EDITORIALLY_NORMALIZED_TEXT = {
+    (1381, "p1"): (
+        "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+        "usurpât", "usurpat"),
+    (1379, "main"): (
+        "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
+        "sacramen tum", "sacramentum"),
+    (1377, "main"): (
+        "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
+        "aliénât", "alienat"),
+    (1376, "main"): (
+        "d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc",
+        "profanât", "profanat"),
     (1356, "p1i1"): (
         "6c018c4dc7b6387bdcd56d2c4b4549c6452cb5f25e991687f60fb8bcff191a81",
         "Ordinarius'", "Ordinarius"),
@@ -61,6 +70,10 @@ EDITORIALLY_NORMALIZED_TEXT = {
         "ali\u00e9n\u00e2t", "alienat"),
 }
 EDITORIALLY_NORMALIZED_HASHES = {
+    (1381, "p1"): "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+    (1379, "main"): "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+    (1377, "main"): "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
+    (1376, "main"): "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
     (1356, "p1i1"): "4b04efa38fbe6d64e67ad1d69c3d38c57c21aff799f4215b98804c6bda7ccaee",
 
     (1354, "p3"): "17743ac7dbb4691fe68e8dcd4f0082a58a03d33256af81ad182a45d743528141",
@@ -96,6 +109,12 @@ LEV_PRINTED_EDITION = {
 }
 
 LEV_CLAUSE_PAGE_IMAGES = {
+    239: {
+        "printed_page": 239,
+        "leaf_number": 270,
+        "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+        "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+    },
     236: {
         "printed_page": 236,
         "leaf_number": 267,
@@ -144,6 +163,34 @@ def printed_edition_corroboration(page: int, crop: list[int], reading: str) -> d
     }
 
 EDITORIAL_CORROBORATION = {
+    (1381, "p1"): {
+        "correction_method": "editorial_diacritic_normalization",
+        "raw_observed_reading": "usurpât",
+        "normalized_reading": "usurpat",
+        "printed_edition_corroboration": printed_edition_corroboration(
+            239, [160, 1890, 1360, 1995], "usurpat"),
+        "rendered_pdf_page_zero_based": 269,
+        "original_print_verified": False,
+        "independent_review_pending": True,
+        "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+        ],
+        "qualification": "The pinned AAS OCR-retypeset p. 239 visibly renders usurpât. Separate LEV 1983 printed p. 239 and official Dicastery historical synopsis Latin p. 23 both read usurpat. Normalization is qualified and does not assert physical AAS print verification.",
+    },
+    (1379, "main"): {
+        "correction_method": "editorial_line_wrap_normalization",
+        "raw_observed_reading": "sacramen tum",
+        "normalized_reading": "sacramentum",
+        "printed_edition_corroboration": printed_edition_corroboration(
+            239, [160, 1670, 1360, 1783], "sacramentum"),
+        "rendered_pdf_page_zero_based": 269,
+        "original_print_verified": False,
+        "independent_review_pending": True,
+        "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+        ],
+        "qualification": "Pinned AAS OCR-retypeset p. 239 renders sacramen at the end of one line and tum at the start of the next without a visible hyphen. The separate LEV 1983 printed edition p. 239 reads sacramen- / tum, and the official June 2022 historical Latin synopsis p. 25 independently reads sa- / cramentum. The existing normalized clause hash is preserved. Original AAS physical print remains unverified; independent review pending.",
+    },
     (1377, "main"): {
         "correction_method": "editorial_diacritic_normalization",
         "raw_observed_reading": "ali\u00e9n\u00e2t",
@@ -435,8 +482,7 @@ AGENT_VISUALLY_COLLATED = {
     (1364, "p2"): "ce91cc4d941c8d6ba3f415b6cd967f4d548fc0ffaceb004f97b1e4e3e1678023",
     (1365, "main"): "e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa",
     (1366, "main"): "4ca2ea1f809b13f954930fd20c89a32679c1823564b9911d8508d1997385b352",
-    # Original offense provisions, rendered AAS pages 268–270. C.1379 has a
-    # pinned correction of an OCR line-wrap space in "sacramentum".
+    # Original offense provisions, rendered AAS pages 268–270.
     (1367, "main"): "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
     (1368, "main"): "af85f98b8237188ce694c4913e9106ceb74457de4756d2854b7b4cf450d37940",
     (1369, "main"): "4d1ce4387c05a37ffc09cf89280a5779ad31e1804511a89312e0ba7ce6b8f6a7",
@@ -457,9 +503,7 @@ AGENT_VISUALLY_COLLATED = {
     (1378, "p2i1"): "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
     (1378, "p2i2"): "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
     (1378, "p3"): "a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552",
-    (1379, "main"): "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
     (1380, "main"): "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
-    (1381, "p1"): "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
     (1381, "p2"): "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
     (1382, "main"): "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
     (1383, "main"): "194799eab8ebcbe652ffed384eb199649346cd559691418fb08182d4310c9f92",

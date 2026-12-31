@@ -6,10 +6,11 @@ import CanonLaw.Stage4.BookIVSubstantive
 import CanonLaw.BookVII.Canon1507
 
 example (c : CanonLaw.Stage4.PenalLaw.OriginalLibertyCaseByCanon1375)
-    (interference : c.interferenceEstablished = true) :
-    CanonLaw.Stage4.PenalLaw.OriginalJustPenaltyDutyByCanon1375 c :=
-  CanonLaw.Stage4.PenalLaw.canon1375_1983_each_listed_liberty_interference_requires_just_penalty
-    c interference
+    (interference : CanonLaw.Stage4.PenalLaw.OriginalLibertyInterferenceByCanon1375 c)
+    (reviewed : c.reviewedGeneralPenaltyConditions c.offender c.delict) :
+    CanonLaw.Stage4.PenalLaw.OriginalJustPenaltyPermittedByCanon1375 c :=
+  CanonLaw.Stage4.PenalLaw.canon1375_1983_listed_interference_permits_just_penalty
+    c interference reviewed
 
 example (a : CanonLaw.Stage4.ParochialMinistry.ParishAdministration)
     (rule : CanonLaw.Stage4.ParochialMinistry.ParishFundOfferingByCanon531 a)

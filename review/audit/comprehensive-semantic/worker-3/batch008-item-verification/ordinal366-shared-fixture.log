@@ -1,0 +1,3 @@
+lean -j 1 tests/fixtures/stage4_audit_semantic_repairs.lean
+exit_code=0
+stdout/stderr empty

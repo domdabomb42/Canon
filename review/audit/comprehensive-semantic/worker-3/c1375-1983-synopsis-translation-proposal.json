@@ -1,0 +1,174 @@
+{
+  "stable_id": "CIC:1375:main@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Historical comparative English witness only. Original Latin and historical version unchanged; qualified translation tense and intensity metadata.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96",
+  "registered_english_text": null,
+  "parallel_print": {
+    "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+    "publisher": "Libreria Editrice Vaticana 1983",
+    "isbn": ["88-209-1418-2", "88-209-1419-0"],
+    "source_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+    "source_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+    "source_bytes": 408914,
+    "printed_page": 239,
+    "leaf_number": 270,
+    "image_dimensions_px": [1500, 2300],
+    "clause_crop_xyxy_px": [160, 510, 1360, 725],
+    "scope": "Separate 1983 LEV printed edition corroborates the AAS OCR and official historical Latin synopsis clause. AAS physical printing remains unverified; JPEG retained in ignored raw storage."
+  },
+  "corrigenda_checked": {
+    "aas_1983_pdf_indices": [351, 352, 353, 354],
+    "c1375_correction_listed": false,
+    "aas_1988_correction_listed": false
+  },
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 23,
+      "page_zero_based": 22,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        306,
+        124,
+        556,
+        222
+      ],
+      "heading_bbox": [
+        306,
+        109,
+        556,
+        124
+      ],
+      "heading_raw": " \nCan. 1375 \n",
+      "heading_raw_sha256": "1e860d7976c8561da52b54f94e09679f7e58bd20ddacb6cdd3251e30d6b6da82",
+      "raw_clause_text": "Qui impediunt libertatem ministerii vel electio-\nnis vel potestatis ecclesiasticae aut legitimum \nbonorum sacrorum aliorumve ecclesiasticorum \nbonorum usum, aut perterrent electorem vel \nelectum vel eum qui potestatem vel ministe-\nrium ecclesiasticum exercuit, iusta poena pu-\nniri possunt.\n",
+      "raw_clause_sha256": "0b7aecbae63803707004aee6d9a0d1d6fc94e85dcb6bfae9d7ded58615bfba85",
+      "normalized_text": "Qui impediunt libertatem ministerii vel electionis vel potestatis ecclesiasticae aut legitimum bonorum sacrorum aliorumve ecclesiasticorum bonorum usum, aut perterrent electorem vel electum vel eum qui potestatem vel ministerium ecclesiasticum exercuit, iusta poena puniri possunt.",
+      "normalized_clause_sha256": "1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1375-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1375-synopsis-visual/c1375-synopsis-la-crop.png",
+          "page_zero_based": 22,
+          "sha256": "33dfec9a8171dc687915f60dc74d8977c460604bca3d30fd58a6fcee1b1567c8",
+          "pixel_dimensions": [
+            750,
+            339
+          ],
+          "clip_points": [
+            306,
+            109,
+            556,
+            222
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw) (unchanged shared source extractor; line-end dehyphenation and whitespace collapse)."
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 26,
+      "page_zero_based": 25,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        326,
+        527,
+        540,
+        626
+      ],
+      "heading_bbox": [
+        326,
+        513,
+        540,
+        527
+      ],
+      "heading_raw": "Can. 1375 \n",
+      "heading_raw_sha256": "84c34cbe04122f1e010b1c2c58b839f182e5b3ece101d8c79da1f8ac5c7bd292",
+      "raw_clause_text": "Those who impede the freedom of minis-\ntry, of election, or of ecclesiastical power \nor the legitimate use of sacred goods or \nother ecclesiastical goods or who greatly \nintimidate an elector, one elected, or one \nwho exercises ecclesiastical power or min-\nistry can be punished with a just penalty. \n",
+      "raw_clause_sha256": "f23c477912dfb47cf2762e7f5737b0fe2924e4bb2516db04cca6618a520c6727",
+      "normalized_text": "Those who impede the freedom of ministry, of election, or of ecclesiastical power or the legitimate use of sacred goods or other ecclesiastical goods or who greatly intimidate an elector, one elected, or one who exercises ecclesiastical power or ministry can be punished with a just penalty.",
+      "normalized_clause_sha256": "a10122b1bb7f98395853515e1e0b9e23e1e057d8da37bbfa22d574d014a6af44",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1375-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1375-synopsis-visual/c1375-synopsis-en-crop.png",
+          "page_zero_based": 25,
+          "sha256": "1ac80cfde3471ede817847c8026ab250b7c4870f66898f05e2745c4c9e3d68b6",
+          "pixel_dimensions": [
+            642,
+            339
+          ],
+          "clip_points": [
+            326,
+            513,
+            540,
+            626
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw) (unchanged shared source extractor; line-end dehyphenation and whitespace collapse)."
+    }
+  ],
+  "textual_comparison": "Official historical right-column Latin exactly matches AAS normalization, including all three intimidation targets, sacred goods and other ecclesiastical goods, prior exercise, and permissive puniri possunt. The historical English agrees in permissive can be punished and three targets but renders exercuit as exercises and perterrent as greatly intimidate. These are distinct translation observations; retain source-specific wording and actual prior exercise."
+}

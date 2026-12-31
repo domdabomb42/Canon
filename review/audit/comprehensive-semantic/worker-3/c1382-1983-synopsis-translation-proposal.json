@@ -1,0 +1,160 @@
+{
+  "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Separate historical 1983 c1382 main comparative English translation.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 26,
+      "page_zero_based": 25,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        306,
+        311,
+        556,
+        382
+      ],
+      "heading_bbox": [
+        306,
+        294,
+        556,
+        311
+      ],
+      "heading_raw": " \nCan. 1382 \n",
+      "heading_raw_sha256": "b448d669197fe2edddbc39871c2b9c6c35ee381ffe7d2dd2a41d11a8db37f141",
+      "raw_clause_text": " Episcopus qui sine pontificio mandato aliquem \nconsecrat in Episcopum, itemque qui ab eo \nconsecrationem recipit, in excommunicatio-\nnem latae sententiae Sedi Apostolicae reserva-\ntam incurrunt.\n",
+      "raw_clause_sha256": "73c7d06b4f311d83c9cde9dbdfba6a7907af1294c767ee5addd08f6e8f46e16b",
+      "normalized_text": "Episcopus qui sine pontificio mandato aliquem consecrat in Episcopum, itemque qui ab eo consecrationem recipit, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrunt.",
+      "normalized_clause_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1382-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1382-synopsis-visual/c1382-synopsis-la-crop.png",
+          "page_zero_based": 25,
+          "sha256": "aabe811720a8435aa2689b11770ef8fd14ecd1e4e952a929dbc63a003d2cffac",
+          "pixel_dimensions": [
+            750,
+            264
+          ],
+          "clip_points": [
+            306,
+            294,
+            556,
+            382
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": null
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 30,
+      "page_zero_based": 29,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        325,
+        535,
+        540,
+        607
+      ],
+      "heading_bbox": [
+        325,
+        519,
+        540,
+        535
+      ],
+      "heading_raw": "Can. 1382 \n",
+      "heading_raw_sha256": "896e7e2d3f33fa3bb9d620a30e6111e01f560ca2ca7ad129e22bcbfbe661279f",
+      "raw_clause_text": "A bishop who consecrates some one a \nbishop without a pontifical mandate and \nthe person who receives the consecration \nfrom him incur a latae sententiae excom-\nmunication reserved to the Apostolic See. \n",
+      "raw_clause_sha256": "4b6851939263f6c2441730dad8105be95faab3e34ea82e22f0bcd0e46cd8b4de",
+      "normalized_text": "A bishop who consecrates some one a bishop without a pontifical mandate and the person who receives the consecration from him incur a latae sententiae excommunication reserved to the Apostolic See.",
+      "normalized_clause_sha256": "123e93e183c3f348a40b7ed892208a27faa62949e061e7e8e68e5ad8c51b8c7f",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1382-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1382-synopsis-visual/c1382-synopsis-en-crop.png",
+          "page_zero_based": 29,
+          "sha256": "18a9a829c3ce65ccb66d5eda70701e8c9d5b519fb1be8d92cdbc186383ec64a3",
+          "pixel_dimensions": [
+            645,
+            264
+          ],
+          "clip_points": [
+            325,
+            519,
+            540,
+            607
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": null
+    }
+  ],
+  "comparison": "Exact DLT historical Latin matches locked AAS p240 after printed line-end dehyphenation. The DLT English column includes historical some one spelling as printed and agrees on the paired acts, actors, absent mandate, automatic excommunication, and Apostolic See reservation."
+}

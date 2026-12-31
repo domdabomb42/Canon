@@ -1,0 +1,1016 @@
+{
+  "worker": 3,
+  "batch": 8,
+  "assignment_generation": "six-worker-v2-20261220",
+  "checked": 50,
+  "rows": [
+    {
+      "ordinal": 351,
+      "stable_id": "CIC:1371:maini2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "6a1dc05f14f2c58f89b4e3d64bb24adc92c99deb4e0ab1a5ec812b754ab5d517",
+      "retained_latin_hash": "6a1dc05f14f2c58f89b4e3d64bb24adc92c99deb4e0ab1a5ec812b754ab5d517",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 12,
+      "supplemental_current_declarations": [
+        "DisobedienceDirectiveAuthorityByCanon1371",
+        "DisobedienceDirectiveKindByCanon1371",
+        "DisobedienceSourceTrackByCanon1371",
+        "HistoricalOtherWarnedDisobedienceByCanon1371i2",
+        "OriginalDisobedienceOffenseByCanon1371",
+        "OriginalJustPenaltyDutyFulfilledByCanon1371",
+        "OriginalWarnedDisobedienceByCanon1371i2",
+        "SameWarnedDisobedienceByCanon1371",
+        "WarnedDisobedienceCaseByCanon1371"
+      ],
+      "individual_retained_verification_logs": 0
+    },
+    {
+      "ordinal": 352,
+      "stable_id": "CIC:1371:p1@CIC:1371:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "10097db1d7ba4e7d17f06647260343093d38f009112fbbfb17ce347fcf4f5edf",
+      "retained_latin_hash": "10097db1d7ba4e7d17f06647260343093d38f009112fbbfb17ce347fcf4f5edf",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "b88ef7efe65327455fb9a0d16131659f454ecba1f66238835b265182c5fc69a0",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 0
+    },
+    {
+      "ordinal": 353,
+      "stable_id": "CIC:1371:p2@CIC:1371:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "cf4321ef6b233815be503562b7246202404e46556842da41323e8fa5bf3b2c56",
+      "retained_latin_hash": "2e86e353e174d4ebbc5ff3a7603c22c04237af695da9fd7b38ad1d4a34ce69b5",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "48f632ee0670c64950d0260fd0639f3340d55098279d996450dbebcaa56ec3c1",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 8,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 0
+    },
+    {
+      "ordinal": 354,
+      "stable_id": "CIC:1371:p3@CIC:1371:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "af85f98b8237188ce694c4913e9106ceb74457de4756d2854b7b4cf450d37940",
+      "retained_latin_hash": "af85f98b8237188ce694c4913e9106ceb74457de4756d2854b7b4cf450d37940",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "014711b711b0cc27bf30fdec131643f20977100b0ff71b4b0532ba673e3c8db9",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 8,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 355,
+      "stable_id": "CIC:1371:p4@CIC:1371:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "138018fc116031b7827ac4a06ba8d8edd5b554952ef6c5eb9a7c13cc3b764ce7",
+      "retained_latin_hash": "138018fc116031b7827ac4a06ba8d8edd5b554952ef6c5eb9a7c13cc3b764ce7",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "ca72aadd27bc7543c213a7e328b9c4d3ef3ac0178c23729fd6cda0aae160c701",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 10,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 1
+    },
+    {
+      "ordinal": 356,
+      "stable_id": "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "3cda84875671312bd60110d316e2280009049a4734071b993ea05c4f899348b8",
+      "retained_latin_hash": "3cda84875671312bd60110d316e2280009049a4734071b993ea05c4f899348b8",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "89f7294240b593d64abe25b4e23977f059b9df1b87b8159f079fe46e572ccb77",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 1
+    },
+    {
+      "ordinal": 357,
+      "stable_id": "CIC:1371:p6@CIC:1371:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "2939b230f7e962a241edb8c96b112389b2a809e2d5baf707da292e4ed6adc757",
+      "retained_latin_hash": "2939b230f7e962a241edb8c96b112389b2a809e2d5baf707da292e4ed6adc757",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "f3939abce611f7be4ed73e799b9f701acf20696b1cec807ee9236a3e4c3f1833",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 10,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 3
+    },
+    {
+      "ordinal": 358,
+      "stable_id": "CIC:1372:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "5720b709870fcfb8c174b1d95e001df02454bfce94d86fcf6533ec80a2858ddc",
+      "retained_latin_hash": "5720b709870fcfb8c174b1d95e001df02454bfce94d86fcf6533ec80a2858ddc",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 7,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 359,
+      "stable_id": "CIC:1372:main@CIC:1372:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "c85e903573b5c2dc8a1c9fae0aa9177ba1cfc5a9f335f42f4298919dc5c53a6c",
+      "retained_latin_hash": "c85e903573b5c2dc8a1c9fae0aa9177ba1cfc5a9f335f42f4298919dc5c53a6c",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "28d565347791bcf24d740ea2296ae6f9f8d62ac1432ab100359e7ed517144c1e",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 12,
+      "supplemental_current_declarations": [
+        "ElectionInterferenceCaseByCanon1372p1i2",
+        "MinistryOrSacredUseCaseByCanon1372p1i1"
+      ],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 360,
+      "stable_id": "CIC:1372:maini1@CIC:1372:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "5f4d1f351597cc8d36cb1238be5fbb3dce7d33a80234cd8c1192d373b7d5d286",
+      "retained_latin_hash": "5f4d1f351597cc8d36cb1238be5fbb3dce7d33a80234cd8c1192d373b7d5d286",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "aa5dda5ccf1b1b41ffa1fc822275b19ae8977426c07bf272ffa6406a853af11e",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 361,
+      "stable_id": "CIC:1372:maini2@CIC:1372:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "7bb18c694505bfb874ee49a9066e4f42fa9a24aa3468bb482e44204006c20430",
+      "retained_latin_hash": "7bb18c694505bfb874ee49a9066e4f42fa9a24aa3468bb482e44204006c20430",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "b8982facd295245c90f07ff9cc38e59f2ac2c9104517ed9d92cf4d6535c17c09",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 362,
+      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "fd46a8b03ca1c1666af04b0a7630aa24ffea47b43e627d2b955dd59103a02127",
+      "retained_latin_hash": "fd46a8b03ca1c1666af04b0a7630aa24ffea47b43e627d2b955dd59103a02127",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 10,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 363,
+      "stable_id": "CIC:1373:main@CIC:1373:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "bff68e967cac7c0819e5cd2bfadc23ac37a115580a1ebb0157264483e25e5c59",
+      "retained_latin_hash": "bff68e967cac7c0819e5cd2bfadc23ac37a115580a1ebb0157264483e25e5c59",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "afb5ee3b23e1bf69c2bfdcf174d3dbf198c098a1bede6b7678f145343800f3c2",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 10,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 364,
+      "stable_id": "CIC:1374:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "fd45dd7e9a335f00549ffd8b918455bb59de489f23eaee6a033642a6a4f39785",
+      "retained_latin_hash": "fd45dd7e9a335f00549ffd8b918455bb59de489f23eaee6a033642a6a4f39785",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 365,
+      "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+      "retained_latin_hash": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 11,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 366,
+      "stable_id": "CIC:1375:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96",
+      "retained_latin_hash": "1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 11,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 367,
+      "stable_id": "CIC:1375:p1@CIC:1375:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+      "retained_latin_hash": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "850cbe81ec2a67e576c56b3e79ee4b1fc1d0b3e6fc1269f115d810fdab8cfff4",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 6,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 368,
+      "stable_id": "CIC:1375:p2@CIC:1375:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+      "retained_latin_hash": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "a994e2852cb341d09d767d27b07c36716ab34638bbf2eafe971e70bbcce6c24b",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 369,
+      "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "d7da38334d894d5ad3f576454ba2211e438e4389adfffa74ebfbb9480bedf4cc",
+      "retained_latin_hash": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 8,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 370,
+      "stable_id": "CIC:1376:p1@CIC:1376:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "b63c114e5d1d0c3ac1fe7e70ae62c59da0cbcfc8dac8b45ca2a1090ca2cdf791",
+      "retained_latin_hash": "b63c114e5d1d0c3ac1fe7e70ae62c59da0cbcfc8dac8b45ca2a1090ca2cdf791",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "90b9c3b15216860f90453df9d6c509efb1549828c92736baae7a88a6c643085b",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 14,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 371,
+      "stable_id": "CIC:1376:p1i1@CIC:1376:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "ec2aa27c8b624edda683530e00a57b84523bc1addabe8b86b89570a856b1fe97",
+      "retained_latin_hash": "ec2aa27c8b624edda683530e00a57b84523bc1addabe8b86b89570a856b1fe97",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "befa82a5c7457c7c91d6123e68b8650e0b230dbdf27eae5aeef3c718ac9ff4a7",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 372,
+      "stable_id": "CIC:1376:p1i2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "188ada25d7b33150295c82ff31fd6605a2d4c6fe635eace86513903cc5c69264",
+      "retained_latin_hash": "188ada25d7b33150295c82ff31fd6605a2d4c6fe635eace86513903cc5c69264",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "6f3fe61ec0c486f71468577f1fb552c5030168ec1604aa7df61d16f023715e51",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 373,
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "058ba2fffd65b2294df405859eb90434e176d9eed3149fb65cc629ad99a807ed",
+      "retained_latin_hash": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 25,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 374,
+      "stable_id": "CIC:1376:p2i1@CIC:1376:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "9f7f62cafbed56e7ccba672663398e55b7714eae662f0c95b388966cb9bb05c7",
+      "retained_latin_hash": "9f7f62cafbed56e7ccba672663398e55b7714eae662f0c95b388966cb9bb05c7",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "69ba9c901a4db333cb7ef794d440fe26c461700ea1215a105ec5ec173885b2d7",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 10,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 375,
+      "stable_id": "CIC:1376:p2i2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "3e6e1afe42353db4fb69d0de4849b195ee6b693d91f6c3d82bea5a758f584743",
+      "retained_latin_hash": "3e6e1afe42353db4fb69d0de4849b195ee6b693d91f6c3d82bea5a758f584743",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "2889251d134213975762fbf765ff0028a3be2ebfbb6c42779ef207340c8fb662",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 7,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 376,
+      "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
+      "retained_latin_hash": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 8,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 377,
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "4b056d11a95aeb1c21d8b459aea3b1a9eb3a2c0d3e4e6bdd080e77bcdc466801",
+      "retained_latin_hash": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 32,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 378,
+      "stable_id": "CIC:1377:p2@CIC:1377:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "45ef045f7487b2ab1abb291737dd9655e663df6b126ae460dd26ce20823377cd",
+      "retained_latin_hash": "45ef045f7487b2ab1abb291737dd9655e663df6b126ae460dd26ce20823377cd",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "b7868b0f0c42e8f5a9b26ccf7214c31ac2162eba42ec4e8eef86718872d0432e",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 20,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 379,
+      "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+      "retained_latin_hash": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 6,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 380,
+      "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+      "retained_latin_hash": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 19,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 381,
+      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
+      "retained_latin_hash": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 10,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 382,
+      "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+      "retained_latin_hash": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 14,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 383,
+      "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+      "retained_latin_hash": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 6,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 384,
+      "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
+      "retained_latin_hash": "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 13,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 385,
+      "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552",
+      "retained_latin_hash": "a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 11,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 386,
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+      "retained_latin_hash": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 7,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 387,
+      "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "fc10727a0ae23ec69291c5f986325db540beb2c9720f3d0e839d0cee6fe1562a",
+      "retained_latin_hash": "fc10727a0ae23ec69291c5f986325db540beb2c9720f3d0e839d0cee6fe1562a",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "ad34bc409dd534f93afb9c50e149d2c9b7f530a998688b13418a99bfed2741e5",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 11,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 388,
+      "stable_id": "CIC:1379:p1i1@CIC:1379:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+      "retained_latin_hash": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "8ae0a1ebc610b444ef429632d39b479c6887dc03ad6c6734f2133a285daa1a74",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 5,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 389,
+      "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "ba33c6c34419b443d448d1ccb47b21a83f6585a0d7e750e2809836a04b7830eb",
+      "retained_latin_hash": "c37edb811242bad02ea3384986cacf4b8c314f30023f735036b966ca1b1bbea1",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "0bc2c0373115f4e42d7022ef684204789c0dfa2bb12f076c44b5a6784a8af6dc",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 8,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 390,
+      "stable_id": "CIC:1379:p2@CIC:1379:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "fcc7d21b6e1479fc7552fcdd64a11cd50b9a47e65cd8f1185e0aff54aa719b7d",
+      "retained_latin_hash": "fcc7d21b6e1479fc7552fcdd64a11cd50b9a47e65cd8f1185e0aff54aa719b7d",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "e00a61cf6f06a4b37c151efc52a48a699cc66c8fb0aa8407eab2f125406e1d1a",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 391,
+      "stable_id": "CIC:1379:p3@CIC:1379:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "523cb99b6cc56b1d108b72138952f36e90f0f501d3cf372339bfc382ea1ce23f",
+      "retained_latin_hash": "523cb99b6cc56b1d108b72138952f36e90f0f501d3cf372339bfc382ea1ce23f",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "eb68fa7d5af2c6e6b8340fc9db30c6b16ac17f7804d6291358a0186583e37c07",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 10,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 392,
+      "stable_id": "CIC:1379:p4@CIC:1379:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "318fe1a549f5fb5a323d4bd52bd982bbce7fa9fe1a6b301bdee1ad897c03e08b",
+      "retained_latin_hash": "ac96b29e775255464da090944eb1814f36b6b96cb0ddc096161898b63c01a323",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "accd15150b18033de3720e5e16374457b2e7eeb60608d418b5e2af358c2b2cd7",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 10,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 393,
+      "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "03a3be1ea6449399ca87fa90caca14e76c4a2c0312abf679a20f3504556d7598",
+      "retained_latin_hash": "e03d67ac9d6569ecba1d5867b90b425b244606ae687fb0659f447a37ef85eaab",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "2ee7907f8273cc26d7a4293d369a5218860fe17b048d4cb466fdf2ea4321aa5c",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 7,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 394,
+      "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
+      "retained_latin_hash": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 9,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 395,
+      "stable_id": "CIC:1380:main@CIC:1380:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "60b0211e63b52d9e8107bd38484d051df415a10666de3a77949a9353c892c71a",
+      "retained_latin_hash": "60b0211e63b52d9e8107bd38484d051df415a10666de3a77949a9353c892c71a",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "32ef89e7f5f367f99b03d62b53246772b07011e7abfabd67f7491ce34c28e3bf",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 11,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 396,
+      "stable_id": "CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa",
+      "retained_latin_hash": "e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "c395890001b74a1173391c21089f66e7e8a47189d555fce63f6dce13ea4224cb",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 7,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 397,
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+      "retained_latin_hash": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 6,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 398,
+      "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+      "retained_latin_hash": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 7,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 399,
+      "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+      "previous_latin_hash": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+      "retained_latin_hash": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+      "latin_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "english_hash": null,
+      "english_pdf_sha256": null,
+      "mapped_declaration_count": 7,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    },
+    {
+      "ordinal": 400,
+      "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+      "previous_latin_hash": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+      "retained_latin_hash": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+      "latin_pdf_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "english_hash": "1c0e94d2c9a826b3242b95fab7ee85be6649e00b0d37f3e241cbb8d48e98b254",
+      "english_pdf_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "mapped_declaration_count": 11,
+      "supplemental_current_declarations": [],
+      "individual_retained_verification_logs": 2
+    }
+  ],
+  "source_proposals_reproduced": [
+    {
+      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1373-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "a1b7ab874b4e51c1a485cc71068c85a2be86dd6c5e36166976dcad7f735ba0c7",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "d4442b4f7f1a6408d124818663889017c692a5a3c082b7bb48f1b1793a35ab08",
+          "raw_sha256": "3fe5a170730eedd6efbbd8b163442c02e07306939c34387dc70987a2f8501571",
+          "normalized_sha256": "fd46a8b03ca1c1666af04b0a7630aa24ffea47b43e627d2b955dd59103a02127",
+          "registered_latin_hash": "fd46a8b03ca1c1666af04b0a7630aa24ffea47b43e627d2b955dd59103a02127",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "f2a2be2a6efa261a3a5a4ba662ed04101d6e06868213b911b346649283103fa4",
+          "raw_sha256": "c262abcf950b067b8fe098a11e5b9e4a3eb557fccd2bd0022ceddf651194a35a",
+          "normalized_sha256": "37b0c8b329c2a7b41839f1b422039b5224b50cae35a4eaa0953732d0a93d7c81",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1374:main@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1374-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "5d2b95e2c61a88381b91c09601edd2ee170341462668bad780f612bcf04fa5bb",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "956fde7e80092937b0c520d776d785c2c6efbe827d9952678bf0b27eea1ca8e9",
+          "raw_sha256": "4f0cdfdb5fd0624e4d27853ac030f0029e606c67b82bd125bc8c8d040003cca2",
+          "normalized_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+          "registered_latin_hash": "fd45dd7e9a335f00549ffd8b918455bb59de489f23eaee6a033642a6a4f39785",
+          "witness_spacing_variation": [
+            "puniatur ;",
+            "puniatur;"
+          ]
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "27512a02d23adb85cb1d230106f7948ebf6f831b386a31571b4a746c37f62416",
+          "raw_sha256": "a07e8e48b16b1fafb2b08c1a8c23d0f7540561b0638b795a1e3126fd8f557f29",
+          "normalized_sha256": "b5c4c548dc0fcf7457a5b774c1ebb68a155faf847ef76f430528b894087c2249",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1375:main@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1375-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "824480ffcfa1335af7b29ea38cb3d4775f5ae2e8f2d4b66fa2237bb8cff706d0",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "1e860d7976c8561da52b54f94e09679f7e58bd20ddacb6cdd3251e30d6b6da82",
+          "raw_sha256": "0b7aecbae63803707004aee6d9a0d1d6fc94e85dcb6bfae9d7ded58615bfba85",
+          "normalized_sha256": "1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96",
+          "registered_latin_hash": "1db9ba60e54c65359b80dccdb8152bfe4b126b28889732db8f74e8959d42ba96",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "84c34cbe04122f1e010b1c2c58b839f182e5b3ece101d8c79da1f8ac5c7bd292",
+          "raw_sha256": "f23c477912dfb47cf2762e7f5737b0fe2924e4bb2516db04cca6618a520c6727",
+          "normalized_sha256": "a10122b1bb7f98395853515e1e0b9e23e1e057d8da37bbfa22d574d014a6af44",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1376-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "8bfaa3a1255c9b4b4c322be7aa5f8892c08b6f09da2513ee58a7d9f39eeb74fc",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "38a713c73ff0b85370dbd812598e532b447be5c03eeff865477a3d5d2335257f",
+          "raw_sha256": "814a88ad765c771a7c80e2f8d300ce6eb0c6294537087bb91084736570a8495c",
+          "normalized_sha256": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+          "registered_latin_hash": "c1a84157c5df3a621f82dd61d45b5254d5c05d8390ba830ddbba779b9c159438",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "b07383ba79923aaacb19bd6da2b3e117da3e1b1b126aa02ce45d8f237f987d51",
+          "raw_sha256": "805c7c10b0e5e20c660554dbc61cbecc34afd1afeefbd5c52d2b0ee7ca8be6ef",
+          "normalized_sha256": "1cc0ff0261fe134877c50e1acd18abd5f84d3e79fab9e3160cac580ff718d71b",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1377-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "f5d380efac53bfbc0028efaf56989f9c880dfc977b3a70eb57b7bc45034d6fd1",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "9b0b59aae908afdcf37da33693e18f1a784732ebca949ecb2285274624774662",
+          "raw_sha256": "1119ec0b04dd32c3666e221a6311a9ec218ea4db3fb29fb61b00892d67e9338c",
+          "normalized_sha256": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
+          "registered_latin_hash": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "76cef9c8b5c6c9e3ea2be07119f43886278baa0e86384e740953db8f34e65799",
+          "raw_sha256": "788db9707376ddae0ea171f233fd9c7c9bc04093099520afbce9b1138d400231",
+          "normalized_sha256": "4a4000eebaf11d43e7daff64eea6629804abf7f9db883983dac75a9b46014056",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1378p1-1983-synopsis-marker-verified-proposal.json",
+      "proposal_sha256": "5dcb5b7e48f7101322667f39ccf0ae1f46840e2f56bb7e6d161d7e730a277358",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "15b3d0d28ca1c1269ed53ec507ac0551820a2246139bb3ed3c22f8b7573a0f6a",
+          "raw_sha256": "30db6361f512372ae34131821ee26d2e84c717d98cf3f59182908c08011d8355",
+          "normalized_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+          "registered_latin_hash": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "0104118c71ac2925930437fe7a61b12ef481e46ea7d712690df35d6de90540c4",
+          "raw_sha256": "ac6099000a5f354bfdfcf31d84c173e28a6998d5707d1e24fdb7e834136e1780",
+          "normalized_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1378p2-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "fd72e8142876e6f0d936634825738d516975e05b5daee7d4a744ce4096cdd3e4",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "15b3d0d28ca1c1269ed53ec507ac0551820a2246139bb3ed3c22f8b7573a0f6a",
+          "raw_sha256": "06ab596a7e4c9736c5beecb3f968a2e0746194a8394f78e2615bb83e93d44673",
+          "normalized_sha256": "6a60a7a6278cbc12ae10ad2e62b30fb95a0276a2442b808183fa7d30e32da34e",
+          "registered_latin_hash": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
+          "witness_spacing_variation": [
+            "incurrit :",
+            "incurrit:"
+          ]
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "0104118c71ac2925930437fe7a61b12ef481e46ea7d712690df35d6de90540c4",
+          "raw_sha256": "64837def89abf477e464a436e2fc7536cb462d6517f1ea037ba225bf61a5aadf",
+          "normalized_sha256": "821bc136d36cd75a150d251553a669f18263b6d1b36f40ff9ec0edde1e108efc",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1378p2i1-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "4051c0a4266a76c94fe598d39896af70c52899f9b2e72c434d28a0519e0181ea",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "15b3d0d28ca1c1269ed53ec507ac0551820a2246139bb3ed3c22f8b7573a0f6a",
+          "raw_sha256": "85757cfc3742b358e1227dea909699648f2ea5094f964a23e25e76ac453d88a2",
+          "normalized_sha256": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+          "registered_latin_hash": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "0104118c71ac2925930437fe7a61b12ef481e46ea7d712690df35d6de90540c4",
+          "raw_sha256": "9ad1a11c591ad51c80561c886304460c31e2f3c2cc74c57cbf3fb23106d2b6ec",
+          "normalized_sha256": "861f9810ae819744262918cb15bb929c0321cfa60e2f505287e2f468d3fc6325",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1378p2i2-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "c308fb40b4e542159ed6958e9496154706cf78d303c36f6bcf5fb13aaa8e8f5a",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "15b3d0d28ca1c1269ed53ec507ac0551820a2246139bb3ed3c22f8b7573a0f6a",
+          "raw_sha256": "833e2530fd1442f26a15917a554b720236cd767aa25c8ed13dab4a0590aff090",
+          "normalized_sha256": "1037ba8fb74bffbbbdf2065f10c22bab363688c06c66be6e2aad44937516e452",
+          "registered_latin_hash": "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
+          "witness_spacing_variation": [
+            "§ 1",
+            "§1"
+          ]
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "0104118c71ac2925930437fe7a61b12ef481e46ea7d712690df35d6de90540c4",
+          "raw_sha256": "0ecbc1a311cc176ad779696486db33acc405d8ef4c4bd6d403de82422099fc87",
+          "normalized_sha256": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1378p3-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "d898fbef2af0212f87937c316bc321f0a0d74a91eb56efbf9889a33bbf5ed107",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "15b3d0d28ca1c1269ed53ec507ac0551820a2246139bb3ed3c22f8b7573a0f6a",
+          "raw_sha256": "f09b45f5df33a9cb3eb713dd542b352cf7739ae7b25e2d10535fc54e3fa17299",
+          "normalized_sha256": "a6f6dd486d8e126f4812746c349ff98c24739abc2b5a9d302a8a2caea0ac1c4f",
+          "registered_latin_hash": "a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552",
+          "witness_spacing_variation": [
+            "§ 2",
+            "§2"
+          ]
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "0104118c71ac2925930437fe7a61b12ef481e46ea7d712690df35d6de90540c4",
+          "raw_sha256": "224282438fb73b6257c462cffb7966d942e3724ec19f176f2c23e5411f29fd01",
+          "normalized_sha256": "ec1699860be546fbd08313162958473971d832bd565f64522f743e7f96c1f50c",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1379-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "89f6bfc3471d089ce91b043d904a4a801f6a00da6724cdc081d9e24c72a214a6",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "3975aa5b6dfa364ef621c9d58639bca06f6977c1c6eac776048bf3b80e7ec5c4",
+          "raw_sha256": "a8c3fa96eaa667215955046f734fabefd599f4e2019767d5066f0b3ff0490abe",
+          "normalized_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+          "registered_latin_hash": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "073b691257452619e906c0170d0062136d4ec491210f1278c465e00388c36643",
+          "raw_sha256": "810f6b2e090db24c54df45aa24c4c112af6f5791754fbcf85078be5849a6c116",
+          "normalized_sha256": "8bb17303f7116c6f31aaeea1a718b917951ee9b0ef618e251e777b47237dbaea",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1380-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "374bec83b7a74d7f5bf41e0478c9c7b9610c4a7ae28366c014a585257d410ca6",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "520b29f252838d7c42a7b414e93a4127b9339ec0c23b4dcf4dd316b2ae404668",
+          "raw_sha256": "2884ef012e5746123cfdd862129bee9bdd031aa86c4985183a91c46fa0c37b40",
+          "normalized_sha256": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
+          "registered_latin_hash": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "520b29f252838d7c42a7b414e93a4127b9339ec0c23b4dcf4dd316b2ae404668",
+          "raw_sha256": "23f3929cdd825ab0fda20c7db2fccca2128440638cadfcff581ea19c9fb713a1",
+          "normalized_sha256": "1af48eb585cd22c2673c89c1c6c7bbf0cbdd7ea6bc798f15fb96f8de8cc2e6ef",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1381p1-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "336cb1ac2a5feb4b4b01408698e02566620ffa5d8e37d66cb78307c323f76ab5",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "64839cca0d53747e5fd5582b282f2ba6e0cf1e94c0980b9ae6998cbd55975441",
+          "raw_sha256": "30c685f43f47044d8384b8dd6f125cd055a95c6b71ef2f7d7b114db69656df16",
+          "normalized_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+          "registered_latin_hash": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "64839cca0d53747e5fd5582b282f2ba6e0cf1e94c0980b9ae6998cbd55975441",
+          "raw_sha256": "11cbf348c8e25c5f721ac0535fc9958ab5b0470ef8872256a84537f3cbdd5a05",
+          "normalized_sha256": "f054ca7b61301657eb7272be01373474f2a2748ada9f33b581ff6fde5146d154",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1381p2-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "2f4fc1ae315bc5576f12271a497c0b216dee8aba32c9dddff72d26c0396a5c19",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "64839cca0d53747e5fd5582b282f2ba6e0cf1e94c0980b9ae6998cbd55975441",
+          "raw_sha256": "f571ad591bf8ed685d6d0e2cc975c1bc4c7dc168d5fe532c07a77c50beb4205f",
+          "normalized_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+          "registered_latin_hash": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "64839cca0d53747e5fd5582b282f2ba6e0cf1e94c0980b9ae6998cbd55975441",
+          "raw_sha256": "5963898fc9d4e336eb1476b3138a041ac1c6f157f44ecff85e52111deb6793fe",
+          "normalized_sha256": "21cde6b92c0898501657c37964770a7fb0fde03c9ca87e8a3fe7a9793113db77",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    },
+    {
+      "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+      "proposal": "review/audit/comprehensive-semantic/worker-3/c1382-1983-synopsis-translation-proposal.json",
+      "proposal_sha256": "82dc6a1467d5834b61109dde55eb100c1f1391abd027713b201dea2bb6e5850e",
+      "verified_witnesses": [
+        {
+          "language": "la",
+          "source_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+          "heading_raw_sha256": "b448d669197fe2edddbc39871c2b9c6c35ee381ffe7d2dd2a41d11a8db37f141",
+          "raw_sha256": "73c7d06b4f311d83c9cde9dbdfba6a7907af1294c767ee5addd08f6e8f46e16b",
+          "normalized_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+          "registered_latin_hash": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+          "witness_spacing_variation": null
+        },
+        {
+          "language": "en",
+          "source_pdf_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+          "heading_raw_sha256": "896e7e2d3f33fa3bb9d620a30e6111e01f560ca2ca7ad129e22bcbfbe661279f",
+          "raw_sha256": "4b6851939263f6c2441730dad8105be95faab3e34ea82e22f0bcd0e46cd8b4de",
+          "normalized_sha256": "123e93e183c3f348a40b7ed892208a27faa62949e061e7e8e68e5ad8c51b8c7f",
+          "registered_latin_hash": null,
+          "witness_spacing_variation": null
+        }
+      ]
+    }
+  ],
+  "byte_sources": {
+    "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3": "data/editions/book6_1983_aas.pdf",
+    "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9": "data/raw/instruments/pascite_2021_la.pdf",
+    "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583": "data/raw/instruments/pascite_2021_en.pdf"
+  },
+  "qualification": "Frozen original link, regenerated local source link, exact declaration mapping, direct PDF clip and retained evidence hash checks. The qualified source and semantic boundaries remain in the individual receipts and issue dispositions."
+}

@@ -1,0 +1,10 @@
+'CanonLaw.Stage4.PenalLaw.EcclesialLibertyInterferenceByCanon1372' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.EcclesialLibertyPenaltyByCanon1372' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.MinistryOrSacredUseInterferenceByCanon1372p1i1' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.ElectionInterferenceByCanon1372p1i2' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.RevisedLibertyInterferencePenaltyDutyByCanon1372' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.PenaltyRouteByCanon1372' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.RevisedLibertyInterferencePenaltyDutyFulfilledByCanon1372' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.canon1372_2021_listed_interference_requires_penalty' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.canon1372_offense_uses_canon1336_expiatory_penalty_range' does not depend on any axioms
+'CanonLaw.Stage4.PenalLaw.canon1372_main_revised_trigger_is_either_interference_route' depends on axioms: [propext]

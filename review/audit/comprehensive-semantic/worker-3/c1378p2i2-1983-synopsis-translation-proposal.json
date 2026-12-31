@@ -1,0 +1,176 @@
+{
+  "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "1983 c1378 §2 n.2 historical comparative English translation, distinct from revised c1379 §1 n.2 and §1 historical accomplice absolution. No sacramental validity or current applicability claim.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 24,
+      "page_zero_based": 23,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        306,
+        628,
+        556,
+        685
+      ],
+      "heading_bbox": [
+        306,
+        536,
+        556,
+        552
+      ],
+      "heading_raw": " \nCan. 1378 \n",
+      "heading_raw_sha256": "15b3d0d28ca1c1269ed53ec507ac0551820a2246139bb3ed3c22f8b7573a0f6a",
+      "raw_clause_text": " 2° qui, praeter casum de quo in §1, cum sacra-\nmentalem absolutionem dare valide nequeat, \neam impertire attentat, vel sacramentalem con-\nfessionem audit.\n",
+      "raw_clause_sha256": "833e2530fd1442f26a15917a554b720236cd767aa25c8ed13dab4a0590aff090",
+      "normalized_text": "qui, praeter casum de quo in §1, cum sacramentalem absolutionem dare valide nequeat, eam impertire attentat, vel sacramentalem confessionem audit.",
+      "normalized_clause_sha256": "1037ba8fb74bffbbbdf2065f10c22bab363688c06c66be6e2aad44937516e452",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1378p2i2-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1378p2i2-synopsis-visual/c1378p2i2-synopsis-la-crop.png",
+          "page_zero_based": 23,
+          "sha256": "50acd5b5279d050bac4858f226d76cd33a6ac9452bbcd25dd2273b62a1ccf75a",
+          "pixel_dimensions": [
+            750,
+            447
+          ],
+          "clip_points": [
+            306,
+            536,
+            556,
+            685
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw) (line-end dehyphenation and whitespace collapse); remove exactly the initial structural item label '2° '.",
+      "clause_alignment": {
+        "raw_marker_codepoints": [
+          "U+0032",
+          "U+00B0",
+          "U+0020"
+        ],
+        "exact_transform": "normalized = normalize_fragment(raw); assert normalized.startswith('2' + chr(176) + ' '); normalized = normalized[3:]",
+        "reason": "Remove only the printed list label; exact raw witness remains.",
+        "clause_comparison": "Reference to §1 in synopsis is textually identical except space in AAS § 1. Preserve exact hashes and spacing."
+      }
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        326,
+        574,
+        540,
+        643
+      ],
+      "heading_bbox": [
+        326,
+        468,
+        540,
+        486
+      ],
+      "heading_raw": "Can. 1378 \n",
+      "heading_raw_sha256": "0104118c71ac2925930437fe7a61b12ef481e46ea7d712690df35d6de90540c4",
+      "raw_clause_text": "2° apart from the case mentioned in §1, a \nperson who, though unable to give sacra-\nmental absolution validly, attempts to im-\npart it or who hears sacramental confes-\nsion.\n",
+      "raw_clause_sha256": "0ecbc1a311cc176ad779696486db33acc405d8ef4c4bd6d403de82422099fc87",
+      "normalized_text": "apart from the case mentioned in §1, a person who, though unable to give sacramental absolution validly, attempts to impart it or who hears sacramental confession.",
+      "normalized_clause_sha256": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1378p2i2-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1378p2i2-synopsis-visual/c1378p2i2-synopsis-en-crop.png",
+          "page_zero_based": 27,
+          "sha256": "a1e63e4dfac5124cd318ef12f741b5b19d8fdde284c5783502a97f4411db9131",
+          "pixel_dimensions": [
+            642,
+            525
+          ],
+          "clip_points": [
+            326,
+            468,
+            540,
+            643
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw) (line-end dehyphenation and whitespace collapse); remove exactly the initial structural item label '2° '.",
+      "clause_alignment": {
+        "raw_marker_codepoints": [
+          "U+0032",
+          "U+00B0",
+          "U+0020"
+        ],
+        "exact_transform": "normalized = normalize_fragment(raw); assert normalized.startswith('2' + chr(176) + ' '); normalized = normalized[3:]",
+        "reason": "Remove only the printed list label; exact raw witness remains.",
+        "clause_comparison": "Reference to §1 in synopsis is textually identical except space in AAS § 1. Preserve exact hashes and spacing."
+      }
+    }
+  ],
+  "comparison": "Exact raw and clause hashes preserved. Apart from structural marker and spacing in §1 reference, Latin historical synopsis corresponds to pinned AAS. Historical English aligns outside §1, inability to give valid sacramental absolution, and actual attempted absolution or hearing sacramental confession."
+}
