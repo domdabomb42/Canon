@@ -14,6 +14,9 @@ class ReconciliationTests(unittest.TestCase):
     def test_stage5_registered_versions_are_counted_once(self):
         result = inventory()
         self.assertEqual(result["witnesses"], 3770)
+        self.assertEqual(result["stage4_total_witnesses_including_supplements"], 3771)
+        self.assertEqual([r["stable_id"] for r in result["supplemental_historical_candidates_without_primary_credit"]],
+                         ["CIC:1371:maini1@CIC:1371:whole:ad_tuendam_fidem_1998"])
         self.assertEqual(len(result["stage5_witnesses_absent_from_stage4"]), 0)
         self.assertEqual(result["stage5_registered_additions_in_stage4"], 33)
         self.assertEqual(len(result["unfinished"]), len({r["stable_id"] for r in result["unfinished"]}))

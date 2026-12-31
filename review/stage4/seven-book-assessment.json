@@ -1,7 +1,8 @@
 {
   "title": "Stage 4 and Stage 5 reconciled seven-book mathematical formalization assessment",
-  "assessment_date": "2026-12-19",
+  "assessment_date": "2026-12-31",
   "versioned_clause_witnesses": 3770,
+  "supplemental_historical_candidates_without_primary_credit": 1,
   "tracked_complete": 3769,
   "complete_rows_with_theorem_mappings_found_in_lean": 3769,
   "tracked_partial_or_unstarted": 0,

@@ -95,9 +95,20 @@ def inventory() -> dict:
                     "source_scope_status": None,
                     "blocker": "Registered Stage 5 witness absent from Stage 4 coverage",
                     "source_version": provision.get("legislative_version")}
-    context_only = [r for r in rows.values()
+    stage5_primary_ids = {provision["stable_id"] for canon_record in stage5["records"]
+                          for provision in canon_record["provisions"]}
+    supplemental = stage5.get("supplemental_historical_candidates", [])
+    supplemental_ids = {item["stable_id"] for item in supplemental
+                        if item.get("primary_credit") == 0 and item.get("law_in_force_certified") is False}
+    if (len(supplemental_ids) != len(supplemental) or
+            set(rows) - stage5_primary_ids != supplemental_ids or
+            stage5_primary_ids - set(rows)):
+        raise ValueError("Stage 4/5 primary and supplemental identities do not reconcile")
+    primary_rows = {stable_id: row for stable_id, row in rows.items()
+                    if stable_id in stage5_primary_ids}
+    context_only = [r for r in primary_rows.values()
                     if r.get("source_scope_status") == "heading_context_only"]
-    unfinished = [r for r in rows.values() if r.get("source_scope_status") != "heading_context_only"
+    unfinished = [r for r in primary_rows.values() if r.get("source_scope_status") != "heading_context_only"
                   and (r["tracked_status"] not in
                        ("complete", "complete_relative_to_local_witness") or not r["mapping_verified"])]
     for row in unfinished:
@@ -131,16 +142,19 @@ def inventory() -> dict:
         for category in row["blocker_categories"]).items()))
     by_book = []
     for book in range(1, 8):
-        subset = [r for r in rows.values() if r["book"] == book]
+        subset = [r for r in primary_rows.values() if r["book"] == book]
         by_book.append({"book": book, "witnesses": len(subset),
             "tracked_complete": sum(r["tracked_status"] in ("complete", "complete_relative_to_local_witness") for r in subset),
             "complete_with_verified_mapping": sum(r["tracked_status"] in ("complete", "complete_relative_to_local_witness") and r["mapping_verified"] for r in subset),
             "context_only": sum(r in context_only for r in subset),
             "unfinished_or_mapping_gap": sum(r in unfinished for r in subset)})
-    return {"scope": "Stage 4 plus Stage 5 stable witness identities",
+    return {"scope": "Stage 4 plus Stage 5 frozen primary witness identities; historical supplements separately reported",
         "verification_limit": "Declaration identity and local source anchors only; substantive adequacy and legal meaning not certified",
-        "witnesses": len(rows), "stage5_witnesses_absent_from_stage4": missing,
-        "stage5_registered_additions_in_stage4": sum(r.get("registered_addition", False) for r in rows.values()),
+        "witnesses": len(primary_rows),
+        "stage4_total_witnesses_including_supplements": len(rows),
+        "supplemental_historical_candidates_without_primary_credit": [rows[stable_id] for stable_id in sorted(supplemental_ids)],
+        "stage5_witnesses_absent_from_stage4": missing,
+        "stage5_registered_additions_in_stage4": sum(r.get("registered_addition", False) for r in primary_rows.values()),
         "by_book": by_book, "context_only_count": len(context_only), "context_only": context_only,
         "unfinished_count": len(unfinished),
         "blocker_category_counts_nonexclusive": category_counts, "unfinished": unfinished}
@@ -150,7 +164,7 @@ def main() -> None:
     result = inventory()
     (STAGE / "reconciled-unfinished.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = ["# Reconciled unfinished witnesses", "", result["verification_limit"], "",
-             f"Total: {result['witnesses']}; context-only identities: {result['context_only_count']}; unfinished operative witnesses or mapping gaps: {result['unfinished_count']}; previously missing Stage 5 versions now registered: {result['stage5_registered_additions_in_stage4']}; still absent: {len(result['stage5_witnesses_absent_from_stage4'])}.", "",
+             f"Frozen primary total: {result['witnesses']}; separate zero-credit historical candidates: {len(result['supplemental_historical_candidates_without_primary_credit'])}; context-only primary identities: {result['context_only_count']}; unfinished primary operative witnesses or mapping gaps: {result['unfinished_count']}; previously missing Stage 5 versions now registered: {result['stage5_registered_additions_in_stage4']}; still absent: {len(result['stage5_witnesses_absent_from_stage4'])}.", "",
              "Context-only source identities are reported separately and are not counted as operative rule implementations.", "",
              "| Book | Witnesses | Tracked complete | Complete with verified mapping | Context-only | Unfinished or mapping gap |",
              "|---:|---:|---:|---:|---:|---:|"]

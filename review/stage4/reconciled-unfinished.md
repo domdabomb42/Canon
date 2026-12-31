@@ -2,7 +2,7 @@
 
 Declaration identity and local source anchors only; substantive adequacy and legal meaning not certified
 
-Total: 3770; context-only identities: 1; unfinished operative witnesses or mapping gaps: 0; previously missing Stage 5 versions now registered: 33; still absent: 0.
+Frozen primary total: 3770; separate zero-credit historical candidates: 1; context-only primary identities: 1; unfinished primary operative witnesses or mapping gaps: 0; previously missing Stage 5 versions now registered: 33; still absent: 0.
 
 Context-only source identities are reported separately and are not counted as operative rule implementations.
 

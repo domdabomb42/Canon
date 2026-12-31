@@ -1,178 +1,110 @@
-import CanonLaw.Core.Acts
-import CanonLaw.Core.Identity
 import CanonLaw.Stage4.PenalLaw
-import CanonLaw.BookVI.Canon1363
-import CanonLaw.BookVII.Canon1651
-import CanonLaw.BookVII.Parallel.Agent2
 
-/-! Stage 7 Book VI/VII bridge for execution of one identified decree. The
-c.1651 executory-decree prerequisite and c.1363 execution-prescription bar are
-separate stages: an issued decree does not defeat an expired execution action. -/
+/-! The c.1651 judicial execution instrument and c.1363 execution limitation
+refer to the same identified decision and execution action. The c.1363 §2
+administrative analogue requires an independently qualified instrument. A
+reviewed absence of this particular prescription bar is not a general grant
+of executable status. -/
 namespace CanonLaw.Stage7.ExecutionPrescriptionIntegration
 
-open CanonLaw.Ontology
+open CanonLaw.Ontology CanonLaw.Stage4.PenalLaw
 
 structure DecreeExecutionCase where
-  canon1651Decree : EventId
-  canon1363ExecutionDecree : EventId
-  canon1651Judgment : EventId
-  canon1363ResJudicataJudgment : EventId
-  issued : Bool
-  sentenceOrDecreeIsFinal : Bool
-  penaltyImposedOrDeclaredExtraJudicially : Bool
-  executionDecreeNotified : Bool
-  applicablePeriodExpiredSinceResJudicata : Bool
+  prescription : PenaltyExecutionLimitationByCanon1363
+  proposedDecision : ActId
+  proposedInstrument : ActId
+  proposedExecutionAction : EventId
+  reviewedCurrentlyExecutableAsFarAsPrescription : ActId → EventId → ActId → Prop
 
-def stage4ExecutionCase (c : DecreeExecutionCase) :
-    CanonLaw.Stage4.PenalLaw.PenaltyExecutionLimitationByCanon1363 := {
-  sentenceOrDecreeIsFinal := c.sentenceOrDecreeIsFinal
-  penaltyImposedOrDeclaredExtraJudicially := c.penaltyImposedOrDeclaredExtraJudicially
-  executionDecreeNotified := c.executionDecreeNotified
-  canon1362LimitationTermElapsedFromFinalDecision := c.applicablePeriodExpiredSinceResJudicata
-}
+def SameExecutionCase (c : DecreeExecutionCase) : Prop :=
+  c.proposedDecision = c.prescription.base.decision ∧
+  c.proposedExecutionAction = c.prescription.base.executionAction
 
-def ExecutoryDecreeGateByCanon1651 (c : DecreeExecutionCase) : Bool :=
-  CanonLaw.BookVII.Canon1651.executionDecreeGate c.issued
+def ExecutoryDecreeGateByCanon1651 (c : DecreeExecutionCase) : Prop :=
+  SameExecutionCase c ∧
+  ∃ judge, c.prescription.judicialReview.actualJudgeExecutoryDecreeUnderCanon1651 judge
+    c.prescription.base.decision c.proposedInstrument c.prescription.base.offender c.prescription.base.penalty
 
-def ExecutionPrescriptionByCanon1363 (c : DecreeExecutionCase) : Bool :=
-  (c.sentenceOrDecreeIsFinal || c.penaltyImposedOrDeclaredExtraJudicially) &&
-    CanonLaw.BookVI.Canon1363.executionPrescriptionGate
-      (!c.executionDecreeNotified)
-      c.applicablePeriodExpiredSinceResJudicata
+def AdaptedExecutionInstrumentGateByCanon1363p2 (c : DecreeExecutionCase) : Prop :=
+  SameExecutionCase c ∧
+  c.prescription.extrajudicialReview.legallyQualifyingAdaptedExecutionInstrument
+    c.prescription.base.decision c.proposedInstrument c.prescription.base.offender c.prescription.base.penalty
+
+def ExecutionPrescriptionByCanon1363 (c : DecreeExecutionCase) : Prop :=
+  ExecutionActionExtinguishedByCanon1363 c.prescription
 
 theorem execution_prescription_gate_matches_stage4_source_predicate
     (c : DecreeExecutionCase) :
-    (ExecutionPrescriptionByCanon1363 c = true) ↔
-      CanonLaw.Stage4.PenalLaw.ExecutionActionExtinguishedByCanon1363 (stage4ExecutionCase c) := by
-  cases c.sentenceOrDecreeIsFinal <;>
-    cases c.penaltyImposedOrDeclaredExtraJudicially <;>
-    cases c.executionDecreeNotified <;>
-    cases c.applicablePeriodExpiredSinceResJudicata <;>
-    simp [ExecutionPrescriptionByCanon1363, stage4ExecutionCase,
-      CanonLaw.BookVI.Canon1363.executionPrescriptionGate,
-      CanonLaw.Stage4.PenalLaw.ExecutionActionExtinguishedByCanon1363]
+    ExecutionPrescriptionByCanon1363 c ↔
+      ExecutionActionExtinguishedByCanon1363 c.prescription := by
+  rfl
 
-def ExecutionRouteByCanons1363And1651 (c : DecreeExecutionCase) : Bool :=
-  ExecutoryDecreeGateByCanon1651 c &&
-    (!ExecutionPrescriptionByCanon1363 c)
+def ExecutionRouteByCanons1363And1651 (c : DecreeExecutionCase) : Prop :=
+  (ExecutoryDecreeGateByCanon1651 c ∨ AdaptedExecutionInstrumentGateByCanon1363p2 c) ∧
+  c.reviewedCurrentlyExecutableAsFarAsPrescription
+    c.proposedDecision c.proposedExecutionAction c.proposedInstrument ∧
+  ¬ ExecutionPrescriptionByCanon1363 c
 
-/-- An issued executory decree can still be barred by the modeled c.1363
-prescription conditions; the two procedural predicates remain separate. -/
 theorem issued_decree_does_not_defeat_execution_prescription
     (c : DecreeExecutionCase)
-    (sameDecree : c.canon1651Decree = c.canon1363ExecutionDecree)
-    (sameJudgment : c.canon1651Judgment = c.canon1363ResJudicataJudgment)
-    (issued : c.issued = true)
-    (finalOrExtraJudicial : c.sentenceOrDecreeIsFinal = true ∨
-      c.penaltyImposedOrDeclaredExtraJudicially = true)
-    (notNotified : c.executionDecreeNotified = false)
-    (periodExpired : c.applicablePeriodExpiredSinceResJudicata = true) :
-    c.canon1651Decree = c.canon1363ExecutionDecree ∧
-      c.canon1651Judgment = c.canon1363ResJudicataJudgment ∧
-      ExecutoryDecreeGateByCanon1651 c = true ∧
-      ExecutionPrescriptionByCanon1363 c = true ∧
-      ExecutionRouteByCanons1363And1651 c = false := by
-  have sourceExtinguished :
-      CanonLaw.Stage4.PenalLaw.ExecutionActionExtinguishedByCanon1363
-        (stage4ExecutionCase c) :=
-    match finalOrExtraJudicial with
-    | Or.inl final =>
-        CanonLaw.Stage4.PenalLaw.canon1363_unnotified_execution_decree_after_limitation_extinguishes_enforcement
-          (stage4ExecutionCase c) (by simpa [stage4ExecutionCase] using final)
-          (by simpa [stage4ExecutionCase] using notNotified)
-          (by simpa [stage4ExecutionCase] using periodExpired)
-    | Or.inr extraJudicial =>
-        CanonLaw.Stage4.PenalLaw.canon1363_extra_judicial_penalty_uses_same_execution_limitation
-          (stage4ExecutionCase c) (by simpa [stage4ExecutionCase] using extraJudicial)
-          (by simpa [stage4ExecutionCase] using notNotified)
-          (by simpa [stage4ExecutionCase] using periodExpired)
-  have prescription :=
-    (execution_prescription_gate_matches_stage4_source_predicate c).2 sourceExtinguished
-  have executoryGate : ExecutoryDecreeGateByCanon1651 c = true := by
-    simp [ExecutoryDecreeGateByCanon1651,
-      CanonLaw.BookVII.Canon1651.executionDecreeGate, issued]
-  have issuedBySource :=
-    CanonLaw.BookVII.Parallel.Agent2.canon1651_no_execution_without_executory_decree
-      c.issued (by simpa [ExecutoryDecreeGateByCanon1651,
-        CanonLaw.BookVII.Canon1651.executionDecreeGate,
-        CanonLaw.BookVII.Parallel.Agent2.executionNeedsExecutoryDecree] using executoryGate)
-  exact ⟨sameDecree, sameJudgment, by simp [ExecutoryDecreeGateByCanon1651,
-    CanonLaw.BookVII.Canon1651.executionDecreeGate,
-    issuedBySource], prescription,
-    by simp [ExecutionRouteByCanons1363And1651, executoryGate, prescription]⟩
+    (issued : ExecutoryDecreeGateByCanon1651 c)
+    (expired : JudicialExecutionActionExtinguishedByCanon1363p1 c.prescription) :
+    ExecutoryDecreeGateByCanon1651 c ∧
+      ¬ ExecutionRouteByCanons1363And1651 c :=
+  ⟨issued, fun route => route.2.2 (Or.inl expired)⟩
 
-/-- Final-sentence route, with c.1363's finality, notice, and elapsed-period
-conditions visible at the Stage 7 endpoint. -/
 theorem final_sentence_execution_expiry_blocks_modeled_route
     (c : DecreeExecutionCase)
-    (sameDecree : c.canon1651Decree = c.canon1363ExecutionDecree)
-    (sameJudgment : c.canon1651Judgment = c.canon1363ResJudicataJudgment)
-    (issued : c.issued = true)
-    (final : c.sentenceOrDecreeIsFinal = true)
-    (notNotified : c.executionDecreeNotified = false)
-    (periodExpired : c.applicablePeriodExpiredSinceResJudicata = true) :
-    c.canon1651Decree = c.canon1363ExecutionDecree ∧
-      c.canon1651Judgment = c.canon1363ResJudicataJudgment ∧
-      ExecutoryDecreeGateByCanon1651 c = true ∧
-      ExecutionPrescriptionByCanon1363 c = true ∧
-      ExecutionRouteByCanons1363And1651 c = false :=
-  issued_decree_does_not_defeat_execution_prescription c sameDecree sameJudgment
-    issued (Or.inl final) notNotified periodExpired
+    (issued : ExecutoryDecreeGateByCanon1651 c)
+    (expired : JudicialExecutionActionExtinguishedByCanon1363p1 c.prescription) :
+    ExecutoryDecreeGateByCanon1651 c ∧
+      ¬ ExecutionRouteByCanons1363And1651 c :=
+  issued_decree_does_not_defeat_execution_prescription c issued expired
 
-/-- Extra-judicial route, with the distinct c.1363 extension as the required
-source condition. -/
 theorem extra_judicial_execution_expiry_blocks_modeled_route
     (c : DecreeExecutionCase)
-    (sameDecree : c.canon1651Decree = c.canon1363ExecutionDecree)
-    (sameJudgment : c.canon1651Judgment = c.canon1363ResJudicataJudgment)
-    (issued : c.issued = true)
-    (extraJudicial : c.penaltyImposedOrDeclaredExtraJudicially = true)
-    (notNotified : c.executionDecreeNotified = false)
-    (periodExpired : c.applicablePeriodExpiredSinceResJudicata = true) :
-    c.canon1651Decree = c.canon1363ExecutionDecree ∧
-      c.canon1651Judgment = c.canon1363ResJudicataJudgment ∧
-      ExecutoryDecreeGateByCanon1651 c = true ∧
-      ExecutionPrescriptionByCanon1363 c = true ∧
-      ExecutionRouteByCanons1363And1651 c = false :=
-  issued_decree_does_not_defeat_execution_prescription c sameDecree sameJudgment
-    issued (Or.inr extraJudicial) notNotified periodExpired
+    (issued : AdaptedExecutionInstrumentGateByCanon1363p2 c)
+    (expired : ExtrajudicialExecutionActionExtinguishedByCanon1363p2 c.prescription) :
+    AdaptedExecutionInstrumentGateByCanon1363p2 c ∧
+      ¬ ExecutionRouteByCanons1363And1651 c :=
+  ⟨issued, fun route => route.2.2 (Or.inr expired)⟩
 
-/-- If the decree is executory and the applicable period has not expired,
-the combined local route is not blocked by c.1363. -/
 theorem current_period_preserves_modeled_execution_route
     (c : DecreeExecutionCase)
-    (sameDecree : c.canon1651Decree = c.canon1363ExecutionDecree)
-    (sameJudgment : c.canon1651Judgment = c.canon1363ResJudicataJudgment)
-    (issued : c.issued = true)
-    (periodCurrent : c.applicablePeriodExpiredSinceResJudicata = false) :
-    c.canon1651Decree = c.canon1363ExecutionDecree ∧
-      c.canon1651Judgment = c.canon1363ResJudicataJudgment ∧
-      ExecutionPrescriptionByCanon1363 c = false ∧
-      ExecutionRouteByCanons1363And1651 c = true := by
-  exact ⟨sameDecree, sameJudgment, by simp [ExecutoryDecreeGateByCanon1651,
-    CanonLaw.BookVII.Canon1651.executionDecreeGate,
-    ExecutionPrescriptionByCanon1363,
-    CanonLaw.BookVI.Canon1363.executionPrescriptionGate,
-    ExecutionRouteByCanons1363And1651, issued, periodCurrent]⟩
+    (issued : ExecutoryDecreeGateByCanon1651 c ∨
+      AdaptedExecutionInstrumentGateByCanon1363p2 c)
+    (reviewed : c.reviewedCurrentlyExecutableAsFarAsPrescription
+      c.proposedDecision c.proposedExecutionAction c.proposedInstrument)
+    (notExtinguished : ¬ ExecutionPrescriptionByCanon1363 c) :
+    ExecutionRouteByCanons1363And1651 c :=
+  ⟨issued, reviewed, notExtinguished⟩
 
-/-- Concrete prescription counterexample despite an issued decree. -/
-theorem expired_execution_counterexample :
-    let c : DecreeExecutionCase := {
-      canon1651Decree := ⟨"executory-decree-1"⟩
-      canon1363ExecutionDecree := ⟨"executory-decree-1"⟩
-      canon1651Judgment := ⟨"final-judgment-1"⟩
-      canon1363ResJudicataJudgment := ⟨"final-judgment-1"⟩
-      issued := true
-      sentenceOrDecreeIsFinal := true
-      penaltyImposedOrDeclaredExtraJudicially := false
-      executionDecreeNotified := false
-      applicablePeriodExpiredSinceResJudicata := true
-    }
-    c.canon1651Decree = c.canon1363ExecutionDecree ∧
-      c.canon1651Judgment = c.canon1363ResJudicataJudgment ∧
-      ExecutoryDecreeGateByCanon1651 c = true ∧
-      ExecutionPrescriptionByCanon1363 c = true ∧
-      ExecutionRouteByCanons1363And1651 c = false := by
-  decide
+theorem wrong_decision_blocks_modeled_route (c : DecreeExecutionCase)
+    (mismatch : c.proposedDecision ≠ c.prescription.base.decision) :
+    ¬ ExecutionRouteByCanons1363And1651 c := by
+  intro route
+  exact route.1.elim (fun j => mismatch j.1.1) (fun a => mismatch a.1.1)
+
+theorem wrong_execution_action_blocks_modeled_route (c : DecreeExecutionCase)
+    (mismatch : c.proposedExecutionAction ≠ c.prescription.base.executionAction) :
+    ¬ ExecutionRouteByCanons1363And1651 c := by
+  intro route
+  exact route.1.elim (fun j => mismatch j.1.2) (fun a => mismatch a.1.2)
+
+theorem unreviewed_case_blocks_modeled_route (c : DecreeExecutionCase)
+    (notReviewed : ¬ c.reviewedCurrentlyExecutableAsFarAsPrescription
+      c.proposedDecision c.proposedExecutionAction c.proposedInstrument) :
+    ¬ ExecutionRouteByCanons1363And1651 c :=
+  fun route => notReviewed route.2.1
+
+/-- A source bound conditional counterexample: issuance alone does not remove
+an expired c.1363 §1 execution action. -/
+theorem expired_execution_counterexample
+    (c : DecreeExecutionCase)
+    (issued : ExecutoryDecreeGateByCanon1651 c)
+    (expired : JudicialExecutionActionExtinguishedByCanon1363p1 c.prescription) :
+    ExecutoryDecreeGateByCanon1651 c ∧
+      ¬ ExecutionRouteByCanons1363And1651 c :=
+  issued_decree_does_not_defeat_execution_prescription c issued expired
 
 end CanonLaw.Stage7.ExecutionPrescriptionIntegration

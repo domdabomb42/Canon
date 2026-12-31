@@ -1,8 +1,8 @@
 # Reconciled seven-book assessment
 
-Updated: 2026-12-19
+Updated: 2026-12-31
 
-The local inventories and Stage 5 contain 3770 deduplicated versioned clause witnesses. 3769 are tracked complete under their book-local rubrics; 3769 have a resolvable theorem mapping and source anchor. The remaining 0 are listed individually in `reconciled-unfinished.json`.
+The local inventories and Stage 5 contain 3770 deduplicated versioned clause witnesses. A further 1 historical candidate is tracked separately without primary credit. 3769 are tracked complete under their book-local rubrics; 3769 have a resolvable theorem mapping and source anchor. The remaining 0 are listed individually in `reconciled-unfinished.json`.
 
 | Book | Witnesses | Tracked complete | Complete with verified mapping | Unfinished or mapping gap |
 |---|---:|---:|---:|---:|
@@ -17,7 +17,7 @@ The local inventories and Stage 5 contain 3770 deduplicated versioned clause wit
 ## Reconciliation
 
 - The denominator includes 33 registered amendment witnesses previously absent from Stage 4; 33 have verified mappings and 0 remain unfinished. Stage 5 witnesses still absent: 0.
-- Book VI's former 261 pseudo-historical rows came from a live consolidated Code page and have been replaced with 201 OCR-derived clauses from the original 1983 AAS PDF. 190 have agent visual collation; the other 11 and all independent source review remain pending. No historical English translation is supplied.
+- Book VI's former 261 pseudo-historical rows came from a live consolidated Code page and have been replaced with 201 OCR-derived clauses from the original 1983 AAS PDF. 188 have agent visual collation; 7 editorial source reviews remain pending. 15 historical comparative English witnesses are registered with their original Latin retained; these do not certify interpretation or current applicability.
 - Book VII has 786/786 tracked complete witnesses after merging reviewed parallel mappings; 0 remain open in its current inventory.
 - Three Book VII item spans (1572 item 4, 1622 item 6, and 1641 item 4) were recovered from the pinned Latin page with exact offsets and clause hashes. Their Stage 5 `archive-unspanned` IDs alias the recovered archive witness; no extra legislative version was created.
 - Every Book I tracked-complete row has a resolvable theorem mapping in the current elaborated declaration registry.

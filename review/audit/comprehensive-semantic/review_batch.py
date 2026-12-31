@@ -125,7 +125,8 @@ def main():
             for line in supplemental_path.read_text(encoding="utf-8-sig").splitlines():
                 if line.strip():
                     row = json.loads(line)
-                    if row.get("worker") == args.worker and row.get("primary_credit") == 0:
+                    if (row.get("worker") == args.worker and row.get("primary_credit") == 0
+                            and row.get("worker_commit")):
                         supplemental[git("rev-parse", row["worker_commit"]).decode().strip()] = row
         triage_chain_parent = commit
         for supplemental_commit in chain:

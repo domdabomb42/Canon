@@ -1,0 +1,33 @@
+{
+  "reviewer": "coordinator",
+  "worker": 3,
+  "batch": 7,
+  "primary_commit": "23fbedc7923e6c50c27703d747f6535f8faf90be",
+  "triage_commit": "4746a1e",
+  "primary_receipts": 50,
+  "findings_reviewed": {"CATEGORY_1": 1, "CATEGORY_2": 5, "CATEGORY_3": 2},
+  "independent_category_1_review": {
+    "stable_id": "CIC:1361:p4@CIC:1361:whole:pascite_gregem_dei_2021",
+    "issue_id": "c1361p4-2021-CATEGORY_1-literal-reparation-vs-guide-early-remission",
+    "decision": "accept_genuine_conditional_uncertainty",
+    "exact_uncertainty": "Whether the qualified external Ordinary may remit a censure when actual injury remains unrepaired, but a serious, trusted repair commitment and the other Guide section 80 safeguards are present, despite the prior-reparation language of canon 1361 paragraph 4.",
+    "competing_readings": ["The promulgated prior-reparation condition bars remission until actual same-delict harm has been repaired to the Ordinary's prudent judgment.", "The Dicastery Guide section 80 permits a qualified external Ordinary to consider earlier remission with a trusted commitment, good dispositions and no scandal or further harm; it does not compel remission."],
+    "evidence_and_resolution_attempts": "Independently compared revised Latin and English canons 1347, 1358 and 1361 with the official Dicastery Penal Sanctions User Guide sections 76 and 80, including the recorded exact PDF page spans. The Guide is explanatory and distinguishes the internal forum; no controlling authentic interpretation resolving this external-forum case was identified.",
+    "model_boundary": "Both routes remain conditional, on the same offender, penalty, delict, actual injury and qualified Ordinary. Neither route certifies an actual remission or current applicability.",
+    "why_further_resolution_unjustified": "The specific legal relation of the promulgated prior-reparation wording to the Guide's earlier-remission advice requires qualified penal canonical interpretation. Additional Lean compilation cannot select that source hierarchy."
+  },
+  "category_2_reviews": [
+    {"issue_id": "c1362p1i1-2021-Latin-exact-alternate-extraction", "decision": "accepted_resolved", "basis": "The visible official punctuation and source-bound alternative extraction are registered; regenerated Book VI inventory and tamper test passed."},
+    {"issue_id": "c1362p3-2021-Latin-exact-alternate-extraction", "decision": "accepted_resolved", "basis": "The visible continuous Latin word and source-bound alternative extraction are registered; regenerated inventory and tamper test passed."},
+    {"issue_id": "c1367-1999-authentic-interpretation-source-registration", "decision": "accepted_resolved", "basis": "The 1999 authentic interpretation is separately registered with original 1983 wording preserved; source metadata, hashes and source-bound tamper test passed. No law-in-force status inferred."},
+    {"issue_id": "c1367-2021-english-exact-alternate-spacing", "decision": "accepted_resolved", "basis": "The visible English spacing recovery is registered separately from raw extraction; generation and tamper test passed."},
+    {"issue_id": "c1368-2021-Latin-exact-alternate-spacing", "decision": "accepted_resolved", "basis": "The visible Latin spacing recovery is registered separately from raw extraction; generation and tamper test passed."}
+  ],
+  "category_3_reviews": [
+    {"issue_id": "c1361p4-2021-CATEGORY_3-scoped-repair-and-catalogue-compulsion", "decision": "accepted_resolved", "basis": "Same-delict repair and qualified Ordinary predicates, catalogue restrictions, negative wrong-identity and dismissal cases, plus divergent Guide case compiled in Batch007; complete build and proof audit passed centrally."},
+    {"issue_id": "c1367-1983-abicere-authentic-interpretation-and-penalty-scope", "decision": "accepted_resolved", "basis": "Same species/person/action, sacrilegious purpose, penalty qualification and cleric addition have scoped positive, negative and boundary tests in Batch007; complete build and proof audit passed centrally."}
+  ],
+  "central_verification": "review/audit/comprehensive-semantic/integration/worker-3-batch-007/main-verification.json",
+  "proof_audit": "results/proof_dependencies.json",
+  "limits": "This accepts source-relative repairs and one conditional legal uncertainty only. It does not certify transcription beyond checked witnesses, law in force, or a particular canonical outcome."
+}
