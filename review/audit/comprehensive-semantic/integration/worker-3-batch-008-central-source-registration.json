@@ -1,0 +1,37 @@
+{
+  "worker": 3,
+  "batch": 8,
+  "primary_credit_delta": 0,
+  "disposition": "source_and_translation_witness_registration_verified; primary batch acceptance pending",
+  "proposal_commit": "daf63b472ccaeea8418680c1834f5334bb3d4e05",
+  "proposal_sha256": "87ce7552be75849412e0aa7e55c2782b3844f4c65e9c818c73731c2373478f9e",
+  "historical_comparative_english_ids": [
+    "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+    "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+    "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+    "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+    "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+    "CIC:1379:main@1983-aas-85cd71a9fcf1",
+    "CIC:1380:main@1983-aas-85cd71a9fcf1",
+    "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+    "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+    "CIC:1382:main@1983-aas-85cd71a9fcf1"
+  ],
+  "registration_sha256": "8b70b356bf17b009048440a3861c9dacb03b86d047025555a3e3af5abc7bda62",
+  "stage4_coverage_sha256": "e16a9205fafd4549eae7b339b45502b2f29d4114df1ca71acf9bd59acae9d220",
+  "stage5_progress_sha256": "fded222bae927cee2b65f3afa584ae77e3d388becac28014939131d0f37152ec",
+  "registered_historical_english_total": 15,
+  "stage5_frozen_primary_ids": 3770,
+  "stage5_supplemental_1998_candidates": 1,
+  "exact_independent_checks": [
+    "All ten English clips replayed from locked Dicastery Book VI comparative PDF with source, raw and normalized clause hashes.",
+    "All ten Latin comparative clips replayed from locked Dicastery Latin synopsis and aligned with original AAS clause text; only documented c1378 punctuation/reference spacing differences were allowed.",
+    "Shifted English clips rejected in source regressions.",
+    "The registry and regenerated Stage4 and Stage5 preserve each English hash; original Latin remains the legal source witness."
+  ],
+  "focused_regressions": [
+    "109 passed: Book VI inventory, Batch008 source differences, Stage7 interface",
+    "32 passed: Stage5 source and applicability metadata"
+  ],
+  "remaining_legal_scope": "No current-law or translation-authority conclusion. Ten Category2 issues may close only by append-only worker triage after this registration is committed and centrally reverified."
+}

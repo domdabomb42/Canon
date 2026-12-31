@@ -5,7 +5,7 @@ namespace CanonLaw.VersionData
 open CanonLaw.Versions
 
 /-- Hashes and selection metadata only; no source text or legal-force assertion. -/
-def registrySha256 : String := "656a38b0233af0e93120e1219e075a270956a12c5db9c070eca5f124cdbcf9a5"
+def registrySha256 : String := "39a05b0e33882ac61903fe47155c9a20b65eeed8dfd148b46bca7a3d882375fc"
 
 def history : List Version := [
   { key := "CIC:237:p2:competentias_2022", provision := "CIC:237:p2:all", effectiveDay := some 738201, supersedes := [] },
@@ -103,7 +103,7 @@ def history : List Version := [
   { key := "CIC:1368:whole:pascite_gregem_dei_2021", provision := "CIC:1368:whole:all", effectiveDay := some 738132, supersedes := [] },
   { key := "CIC:1369:whole:pascite_gregem_dei_2021", provision := "CIC:1369:whole:all", effectiveDay := some 738132, supersedes := [] },
   { key := "CIC:1370:whole:pascite_gregem_dei_2021", provision := "CIC:1370:whole:all", effectiveDay := some 738132, supersedes := [] },
-  { key := "CIC:1371:whole:pascite_gregem_dei_2021", provision := "CIC:1371:whole:all", effectiveDay := some 738132, supersedes := [] },
+  { key := "CIC:1371:whole:pascite_gregem_dei_2021", provision := "CIC:1371:whole:all", effectiveDay := some 738132, supersedes := ["CIC:1371:whole:ad_tuendam_fidem_1998"] },
   { key := "CIC:1372:whole:pascite_gregem_dei_2021", provision := "CIC:1372:whole:all", effectiveDay := some 738132, supersedes := [] },
   { key := "CIC:1373:whole:pascite_gregem_dei_2021", provision := "CIC:1373:whole:all", effectiveDay := some 738132, supersedes := [] },
   { key := "CIC:1374:whole:pascite_gregem_dei_2021", provision := "CIC:1374:whole:all", effectiveDay := some 738132, supersedes := [] },
@@ -136,6 +136,7 @@ def history : List Version := [
   { key := "CIC:729:whole:communis_vita_2019", provision := "CIC:729:whole:all", effectiveDay := some 737159, supersedes := [] },
   { key := "CIC:579:whole:authenticum_charismatis_2020", provision := "CIC:579:whole:all", effectiveDay := some 737739, supersedes := [] },
   { key := "CIC:750:whole:ad_tuendam_fidem_1998", provision := "CIC:750:whole:all", effectiveDay := none, supersedes := [] },
+  { key := "CIC:1371:whole:ad_tuendam_fidem_1998", provision := "CIC:1371:whole:all", effectiveDay := none, supersedes := [] },
   { key := "CIC:1008:whole:omnium_in_mentem_2009", provision := "CIC:1008:whole:all", effectiveDay := none, supersedes := [] },
   { key := "CIC:1009:p3:omnium_in_mentem_2009", provision := "CIC:1009:p3:all", effectiveDay := none, supersedes := [] },
   { key := "CIC:1086:p1:omnium_in_mentem_2009", provision := "CIC:1086:p1:all", effectiveDay := none, supersedes := [] },

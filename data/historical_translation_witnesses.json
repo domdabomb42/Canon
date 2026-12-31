@@ -160,6 +160,548 @@
         "latin_synopsis_sha256": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96",
         "qualification": "The English witness independently expresses alienation without prescribed permission and a just penalty. It does not certify law in force."
       }
+    },
+    {
+      "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 29,
+      "page_zero_based": 28,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        699,
+        540,
+        744
+      ],
+      "raw_text": "A priest who acts against the prescript of \ncan. 977 incurs a latae sententiae excom-\nmunication reserved to the Apostolic See. \n",
+      "raw_text_sha256": "ac6099000a5f354bfdfcf31d84c173e28a6998d5707d1e24fdb7e834136e1780",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "A priest who acts against the prescript of can. 977 incurs a latae sententiae excommunication reserved to the Apostolic See.",
+      "text_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "4eb9526d865463abaebef0e093c1d33f1824bb85aad5fbbfd3677e60bbb121b5",
+        "retained_model_latin_clause_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+        "latin_synopsis_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 24,
+        "latin_synopsis_clause_bbox": [
+          306,
+          602,
+          556,
+          643
+        ],
+        "qualification": "Historical official Latin synopsis text corresponds to pinned AAS c1378 §1 after exact removal of comparison column's leading structural marker §1. (raw comparison hash remains unmodified). Historical official English comparison aligns priest, c977 reference, latae sententiae excommunication, and reservation to the Apostolic See.",
+        "editorial_correction": null
+      }
+    },
+    {
+      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        486,
+        540,
+        529
+      ],
+      "raw_text": "The following incur a latae sententiae pen-\nalty of interdict or, if a cleric, a latae sen-\ntentiae penalty of suspension: \n",
+      "raw_text_sha256": "64837def89abf477e464a436e2fc7536cb462d6517f1ea037ba225bf61a5aadf",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "The following incur a latae sententiae penalty of interdict or, if a cleric, a latae sententiae penalty of suspension:",
+      "text_sha256": "821bc136d36cd75a150d251553a669f18263b6d1b36f40ff9ec0edde1e108efc",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "b7bae430b6ecca7f6558c5300419d6e1c71ad9ba07e0de701547890be5edee5a",
+        "retained_model_latin_clause_sha256": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
+        "latin_synopsis_sha256": "6a60a7a6278cbc12ae10ad2e62b30fb95a0276a2442b808183fa7d30e32da34e",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          306,
+          552,
+          556,
+          583
+        ],
+        "qualification": "Latin synopsis corresponds to original after exact §2. paragraph-label removal and comparing its incurrit: against AAS incurrit : as punctuation-spacing difference; both exact hashes preserved. Historical English reproduces local automatic interdict or suspension if cleric with no also.",
+        "editorial_correction": null
+      }
+    },
+    {
+      "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        529,
+        540,
+        574
+      ],
+      "raw_text": "1° a person who attempts the liturgical ac-\ntion of the Eucharistic sacrifice though not \npromoted to the sacerdotal order; \n",
+      "raw_text_sha256": "9ad1a11c591ad51c80561c886304460c31e2f3c2cc74c57cbf3fb23106d2b6ec",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "a person who attempts the liturgical action of the Eucharistic sacrifice though not promoted to the sacerdotal order;",
+      "text_sha256": "861f9810ae819744262918cb15bb929c0321cfa60e2f505287e2f468d3fc6325",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "82004c807d58fbc857543585e35f485615cffcbd1d91243336fa15df01a6669f",
+        "retained_model_latin_clause_sha256": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+        "latin_synopsis_sha256": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          306,
+          583,
+          556,
+          627
+        ],
+        "qualification": "After removing exact initial numbered item label and normalizing line wrap, historical Latin synopsis matches exact previously registered AAS clause text. Historical English explicitly matches lack of promotion to sacerdotal order and actual attempted liturgical action of Eucharistic Sacrifice.",
+        "editorial_correction": null
+      },
+      "structural_prefix": "1°"
+    },
+    {
+      "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        574,
+        540,
+        643
+      ],
+      "raw_text": "2° apart from the case mentioned in §1, a \nperson who, though unable to give sacra-\nmental absolution validly, attempts to im-\npart it or who hears sacramental confes-\nsion.\n",
+      "raw_text_sha256": "0ecbc1a311cc176ad779696486db33acc405d8ef4c4bd6d403de82422099fc87",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "apart from the case mentioned in §1, a person who, though unable to give sacramental absolution validly, attempts to impart it or who hears sacramental confession.",
+      "text_sha256": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "e5c5a4074005de94b44eb0138238d842fdbecb160d2e613de14ca31b7e021312",
+        "retained_model_latin_clause_sha256": "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
+        "latin_synopsis_sha256": "1037ba8fb74bffbbbdf2065f10c22bab363688c06c66be6e2aad44937516e452",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          306,
+          628,
+          556,
+          685
+        ],
+        "qualification": "Exact raw and clause hashes preserved. Apart from structural marker and spacing in §1 reference, Latin historical synopsis corresponds to pinned AAS. Historical English aligns outside §1, inability to give valid sacramental absolution, and actual attempted absolution or hearing sacramental confession.",
+        "editorial_correction": null
+      },
+      "structural_prefix": "2°"
+    },
+    {
+      "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 28,
+      "page_zero_based": 27,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        326,
+        644,
+        540,
+        705
+      ],
+      "raw_text": "In the cases mentioned in §2, other penal-\nties, not excluding excommunication, can \nbe added according to the gravity of the de-\nlict.\n",
+      "raw_text_sha256": "224282438fb73b6257c462cffb7966d942e3724ec19f176f2c23e5411f29fd01",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "In the cases mentioned in §2, other penalties, not excluding excommunication, can be added according to the gravity of the delict.",
+      "text_sha256": "ec1699860be546fbd08313162958473971d832bd565f64522f743e7f96c1f50c",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "5ccaf46e56d790c2799fa948e6c5583edbcca56eb93dd2e454e6d8d61c757662",
+        "retained_model_latin_clause_sha256": "a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552",
+        "latin_synopsis_sha256": "a6f6dd486d8e126f4812746c349ff98c24739abc2b5a9d302a8a2caea0ac1c4f",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          306,
+          685,
+          556,
+          730
+        ],
+        "qualification": "Historical Latin synopsis matches AAS after exact marker removal and disclosed §2 versus § 2 reference-spacing comparison. English preserves permissive other sanctions including possible excommunication, same §2 cases and gravity of delict.",
+        "editorial_correction": null
+      }
+    },
+    {
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 29,
+      "page_zero_based": 28,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        187,
+        540,
+        244
+      ],
+      "raw_text": "In addition to the cases mentioned in can. \n1378, a person who simulates the admin-\nistration of a sacrament is to be punished \nwith a just penalty.\n",
+      "raw_text_sha256": "810f6b2e090db24c54df45aa24c4c112af6f5791754fbcf85078be5849a6c116",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "In addition to the cases mentioned in can. 1378, a person who simulates the administration of a sacrament is to be punished with a just penalty.",
+      "text_sha256": "8bb17303f7116c6f31aaeea1a718b917951ee9b0ef618e251e777b47237dbaea",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": {
+        "status": "documented_source_scope_difference",
+        "latin_clause_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+        "latin_phrases": [
+          "praeter casus de quibus in can. 1378",
+          "sacramentum se administrare simulat"
+        ],
+        "english_phrases": [
+          "In addition to the cases mentioned in can. 1378",
+          "simulates the administration of a sacrament"
+        ],
+        "qualification": "The Latin defines a residual route for other cases and describes the actor pretending to administer a sacrament personally. Historical English can sound additive and does not express the reflexive construction explicitly. The wording evidence does not authorize the residual route for the same c1378 case. Revised c1379 §5 has different exceptions."
+      },
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "8a127e9c0b6991934e46a5f0569ecc61747ab35d238369786f82b5853b96fcea",
+        "retained_model_latin_clause_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+        "latin_synopsis_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 24,
+        "latin_synopsis_clause_bbox": [
+          306,
+          187,
+          556,
+          230
+        ],
+        "qualification": "Latin synopsis exact after line-end dehyphenation. Pinned AAS retypeset p239 renders sacramen / tum without hyphen; separate LEV 1983 p239 visually has the continuous word at line wrap marked with hyphen. Comparative English says In addition to while original Latin praeter explicitly defines the residual scope. This can be read as adding a distinct class of other cases; do not infer duplicate punishment of same c1378 case. The official comparative English remains exact, qualification retained.",
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
+          "replacement_from": "sacramen tum",
+          "replacement_to": "sacramentum",
+          "correction_method": "editorial_line_wrap_normalization",
+          "raw_observed_reading": "sacramen tum",
+          "normalized_reading": "sacramentum",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 239,
+              "leaf_number": 270,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+              "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                160,
+                1670,
+                1360,
+                1783
+              ]
+            },
+            "observed_corrected_reading": "sacramentum"
+          },
+          "rendered_pdf_page_zero_based": 269,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+          ],
+          "qualification": "Pinned AAS OCR-retypeset p. 239 renders sacramen at the end of one line and tum at the start of the next without a visible hyphen. The separate LEV 1983 printed edition p. 239 reads sacramen- / tum, and the official June 2022 historical Latin synopsis p. 25 independently reads sa- / cramentum. The existing normalized clause hash is preserved. Original AAS physical print remains unverified; independent review pending."
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 29,
+      "page_zero_based": 28,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        266,
+        540,
+        312
+      ],
+      "raw_text": "A person who celebrates or receives a sac-\nrament through simony is to be punished \nwith an interdict or suspension. \n",
+      "raw_text_sha256": "23f3929cdd825ab0fda20c7db2fccca2128440638cadfcff581ea19c9fb713a1",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "A person who celebrates or receives a sacrament through simony is to be punished with an interdict or suspension.",
+      "text_sha256": "1af48eb585cd22c2673c89c1c6c7bbf0cbdd7ea6bc798f15fb96f8de8cc2e6ef",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "4c2b405e56ad37eb30629fa4d387df6a941cb3dd55120016f92f62549c9842bb",
+        "retained_model_latin_clause_sha256": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
+        "latin_synopsis_sha256": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 24,
+        "latin_synopsis_clause_bbox": [
+          306,
+          247,
+          556,
+          277
+        ],
+        "qualification": "Historical synopsis Latin agrees exactly with normalized AAS c1380. Historical comparative English agrees on celebration/reception through simony and the interdict/suspension alternative. The edition evidence does not settle current applicability.",
+        "editorial_correction": null
+      }
+    },
+    {
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        186,
+        540,
+        217
+      ],
+      "raw_text": "Whoever usurps an ecclesiastical office is \nto be punished with a just penalty.\n",
+      "raw_text_sha256": "be9f2089597b268846519b64b4bf8351df7739f6e95ef30eb9f769912ba1ac57",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "Whoever usurps an ecclesiastical office is to be punished with a just penalty.",
+      "text_sha256": "f054ca7b61301657eb7272be01373474f2a2748ada9f33b581ff6fde5146d154",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "8fe6c28c4e37f984e6335eba5f09ad7fdc9ecf27db0a6d22678c8584a7716792",
+        "retained_model_latin_clause_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+        "latin_synopsis_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 22,
+        "latin_synopsis_clause_bbox": [
+          300,
+          440,
+          565,
+          472
+        ],
+        "qualification": "Read historical usurpat in LEV 1983 printed p239 and right-column DLT historical Latin p23. The AAS retypeset p239 visibly shows usurpât and its exact OCR/normalized spans remain locked. Historical English agrees as to an actual usurpation, ecclesiastical office and just-penalty obligation. This aligns only the historical witnesses and does not determine the applicable law.",
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+          "replacement_from": "usurpât",
+          "replacement_to": "usurpat",
+          "correction_method": "editorial_diacritic_normalization",
+          "raw_observed_reading": "usurpât",
+          "normalized_reading": "usurpat",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 239,
+              "leaf_number": 270,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+              "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                160,
+                1890,
+                1360,
+                1995
+              ]
+            },
+            "observed_corrected_reading": "usurpat"
+          },
+          "rendered_pdf_page_zero_based": 269,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+          ],
+          "qualification": "The pinned AAS OCR-retypeset p. 239 visibly renders usurpât. Separate LEV 1983 printed p. 239 and official Dicastery historical synopsis Latin p. 23 both read usurpat. Normalization is qualified and does not assert physical AAS print verification."
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        217,
+        540,
+        262
+      ],
+      "raw_text": "Illegitimate retention of a function after its \nprivation or cessation is equivalent to usur-\npation\n",
+      "raw_text_sha256": "71682ec6c81177651dead2c2115b8cf262b7de26eae0bbab954c031a6874a0ac",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "Illegitimate retention of a function after its privation or cessation is equivalent to usurpation",
+      "text_sha256": "21cde6b92c0898501657c37964770a7fb0fde03c9ca87e8a3fe7a9793113db77",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "29504449fb24358f8237a7add55101bb1b0ab6116fc078e40fb70a5edd48b246",
+        "retained_model_latin_clause_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+        "latin_synopsis_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 22,
+        "latin_synopsis_clause_bbox": [
+          300,
+          473,
+          565,
+          516
+        ],
+        "qualification": "The locked original OCR text and LEV p239 agree with the historical Latin Synopsis after printed line-end dehyphenation. AAS raw span extends into the p240 header; operative text is on p239. Exact English has no terminal punctuation and preserves the two earlier-loss alternatives, illegitimacy, and equivalence. Its wording alone does not determine when a loss takes effect.",
+        "editorial_correction": null
+      }
+    },
+    {
+      "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 30,
+      "page_zero_based": 29,
+      "coordinate": "PyMuPDF page clip bbox in points from top left",
+      "clause_bbox": [
+        325,
+        535,
+        540,
+        607
+      ],
+      "raw_text": "A bishop who consecrates some one a \nbishop without a pontifical mandate and \nthe person who receives the consecration \nfrom him incur a latae sententiae excom-\nmunication reserved to the Apostolic See. \n",
+      "raw_text_sha256": "4b6851939263f6c2441730dad8105be95faab3e34ea82e22f0bcd0e46cd8b4de",
+      "normalization": "book6_1983_witnesses.normalize_fragment, with exact item-enumeration removal only when structural_prefix is present",
+      "text": "A bishop who consecrates some one a bishop without a pontifical mandate and the person who receives the consecration from him incur a latae sententiae excommunication reserved to the Apostolic See.",
+      "text_sha256": "123e93e183c3f348a40b7ed892208a27faa62949e061e7e8e68e5ad8c51b8c7f",
+      "scope": "CIC 1983 historical comparison column only. Original Latin remains the source basis. Does not establish current legal applicability.",
+      "semantic_scope_review": null,
+      "translation_difference": null,
+      "source_comparison": {
+        "original_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "original_AAS_raw_fragment_sha256": "b2f61797d246c6204f1dd8fbf0612b18529d5a508d87fa1525510476604e7735",
+        "retained_model_latin_clause_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+        "latin_synopsis_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 25,
+        "latin_synopsis_clause_bbox": [
+          306,
+          311,
+          556,
+          382
+        ],
+        "qualification": "Exact DLT historical Latin matches locked AAS p240 after printed line-end dehyphenation. The DLT English column includes historical some one spelling as printed and agrees on the paired acts, actors, absent mandate, automatic excommunication, and Apostolic See reservation.",
+        "editorial_correction": null
+      }
     }
   ]
 }

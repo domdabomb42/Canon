@@ -1287,6 +1287,8 @@ def main() -> None:
                         help="Reassess saved source evidence and rebuild summaries from current inventories")
     parser.add_argument("--accept-reviewed-source-change", action="store_true",
                         help="Accept a source inventory hash change after per-identity Latin hash review")
+    parser.add_argument("--accept-reviewed-version-change", action="store_true",
+                        help="Accept a registered version inventory hash change after exact version-delta review")
     parser.add_argument("--revisit-books-4-7", action="store_true",
                         help="Reassess Books IV and VII against current main-branch Stage 4 coverage")
     parser.add_argument("--sync-stage4", action="store_true",
@@ -1317,7 +1319,8 @@ def main() -> None:
     if source_inventory_changed and not (args.refresh_summary and args.accept_reviewed_source_change):
         raise SystemExit("Source inventory changed since checkpoint; review before resuming")
     if (state.get("version_inventory_sha256") and
-            state["version_inventory_sha256"] != sha(VERSIONS)):
+            state["version_inventory_sha256"] != sha(VERSIONS) and
+            not (args.refresh_summary and args.accept_reviewed_version_change)):
         raise SystemExit("Registered version inventory changed since checkpoint; review before resuming")
     if len(state["records"]) != state["current_canon"]:
         raise SystemExit("Checkpoint count and resume canon disagree")
@@ -1401,6 +1404,7 @@ def main() -> None:
         saved = {p["stable_id"] for record in state["records"] for p in record["provisions"]}
         saved_by_id = {p["stable_id"]: p for record in state["records"]
                        for p in record["provisions"]}
+        supplemental_historical_candidates = []
         for stable, row in central.items():
             if stable in saved:
                 stage5_row = saved_by_id[stable]
@@ -1429,6 +1433,33 @@ def main() -> None:
                     stage5_row["source"]["english_sha256"] = translation.get("source_sha256")
                     stage5_row["source"]["english_text_sha256"] = translation.get("text_sha256")
                 continue
+            if row.get("version_track") == "registered_1998_intermediate_witness":
+                review_path = ROOT / "review/audit/comprehensive-semantic/integration/worker-3-batch-007-1998-version-inventory-review.json"
+                review = json.loads(review_path.read_text(encoding="utf-8"))
+                version = row.get("source_version") or {}
+                witness = row.get("source_witness") or {}
+                if (not args.accept_reviewed_version_change or
+                        stable != "CIC:1371:maini1@CIC:1371:whole:ad_tuendam_fidem_1998" or
+                        review.get("added_version_id") != version.get("id") or
+                        review.get("new_version_inventory_sha256") != sha(VERSIONS) or
+                        witness.get("clause_text_sha256") != hashlib.sha256(row["latin_text"].encode("utf-8")).hexdigest() or
+                        version.get("effective_date") is not None or
+                        version.get("law_in_force_certified") is not False):
+                    raise SystemExit(f"Historical candidate source review does not authorize Stage 5 reconciliation: {stable}")
+                supplemental_historical_candidates.append({
+                    "stable_id": stable,
+                    "version_id": version["id"],
+                    "latin_source_sha256": witness["source_sha256"],
+                    "latin_clause_sha256": witness["clause_text_sha256"],
+                    "english_source_sha256": (row.get("translation_witness") or {}).get("source_sha256"),
+                    "english_clause_sha256": (row.get("translation_witness") or {}).get("text_sha256"),
+                    "review_record": str(review_path.relative_to(ROOT)).replace("\\", "/"),
+                    "review_record_sha256": hashlib.sha256(review_path.read_bytes()).hexdigest(),
+                    "primary_credit": 0,
+                    "primary_assessment_status": "pending_assignment_manifest_review",
+                    "law_in_force_certified": False,
+                })
+                continue
             version_id = (row.get("source_version") or {}).get("id")
             parent = f"CIC:{row['canon']}:main@{version_id}"
             if (row.get("version_track") != "registered_amendment_witness" or
@@ -1438,6 +1469,8 @@ def main() -> None:
             record = state["records"][row["canon"] - 1]
             record["provisions"].append(assess_clause(row, roster[row["canon"] - 1], record["book"]))
             saved.add(stable)
+        if supplemental_historical_candidates:
+            state["supplemental_historical_candidates"] = supplemental_historical_candidates
         theorem_declarations = [d for d in load(ROOT / "results/proof_dependencies.json")["declarations"]
                                 if d["kind"] in ("theorem", "lemma")]
         theorem_by_name = {d["name"]: d for d in theorem_declarations}
@@ -1521,10 +1554,13 @@ def main() -> None:
                 for issue in provision["unresolved_applicability"]})
             record["mechanically_assessed"] = all(p["mechanically_assessed"]
                 for p in record["provisions"])
-        if seen != set(central):
-            raise SystemExit(f"Stage 4 identities absent from Stage 5: {sorted(set(central) - seen)[:10]}")
+        supplemental_ids = {item["stable_id"] for item in supplemental_historical_candidates}
+        if seen != set(central) - supplemental_ids:
+            raise SystemExit(f"Stage 4 identities absent from Stage 5: {sorted(set(central) - seen - supplemental_ids)[:10]}")
         state["stage4_coverage_sync"] = {
-            "identities": len(seen), "status_source": "central_stage4_inventory",
+            "identities": len(seen),
+            "supplemental_historical_candidates_without_primary_credit": len(supplemental_ids),
+            "status_source": "central_stage4_inventory",
             "deduplicated_stage5_aliases": [alias],
             "legal_applicability_certified": False}
         prior_corrections = [r for r in state.get("book6_historical_OCR_corrections", [])

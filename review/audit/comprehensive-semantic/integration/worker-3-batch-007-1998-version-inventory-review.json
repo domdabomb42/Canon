@@ -1,0 +1,24 @@
+{
+  "worker": 3,
+  "batch": 7,
+  "primary_credit_delta": 0,
+  "review_status": "exact_version_inventory_delta_independently_reconciled",
+  "old_version_inventory_sha256": "0f483f4b231a004dc0279760f7a6c84b73e7a1d079a1a0ab2f6597be0a13116a",
+  "new_version_inventory_sha256": "631c0fd91e7421cc8701f064fdd2e7cc636de9780dbd657059b361be38b7b86f",
+  "old_version_count": 148,
+  "new_version_count": 149,
+  "added_version_id": "CIC:1371:whole:ad_tuendam_fidem_1998",
+  "changed_existing_version_id": "CIC:1371:whole:pascite_gregem_dei_2021",
+  "only_existing_change": "2021 successor supersedes newly registered 1998 historical version; all other fields byte-equivalent as JSON",
+  "authoritative_source_sha256": {
+    "aas_90_1998.pdf": "c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415",
+    "ad_tuendam_fidem_1998_la.html": "ce72ecd891023cabef1c1c0868affb0c419dd72d4e740998de69e8dd6b31f4a0",
+    "ad_tuendam_fidem_1998.html": "33f75eb4f52fe484e257fae836bad483b031ac54965b5db8b01b420b2c2cee29"
+  },
+  "candidate_effective_date": null,
+  "candidate_law_in_force_certified": false,
+  "candidate_primary_receipt_created": false,
+  "frozen_primary_denominator_changed": false,
+  "source_fixture": "tests/test_stage4_book6_inventory.py::Book6InventoryRegressionTests::test_original_c1371_n1_source_and_intermediate_witness_proposal_are_distinct",
+  "limits": "Source and version inventory reconciliation only. The legal effective-date classification and candidate semantic primary review remain pending; no law-in-force assertion."
+}

@@ -26,6 +26,7 @@ from book6_1983_witnesses import (  # noqa: E402
     build as build_1983_witnesses, normalize_fragment,
     EDITORIALLY_NORMALIZED_HASHES,
 )
+from book6_translation_witness import verify_historical_translation  # noqa: E402
 
 MODULE = ROOT / "CanonLaw/Stage4/PenalLaw.lean"
 HISTORICAL_TRANSLATIONS = ROOT / "data/historical_translation_witnesses.json"
@@ -39,18 +40,7 @@ def historical_translation_for(clause: dict) -> dict | None:
                   if item["stable_id"] == stable_id), None)
     if entry is None:
         return None
-    source_path = ROOT / entry["source_path"]
-    raw_source = source_path.read_bytes()
-    if digest(raw_source) != entry["source_sha256"]:
-        raise ValueError(f"Historical English PDF hash mismatch for {stable_id}")
-    with pymupdf.open(stream=raw_source, filetype="pdf") as pdf:
-        page = pdf[entry["page_zero_based"]]
-        raw_text = page.get_text(clip=pymupdf.Rect(entry["clause_bbox"]), sort=False)
-    if raw_text != entry["raw_text"] or digest(raw_text) != entry["raw_text_sha256"]:
-        raise ValueError(f"Historical English exact clause extraction mismatch for {stable_id}")
-    normalized = normalize_fragment(raw_text)
-    if normalized != entry["text"] or digest(normalized) != entry["text_sha256"]:
-        raise ValueError(f"Historical English normalized clause mismatch for {stable_id}")
+    normalized = verify_historical_translation(ROOT, entry)
     return {
         "text": normalized,
         "witness": {

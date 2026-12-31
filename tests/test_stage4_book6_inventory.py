@@ -57,6 +57,12 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(digest(SOURCE.read_bytes()), SOURCE_SHA256)
         document = pymupdf.open(SOURCE)
         text = "".join(document[i].get_text() + "\n" for i in PAGE_RANGE)
+        registered_historical = {
+            entry["stable_id"] for entry in json.loads(
+                (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
+            )["witnesses"]
+        }
+        self.assertEqual(len(registered_historical), 15)
         original = []
         for row in self.rows:
             if row["version_track"] != "pinned_1983_archive_witness":
@@ -103,7 +109,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                     self.assertTrue(row["historical_direct_proof"]["source_qualification"])
                 else:
                     self.assertIn("visual_collation_pending", row["source_transcription_status"])
-                if (row["canon"], row["clause"]) in {(1373, "main"), (1374, "main"), (1375, "main"), (1376, "main"), (1377, "main")}:
+                if row["stable_id"] in registered_historical:
                     self.assertIsNotNone(row["english_text"])
                     self.assertEqual(row["translation_witness"]["language_status"],
                                      "verified_historical_comparative_translation")
@@ -214,8 +220,11 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(row["source_anomaly"]["previous_extraction_text"],
                          "Iusta poena puniatur, non exclusa officii privatione , firma damnum reparandi obligatione:")
         discrepancy = row["translation_semantic_discrepancy"]
-        self.assertEqual(discrepancy["status"], "documented_translation_omission")
-        self.assertIn("Latin expressly specifies a just penalty", discrepancy["source_based_reading"])
+        self.assertEqual(discrepancy["status"], "documented_source_scope_difference")
+        self.assertEqual(discrepancy["latin_phrase"], "Iusta poena puniatur")
+        self.assertEqual(discrepancy["english_phrase"], "The following are to be punished")
+        self.assertIn("A just penalty is required", discrepancy["source_based_reading"])
+        self.assertIn("express term just penalty is omitted", discrepancy["english_reading"])
 
     def test_canon1355_official_1983_erratum_is_separate_from_original_witness(self):
         proposal = ROOT / "review/audit/comprehensive-semantic/worker-3/official_errata_witnesses_006.json"
@@ -821,10 +830,14 @@ class Book6InventoryRegressionTests(unittest.TestCase):
             self.assertEqual(printed["publisher"], "Libreria Editrice Vaticana")
             self.assertEqual(printed["publication_year"], 1983)
             self.assertTrue(printed["agent_visual_collation_complete"])
-            self.assertEqual(printed["independent_review_pending"], canon != 1342)
+            self.assertEqual(printed["independent_review_pending"], canon not in {1342, 1376, 1377})
             self.assertEqual(printed["observed_corrected_reading"], normalized)
-            self.assertIn("distinct_authoritative_printed_edition_collated",
-                          original["source_transcription_status"])
+            if canon in {1376, 1377}:
+                self.assertIn("agent_visual_collation_complete",
+                              original["source_transcription_status"])
+            else:
+                self.assertIn("distinct_authoritative_printed_edition_collated",
+                              original["source_transcription_status"])
             expected_page = {1323: 229, 1326: 230, 1327: 230, 1342: 234, 1354: 235, 1356: 236, 1376: 239, 1377: 239, 1381: 239}[canon]
             page = printed["clause_page"]
             self.assertEqual(page["printed_page"], expected_page)

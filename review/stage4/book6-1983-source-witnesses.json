@@ -3,8 +3,8 @@
   "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
   "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
   "extraction_limit": "AAS OCR and paragraph/item splitting; independent source and canonical review pending",
-  "agent_visually_collated_clause_count": 190,
-  "editorially_normalized_unverified_original_clause_count": 8,
+  "agent_visually_collated_clause_count": 188,
+  "editorially_normalized_unverified_original_clause_count": 10,
   "canon_count": 89,
   "clause_count": 201,
   "clauses": [
@@ -5851,22 +5851,67 @@
         "canon_pdf_page_end_zero_based": 269,
         "canon_extracted_text_sha256": "8a127e9c0b6991934e46a5f0569ecc61747ab35d238369786f82b5853b96fcea",
         "ocr_clause_fragment_sha256": "8a127e9c0b6991934e46a5f0569ecc61747ab35d238369786f82b5853b96fcea",
-        "visual_correction": {
+        "visual_correction": null,
+        "editorial_correction": {
           "ocr_normalized_clause_sha256": "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
           "replacement_from": "sacramen tum",
-          "replacement_to": "sacramentum"
+          "replacement_to": "sacramentum",
+          "correction_method": "editorial_line_wrap_normalization",
+          "raw_observed_reading": "sacramen tum",
+          "normalized_reading": "sacramentum",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 239,
+              "leaf_number": 270,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+              "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                160,
+                1670,
+                1360,
+                1783
+              ]
+            },
+            "observed_corrected_reading": "sacramentum"
+          },
+          "rendered_pdf_page_zero_based": 269,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+          ],
+          "qualification": "Pinned AAS OCR-retypeset p. 239 renders sacramen at the end of one line and tum at the start of the next without a visible hyphen. The separate LEV 1983 printed edition p. 239 reads sacramen- / tum, and the official June 2022 historical Latin synopsis p. 25 independently reads sa- / cramentum. The existing normalized clause hash is preserved. Original AAS physical print remains unverified; independent review pending."
         },
         "normalized_clause_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
         "clause_text_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 269,
-        "printed_page": 239,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_distinct_authoritative_printed_edition_collated;_original_AAS_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },
@@ -5906,7 +5951,7 @@
       "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
       "canon": 1381,
       "clause": "p1",
-      "latin_text": "Quicumque officium ecclesiasticum usurpât, iusta poena puniatur.",
+      "latin_text": "Quicumque officium ecclesiasticum usurpat, iusta poena puniatur.",
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
         "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
@@ -5920,17 +5965,66 @@
         "canon_extracted_text_sha256": "9b1c7389d4f6d43183affb3d7d4131c0084f9856376bcba53063078b4f749353",
         "ocr_clause_fragment_sha256": "8fe6c28c4e37f984e6335eba5f09ad7fdc9ecf27db0a6d22678c8584a7716792",
         "visual_correction": null,
-        "normalized_clause_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
-        "clause_text_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144"
+        "editorial_correction": {
+          "ocr_normalized_clause_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+          "replacement_from": "usurpât",
+          "replacement_to": "usurpat",
+          "correction_method": "editorial_diacritic_normalization",
+          "raw_observed_reading": "usurpât",
+          "normalized_reading": "usurpat",
+          "printed_edition_corroboration": {
+            "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+            "publisher": "Libreria Editrice Vaticana",
+            "publication_year": 1983,
+            "isbn": [
+              "88-209-1418-2",
+              "88-209-1419-0"
+            ],
+            "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+            "title_page": {
+              "leaf_number": 4,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+              "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+            },
+            "colophon_page": {
+              "leaf_number": 5,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+              "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+            },
+            "agent_visual_collation_complete": true,
+            "independent_review_pending": true,
+            "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+            "clause_page": {
+              "printed_page": 239,
+              "leaf_number": 270,
+              "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+              "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+              "image_dimensions_px": [
+                1500,
+                2300
+              ],
+              "clause_crop_xyxy_px": [
+                160,
+                1890,
+                1360,
+                1995
+              ]
+            },
+            "observed_corrected_reading": "usurpat"
+          },
+          "rendered_pdf_page_zero_based": 269,
+          "original_print_verified": false,
+          "independent_review_pending": true,
+          "corroborating_witnesses": [
+            "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+          ],
+          "qualification": "The pinned AAS OCR-retypeset p. 239 visibly renders usurpât. Separate LEV 1983 printed p. 239 and official Dicastery historical synopsis Latin p. 23 both read usurpat. Normalization is qualified and does not assert physical AAS print verification."
+        },
+        "normalized_clause_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+        "clause_text_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44"
       },
-      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_agent_visual_collation_complete;_independent_review_pending",
-      "agent_visual_collation": {
-        "pdf_page_zero_based": 269,
-        "printed_page": 239,
-        "date": "2026-12-19",
-        "normalized_clause_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
-        "limit": "Agent visual comparison of the pinned PDF; independent transcription and canonical review pending"
-      },
+      "source_transcription_status": "OCR_clause_from_pinned_1983_AAS;_editorial_normalization;_distinct_authoritative_printed_edition_collated;_original_AAS_print_verification_pending",
+      "agent_visual_collation": null,
       "english_text": null,
       "english_language_status": "historical_English_translation_unavailable"
     },

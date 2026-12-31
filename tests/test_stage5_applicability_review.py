@@ -154,8 +154,23 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                          "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553")
         self.assertEqual(revised_c1376p2["source"]["source_repair_review"]["status"],
                          "central_exact_source_recovery_reviewed")
+        historical_ids = {
+            entry["stable_id"] for entry in json.loads(
+                (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
+            )["witnesses"]
+        }
+        self.assertEqual(len(historical_ids), 15)
+        self.assertTrue(all(p["english_language_status"] == "verified_historical_comparative_translation"
+                            and p["source"]["english_url"] for p in original
+                            if p["stable_id"] in historical_ids))
         self.assertTrue(all(p["source"]["english_url"] is None
-                            for p in original if p not in (c1373, c1374, c1375, c1376, c1377)))
+                            for p in original if p["stable_id"] not in historical_ids))
+        self.assertEqual(self.state["stage4_coverage_sync"]["supplemental_historical_candidates_without_primary_credit"], 1)
+        supplement = self.state["supplemental_historical_candidates"][0]
+        self.assertEqual(supplement["stable_id"],
+                         "CIC:1371:maini1@CIC:1371:whole:ad_tuendam_fidem_1998")
+        self.assertEqual(supplement["primary_credit"], 0)
+        self.assertFalse(supplement["law_in_force_certified"])
         self.assertEqual({r["stable_id"] for r in self.state["book6_historical_OCR_corrections"]}, {
             "CIC:1358:p2@1983-aas-85cd71a9fcf1",
             "CIC:1372:main@1983-aas-85cd71a9fcf1",
@@ -169,6 +184,7 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
             "CIC:1376:main@1983-aas-85cd71a9fcf1",
             "CIC:1377:main@1983-aas-85cd71a9fcf1",
             "CIC:1379:main@1983-aas-85cd71a9fcf1",
+            "CIC:1381:p1@1983-aas-85cd71a9fcf1",
         })
         for canon, clause, version in (
             (295, "p1", "CIC:295:p1:prelatures_2023"),

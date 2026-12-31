@@ -1121,8 +1121,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 2775,
@@ -1156,6 +1156,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -1167,6 +1168,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -1408,8 +1410,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 3349,
@@ -1446,6 +1448,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "jurisdiction_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
@@ -1458,6 +1461,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "jurisdiction_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -2198,8 +2202,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 5227,
@@ -2232,6 +2236,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -2243,6 +2248,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -15257,8 +15263,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 37876,
@@ -15299,6 +15305,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
@@ -15311,6 +15318,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -15772,8 +15780,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 39616,
@@ -15811,6 +15819,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -15822,6 +15831,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -18569,8 +18579,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 46911,
@@ -18609,6 +18619,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "authority_requires_case_review",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
@@ -18621,6 +18632,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "authority_requires_case_review",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
@@ -19731,8 +19743,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 49590,
@@ -19774,6 +19786,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
@@ -19860,6 +19873,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -20171,8 +20185,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 50552,
@@ -20211,6 +20225,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review",
@@ -20223,6 +20238,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -20278,8 +20294,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 50764,
@@ -20321,6 +20337,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "authority_requires_case_review",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
@@ -20334,6 +20351,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "authority_requires_case_review",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
@@ -20389,8 +20407,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "editorial_source_correction": {
             "correction_id": "WEB-163-MAIN",
             "raw_web_provenance": {
@@ -20480,6 +20498,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "source_transcription_review_pending",
@@ -20493,6 +20512,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "source_transcription_review_pending",
@@ -21227,8 +21247,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 53341,
@@ -21266,6 +21286,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -21535,6 +21556,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -21639,8 +21661,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "editorial_source_correction": {
             "correction_id": "WEB-172-P1I1",
             "raw_web_provenance": {
@@ -21729,6 +21751,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "source_transcription_review_pending",
@@ -21848,6 +21871,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "source_transcription_review_pending",
@@ -22728,8 +22752,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 56019,
@@ -22767,6 +22791,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "temporal_requires_case_review",
@@ -22779,6 +22804,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "temporal_requires_case_review",
@@ -23659,8 +23685,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 58183,
@@ -23702,6 +23728,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "exception_or_dispensation_requires_case_review",
             "legislative_history_and_effective_scope_unverified",
@@ -23827,6 +23854,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "authority_requires_case_review",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
@@ -24452,8 +24480,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 59891,
@@ -24489,6 +24517,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -24500,6 +24529,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -26419,8 +26449,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 63830,
@@ -26454,6 +26484,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -26465,6 +26496,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -30758,8 +30790,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 10399,
@@ -30792,6 +30824,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "translation_semantic_discrepancy_requires_review"
@@ -30803,6 +30836,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "translation_semantic_discrepancy_requires_review"
@@ -31096,8 +31130,8 @@
             "law_in_force_certified": false,
             "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
           },
-          "alternate_english_span_verified": true,
-          "alternate_english_witness_status": "alternate_english_exact_pinned_pdf_slice_verified",
+          "alternate_english_span_verified": false,
+          "alternate_english_witness_status": "alternate_english_pdf_unavailable",
           "editorial_source_correction": {
             "correction_id": "WEB-234-P1",
             "raw_web_provenance": {
@@ -31148,6 +31182,7 @@
           "independent_legal_review": false,
           "fully_integrated": false,
           "unresolved_applicability": [
+            "alternate_english_witness_verification_pending",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "source_transcription_review_pending",
@@ -31246,6 +31281,7 @@
       "fully_integrated": false,
       "partial_provisions": 0,
       "unresolved_applicability": [
+        "alternate_english_witness_verification_pending",
         "english_witness_status_requires_review",
         "exception_or_dispensation_requires_case_review",
         "legislative_history_and_effective_scope_unverified",
@@ -207847,7 +207883,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1359_1983_general_remission_excludes_bad_faith_omission"
+            "CanonLaw.Stage4.PenalLaw.canon1359_1983_general_remission_excludes_bad_faith_omission",
+            "CanonLaw.Stage4.PenalLaw.canon1359_explicit_remission_does_not_remit_unlisted_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -208091,10 +208128,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1361p1_remission_to_absent_recipient_requires_conditional_grant"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -209951,6 +209986,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1365_retraction_after_admonition_blocks_this_censure_route",
             "CanonLaw.Stage4.PenalLaw.canon1365_2021_unretracted_admonished_doctrine_creates_penalty_duty"
           ],
           "stage4_formalization_status": "complete",
@@ -210100,6 +210136,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1366_appeal_to_council_or_college_triggers_censure",
             "CanonLaw.Stage4.PenalLaw.canon1366_2021_appeal_against_pontifical_act_creates_censure_duty"
           ],
           "stage4_formalization_status": "complete",
@@ -210194,20 +210231,13 @@
           },
           "source_witness_status": "exact_clause_span_recovered_from_registered_witness",
           "translation_span": {
-            "coordinate": "normalized_registered_block_text_slices",
-            "slices": [
-              {
-                "paragraph_index": 13,
-                "start": 1816,
-                "end": 2004,
-                "text_sha256": "efe83a7ffcdf3716f6242a72ca40aa50f9062483d98805a97a6a496cc2255fbd",
-                "registered_slice_sha256": "a6ddfd5ed9eff384f6a432e7a027fdef16f01d4cdccf33960ff4e2307073e8e8"
-              }
-            ],
+            "coordinate": "normalized_pymupdf_page_text",
+            "start": 1683,
+            "end": 1870,
             "source_id": "pascite_2021_en",
             "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
             "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
-            "text_sha256": "efe83a7ffcdf3716f6242a72ca40aa50f9062483d98805a97a6a496cc2255fbd",
+            "text_sha256": "4d00c1a39b663bcefdc7ec21bca79ee08acd608c2c93dd2809e9d070169c345a",
             "language_status": "language_unverified"
           },
           "source_span": {
@@ -210246,6 +210276,7 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1367_parent_or_guardian_transfer_for_noncatholic_upbringing_creates_penalty_directive",
+            "CanonLaw.Stage4.PenalLaw.canon1367_no_parental_or_guardian_role_no_trigger",
             "CanonLaw.Stage4.PenalLaw.canon1367_nonresponsible_actor_has_no_penalty_directive"
           ],
           "stage4_formalization_status": "complete",
@@ -210392,8 +210423,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1368_public_expression_with_listed_offense_creates_just_penalty_directive",
-            "CanonLaw.Stage4.PenalLaw.canon1368_private_expression_has_no_public_offense_penalty_directive"
+            "CanonLaw.Stage4.PenalLaw.canon1368_public_expression_with_listed_offense_creates_just_penalty_directive"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -210539,6 +210569,7 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1369_profanation_of_sacred_movable_or_immovable_object_creates_just_penalty_directive",
+            "CanonLaw.Stage4.PenalLaw.canon1369_nonprofane_conduct_does_not_meet_trigger",
             "CanonLaw.Stage4.PenalLaw.canon1369_nonprofane_conduct_has_no_profanation_penalty_directive"
           ],
           "stage4_formalization_status": "complete",
@@ -210683,10 +210714,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1370p1_force_against_pontiff_with_cross_canon_review_yields_reserved_excommunication"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -210941,7 +210970,6 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1370p2_1983_bishop_violence_always_triggers_interdict",
             "CanonLaw.Stage4.PenalLaw.canon1370p2_1983_bishop_violence_triggers_interdict_and_cleric_suspension"
           ],
           "stage4_formalization_status": "complete",
@@ -211094,11 +211122,8 @@
           },
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1371p1_disobedience_trigger_requires_warning_and_continuance",
-            "CanonLaw.Stage4.PenalLaw.canon1371p1_revised_warned_disobedience_generates_just_penalty_duty"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211178,10 +211203,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1371p2_revised_penal_obligation_violation_generates_just_penalty_duty"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211259,10 +211282,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1371p3_revised_perjury_generates_just_penalty_duty"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211340,10 +211361,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1371p4_revised_pontifical_secret_violation_generates_just_penalty_duty"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211421,10 +211440,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1371p5_revised_nonexecution_generates_just_penalty_duty"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -211436,7 +211453,23 @@
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "documented_source_scope_difference",
+            "latin_text_sha256": "3cda84875671312bd60110d316e2280009049a4734071b993ea05c4f899348b8",
+            "english_text_sha256": "89f7294240b593d64abe25b4e23977f059b9df1b87b8159f079fe46e572ccb77",
+            "latin_phrase": "sententiam exsecutivam vel decretum poenale exsecutivum",
+            "english_phrase": "an executive sentence",
+            "latin_pdf_pages_zero_based": [
+              10
+            ],
+            "english_pdf_pages_zero_based": [
+              14
+            ],
+            "source_based_reading": "Duty to execute an executable sentence or executable penal decree.",
+            "english_reading": "Duty to execute an executive sentence; the separate executable penal-decree route is omitted.",
+            "qualification": "The model retains the two Latin source alternatives. The official English witness remains exact; independent qualified translation review is pending. Executability is a supplied case fact and is not equated to a finality label."
+          }
         },
         {
           "provision": "p6",
@@ -211452,20 +211485,13 @@
           },
           "source_witness_status": "exact_clause_span_recovered_from_registered_witness",
           "translation_span": {
-            "coordinate": "normalized_registered_block_text_slices",
-            "slices": [
-              {
-                "paragraph_index": 14,
-                "start": 1635,
-                "end": 1866,
-                "text_sha256": "1440e1f2d2dc31496fd3c38428a49465c77aea40f58ed9d2accb91ebba8be652",
-                "registered_slice_sha256": "6bfea2c3b41525c73d6b71d309bf4891eb35f4a81ab1c6a7c68abc9e79156831"
-              }
-            ],
+            "coordinate": "normalized_pymupdf_page_text",
+            "start": 1563,
+            "end": 1793,
             "source_id": "pascite_2021_en",
             "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
             "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
-            "text_sha256": "1440e1f2d2dc31496fd3c38428a49465c77aea40f58ed9d2accb91ebba8be652",
+            "text_sha256": "f3939abce611f7be4ed73e799b9f701acf20696b1cec807ee9236a3e4c3f1833",
             "language_status": "language_unverified"
           },
           "source_span": {
@@ -211503,8 +211529,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1371p6_no_canonical_reporting_duty_no_reporting_offense",
-            "CanonLaw.Stage4.PenalLaw.canon1371p6_revised_failure_to_report_generates_just_penalty_duty"
+            "CanonLaw.Stage4.PenalLaw.canon1371p6_no_canonical_reporting_duty_no_reporting_offense"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -211765,6 +211790,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1372_offense_uses_canon1336_expiatory_penalty_range",
             "CanonLaw.Stage4.PenalLaw.canon1372_main_revised_trigger_is_either_interference_route"
           ],
           "stage4_formalization_status": "complete",
@@ -211927,6 +211953,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1372p1i2_no_interference_or_intimidation_no_election_offense",
             "CanonLaw.Stage4.PenalLaw.canon1372p1i2_revised_trigger_is_election_impediment_or_intimidation"
           ],
           "stage4_formalization_status": "complete",
@@ -212072,7 +212099,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1373_revised_trigger_requires_public_target_act_and_inciting_effect"
+            "CanonLaw.Stage4.PenalLaw.canon1373_nonpublic_conduct_does_not_meet_public_incitement_trigger"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212221,7 +212248,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1374_revised_trigger_requires_plot_and_joining_or_promotion"
+            "CanonLaw.Stage4.PenalLaw.canon1374_no_association_plot_no_membership_or_promotion_offense"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212235,7 +212262,23 @@
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "documented_source_scope_difference",
+            "latin_text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+            "english_text_sha256": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55",
+            "latin_phrase": "promovet vel moderatur",
+            "english_phrase": "promotes or takes office",
+            "latin_pdf_pages_zero_based": [
+              11
+            ],
+            "english_pdf_pages_zero_based": [
+              15
+            ],
+            "source_based_reading": "Actually promotes or directs/manages the plotting association.",
+            "english_reading": "Promotes or takes office in such an association; office could be read more broadly than actual managerial or directing role.",
+            "qualification": "The historical comparative English renders promotes or directs; the Dicastery Guide section 108 describes managerial or promotional positions. The model uses supplied actual promotion or direction rather than inferring direction from any title alone. A qualified actual managerial role can meet direction. Official revised English remains unchanged; independent translation review remains pending."
+          }
         },
         {
           "provision": "main",
@@ -212275,7 +212318,8 @@
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
             "CanonLaw.Stage4.PenalLaw.canon1374_1983_member_just_penalty_route",
-            "CanonLaw.Stage4.PenalLaw.canon1374_1983_promoter_interdict_route"
+            "CanonLaw.Stage4.PenalLaw.canon1374_1983_promoter_interdict_route",
+            "CanonLaw.Stage4.PenalLaw.canon1374_1983_member_and_promoter_have_distinct_penalty_routes"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -212456,6 +212500,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1375p2_no_illegal_retention_after_deprivation_no_equivalent_usurpation",
             "CanonLaw.Stage4.PenalLaw.canon1375p2_revised_trigger_is_illegal_retention_after_deprivation_or_cessation"
           ],
           "stage4_formalization_status": "complete",
@@ -212509,10 +212554,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1375_1983_each_listed_liberty_interference_requires_just_penalty"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -212774,6 +212817,7 @@
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1376p1i2_no_missing_legal_requirement_no_unauthorized_administration_trigger",
             "CanonLaw.Stage4.PenalLaw.canon1376p1i2_revised_administration_trigger_requires_act_and_missing_validity_or_liceity_requirement"
           ],
           "stage4_formalization_status": "complete",
@@ -212827,19 +212871,20 @@
             "language_status": "language_unverified"
           },
           "translation_semantic_discrepancy": {
-            "status": "documented_translation_omission",
+            "status": "documented_source_scope_difference",
             "latin_text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
             "english_text_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
-            "latin_phrase": "Iusta poena",
+            "latin_phrase": "Iusta poena puniatur",
             "english_phrase": "The following are to be punished",
             "latin_pdf_pages_zero_based": [
               11
             ],
             "english_pdf_pages_zero_based": [
-              13
+              15
             ],
-            "source_based_reading": "The Latin expressly specifies a just penalty; the registered English rendering omits that qualifier.",
-            "qualification": "The English source is retained verbatim as a separate witness. The Latin controls the source-based model; no replacement translation is invented and no penalty class is selected by this note."
+            "source_based_reading": "A just penalty is required, not excluding deprivation of office, without prejudice to repair obligation.",
+            "english_reading": "Punishment is required, not excluding deprivation of office; the express term just penalty is omitted.",
+            "qualification": "The model preserves iusta poena and the express office-deprivation possibility from Latin. Exact official English text is retained; independent translation review pending. The original registered extraction of Latin privatione , is separately preserved under the same-byte spacing recovery. Guide section 111 expiatory-only guidance and c1349 selection scope remain a separate qualified interpretation question."
           },
           "registered_alternate_extraction": {
             "classification": "pypdf_text_extractor_inserted_internal_space",
@@ -213033,6 +213078,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1376p2i1_grave_culpability_is_required_for_the_grave_fault_route",
             "CanonLaw.Stage4.PenalLaw.canon1376p2i1_revised_grave_fault_requires_unauthorized_act_and_grave_culpability"
           ],
           "stage4_formalization_status": "complete",
@@ -213321,6 +213367,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
+            "CanonLaw.Stage4.PenalLaw.canon1377p1_no_illicit_intent_no_bribery_offer_trigger",
             "CanonLaw.Stage4.PenalLaw.canon1377p1_revised_trigger_requires_office_intent_and_offer_or_acceptance"
           ],
           "stage4_formalization_status": "complete",
@@ -213335,7 +213382,23 @@
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "documented_source_scope_difference",
+            "latin_text_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927",
+            "english_text_sha256": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e",
+            "latin_phrase": "iusta poena puniatur ad normam can. 1336",
+            "english_phrase": "is to be punished according to the provision of can. 1336",
+            "latin_pdf_pages_zero_based": [
+              11
+            ],
+            "english_pdf_pages_zero_based": [
+              15
+            ],
+            "source_based_reading": "The active giver/promisor is to be punished with a just penalty according to c.1336 §§2–4.",
+            "english_reading": "The active giver/promisor is to be punished according to c.1336 §§2–4; the explicit just penalty term is omitted.",
+            "qualification": "Both official texts retain the same restricted c.1336 range. The source-relative model retains reviewed just/applicable penalty selection. Exact English remains unchanged, independent qualified translation review pending. Registered Latin spacing before the hyphen is separately retained as the previous extraction."
+          }
         },
         {
           "provision": "p2",
@@ -213351,20 +213414,13 @@
           },
           "source_witness_status": "exact_clause_span_recovered_from_registered_witness",
           "translation_span": {
-            "coordinate": "normalized_registered_block_text_slices",
-            "slices": [
-              {
-                "paragraph_index": 15,
-                "start": 1954,
-                "end": 2303,
-                "text_sha256": "c2e0248ceff1c66a76b75291173ef388af4fd71c00fa34200b3851d2c771e969",
-                "registered_slice_sha256": "ccea33611f4e45e2b3ae4c9a1fb660a470a58970539345efe36cd46cf151072a"
-              }
-            ],
+            "coordinate": "normalized_pymupdf_page_text",
+            "start": 1954,
+            "end": 2302,
             "source_id": "pascite_2021_en",
             "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
             "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
-            "text_sha256": "c2e0248ceff1c66a76b75291173ef388af4fd71c00fa34200b3851d2c771e969",
+            "text_sha256": "b7868b0f0c42e8f5a9b26ccf7214c31ac2162eba42ec4e8eef86718872d0432e",
             "language_status": "language_unverified"
           },
           "source_span": {
@@ -213635,7 +213691,23 @@
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
             "precedence_or_conflict_requires_case_review"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "documented_source_scope_difference",
+            "latin_text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+            "english_text_sha256": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5",
+            "latin_phrase": "non exclusa eorundem privatione",
+            "english_phrase": "not excluding by deprivation of the power or office",
+            "latin_pdf_pages_zero_based": [
+              11
+            ],
+            "english_pdf_pages_zero_based": [
+              15
+            ],
+            "source_based_reading": "Deprivation of the abused power, office, or function is not excluded; eorundem refers to the same listed alternatives.",
+            "english_reading": "The offense clause lists power, office, or function, but the explicit deprivation clauses list only power or office.",
+            "qualification": "The model preserves the Latin antecedent and all three potential same-capacity deprivation targets, conditional on reviewed lawful sanction selection. The English official text is retained exactly. Whether an English use of office also encompasses a particular function requires independent qualified translation review."
+          }
         },
         {
           "provision": "p2",
@@ -213702,7 +213774,8 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1378p2_revised_negligent_route_requires_culpability_illicitness_and_harm_or_scandal"
+            "CanonLaw.Stage4.PenalLaw.canon1378p2_revised_negligent_route_requires_culpability_illicitness_and_harm_or_scandal",
+            "CanonLaw.Stage4.PenalLaw.canon1378p2_no_damage_or_scandal_no_negligent_abuse_route"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -213716,7 +213789,23 @@
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "documented_source_scope_difference",
+            "latin_text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+            "english_text_sha256": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712",
+            "latin_phrase": "iusta poena puniatur ad normam can. 1336",
+            "english_phrase": "is to be punished according to the provision of can. 1336",
+            "latin_pdf_pages_zero_based": [
+              11
+            ],
+            "english_pdf_pages_zero_based": [
+              16
+            ],
+            "source_based_reading": "A just penalty according to c.1336 §§2–4 is required.",
+            "english_reading": "Punishment according to c.1336 §§2–4 is required; the express just penalty phrase is omitted.",
+            "qualification": "Both official witnesses retain the same c.1336 range, and the Guide §115 describes the most just listed expiatory penalty. The model preserves the qualified reviewed just-penalty condition; the exact English translation remains unchanged and independent review pending."
+          }
         },
         {
           "provision": "p1",
@@ -213725,13 +213814,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 26921,
@@ -213744,7 +213839,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
@@ -213772,13 +213867,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "986c01cf84f085b8d2327194773642295e7931b9c31347483cacb5253569f99d",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "821bc136d36cd75a150d251553a669f18263b6d1b36f40ff9ec0edde1e108efc",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "821bc136d36cd75a150d251553a669f18263b6d1b36f40ff9ec0edde1e108efc",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27053,
@@ -213791,7 +213892,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
@@ -213820,13 +213921,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "12117b2736cf9eb722f90069a252e36ba01b1ead22d2dc06fc9b23e11837c331",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "861f9810ae819744262918cb15bb929c0321cfa60e2f505287e2f468d3fc6325",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "861f9810ae819744262918cb15bb929c0321cfa60e2f505287e2f468d3fc6325",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27145,
@@ -213839,14 +213946,12 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1378p2i1_1983_nonpriest_eucharistic_attempt_triggers_p2_penalty"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -213867,13 +213972,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "5347f08ec0a4814088feebfca5dc2d7fff62bc259a81ce40a227a4eac0015c8d",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27246,
@@ -213886,7 +213997,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {
             "precedence_or_conflict": [
               "praeter"
@@ -213894,10 +214005,8 @@
           },
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1378p2i2_1983_invalid_absolution_or_confession_attempt_triggers_p2_penalty"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -213919,13 +214028,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "a4e24da8375eebf03011c358e8ae28f16f6f84588339828029c3607971955552",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "ec1699860be546fbd08313162958473971d832bd565f64522f743e7f96c1f50c",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "ec1699860be546fbd08313162958473971d832bd565f64522f743e7f96c1f50c",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27402,
@@ -213938,7 +214053,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
@@ -214042,10 +214157,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1379p1_revised_trigger_is_eucharistic_or_absolution_confession_attempt"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214123,10 +214236,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1379p1i1_revised_eucharistic_route_requires_not_promoted_and_attempt"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214154,20 +214265,13 @@
           },
           "source_witness_status": "exact_clause_span_recovered_from_registered_witness",
           "translation_span": {
-            "coordinate": "normalized_registered_block_text_slices",
-            "slices": [
-              {
-                "paragraph_index": 16,
-                "start": 570,
-                "end": 734,
-                "text_sha256": "8a76c82fb009bd0ed96a2d6060834450c71ed990425c940624bb02b8c86d7988",
-                "registered_slice_sha256": "daf1f43f2ac280e06ba054e753f3a837e29d6bcacfc7eac17a67b8408031a0ce"
-              }
-            ],
+            "coordinate": "normalized_pymupdf_page_text",
+            "start": 528,
+            "end": 691,
             "source_id": "pascite_2021_en",
             "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
             "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
-            "text_sha256": "8a76c82fb009bd0ed96a2d6060834450c71ed990425c940624bb02b8c86d7988",
+            "text_sha256": "0bc2c0373115f4e42d7022ef684204789c0dfa2bb12f076c44b5a6784a8af6dc",
             "language_status": "language_unverified"
           },
           "source_span": {
@@ -214208,10 +214312,8 @@
           },
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1379p1i2_revised_absolution_route_requires_incapacity_and_attempt_or_hearing"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214290,10 +214392,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1379p2_revised_additional_penalty_route_requires_attempt_and_gravity"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214371,10 +214471,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1379p3_revised_route_is_attempted_ordaining_or_receiving_order"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214452,10 +214550,8 @@
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1379p4_revised_route_is_deliberate_administration_to_prohibited_recipient"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214483,20 +214579,13 @@
           },
           "source_witness_status": "exact_clause_span_recovered_from_registered_witness",
           "translation_span": {
-            "coordinate": "normalized_registered_block_text_slices",
-            "slices": [
-              {
-                "paragraph_index": 16,
-                "start": 1355,
-                "end": 1503,
-                "text_sha256": "ed541429be5112ad5c2b213be1c508009186b15f7541896773c7898d0dc06fdb",
-                "registered_slice_sha256": "daf1f43f2ac280e06ba054e753f3a837e29d6bcacfc7eac17a67b8408031a0ce"
-              }
-            ],
+            "coordinate": "normalized_pymupdf_page_text",
+            "start": 1312,
+            "end": 1458,
             "source_id": "pascite_2021_en",
             "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib6_en.pdf",
             "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
-            "text_sha256": "ed541429be5112ad5c2b213be1c508009186b15f7541896773c7898d0dc06fdb",
+            "text_sha256": "2ee7907f8273cc26d7a4293d369a5218860fe17b048d4cb466fdf2ea4321aa5c",
             "language_status": "language_unverified"
           },
           "source_span": {
@@ -214537,10 +214626,8 @@
           },
           "condition_screen": "candidate_cues_found",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
-          "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1379p5_revised_simulation_route_excludes_canon1384_exception_cases"
-          ],
-          "stage4_formalization_status": "complete",
+          "stage4_theorems": [],
+          "stage4_formalization_status": "mapping_pending",
           "stage5_status": "assessed_pending_integration",
           "stage5_proof_scope": [],
           "mechanically_assessed": true,
@@ -214562,13 +214649,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "8bb17303f7116c6f31aaeea1a718b917951ee9b0ef618e251e777b47237dbaea",
             "version_track": "pinned_1983_archive_witness"
           },
-          "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "source_witness_status": "editorially_normalized_clause_derived_from_locked_pdf_ocr",
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "8bb17303f7116c6f31aaeea1a718b917951ee9b0ef618e251e777b47237dbaea",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27526,
@@ -214581,7 +214674,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {
             "precedence_or_conflict": [
               "praeter"
@@ -214604,8 +214697,65 @@
             "english_translation_unavailable",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
-            "precedence_or_conflict_requires_case_review"
-          ]
+            "precedence_or_conflict_requires_case_review",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending"
+          ],
+          "historical_editorial_source_correction": {
+            "ocr_normalized_clause_sha256": "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
+            "replacement_from": "sacramen tum",
+            "replacement_to": "sacramentum",
+            "correction_method": "editorial_line_wrap_normalization",
+            "raw_observed_reading": "sacramen tum",
+            "normalized_reading": "sacramentum",
+            "printed_edition_corroboration": {
+              "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+              "publisher": "Libreria Editrice Vaticana",
+              "publication_year": 1983,
+              "isbn": [
+                "88-209-1418-2",
+                "88-209-1419-0"
+              ],
+              "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+              "title_page": {
+                "leaf_number": 4,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+                "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+              },
+              "colophon_page": {
+                "leaf_number": 5,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+                "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+              },
+              "agent_visual_collation_complete": true,
+              "independent_review_pending": true,
+              "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+              "clause_page": {
+                "printed_page": 239,
+                "leaf_number": 270,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+                "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+                "image_dimensions_px": [
+                  1500,
+                  2300
+                ],
+                "clause_crop_xyxy_px": [
+                  160,
+                  1670,
+                  1360,
+                  1783
+                ]
+              },
+              "observed_corrected_reading": "sacramentum"
+            },
+            "rendered_pdf_page_zero_based": 269,
+            "original_print_verified": false,
+            "independent_review_pending": true,
+            "corroborating_witnesses": [
+              "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+            ],
+            "qualification": "Pinned AAS OCR-retypeset p. 239 renders sacramen at the end of one line and tum at the start of the next without a visible hyphen. The separate LEV 1983 printed edition p. 239 reads sacramen- / tum, and the official June 2022 historical Latin synopsis p. 25 independently reads sa- / cramentum. The existing normalized clause hash is preserved. Original AAS physical print remains unverified; independent review pending."
+          }
         }
       ],
       "mechanically_assessed": true,
@@ -214617,7 +214767,9 @@
         "english_translation_unavailable",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
-        "precedence_or_conflict_requires_case_review"
+        "precedence_or_conflict_requires_case_review",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending"
       ],
       "individually_assessed": true
     },
@@ -214690,7 +214842,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1380_revised_trigger_requires_simoniacal_celebration_or_reception"
+            "CanonLaw.Stage4.PenalLaw.canon1380_simoniacal_sacramental_act_enters_enumerated_penalty_range"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -214713,13 +214865,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "83ba31b9652d34171f93df001c0bdfc65df8478e1ec0673ee4415ba30e8285e6",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "1af48eb585cd22c2673c89c1c6c7bbf0cbdd7ea6bc798f15fb96f8de8cc2e6ef",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "1af48eb585cd22c2673c89c1c6c7bbf0cbdd7ea6bc798f15fb96f8de8cc2e6ef",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27643,
@@ -214732,7 +214890,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
@@ -214835,7 +214993,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1381_revised_trigger_requires_participation_and_prohibition_by_applicable_law"
+            "CanonLaw.Stage4.PenalLaw.canon1381_established_forbidden_sacred_communication_requires_just_penalty"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -214849,7 +215007,23 @@
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "documented_source_scope_difference",
+            "latin_text_sha256": "e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa",
+            "english_text_sha256": "c395890001b74a1173391c21089f66e7e8a47189d555fce63f6dce13ea4224cb",
+            "latin_phrase": "vetitae communicationis in sacris",
+            "english_phrase": "prohibited participation in religious rites",
+            "latin_pdf_pages_zero_based": [
+              12
+            ],
+            "english_pdf_pages_zero_based": [
+              16
+            ],
+            "source_based_reading": "The act must be prohibited communicatio in sacris, with classification and applicable permission assessed for the same participation.",
+            "english_reading": "Read generically, religious rites can include acts outside the technical Latin category. The English handbook uses the translation in the technical sense.",
+            "qualification": "The official Dicastery Guide §124 explains the specialized usage through Eucharistic concelebration and sacramental administration and expressly recognizes c844 permissions. Preserve both exact texts and qualify the scope; no independent legal classification or reserved jurisdiction is inferred."
+          }
         },
         {
           "provision": "p1",
@@ -214857,27 +215031,33 @@
           "source": {
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-            "source_text_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "source_text_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "f054ca7b61301657eb7272be01373474f2a2748ada9f33b581ff6fde5146d154",
             "version_track": "pinned_1983_archive_witness"
           },
-          "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "source_witness_status": "editorially_normalized_clause_derived_from_locked_pdf_ocr",
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "f054ca7b61301657eb7272be01373474f2a2748ada9f33b581ff6fde5146d154",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27750,
             "end": 27818
           },
           "legislative_version": null,
-          "latin_excerpt_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+          "latin_excerpt_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44",
           "latin_text_present": true,
           "english_witness_text_present": false,
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
@@ -214895,8 +215075,65 @@
           "unresolved_applicability": [
             "english_translation_unavailable",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
-          ]
+            "legislative_history_and_effective_scope_unverified",
+            "source_transcription_review_pending",
+            "source_witness_conflict_review_pending"
+          ],
+          "historical_editorial_source_correction": {
+            "ocr_normalized_clause_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+            "replacement_from": "usurpât",
+            "replacement_to": "usurpat",
+            "correction_method": "editorial_diacritic_normalization",
+            "raw_observed_reading": "usurpât",
+            "normalized_reading": "usurpat",
+            "printed_edition_corroboration": {
+              "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+              "publisher": "Libreria Editrice Vaticana",
+              "publication_year": 1983,
+              "isbn": [
+                "88-209-1418-2",
+                "88-209-1419-0"
+              ],
+              "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+              "title_page": {
+                "leaf_number": 4,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+                "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+              },
+              "colophon_page": {
+                "leaf_number": 5,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+                "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+              },
+              "agent_visual_collation_complete": true,
+              "independent_review_pending": true,
+              "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+              "clause_page": {
+                "printed_page": 239,
+                "leaf_number": 270,
+                "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+                "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+                "image_dimensions_px": [
+                  1500,
+                  2300
+                ],
+                "clause_crop_xyxy_px": [
+                  160,
+                  1890,
+                  1360,
+                  1995
+                ]
+              },
+              "observed_corrected_reading": "usurpat"
+            },
+            "rendered_pdf_page_zero_based": 269,
+            "original_print_verified": false,
+            "independent_review_pending": true,
+            "corroborating_witnesses": [
+              "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+            ],
+            "qualification": "The pinned AAS OCR-retypeset p. 239 visibly renders usurpât. Separate LEV 1983 printed p. 239 and official Dicastery historical synopsis Latin p. 23 both read usurpat. Normalization is qualified and does not assert physical AAS print verification."
+          }
         },
         {
           "provision": "p2",
@@ -214905,13 +215142,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "c36031a8cb74b90115740009c6502503900a4fea7b33e1eb649f9ec7e6df538c",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "21cde6b92c0898501657c37964770a7fb0fde03c9ca87e8a3fe7a9793113db77",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "21cde6b92c0898501657c37964770a7fb0fde03c9ca87e8a3fe7a9793113db77",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27822,
@@ -214924,7 +215167,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {
             "temporal": [
               "post"
@@ -214960,6 +215203,8 @@
         "english_translation_unavailable",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
+        "source_transcription_review_pending",
+        "source_witness_conflict_review_pending",
         "temporal_requires_case_review"
       ],
       "individually_assessed": true
@@ -215033,7 +215278,7 @@
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
           "stage4_theorems": [
-            "CanonLaw.Stage4.PenalLaw.canon1382p1_revised_reserved_species_route_is_discarding_or_sacrilegious_possession"
+            "CanonLaw.Stage4.PenalLaw.canon1382p1_sacrilegious_disposition_incur_reserved_excommunication"
           ],
           "stage4_formalization_status": "complete",
           "stage5_status": "assessed_pending_integration",
@@ -215047,7 +215292,23 @@
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified"
-          ]
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "documented_source_scope_difference",
+            "latin_text_sha256": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+            "english_text_sha256": "1c0e94d2c9a826b3242b95fab7ee85be6649e00b0d37f3e241cbb8d48e98b254",
+            "latin_phrase": "species consecratas abicit",
+            "english_phrase": "throws away the consecrated species",
+            "latin_pdf_pages_zero_based": [
+              12
+            ],
+            "english_pdf_pages_zero_based": [
+              16
+            ],
+            "source_based_reading": "Abicit includes physical discarding and can encompass voluntary, grave contempt when the broader scope is applicable.",
+            "english_reading": "Throws away on its own suggests physical discarding; it does not express the broader interpretive route explicitly.",
+            "qualification": "AAS 91 (1999) p918 directly interprets historical c1367 CIC and c1442 CCEO. The official DLT Guide §125 explains its use for revised c1382 §1. The model conditions broader scope on reviewed applicability in the revised case. Both exact official strings remain distinct and legal applicability is not certified."
+          }
         },
         {
           "provision": "p2",
@@ -215137,13 +215398,19 @@
             "latin_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
             "latin_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
             "source_text_sha256": "a61de3852ddf7c8022c7932d5702f8083b7288e7a06b0b0178e39965f655a367",
-            "english_url": null,
-            "english_sha256": null,
-            "english_text_sha256": null,
+            "english_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "english_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "english_text_sha256": "123e93e183c3f348a40b7ed892208a27faa62949e061e7e8e68e5ad8c51b8c7f",
             "version_track": "pinned_1983_archive_witness"
           },
           "source_witness_status": "exact_clause_span_verified_in_locked_pdf_ocr",
-          "translation_span": null,
+          "translation_span": {
+            "coordinate": "pymupdf_pdf_page_clip",
+            "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+            "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+            "text_sha256": "123e93e183c3f348a40b7ed892208a27faa62949e061e7e8e68e5ad8c51b8c7f",
+            "language_status": "verified_historical_comparative_translation"
+          },
           "source_span": {
             "coordinate": "concatenated_PyMuPDF_page_text",
             "start": 27983,
@@ -215156,7 +215423,7 @@
           "english_text_present": false,
           "source_span_present": true,
           "alignment_status": "original_1983_Latin_agent_visually_collated;_no_English_translation",
-          "english_language_status": "translation_unavailable",
+          "english_language_status": "verified_historical_comparative_translation",
           "specific_condition_cues_latin": {},
           "condition_screen": "no_cue_identified_not_proof_of_absence",
           "stage4_module": "CanonLaw/Stage4/PenalLaw.lean",
@@ -283577,6 +283844,7 @@
   },
   "stage4_coverage_sync": {
     "identities": 3770,
+    "supplemental_historical_candidates_without_primary_credit": 1,
     "status_source": "central_stage4_inventory",
     "deduplicated_stage5_aliases": [
       "CIC:604:p3@archive-unspanned"
@@ -283650,6 +283918,11 @@
       "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
       "prior_latin_excerpt_sha256": "6ad19f9c19251bfbd5684cb35d42b5a0edd24ace2617a4f3505fa409b749952b",
       "corrected_latin_excerpt_sha256": "150468ea412bb44fb38fce52e1743a0ecc812a6e66df4bb5732727474d132b96"
+    },
+    {
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "prior_latin_excerpt_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+      "corrected_latin_excerpt_sha256": "e766ee8643a7327abecb836c8bbedbb1f4fe79340a2459f3757166bf780e3e44"
     }
   ],
   "source_inventory_reassessment": {
@@ -284953,6 +285226,141 @@
         "qualification": "The pinned OCR-retypeset AAS text renders aliénât. The official Dicastery historical Latin synopsis and separate 1983 LEV printed edition p. 239 read alienat. The diacritic normalization has no identified semantic effect. Original AAS physical printing remains unverified."
       },
       "independent_review_pending": false
+    },
+    {
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "source_witness_status": "editorially_normalized_clause_derived_from_locked_pdf_ocr",
+      "editorial_correction": {
+        "ocr_normalized_clause_sha256": "e7e9f14c8c1c42054149ab3bc21454583a3f5767876eb00511698fb7f69f3f95",
+        "replacement_from": "sacramen tum",
+        "replacement_to": "sacramentum",
+        "correction_method": "editorial_line_wrap_normalization",
+        "raw_observed_reading": "sacramen tum",
+        "normalized_reading": "sacramentum",
+        "printed_edition_corroboration": {
+          "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+          "publisher": "Libreria Editrice Vaticana",
+          "publication_year": 1983,
+          "isbn": [
+            "88-209-1418-2",
+            "88-209-1419-0"
+          ],
+          "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+          "title_page": {
+            "leaf_number": 4,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+            "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+          },
+          "colophon_page": {
+            "leaf_number": 5,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+            "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+          },
+          "agent_visual_collation_complete": true,
+          "independent_review_pending": true,
+          "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+          "clause_page": {
+            "printed_page": 239,
+            "leaf_number": 270,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+            "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+            "image_dimensions_px": [
+              1500,
+              2300
+            ],
+            "clause_crop_xyxy_px": [
+              160,
+              1670,
+              1360,
+              1783
+            ]
+          },
+          "observed_corrected_reading": "sacramentum"
+        },
+        "rendered_pdf_page_zero_based": 269,
+        "original_print_verified": false,
+        "independent_review_pending": true,
+        "corroborating_witnesses": [
+          "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+        ],
+        "qualification": "Pinned AAS OCR-retypeset p. 239 renders sacramen at the end of one line and tum at the start of the next without a visible hyphen. The separate LEV 1983 printed edition p. 239 reads sacramen- / tum, and the official June 2022 historical Latin synopsis p. 25 independently reads sa- / cramentum. The existing normalized clause hash is preserved. Original AAS physical print remains unverified; independent review pending."
+      },
+      "independent_review_pending": true
+    },
+    {
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "source_witness_status": "editorially_normalized_clause_derived_from_locked_pdf_ocr",
+      "editorial_correction": {
+        "ocr_normalized_clause_sha256": "f10b35548a91d2b2cea100422e8de7a0865043127abf2e033b4d6c3e3906a144",
+        "replacement_from": "usurpât",
+        "replacement_to": "usurpat",
+        "correction_method": "editorial_diacritic_normalization",
+        "raw_observed_reading": "usurpât",
+        "normalized_reading": "usurpat",
+        "printed_edition_corroboration": {
+          "bibliographic_title": "Codex Iuris Canonici auctoritate Ioannis Pauli PP. II promulgatus",
+          "publisher": "Libreria Editrice Vaticana",
+          "publication_year": 1983,
+          "isbn": [
+            "88-209-1418-2",
+            "88-209-1419-0"
+          ],
+          "archive_item_url": "https://archive.org/details/CodexIurisCanonici1983",
+          "title_page": {
+            "leaf_number": 4,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n4.jpg",
+            "image_sha256": "d2588c876a151f1db0fa88b3972196f2d0be8383f28134d07f21b40672374fb3"
+          },
+          "colophon_page": {
+            "leaf_number": 5,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n5.jpg",
+            "image_sha256": "38adfdb672bc78a059e2b3ccfaa35b28b32875db3d580f2c0ee0b302264dbd0c"
+          },
+          "agent_visual_collation_complete": true,
+          "independent_review_pending": true,
+          "scope": "Distinct LEV 1983 printed edition; exact original AAS physical print remains unverified.",
+          "clause_page": {
+            "printed_page": 239,
+            "leaf_number": 270,
+            "image_url": "https://archive.org/download/CodexIurisCanonici1983/page/n270.jpg",
+            "image_sha256": "e2c99805e08d5128e0504817b76894a63f034235608e51c6030b93c64e40e881",
+            "image_dimensions_px": [
+              1500,
+              2300
+            ],
+            "clause_crop_xyxy_px": [
+              160,
+              1890,
+              1360,
+              1995
+            ]
+          },
+          "observed_corrected_reading": "usurpat"
+        },
+        "rendered_pdf_page_zero_based": 269,
+        "original_print_verified": false,
+        "independent_review_pending": true,
+        "corroborating_witnesses": [
+          "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf"
+        ],
+        "qualification": "The pinned AAS OCR-retypeset p. 239 visibly renders usurpât. Separate LEV 1983 printed p. 239 and official Dicastery historical synopsis Latin p. 23 both read usurpat. Normalization is qualified and does not assert physical AAS print verification."
+      },
+      "independent_review_pending": true
+    }
+  ],
+  "supplemental_historical_candidates": [
+    {
+      "stable_id": "CIC:1371:maini1@CIC:1371:whole:ad_tuendam_fidem_1998",
+      "version_id": "CIC:1371:whole:ad_tuendam_fidem_1998",
+      "latin_source_sha256": "ce72ecd891023cabef1c1c0868affb0c419dd72d4e740998de69e8dd6b31f4a0",
+      "latin_clause_sha256": "7e2058a6b14d4a2899dc95b14b5ce17de1b7df94d3540bb103d7368bfa6bc269",
+      "english_source_sha256": "33f75eb4f52fe484e257fae836bad483b031ac54965b5db8b01b420b2c2cee29",
+      "english_clause_sha256": "bd9fafb42bd4faa8ccb731601e406baa46bbe6403c2100771365b867394ba6a6",
+      "review_record": "review/audit/comprehensive-semantic/integration/worker-3-batch-007-1998-version-inventory-review.json",
+      "review_record_sha256": "701e1764aa36be5937e998e3357bd384ef9b2abc7dfc70d2f6579f03b5c11659",
+      "primary_credit": 0,
+      "primary_assessment_status": "pending_assignment_manifest_review",
+      "law_in_force_certified": false
     }
   ]
 }

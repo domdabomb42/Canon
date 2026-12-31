@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "review/audit/comprehensive-semantic/worker-3"
 sys.path.insert(0, str(ROOT / "tools"))
 
-from book6_1983_witnesses import normalize_fragment
+from book6_1983_witnesses import SOURCE, normalize_fragment
 from book6_translation_witness import (
     digest,
     normalize_historical_translation,
@@ -48,6 +48,31 @@ def test_historical_translation_reproduces_exact_comparative_clip(entry):
         assert original == prior["raw_text"] and digest(original) == prior["raw_text_sha256"]
         assert original.startswith("§")
         assert entry["clause_bbox"][0] > prior["clause_bbox"][0]
+
+
+@pytest.mark.parametrize("entry", HISTORICAL, ids=lambda entry: entry["stable_id"])
+def test_historical_latin_comparison_preserves_original_aas_and_disclosed_spacing(entry):
+    comparison = entry["source_comparison"]
+    assert digest(SOURCE.read_bytes()) == comparison["original_AAS_source_sha256"]
+    latin_pdf = ROOT / "data/raw/instruments/book6_synopsis_la.pdf"
+    assert digest(latin_pdf.read_bytes()) == comparison["latin_synopsis_pdf_sha256"]
+    coverage = json.loads((ROOT / "review/stage4/book6-coverage.json").read_text(encoding="utf-8"))
+    original = next(row for row in coverage["provisions"] if row["stable_id"] == entry["stable_id"])
+    assert original["source_witness"]["ocr_clause_fragment_sha256"] == comparison["original_AAS_raw_fragment_sha256"]
+    assert digest(original["latin_text"]) == comparison["retained_model_latin_clause_sha256"]
+    with pymupdf.open(latin_pdf) as pdf:
+        raw = pdf[comparison["latin_synopsis_page_zero_based"]].get_text(
+            clip=pymupdf.Rect(comparison["latin_synopsis_clause_bbox"]), sort=False)
+    latin = normalize_fragment(raw)
+    if latin[0] in (chr(0xa7), "1", "2"):
+        latin = latin.split(" ", 1)[1]
+    assert digest(latin) == comparison["latin_synopsis_sha256"]
+    if entry["stable_id"].startswith("CIC:1378:p2@"):
+        latin = latin.replace("incurrit:", "incurrit :")
+    elif entry["stable_id"].startswith(("CIC:1378:p2i2@", "CIC:1378:p3@")):
+        latin = latin.replace(chr(0xa7) + "1", chr(0xa7) + " 1")
+        latin = latin.replace(chr(0xa7) + "2", chr(0xa7) + " 2")
+    assert latin == original["latin_text"]
 
 
 @pytest.mark.parametrize("entry", HISTORICAL, ids=lambda entry: entry["stable_id"])
