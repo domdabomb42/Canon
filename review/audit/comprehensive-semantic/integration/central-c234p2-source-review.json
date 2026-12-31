@@ -1,0 +1,38 @@
+{
+  "stable_id": "CIC:234:p2@archive-be259afe3e25",
+  "proposal_id": "WEB-234-P2",
+  "disposition": "source_correction_independently_verified_pending_batch_integration",
+  "primary_credit_delta": 0,
+  "finding": "The pinned Vatican Latin archive omits 'aliud' in 'adiuncta suadeant'; the locked Vatican AAS OCR PDF includes it. The official English archive's 'circumstances indicate otherwise' corroborates that reading.",
+  "archive_witness": {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "observed": "Nisi certis in casibus adiuncta suadeant, iuvenes quibus animus est ad sacerdotium ascendere, ea ornentur humanistica et scientifica formatione, qua iuvenes in sua quisque regione ad studia superiora peragenda praeparantur."
+  },
+  "controlling_comparison_witness": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "page_zero_based": 68,
+    "normalized_page_sha256": "31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79",
+    "normalized_span": [1310, 1539],
+    "clause_sha256": "48ba368eb87ec7e5a0dbf1b498a02a4b050ce3e812c90844109a8b97a7ce023e",
+    "text": "Nisi certis in casibus adiuncta aliud suadeant, iuvenes quibus animus est ad sacerdotium ascendere, ea ornentur humanistica et scientifica formatione, qua iuvenes in sua quisque regione ad studia superiora peragenda praeparantur.",
+    "independent_checks": [
+      "Recomputed the whole PDF SHA-256, normalized page text SHA-256, exact normalized span and clause SHA-256 from the local bytes.",
+      "Rendered and visually inspected the AAS OCR page excerpt; the visible text contains 'adiuncta aliud suadeant'."
+    ],
+    "visual_excerpt": {
+      "path": "review/audit/comprehensive-semantic/integration/central-c234p2-aas-p68.png",
+      "sha256": "32ec2ca53b7abd6b6bd36750da3bf0c53c28a1c354ff335efcf6444a497ec4c5"
+    }
+  },
+  "english_corroboration": {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "source_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "text": "Unless in certain cases circumstances indicate otherwise, young men disposed to the priesthood are to be provided with that formation in the humanities and science by which the youth in their own region are prepared to pursue higher studies."
+  },
+  "limits": [
+    "The AAS file is a Vatican-hosted OCR-retypeset PDF; this review does not certify the physical 1983 print.",
+    "This source transcription correction does not certify current law-in-force status or settle canonical interpretation."
+  ]
+}
