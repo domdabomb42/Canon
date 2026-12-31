@@ -1,0 +1,17 @@
+{
+  "worker": 2,
+  "source_only_commit": "e35d2c95f9f5fc4710730ca24d572056e38e388b",
+  "integration_cherry_pick": "d60e922",
+  "package_path": "review/audit/comprehensive-semantic/worker-2/c877-c885-source-only-review-package.json",
+  "package_sha256": "00fb187d93a911c27040e35764572a1fe1e8d6065757dfe6c769fb67d5125409",
+  "provision_proposals": 17,
+  "manifest_artifacts": 87,
+  "manifest_git_blob_hashes_verified": 87,
+  "manifest_local_file_hashes_verified_after_checkout_fix": 87,
+  "checkout_integrity_note": "Git blobs matched all 87 original byte hashes. Windows automatic line-ending conversion changed nine text files on checkout; .gitattributes now disables that conversion for worker-2 evidence files. Re-checkout restored all nine to the committed blob bytes before local hash verification.",
+  "primary_checkpoint": 461,
+  "primary_credit_delta": 0,
+  "central_semantic_decision": "pending_individual_authoritative_source_and_model_review",
+  "current_law_certified": false,
+  "limits": "This is evidence reception, not acceptance of all 17 source proposals or closure of their Category 2/3 findings. No Lean model, assessment receipt, grade, or worker checkpoint changed."
+}
