@@ -1,33 +1,33 @@
 {
-  "updated_at_utc": "2026-12-21T04:40:42.596520+00:00",
+  "updated_at_utc": "2026-12-31T16:11:00.950065+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1457,
-  "individually_compile_verified_receipts": 1457,
+  "primary_receipts_recorded": 1923,
+  "individually_compile_verified_receipts": 1923,
   "pending_receipts": 0,
-  "remaining": 2313,
+  "remaining": 1847,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 401,
-      "individually_compile_verified": 401,
-      "remaining": 391,
-      "next_id": "CIC:221:p1@archive-be259afe3e25",
+      "recorded": 439,
+      "individually_compile_verified": 439,
+      "remaining": 353,
+      "next_id": "CIC:238:p2@archive-be259afe3e25",
       "initial_severities": {
         "MINOR": 11,
         "PASS": 20,
-        "MAJOR": 315,
+        "MAJOR": 353,
         "UNRESOLVED": 24,
         "CRITICAL": 31
       },
       "final_severities": {
-        "PASS": 138,
-        "UNRESOLVED": 216,
+        "PASS": 164,
+        "UNRESOLVED": 228,
         "MINOR": 47
       },
-      "corrections_reported": 357,
-      "unresolved": 216,
+      "corrections_reported": 395,
+      "unresolved": 228,
       "verified_batches": [
         {
           "batch": 1,
@@ -100,29 +100,29 @@
           "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 26.03,
-      "estimated_remaining_hours": 15.02
+      "provisional_rate_per_hour": 1.64,
+      "estimated_remaining_hours": 214.62
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 417,
-      "individually_compile_verified": 417,
-      "remaining": 379,
-      "next_id": "CIC:844:p3@archive-853b93dd0ad7",
+      "recorded": 450,
+      "individually_compile_verified": 450,
+      "remaining": 346,
+      "next_id": "CIC:865:p1@archive-853b93dd0ad7",
       "initial_severities": {
-        "MAJOR": 321,
-        "MINOR": 12,
-        "PASS": 10,
+        "MAJOR": 348,
+        "MINOR": 13,
+        "PASS": 11,
         "UNRESOLVED": 1,
-        "CRITICAL": 73
+        "CRITICAL": 77
       },
       "final_severities": {
-        "PASS": 348,
-        "UNRESOLVED": 69
+        "PASS": 380,
+        "UNRESOLVED": 70
       },
-      "corrections_reported": 406,
-      "unresolved": 69,
+      "corrections_reported": 438,
+      "unresolved": 70,
       "verified_batches": [
         {
           "batch": 1,
@@ -223,30 +223,30 @@
           "provisional_book4_alternate_tests_passed": 3
         }
       ],
-      "provisional_rate_per_hour": 27.07,
-      "estimated_remaining_hours": 14.0
+      "provisional_rate_per_hour": 1.69,
+      "estimated_remaining_hours": 205.22
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 353,
-      "individually_compile_verified": 353,
-      "remaining": 409,
-      "next_id": "CIC:1371:p3@CIC:1371:whole:pascite_gregem_dei_2021",
+      "recorded": 386,
+      "individually_compile_verified": 386,
+      "remaining": 376,
+      "next_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 281,
+        "MAJOR": 314,
         "CRITICAL": 17
       },
       "final_severities": {
-        "PASS": 300,
-        "UNRESOLVED": 49,
+        "PASS": 317,
+        "UNRESOLVED": 65,
         "MINOR": 4
       },
-      "corrections_reported": 315,
-      "unresolved": 49,
+      "corrections_reported": 348,
+      "unresolved": 65,
       "verified_batches": [
         1,
         2,
@@ -256,107 +256,109 @@
         6,
         7
       ],
-      "provisional_rate_per_hour": 22.92,
-      "estimated_remaining_hours": 17.85
+      "provisional_rate_per_hour": 1.45,
+      "estimated_remaining_hours": 259.99
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 96,
-      "individually_compile_verified": 96,
-      "remaining": 377,
-      "next_id": "CIC:453:main@archive-be259afe3e25",
+      "recorded": 270,
+      "individually_compile_verified": 270,
+      "remaining": 203,
+      "next_id": "CIC:530:maini7@archive-be259afe3e25",
       "initial_severities": {
-        "PASS": 20,
-        "MAJOR": 54,
-        "MINOR": 1,
-        "UNRESOLVED": 21
+        "PASS": 59,
+        "MAJOR": 168,
+        "MINOR": 4,
+        "UNRESOLVED": 38,
+        "CRITICAL": 1
       },
       "final_severities": {
-        "PASS": 21,
-        "UNRESOLVED": 75
+        "PASS": 71,
+        "UNRESOLVED": 199
       },
       "corrections_reported": 1,
-      "unresolved": 75,
+      "unresolved": 199,
       "verified_batches": [],
-      "provisional_rate_per_hour": 6.23,
-      "estimated_remaining_hours": 60.49
+      "provisional_rate_per_hour": 1.01,
+      "estimated_remaining_hours": 200.68
     },
     {
       "worker": 5,
       "assigned": 473,
-      "recorded": 86,
-      "individually_compile_verified": 86,
-      "remaining": 387,
-      "next_id": "CIC:1105:p1@archive-853b93dd0ad7",
+      "recorded": 146,
+      "individually_compile_verified": 146,
+      "remaining": 327,
+      "next_id": "CIC:1132:main@archive-853b93dd0ad7",
       "initial_severities": {
-        "PASS": 37,
-        "MAJOR": 46,
+        "PASS": 58,
+        "MAJOR": 85,
         "UNRESOLVED": 3
       },
       "final_severities": {
-        "UNRESOLVED": 58,
-        "PASS": 28
+        "UNRESOLVED": 97,
+        "PASS": 49
       },
       "corrections_reported": 0,
-      "unresolved": 58,
+      "unresolved": 97,
       "verified_batches": [],
-      "provisional_rate_per_hour": 5.58,
-      "estimated_remaining_hours": 69.32
+      "provisional_rate_per_hour": 0.55,
+      "estimated_remaining_hours": 597.8
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 104,
-      "individually_compile_verified": 104,
-      "remaining": 370,
-      "next_id": "CIC:1613:main@archive-7eb4bdf06c28",
+      "recorded": 232,
+      "individually_compile_verified": 232,
+      "remaining": 242,
+      "next_id": "CIC:1672:main@CIC:1672:whole:mitis_iudex_2015",
       "initial_severities": {
-        "MAJOR": 64,
-        "PASS": 35,
-        "CRITICAL": 5
+        "MAJOR": 85,
+        "PASS": 123,
+        "CRITICAL": 5,
+        "UNRESOLVED": 19
       },
       "final_severities": {
-        "UNRESOLVED": 69,
-        "PASS": 35
+        "UNRESOLVED": 109,
+        "PASS": 123
       },
-      "corrections_reported": 0,
-      "unresolved": 69,
+      "corrections_reported": 1,
+      "unresolved": 109,
       "verified_batches": [],
-      "provisional_rate_per_hour": 6.75,
-      "estimated_remaining_hours": 54.8
+      "provisional_rate_per_hour": 0.87,
+      "estimated_remaining_hours": 278.41
     }
   ],
   "initial_severities": {
-    "MINOR": 41,
-    "PASS": 151,
-    "MAJOR": 1081,
-    "UNRESOLVED": 58,
-    "CRITICAL": 126
+    "MINOR": 45,
+    "PASS": 300,
+    "MAJOR": 1353,
+    "UNRESOLVED": 94,
+    "CRITICAL": 131
   },
   "final_severities": {
-    "PASS": 870,
-    "UNRESOLVED": 536,
+    "PASS": 1104,
+    "UNRESOLVED": 768,
     "MINOR": 51
   },
-  "corrections_reported_by_workers": 1079,
-  "distinct_reported_repair_ids": 958,
+  "corrections_reported_by_workers": 1183,
+  "distinct_reported_repair_ids": 1060,
   "reported_repair_kind_receipts": {
-    "pending_classification": 77,
-    "combined": 587,
-    "substantive_model": 393,
+    "pending_classification": 78,
+    "combined": 656,
+    "substantive_model": 427,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 477,
-    "substantive_model": 364,
+    "combined": 545,
+    "substantive_model": 398,
     "source_provenance": 28,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 844,
+  "distinct_reported_substantive_model_repair_ids": 946,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -483,6 +485,58 @@
         "english_reading": "Vatican English or; separate CLSGBI English and.",
         "qualification": "Literal translation discrepancy independently documented. Neither translation selects the interpretation of the paired legal conditions.",
         "controlling_witness": "Latin"
+      }
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:222:p2@archive-be259afe3e25",
+      "evidence": {
+        "status": "vatican_english_own_resources_vs_latin_own_income",
+        "source_based_reading": "Latin ex propriis reditibus specifies assistance from the faithful person own income/revenues.",
+        "english_reading": "Vatican English says from their own resources, which is potentially broader.",
+        "qualification": "Keep exact English wording and Latin income-specific means in the model. No unsupported general exclusion or broader duty determination from English terminology.",
+        "controlling_witness": "Latin"
+      }
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:228:p2@archive-be259afe3e25",
+      "evidence": {
+        "status": "english_coordinated_roles_vs_latin_alternative_roles",
+        "source_based_reading": "Latin tamquam periti aut consiliarii permits either expert or advisor role.",
+        "english_reading": "Vatican English experts and advisors enumerates both classes.",
+        "qualification": "Do not impose simultaneous expertise and advising role. Each role has separately scoped necessary qualities, same source.",
+        "controlling_witness": "Latin"
+      }
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:231:p2@archive-be259afe3e25",
+      "evidence": {
+        "status": "exact_translation_scope_discrepancy_pending_central_propagation",
+        "source_based_reading": "Latin civil-law observance phrase appears inside relative clause qua describing adequacy/lawful provision; c230p1 expressly preserved; existence of abstract service entitlement distinguished from assessment and payment under applicable law.",
+        "english_reading": "Pinned Vatican English front-loads with the prescripts of civil law having been observed, potentially construing compliance as prerequisite to right. CLSGBI p43 (zero-based 42) retains relative clause, wording whereby, with due regard also to the provisions of the civil law, corroborating controlling Latin.",
+        "qualification": "No conflict-of-laws resolution or asserted enforceable payment contrary to civil law; all actual applicable requirements and condition/needs facts supplied. Preserve both English witnesses; flag scope discrepancy. Alternate PDF SHA 3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4, normalized sorted page SHA b588ac19b624a028c6ceda7fec9640a70a8c9ff225d37cc79e30d8201b510754 [1745,2125) SHA ff0a0767c89f907fe6a7f8fa910de5b2e2e0ba0bed726262374e03a5be115b3f. Evidence supplemental-sources/c231p2-civil-law-translation-scope.json SHA 9aa32f859c116fe142af7fa990d26c008a9bc6a5e4fdcc5fe9435d7077c362fc."
+      }
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "evidence": {
+        "status": "translation_scope_discrepancy_pending_central_propagation",
+        "source_based_reading": "Latin provideatur ut ... tradatur prescribes provision of religious formation together with humanities and science. Erectioni prospiciat is duty of diocesan bishop to see to erection after his judgment of expediency.",
+        "english_reading": "Vatican English says the institutions provide formation and he is to erect, which may conflate duty with actual provision and personal erection. CLSGBI alternate uses provide for establishment for latter phrase, while formation wording is descriptive.",
+        "qualification": "Both English witnesses preserved, no invented translation. CLSGBI locked PDF SHA 3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4 normalized sorted p43 [1066,1426), page SHA dbf3cd4add46dd40dda96491d2256fa708533ece3e9e27944b5868dc328a0516, clause SHA a1fc6894405e1afd7c3d5b57fbafed3e0e94b9feb34b98558720ceef52095c5a. Metadata supplemental-sources/c234p1-translation-scope.json SHA 53983628d58737dfbfb3296a89a39bbc75739ec4744ff1eecb1730b8584e8460."
+      }
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:237:p2@archive-be259afe3e25",
+      "evidence": {
+        "status": "archive_english_matches_later_registered_wording",
+        "source_based_reading": "Archived and original Latin require approbatio for both the particular erection and its specific statutes.",
+        "english_reading": "The pinned Vatican archive English uses confirmation; the full exact text digest is identical to registered 2022 Art1 English. WIPO historical prior approval corroborates older Latin, alternate CLSGBI labels its confirmation text as 2022.",
+        "qualification": "Keep exact archived English as a distinct later witness; leave archived aligned Vatican English unavailable. Historical secondary WIPO English separately pinned and noncontrolling. No certification of current applicability."
       }
     },
     {
@@ -697,13 +751,157 @@
         "english_reading": "The offender has repented.",
         "qualification": "The English expresses repentance as rendering of source reformation. Model supplies qualified reformation classification without equating mere internal repentance to external correction; no alternate English invented or legal threshold asserted."
       }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "source_based_reading": "Duty to execute an executable sentence or executable penal decree.",
+        "english_reading": "Duty to execute an executive sentence; separate executable penal-decree route omitted.",
+        "qualification": "Official English witness remains unchanged; Latin source model explicitly preserves both alternatives. Source documentation and model repair are verifiable, no independent translation certification."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+      "evidence": {
+        "status": "historical_comparative_rendering_scope_requires_review",
+        "source_based_reading": "Literal publice aut subditorum may suggest public or among subjects; grammatical linkage is awkward.",
+        "english_reading": "Publicly incites among subjects, conjunctive public and subject audience.",
+        "qualification": "Separate historical comparative witness, noncontrolling. C18 and official later Guide support contextual examination. No revised wording or legal resolution inferred."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "045947c79d8161dc84c18c62e9f7ef9de7dffbc0474f3663ac0c2471251a2609",
+        "english_text_sha256": "3dc96fd777fa3da6cffe84f63d996640266db7004f0b9681fcf85b04fb396a55",
+        "latin_phrase": "promovet vel moderatur",
+        "english_phrase": "promotes or takes office",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          15
+        ],
+        "source_based_reading": "Actually promotes or directs/manages the plotting association.",
+        "english_reading": "Promotes or takes office in such an association; office could be read more broadly than actual managerial or directing role.",
+        "qualification": "The historical comparative English renders promotes or directs; the Dicastery Guide section 108 describes managerial or promotional positions. The model uses supplied actual promotion or direction rather than inferring direction from any title alone. A qualified actual managerial role can meet direction. Official revised English remains unchanged; independent translation review remains pending."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1375:main@1983-aas-85cd71a9fcf1",
+      "evidence": {
+        "status": "documented_historical_comparative_tense_intensity_difference",
+        "source_based_reading": "exercuit perfect (has exercised) and perterrent source-level actual intimidation. Historical puniri possunt is permissive.",
+        "english_reading": "exercises (present) and greatly intimidate (explicit intensity). Historical can be punished aligns with Latin permission.",
+        "qualification": "Preserve actual earlier exercise as Latin condition; intimidation source classification supplied, no invented independent quantitative severity threshold or assertion ordinary reference. Comparative English is historical and noncontrolling."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "40d90542e143472c4302777d67b35fe5e4eb6c3456e00100331d709cb31bc553",
+        "english_text_sha256": "f612c85d3d83d753d57dc61d3749a5d33ec4f1a498317e8fecba0366c74f04bd",
+        "latin_phrase": "Iusta poena puniatur",
+        "english_phrase": "The following are to be punished",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          15
+        ],
+        "source_based_reading": "A just penalty is required, not excluding deprivation of office, without prejudice to repair obligation.",
+        "english_reading": "Punishment is required, not excluding deprivation of office; the express term just penalty is omitted.",
+        "qualification": "The model preserves iusta poena and the express office-deprivation possibility from Latin. Exact official English text is retained; independent translation review pending. The original registered extraction of Latin privatione , is separately preserved under the same-byte spacing recovery. Guide section 111 expiatory-only guidance and c1349 selection scope remain a separate qualified interpretation question."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "c5e33d7f444f906e5354ab0222ef2db125a4e46889716316ae309de5d69f8927",
+        "english_text_sha256": "ab653fde5e9f157b23f3431be2460c241ef90de14f824f8bb1bbe86827f1170e",
+        "latin_phrase": "iusta poena puniatur ad normam can. 1336",
+        "english_phrase": "is to be punished according to the provision of can. 1336",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          15
+        ],
+        "source_based_reading": "The active giver/promisor is to be punished with a just penalty according to c.1336 §§2–4.",
+        "english_reading": "The active giver/promisor is to be punished according to c.1336 §§2–4; the explicit just penalty term is omitted.",
+        "qualification": "Both official texts retain the same restricted c.1336 range. The source-relative model retains reviewed just/applicable penalty selection. Exact English remains unchanged, independent qualified translation review pending. Registered Latin spacing before the hyphen is separately retained as the previous extraction."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "a867b855c924ebfd23c49f0db6be3289dbaf61b280b32245518fb510ab51c20d",
+        "english_text_sha256": "99c9752164354f89cb6eec93a5df2fb7bf42f4fd362dd81b5212d88d5435bce5",
+        "latin_phrase": "non exclusa eorundem privatione",
+        "english_phrase": "not excluding by deprivation of the power or office",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          15
+        ],
+        "source_based_reading": "Deprivation of the abused power, office, or function is not excluded; eorundem refers to the same listed alternatives.",
+        "english_reading": "The offense clause lists power, office, or function, but the explicit deprivation clauses list only power or office.",
+        "qualification": "The model preserves the Latin antecedent and all three potential same-capacity deprivation targets, conditional on reviewed lawful sanction selection. The English official text is retained exactly. Whether an English use of office also encompasses a particular function requires independent qualified translation review."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",
+        "english_text_sha256": "d007868f550ee351b894127e302fde7c518453451fe6c1129dc505b2377f4712",
+        "latin_phrase": "iusta poena puniatur ad normam can. 1336",
+        "english_phrase": "is to be punished according to the provision of can. 1336",
+        "latin_pdf_pages_zero_based": [
+          11
+        ],
+        "english_pdf_pages_zero_based": [
+          16
+        ],
+        "source_based_reading": "A just penalty according to c.1336 §§2–4 is required.",
+        "english_reading": "Punishment according to c.1336 §§2–4 is required; the express just penalty phrase is omitted.",
+        "qualification": "Both official witnesses retain the same c.1336 range, and the Guide §115 describes the most just listed expiatory penalty. The model preserves the qualified reviewed just-penalty condition; the exact English translation remains unchanged and independent review pending."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "86ac31a11792e741d3d2690daf97acb98e3d86c50218c0d5629be070784f0386",
+        "english_text_sha256": "8bb17303f7116c6f31aaeea1a718b917951ee9b0ef618e251e777b47237dbaea",
+        "latin_phrase": "praeter casus de quibus in can. 1378",
+        "english_phrase": "In addition to the cases mentioned in can. 1378",
+        "source_based_reading": "Residual cases outside the same original c1378 case.",
+        "english_reading": "In addition to can introduce other cases or suggest additive coverage if read without the residual boundary.",
+        "qualification": "Published historical comparative English retained. No model rule allows a known same original c1378 case to enter original c1379 as a second penalty merely from the English phrase."
+      }
     }
   ],
-  "corrected_receipts_without_repair_id": 0,
-  "unresolved_receipts": 536,
-  "residual_nonpass_receipts": 587,
+  "corrected_receipts_without_repair_id": 1,
+  "unresolved_receipts": 768,
+  "residual_nonpass_receipts": 819,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 536,
+    "UNRESOLVED": 768,
     "MINOR": 51
   },
   "integrated_batches": [
@@ -3515,23 +3713,367 @@
       ],
       "central_verification": "review/audit/comprehensive-semantic/integration/worker-1-batch-008-central/central-verification.json",
       "supplemental_zero_credit_commit": "24b130d268cd316dc50eab1cf4205086e1425cc3"
+    },
+    {
+      "worker": 2,
+      "batch": 9,
+      "worker_commit": "17f770b745be541725d320b077e6411ce46dd567",
+      "start_inclusive": 400,
+      "end_exclusive": 450,
+      "count": 50,
+      "status": "integrated_and_verified",
+      "batch_receipt_ids": [
+        "CIC:838:p1@archive-853b93dd0ad7",
+        "CIC:838:p2@CIC:838:whole:magnum_principium_2017",
+        "CIC:838:p2@archive-853b93dd0ad7",
+        "CIC:838:p3@CIC:838:whole:magnum_principium_2017",
+        "CIC:838:p3@archive-853b93dd0ad7",
+        "CIC:838:p4@CIC:838:whole:magnum_principium_2017",
+        "CIC:838:p4@archive-853b93dd0ad7",
+        "CIC:839:p1@archive-853b93dd0ad7",
+        "CIC:839:p2@archive-853b93dd0ad7",
+        "CIC:840:main@archive-853b93dd0ad7",
+        "CIC:841:main@archive-853b93dd0ad7",
+        "CIC:842:p1@archive-853b93dd0ad7",
+        "CIC:842:p2@archive-853b93dd0ad7",
+        "CIC:843:p1@archive-853b93dd0ad7",
+        "CIC:843:p2@archive-853b93dd0ad7",
+        "CIC:844:p1@archive-853b93dd0ad7",
+        "CIC:844:p2@archive-853b93dd0ad7",
+        "CIC:844:p3@archive-853b93dd0ad7",
+        "CIC:844:p4@archive-853b93dd0ad7",
+        "CIC:844:p5@archive-853b93dd0ad7",
+        "CIC:845:p1@archive-853b93dd0ad7",
+        "CIC:845:p2@archive-853b93dd0ad7",
+        "CIC:846:p1@archive-853b93dd0ad7",
+        "CIC:846:p2@archive-853b93dd0ad7",
+        "CIC:847:p1@archive-853b93dd0ad7",
+        "CIC:847:p2@archive-853b93dd0ad7",
+        "CIC:848:main@archive-853b93dd0ad7",
+        "CIC:849:main@archive-853b93dd0ad7",
+        "CIC:850:main@archive-853b93dd0ad7",
+        "CIC:851:main@archive-853b93dd0ad7",
+        "CIC:851:maini1@archive-853b93dd0ad7",
+        "CIC:851:maini2@archive-853b93dd0ad7",
+        "CIC:852:p1@archive-853b93dd0ad7",
+        "CIC:852:p2@archive-853b93dd0ad7",
+        "CIC:853:main@archive-853b93dd0ad7",
+        "CIC:854:main@archive-853b93dd0ad7",
+        "CIC:855:main@archive-853b93dd0ad7",
+        "CIC:856:main@archive-853b93dd0ad7",
+        "CIC:857:p1@archive-853b93dd0ad7",
+        "CIC:857:p2@archive-853b93dd0ad7",
+        "CIC:858:p1@archive-853b93dd0ad7",
+        "CIC:858:p2@archive-853b93dd0ad7",
+        "CIC:859:main@archive-853b93dd0ad7",
+        "CIC:860:p1@archive-853b93dd0ad7",
+        "CIC:860:p2@archive-853b93dd0ad7",
+        "CIC:861:p1@archive-853b93dd0ad7",
+        "CIC:861:p2@archive-853b93dd0ad7",
+        "CIC:862:main@archive-853b93dd0ad7",
+        "CIC:863:main@archive-853b93dd0ad7",
+        "CIC:864:main@archive-853b93dd0ad7"
+      ],
+      "central_review_record": "review/audit/comprehensive-semantic/integration/worker-2-batch-009/review.json",
+      "central_verification": "review/audit/comprehensive-semantic/integration/worker-2-batch-009/main-verification.json",
+      "main_commit": "05d4babd7d6e8db6b107344104ecfe44401fa0d6",
+      "main_lake_build_exit": 0,
+      "main_proof_audit_exit": 0,
+      "main_regression_exit": 0,
+      "main_focused_python_tests": 44,
+      "source_corrections_registered": [
+        "WEB-861-P2",
+        "WEB-863-MAIN"
+      ],
+      "open_category_1_uncertainties": [
+        "CIC:861:p2@archive-853b93dd0ad7"
+      ],
+      "open_category_2_blockers": [
+        "c861p2 Ecclesiae de mysterio Article 11 AAS Latin/official-English minister-role discrepancy"
+      ],
+      "open_category_3_blockers": [],
+      "completion_gates_satisfied": false,
+      "downstream_stage_artifacts_pending_final_rebuild": true,
+      "independent_390_item_validation_completed": false
     }
   ],
-  "integrated_provisions": 1100,
+  "integrated_provisions": 1150,
   "unresolved_policy_counts": {
-    "integrated_semantically_verified_provisions": 782,
-    "integrated_corrected_reverified_provisions": 725,
+    "integrated_semantically_verified_provisions": 831,
+    "integrated_corrected_reverified_provisions": 773,
     "CATEGORY_3_resolved_issues": 94,
     "CATEGORY_1_accepted_uncertainty_issues": 20,
-    "CATEGORY_3_review_pending_issues": 87,
+    "CATEGORY_3_review_pending_issues": 100,
     "unclassified_residual_provisions": 192,
     "CATEGORY_2_resolved_issues": 71,
-    "CATEGORY_2_review_pending_issues": 31,
-    "CATEGORY_1_review_pending_issues": 28,
-    "CATEGORY_2_blocked_source_issues": 5,
-    "CATEGORY_3_blocked_external_issues": 197
+    "CATEGORY_2_review_pending_issues": 46,
+    "CATEGORY_1_review_pending_issues": 37,
+    "CATEGORY_2_open_issues": 24,
+    "CATEGORY_2_blocked_source_issues": 6,
+    "CATEGORY_3_blocked_external_issues": 396,
+    "CATEGORY_3_open_issues": 1
   },
   "unresolved_policy_failures": [
+    {
+      "worker": 5,
+      "stable_id": "CIC:1161:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1144:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1169:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1179:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1174:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1191:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1164:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1176:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1176:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1169:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1167:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1143:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1153:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1140:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1180:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1186:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1147:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1181:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1154:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1160:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1151:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1167:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1188:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1166:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1158:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1190:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1134:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1138:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1183:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1145:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1148:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1171:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1133:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1141:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1136:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1177:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1149:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1165:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1148:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1132:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1174:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1172:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1190:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1189:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1142:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1170:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1176:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1173:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1143:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
     {
       "worker": 1,
       "stable_id": "CIC:5:p1@reconciled",
@@ -4613,6 +5155,214 @@
       "reason": "independent canonical review not accepted"
     },
     {
+      "worker": 1,
+      "stable_id": "CIC:222:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c222p1-actual-resources-incorrectly-implied-by-faithful-duty",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:222:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c222p1-official-1983-erratum-unregistered-history",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Archive corrected wording matches authoritative 1983 erratum but central historical source map must include original and official appendix witness."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:226:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c226p1-marital-state-and-duty-performance-conflation",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:226:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c226p1-married-cleric-direct-statutory-subject-scope",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:226:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c226p2-parent-education-duty-right-and-christian-care-performance",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:226:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c226p2-direct-title-ii-parent-scope",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:229:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c229p2-study-right-vs-attendance-and-degree-conferral",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:229:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c229p2-archive-scientiarium-spelling",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Archive spelling scientiarium vs authoritative scientiarum source proposal remains pending central registry/coverage verification, separate from corrected semantic model."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:230:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c230p1-archive-current-eligibility-vs-conferral-and-financial-basis",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:230:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c230p1-updated-archive-english-editorial-split",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "English archive exact source is split around bracketed 2021 editorial note. Legacy mapper lacks contiguous span and translation status. Private source split generator and independent proof now verified; central Stage4/Stage5 propagation and source reverify pending."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:230:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c230p1-missing-original-1983-version-inventory-proposal",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Both frozen c230p1 IDs represent 2021 wording; original male-specific 1983 AAS source missing as separate historical version. This source inventory issue is recorded without creating a new assigned or reviewed identity."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:230:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c230p2-temporary-role-actual-deputation-and-authentic-altar-service",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:230:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c230p2-nontextual-authentic-interpretation-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Exact authoritative nontextual effect missing from central registry and verified coverage; later 2001 letter identified but not independently locked."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:231:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c231p2-remuneration-right-basis-civil-law-adequacy-and-benefits",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:231:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c231p2-civil-law-relative-clause-translation-scope",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Vatican English front-loads civil-law condition versus Latin relative clause; exact alternate CLSGBI corroborating witness and scope flag verified locally but central propagation pending."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c234p1-institution-duty-vs-formation-provision-and-erection",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c234p1-archive-accent-punctuation-WEB-234-P1",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Vatican archive spelling accent and comma differ from visually confirmed AAS source; precise registry proposal awaiting central integration."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c234p1-formation-and-erection-duty-translation-scope",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "English descriptive formation and personal erection wording differ semantically from Latin provide-for duty, exact alternate CLSGBI corroboration on erection scope awaiting central propagation."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:234:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c234p2-regional-preparatory-duty-and-particular-exception",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:234:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c234p2-missing-aliud-WEB-234-P2",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Pinned archive Latin omitted aliud in case-specific exception. Exact AAS alternate witness requires central source correction and regeneration."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:236:maini2@archive-be259afe3e25",
+      "issue_id": "worker1-c236n2-scoped-mature-candidate-three-year-conference-program",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:236:maini2@archive-be259afe3e25",
+      "issue_id": "worker1-c236n2-official-orthographic-erratum-mapping",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Official appendix 1983 c236 n2 coelibes to caelibes exact historical source linkage pending central integration; archive already reflects corrected orthography."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "issue_id": "worker1-c237p2-2022-actual-prior-confirmation-scoped-competent-recipients",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "issue_id": "worker1-c237p2-2022-exact-english-and-publication-propagation",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Exact official bilingual clause and February publication/effect plus later AAS publication verified locally. Central rebuild and independent instrument promulgation metadata propagation remain pending."
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:237:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c237p2-archive-actual-prior-approval-with-versioned-source-split",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 1,
+      "stable_id": "CIC:237:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c237p2-archive-english-later-amended-wording",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Pinned archived English reproduces 2022 confirmation text, not older 1983 approval source. Stage4 corrected exact version label; central Stage5 and independent secondary witness disposition pending."
+    },
+    {
       "worker": 2,
       "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
       "issue_id": "W2-c643-any-sacred-bond-scope",
@@ -5181,6 +5931,38 @@
       "reason": "resolution lacks central verification"
     },
     {
+      "worker": 2,
+      "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+      "issue_id": "W2-c861p2-deputatus-modifier-scope",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+      "issue_id": "W2-c861p2-archive-latin-transcription",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+      "issue_id": "W2-c861p2-article11-example-role-source",
+      "category": "CATEGORY_2",
+      "state": "blocked_source",
+      "reason": "1997 AAS 89 p874 example paragraph prints ministri extraordinarii while official English gives ordinary minister. No reviewed erratum found for the difference."
+    },
+    {
+      "worker": 2,
+      "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+      "issue_id": "W2-c861p2-conjunctive-route-and-omitted-care",
+      "category": "CATEGORY_3",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
       "worker": 3,
       "stable_id": "CIC:1311:p2@CIC:1311:whole:pascite_gregem_dei_2021",
       "issue_id": "c1311-p2-CATEGORY_3-1",
@@ -5587,6 +6369,214 @@
       "category": "CATEGORY_2",
       "state": "review_pending",
       "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1371:p5@CIC:1371:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1371p5-2021-Latin-penal-decree-English-scope-omission",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1371:p6@CIC:1371:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1371p6-2021-English-exact-alternate-extraction",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1373-1983-historical-public-or-subject-scope",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1373:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1373-1983-comparative-English-historical-witness-registration",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1374:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1374-1983-comparative-English-historical-witness-registration",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1374-2021-moderatur-vs-takes-office-translation-scope",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "The unchanged Latin moderatur is modeled as actual direction/management, while revised official English takes office can be read as any office, even nonmanagerial. Exact official historical comparative English says directs. No source-supported inference every office automatically constitutes directing."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1375:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1375-1983-comparative-English-historical-witness-registration-and-tense-intensity",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1376-1983-AAS-OCR-profanat-editorial-diacritic",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1376:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1376-1983-comparative-English-historical-witness-registration",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1376p2-2021-just-penalty-vs-official-guide-expiatory-scope",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1376p2-2021-Latin-comma-spacing-extraction",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1376p2-2021-English-omission-iusta-poena",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Official English omits express Latin just penalty, while retaining general punishment, office deprivation not excluded and repair obligation. Exact official strings and hashes are preserved; local model uses Latin."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1377-1983-AAS-OCR-alienat-editorial-diacritics",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1377:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1377-1983-comparative-English-historical-witness-registration",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1377p1-2021-Latin-hyphen-spacing-extraction",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1377p1-2021-English-omission-active-iusta-poena",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Official English omits express active just penalty adjective but keeps same c1336 §§2–4 range. Exact Latin model preserves reviewed just and applicable candidate classification."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1377:p2@CIC:1377:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1377p2-revised-english-spacing",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p1-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Frozen historical English unavailable; official historical comparative English exact witness identified but central independent source registration pending."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1378p1-revised-english-deprivation-antecedent",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "English expressly lists deprivation of power or office after naming three abused capacities. Latin eorundem refers to power, office and function. Exact official English maintained and model uses Latin."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Historical frozen English unavailable, exact official historical synopsis available pending central source registration."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1378p2-revised-english-just-penalty-phrase",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Both exact official sources retain c1336 §§2–4, while English omits Latin iusta poena's express qualification. Independent translation review remains pending."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p2i1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2i1-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Frozen 1983 English unavailable; exact same clause official comparative historical English available, independent central registration pending."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p2i2-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Frozen 1983 English unavailable; exact official comparative historical translation identified and awaiting central registration."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1378:p3@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1378p3-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Frozen historical English unavailable; exact 1983 comparative translation pending central registration."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1379-1983-original-sacramentum-line-wrap",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1379-1983-historical-english-registration-and-residual-scope",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Historical exact comparative English witness awaiting registration; wording In addition to can obscure the Latin residual scope."
     },
     {
       "worker": 4,
@@ -6237,6 +7227,1006 @@
       "reason": "The mapped pro-president presiding output under legitimate presidential impediment is not separately tied to both the conference?s general meetings and permanent council."
     },
     {
+      "worker": 4,
+      "stable_id": "CIC:454:p1@archive-be259afe3e25",
+      "issue_id": "W4-c454p1-vote-not-scoped-to-plenary-meetings",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped deliberative-vote rule omits the source?s express plenary-meeting scope."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:454:p2@archive-be259afe3e25",
+      "issue_id": "W4-c454p2-auxiliary-member-vote-requires-listed-status",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped c.454 p2 ordinary-vote branch requires diocesan/equivalent or coadjutor status even for auxiliary or other titular conference members whose vote is prescribed by statutes, contrary to the source?s express class. The predicate also represents a generic statute-assigned vote rather than separately identifying deliberative and consultative vote outcomes."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:455:p2@archive-be259afe3e25",
+      "issue_id": "W4-c455p2-electorate-and-recognition-order-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The two-thirds approval field does not identify the source?s electorate of conference prelates with deliberative vote, and the recognition/promulgation fields are not linked by the source?s required order of review before promulgation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:455:p3@archive-be259afe3e25",
+      "issue_id": "W4-c455p3-conference-does-not-determine-promulgation-and-effect-time",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped effect predicate does not encode that the conference itself determines the manner of promulgation and the time when decrees take effect."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:455:p4@archive-be259afe3e25",
+      "issue_id": "W4-c455p4-president-actor-not-under-consent-gate",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source?s consent restriction applies to both conference and its president acting in the name of all bishops; the mapped predicate only constrains conference action and omits a president-specific actor/output."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:457:main@archive-be259afe3e25",
+      "issue_id": "W4-c457-statutory-entrusted-business-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped permanent-council duty omits the source?s responsibility for other affairs entrusted to it according to statutes, despite the structure having an unused corresponding field."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:459:p1@archive-be259afe3e25",
+      "issue_id": "W4-c459p1-greater-good-purpose-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped relation-fostering predicate omits the source?s stated purpose of promoting and protecting the greater good."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:459:p2@archive-be259afe3e25",
+      "issue_id": "W4-c459p2-inventory-link-omits-international-trigger",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The inventory mapping links a bare Apostolic See consultation field rather than the source-conditional international action/program rule, despite a matching conditional declaration existing in the module."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:461:p1@archive-be259afe3e25",
+      "issue_id": "W4-c461p1-hearing-and-per-church-scope-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped c.461 p1 rule omits both the presbyteral council hearing condition and the requirement that a synod be celebrated in each particular church."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:461:p2@archive-be259afe3e25",
+      "issue_id": "W4-c461p2-may-convoke-modeled-as-required",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped c.461 p2 rule converts the source permission to convoke one synod into a requirement to convoke it when the multi-diocese conditions hold."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:462:p2@archive-be259afe3e25",
+      "issue_id": "W4-c462p2-optional-vicar-delegation-modeled-as-required",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped c.462 p2 relation forces delegation instead of representing the bishop?s permission to delegate for individual sessions; the authorized vicar role types are not separately stated."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:463:p1i8@archive-be259afe3e25",
+      "issue_id": "W4-c463p1i8-forane-representative-elector-and-substitute-not-bound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires at least one presbyter from each individual forane vicariate, chosen by all those who have care of souls there, and another presbyter who takes the first presbyter?s place if impeded. SynodForanePresbyterSelectionByCanon463p1 conjoins three independent Prop fields: atLeastOnePresbyterPerForaneVicariateChosen, allWithCareOfSoulsInVicariateChooseRepresentative, and substitutePresbyterChosenForImpediment. DiocesanSynodParticipants has no chosen-presbyter or vicariate identity, electorate relation, or link tying the substitute to the same selected seat; the conjunction does not bind these elements."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:463:p1i9@archive-be259afe3e25",
+      "issue_id": "W4-c463p1i9-two-superior-source-classes-not-distinguished",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source names superiors of both religious institutes and societies of apostolic life that have a house in the diocese, with number and manner determined by the bishop. The model has a single opaque `superiorsWithDiocesanHouseCalled : Prop` field plus the bishop number/manner field; it has no separate source-class fields, typed superior group, or theorem establishing that both named classes are covered. The single proposition may be intended to encode both classes, but that coverage cannot be independently checked from the current representation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:463:p2@archive-be259afe3e25",
+      "issue_id": "W4-c463p2-additional-call-bishop-authority-and-groups-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source permits the diocesan bishop to call additional synod members and names clerics, members of institutes of consecrated life, and lay faithful. SynodOtherMembersByCanon463p2 is only the opaque proposition `otherClericsOrFaithfulMayBeCalled`; DiocesanSynodParticipants contains no bishop-authority input and no separate typed group coverage. The model therefore does not make the source?s actor or category coverage independently verifiable."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:463:p3@archive-be259afe3e25",
+      "issue_id": "W4-c463p3-optional-observer-invitation-forced-and-target-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source says the diocesan bishop may invite some ministers or members of Churches or ecclesial communities not in full communion as observers if he judges it opportune. The model defines SynodObserversByCanon463p3 as observerInvitationJudgedOpportune -> nonCatholicObserverInvited, so once the condition holds invitation is forced rather than permitted. Its two fields also lack an explicit bishop actor and do not distinguish the eligible minister/member observer classes."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:464:main@archive-be259afe3e25",
+      "issue_id": "W4-c464-notice-of-impediment-to-bishop-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 464 has two requirements for a synod member prevented by legitimate impediment: the member cannot send a proxy to attend in the member?s name, and the member must inform the diocesan bishop of the impediment. SynodNoProxyByCanon464 models only the no-proxy prohibition, and DiocesanSynodParticipation has no notice-to-bishop field or notification-duty predicate."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:465:main@archive-be259afe3e25",
+      "issue_id": "W4-c465-all-questions-member-session-scope-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 465 requires all proposed questions to be submitted to free discussion by synod members during sessions of the synod. The model uses only the opaque proposition `synodQuestionsDiscussedFreely`; it has no proposed-question identity, universal coverage over proposed questions, member relation, or session scope. The full source scope therefore cannot be independently verified."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:466:main@archive-be259afe3e25",
+      "issue_id": "W4-c466-bishop-signature-and-publication-authority-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 466 assigns the sole legislator role to the diocesan bishop, gives other synod members only a consultative vote, and separately requires the bishop alone to sign synodal declarations and decrees, which can be published by his authority alone. SynodLegislatorByCanon466 models only bishopAloneLegislates and membersHaveConsultativeVote; DiocesanSynod has no signature or publication-authority fields or relations."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:467:main@archive-be259afe3e25",
+      "issue_id": "W4-c467-bishop-communication-actor-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 467 assigns the duty to communicate synodal declaration/decree texts to the diocesan bishop and names both the metropolitan and the conference of bishops as recipients. The mapped relation correctly includes the source texts and both recipients, but `transmittedToMetropolitanAndConference` is a generic transmission proposition with no communicator/actor input tying the act to the diocesan bishop."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:468:p1@archive-be259afe3e25",
+      "issue_id": "W4-c468p1-competence-forced-action-and-merged-remedies",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source gives the diocesan bishop competence to suspend and to dissolve the diocesan synod according to prudent judgment. BishopSuspendsSynodByCanon468p1 is `bishopPrudentJudgment -> synodSuspendedOrDissolved`, so it forces an action whenever prudent judgment holds and uses one disjunctive outcome for the two distinct source acts. It does not preserve the bishop?s permission/competence as a choice among non-action, suspension, and dissolution."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:468:p2@archive-be259afe3e25",
+      "issue_id": "W4-c468p2-successor-decision-and-duration-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 468 p2 says the synod is interrupted by law itself when the episcopal see is vacant or impeded, until the succeeding diocesan bishop decides to continue it or declares it terminated. SynodInterruptionByCanon468p2 models only seeVacantOrImpeded -> synodInterruptedByLaw; DiocesanSynod has no succeeding-bishop decision, continuation, or termination outcome and cannot express the ?until? duration."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:471:main@archive-be259afe3e25",
+      "issue_id": "W4-c471-universal-admitted-officeholder-scope-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The c.471 lead-in applies its following duties to all persons admitted to offices in the curia. CuriaOfficeDutyByCanon471 conjoins generic officeholderPromisesFaithfulService and officeholderObservesSecrecy propositions, but DiocesanCuria has no admission predicate, officeholder domain, or universal relation binding every admitted person to those duties. The universal subject scope cannot be checked from the current model."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:471:maini1@archive-be259afe3e25",
+      "issue_id": "W4-c471i1-law-or-bishop-determined-performance-manner-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 471 p1 requires the promise to fulfill the curial function faithfully according to the manner determined by law or by the bishop. The mapped officeholderPromisesFaithfulService proposition captures a faithful-service promise but has no manner input or relation to a manner determined by law or the bishop."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:471:maini2@archive-be259afe3e25",
+      "issue_id": "W4-c471i2-secrecy-limits-and-manner-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 471 p2 requires curial officeholders to observe secrecy within the limits and according to the manner determined by law or by the bishop. The mapped officeholderObservesSecrecy proposition has no limit inputs or relation to manner determined by law or the bishop."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:473:p1@archive-be259afe3e25",
+      "issue_id": "W4-c473p1-bishop-all-affairs-and-entrusted-people-scope-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 473 p1 directs the diocesan bishop to take care that all affairs pertaining to administration of the whole diocese are duly coordinated and ordered to attain more suitably the good of the portion of the People of God entrusted to him. CuriaAdministrationByCanon473p1 contains only generic diocesanBusinessCoordinated and diocesanGoodAdvanced propositions; it does not bind them to the bishop, all whole-diocese administrative affairs, or the entrusted people."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:473:p2@archive-be259afe3e25",
+      "issue_id": "W4-c473p2-vicar-roles-and-moderator-bishop-authority-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source says the bishop himself coordinates the pastoral action of vicars general and episcopal vicars. It also says an expediently appointed priest moderator acts under the bishop?s authority when coordinating administrative matters and ensuring curial members fulfill their offices. CuriaPastoralCoordinationByCanon473p2 uses a generic bishopCoordinatesVicarPastoralAction proposition with no vicar-role distinction, and generic moderator coordination/care propositions with no under-bishop-authority relation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:473:p3@archive-be259afe3e25",
+      "issue_id": "W4-c473p3-one-of-multiple-vicars-general-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 473 p3 says that unless the bishop judges local circumstances otherwise, the moderator is to be appointed from the vicars general; if there are several, one of those vicars general is to be appointed. CuriaModeratorDefaultByCanon473p3 has only a generic vicarGeneralAppointedModeratorByDefault proposition with no number-of-vicars condition or one-of-several identity/selection relation, so the specified cardinality/choice cannot be independently verified."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:473:p4@archive-be259afe3e25",
+      "issue_id": "W4-c473p4-bishop-discretion-and-pastoral-purpose-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 473 p4 says that where the bishop judges it expedient, he may establish an episcopal council to foster pastoral action more suitably, consisting of vicars general and episcopal vicars. The mapped predicate only says that if `episcopalCouncilEstablishedWhenExpedient` holds, it is composed of those vicar roles. It has no explicit bishop decision/permission relation and no relation tying establishment to the stated pastoral-promotion purpose."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:474:main@archive-be259afe3e25",
+      "issue_id": "W4-c474-second-signature-omitted-and-notice-misclassified",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 474 requires, for validity, both the signature of the originating ordinary and a simultaneous signature by the curia chancellor or a notary. It separately obliges the chancellor to inform the moderator of the acts. CuriaActValidityByCanon474 gates effect only on juridicEffectAct, ordinarySignature, and generic properlyNotified: it omits the chancellor/notary signature and makes notice a validity condition, with no chancellor-to-moderator actor/recipient binding."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:475:p1@archive-be259afe3e25",
+      "issue_id": "W4-c475p1-mandatory-bishop-appointment-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 475 p1 requires the diocesan bishop to appoint a vicar general in each diocese. The mapped VicarGeneralPowerByCanon475 only says that if a vicar is already appointed, that vicar has ordinary executive power and a whole-diocese scope; it does not require appointment, identify the bishop as appointing actor, or bind that scope to assisting the bishop in governance of the whole diocese."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:475:p2@archive-be259afe3e25",
+      "issue_id": "W4-c475p2-default-one-and-exception-permission-polarity",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 475 p2 states one vicar general is the general rule unless diocesan size, population, or other pastoral reasons suggest otherwise. GeneralVicarNumberByCanon475p2 is `diocesanSizeOrPastoralNeedForMore -> Not oneGeneralVicarAsRule`: it does not require one by default when there is no exception, and it forces not-one whenever an exception condition is present, although the source only permits departure from the general rule."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:476:main@archive-be259afe3e25",
+      "issue_id": "W4-c476-alternative-scope-and-ordinary-power-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 476 allows the diocesan bishop, when governance requires, to appoint one or more episcopal vicars with scope in a specific part of the diocese, a certain kind of affairs, the faithful of a specific rite, or a specific group of persons. They have the same ordinary power as a vicar general under following canons. EpiscopalVicarScopeByCanon476 only gives an appointed vicar a conjunction of properPartOfDiocese, determinedByBishop, and specialSubjectMatter; it forces part and subject-matter scopes together and omits the need, one-or-more cardinality, alternatives, and equivalent ordinary power."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:477:p1@archive-be259afe3e25",
+      "issue_id": "W4-c477p1-canon406-and-nonauxiliary-term-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 477 p1 states that vicars general and episcopal vicars may be freely appointed/removed by the diocesan bishop without prejudice to canon 406, and that an episcopal vicar who is not an auxiliary bishop is appointed only for a term fixed in the appointment act. VicarAppointmentByCanon477p1 models only free appointment/removal; it has no canon 406 relation, vicar subtype, or appointment-term input."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:477:p2@archive-be259afe3e25",
+      "issue_id": "W4-c477p2-optional-replacement-and-episcopal-vicar-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 477 p2 says the diocesan bishop can appoint another to take a vicar general?s place when that vicar is absent or legitimately impeded, and that the same norm applies to an episcopal vicar. VicarReplacementByCanon477p2 is absenceOrLegitimateImpediment -> bishopAppointsSubstitute, which forces appointment under the condition, and VicarGeneralSupplement has no explicit general/episcopal vicar class distinction."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:478:p1@archive-be259afe3e25",
+      "issue_id": "W4-c478p1-commendation-qualities-and-kinship-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 478 ?1 requires priests at least thirty years old, qualified in canon law or theology, and commended for sound doctrine, integrity, prudence, and administrative experience. VicarQualificationByCanon478p1 has a generic goodReputation field that does not separately expose those four stated qualities, and adds a kinship restriction that is not in ?1 (the canon 478 ?2 relationship restriction is separately scoped)."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:479:p1@archive-be259afe3e25",
+      "issue_id": "W4-c479p1-all-administrative-acts-and-exceptions-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 479 ?1 grants the vicar general, by virtue of office, the diocesan bishop?s law-based executive power across the whole diocese to place all administrative acts, except acts reserved by the bishop or acts requiring a special mandate by law. The mapped VicarGeneralPowerByCanon475 only states that appointment implies ordinary executive power and whole-diocese scope; DiocesanVicar has no all-administrative-acts, bishop-reservation, or special-mandate fields."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:479:p2@archive-be259afe3e25",
+      "issue_id": "W4-c479p2-inventory-paragraph-sign-mojibake",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:479:p2@archive-be259afe3e25",
+      "issue_id": "W4-c479p2-alternative-scopes-and-reservations-unmodeled",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 479 ?2 grants an episcopal vicar the same power described in ?1 only over the appointed territorial part, type of affairs, rite, or group, except cases reserved by the bishop or a vicar general and cases requiring a special mandate by law. The reused EpiscopalVicarScopeByCanon476 forces a territorial-part field and a special-subject-matter field together, instead of representing the source alternatives, and has no bishop/vicar-general reservation or special-mandate inputs."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:479:p3@archive-be259afe3e25",
+      "issue_id": "W4-c479p3-rescript-scope-overrestricted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 479 ?3 makes execution of rescripts pertain to vicars general and episcopal vicars within their competence, subject to the express-provision/personal-qualification exceptions. The model?s only rescript trigger is `apostolicRescriptToBeExecuted`, although the source qualifies habitual faculties as granted by the Apostolic See but states ?rescriptorum exsecutio? without that restriction. Consequently it does not expose other rescripts as inputs to the transfer rule."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:480:main@archive-be259afe3e25",
+      "issue_id": "W4-c480-important-affairs-report-recipient-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 480 requires vicars general and episcopal vicars to report the important affairs to the diocesan bishop. VicarReportingByCanon480Facts has an importantAffairsReported proposition but no recipient relation or field binding a report to the diocesan bishop. The model also represents the no-contrary-action duty; this finding concerns the missing report destination."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:481:p1@archive-be259afe3e25",
+      "issue_id": "W4-c481p1-canon406409-proviso-scope-needs-specialist-review",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped VicarCessationByCanon481p1 places the canon 406/409 exception only inside the vacancy branch and does not apply that exception to notified removal. The pinned text places ?salvis cann. 406 et 409? immediately with the removal clause and separately lists vacancy. This is a text-to-model scope discrepancy requiring Worker1 and qualified canonical review; no conclusion is made about the legal effect of cann. 406/409."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:481:p2@archive-be259afe3e25",
+      "issue_id": "W4-c481p2-episcopal-dignity-exception-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 481 ?2 states that the power of a vicar general and episcopal vicar is suspended when the diocesan bishop?s function is suspended, unless those vicars are bishops. VicarSuspensionByCanon481p2 is an unconditional implication from suspended bishop function to suspended vicar power, and DiocesanVicar has no field for episcopal dignity."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:482:p1@archive-be259afe3e25",
+      "issue_id": "W4-c482p1-curial-act-duties-and-particular-law-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 482 ?1 requires appointment of a chancellor in every curia and makes the principal function, unless particular law provides otherwise, care that curial acts are drawn up, issued, and kept in the curia archive. ChancellorByCanon482p1 only conjoins a generic appointment proposition with chancellorKeepsActs; the mapped structure has no every-curia domain, draw-up/issue relation, or particular-law exception."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:482:p2@archive-be259afe3e25",
+      "issue_id": "W4-c482p2-permission-modeled-as-required-appointment",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 482 ?2 says that if it seems necessary, an assistant can be given to the chancellor and titled vice-chancellor. ViceChancellorByCanon482p2 is `needViceChancellor ? viceChancellorAppointed`, which makes appointment mandatory whenever the need proposition is true instead of preserving the source?s permission."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:483:p1@archive-be259afe3e25",
+      "issue_id": "W4-c483p1-writing-route-and-authenticity-scope-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 483 ?1 permits appointment of other notaries and provides that their writing or signature establishes public authenticity for any acts, only judicial acts, or acts of a particular case or affair. NotaryScopeByCanon483p1 models only signature authenticity leading to a generic specified scope; it has no writing path or representation of the three alternative act scopes."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:483:p2@archive-be259afe3e25",
+      "issue_id": "W4-c483p2-chancellor-and-notary-reputation-scope-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 483 ?2 imposes both the conditional priest-notary rule and a reputation requirement on the chancellor and notaries. NotaryPriestByCanon483p2 captures the priest condition. A generic notaryImpeccableReputation field and a predicate named NotaryByCanon483p1 exist, but the p2 mapped declarations do not bind that reputation proposition to both chancellor and notaries, and there is no chancellor-specific reputation relation in DiocesanArchive."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:484:main@archive-be259afe3e25",
+      "issue_id": "W4-c484-main-leadin-mapped-to-item-two-duty",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The stable ID CIC:484:main maps only the lead-in ?It is the duty of notaries:?; the provision itself states no numbered duty. The mapped NotaryRecordByCanon484 relation and theorem instead project faithful recording and place/date, which belong to a distinct numbered item and are separately assigned. This is a source-to-declaration identity mismatch."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:484:maini2@archive-be259afe3e25",
+      "issue_id": "W4-c484i2-missing-subscription-and-date-components",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires faithful writing of what occurred and requires that it be subscribed with a notation of place, day, month, and year. NotaryRecordByCanon484 only asserts instrumentsRecordedFaithfully and placeAndDateRecorded; the mapped structure has no subscription/signature relation and no separate place/day/month/year components. The exact source therefore contains a signing requirement that the mapped predicate does not encode."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:484:maini3@archive-be259afe3e25",
+      "issue_id": "W4-c484i3-furnishing-and-declaration-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires furnishing acts or instruments from the records to a legitimate requester, observing what is required, and declaring copies to conform to the original. ConformingNotarialCopiesByCanon484i3 only says that a legitimate request entails notaryCopiesConformToOriginal. It does not encode furnishing the requested acts/instruments, their origin from the records, or the notary?s declaration of conformity."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:486:p1@archive-be259afe3e25",
+      "issue_id": "W4-c486p1-shared-mapping-adds-p2-duties",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The p1 source requires all documents concerning the diocese or parishes to be protected with greatest care. Its mapped DiocesanArchiveCareByCanon486 relation additionally requires an archive established in a safe place and an inventory/synopsis maintained. Those are distinct p2-style duties absent from the exact p1 source span; the shared mapping conflates the p1 duty with additional provisions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:486:p2@archive-be259afe3e25",
+      "issue_id": "W4-c486p2-missing-per-curia-order-and-lock",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 486 ?2 requires an archive in each curia, in a safe place, for instruments and writings concerning the diocese?s spiritual and temporal affairs, arranged in proper order and diligently locked. The mapped DiocesanArchiveCareByCanon486 relation has no every-curia or subject-matter scope and no ordering or locking conjunct. In particular, its predicate can be satisfied while archiveLocked is false, contrary to the source?s express diligenter clausa requirement."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:486:p3@archive-be259afe3e25",
+      "issue_id": "W4-c486p3-shared-mapping-adds-p1-p2-duties",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The exact p3 source requires preparation of an inventory or catalogue of documents contained in the archive, with a brief synopsis of each writing. The shared DiocesanArchiveCareByCanon486 mapping includes inventoryAndSynopsisMaintained but also conjoins protection of diocesan/parish documents and establishing an archive in a safe place, neither of which is stated in this p3 item. The stable-ID mapping therefore attributes p1/p2 duties to p3."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:487:p1@archive-be259afe3e25",
+      "issue_id": "W4-c487p1-key-exclusivity-and-permissions-unmodeled",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires the archive to be locked; permits only the bishop and chancellor to hold its key; and allows entry only with the bishop or curia moderator together with the chancellor?s permission. OrdinaryArchiveAccessByCanon487p1 asserts only archiveLocked, bishopOrChancellorHasKey, and a generic permissionForEntry. It has no keyholder exclusivity, no actor-specific permission relation, and no conjunction requiring the chancellor plus bishop/moderator."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:487:p2@archive-be259afe3e25",
+      "issue_id": "W4-c487p2-copy-right-scope-unmodeled",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source right belongs to those with an interest, for documents public by nature and concerning the status of their own person; it allows receipt personally or through a procurator of an authentic written or photostatic document. CopyRightByCanon487p2 reduces the trigger to generic legitimateCopyRequest and the result to authenticCopyProvided. It does not encode interested-party standing, the two document-scope limits, written/photostatic form, or receipt through an agent."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:488:main@archive-be259afe3e25",
+      "issue_id": "W4-c488-archive-removal-permission-structure-unmodeled",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source allows removal only for a brief time and with consent of the bishop or curia moderator together with the chancellor. OrdinaryRemovalByCanon488 represents briefRemoval and a generic bishopOrChancellorConsentsToRemoval proposition; it has no curia-moderator actor and no relation requiring the chancellor plus either the bishop or moderator."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:489:p1@archive-be259afe3e25",
+      "issue_id": "W4-c489p1-archive-immovability-and-locking-unmodeled",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires a secret archive or, at minimum, a cabinet or chest in the common archive, totally closed and locked, immovable from its place, for careful custody of documents to be kept secret. SecretArchiveCustodyByCanon489p1 only asserts a secure cabinet and safeguarded secret documents; it does not encode the archive alternative, total locking/sealing, or immovability."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:490:p2@archive-be259afe3e25",
+      "issue_id": "W4-c490p2-vacancy-opening-restriction-not-encoded",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "When the see is vacant, the source prohibits opening the secret archive or cabinet except in a case of true necessity, by the diocesan administrator. SecretArchiveVacancyByCanon490p2 is only (seeVacant ? trueNecessity) ? administratorOpensSecretArchive. It imposes no prohibition on the administrator opening when necessity is false and contains no actor relation barring others. A compiled counterexample has vacancy true, necessity false, administrator opening true, while the mapped implication still holds vacuously."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:491:p1@archive-be259afe3e25",
+      "issue_id": "W4-c491p1-preservation-and-church-scope-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source places on the diocesan bishop a duty to ensure careful preservation of acts and documents of cathedral, collegiate, parish, and other churches in the territory, as well as preparation of two-copy inventories/catalogues with one copy in each archive. DistributedInventoryByCanon491p1 represents only inventory count and placement; it does not include the bishop oversight, careful preservation, or listed church/document scope."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:491:p2@archive-be259afe3e25",
+      "issue_id": "W4-c491p2-systematic-arrangement-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires the diocesan bishop to ensure that a historical archive is maintained in the diocese and that valuable records in it be carefully preserved and systematically arranged. HistoricalArchiveByCanon491p2 asserts only historicalArchiveMaintained and valuableRecordsPreserved; no relation requires the records to be systematically organized."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:491:p3@archive-be259afe3e25",
+      "issue_id": "W4-c491p3-rule-setter-and-document-scope-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source covers acts and documents referred to in ??1?2 and requires that diocesan-bishop-set norms govern their inspection or removal. InspectionAndRemovalByCanon491p3 is a generic diocesanRulesGovernInspectionOrRemoval proposition; it does not identify the bishop as the norm setter or link the rules to the specified archive documents."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:492:p1@archive-be259afe3e25",
+      "issue_id": "W4-c492p1-finance-council-composition-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 492 ?1 requires in each diocese a finance council presided over by the diocesan bishop or delegate and consisting of at least three faithful members, truly expert in economic affairs and civil law and outstanding in integrity, appointed by the bishop. FinanceCouncilByCanon492p1 includes only council establishment and bishop/delegate presiding; it has no minimum membership, qualifications, integrity, or bishop-appointment relation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:492:p2@archive-be259afe3e25",
+      "issue_id": "W4-c492p2-repeat-term-permission-unmodeled",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 492 ?2 requires a five-year appointment for finance-council members and expressly permits their reappointment for additional five-year periods after that term ends. FinanceCouncilTermByCanon492p2 only models that an appointed member has a fiveYearTerm; it has no renewal/reappointment period or permission relation, so the source?s repeated-term option cannot be tested."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:493:main@archive-be259afe3e25",
+      "issue_id": "W4-c493-approval-and-book-v-duties",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The clause requires an annual income/expenditure forecast for the whole diocesan administration according to the bishop?s indications and, at year end, approval (probare) of the receipts and expenditures account. The mapping encodes a generic annual budget duty and currentYearAccountsReviewed, which does not state approval. It also omits the clause?s express additional Book V duties; the extent of that cross-canon relation needs qualified review and is not interpreted here."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:494:p1@archive-be259afe3e25",
+      "issue_id": "W4-c494p1-appointment-actor-and-qualifications-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires appointment in each diocese by the bishop, after hearing both the college of consultors and finance council, of an economist genuinely expert in economic affairs and outstanding in integrity. FinanceOfficerAppointmentByCanon494p1 only states that the two hearings imply that an officer is appointed; it does not encode the appointing actor, diocesan scope, or expertise/integrity qualifications."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:494:p2@archive-be259afe3e25",
+      "issue_id": "W4-c494p2-appointment-and-renewal-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 494 ?2 combines a five-year economist appointment, permission to appoint again for further five-year terms after expiry, and an in-term removal restriction requiring grave cause judged by the bishop after hearing both councils. The mapped p2 declarations include only EconomistRemovalByCanon494p2, which captures the removal conditions; they do not include the appointment term or post-expiry reappointment permission."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:494:p3@archive-be259afe3e25",
+      "issue_id": "W4-c494p3-expense-source-and-order-limits-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires the economist to administer diocesan goods according to the finance council?s defined budget and under the bishop?s authority, and to make expenses from established diocesan income only as legitimately ordered by the bishop or persons deputed by him. FinanceAdministrationByCanon494p3 only requires administration to be under bishop authority and budget; it has no established-income source or legitimate expense-order relation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:494:p4@archive-be259afe3e25",
+      "issue_id": "W4-c494p4-economist-and-account-content-unbound",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires the economist, each year, to render an account of receipts and expenses to the finance council. The mapped FinanceAccountByCanon494p4 relation captures annual account rendering and receipt by the finance council, but the structure does not bind the renderer to the economist or specify that the account contains receipts and expenses."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:495:p1@archive-be259afe3e25",
+      "issue_id": "W4-c495p1-council-composition-and-pastoral-purpose-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source defines the presbyteral council as a group of priests and senate of the bishop in each diocese, representing the presbyterium and assisting the bishop in governing the diocese according to law so that the pastoral good of the entrusted people is promoted as much as possible. The mapped predicate captures establishment, representation, and generic assistance only; it does not model priest membership, the senate relation, conformity to law, or the pastoral-good end."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:495:p2@archive-be259afe3e25",
+      "issue_id": "W4-c495p2-letter-availability-substitutes-for-hearing",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "For serious matters, the source requires the vicar or prefect to hear the council?s opinion; letter is an allowed manner of hearing it. MissionCouncilByCanon495p2 instead accepts councilHeard ? consultationByLetterAllowed. A witness with councilHeard false and only the letter method marked allowed satisfies the mapped predicate, so mere permission to consult by letter can substitute for actually hearing the council?s opinion."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:497:main@archive-be259afe3e25",
+      "issue_id": "W4-c497-main-leadin-mapped-to-subitem-duties",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The exact main source span is only the lead-in ?As regards the designation of members of the presbyteral council:?. The mapped PresbyteralDesignationByCanon497 and theorem project the substantive subitem rules for approximately half being freely elected, some members ex officio, and some bishop appointments. Those rules belong to the separate subitem stable IDs and are not stated by this lead-in alone."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:497:maini1@archive-be259afe3e25",
+      "issue_id": "W4-c497i1-shared-designation-rule-overclaims",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source item requires approximately half of the presbyteral-council membership to be freely elected by priests themselves under the following canons and statutes. The shared PresbyteralDesignationByCanon497 predicate also requires ex-officio membership and bishop appointments, which belong to separate i2/i3 source items; moreover, the election field does not identify priests as electors or bind the election to the stated canons/statutes."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:497:maini2@archive-be259afe3e25",
+      "issue_id": "W4-c497i2-shared-designation-rule-overclaims",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source i2 requires some priests to be ex-officio members according to statutes. The shared PresbyteralDesignationByCanon497 predicate includes that condition but also requires the approximate-half freely elected mode from i1 and bishop appointment mode from i3. Those additional rules are separate source items and do not appear in i2."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:497:maini3@archive-be259afe3e25",
+      "issue_id": "W4-c497i3-shared-designation-rule-overclaims",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source i3 gives the diocesan bishop the freedom to appoint some presbyteral-council members. The shared PresbyteralDesignationByCanon497 predicate also requires i1?s approximate-half free-election rule and i2?s ex-officio membership rule; those belong to separately assigned subitems, not i3."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:498:p1@archive-be259afe3e25",
+      "issue_id": "W4-c498p1-main-leadin-mapped-to-subitems",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The p1 main span is only the lead-in ?Those who have active and passive voice in the constitution of the presbyteral council are:?. PresbyteralElectorateByCanon498p1 and its theorem apply the eligibility conclusion to the two substantive classes in separately assigned p1i1/p1i2. The main lead-in itself states no class or operative eligibility rule."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:498:p1i1@archive-be259afe3e25",
+      "issue_id": "W4-c498i1-shared-predicate-adds-i2-class",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The i1 source class is all secular priests incardinated in the diocese. The shared PresbyteralElectorateByCanon498p1 predicate adds the i2 class of other resident priests with an office for the good of the diocese, so those separate i2 persons receive active/passive eligibility under the i1 stable ID."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:498:p1i2@archive-be259afe3e25",
+      "issue_id": "W4-c498i2-shared-predicate-adds-i1-class",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The i2 source class is non-incardinated secular priests and priests of religious institutes or societies of apostolic life who reside in the diocese and exercise an office for its good. The shared PresbyteralElectorateByCanon498p1 also applies to the separately listed i1 class of all secular priests incardinated in the diocese, so that class receives rights under i2 as well."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:499:main@archive-be259afe3e25",
+      "issue_id": "W4-c499-unconditional-diversity-outcomes",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "RepresentativeElectionByCanon499 imposes unconditional actual representation across different ministries and diocesan regions, while c499 describes special consideration of those dimensions under an insofar-as-possible qualifier. The mapped module is Worker 1-owned."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:500:p3@archive-be259afe3e25",
+      "issue_id": "W4-c500-p3-source-model-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The `bishopAlonePublishesCouncilDeterminations` field has no relation to ?2 matters, so the model does not preserve the source?s stated scope. Worker 1 owns this module."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:501:p2@archive-be259afe3e25",
+      "issue_id": "W4-c501-p2-source-model-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source?s consultors-transfer rule is absent from the mapped predicate and structure; Worker 1 owns the module."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:501:p3@archive-be259afe3e25",
+      "issue_id": "W4-c501-p3-source-model-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source conditions and outcomes are materially incomplete in PresbyteralCouncilDissolutionByCanon501p3; Worker 1 owns the module."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:502:p1@archive-be259afe3e25",
+      "issue_id": "W4-c502p1-term-expiry-continuity-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source also requires the college of consultors to continue exercising its proper functions after the five-year term expires until a new college is constituted. ConsultorsSelectionByCanon502p1 models selection from council members, six to twelve members, bishop appointment, and a five-year term, but contains no continuation-until-replacement condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:502:p4@archive-be259afe3e25",
+      "issue_id": "W4-c502p4-law-exception-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source assigns consultors functions to the mission council in an apostolic vicariate or prefecture unless another law provides otherwise. MissionConsultorsEquivalentByCanon502p4 represents only that the mission council assumes consultors functions; it has no statutory-exception condition, making the assignment unconditional."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:503:main@archive-be259afe3e25",
+      "issue_id": "W4-c503-cathedral-only-functions-broadened",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source assigns additional functions entrusted by law or the diocesan bishop specifically to a cathedral chapter, while the mapped predicate requires furtherFunctionsAssignedByLawOrBishop for both cathedral and collegial chapters."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:505:main@archive-be259afe3e25",
+      "issue_id": "W4-c505-prior-timing-extra-condition",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The model requires `priorBishopApproval` for statute amendment or abrogation, while the Latin says the change may not occur unless the same diocesan bishop approves it (`nisi approbante eodem Episcopo`). The source identifies the approving authority but does not state a separate temporal-order condition; prior approval may be stronger than the source wording."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:506:p1@archive-be259afe3e25",
+      "issue_id": "W4-c506p1-liceity-universal-law-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires chapter statutes to define the conditions necessary for both validity and liceity of chapter business, without prejudice to the prescripts of universal law. The model?s `chapterMeetingAndValidityConditionsDefined` names validity but has no liceity or universal-law preservation condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:507:p1@archive-be259afe3e25",
+      "issue_id": "W4-c507p1-region-practice-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires the chapter offices to be constituted according to the statutes after taking account of practice prevailing in the region. The model includes the president and other statutory offices but does not model the regional-practice consideration."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:509:p1@archive-be259afe3e25",
+      "issue_id": "W4-c509p1-confirmation-and-revocation-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source additionally requires the diocesan bishop to confirm the person elected by the chapter to preside and revokes any contrary privilege. CanonryAppointmentByCanon509 models the bishop?s canonry conferral after hearing the chapter and excludes the diocesan administrator, but omits both the confirmation duty and privilege revocation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:509:p2@archive-be259afe3e25",
+      "issue_id": "W4-c509p2-qualified-event-antecedent",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source says the diocesan bishop is to confer canonries only on priests who meet the stated doctrine, integrity, and ministry criteria. The model antecedent is already `canonryConferredOnSuitablePriest`, then implies those criteria; it does not model an unqualified canonry conferral and prohibit or exclude a nonqualifying recipient."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:510:p2@archive-be259afe3e25",
+      "issue_id": "W4-c510p2-maps-p3-obligations",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The c510 ?2 stable ID maps CombinedParishChapterByCanon510p2p3, which conjoins the pastor designation and rights/duties in ?2 with the coordination, non-obstruction, and conflict-resolution rules from the separately assigned ?3. This p2 mapping therefore includes a sibling subitem?s requirements."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:510:p3@archive-be259afe3e25",
+      "issue_id": "W4-c510p3-maps-p2-and-lacks-norm-act",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The c510 ?3 stable ID maps the shared ?2??3 predicate, so it also requires the ?2 pastor designation and rights/duties. The ?3 source instead requires the diocesan bishop to establish definite coordinating norms, prevent mutual obstruction, and resolve conflicts with special care for pastoral needs."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:511:main@archive-be259afe3e25",
+      "issue_id": "W4-c511-council-functions-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon511 also assigns the pastoral council functions under the bishop?s authority: investigating, evaluating, and proposing practical conclusions about pastoral matters. PastoralCouncilEstablishmentByCanon511 models only circumstance-conditioned establishment, so the operational duties and bishop-authority limitation are absent."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:512:p1@archive-be259afe3e25",
+      "issue_id": "W4-c512p1-shared-p1p2p3-predicate",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The p1 stable ID maps the combined p1?p3 PastoralCouncilMembershipByCanon512 conjunction. It adds p3?s firm-faith/morals/prudence requirement to p1 and does not represent the source requirement that members be designated by a method determined by the diocesan bishop."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:512:p2@archive-be259afe3e25",
+      "issue_id": "W4-c512p2-coarse-shared-membership-predicate",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The p2 source requires designated faithful to truly reflect the diocesan portion of the people of God with regard to regions, social conditions, professions, and apostolic participation. The mapped shared predicate offers only a coarse clerics/religious/laity representation field, has no distinct regional/social/professional/apostolate dimensions, and also imports p1 and p3 requirements."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:512:p3@archive-be259afe3e25",
+      "issue_id": "W4-c512p3-cross-scoped-membership-predicate",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The p3 stable ID maps PastoralCouncilMembershipByCanon512 as a single p1?p3 conjunction. It therefore makes full communion and representative composition conditions part of p3, although this source subitem states only that designees must be outstanding in firm faith, good morals, and prudence."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:513:p1@archive-be259afe3e25",
+      "issue_id": "W4-c513p1-bishop-issued-statutes-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source says the pastoral council?s term follows statutory prescriptions issued by the bishop. PastoralCouncilTermByCanon513p1 only requires a statutory term; it does not require the governing statutes to be issued by the bishop (although a field for bishopStatutesGovernTerm exists elsewhere in the structure)."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:514:p1@archive-be259afe3e25",
+      "issue_id": "W4-c514p1-bishop-preside-publish-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon514 ?1 assigns the diocesan bishop alone three functions: convening the pastoral council according to apostolic needs, presiding over it, and making public what was handled in it. The mapped predicate contains consultative vote and bishop-convenes-as-needed fields, but omits the presiding and exclusive-publication duties."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:514:p2@archive-be259afe3e25",
+      "issue_id": "W4-c514p2-convocation-mapped-as-meeting",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires the pastoral council to be convoked at least once a year. PastoralCouncilMeetingFrequencyByCanon514p2 requires only that it meet at least annually, which does not expressly encode a convocation by the bishop (the actor assigned in ?1)."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:515:p1@archive-be259afe3e25",
+      "issue_id": "W4-c515p1-definition-relations-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source defines a parish as a stable community in a particular church whose pastoral care is entrusted, under diocesan-bishop authority, to a priest as its own pastor. ParishDefinitionByCanon515p1 includes only stable community, constituted in a particular church, and entrusted to a pastor; it omits the priest qualification, own-pastor status, and bishop-authority relationship."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:516:p1@archive-be259afe3e25",
+      "issue_id": "W4-c516p1-quasi-parish-definition-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source both gives quasi-parish equivalence to a parish unless law provides otherwise and defines a quasi-parish as a community in a particular church entrusted to a priest as its own pastor, not yet erected as a parish due to particular circumstances. QuasiParishTreatmentByCanon516p1 models only equivalence subject to an exception and omits the defining attributes."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:517:p1@archive-be259afe3e25",
+      "issue_id": "W4-c517p1-moderator-accountability-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "When circumstances require joint pastoral care by several priests in solidum, the source also requires one priest to be moderator, direct the joint action, and answer for it to the bishop. CollaborativeCareByCanon517p1 models only circumstance-conditioned entrustment to several priests in solidum and omits the moderator functions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:517:p2@archive-be259afe3e25",
+      "issue_id": "W4-c517p2-priest-powers-and-party-classes-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "When the bishop entrusts participation in parish pastoral care to a deacon, another non-priest, or a community because of a priest shortage, the source requires him to appoint a priest provided with a pastor?s powers and faculties to moderate the care. The model includes shortage, bishop judgment, participation, and priest moderator, but not the priest?s powers/faculties or the explicitly listed entrusted party classes."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:518:main@archive-be259afe3e25",
+      "issue_id": "W4-c518-personal-parish-ground-conjunction",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source presents rite, language, nationality, or another defined reason as alternative grounds for a personal parish. PersonalParishCriteriaByCanon518 instead conjoins (rite OR language) with (nationality OR other reason), requiring two categories at once; it also adds personalBoundaryDefined, which is not stated in the source clause."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:520:p1@archive-be259afe3e25",
+      "issue_id": "W4-c520p1-actor-recipient-priest-conditions-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon520 ?1 also limits entrustment to a clerical religious institute or clerical society of apostolic life, assigns the decision to the diocesan bishop (not a diocesan administrator), and requires one priest to be pastor?or moderator when care is entrusted in solidum. The mapped predicates capture only the juridic-person exclusion and major-superior consent."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:520:p2@archive-be259afe3e25",
+      "issue_id": "W4-c520p2-financial-arrangements-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires the written agreement to define expressly and accurately the work, persons assigned, and financial matters. The model includes term, written agreement, and work/persons but omits the required financial arrangements and the explicit accuracy requirement."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:521:p2@archive-be259afe3e25",
+      "issue_id": "W4-c521p2-particular-law-qualities-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon521 ?2 also requires the pastor to possess qualities required by universal or particular law for the specific parish. PastorSuitabilityByCanon521p2 models sound doctrine, moral integrity, zeal for souls, and other virtues but has no parish-specific universal/particular-law qualification condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:521:p3@archive-be259afe3e25",
+      "issue_id": "W4-c521p3-suitability-implication-reversed",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source makes clear evidence of suitability, assessed by a method determined by the diocesan bishop (including examination as one possible method), a prerequisite for conferral of the pastor office. PastorSuitabilityByCanon521p3 instead states suitabilityClearlyEvident ? officeValidlyConferred, reversing the source?s prerequisite direction, and has no bishop-determined assessment-method condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:522:main@archive-be259afe3e25",
+      "issue_id": "W4-c522-indefinite-default-omitted",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires stability and an indefinite appointment as the default, allowing a fixed-term appointment only if the conference of bishops has permitted it by decree. StablePastorAppointmentByCanon522 models only fixed-term appointment ? conference authorization and does not require indefinite appointment when authorization is absent."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:523:main@archive-be259afe3e25",
+      "issue_id": "W4-c523-c682-caveat-needs-cross-canon-review",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source begins by preserving the prescript of canon 682 ?1, then states diocesan-bishop free conferral unless a right of presentation or election applies. PastorProvisionByCanon523 maps free collation and observance of presentation/election rights but has no representation or abstention for the express canon 682 ?1 caveat."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:524:main@archive-be259afe3e25",
+      "issue_id": "W4-c524-procedure",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 524 requires the bishop to weigh circumstances without favoritism, hear the vicar forane, conduct suitable investigations, and hear presbyters and laity when warranted. The mapped predicate only requires vacancy and a suitable candidate before valid conferral."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:525:main@archive-be259afe3e25",
+      "issue_id": "W4-c525-cross-scope-main",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 525 main is only the lead-in allocating specified powers during a vacant or impeded see. Its mapped predicate imports both subitem outcomes: confirming a lawfully presented/elected priest and naming a pastor after one year."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:525:maini1@archive-be259afe3e25",
+      "issue_id": "W4-c525-cross-scope-i1",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 525 maini1 concerns confirming a lawfully presented or elected priest; the mapped predicate also requires the separate one-year appointment rule from maini2."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:525:maini2@archive-be259afe3e25",
+      "issue_id": "W4-c525-cross-scope-i2",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 525 maini2 concerns naming a pastor after a year; the mapped predicate also requires the confirmation rule in maini1."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:526:p1@archive-be259afe3e25",
+      "issue_id": "W4-c526-exception-grounds",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 526p1 requires one pastor for one parish as the rule, with an exception only for neighboring parishes where priest shortage or other circumstances warrant. The model exception is a broad boolean without neighbor relation or explicit grounds."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:526:p2@archive-be259afe3e25",
+      "issue_id": "W4-c526-cross-scope-p2",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 526p2 establishes one pastor or moderator per parish and reprobates contrary custom while revoking contrary privileges. The mapped predicate imports p1 distribution and omits the custom/privilege consequences."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:527:p1@archive-be259afe3e25",
+      "issue_id": "W4-c527-obtains-care",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 527p1 states the pastor obtains care of the parish by taking possession and is bound to exercise it from that moment. The predicate only makes possession imply exercise."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:527:p2@archive-be259afe3e25",
+      "issue_id": "W4-c527-alternatives",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 527p2 permits installation by the local ordinary or delegate using the method established by particular law or legitimate custom; for just cause the ordinary may dispense from possession, and notification replaces possession. The model only checks the particular-law method after installation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:527:p3@archive-be259afe3e25",
+      "issue_id": "W4-c527-deadline-actor",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 527p3 requires the ordinary to set a deadline; if it passes without action and without just impediment, the office may be declared vacant. The model does not require an ordinary-set deadline."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:529:p1@archive-be259afe3e25",
+      "issue_id": "W4-c529p1-pastoral-specifics",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 529p1 requires the pastor to know the faithful entrusted to him and to visit families, sharing concerns and sorrows, strengthening them in the Lord, and showing special care for the sick, dying, poor, lonely, exiled, and those in special difficulty. The model has only knows-faithful and visits-faithful fields."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:530:main@archive-be259afe3e25",
+      "issue_id": "W4-c530-cross-scope-main",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 530 is a lead-in introducing functions specially entrusted to the pastor; the mapped predicate imports the full list from all seven subitems."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:530:maini1@archive-be259afe3e25",
+      "issue_id": "W4-c530-cross-scope-i1",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 530 maini1 is one specially entrusted function; the mapped predicate requires all seven functions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:530:maini2@archive-be259afe3e25",
+      "issue_id": "W4-c530-cross-scope-i2",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 530 maini2 is one specially entrusted function; the mapped predicate requires all seven functions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:530:maini3@archive-be259afe3e25",
+      "issue_id": "W4-c530-cross-scope-i3",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 530 maini3 is one specially entrusted function; the mapped predicate requires all seven functions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:530:maini4@archive-be259afe3e25",
+      "issue_id": "W4-c530-cross-scope-i4",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 530 maini4 is one specially entrusted function; the mapped predicate requires all seven functions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:530:maini5@archive-be259afe3e25",
+      "issue_id": "W4-c530-cross-scope-i5",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 530 maini5 is one specially entrusted function; the mapped predicate requires all seven functions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:530:maini6@archive-be259afe3e25",
+      "issue_id": "W4-c530-cross-scope-i6",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 530 maini6 is one specially entrusted function; the mapped predicate requires all seven functions."
+    },
+    {
       "worker": 5,
       "stable_id": "CIC:639:p1@archive-be259afe3e25",
       "issue_id": "w5-c639p1-aggregate-scope",
@@ -6723,6 +8713,318 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "Source expressly includes unintentionally inflicted force/fear, while the model has no explicit intentionality dimension or boundary. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1105:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1105p2-civil-authentic-route-needs-no-mandator-signature",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source gives a civilly authentic document as an alternative form (`aut confici debet...` / ?or it must be made by means of a document ... authentic?), but the model requires `mandateSignedByMandator` in every route, including civil authenticity. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1106:main@archive-853b93dd0ad7",
+      "issue_id": "w5-cic:1106:main-source-scope-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source?s permissive interpreter-use limb is not explicit; model captures only the trust restriction. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1108:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-cic:1108:p1-source-scope-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: source explicitly saves exceptions in cc.144, 1112 ?1, 1116, 1127 ??1?2; c.144 has no explicit source-linked field/route in this model, and the ordinary-form predicate is not integrated with saved exceptions. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1108:p3@CIC:1108:p3:de_concordia_2016",
+      "issue_id": "w5-cic:1108:p3-source-scope-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: explicit Catholic/non-Catholic and party-type scope is not separately represented in the model. Worker 2 owns Matrimony.lean. English translation is unavailable on this version track."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1108:p3@archive-853b93dd0ad7",
+      "issue_id": "w5-cic:1108:p3-source-scope-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source-listed Eastern/mixed and Catholic/non-Catholic scope is not separately represented. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1111:p1@CIC:1111:p1:de_concordia_2016",
+      "issue_id": "w5-c1111p1-general-and-c1108p3-integration",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: source allows even general delegation and expressly preserves c.1108 ?3, while the p1 predicate encodes only office, priest/deacon, and territorial delegation inputs. No explicit general-delegation or c.1108 ?3 integration is present here. Worker 2 owns Matrimony.lean; cross-canon validity interpretation requires Astra/qualified review."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1111:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-cic:1111:p1-source-model-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: `etiam generalem` and the c.1108 ?3 caveat are not integrated in the p1 route. Worker 2 owns Matrimony.lean; route cross-canon review to Astra/qualified canonical reviewers."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1112:p1@CIC:1112:p1:de_concordia_2016",
+      "issue_id": "w5-cic:1112:p1-source-model-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: diocesan-bishop actor/action and c.1108 ?3 route integration are not explicit. Worker 2 owns Matrimony.lean; cross-canon review for Astra/qualified canonical reviewers."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1112:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-cic:1112:p1-source-model-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: diocesan-bishop actor/action and c.1108 ?3 integration are not explicit. Worker 2 owns Matrimony.lean; route cross-canon issue to Astra/qualified review."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1113:main@archive-853b93dd0ad7",
+      "issue_id": "w5-cic:1113:main-source-model-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the required legally prescribed free-state procedures are collapsed into a generic check. Worker 2 owns Matrimony.lean; qualified review should identify the steps without inventing them."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1116:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-cic:1116:p1-source-model-gap",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: grave inconvenience is an explicit source threshold and a model field, but is not a conjunct of `WitnessOnlyMarriageByCanon1116p1`. Worker 2 owns Matrimony.lean."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1116:p1i2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1116p1i2-outside-danger-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: source?s p1i2 branch is outside danger of death and requires the prudently foreseen one-month condition. The aggregate predicate contains dangerOfDeath ? oneMonth but has no separate outside-danger p1i2 route; it can hold solely by danger when the month condition is false. Worker 2 owns Matrimony.lean; keep this as clause-level scope, not a claim that the main p1 disjunction is invalid."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1116:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1116p2-cleric-presence-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source requires an available priest or deacon both to be called and to be present together with the witnesses. The Worker 2 model has an availability-to-called rule, but no explicit presence-with-witnesses field or requirement. The source also states that validity before witnesses only is preserved; this review does not determine any case validity."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1116:p3@CIC:1116:p3:de_concordia_2016",
+      "issue_id": "w5-c1116p3-deconcordia-emergency-catholic-voluntary-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the registered 2016 Latin source restricts this faculty to the same circumstances in c.1116 ?1 nn.1?2, a Catholic priest, and a voluntary request (sponte). The model predicate has no explicit fields for those circumstances, Catholic status, or voluntariness; a generic request does not establish sponte. Ordinary faculty, absence of validity/licitness obstacles, and prudent notification are represented. The inventory records no English witness, no effective date, and no certified law-in-force conclusion."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1116:p3@archive-853b93dd0ad7",
+      "issue_id": "w5-c1116p3-emergency-catholic-voluntary-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source restricts this faculty to the same circumstances in c.1116 ?1 nn.1?2, a Catholic priest, and a voluntary request (sponte). The model predicate has no explicit fields for those circumstances, the priest?s Catholic status, or voluntariness; its generic request field does not establish sponte. The archive inventory has no English witness. Ordinary faculty, absence of validity/licitness obstacle, and prudent notification are represented. No case validity or law-in-force conclusion is made."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1117:main@CIC:1117:whole:omnium_in_mentem_2009",
+      "issue_id": "w5-c1117registered-c1127p2-cross-canon-bridge",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the registered main trigger maps to an implication requiring a generic registered-version form field. The source expressly preserves c.1127 ?2, whose case-specific dispensation and consultation route is modeled separately on `MarriageFollowupDiscipline`; there is no explicit bridge from that route to `canonicalFormRequirementAppliesInRegisteredAmendedVersion`. The generic field could encode the exception internally, so this remains a cautious cross-canon integration question, not a claim that the dispensation is ineffective or form is always required. Registered witness effective date is null and applicability is not certified."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1117:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1117-c1127p2-cross-canon-bridge",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the main Catholic-party trigger maps to an implication requiring the generic archive form field. The source expressly preserves c.1127 ?2, whose case-specific dispensation and consultation route is modeled separately on `MarriageFollowupDiscipline`; there is no explicit bridge from that route to `canonicalFormRequirementAppliesInArchiveVersion`. Because the generic applicability field could encode an exception internally, this is a cautious cross-canon integration question, not a finding that the dispensation route is legally ineffective or that form is always required."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1118:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1118p1-pastor-permission-alternative",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source?s alternate church/oratory route permits authorization by the local ordinary or the pastor. The predicate has a single `ordinaryLicensedChurchOrOratory` field, with no separately named pastor-authorization input or linked alternative. The field may be intended generically, but this is not documented in the model; no case or law-in-force conclusion is made."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1119:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1119-necessity-qualifier",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source limits the approved rite/legitimate-custom requirement to outside a case of necessity. The mapped model is only the unqualified `celebrationUsesApprovedLiturgicalRiteOrLegitimateCustom` field; the marriage-followup structure and predicate have no necessity qualifier or alternative route. An unrelated necessity field in another preparation structure is not linked to this predicate. The finding concerns representation only, not the legal application in an actual necessity case."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1120:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1120-assistant-safeguard-bridge",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source makes the assistant safeguard explicit: the assistant is present, asks the parties to manifest consent, and receives it. The c.1120 predicate has only an `assistantReceivesConsentAccordingToCanonicalForm` field. Presence and elicitation fields exist in a separate MarriageFormDiscipline, but this mapped predicate does not link them. Holy See recognition and Christian-spirit-adapted custom conditions are represented. This is a representation/integration gap, not a legal case conclusion."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1121:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1121p1-register-procedure-qualifiers",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the recorded data (spouses, assistant, witnesses, place, date) are represented by one generic field. The source also assigns recording to the pastor of the place or a substitute, says to do it as soon as possible, explicitly applies even if neither assisted, and requires the conference/bishop-prescribed method. These actors, timing, non-assistance condition, and method are not explicit in the mapped predicate."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1121:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1121p2-reporter-role-scope-jointness",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: prompt notice to pastor or local ordinary is represented, and cleric/witness reporters appear as alternatives. The source limits the duty to c.1116 marriages, assigns the priest/deacon branch only when he was present and otherwise witnesses together with the spouses (in solidum). The model has no c.1116 scope input, no assistant-presence branch selector, and no spouse-co-reporter obligation."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1121:p3@archive-853b93dd0ad7",
+      "issue_id": "w5-c1121p3-registration-and-spouse-notice-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the model covers only the implication from form dispensation to a generic entry of dispensation and celebration. The source assigns that to the granting local ordinary and names both the curia and the Catholic party?s proper parish (whose pastor investigated free status). It also requires the Catholic spouse separately to notify the same ordinary and pastor as soon as possible, stating the celebration place and public form. These actors, destinations, investigation link, and spouse-notice details are not explicit; the separate generic prompt-notice field is not linked."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1122:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1122p1-separate-notice-conjunct",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source clause requires annotation of the marriage in the baptismal registers where the spouses? baptisms are recorded. The model requires both a generic marriage-entry field and a separate notice-sent-to-baptism-parish field. The clause does not separately express that notice as a conjunct, and the model does not link each spouse?s baptism record to the target register. The notice field may represent an implementation step, so this is a cautious scope/abstraction issue, not a conclusion about other provisions or actual practice."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1122:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1122p2-notice-trigger-actors-timing",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source conditions this notice on a spouse having contracted marriage outside the parish where baptized, assigns sending to the pastor of the celebration place, directs it to the pastor of the place of baptism, and requires it as soon as possible. The reused model predicate has only generic register-entry and baptism-parish-notice propositions, with no location trigger, sender, recipient identity, or timing."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1123:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1123-baptism-register-and-pastor-notice",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: status-change triggers map, but the source requires the celebration-place pastor to be informed so notation is properly made in both marriage and baptismal registers. The mapped predicate only requires a subsequent marriage-register status entry; no c1123-linked notice-to-pastor or baptism-register entry is required. This is a source-linked destination/procedure gap, not a case consequence."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1125:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1125-main-permission-deontic-direction",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: source main clause says the local ordinary can grant this permission if a just and reasonable cause exists, and must not grant unless the following conditions are fulfilled. The main-specific model predicate only maps the pair to a cause proposition. The broader `MixedMarriageLicenseByCanon1125` makes pair plus cause imply an actual license and bundles the following conditions as consequents, which raises a deontic direction/modality question (permission/necessary conditions versus required grant). Route to Astra/qualified canonical review; do not infer case outcomes."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1125:maini1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1125maini1-declaration-promise-composite",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source separates a declaration of readiness to remove dangers of defection from the faith from a sincere promise to do all in the Catholic party?s power so all offspring are baptized and raised in the Catholic Church. The model has one composite field for avoiding faith loss and Catholic upbringing, without separate declaration/promise acts or an explicit ?all in one?s power? measure. This is a source-precision/representation question for qualified review."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1125:maini2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1125maini2-timely-obligation-awareness",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source requires notice in a timely manner and that the other party be truly aware of both the promise and the Catholic party?s obligation. The model has only a generic informed-of-promise field, with no explicit timing or awareness-of-obligation proposition."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1126:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1126-method-proof-party-notice-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source makes the declarations/promises always required, and assigns the conference the methods both for making them, establishing them in the external forum, and informing the non-Catholic party. The model field says only that the conference sets a declaration/promise method; it lacks explicit always-required, external-proof, and linked party-notification components."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1127:p1@CIC:1127:p1:de_concordia_2016",
+      "issue_id": "w5-c1127p1-registered-priest-validity-actor",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: source distinguishes canonical form for liceity from priest intervention required for validity, with other legal requirements preserved. The model has separate liceity and validity fields, but the validity field is the generic `sacredMinisterPresentForValidity`, not explicitly a priest; no linked assertion equates that field with priest intervention. Because this touches sacramental validity, route to Astra/qualified canonical review. English witness absent; effective date null and law-in-force uncertified."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1127:p1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1127p1-archive-priest-validity-translation",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: source Latin names priest intervention (`sacerdotis`) for validity, while the model validity field is generic `sacredMinisterPresentForValidity`; the pinned English archive translation says ?sacred minister,? but its alignment/language is unverified. The model separately records form for liceity and other legal requirements, yet priest-specific validity equivalence remains unresolved. Route to Astra/qualified canonical review; do not infer marriage validity."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1127:p2@archive-853b93dd0ad7",
+      "issue_id": "w5-c1127p2-dispensation-public-form-deontic-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the model captures grave difficulty leading to a case-by-case dispensation and consultation. The source names the Catholic party?s local ordinary, the ordinary of the marriage place, requires some public form for validity, and assigns uniform-granting norms to the bishops? conference. These details are not explicit in the predicate. It may also read as requiring an actual dispensation whenever grave difficulty exists, whereas the source describes a right/faculty to dispense; route this deontic/validity issue to Astra/qualified review."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1127:p3@archive-853b93dd0ad7",
+      "issue_id": "w5-c1127p3-two-ceremony-patterns",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source states two distinct prohibitions: another religious celebration of the same marriage before/after the canonical celebration for giving/renewing consent, and a joint celebration where the Catholic assistant and a non-Catholic minister each perform their rite and ask consent. The model only links a generic second religious consent ceremony to a forbidden flag; timing, same-marriage identity, consent purpose, and joint-minister/own-rite structure are not explicit."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1128:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1128-pastoral-actor-obligation-purpose",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: broad spiritual aid to the Catholic spouse/children and family-life support are represented. The source assigns the care to local ordinaries and other pastors of souls, and specifies aid to fulfill obligations and help fostering unity of conjugal/family life. The model fields do not explicitly represent those responsible actors or the obligation-directed purpose; route as a source-scope/abstraction question."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1129:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1129-c1086-c1127-cross-canon-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source cross-applies both c.1127 and c.1128 to marriages impeded by disparity of cult under c.1086 ?1. The mapped c.1129 predicate duplicates only c.1128 pastoral-care fields; it has no disparity-of-cult trigger and no c.1127 form/dispensation/ceremony route. This cross-canon scope gap requires Astra/qualified review; no case validity inference."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1130:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1130-may-permit-deontic-modality",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source says a local ordinary may permit secret celebration for grave and urgent cause. The model maps cause to `ordinaryPermitsSecretMarriage` as an implication, which can read as requiring actual permission whenever cause is present rather than representing a discretionary faculty. Route the modality question for qualified review; no case result is asserted."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1131:main@archive-853b93dd0ad7",
+      "issue_id": "w5-c1131-main-permission-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source clause scopes the following requirements to permission to celebrate a marriage secretly. The aggregate model predicate is only investigation-done-secretly AND secrecy-maintained, with no antecedent linking it to `ordinaryPermitsSecretMarriage`; it can hold when that permission field is false. The subclauses are separately audited in their own queue items."
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1131:maini1@archive-853b93dd0ad7",
+      "issue_id": "w5-c1131maini1-pre-marriage-timing",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Category 3: the source specifically requires the investigations that must be conducted before the marriage to be done secretly. The model is only `investigationDoneSecretly`; it does not explicitly record pre-marriage timing or identify the prior investigations in that temporal relation."
     },
     {
       "worker": 6,
@@ -7275,11 +9577,350 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "c.1612 ?4 requires the sentence to indicate its date and place and to bear the signature of the judge or, for a collegiate tribunal, all judges, and the notary. The model compresses the signatories into `judgesAndNotarySigned : Bool`, which cannot represent whether all judges signed when the tribunal is collegiate. In addition, `canon1612p4_sentence_has_date_place_and_signatures` assumes aggregate `sentenceFormalPartsComplete`, requiring p1?p3 conditions as well as p4. The p4 requirement cannot be verified independently."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1613:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1613-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1613 directs that the rules for definitive sentences be adapted for interlocutory sentences. The mapped theorem only derives an opaque `adaptedToDefinitiveRules` Boolean from a gate that already assumes it; the model has no relation to the actual preceding definitive-sentence requirements. The focused fixture shows that this gate can hold while the c.1612 formal-parts state is entirely incomplete. This is a structural mapping gap for Worker 3 review; no canonical interpretation or law-in-force claim is made."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1614:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1614-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1614 has three distinct effects: the sentence must be published as soon as possible; publication must indicate the means by which it can be challenged; and no force attaches before publication even when the dispositive part was communicated to parties with judicial permission. The mapped `sentenceHasForceAt` correctly models the publication boundary, including the no-force-before-publication point, but has no publication promptness or challenge-means content. The omitted earlier communication case is represented only indirectly by the temporal boundary. This is a structural coverage gap; no current-law or interpretive conclusion is made."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1616:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1616-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1616 ?1 enumerates calculation errors, material transcription errors (dispositive part, facts or party petitions), and omission of c.1612 ?4. It directs the tribunal that issued the sentence to correct or complete it, on a party request or ex officio, after hearing the parties, by a decree appended to the end of the sentence. The mapped `correctionAllowed` gate only accepts an aggregate error/omission Boolean and parties-heard Boolean; it does not model the listed grounds, same tribunal, either initiation route, correction/completion outcome, or appended decree. The c.1612 cross-reference is not structurally connected. This is a source coverage gap for Worker 3 review."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1620:maini4@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1620-I4-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source identifies two disjunctive grounds: the trial occurred without the judicial petition mentioned in c.1501, or it was not instituted against a respondent. `noPetitionOrNoRespondent` is one aggregate Boolean in the mapped `IrremediableNullityFacts`; it does not distinguish the missing-petition branch or link it to c.1501. The focused proof establishes only that the supplied aggregate field is sufficient for the c.1620 disjunction, not that the petition condition is the c.1501 judicial petition or that either underlying fact is true. This is a narrow cross-canon structural/evidence gap for Worker 3 review; penal/nullity interpretation remains outside this fixture."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1621:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1621-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1621 provides two complaint routes: an exception in perpetuity, or an action before the judge who rendered the sentence within ten years from publication. The model represents the perpetual exception and a ten-year action gate, but `irremediableNullityActionTimely` takes only `yearsFromPublication : Nat`; it has no issuing-judge/forum field and no exact publication/action date representation. Thus the theorem proves a coarse integer-year boundary only; it does not enforce the issuing-judge forum or distinguish the exact ten-year anniversary boundary. This is a structural source-coverage gap for Worker 3 review; the fixture does not interpret the nullity remedies."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1622:maini1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1622-I1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source makes this ground an illegitimate number of judges contrary to c.1425 ?1. The mapped production structure uses the aggregate Boolean `improperNumberOfJudges` and does not link its value to c.1425 ?1. A more specific predicate exists in the candidate overlay, but it is not among this inventory record?s mapped production declarations; no production proof connecting the mapped field to c.1425 is present. The fixture proves only that the supplied aggregate field is sufficient. This is a narrow cross-canon structural gap for Worker 3 review; it does not assess tribunal composition or canonical validity."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1622:maini5@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1622-I5-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source ground requires that the sentence be based on a null judicial act whose nullity was not sanated according to c.1619. The mapped model uses one Boolean `basedOnUncuredNullAct`, with no separate null-act basis and c.1619 sanation relation. The theorem only proves that the supplied aggregate field suffices for c.1622 nullity, not that a null act existed or that c.1619 left it uncured. This is a narrow cross-canon structural gap for Worker 3 review; no nullity or sanation interpretation is made here."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1623:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1623-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c.1623 applies to nullity complaints in the cases of c.1622 and runs from notice of publication. `remediableNullityComplaintTimely` takes only `monthsFromPublicationNotice : Nat`: the predicate has no c.1622 case-scope input and uses whole-number months rather than exact publication/action dates. The proofs establish the 3-versus-4 integer boundary, not case eligibility or exact calendar expiry. This is a scoped source-coverage/precision gap for Worker 3 review; the assessment does not interpret the nullity remedy."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1624:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1624-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source first assigns a nullity complaint to the judge who rendered the sentence, then permits a party to demand substitution under c.1450 when the party fears that the challenged judge is prejudiced and therefore considers that judge suspect. The mapped predicate `suspectJudgeMayBeReplaced` contains only fear and challenged-judge Booleans; it does not model the initial issuing-judge forum or the c.1450 substitution procedure. The theorem proves only a supplied two-condition gate. This is a structural source-coverage gap for Worker 3 review; no canonical bias/suspicion conclusion is made."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1626:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1626-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source authorizes the judge to retract or emend the null sentence that judge rendered. The mapped `judgeMayRetractOwnNullSentence` predicate represents only retraction; it has no alternative emendation action/output. It also accepts the c.1623 time condition as a supplied Boolean. This is a source-coverage gap for Worker3 review, without assessing nullity or sanation in any particular case."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1628:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1628-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source grants these eligible actors a right to appeal to a higher judge, subject to c.1629. `appealActorAuthorized` models an aggrieved-party/promoter/defender-presence actor gate but has no destination or higher-judge relation input. Thus compilation proves actor eligibility only and does not establish the source?s appellate destination. The shared ProceduralRules module is Worker3-owned; this is a structural source-coverage gap, without a canonical conclusion about any particular appeal."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1629:maini4@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1629-I4-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "For a judge decree or interlocutory sentence without the force of a definitive sentence, c.1629 item 4 bars appeal unless it is joined with an appeal from a definitive sentence. The mapped `.nondefinitiveDecreeOrInterlocutory` branch instead returns the `definitiveForce` Boolean. It has no joined-appeal input; therefore `definitiveForce=true` makes this nondefinitive-decision branch appealable without establishing the source?s joined final appeal. This is a structural gap for Worker3 review, not a conclusion about any particular appeal."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1630:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1630-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source requires an appeal to be introduced before the judge who rendered the sentence, within fifteen useful days from notice of publication. `judicialAppealInTime` accepts only a Nat and checks the value against 15; it has no judge-a-quo forum, notice event, or useful-day calendar input. The compiled 15/16 boundary proves only the numeric threshold, not filing forum or date computation. This is a structural source-coverage/precision gap for Worker3 review, without a conclusion about any particular appeal."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1632:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1632-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source presumes the c.1438/1439 route only when the appeal does not indicate a tribunal. The mapped `routeUnspecifiedAppeal destinationSpecified` returns the same metropolitan/c.1439 fallback for both `false` and `true`, so a specified destination is incorrectly discarded. The fixture demonstrates identical outputs. This is a confirmed structural/behavior defect in the Worker3-owned shared module; no source or canon-specific disposition is inferred."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1634:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1634-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source says that when a party cannot obtain the challenged sentence copy from the judge a quo within useful time, appeal time limits do not run in the meantime; the impediment must be made known to the judge ad quem, who is to bind the judge a quo by precept to fulfill the duty as soon as possible. The mapped `appealTermSuspendedForUnobtainableCopy` is only an identity Boolean over `unableToObtainCopyWithinTime`; it has no notice recipient, precept action, judge-a-quo duty, or end-of-suspension/copy-obtained state. Assuming the predicate is intended only to model the trigger for suspension, those additional procedural and temporal effects remain uncovered. This is a source-coverage gap for Worker3 review, without a conclusion about any particular appeal."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1634:p3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1634-P3-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "c. 1634 ?3 requires the judge a quo to transmit the acts to the appellate judge according to c. 1474. The Worker3-owned predicate only conjoins appealProsecuted and actsAvailable; the theorem proves only actsAvailable. It does not model an actual transmission event/recipient or c. 1474 ?1 authenticated copy and ?2 conditional translation/fidelity safeguards."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1635:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1635-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source identifies two alternative procedural forums for the expired-without-action condition (judge a quo or appellate judge), while the Worker3-owned predicate has only generic deadline-expired and required-action-missing Booleans. It cannot establish the forum-specific path or which required step was missed."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1636:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1636-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The provision expressly incorporates c. 1525 effects. The p1 theorem establishes only `isAppellant` authorization; it does not establish judicial admission, peremption for the renounced acts, or the renouncer?s c. 1525 expense obligation. The referenced c. 1525 model is also only an admission Boolean and omits the expense consequence."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1637:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1637-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The Worker3-owned predicate omits the source?s plurality condition and does not distinguish a challenge by one party from a challenge against one party. Its output is only a generic extension trigger, with no explicit by-all/against-all result."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1639:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1639-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The Worker3-owned appellate disposition type lacks a total/partial reform scope despite the source?s explicit `sive ex toto sive ex parte`; the c. 1683 exception is an opaque input whose actual conditions/scope are not proven in this fixture."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1639:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1639-P1-002",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1640:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1640-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The Worker3-owned model has no first-instance procedure/adjustment, c.1513/c.1639 joinder components, discussion event, or sentence event; its two-input predicate only returns immediate-discussion eligibility."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1641:maini3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1641-MAINI3-INV-001",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "The authoritative inventory source witness for stable ID maini3 has span [76699,76863), which includes p3 and p4, while p4 is separately assigned stable ID maini4 starting at 76780. Direct pinned raw extraction isolates p3 at [76699,76779); the semantic receipt uses that direct witness and does not rely on the merged inventory string. The inventory alignment defect still requires owner repair/regeneration and re-verification."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1642:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1642-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Source states that res iudicata enjoys firmness of law and separately cannot be directly challenged except under c.1645 ?1. Worker3-owned Agent3.lean maps only the direct-challenge gate and has no formal representation/theorem for firmness/stability. The gate fixture passes but does not establish the omitted claim."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1642:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1642-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Worker3-owned model includes four procedural-effect flags but omits the source relation that ex officio declaration is to prevent a new introduction of the same cause/case. No same-cause identity or prevention-target input exists, so the effect conjunction may pass without this qualifier."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1643:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1643-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Worker3-owned predicate is the logical complement of personalStatusCause, asserting every non-status cause eligible for res iudicata. c.1643 only excludes status cases; c.1641 grounds are omitted, so the model overclaims the converse."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1644:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1644-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Worker3-owned module represents one-month timing only as a Boolean and contains no decree issuance or admitted/rejected new-cause proposal result, despite the source requiring the appellate tribunal to decide by decree whether the new presentation is admitted or not."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1646:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1646-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Worker3-owned Agent2.lean models only monthsFromDiscovery ?3, omitting both the source scope to c.1645 ?2 nn.1?3 and the requirement to seek restitution from the judge who rendered the sentence."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1646:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1646-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Worker3-owned timing function checks only months from publication. It omits source limitation to c.1645 ?2 nn.4?5, filing at appellate tribunal, and c.1646 p2 n.5 alternate start from later notice of the prior decision."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1649:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1649-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The model proves completeness of five subjects without representing the source bishop, tribunal-directing role, norm-setting act, or duty."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1649:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1649-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The deadline gate passes without verifying same-judge forum or the source prohibition on a separate appeal and authority to adjust."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1650:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1650-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The two-Boolean gate models cause AND security as mandatory and omits judicial authority, pre-finality, request/mode, and conditional-security source qualifiers."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1650:p3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1650-P3-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Two Boolean triggers are represented, while the challenged execution context and alternative guarantee remedy are absent."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1651:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1651-MAIN-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The Boolean existence gate does not encode the judge as issuer, the required declaration, or the source?s included/separate placement alternatives."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1653:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1653-P1-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The executor mapping covers a default diocesan-bishop category but omits the particular-law exception and the source?s personal-or-through-another execution mode."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1653:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1653-P2-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The enum maps a default executor category but omits the request/ex-officio modes and the source?s precise appellate-tribunal-superior relation."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1653:p3@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1653-P3-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The enum identifies only a generic religious-superior category and does not represent the source?s identity relation to the issuing superior or delegated judge."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1654:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1654-P2-001",
+      "category": "CATEGORY_3",
+      "state": "open",
+      "reason": "external blocker lacks retrieval or resolution attempts"
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1660:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1660-MAIN-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The mapped reply-order gate does not encode the source purpose that the judge fixes a term to clarify the controversy from both parties? submissions."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1670:main@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1670-MAIN-001",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1671:p1@CIC:1671:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1671-P1-WHOLE-001",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1671:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1671-P1-ARCHIVE-001",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
     }
   ],
   "unresolved_policy_errors": [],
   "unresolved_policy_review_errors": [],
-  "receipt_errors": [],
+  "receipt_errors": [
+    "worker 5, line 147: invalid severity",
+    "worker 5: checkpoint count 250 differs from receipt count 146"
+  ],
   "full_verification_complete": false,
   "limits": "Worker receipts are provisional until reviewed, built and integrated. Untriaged and pending Category 1 findings are completion failures. Category 2 and 3 findings require repair and re-verification. Rates include startup and interruptions."
 }

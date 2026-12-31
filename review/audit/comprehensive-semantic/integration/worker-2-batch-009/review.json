@@ -2,7 +2,7 @@
   "worker": 2,
   "batch": 9,
   "worker_commit": "17f770b745be541725d320b077e6411ce46dd567",
-  "status": "central_verified_pending_integration",
+  "status": "integrated_and_verified",
   "batch_receipt_ids": [
     "CIC:838:p1@archive-853b93dd0ad7",
     "CIC:838:p2@CIC:838:whole:magnum_principium_2017",
@@ -108,5 +108,6 @@
     "CATEGORY_3": "Worker report states all technical defects fixed and per-item gates passed; after source registration, the central full build, proof audit, 34 focused Lean regressions, source reconciliation, seven-book assessment, and 44 Python tests passed."
   },
   "central_verification": "review/audit/comprehensive-semantic/integration/worker-2-batch-009/main-verification.json",
-  "central_verification_sha256": "5b3fdd24d210ea29cf5f30b3e7ce7011e895bcd4b6949daebca178d8f6d393bc"
+  "central_verification_sha256": "5b3fdd24d210ea29cf5f30b3e7ce7011e895bcd4b6949daebca178d8f6d393bc",
+  "source_correction_commit": "05d4babd7d6e8db6b107344104ecfe44401fa0d6"
 }
