@@ -48,7 +48,8 @@ class SourceParserTests(unittest.TestCase):
     def test_ocr_supported_editorial_corrections_preserve_web_witnesses(self):
         sources = json.loads((ROOT / "data/processed/sources.json").read_text(encoding="utf-8"))
         registered = json.loads((ROOT / "data/source_corrections.json").read_text(encoding="utf-8"))["corrections"]
-        corrections = [row for row in registered if row.get("controlling_witness_coordinates")]
+        corrections = [row for row in registered if row.get("controlling_witness_coordinates")
+                       and row.get("active") is not False]
         self.assertTrue({"WEB-36-P1", "WEB-38-MAIN", "WEB-659-P2", "WEB-52-MAIN"} <= {row["id"] for row in corrections})
         parsed_sources = {}
         normalized_pages = {}

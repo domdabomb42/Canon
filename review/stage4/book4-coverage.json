@@ -488,22 +488,70 @@
       "substantive_theorem_declarations": [
         "canon835p4_missing_parental_formation_blocks_joint_route"
       ],
-      "source_correction_id": "WEB-835-P4",
-      "controlling_latin_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose in liturgicis celebrationibus, in eucharistica praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
-      "controlling_source_witness": {
-        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
-        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
-        "coordinate": "normalized_pdf_page_text",
-        "page_zero_based": 182,
-        "page_text_sha256": "99cc0884f54b8785f5f24854048c6d3dd25bb6d9368564855012bcd7246a703e",
-        "start": 1032,
-        "end": 1341,
-        "clause_text_sha256": "3ba7eb57546c708a9f58277e5c1149b3bacc25c51547d44e1674be955c5ac70c"
-      },
-      "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
       "blocker": null,
       "source_anomaly": null,
-      "agent_visual_collation": null
+      "agent_visual_collation": null,
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-835-P4",
+        "canon": 835,
+        "provision": "p4",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p323 / PDF index353",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 182,
+          "page_text_sha256": "99cc0884f54b8785f5f24854048c6d3dd25bb6d9368564855012bcd7246a703e",
+          "start": 1032,
+          "end": 1341,
+          "clause_text_sha256": "3ba7eb57546c708a9f58277e5c1149b3bacc25c51547d44e1674be955c5ac70c",
+          "text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose in liturgicis celebrationibus, in eucharistica praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando."
+        },
+        "erratum": {
+          "coordinate": "raw_sorted_PyMuPDF_page_text",
+          "page_zero_based": 353,
+          "printed_page": 323,
+          "page_text_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+          "start": 1812,
+          "end": 1984,
+          "clause_text_sha256": "05ab559313deb70c3904dd530506b46d4a75c3e6062bacdf17b7b29f91b2b56c",
+          "text": " »    835, § 1            ))     dispensatores atque\n  ))       § 4        »    actuose liturgicas celebrationes, euchari-\n                               sticam praesertim,"
+        },
+        "replacements": [
+          {
+            "replacement_from": "actuose in liturgicis celebrationibus, in eucharistica praesertim",
+            "replacement_to": "actuose liturgicas celebrationes, eucharisticam praesertim"
+          }
+        ],
+        "composed_corrected_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose liturgicas celebrationes, eucharisticam praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+        "composed_sha256": "d961d71868baa4329c2a5550cdb75a040d212154cad9df88327d8ecb64f152af",
+        "pinned_archive_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose liturgicas celebrationes, eucharisticam praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+        "pinned_archive_sha256": "d961d71868baa4329c2a5550cdb75a040d212154cad9df88327d8ecb64f152af",
+        "archive_matches_composed": true,
+        "review_limit": "Exact published 1983 erratum witness and composed text; historical source evidence only; no separate primary identity or law-in-force claim.",
+        "original_reading": "actuose in liturgicis celebrationibus, in eucharistica praesertim",
+        "corrected_reading": "actuose liturgicas celebrationes, eucharisticam praesertim",
+        "composed_latin_text": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose liturgicas celebrationes, eucharisticam praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+        "pinned_archive_source": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+          "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+          "coordinate": "normalized_page_text",
+          "start": 1140,
+          "end": 1442,
+          "clause_text_sha256": "d961d71868baa4329c2a5550cdb75a040d212154cad9df88327d8ecb64f152af",
+          "containing_canon_span": {
+            "start": 619,
+            "end": 1443
+          }
+        },
+        "pinned_archive_latin": "In munere sanctificandi propriam sibi partem habent ceteri quoque christifideles actuose liturgicas celebrationes, eucharisticam praesertim, suo modo participando; peculiari modo idem munus participant parentes vitam coniugalem spiritu christiano ducendo et educationem christianam filiorum procurando.",
+        "status": "official_erratum_exact_original_and_appendix_registered",
+        "current_law_certified": false,
+        "erratum_normalization": "dehyphenate_printed_linebreak_after_exact_raw_span",
+        "erratum_visual_evidence": "review/audit/comprehensive-semantic/worker-2/c835-c839-errata-aas-index353.png",
+        "erratum_visual_evidence_sha256": "c606c6b0b47adc353124edfb09ea0532a0c2279b95a3e77e14537c5742c67e5e"
+      }
     },
     {
       "stable_id": "CIC:836:main@archive-853b93dd0ad7",

@@ -598,6 +598,14 @@ def verify_official_erratum(record: dict, canon: int, clause: str, latin: str,
     erratum = record["erratum"]
     old, new = record["original_reading"], record["corrected_reading"]
     exact_erratum_text = " ".join(erratum["text"].split())
+    if record.get("erratum_normalization") == "dehyphenate_printed_linebreak_after_exact_raw_span":
+        visual_path = ROOT / record.get("erratum_visual_evidence", "")
+        if (not visual_path.is_file() or
+                hashlib.sha256(visual_path.read_bytes()).hexdigest() !=
+                    record.get("erratum_visual_evidence_sha256")):
+            return False
+        from book6_1983_witnesses import normalize_fragment
+        exact_erratum_text = normalize_fragment(erratum["text"])
     normalized_reading = " ".join(new.split())
     if (original["text"].count(old) != 1 or normalized_reading not in exact_erratum_text
             or record.get("current_law_certified") is not False):
@@ -897,7 +905,7 @@ def verified_source_correction_review(correction_id: str | None) -> dict | None:
         return None
     registry = load(ROOT / "data/source_corrections.json")
     correction = next((entry for entry in registry["corrections"]
-                       if entry.get("id") == correction_id), None)
+                       if entry.get("id") == correction_id and entry.get("active") is not False), None)
     if not correction:
         return None
     review = correction.get("central_source_review")
@@ -1480,6 +1488,7 @@ def main() -> None:
         seen = set()
         historical_source_corrections = []
         historical_editorial_corrections = []
+        published_erratum_source_revisions = []
         for record in state["records"]:
             for provision in record["provisions"]:
                 stable = provision["stable_id"]
@@ -1491,6 +1500,50 @@ def main() -> None:
                 provision.update(translation_provenance)
                 if "translation_semantic_discrepancy" not in translation_provenance:
                     provision.pop("translation_semantic_discrepancy", None)
+                if stable == "CIC:835:p4@archive-853b93dd0ad7":
+                    registry = load(ROOT / "data/source_corrections.json")
+                    withdrawn = next((entry for entry in registry["corrections"]
+                                      if entry["id"] == "WEB-835-P4"), None)
+                    erratum = row.get("official_erratum_witness")
+                    prior_editorial = provision.get("editorial_source_correction") or {}
+                    if (not withdrawn or withdrawn.get("active") is not False or
+                            withdrawn.get("withdrawal_evidence_id") != "AAS-1983-ERRATUM-835-P4" or
+                            not erratum or erratum.get("id") != "AAS-1983-ERRATUM-835-P4" or
+                            row.get("source_correction_id") or
+                            row.get("source_witness", {}).get("clause_text_sha256") !=
+                                hashlib.sha256(row["latin_text"].encode("utf-8")).hexdigest() or
+                            not verify_official_erratum(erratum, 835, "p4", row["latin_text"],
+                                                        row.get("source_witness")) or
+                            (prior_editorial and prior_editorial.get("correction_id") != "WEB-835-P4")):
+                        raise SystemExit("c835 p4 original publication and erratum review is incomplete")
+                    reassessed = assess_clause(row, roster[record["canon"] - 1], record["book"])
+                    if not reassessed.get("official_erratum_span_verified"):
+                        raise SystemExit("c835 p4 erratum was not verified during Stage 5 assessment")
+                    prior_hash = (provision.get("withdrawn_editorial_source_correction") or {}).get(
+                        "prior_controlling_latin_sha256") or provision["latin_excerpt_sha256"]
+                    for field in ("source", "source_witness_status", "source_span", "source_span_present",
+                                  "latin_excerpt_sha256", "mechanically_assessed",
+                                  "official_erratum_witness", "official_erratum_span_verified"):
+                        provision[field] = reassessed[field]
+                    if prior_hash != provision["latin_excerpt_sha256"]:
+                        published_erratum_source_revisions.append({
+                            "stable_id": stable,
+                            "prior_latin_excerpt_sha256": prior_hash,
+                            "corrected_latin_excerpt_sha256": provision["latin_excerpt_sha256"],
+                            "official_erratum_id": erratum["id"],
+                        })
+                    provision.pop("editorial_source_correction", None)
+                    provision["withdrawn_editorial_source_correction"] = {
+                        "correction_id": withdrawn["id"],
+                        "status": withdrawn["status"],
+                        "withdrawal_evidence_id": withdrawn["withdrawal_evidence_id"],
+                        "prior_controlling_latin_sha256": prior_hash,
+                    }
+                    provision["unresolved_applicability"] = sorted(
+                        (set(provision["unresolved_applicability"]) - {
+                            "source_transcription_review_pending",
+                            "source_witness_conflict_review_pending",
+                        }) | set(reassessed["unresolved_applicability"]))
                 if stable == "CIC:861:p2@archive-853b93dd0ad7":
                     supplement = row.get("article11_supplementary_source_provenance") or {}
                     witnesses = supplement.get("source_witnesses") or {}
@@ -1597,9 +1650,13 @@ def main() -> None:
             "deduplicated_stage5_aliases": [alias],
             "legal_applicability_certified": False}
         prior_corrections = [r for r in state.get("book6_historical_OCR_corrections", [])
-                             if r["prior_latin_excerpt_sha256"] != r["corrected_latin_excerpt_sha256"]]
+                             if r["prior_latin_excerpt_sha256"] != r["corrected_latin_excerpt_sha256"]
+                             and "@1983-aas-" in r["stable_id"]]
         state["book6_historical_OCR_corrections"] = list({r["stable_id"]: r for r in
             prior_corrections + historical_source_corrections}.values())
+        state["published_erratum_source_revisions"] = list({r["stable_id"]: r for r in
+            state.get("published_erratum_source_revisions", []) +
+            published_erratum_source_revisions}.values())
         state["book6_historical_editorial_corrections"] = historical_editorial_corrections
         state["books"] = summarize(state["records"])
         for checkpoint in state["checkpoints"]:

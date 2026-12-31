@@ -2481,6 +2481,7 @@ def build() -> dict:
     aas_corrections = {
         (int(entry["canon"]), entry["provision"]): entry
         for entry in read("data/source_corrections.json")["corrections"]
+        if entry.get("active") is not False
         if entry.get("language") == "latin" and entry.get("provision")
         and entry.get("controlling_witness_coordinates")
         and entry.get("controlling_witness_latin_text")
@@ -2629,6 +2630,13 @@ def build() -> dict:
                 rows[-1]["source_split_recovery"] = split_recovery
             if rows[-1]["stable_id"] == ARTICLE11_C861P2:
                 rows[-1]["article11_supplementary_source_provenance"] = article11_c861p2_provenance(available)
+            if rows[-1]["stable_id"] == "CIC:835:p4@archive-853b93dd0ad7":
+                errata = read("data/source_corrections.json").get("official_errata_witnesses", [])
+                erratum = next((entry for entry in errata
+                                if entry.get("id") == "AAS-1983-ERRATUM-835-P4"), None)
+                if erratum is None:
+                    raise ValueError("c835 p4 published erratum witness is not registered")
+                rows[-1]["official_erratum_witness"] = erratum
     registered = []
     for version in versions:
         latin_clauses = registered_clauses(version, registry)

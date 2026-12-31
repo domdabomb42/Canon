@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "stable_id": "CIC:835:p4@archive-853b93dd0ad7",
+  "category": "CATEGORY_2",
+  "disposition": "source_identity_defect_corrected_and_exact_source_reverified",
+  "primary_assessment_credit": 0,
+  "reviewer": "primary_coordinator",
+  "worker_proposal": "review/audit/comprehensive-semantic/worker-2/c825-c835-c839-official-errata-proposals.json",
+  "worker_proposal_sha256": "74f18931158084588e6d4dae0efc98e230af579d1a4cbd79449aab5b6d4b864a",
+  "withdrawn_correction_id": "WEB-835-P4",
+  "official_erratum_id": "AAS-1983-ERRATUM-835-P4",
+  "original_publication": {
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "pdf_page_zero_based": 182,
+    "clause_sha256": "3ba7eb57546c708a9f58277e5c1149b3bacc25c51547d44e1674be955c5ac70c"
+  },
+  "published_erratum": {
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "pdf_page_zero_based": 353,
+    "raw_clause_sha256": "05ab559313deb70c3904dd530506b46d4a75c3e6062bacdf17b7b29f91b2b56c",
+    "visual_evidence": "review/audit/comprehensive-semantic/worker-2/c835-c839-errata-aas-index353.png",
+    "visual_evidence_sha256": "c606c6b0b47adc353124edfb09ea0532a0c2279b95a3e77e14537c5742c67e5e"
+  },
+  "composed_and_archive_latin_sha256": "d961d71868baa4329c2a5550cdb75a040d212154cad9df88327d8ecb64f152af",
+  "review": "Independently checked the locked AAS original and appendix erratum PDF spans, the printed appendix crop, the replacement composition, and the pinned archive clause. The old direct-AAS proposal omitted the later published erratum and is now inactive; its original evidence remains in the registry. The Stage 4 stable identity is unchanged. Stage 5 records the original and erratum separately and uses the archive clause hash for its current source reference.",
+  "verification": {
+    "exact_erratum_verifier_repeated": 20,
+    "exact_erratum_verifier_passed": true,
+    "focused_tests_passed": 53,
+    "focused_tests_command": "python -m pytest -q tests/test_worker2_c835p4_raw_archive.py tests/test_worker2_book4_aas_alternate.py tests/test_worker2_c861p2_article11_sources.py tests/test_stage5_applicability_review.py tests/test_source_parser.py",
+    "stage4_book4_witnesses": 741,
+    "stage5_primary_identities_synced": 3770
+  },
+  "limits": {
+    "physical_print_transcription_certified": false,
+    "current_law_certified": false,
+    "legal_interpretation_certified": false,
+    "full_semantic_verification_credit": false,
+    "remaining_stage5_applicability_flags": [
+      "legislative_history_and_effective_scope_unverified",
+      "official_erratum_applicability_review_pending"
+    ]
+  }
+}

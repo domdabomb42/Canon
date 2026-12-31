@@ -92,6 +92,12 @@ def apply_recorded_source_correction(identifier:str, latin:dict)->None:
     path=ROOT/'data/source_corrections.json'
     if not path.exists():return
     for rule in json.loads(path.read_text(encoding='utf-8'))['corrections']:
+        if rule.get('active') is False:
+            if (rule.get('status') != 'withdrawn_after_published_1983_erratum'
+                    or not rule.get('withdrawal_evidence_id')
+                    or not rule.get('withdrawal_evidence_path')):
+                raise ValueError(f"Withdrawn source correction lacks published evidence: {rule['id']}")
+            continue
         if rule['canon']!=identifier or rule.get('language') != 'latin':continue
         original=latin['text']
         observed_count=original.count(rule['observed'])
@@ -159,6 +165,7 @@ def build(offline:bool)->dict:
     explicit_source_corrections = {
         (rule["canon"], rule["provision"]): rule
         for rule in recorded_corrections
+        if rule.get("active") is not False
         if rule.get("provision") and rule.get("controlling_witness_coordinates")
     }
     assessments=json.loads((ROOT/'data/amendments/witness_assessments.json').read_text(encoding='utf-8'))['assessments']

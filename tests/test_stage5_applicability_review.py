@@ -54,6 +54,48 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                          provision["unresolved_applicability"])
         self.assertIn("authority_requires_case_review", provision["unresolved_applicability"])
 
+    def test_c835p4_published_erratum_restores_archive_text_without_applicability_claim(self):
+        provision = next(p for record in self.state["records"]
+                         for p in record["provisions"]
+                         if p["stable_id"] == "CIC:835:p4@archive-853b93dd0ad7")
+        coverage = json.loads((ROOT / "review/stage4/book4-coverage.json")
+                              .read_text(encoding="utf-8"))["provisions"]
+        row = next(r for r in coverage if r["stable_id"] == provision["stable_id"])
+        registry = json.loads((ROOT / "data/source_corrections.json")
+                              .read_text(encoding="utf-8"))
+        erratum = next(e for e in registry["official_errata_witnesses"]
+                       if e["id"] == "AAS-1983-ERRATUM-835-P4")
+        self.assertTrue(verify_official_erratum(erratum, 835, "p4", row["latin_text"],
+                                                row["source_witness"]))
+        self.assertTrue(provision["official_erratum_span_verified"])
+        self.assertEqual(provision["latin_excerpt_sha256"],
+                         hashlib.sha256(row["latin_text"].encode("utf-8")).hexdigest())
+        self.assertEqual(provision["source"]["source_text_sha256"],
+                         row["source_witness"]["clause_text_sha256"])
+        self.assertEqual(provision["withdrawn_editorial_source_correction"]["correction_id"],
+                         "WEB-835-P4")
+        self.assertNotIn("editorial_source_correction", provision)
+        self.assertNotIn("source_transcription_review_pending", provision["unresolved_applicability"])
+        self.assertNotIn("source_witness_conflict_review_pending", provision["unresolved_applicability"])
+        self.assertIn("official_erratum_applicability_review_pending",
+                      provision["unresolved_applicability"])
+        self.assertIn("legislative_history_and_effective_scope_unverified",
+                      provision["unresolved_applicability"])
+        self.assertFalse(provision["fully_integrated"])
+
+    def test_c835p4_erratum_rejects_a_changed_official_span(self):
+        registry = json.loads((ROOT / "data/source_corrections.json")
+                              .read_text(encoding="utf-8"))
+        erratum = next(e for e in registry["official_errata_witnesses"]
+                       if e["id"] == "AAS-1983-ERRATUM-835-P4")
+        coverage = json.loads((ROOT / "review/stage4/book4-coverage.json")
+                              .read_text(encoding="utf-8"))["provisions"]
+        row = next(r for r in coverage if r["stable_id"] == "CIC:835:p4@archive-853b93dd0ad7")
+        tampered = json.loads(json.dumps(erratum))
+        tampered["erratum"]["text"] += " X"
+        self.assertFalse(verify_official_erratum(tampered, 835, "p4", row["latin_text"],
+                                                 row["source_witness"]))
+
     def test_recovered_source_spans_are_distinct_from_independent_review(self):
         rows = self.state["records"]
         self.assertTrue(all(not r["fully_integrated"] for r in rows))
