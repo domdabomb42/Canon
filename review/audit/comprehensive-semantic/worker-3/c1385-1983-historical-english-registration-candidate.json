@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "primary_credit_delta": 0,
+  "status": "local_exact_witness_pending_central_registration",
+  "witness": {
+    "stable_id": "CIC:1385:main@1983-aas-85cd71a9fcf1",
+    "language": "en",
+    "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+    "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+    "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+    "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+    "column": "CIC 1983 historical right comparison column",
+    "printed_page": 29,
+    "page_zero_based": 28,
+    "coordinate": "PyMuPDF page clip bbox, points from top left",
+    "clause_bbox": [
+      326,
+      622,
+      540,
+      668
+    ],
+    "raw_text": "A person who illegitimately makes a profit \nfrom a Mass offering is to be punished with \na censure or another just penalty. \n",
+    "raw_text_sha256": "41823f5bbfa9b5a95dd6d15676909e2e8e7a375f858ef8d40e85d383f724d976",
+    "normalization": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+    "text": "A person who illegitimately makes a profit from a Mass offering is to be punished with a censure or another just penalty.",
+    "text_sha256": "5f666ef817d935d419adc17e6e60ed1018a4087c16196eb92f75b0d568f4253c",
+    "scope": "Exact historical English comparison column only, distinct from revised c1383 and any law-in-force or actual sanction determination.",
+    "translation_difference": null,
+    "source_comparison": {
+      "retained_model_latin_clause_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
+      "historical_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "historical_AAS_raw_clause_sha256": "f6211cfe4390778b8468f0dbe4d8642e2b832137b8014556e85b25fcd0c41a92",
+      "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "latin_synopsis_page_zero_based": 24,
+      "latin_synopsis_clause_bbox": [
+        312,
+        533,
+        554,
+        564
+      ],
+      "worker_proposal": "review/audit/comprehensive-semantic/worker-3/c1385-1983-synopsis-translation-proposal.json",
+      "qualification": "The separate 1983 Latin column reproduces the locked AAS text. The aligned 1983 English preserves actual illegitimate profit and either a censure or another just penalty."
+    }
+  },
+  "verification": {
+    "exact_historical_latin": true,
+    "exact_english_clipped_bytes": true,
+    "both_headings_replayed": true,
+    "english_shifted_clip_rejected": true,
+    "normalization_implementation_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "stable_id": "CIC:1385:main@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Separate historical 1983 c1385 main comparative English translation.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 25,
+      "page_zero_based": 24,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        312,
+        533,
+        554,
+        564
+      ],
+      "heading_bbox": [
+        312,
+        514,
+        554,
+        533
+      ],
+      "heading_raw": " \nCan. 1385 \n",
+      "heading_raw_sha256": "dae8774a210c9a0720b0b6dc684d119c06e3ba5d6e71d43e0ead4a931527fb30",
+      "raw_clause_text": " Qui quaestum illegitime facit ex Missae stipe, \ncensura vel alia iusta poena puniatur. \n",
+      "raw_clause_sha256": "3a86a9866b1a1a0fa28c477a148f486ef5d971cff276bb5eeab13b2e207494e2",
+      "normalized_text": "Qui quaestum illegitime facit ex Missae stipe, censura vel alia iusta poena puniatur.",
+      "normalized_clause_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1385-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1385-synopsis-visual/c1385-synopsis-la-crop.png",
+          "page_zero_based": 24,
+          "sha256": "ffe500ac687c3f9e5fa56bced64ca53730318b31ca03cf21d799d7d0e8479e4d",
+          "pixel_dimensions": [
+            726,
+            150
+          ],
+          "clip_points": [
+            312,
+            514,
+            554,
+            564
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": null
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 29,
+      "page_zero_based": 28,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        326,
+        622,
+        540,
+        668
+      ],
+      "heading_bbox": [
+        326,
+        600,
+        540,
+        622
+      ],
+      "heading_raw": "Can. 1385 \n",
+      "heading_raw_sha256": "d657f28bc4e1e11c2a01ef1aef75529a584187679242f37a993c64ac791d8fac",
+      "raw_clause_text": "A person who illegitimately makes a profit \nfrom a Mass offering is to be punished with \na censure or another just penalty. \n",
+      "raw_clause_sha256": "41823f5bbfa9b5a95dd6d15676909e2e8e7a375f858ef8d40e85d383f724d976",
+      "normalized_text": "A person who illegitimately makes a profit from a Mass offering is to be punished with a censure or another just penalty.",
+      "normalized_clause_sha256": "5f666ef817d935d419adc17e6e60ed1018a4087c16196eb92f75b0d568f4253c",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1385-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1385-synopsis-visual/c1385-synopsis-en-crop.png",
+          "page_zero_based": 28,
+          "sha256": "f69878689bca86730a3425a1bcfdc464eeb40a46ef696c0477ffb6fb7fa5fabd",
+          "pixel_dimensions": [
+            642,
+            204
+          ],
+          "clip_points": [
+            326,
+            600,
+            540,
+            668
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": null
+    }
+  ],
+  "comparison": {
+    "historical_latin_alignment": "Official Dicastery historical Latin comparison column reproduces the locked 1983 AAS clause exactly after source whitespace normalization.",
+    "historical_english_alignment": "Historical English preserves both actual illegitimate gain and censure or another just penalty. It is a separate comparative witness, not the revised 2021 English 'unlawfully traffics' or its specified c1336 §§2–4 class.",
+    "source_effect": "No applicability, amendment, or penalty determination. Candidate registration only; historical identity and exact Latin AAS source are unchanged."
+  }
+}
