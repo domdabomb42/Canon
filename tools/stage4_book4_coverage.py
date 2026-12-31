@@ -2478,9 +2478,10 @@ def build() -> dict:
     versions = [x for x in read("data/processed/provision_versions.json")
                 if 834 <= int(x["target"]["canon"]) <= 1253]
     registry = read("data/editions/registry.json")
+    source_registry = read("data/source_corrections.json")
     aas_corrections = {
         (int(entry["canon"]), entry["provision"]): entry
-        for entry in read("data/source_corrections.json")["corrections"]
+        for entry in source_registry["corrections"]
         if entry.get("active") is not False
         if entry.get("language") == "latin" and entry.get("provision")
         and entry.get("controlling_witness_coordinates")
@@ -2630,12 +2631,17 @@ def build() -> dict:
                 rows[-1]["source_split_recovery"] = split_recovery
             if rows[-1]["stable_id"] == ARTICLE11_C861P2:
                 rows[-1]["article11_supplementary_source_provenance"] = article11_c861p2_provenance(available)
-            if rows[-1]["stable_id"] == "CIC:835:p4@archive-853b93dd0ad7":
-                errata = read("data/source_corrections.json").get("official_errata_witnesses", [])
-                erratum = next((entry for entry in errata
-                                if entry.get("id") == "AAS-1983-ERRATUM-835-P4"), None)
+            registered_errata = {
+                (835, "p4"): "AAS-1983-ERRATUM-835-P4",
+                (881, "main"): "AAS-1983-ERRATUM-881-MAIN",
+                (882, "main"): "AAS-1983-ERRATUM-882-MAIN",
+            }
+            erratum_id = registered_errata.get((n, cid))
+            if erratum_id:
+                erratum = next((entry for entry in source_registry.get("official_errata_witnesses", [])
+                                if entry.get("id") == erratum_id), None)
                 if erratum is None:
-                    raise ValueError("c835 p4 published erratum witness is not registered")
+                    raise ValueError(f"{erratum_id}: published erratum witness is not registered")
                 rows[-1]["official_erratum_witness"] = erratum
     registered = []
     for version in versions:

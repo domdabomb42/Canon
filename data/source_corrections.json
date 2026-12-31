@@ -4416,6 +4416,128 @@
       "erratum_normalization": "dehyphenate_printed_linebreak_after_exact_raw_span",
       "erratum_visual_evidence": "review/audit/comprehensive-semantic/worker-2/c835-c839-errata-aas-index353.png",
       "erratum_visual_evidence_sha256": "c606c6b0b47adc353124edfb09ea0532a0c2279b95a3e77e14537c5742c67e5e"
+    },
+    {
+      "id": "AAS-1983-ERRATUM-881-MAIN",
+      "canon": 881,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p324 / PDF index354",
+      "original_text": {
+        "role": "original_clause",
+        "coordinate": "normalized_pdf_page_text",
+        "text": "Expedit ut confirmationis sacramentum in ecclesia, et quidem intra Missam celebretur; ex causa tamen iusta et rationabili, extra Missam et quolibet loco digno celebrari potest.",
+        "page_zero_based": 190,
+        "printed_page": 160,
+        "start": 1658,
+        "end": 1834,
+        "page_text_sha256": "bb13b2b039116fbe0b045bd47b0169ba0789267bf2f65e160208e8b265a68578",
+        "clause_text_sha256": "a185b8953825acbda7f3dad7fa23d1b2607b78e446fe85a7cf41ba88f97b52f0"
+      },
+      "erratum": {
+        "role": "published_erratum",
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "text": "Can.   881.             legatur:  intra Missam, celebretur;",
+        "page_zero_based": 354,
+        "printed_page": 324,
+        "start": 54,
+        "end": 113,
+        "page_text_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+        "clause_text_sha256": "34fabfc06ee46311157b13304298480bc9ecb1bbc70d95425b90180a27d75b53"
+      },
+      "original_reading": "intra Missam celebretur;",
+      "corrected_reading": "intra Missam, celebretur;",
+      "composed_latin_text": "Expedit ut confirmationis sacramentum in ecclesia, et quidem intra Missam, celebretur; ex causa tamen iusta et rationabili, extra Missam et quolibet loco digno celebrari potest.",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 18304,
+        "end": 18481,
+        "clause_text_sha256": "0c05dc800669d7be3f824227c5f757cd4a8ef15fccfe4aeac93534fc91c16cd3",
+        "containing_canon_span": {
+          "start": 18293,
+          "end": 18482
+        }
+      },
+      "pinned_archive_latin": "Expedit ut confirmationis sacramentum in ecclesia, et quidem intra Missam, celebretur; ex causa tamen iusta et rationabili, extra Missam et quolibet loco digno celebrari potest.",
+      "status": "official_erratum_exact_original_and_appendix_registered",
+      "current_law_certified": false,
+      "proposal_path": "review/audit/comprehensive-semantic/worker-2/c881-official-erratum-proposal.json",
+      "proposal_sha256": "7045014845e7b635e48e2cf99beca72b944102188573d9e2d80d06060c57280e",
+      "visual_evidence": [
+        {
+          "path": "c881-aas-1983-p160.png",
+          "sha256": "a3c7f64759bb3a9c469d189b9f9527a2a8df5eefce71be052331c1b678011d47"
+        },
+        {
+          "path": "c881-aas-1983-p324.png",
+          "sha256": "5d3074cd91b17c9a489bb7bda03a6377634285ee3b1d5520da9996fefab561bb"
+        }
+      ]
+    },
+    {
+      "id": "AAS-1983-ERRATUM-882-MAIN",
+      "canon": 882,
+      "provision": "main",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983, printed p324 / PDF index354",
+      "original_text": {
+        "role": "original_clause",
+        "coordinate": "normalized_pdf_page_text",
+        "text": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris communis aut peculiaris concessionis competentis auctoritatis instructus.",
+        "page_zero_based": 191,
+        "printed_page": 161,
+        "start": 11,
+        "end": 205,
+        "page_text_sha256": "6c33e8c7db4b93d04ce0a3d15641b63a6fd1581326f5c28ad5c3f5242815dcda",
+        "clause_text_sha256": "7f9ab0b26fa838c791f351be38111f960b9b8b0a0465ea9ebd43f6babc8993b2"
+      },
+      "erratum": {
+        "role": "published_erratum",
+        "coordinate": "raw_sorted_PyMuPDF_page_text",
+        "text": "      882            »      iuris universalis aut peculiaris",
+        "page_zero_based": 354,
+        "printed_page": 324,
+        "start": 114,
+        "end": 174,
+        "page_text_sha256": "d35bd41e94b7006e0e32504411239440ace85a6ef07f4a4d9d6cf2cba2a0a59a",
+        "clause_text_sha256": "25ecf9294947e59999fd698f74f784ff93d512bbd2bdc7197a2d76171e58af91"
+      },
+      "original_reading": "iuris communis aut peculiaris",
+      "corrected_reading": "iuris universalis aut peculiaris",
+      "composed_latin_text": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris universalis aut peculiaris concessionis competentis auctoritatis instructus.",
+      "pinned_archive_source": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+        "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+        "coordinate": "normalized_page_text",
+        "start": 18529,
+        "end": 18726,
+        "clause_text_sha256": "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee",
+        "containing_canon_span": {
+          "start": 18518,
+          "end": 18727
+        }
+      },
+      "pinned_archive_latin": "Confirmationis minister ordinarius est Episcopus; valide hoc sacramentum confert presbyter quoque hac facultate vi iuris universalis aut peculiaris concessionis competentis auctoritatis instructus.",
+      "status": "official_erratum_exact_original_and_appendix_registered",
+      "current_law_certified": false,
+      "proposal_path": "review/audit/comprehensive-semantic/worker-2/c882-official-erratum-proposal.json",
+      "proposal_sha256": "f18ae16c8c5c20127b767d93eff5fb821701c058bade71396ad08cb731f84d1d",
+      "visual_evidence": [
+        {
+          "path": "c882-aas-1983-p161.png",
+          "sha256": "72fe9d827e53c53559d035f7c09de56587c02964f2ab69d7524a1e5406039a35"
+        },
+        {
+          "path": "c882-aas-1983-p324.png",
+          "sha256": "a779511646b08c27c9ee2916663247623bfd45451fde1aa73efc966070ddd823"
+        }
+      ]
     }
   ]
 }

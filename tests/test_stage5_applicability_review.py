@@ -96,6 +96,33 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
         self.assertFalse(verify_official_erratum(tampered, 835, "p4", row["latin_text"],
                                                  row["source_witness"]))
 
+    def test_c881_c882_published_errata_are_separate_historical_provenance(self):
+        coverage = json.loads((ROOT / "review/stage4/book4-coverage.json")
+                              .read_text(encoding="utf-8"))["provisions"]
+        for canon, expected_sha in (
+            (881, "0c05dc800669d7be3f824227c5f757cd4a8ef15fccfe4aeac93534fc91c16cd3"),
+            (882, "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee"),
+        ):
+            with self.subTest(canon=canon):
+                stable = f"CIC:{canon}:main@archive-853b93dd0ad7"
+                row = next(r for r in coverage if r["stable_id"] == stable)
+                provision = next(p for record in self.state["records"]
+                                 for p in record["provisions"] if p["stable_id"] == stable)
+                erratum = row["official_erratum_witness"]
+                self.assertTrue(verify_official_erratum(erratum, canon, "main", row["latin_text"],
+                                                        row["source_witness"]))
+                self.assertTrue(provision["official_erratum_span_verified"])
+                self.assertEqual(provision["latin_excerpt_sha256"], expected_sha)
+                self.assertEqual(provision["source"]["source_text_sha256"], expected_sha)
+                self.assertFalse(erratum["current_law_certified"])
+                self.assertIn("official_erratum_applicability_review_pending",
+                              provision["unresolved_applicability"])
+                self.assertFalse(provision["fully_integrated"])
+                tampered = json.loads(json.dumps(erratum))
+                tampered["erratum"]["start"] += 1
+                self.assertFalse(verify_official_erratum(tampered, canon, "main",
+                                                         row["latin_text"], row["source_witness"]))
+
     def test_recovered_source_spans_are_distinct_from_independent_review(self):
         rows = self.state["records"]
         self.assertTrue(all(not r["fully_integrated"] for r in rows))

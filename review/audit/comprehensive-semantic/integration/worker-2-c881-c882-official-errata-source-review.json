@@ -1,0 +1,35 @@
+{
+  "worker": 2,
+  "primary_credit_delta": 0,
+  "status": "exact_historical_official_errata_registered",
+  "registered_ids": [
+    "CIC:881:main@archive-853b93dd0ad7",
+    "CIC:882:main@archive-853b93dd0ad7"
+  ],
+  "worker_proposals": {
+    "c881": {
+      "path": "review/audit/comprehensive-semantic/worker-2/c881-official-erratum-proposal.json",
+      "sha256": "7045014845e7b635e48e2cf99beca72b944102188573d9e2d80d06060c57280e"
+    },
+    "c882": {
+      "path": "review/audit/comprehensive-semantic/worker-2/c882-official-erratum-proposal.json",
+      "sha256": "f18ae16c8c5c20127b767d93eff5fb821701c058bade71396ad08cb731f84d1d"
+    }
+  },
+  "source_pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "composed_and_archive_clause_sha256": {
+    "c881": "0c05dc800669d7be3f824227c5f757cd4a8ef15fccfe4aeac93534fc91c16cd3",
+    "c882": "aba90f47f060d607ab16422940555ec53d8607727ea2c917a262569c3ef836ee"
+  },
+  "independent_review": "The original and published-erratum spans for each canon replayed against the same locked AAS PDF; visual appendix crops show both correction rows. Each single replacement composed to the exact already-pinned archive Latin. Stage 4 preserves the original archive identities; Stage 5 records separate original and erratum provenance with unresolved applicability. c881 changes punctuation and c882 changes the historical wording from iuris communis to iuris universalis; neither is counted as a new primary provision or model repair.",
+  "verification": {
+    "book4_stage4_witnesses": 741,
+    "stage5_primary_identities_synced": 3770,
+    "focused_python_tests_passed": 44,
+    "focused_tests_command": "python -m pytest -q tests/test_stage5_applicability_review.py tests/test_worker2_multi_fragment_aas_erratum.py tests/test_worker2_book4_aas_alternate.py",
+    "source_registry_sha256": "76f6d4fd88e46838de51843224c57d60754c696bee4986a75791a1527165c584",
+    "stage4_book4_coverage_sha256": "39a50bd447407c105497ce9c8656defff3a7f3d46732672f6d71796c4257269b",
+    "stage5_progress_sha256": "eb66f0ac45e4feb1e4000c0e1ca5b219b3215953ba27f7567e652d78f52a0f42"
+  },
+  "limits": "Historical source provenance only. No current-law or legal-interpretation determination, new primary assessment, mathematical verification credit, or final Category 2 closure beyond these exact source witnesses."
+}

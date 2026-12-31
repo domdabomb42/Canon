@@ -1544,6 +1544,27 @@ def main() -> None:
                             "source_transcription_review_pending",
                             "source_witness_conflict_review_pending",
                         }) | set(reassessed["unresolved_applicability"]))
+                if stable in {
+                        "CIC:881:main@archive-853b93dd0ad7",
+                        "CIC:882:main@archive-853b93dd0ad7"}:
+                    erratum = row.get("official_erratum_witness")
+                    if (not erratum or
+                            erratum.get("id") != f"AAS-1983-ERRATUM-{record['canon']}-MAIN" or
+                            row.get("source_witness", {}).get("clause_text_sha256") !=
+                                hashlib.sha256(row["latin_text"].encode("utf-8")).hexdigest() or
+                            not verify_official_erratum(erratum, record["canon"], "main",
+                                                        row["latin_text"], row.get("source_witness"))):
+                        raise SystemExit(f"c{record['canon']} exact published erratum review is incomplete")
+                    reassessed = assess_clause(row, roster[record["canon"] - 1], record["book"])
+                    if (not reassessed.get("official_erratum_span_verified") or
+                            provision["latin_excerpt_sha256"] != reassessed["latin_excerpt_sha256"]):
+                        raise SystemExit(f"c{record['canon']} Stage 5 archive source changed unexpectedly")
+                    for field in ("source", "source_witness_status", "source_span", "source_span_present",
+                                  "official_erratum_witness", "official_erratum_span_verified"):
+                        provision[field] = reassessed[field]
+                    provision["unresolved_applicability"] = sorted(
+                        set(provision["unresolved_applicability"]) |
+                        set(reassessed["unresolved_applicability"]))
                 if stable == "CIC:861:p2@archive-853b93dd0ad7":
                     supplement = row.get("article11_supplementary_source_provenance") or {}
                     witnesses = supplement.get("source_witnesses") or {}
