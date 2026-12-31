@@ -1,0 +1,64 @@
+{
+  "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+  "finding_id": "W2-c861p2-deputatus-modifier-scope",
+  "review_status": "CATEGORY_1_ACCEPTED_AS_CONDITIONAL_ONLY",
+  "primary_credit_delta": 0,
+  "exact_uncertainty": "In the witnessed wording 'catechista aliusve ad hoc munus ab Ordinario loci deputatus', does 'ab Ordinario loci deputatus' qualify both alternatives (catechista and aliusve), or only the nearest alternative aliusve?",
+  "competing_readings": [
+    {
+      "id": "shared_modifier",
+      "conditional_rule": "Both a catechist and another person need local-ordinary deputation for the substitute route when an ordinary minister is absent or impeded.",
+      "support": "The participial phrase can qualify the coordinated alternative phrase as a whole; 1997 Ecclesiae de mysterio Article 11 and 2020 n98(2) describe nonordained ministry as a deputed or locally evaluated exception."
+    },
+    {
+      "id": "nearest_alternative_only",
+      "conditional_rule": "A catechist is a separate listed alternative; local-ordinary deputation modifies only another person appointed to this function.",
+      "support": "The nearest-noun reading is grammatically possible, and the preparatory discussion preserves catechista while proposing the added phrase 'aliusve ad hoc munus ab Ordinario deputatus'."
+    }
+  ],
+  "cross_canon_and_authority_review": [
+    {
+      "source": "1983 CIC canon 230 §3",
+      "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "result": "Supports lay supplementation in need according to law; it does not settle the scope of deputatus here."
+    },
+    {
+      "source": "Commission preparatory discussion, Communicationes, page 220",
+      "sha256": "2b2553d3e53c90c7da6324bd7a61d5317d0c6fe1b48461a53646beefd5a95dba",
+      "result": "The recorded wording retains catechista and adds the deputed other person; it does not expressly state the modifier's reach."
+    },
+    {
+      "source": "Ecclesiae de mysterio, Article 11, AAS 89 (1997), Latin and official English",
+      "latin_sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+      "english_sha256": "981aa4de64e61b10ea54b8fa06695116db3c5a0aabb48f462d016925fd9c8cc6",
+      "result": "Supports a prior-deputation restriction for covered nonordained faithful outside necessity. It does not expressly classify every catechist under the disputed statutory phrase."
+    },
+    {
+      "source": "Pastoral Conversion instruction, 20 July 2020, n98(2)",
+      "sha256": "ae43e2626a58596c5de50c07a676e93a6ae7d53a9abea4ec4bfed8b8089a2d20",
+      "result": "Calls canon 861 §2 an exception evaluated at the local Ordinary's discretion; it does not state whether that discretion applies to both statutory alternatives."
+    },
+    {
+      "source": "Catechism of the Catholic Church, n1256",
+      "sha256": "c9ada9e0424ffdb868bf465879dbebfb4b26c01f1e5cc717f500eaa8bfcba525",
+      "result": "Confirms the emergency route and required intention; it does not settle the nonemergency modifier or an individual case's liceity."
+    }
+  ],
+  "why_no_definitive_resolution_is_justified": "The controlling Latin permits both modifier scopes; the preparatory record and later primary instructions inform the readings but do not expressly resolve the syntactic question. No authoritative interpretation deciding this exact scope was found in the documented source review. Choosing one as categorical law would exceed the evidence. Further speculative paraphrase cannot remove the uncertainty; qualified canonical review may later add evidence or resolve application.",
+  "conditional_model_review": {
+    "status": "ACCEPTED",
+    "requirements": [
+      "Both statutory scopes are explicit model parameters with positive and negative fixtures.",
+      "Actual ordinary-minister absence or impediment, actual substitute identity, prior deputation timing, necessity, and right intention are separate inputs.",
+      "The independently applicable Article 11 gate remains a separate conditional rule and is not silently projected onto either statutory reading.",
+      "No individual permission, licitness, validity, or law-in-force conclusion is asserted."
+    ],
+    "evidence": "Worker receipt reports 20 new regression cases, 16 exact declaration probes, and all probes axiom-free; central source review recomputed AAS clause bytes and inspected the rendered page."
+  },
+  "separate_category2_blocker": {
+    "status": "BLOCKED_SOURCE",
+    "finding": "In Ecclesiae de mysterio Article 11's second paragraph, the AAS Latin says ministri extraordinarii while the official English witness says ordinary minister. No authoritative erratum or reconciliation was found. Both exact witnesses are retained; this disputed example is excluded from the model premises.",
+    "completion_effect": "This remains a Category 2 completion blocker until an authoritative resolution is obtained or the source mapping is otherwise corrected with sufficient authority. It is not accepted as Category 1 ambiguity and does not change the accepted conditional scope review above."
+  },
+  "category3_review": "No Category 3 finding is accepted as unresolved. The old coupled conjunction, timing, actor, necessity, and omitted pastoral-duty defects are reported repaired and reverified in the worker receipt; central batch integration remains pending."
+}
