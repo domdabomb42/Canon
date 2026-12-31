@@ -1387,13 +1387,19 @@ structure StableLayMinistryCase where
   competentToInstitute : Sum PhysicalPersonId InstitutionId -> InstitutionId -> StableLayMinistryKind -> Instant -> Prop
   stableConferralByRite : EventId -> Sum PhysicalPersonId InstitutionId -> PhysicalPersonId -> InstitutionId -> StableLayMinistryKind -> String -> Instant -> Prop
 
-/-- The 2021 replacement uses Laici, without the earlier sex qualification.
-Actual conferral by the prescribed rite remains distinct from eligibility. -/
-def StableLectorAcolyteBySpiritusDomini2021 (c : StableLayMinistryCase) : Prop :=
+/-- Common lay candidacy and conference qualifications in the original
+1983 and registered 2021 wording. The version-specific candidate
+qualification and actual conferral are assessed separately. -/
+def LayCandidateMeetsStableMinistryDecree (c : StableLayMinistryCase) : Prop :=
   LayClassificationByCanon207p1 c.role ∧
   c.conferenceDecreeGoverns c.conference c.role.baptismalPerson.church c.decree c.ministry c.role.baptismalPerson.assessedAt ∧
   c.ageMeetsDecree c.conference c.decree c.ministry (c.ageYearsAt c.role.baptismalPerson.person c.role.baptismalPerson.assessedAt) c.role.baptismalPerson.assessedAt ∧
   c.qualificationsMeetDecree c.role.baptismalPerson.person c.conference c.decree c.ministry c.role.baptismalPerson.assessedAt
+
+/-- The 2021 replacement uses Laici, without the earlier sex qualification.
+Actual conferral by the prescribed rite remains distinct from eligibility. -/
+def StableLectorAcolyteBySpiritusDomini2021 (c : StableLayMinistryCase) : Prop :=
+  LayCandidateMeetsStableMinistryDecree c
 
 def ActualStableMinistryConferralByCanon230p1 (c : StableLayMinistryCase) : Prop :=
   c.role.baptismalPerson.facts.facts.eventOccurred c.conferralEvent c.role.baptismalPerson.assessedAt ∧
@@ -1433,6 +1439,41 @@ theorem archive_2021_stable_ministry_matches_spiritus_domini
     (c : StableLayMinistryCase) :
     StableLectorAcolyteByCanon230p1 c <-> StableLectorAcolyteBySpiritusDomini2021 c :=
   Iff.rfl
+
+/-- The original 1983 AAS wording has the additional Viri laici
+qualification. This is candidacy under the supplied historical source,
+independent of the actual act of institution. -/
+def StableLectorAcolyteByCanon230p1Original1983 (c : StableLayMinistryCase) : Prop :=
+  c.candidateSex = .male ∧ LayCandidateMeetsStableMinistryDecree c
+
+/-- The historical institution uses the prescribed rite for the
+particular ministry, the competent instituting authority, and the actual
+stable conferral. This source-relative route does not select an operative
+version, establish an obligation to confer, or determine general validity. -/
+def QualifiedStableMinistryConferralByCanon230p1Original1983 (c : StableLayMinistryCase) : Prop :=
+  StableLectorAcolyteByCanon230p1Original1983 c ∧
+  c.prescribedLiturgicalRiteFor c.role.baptismalPerson.church c.ministry c.rite c.role.baptismalPerson.assessedAt ∧
+  c.competentToInstitute c.institutingAuthority c.role.baptismalPerson.church c.ministry c.role.baptismalPerson.assessedAt ∧
+  ActualStableMinistryConferralByCanon230p1 c
+
+/-- The financial consequence concerns conferral alone. Support and
+remuneration may have independent bases outside this historical provision. -/
+inductive FinancialEntitlementExcludedByCanon230p1Original1983 (c : StableLayMinistryCase) :
+    StableMinistryFinancialBasis -> StableMinistryFinancialKind -> Prop where
+  | conferralAlone (kind : StableMinistryFinancialKind) :
+      QualifiedStableMinistryConferralByCanon230p1Original1983 c ->
+      FinancialEntitlementExcludedByCanon230p1Original1983 c .conferralAlone kind
+
+theorem original_1983_stable_ministry_conferral_requires_male_lay_candidate
+    (c : StableLayMinistryCase) (h : QualifiedStableMinistryConferralByCanon230p1Original1983 c) :
+    c.candidateSex = .male ∧ LayClassificationByCanon207p1 c.role :=
+  ⟨h.1.1, h.1.2.1⟩
+
+theorem original_1983_conferral_alone_excludes_support_and_remuneration_entitlement
+    (c : StableLayMinistryCase) (h : QualifiedStableMinistryConferralByCanon230p1Original1983 c) :
+    FinancialEntitlementExcludedByCanon230p1Original1983 c .conferralAlone .support ∧
+      FinancialEntitlementExcludedByCanon230p1Original1983 c .conferralAlone .remuneration :=
+  ⟨.conferralAlone .support h, .conferralAlone .remuneration h⟩
 
 inductive TemporaryLiturgicalRole where
   | lector | commentator | cantor | altarServer | other (name : String)

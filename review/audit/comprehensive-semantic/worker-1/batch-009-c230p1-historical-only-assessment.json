@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "worker": 1,
+  "stable_id": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+  "supplement_generation": "six-worker-v2-20261220-supplement-1",
+  "assignment_source": "review/audit/comprehensive-semantic/supplemental-historical-assignments.json",
+  "assignment_source_sha256": "f1b08912f50630038a1794b8ed160bd8d75f9ce9b17f51163d81efe2e514f3da",
+  "assignment_snapshot": {
+    "schema_version": 1,
+    "generation": "six-worker-v2-20261220-supplement-1",
+    "assignment_kind": "separate_historical_supplement",
+    "owner_worker": 1,
+    "queue": [
+      "CIC:230:p1@1983-aas-85cd71a9fcf1"
+    ],
+    "status": "assigned_for_independent_historical_model_and_source_review",
+    "primary_credit": 0,
+    "frozen_primary_denominator": 3770,
+    "frozen_assignment_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+    "frozen_inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6",
+    "immutable_proposal_sha256": "3028e52127461a2a6741ac2a558b78582256e73bd5edbe67c08d69da13e4c9ee",
+    "controlling_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "controlling_clause_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+    "checkpoint_completed": 0,
+    "required_gates": [
+      "separate 1983 male-specific source and model assessment",
+      "positive negative and boundary regressions",
+      "Lean kernel and axiom dependency checks",
+      "central source/version review",
+      "separate downstream provenance without changing fixed 3770 primary credits"
+    ],
+    "decision_limit": "This assigns one discovered historical witness outside the frozen primary roster. It neither declares the existing 2021 archive wording false nor certifies 1983 text as current law. Category 2 remains open until review and downstream propagation."
+  },
+  "parent_commit": "6d45e382e1e7288231c77ac294b47952469b8db4",
+  "primary_credit": 0,
+  "frozen_primary_denominator": 3770,
+  "primary_checkpoint": 450,
+  "primary_next_id": "CIC:242:p2@archive-be259afe3e25",
+  "supplemental_checkpoint": {
+    "verified": 0,
+    "drafted": 1,
+    "assigned": 1,
+    "next_unverified_id": "CIC:230:p1@1983-aas-85cd71a9fcf1"
+  },
+  "initial_severity": "MAJOR",
+  "current_severity": "UNRESOLVED",
+  "severity_reason": "The preceding 2021 implementation matches only the 2021 archive and official replacement. A direct historical 1983 model was absent. The version-specific missing male qualification has been drafted; the historical draft is not yet kernel-verified or centrally attached.",
+  "status": "source_verified_and_model_drafted_pending_kernel_and_central_review",
+  "historical_latin": {
+    "document": "AAS LXXV, Pars II (1983), printed p37",
+    "pdf_path": "data/editions/book6_1983_aas.pdf",
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "pinned_witnesses": [
+      {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "56f690f6fd8da22f7f476bd1a1cc319ecf449bc6eab65b5c3a5d1ab5bc8a9005",
+        "start": 1023,
+        "end": 1327,
+        "clause_text_sha256": "983fe07003c27913c2f972a4a9deacca18f14abdd5e5ba07a60d12dc6906678b",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcopo-\nrum conferentiae decreto statutis, per ritum liturgicum praescriptum \nad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen \nministeriorum collatio eisdem ius non confert ad sustentationem remu-\nnerationemve ab Ecclesia praestandam."
+      },
+      {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+        "start": 974,
+        "end": 1272,
+        "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+      },
+      {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a",
+        "start": 970,
+        "end": 1268,
+        "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+      }
+    ],
+    "visual_collation_sha256": "13578902cf1ddbb66646137c8bd666ebe170012f5f7b8270920148d59d712549",
+    "extractor": "PyMuPDF 1.28.2; explicit raw and normalized page coordinates and hashes"
+  },
+  "official_historical_english": {
+    "status": "translation_unavailable",
+    "text": null,
+    "qualification": "Pinned authorized 2021 Vatican English begins Lay persons; it cannot stand for the male-specific original. The historical WIPO Lex witness is secondary corroboration."
+  },
+  "alternate_historical_english": {
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/9033",
+    "cache_path": "data/raw/supplemental/c230p1-wipolex-historical-en.html",
+    "source_sha256": "8379552e08b85a4b1269b696711a8b59b3d6064a524231073298bb5bb7c0228f",
+    "coordinate": "normalized_beautifulsoup_html_text",
+    "page_text_sha256": "011ab9080d71212da70385c89c644e93271153efe188a4c40f2550a3be958f40",
+    "start": 89883,
+    "end": 90223,
+    "clause_text_sha256": "075ec9dd63b1dc5a9d1647006b2d2eaeeb04019845af3eca10676b6165c9511d",
+    "status": "historical_wording_secondary_repository_not_controlling",
+    "qualification": "WIPO Lex reproduction of earlier English Code wording, exact lay men text. Not an official Vatican translation certification; independent coordinator review required before adopting as versioned English witness."
+  },
+  "other_source_evidence": [
+    {
+      "source": "Ministeria quaedam 1972",
+      "url": "https://www.vatican.va/content/paul-vi/la/motu_proprio/documents/hf_p-vi_motu-proprio_19720815_ministeria-quaedam.html",
+      "cache_path": "data/raw/supplemental/c230p1-ministeria-quaedam-1972-la.html",
+      "source_sha256": "5b31b3d13a8cb587773ab07ab312fc6131ce49106c519d89df55ed7309d3748e",
+      "normalization": "BeautifulSoup html.parser get_text then whitespace collapse",
+      "normalized_page_sha256": "9eef579270613a0119939608776125327dd84fe363a3a7e25d638d34582bf011",
+      "slices": [
+        {
+          "section": "VII.",
+          "start": 9521,
+          "end": 9617,
+          "sha256": "e400de9e55dacd01f8a9d07b67f144b653876366f0306393bae958638b47b9a6"
+        },
+        {
+          "section": "VIII.",
+          "start": 9618,
+          "end": 10011,
+          "sha256": "a7b0700e5811139eb7da827c6e6aa561932d5d8a579397412592a4dee719fad2"
+        },
+        {
+          "section": "IX.",
+          "start": 10012,
+          "end": 10229,
+          "sha256": "938b75e89c062526ada1ab1da881bf08ce31bf32b0a9dd5247eeb7a9067531ab"
+        },
+        {
+          "section": "X.",
+          "start": 10230,
+          "end": 10425,
+          "sha256": "cb724299840d1f42dd4879586ee9df8a52d66276570cde70f152c2220f5d7558"
+        },
+        {
+          "section": "XII.",
+          "start": 10722,
+          "end": 10827,
+          "sha256": "794ee19f34f3c37a4b2b13a9cc9360d86aacd56aa2e8d67ed923c88d93beaf3b"
+        }
+      ],
+      "scope": "Prior historical evidence only. VII supplies the historical restriction, VIII decree qualifications, IX competent authority and ritual form, X one or both distinct ministries, XII limited financial consequence. It does not replace the individual canon or itself establish applicable 1983 or current case law."
+    },
+    {
+      "source": "Spiritus Domini 2021",
+      "registered_version_id": "CIC:230:p1:spiritus_domini_2021",
+      "latin_text_sha256": "e924bec34ec14d18c107904f263aab19c358744d15d14ba1e94b3857e35c2c5e",
+      "scope": "Later normative replacement and different source identity; retain the two existing frozen primary receipts without alteration."
+    }
+  ],
+  "atomic_assessment": [
+    {
+      "span": "Viri laici",
+      "logic": "Both lay classification and positively established male classification are required for this historical route. Incomplete classification does not produce positive qualification.",
+      "counterexample": "A woman with the same otherwise qualifying decree evidence satisfies the 2021 candidate predicate and does not meet this historical route."
+    },
+    {
+      "span": "aetate dotibusque ... decreto statutis",
+      "logic": "Actual case age and qualifications must meet the governing episcopal conference decree applying to the selected ministry, church and assessment time. No universal age or specific qualification is inferred.",
+      "counterexample": "A supplied minimum with an age just below it, an inapplicable conference decree, or lacking qualifications prevents this route despite male lay status."
+    },
+    {
+      "span": "per ritum liturgicum praescriptum ... stabiliter assumi possunt",
+      "logic": "Candidacy is a permission threshold, with the qualified stable conferral route modeled separately. It requires the prescribed rite and competent authority for the selected ministry, matching actual conferral event, candidate and time. Lector and acolyte are separate alternatives. No entitlement to appointment, ordinary enforcement or nullity is inferred.",
+      "counterexample": "Eligible candidate without event; event with incorrect rite or authority; actual lector conferral cannot establish acolyte installation; actual event at another instant cannot be reused."
+    },
+    {
+      "span": "collatio ... ius non confert ad sustentationem remunerationemve",
+      "logic": "The qualified stable institution itself supplies neither a support nor remuneration entitlement. The historical rule does not decide independent legal grounds.",
+      "counterexample": "An independent support or remuneration claim does not inherit this negative consequence merely because the person holds the ministry. Eligibility alone is not actual conferral."
+    }
+  ],
+  "source_cross_references": [
+    "c207 p1 gives the typed lay predicate, not evidence of individual status.",
+    "c230 p2 concerns temporary deputation and is independent of the stable ministry historical sex qualifier.",
+    "c231 p2 preserves an independently scoped remuneration route; the conferral-alone exclusion must not be generalized to it.",
+    "Ministeria quaedam separately illustrates the historical institution and competent-authority setting. Concrete governing authority and actual effects remain supplied predicates."
+  ],
+  "version_relative_only": true,
+  "law_in_force_certified": false,
+  "lean_run": false,
+  "model_file": "CanonLaw/Stage4/FaithfulRights.lean",
+  "model_sha256_worktree": "25652e0c1f01495139b603cd96ea8848fb12fa504f2d12bad48e09b6a2ed7177",
+  "proposed_historical_mappings": [
+    "CanonLaw.Stage4.FaithfulRights.LayCandidateMeetsStableMinistryDecree",
+    "CanonLaw.Stage4.FaithfulRights.StableLectorAcolyteByCanon230p1Original1983",
+    "CanonLaw.Stage4.FaithfulRights.QualifiedStableMinistryConferralByCanon230p1Original1983",
+    "CanonLaw.Stage4.FaithfulRights.FinancialEntitlementExcludedByCanon230p1Original1983",
+    "CanonLaw.Stage4.FaithfulRights.original_1983_stable_ministry_conferral_requires_male_lay_candidate",
+    "CanonLaw.Stage4.FaithfulRights.original_1983_conferral_alone_excludes_support_and_remuneration_entitlement"
+  ],
+  "fixture_path": "tests/fixtures/comprehensive_semantic_worker_1_c230p1_original_1983.lean",
+  "fixture_sha256_worktree": "d7fbddcaea377771f541ed940da9d3e50a3014f4bfc870864466f0f4998b134c",
+  "prepared_regression_proofs": [
+    "worker1_c230p1_1983_matching_stable_conferral_can_qualify",
+    "worker1_c230p1_1983_female_candidate_separates_historical_and_2021_routes",
+    "worker1_c230p1_1983_unknown_classification_cannot_establish_historical_scope",
+    "worker1_c230p1_1983_exact_supplied_minimum_age_meets_age_gate",
+    "worker1_c230p1_1983_below_supplied_minimum_age_fails_age_gate",
+    "worker1_c230p1_1983_male_without_governing_decree_cannot_qualify",
+    "worker1_c230p1_1983_male_without_qualifications_cannot_qualify",
+    "worker1_c230p1_1983_qualification_does_not_supply_conferral",
+    "worker1_c230p1_1983_performed_act_with_wrong_rite_not_qualified",
+    "worker1_c230p1_1983_performed_act_with_unqualified_authority_not_qualified",
+    "worker1_c230p1_1983_lector_conferral_does_not_supply_acolyte_conferral",
+    "worker1_c230p1_1983_unique_actual_event_cannot_be_retimed",
+    "worker1_c230p1_1983_conferral_alone_exclusion_does_not_deny_independent_bases",
+    "worker1_c230p1_1983_temporary_lector_permission_does_not_admit_female_stable_candidate"
+  ],
+  "prepared_axiom_inspections": [
+    "worker1_c230p1_1983_matching_stable_conferral_can_qualify",
+    "worker1_c230p1_1983_female_candidate_separates_historical_and_2021_routes",
+    "worker1_c230p1_1983_unknown_classification_cannot_establish_historical_scope",
+    "worker1_c230p1_1983_exact_supplied_minimum_age_meets_age_gate",
+    "worker1_c230p1_1983_below_supplied_minimum_age_fails_age_gate",
+    "worker1_c230p1_1983_male_without_governing_decree_cannot_qualify",
+    "worker1_c230p1_1983_male_without_qualifications_cannot_qualify",
+    "worker1_c230p1_1983_qualification_does_not_supply_conferral",
+    "worker1_c230p1_1983_performed_act_with_wrong_rite_not_qualified",
+    "worker1_c230p1_1983_performed_act_with_unqualified_authority_not_qualified",
+    "worker1_c230p1_1983_lector_conferral_does_not_supply_acolyte_conferral",
+    "worker1_c230p1_1983_unique_actual_event_cannot_be_retimed",
+    "worker1_c230p1_1983_conferral_alone_exclusion_does_not_deny_independent_bases",
+    "worker1_c230p1_1983_temporary_lector_permission_does_not_admit_female_stable_candidate",
+    "LayCandidateMeetsStableMinistryDecree",
+    "StableLectorAcolyteByCanon230p1Original1983",
+    "QualifiedStableMinistryConferralByCanon230p1Original1983",
+    "FinancialEntitlementExcludedByCanon230p1Original1983",
+    "original_1983_stable_ministry_conferral_requires_male_lay_candidate",
+    "original_1983_conferral_alone_excludes_support_and_remuneration_entitlement"
+  ],
+  "remaining_gates": [
+    "Targeted compilation of FaithfulRights and historical fixture",
+    "Direct proof and dependency checks for historical mappings and retained 2021 interoperability",
+    "Coordinator verifies supplemental historical source and separate source-to-declaration mapping",
+    "Independent historical reporting without altering frozen primary denominator or creating primary credit"
+  ]
+}
