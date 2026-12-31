@@ -1,0 +1,150 @@
+{
+  "worker": 3,
+  "batch": 9,
+  "stable_id": "CIC:1386:p3@CIC:1386:whole:pascite_gregem_dei_2021",
+  "primary_credit_delta": 0,
+  "status": "exact_documented_omission_pending_central_downstream_propagation",
+  "proposed_metadata": {
+    "status": "documented_translation_omission",
+    "latin_text_sha256": "77bb78ecf3e6f951414df4e2f97b64a3efce7e7bf58b50d92fc93c3accc0484f",
+    "english_text_sha256": "942860ec2d7a40dfa97708fa30f8e4b63f21f889cc6d2358777e88f3ddc2db60",
+    "latin_phrase": "in communicationis socialis mediis malitiose evulgat",
+    "english_phrase": "divulges it through the means of social communication",
+    "latin_pdf_pages_zero_based": [
+      12
+    ],
+    "english_pdf_pages_zero_based": [
+      17
+    ],
+    "source_based_reading": "Technical recording and malicious divulgation through social communications are alternative acts. The express malice condition attaches to the divulgation route.",
+    "english_reading": "The registered English omits the express malice condition for the social-communication divulgation route.",
+    "qualification": "Promulgated AAS 113 p553 preserves malitiose. The 2021 special norms art. 4 §1 n. 6 separately confirm malicious publication; this precedential comparison does not impose automatic incurrence or any broader subjective finding. The exact official English is retained and the model follows the Latin."
+  },
+  "exact_source_spans": [
+    {
+      "path": "data/raw/instruments/pascite_2021_la.pdf",
+      "source_sha256": "20fad041addd151afa37792efe1569b1ceffab55dbe93b849d229cf5cd2c6ef9",
+      "page_zero_based": 12,
+      "start": 2067,
+      "end": 2387,
+      "page_text_sha256": "5f82ac550961f536f4b124c0ead041dd397ade52e68ee80680a26f6e93985255",
+      "text_sha256": "77bb78ecf3e6f951414df4e2f97b64a3efce7e7bf58b50d92fc93c3accc0484f",
+      "coordinate": "PyMuPDF get_text(sort=False) then normalize_fragment",
+      "qualification": "Exact source provision replay, separately from registered block extraction."
+    },
+    {
+      "path": "data/raw/instruments/pascite_2021_en.pdf",
+      "source_sha256": "c0ec764ca036ed56e5b2e31c0321aff8bcc2b2bec9ad86cecf7dea60b46f7583",
+      "page_zero_based": 17,
+      "start": 1044,
+      "end": 1463,
+      "page_text_sha256": "5a44f9e7c5b1c8465cfea9b013d06c2f5a0fe7b00be4a7b77686c550497b7d7a",
+      "text_sha256": "942860ec2d7a40dfa97708fa30f8e4b63f21f889cc6d2358777e88f3ddc2db60",
+      "coordinate": "PyMuPDF get_text(sort=False) then normalize_fragment",
+      "qualification": "Exact source provision replay, separately from registered block extraction."
+    },
+    {
+      "path": "data/raw/instruments/aas_113_2021_june.pdf",
+      "source_sha256": "f1511e7cc1f7d629f4ed6a6ae33ae0c5c0a50ee57ca51163bb451800d57a7a4a",
+      "page_zero_based": 32,
+      "start": 488,
+      "end": 808,
+      "page_text_sha256": "f7f8d68e5c9c754c1cd086849d223f8ac9984ed1a9ffec9789bfcb60a1920474",
+      "text_sha256": "77bb78ecf3e6f951414df4e2f97b64a3efce7e7bf58b50d92fc93c3accc0484f",
+      "coordinate": "PyMuPDF get_text(sort=False) then normalize_fragment",
+      "qualification": "Exact source provision replay, separately from registered block extraction."
+    }
+  ],
+  "visual_evidence": [
+    {
+      "path": "review/audit/comprehensive-semantic/worker-3/c1386p3-2021-source-visual/c1386p3-en-crop.png",
+      "page_zero_based": 17,
+      "clip_points": [
+        67,
+        322.8379821777344,
+        563.3200073242188,
+        401.7619934082031
+      ],
+      "scale": 2.5,
+      "sha256": "8a03d66e8f74cf62f9c11ed317457ceddcd198e683ae7b42f096648ef11a40b6"
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/worker-3/c1386p3-2021-source-visual/c1386p3-aas-crop.png",
+      "page_zero_based": 32,
+      "clip_points": [
+        62,
+        203.63063049316406,
+        500.91302490234375,
+        283
+      ],
+      "scale": 2.5,
+      "sha256": "aec9d8766c8ef07701d23f503d18c61040e71c3d5f6adf3486f78ab420157cbc"
+    }
+  ],
+  "predecessor_and_explanatory_witnesses": [
+    {
+      "path": "data/raw/instruments/aas_80_1988.pdf",
+      "source_sha256": "796d9f2f2d1c76c845244ff83ffed2409f8064b9e7dfdd37bcc402782c1f024e",
+      "page_zero_based": 1366,
+      "start": 682,
+      "end": 1033,
+      "page_text_sha256": "7e31745889e07f275e4e13ff671e7e6c7318c57f3d0917eab796c65d6944a22d",
+      "text_sha256": "4fde4b83103b19f3ae8fd68aceab2e59d39154babbb7d934317d7e7b3eaf2ebb",
+      "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+      "qualification": "Separate 23 Sep 1988 decree gives technical capture or social publication automatic excommunication and explicitly commences at promulgation. It is not an earlier codal witness for this stable identity or evidence for the revised sanction.",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "printed_page": 1367
+    },
+    {
+      "path": "data/raw/instruments/aas_102_2010_july.pdf",
+      "source_sha256": "82b3a618e6544c478323af0c9efdaeaa0dc2c2ff41525a5f1bfca98cacde82c8",
+      "page_zero_based": 54,
+      "start": 618,
+      "end": 1074,
+      "page_text_sha256": "e4f5fde5f2c6f7ab3bf7f283f293d767993468684e0ee48dcce4a9bcf5a76d1c",
+      "text_sha256": "c2e492689a855b15d4245611e476dbf75ac1ade01888351b6e82f4aa8473f26c",
+      "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+      "qualification": "Separate 2010 norms art.4 §2 distinguish technical capture and malicious publication, reserve jurisdiction, and prescribe gravity-based punishment with dismissal or deposition not excluded for a cleric.",
+      "source_url": "https://press.vatican.va/archive/aas/documents/2010/luglio%202010.pdf",
+      "printed_page": 423
+    },
+    {
+      "path": "data/raw/instruments/penal_guide_en.pdf",
+      "source_sha256": "605a7ad8ba82b5db83b20643f88b9ec58cfbfea795df656c1091ccb77a51dca9",
+      "page_zero_based": 141,
+      "start": 140,
+      "end": 2121,
+      "page_text_sha256": "812e975a892d35efaecfa49d70a9901407ce9738907bb172359a7a22e4e2cc33",
+      "text_sha256": "7d479e67883a90f1b75fc73b5de4fbe0d73456ab23f2c3ced13099a822912201",
+      "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+      "qualification": "DLT Guide §132 compares earlier instruments, confirms no need to expose sins or identity, and distinguishes publisher and recorder.",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVIsussidio/Penal%20sanctions%20User%20guide.pdf",
+      "printed_page": 142
+    },
+    {
+      "path": "data/raw/instruments/cdf_reserved_delicts_2021_la.html",
+      "source_sha256": "5c28d76f3eb812ea447de66f5c7751578479579494e09c9348d94c7a4d0b1d26",
+      "paragraph_element_index_zero_based": 28,
+      "text_sha256": "b49f27a48e9ed57cbfdfb0db1f38cd7b3cb034b26e116be1c079be8efae3c20e",
+      "coordinate": "BeautifulSoup html.parser find_all('p') element get_text(' ', strip=True)",
+      "qualification": "Special Norms art.4 §1 n.6 expressly preserve malicious diffusion, scope of speech and the two alternative branches, with separate jurisdiction."
+    },
+    {
+      "path": "data/raw/instruments/cdf_reserved_delicts_2021_en.html",
+      "source_sha256": "7bd3e589af04aabb181e61f0cb1a2f06a647aeda14b2e58cafc412978e129569",
+      "paragraph_element_index_zero_based": 27,
+      "text_sha256": "47978b6487c711fb81e15deb03f933bfa923bc46826104f534604c747227e6f6",
+      "coordinate": "BeautifulSoup html.parser find_all('p') element get_text(' ', strip=True)",
+      "qualification": "Special Norms art.4 §1 n.6 expressly preserve malicious diffusion, scope of speech and the two alternative branches, with separate jurisdiction."
+    }
+  ],
+  "regressions": {
+    "command": "python -X utf8 -m pytest tests/test_stage4_book6_inventory.py tests/test_stage4_book6_batch008_category2.py -q",
+    "focused_tests_passed": 88,
+    "negative_cases": [
+      "Remove malitiose from Latin",
+      "Silently insert maliciously into official English"
+    ]
+  },
+  "qualification": "Promulgated Latin includes express malice in publication alone; exact official English omits it. Preserve both source bytes and scope. Neither the 1988 general decree nor the later jurisdictional norms establish current application or add a primary Codex identity."
+}
