@@ -1,0 +1,40 @@
+{
+  "stable_id": "CIC:1378:p1@1983-aas-85cd71a9fcf1",
+  "disposition": "historical_translation_witness_independently_verified_pending_batch_integration",
+  "primary_credit_delta": 0,
+  "source_scope": "Historical 1983 comparative English witness only; the original AAS source identity is retained and no law-in-force status is claimed.",
+  "latin_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+    "sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+    "page_zero_based": 24,
+    "clip": [306, 602, 556, 643],
+    "raw_sha256": "30db6361f512372ae34131821ee26d2e84c717d98cf3f59182908c08011d8355",
+    "leading_marker_codepoints": ["U+00A7", "U+0031", "U+002E", "U+0020"],
+    "normalized_clause_sha256_after_exact_marker_removal": "b266100b101b8d0c97a1af20c4ebb4d893642cd34b821c608173bfb90bcbf9f9",
+    "normalized_text": "Sacerdos qui contra praescriptum can. 977 agit, in excommunicationem latae sententiae Sedi Apostolicae reservatam incurrit."
+  },
+  "english_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+    "sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+    "page_zero_based": 28,
+    "clip": [326, 699, 540, 744],
+    "raw_sha256": "ac6099000a5f354bfdfcf31d84c173e28a6998d5707d1e24fdb7e834136e1780",
+    "normalized_clause_sha256": "8572e0a78f13483823a66a65449938a81aad2cc541c28851d235bced9f5a439a",
+    "normalized_text": "A priest who acts against the prescript of can. 977 incurs a latae sententiae excommunication reserved to the Apostolic See."
+  },
+  "visual_evidence": [
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p1-synopsis-la.png",
+      "sha256": "c8668734d2fd95576a633e252a3aaea2a26fa7a59abb249e39552340387db766"
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p1-synopsis-en.png",
+      "sha256": "1d81e1a3c657d20d1f6516a66d25bdab1ad7d3e498dc2c02a50ec9a8dce6132c"
+    }
+  ],
+  "review_checks": [
+    "Recomputed both PDF hashes, clip hashes and normalized clause hashes from local bytes.",
+    "Confirmed the Latin paragraph marker is U+00A7 and removed only the leading structural marker for comparison; the raw clip hash is preserved.",
+    "Visually inspected both official synopsis clause crops."
+  ]
+}
