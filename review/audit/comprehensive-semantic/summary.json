@@ -1,33 +1,33 @@
 {
-  "updated_at_utc": "2026-12-31T16:11:00.950065+00:00",
+  "updated_at_utc": "2026-12-31T17:49:16.912675+00:00",
   "baseline_commit": "a7eec678fa5d7697db50b5cfd95d1519589bd4b7",
   "inventory_total": 3770,
-  "primary_receipts_recorded": 1923,
-  "individually_compile_verified_receipts": 1923,
+  "primary_receipts_recorded": 2204,
+  "individually_compile_verified_receipts": 2204,
   "pending_receipts": 0,
-  "remaining": 1847,
+  "remaining": 1566,
   "workers": [
     {
       "worker": 1,
       "assigned": 792,
-      "recorded": 439,
-      "individually_compile_verified": 439,
-      "remaining": 353,
-      "next_id": "CIC:238:p2@archive-be259afe3e25",
+      "recorded": 450,
+      "individually_compile_verified": 450,
+      "remaining": 342,
+      "next_id": "CIC:242:p2@archive-be259afe3e25",
       "initial_severities": {
         "MINOR": 11,
         "PASS": 20,
-        "MAJOR": 353,
+        "MAJOR": 364,
         "UNRESOLVED": 24,
         "CRITICAL": 31
       },
       "final_severities": {
-        "PASS": 164,
-        "UNRESOLVED": 228,
+        "PASS": 172,
+        "UNRESOLVED": 231,
         "MINOR": 47
       },
-      "corrections_reported": 395,
-      "unresolved": 228,
+      "corrections_reported": 406,
+      "unresolved": 231,
       "verified_batches": [
         {
           "batch": 1,
@@ -100,28 +100,28 @@
           "evidence_manifest": "batch-007-evidence-manifest.json"
         }
       ],
-      "provisional_rate_per_hour": 1.64,
-      "estimated_remaining_hours": 214.62
+      "provisional_rate_per_hour": 1.68,
+      "estimated_remaining_hours": 204.1
     },
     {
       "worker": 2,
       "assigned": 796,
-      "recorded": 450,
-      "individually_compile_verified": 450,
-      "remaining": 346,
-      "next_id": "CIC:865:p1@archive-853b93dd0ad7",
+      "recorded": 458,
+      "individually_compile_verified": 458,
+      "remaining": 338,
+      "next_id": "CIC:868:p1i2@archive-853b93dd0ad7",
       "initial_severities": {
-        "MAJOR": 348,
+        "MAJOR": 354,
         "MINOR": 13,
         "PASS": 11,
         "UNRESOLVED": 1,
-        "CRITICAL": 77
+        "CRITICAL": 79
       },
       "final_severities": {
-        "PASS": 380,
+        "PASS": 388,
         "UNRESOLVED": 70
       },
-      "corrections_reported": 438,
+      "corrections_reported": 446,
       "unresolved": 70,
       "verified_batches": [
         {
@@ -223,30 +223,30 @@
           "provisional_book4_alternate_tests_passed": 3
         }
       ],
-      "provisional_rate_per_hour": 1.69,
-      "estimated_remaining_hours": 205.22
+      "provisional_rate_per_hour": 1.71,
+      "estimated_remaining_hours": 198.19
     },
     {
       "worker": 3,
       "assigned": 762,
-      "recorded": 386,
-      "individually_compile_verified": 386,
-      "remaining": 376,
-      "next_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+      "recorded": 400,
+      "individually_compile_verified": 400,
+      "remaining": 362,
+      "next_id": "CIC:1382:p2@CIC:1382:whole:pascite_gregem_dei_2021",
       "initial_severities": {
         "PASS": 29,
         "UNRESOLVED": 9,
         "MINOR": 17,
-        "MAJOR": 314,
+        "MAJOR": 328,
         "CRITICAL": 17
       },
       "final_severities": {
-        "PASS": 317,
-        "UNRESOLVED": 65,
+        "PASS": 326,
+        "UNRESOLVED": 70,
         "MINOR": 4
       },
-      "corrections_reported": 348,
-      "unresolved": 65,
+      "corrections_reported": 362,
+      "unresolved": 70,
       "verified_batches": [
         1,
         2,
@@ -254,34 +254,35 @@
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
-      "provisional_rate_per_hour": 1.45,
-      "estimated_remaining_hours": 259.99
+      "provisional_rate_per_hour": 1.49,
+      "estimated_remaining_hours": 243.04
     },
     {
       "worker": 4,
       "assigned": 473,
-      "recorded": 270,
-      "individually_compile_verified": 270,
-      "remaining": 203,
-      "next_id": "CIC:530:maini7@archive-be259afe3e25",
+      "recorded": 400,
+      "individually_compile_verified": 400,
+      "remaining": 73,
+      "next_id": "CIC:602:main@archive-be259afe3e25",
       "initial_severities": {
-        "PASS": 59,
+        "PASS": 108,
         "MAJOR": 168,
         "MINOR": 4,
-        "UNRESOLVED": 38,
+        "UNRESOLVED": 119,
         "CRITICAL": 1
       },
       "final_severities": {
-        "PASS": 71,
-        "UNRESOLVED": 199
+        "PASS": 120,
+        "UNRESOLVED": 280
       },
       "corrections_reported": 1,
-      "unresolved": 199,
+      "unresolved": 280,
       "verified_batches": [],
-      "provisional_rate_per_hour": 1.01,
-      "estimated_remaining_hours": 200.68
+      "provisional_rate_per_hour": 1.49,
+      "estimated_remaining_hours": 49.01
     },
     {
       "worker": 5,
@@ -302,63 +303,63 @@
       "corrections_reported": 0,
       "unresolved": 97,
       "verified_batches": [],
-      "provisional_rate_per_hour": 0.55,
-      "estimated_remaining_hours": 597.8
+      "provisional_rate_per_hour": 0.54,
+      "estimated_remaining_hours": 601.47
     },
     {
       "worker": 6,
       "assigned": 474,
-      "recorded": 232,
-      "individually_compile_verified": 232,
-      "remaining": 242,
-      "next_id": "CIC:1672:main@CIC:1672:whole:mitis_iudex_2015",
+      "recorded": 350,
+      "individually_compile_verified": 350,
+      "remaining": 124,
+      "next_id": "CIC:1691:p3@CIC:1691:whole:mitis_iudex_2015",
       "initial_severities": {
         "MAJOR": 85,
-        "PASS": 123,
+        "PASS": 226,
         "CRITICAL": 5,
-        "UNRESOLVED": 19
+        "UNRESOLVED": 34
       },
       "final_severities": {
-        "UNRESOLVED": 109,
-        "PASS": 123
+        "UNRESOLVED": 124,
+        "PASS": 226
       },
-      "corrections_reported": 1,
-      "unresolved": 109,
+      "corrections_reported": 16,
+      "unresolved": 124,
       "verified_batches": [],
-      "provisional_rate_per_hour": 0.87,
-      "estimated_remaining_hours": 278.41
+      "provisional_rate_per_hour": 1.3,
+      "estimated_remaining_hours": 95.14
     }
   ],
   "initial_severities": {
     "MINOR": 45,
-    "PASS": 300,
-    "MAJOR": 1353,
-    "UNRESOLVED": 94,
-    "CRITICAL": 131
+    "PASS": 452,
+    "MAJOR": 1384,
+    "UNRESOLVED": 190,
+    "CRITICAL": 133
   },
   "final_severities": {
-    "PASS": 1104,
-    "UNRESOLVED": 768,
+    "PASS": 1281,
+    "UNRESOLVED": 872,
     "MINOR": 51
   },
-  "corrections_reported_by_workers": 1183,
-  "distinct_reported_repair_ids": 1060,
+  "corrections_reported_by_workers": 1231,
+  "distinct_reported_repair_ids": 1093,
   "reported_repair_kind_receipts": {
-    "pending_classification": 78,
-    "combined": 656,
-    "substantive_model": 427,
+    "pending_classification": 93,
+    "combined": 681,
+    "substantive_model": 435,
     "source_provenance": 3,
     "declaration_mapping": 19
   },
   "distinct_reported_repair_kind_counts": {
     "pending_classification": 68,
-    "combined": 545,
-    "substantive_model": 398,
+    "combined": 570,
+    "substantive_model": 406,
     "source_provenance": 28,
     "declaration_mapping": 18,
     "mixed_classification": 3
   },
-  "distinct_reported_substantive_model_repair_ids": 946,
+  "distinct_reported_substantive_model_repair_ids": 979,
   "reported_structured_translation_discrepancies": [
     {
       "worker": 1,
@@ -895,13 +896,53 @@
         "english_reading": "In addition to can introduce other cases or suggest additive coverage if read without the residual boundary.",
         "qualification": "Published historical comparative English retained. No model rule allows a known same original c1378 case to enter original c1379 as a second penalty merely from the English phrase."
       }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "e62d69e839d30902207d544f2cd7894127d3816496b4c664a4a317f4558d1daa",
+        "english_text_sha256": "c395890001b74a1173391c21089f66e7e8a47189d555fce63f6dce13ea4224cb",
+        "latin_phrase": "vetitae communicationis in sacris",
+        "english_phrase": "prohibited participation in religious rites",
+        "latin_pdf_pages_zero_based": [
+          12
+        ],
+        "english_pdf_pages_zero_based": [
+          16
+        ],
+        "source_based_reading": "The act must be prohibited communicatio in sacris, with classification and applicable permission assessed for the same participation.",
+        "english_reading": "Read generically, religious rites can include acts outside the technical Latin category. The English handbook uses the translation in the technical sense.",
+        "qualification": "The official Dicastery Guide §124 explains the specialized usage through Eucharistic concelebration and sacramental administration and expressly recognizes c844 permissions. Preserve both exact texts and qualify the scope; no independent legal classification or reserved jurisdiction is inferred."
+      }
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+      "evidence": {
+        "status": "documented_source_scope_difference",
+        "latin_text_sha256": "c3c94e46cb4425bc5de421c68f5ff7442e827a3228e0763f3e1e0a585afba297",
+        "english_text_sha256": "1c0e94d2c9a826b3242b95fab7ee85be6649e00b0d37f3e241cbb8d48e98b254",
+        "latin_phrase": "species consecratas abicit",
+        "english_phrase": "throws away the consecrated species",
+        "latin_pdf_pages_zero_based": [
+          12
+        ],
+        "english_pdf_pages_zero_based": [
+          16
+        ],
+        "source_based_reading": "Abicit includes physical discarding and can encompass voluntary, grave contempt when the broader scope is applicable.",
+        "english_reading": "Throws away on its own suggests physical discarding; it does not express the broader interpretive route explicitly.",
+        "qualification": "AAS 91 (1999) p918 directly interprets historical c1367 CIC and c1442 CCEO. The official DLT Guide §125 explains its use for revised c1382 §1. The model conditions broader scope on reviewed applicability in the revised case. Both exact official strings remain distinct and legal applicability is not certified."
+      }
     }
   ],
-  "corrected_receipts_without_repair_id": 1,
-  "unresolved_receipts": 768,
-  "residual_nonpass_receipts": 819,
+  "corrected_receipts_without_repair_id": 16,
+  "unresolved_receipts": 872,
+  "residual_nonpass_receipts": 923,
   "residual_nonpass_grades": {
-    "UNRESOLVED": 768,
+    "UNRESOLVED": 872,
     "MINOR": 51
   },
   "integrated_batches": [
@@ -3795,178 +3836,125 @@
       "completion_gates_satisfied": false,
       "downstream_stage_artifacts_pending_final_rebuild": true,
       "independent_390_item_validation_completed": false
+    },
+    {
+      "worker": 1,
+      "batch": 9,
+      "worker_commit": "ca7ce8e7bf69380f0f679b0658d80ef95c49a273",
+      "triage_commit": "d1ed74f90d01121356657d2aff35b3521e9d0b37",
+      "parent": "59fbfd8a68ef7bb3fc85e2ad8fb9f686a384dee0",
+      "start_inclusive": 400,
+      "end_exclusive": 450,
+      "count": 50,
+      "status": "integrated_and_verified",
+      "batch_receipt_ids": [
+        "CIC:220:main@archive-be259afe3e25",
+        "CIC:221:p1@archive-be259afe3e25",
+        "CIC:221:p2@archive-be259afe3e25",
+        "CIC:221:p3@archive-be259afe3e25",
+        "CIC:222:p1@archive-be259afe3e25",
+        "CIC:222:p2@archive-be259afe3e25",
+        "CIC:223:p1@archive-be259afe3e25",
+        "CIC:223:p2@archive-be259afe3e25",
+        "CIC:224:main@archive-be259afe3e25",
+        "CIC:225:p1@archive-be259afe3e25",
+        "CIC:225:p2@archive-be259afe3e25",
+        "CIC:226:p1@archive-be259afe3e25",
+        "CIC:226:p2@archive-be259afe3e25",
+        "CIC:227:main@archive-be259afe3e25",
+        "CIC:228:p1@archive-be259afe3e25",
+        "CIC:228:p2@archive-be259afe3e25",
+        "CIC:229:p1@archive-be259afe3e25",
+        "CIC:229:p2@archive-be259afe3e25",
+        "CIC:229:p3@archive-be259afe3e25",
+        "CIC:230:p1@CIC:230:p1:spiritus_domini_2021",
+        "CIC:230:p1@archive-be259afe3e25",
+        "CIC:230:p2@archive-be259afe3e25",
+        "CIC:230:p3@archive-be259afe3e25",
+        "CIC:231:p1@archive-be259afe3e25",
+        "CIC:231:p2@archive-be259afe3e25",
+        "CIC:232:main@archive-be259afe3e25",
+        "CIC:233:p1@archive-be259afe3e25",
+        "CIC:233:p2@archive-be259afe3e25",
+        "CIC:234:p1@archive-be259afe3e25",
+        "CIC:234:p2@archive-be259afe3e25",
+        "CIC:235:p1@archive-be259afe3e25",
+        "CIC:235:p2@archive-be259afe3e25",
+        "CIC:236:main@archive-be259afe3e25",
+        "CIC:236:maini1@archive-be259afe3e25",
+        "CIC:236:maini2@archive-be259afe3e25",
+        "CIC:237:p1@archive-be259afe3e25",
+        "CIC:237:p2@CIC:237:p2:competentias_2022",
+        "CIC:237:p2@archive-be259afe3e25",
+        "CIC:238:p1@archive-be259afe3e25",
+        "CIC:238:p2@archive-be259afe3e25",
+        "CIC:239:p1@archive-be259afe3e25",
+        "CIC:239:p2@archive-be259afe3e25",
+        "CIC:239:p3@archive-be259afe3e25",
+        "CIC:240:p1@archive-be259afe3e25",
+        "CIC:240:p2@archive-be259afe3e25",
+        "CIC:241:p1@archive-be259afe3e25",
+        "CIC:241:p2@archive-be259afe3e25",
+        "CIC:241:p3@archive-be259afe3e25",
+        "CIC:242:p1@CIC:242:p1:competentias_2022",
+        "CIC:242:p1@archive-be259afe3e25"
+      ],
+      "code_patch_sha256": "b01fb0ec2090fe888b6a8256cc7bfb11255621043dc784ebb10da28180166841",
+      "central_review_record": "review/audit/comprehensive-semantic/integration/worker-1-batch-009-independent-policy-review.json",
+      "central_verification": "review/audit/comprehensive-semantic/integration/worker-1-batch-009-central-lean-verification.json",
+      "integration_branch": "integration/worker1-batch009",
+      "central_review_commit": "24f51e8",
+      "central_lake_build_exit": 0,
+      "central_proof_audit_exit": 0,
+      "central_proof_declarations": 22304,
+      "central_proof_theorems": 9978,
+      "central_proof_violations": 0,
+      "central_merged_fixture_inspections": 343,
+      "central_supplemental_fixture_inspections": 40,
+      "central_focused_python_tests": 14,
+      "reviewed_policy_counts": {
+        "CATEGORY_1_accepted_uncertainty": 2,
+        "CATEGORY_2_resolved": 17,
+        "CATEGORY_3_resolved": 16
+      },
+      "historical_supplemental_verified": 1,
+      "historical_supplemental_primary_credit": 0,
+      "open_category_1_uncertainties": [
+        "CIC:226:p1@archive-be259afe3e25",
+        "CIC:226:p2@archive-be259afe3e25"
+      ],
+      "open_category_2_blockers_in_batch": [],
+      "open_category_3_blockers_in_batch": [],
+      "law_in_force_certified": false,
+      "completion_gates_satisfied": false,
+      "downstream_stage_artifacts_pending_final_rebuild": true,
+      "independent_390_item_validation_completed": false
     }
   ],
-  "integrated_provisions": 1150,
+  "integrated_provisions": 1200,
   "unresolved_policy_counts": {
-    "integrated_semantically_verified_provisions": 831,
-    "integrated_corrected_reverified_provisions": 773,
-    "CATEGORY_3_resolved_issues": 94,
-    "CATEGORY_1_accepted_uncertainty_issues": 20,
-    "CATEGORY_3_review_pending_issues": 100,
+    "integrated_semantically_verified_provisions": 879,
+    "integrated_corrected_reverified_provisions": 821,
+    "CATEGORY_3_resolved_issues": 110,
+    "CATEGORY_1_accepted_uncertainty_issues": 22,
+    "CATEGORY_3_review_pending_issues": 88,
     "unclassified_residual_provisions": 192,
-    "CATEGORY_2_resolved_issues": 71,
-    "CATEGORY_2_review_pending_issues": 46,
-    "CATEGORY_1_review_pending_issues": 37,
-    "CATEGORY_2_open_issues": 24,
+    "CATEGORY_2_resolved_issues": 88,
+    "CATEGORY_2_review_pending_issues": 59,
+    "CATEGORY_1_review_pending_issues": 36,
     "CATEGORY_2_blocked_source_issues": 6,
-    "CATEGORY_3_blocked_external_issues": 396,
-    "CATEGORY_3_open_issues": 1
+    "CATEGORY_2_open_issues": 11,
+    "CATEGORY_3_blocked_external_issues": 493
   },
   "unresolved_policy_failures": [
     {
       "worker": 5,
-      "stable_id": "CIC:1161:p2@archive-853b93dd0ad7",
+      "stable_id": "CIC:1249:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1144:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1169:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1152:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1179:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1152:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1174:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1191:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1164:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1176:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1176:p3@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1169:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1167:p2@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1143:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1153:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1140:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1180:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1186:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1147:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1181:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1154:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1160:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1151:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1167:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1188:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1166:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1158:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1190:p3@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1134:main@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1138:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
-      "stable_id": "CIC:1183:p1@archive-853b93dd0ad7",
+      "stable_id": "CIC:1232:p1@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
@@ -3976,7 +3964,37 @@
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1148:p1@archive-853b93dd0ad7",
+      "stable_id": "CIC:1254:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1164:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1154:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1205:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1203:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1179:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
@@ -3986,47 +4004,72 @@
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1133:main@archive-853b93dd0ad7",
+      "stable_id": "CIC:1261:p1@archive-3a448a0dce8d",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1141:main@archive-853b93dd0ad7",
+      "stable_id": "CIC:1174:p1@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1136:main@archive-853b93dd0ad7",
+      "stable_id": "CIC:1217:p2@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1177:p1@archive-853b93dd0ad7",
+      "stable_id": "CIC:1209:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1149:main@archive-853b93dd0ad7",
+      "stable_id": "CIC:1236:p1@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1165:p2@archive-853b93dd0ad7",
+      "stable_id": "CIC:1274:p2@archive-3a448a0dce8d",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1148:p3@archive-853b93dd0ad7",
+      "stable_id": "CIC:1166:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1132:main@archive-853b93dd0ad7",
+      "stable_id": "CIC:1140:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1152:p3@archive-853b93dd0ad7",
+      "stable_id": "CIC:1160:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1204:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1200:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1248:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1151:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1161:p2@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
@@ -4036,22 +4079,22 @@
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1172:p1@archive-853b93dd0ad7",
-      "reason": "triage has no primary receipt"
-    },
-    {
-      "worker": 5,
       "stable_id": "CIC:1190:p2@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1189:main@archive-853b93dd0ad7",
+      "stable_id": "CIC:1181:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1142:main@archive-853b93dd0ad7",
+      "stable_id": "CIC:1196:maini2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1242:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
@@ -4061,7 +4104,362 @@
     },
     {
       "worker": 5,
+      "stable_id": "CIC:1144:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1183:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1255:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1189:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1245:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1261:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1142:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1214:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1134:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1190:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1148:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1148:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1167:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1237:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1192:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1281:p3@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1279:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1132:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1133:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1274:p5@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1211:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
       "stable_id": "CIC:1176:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1276:p2@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1169:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1169:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1247:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1191:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1271:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1143:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1253:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1152:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1244:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1257:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1141:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1143:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1196:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1241:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1206:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1222:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1158:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1177:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1276:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1167:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1180:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1254:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1234:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1230:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1217:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1274:p4@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1136:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1207:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1274:p1@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1147:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1235:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1210:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1138:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1186:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1176:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1202:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1262:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1201:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1172:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1196:maini3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1153:p1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1241:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1188:main@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1165:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1215:p3@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1264:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1176:p2@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1274:p3@archive-3a448a0dce8d",
       "reason": "triage has no primary receipt"
     },
     {
@@ -4071,7 +4469,17 @@
     },
     {
       "worker": 5,
-      "stable_id": "CIC:1143:p2@archive-853b93dd0ad7",
+      "stable_id": "CIC:1196:maini1@archive-853b93dd0ad7",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1263:main@archive-3a448a0dce8d",
+      "reason": "triage has no primary receipt"
+    },
+    {
+      "worker": 5,
+      "stable_id": "CIC:1149:main@archive-853b93dd0ad7",
       "reason": "triage has no primary receipt"
     },
     {
@@ -5155,214 +5563,6 @@
       "reason": "independent canonical review not accepted"
     },
     {
-      "worker": 1,
-      "stable_id": "CIC:222:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c222p1-actual-resources-incorrectly-implied-by-faithful-duty",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:222:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c222p1-official-1983-erratum-unregistered-history",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Archive corrected wording matches authoritative 1983 erratum but central historical source map must include original and official appendix witness."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:226:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c226p1-marital-state-and-duty-performance-conflation",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:226:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c226p1-married-cleric-direct-statutory-subject-scope",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:226:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c226p2-parent-education-duty-right-and-christian-care-performance",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:226:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c226p2-direct-title-ii-parent-scope",
-      "category": "CATEGORY_1",
-      "state": "review_pending",
-      "reason": "independent canonical review not accepted"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:229:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c229p2-study-right-vs-attendance-and-degree-conferral",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:229:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c229p2-archive-scientiarium-spelling",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Archive spelling scientiarium vs authoritative scientiarum source proposal remains pending central registry/coverage verification, separate from corrected semantic model."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:230:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c230p1-archive-current-eligibility-vs-conferral-and-financial-basis",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:230:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c230p1-updated-archive-english-editorial-split",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "English archive exact source is split around bracketed 2021 editorial note. Legacy mapper lacks contiguous span and translation status. Private source split generator and independent proof now verified; central Stage4/Stage5 propagation and source reverify pending."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:230:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c230p1-missing-original-1983-version-inventory-proposal",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Both frozen c230p1 IDs represent 2021 wording; original male-specific 1983 AAS source missing as separate historical version. This source inventory issue is recorded without creating a new assigned or reviewed identity."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:230:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c230p2-temporary-role-actual-deputation-and-authentic-altar-service",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:230:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c230p2-nontextual-authentic-interpretation-registration",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Exact authoritative nontextual effect missing from central registry and verified coverage; later 2001 letter identified but not independently locked."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:231:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c231p2-remuneration-right-basis-civil-law-adequacy-and-benefits",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:231:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c231p2-civil-law-relative-clause-translation-scope",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Vatican English front-loads civil-law condition versus Latin relative clause; exact alternate CLSGBI corroborating witness and scope flag verified locally but central propagation pending."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:234:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c234p1-institution-duty-vs-formation-provision-and-erection",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:234:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c234p1-archive-accent-punctuation-WEB-234-P1",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Vatican archive spelling accent and comma differ from visually confirmed AAS source; precise registry proposal awaiting central integration."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:234:p1@archive-be259afe3e25",
-      "issue_id": "worker1-c234p1-formation-and-erection-duty-translation-scope",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "English descriptive formation and personal erection wording differ semantically from Latin provide-for duty, exact alternate CLSGBI corroboration on erection scope awaiting central propagation."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:234:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c234p2-regional-preparatory-duty-and-particular-exception",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:234:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c234p2-missing-aliud-WEB-234-P2",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Pinned archive Latin omitted aliud in case-specific exception. Exact AAS alternate witness requires central source correction and regeneration."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:236:maini2@archive-be259afe3e25",
-      "issue_id": "worker1-c236n2-scoped-mature-candidate-three-year-conference-program",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:236:maini2@archive-be259afe3e25",
-      "issue_id": "worker1-c236n2-official-orthographic-erratum-mapping",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Official appendix 1983 c236 n2 coelibes to caelibes exact historical source linkage pending central integration; archive already reflects corrected orthography."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
-      "issue_id": "worker1-c237p2-2022-actual-prior-confirmation-scoped-competent-recipients",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
-      "issue_id": "worker1-c237p2-2022-exact-english-and-publication-propagation",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Exact official bilingual clause and February publication/effect plus later AAS publication verified locally. Central rebuild and independent instrument promulgation metadata propagation remain pending."
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:237:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c237p2-archive-actual-prior-approval-with-versioned-source-split",
-      "category": "CATEGORY_3",
-      "state": "review_pending",
-      "reason": "resolution lacks central verification"
-    },
-    {
-      "worker": 1,
-      "stable_id": "CIC:237:p2@archive-be259afe3e25",
-      "issue_id": "worker1-c237p2-archive-english-later-amended-wording",
-      "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Pinned archived English reproduces 2022 confirmation text, not older 1983 approval source. Stage4 corrected exact version label; central Stage5 and independent secondary witness disposition pending."
-    },
-    {
       "worker": 2,
       "stable_id": "CIC:643:p1i3@archive-be259afe3e25",
       "issue_id": "W2-c643-any-sacred-bond-scope",
@@ -6415,8 +6615,8 @@
       "stable_id": "CIC:1374:main@CIC:1374:whole:pascite_gregem_dei_2021",
       "issue_id": "c1374-2021-moderatur-vs-takes-office-translation-scope",
       "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "The unchanged Latin moderatur is modeled as actual direction/management, while revised official English takes office can be read as any office, even nonmanagerial. Exact official historical comparative English says directs. No source-supported inference every office automatically constitutes directing."
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
@@ -6463,8 +6663,8 @@
       "stable_id": "CIC:1376:p2@CIC:1376:whole:pascite_gregem_dei_2021",
       "issue_id": "c1376p2-2021-English-omission-iusta-poena",
       "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Official English omits express Latin just penalty, while retaining general punishment, office deprivation not excluded and repair obligation. Exact official strings and hashes are preserved; local model uses Latin."
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
@@ -6495,8 +6695,8 @@
       "stable_id": "CIC:1377:p1@CIC:1377:whole:pascite_gregem_dei_2021",
       "issue_id": "c1377p1-2021-English-omission-active-iusta-poena",
       "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Official English omits express active just penalty adjective but keeps same c1336 §§2–4 range. Exact Latin model preserves reviewed just and applicable candidate classification."
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
@@ -6519,8 +6719,8 @@
       "stable_id": "CIC:1378:p1@CIC:1378:whole:pascite_gregem_dei_2021",
       "issue_id": "c1378p1-revised-english-deprivation-antecedent",
       "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "English expressly lists deprivation of power or office after naming three abused capacities. Latin eorundem refers to power, office and function. Exact official English maintained and model uses Latin."
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
@@ -6535,8 +6735,8 @@
       "stable_id": "CIC:1378:p2@CIC:1378:whole:pascite_gregem_dei_2021",
       "issue_id": "c1378p2-revised-english-just-penalty-phrase",
       "category": "CATEGORY_2",
-      "state": "open",
-      "reason": "Both exact official sources retain c1336 §§2–4, while English omits Latin iusta poena's express qualification. Independent translation review remains pending."
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 3,
@@ -6577,6 +6777,110 @@
       "category": "CATEGORY_2",
       "state": "open",
       "reason": "Historical exact comparative English witness awaiting registration; wording In addition to can obscure the Latin residual scope."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:p1@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p1-revised-cleric-automatic-censure-combination",
+      "category": "CATEGORY_1",
+      "state": "review_pending",
+      "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p1i2-2021-latin-spacing",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:p1i2@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p1i2-2021-english-spacing",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:p4@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p4-2021-latin-spacing",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p5-2021-latin-spacing",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1379:p5@CIC:1379:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1379p5-2021-english-spacing",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1380:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1380-1983-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Historical English mapping missing in frozen inventory despite exact DLT comparison witness."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1381:main@CIC:1381:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1381-2021-technical-translation-scope",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1381p1-1983-diacritic-retypeset",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1381:p1@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1381p1-1983-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Separate DLT historical English witness absent from frozen archive mapping."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1381:p2@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1381p2-1983-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Frozen archived row lacks exact historical English comparison witness."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1382:main@1983-aas-85cd71a9fcf1",
+      "issue_id": "c1382-1983-historical-english-registration",
+      "category": "CATEGORY_2",
+      "state": "open",
+      "reason": "Frozen archival row has no historical English mapping; exact 1983 comparative column has been verified."
+    },
+    {
+      "worker": 3,
+      "stable_id": "CIC:1382:p1@CIC:1382:whole:pascite_gregem_dei_2021",
+      "issue_id": "c1382p1-2021-abicere-translation-scope",
+      "category": "CATEGORY_2",
+      "state": "review_pending",
+      "reason": "resolution lacks central verification"
     },
     {
       "worker": 4,
@@ -8225,6 +8529,654 @@
       "category": "CATEGORY_3",
       "state": "blocked_external",
       "reason": "Canon 530 maini6 is one specially entrusted function; the mapped predicate requires all seven functions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:530:maini7@archive-be259afe3e25",
+      "issue_id": "W4-c530-cross-scope-i7",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 530 maini7 is one specially entrusted function; the mapped predicate requires all seven functions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:532:main@archive-be259afe3e25",
+      "issue_id": "W4-c532-representation-and-goods",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 532 requires the pastor to represent the parish in all juridic affairs according to law and to take care that parish goods are administered according to canons 1281?1288. The predicate only states that the pastor represents the parish."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:533:p1@archive-be259afe3e25",
+      "issue_id": "W4-c533p1-near-parish",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 533p1 requires residence in a parochial house near the parish; for just cause the local ordinary can permit residence elsewhere. The model records parochial-house residence but not the proximity condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:535:p1@archive-be259afe3e25",
+      "issue_id": "W4-c535p1-register-content",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 535p1 requires parish registers including baptism, marriage, deaths and additional books required by conference or diocesan norms; the pastor must ensure accurate entries and careful preservation. The model only says the books are kept and names three registers."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:535:p2@archive-be259afe3e25",
+      "issue_id": "W4-c535p2-version-boundary",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The assignment is the archived c535p2 wording, while the shared mapped predicate includes an annotation for perpetual profession in a religious institute that is specifically evidenced by the later registered amendment. The model does not distinguish the archived clause from the amended witness."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:535:p3@archive-be259afe3e25",
+      "issue_id": "W4-c535p3-signature-and-seal",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 535p3 requires canonical-status certificates and acts with juridic significance to be signed by the pastor or delegate and sealed with the parish seal. The model records maintaining the seal and recording juridic-status documents only."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:535:p4@archive-be259afe3e25",
+      "issue_id": "W4-c535p4-archive-inspection-protection",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 535p4 requires the archive to contain parish registers and specified documents, to be available for inspection by the diocesan bishop or delegate, and to be protected from outsiders. The model records only that the parish archive is maintained."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:539:main@archive-be259afe3e25",
+      "issue_id": "W4-c539-as-soon-as-possible",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 539 requires the diocesan bishop to appoint an administrator as soon as possible when the parish is vacant or the pastor is prevented from exercising the pastoral function. The predicate omits the urgency qualifier."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:540:p3@archive-be259afe3e25",
+      "issue_id": "W4-c540p3-end-trigger",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 540p3 requires the administrator to render an account to the pastor after the administrator?s function has ended. The mapped predicate requires an account but has no end-of-office trigger."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:541:p1@archive-be259afe3e25",
+      "issue_id": "W4-c541p1-bishop-exception",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 541p1 gives the vicar interim governance when a parish is vacant unless the diocesan bishop has provided otherwise. The mapped predicate has only vacancy and vicar-exists conditions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:541:p2@archive-be259afe3e25",
+      "issue_id": "W4-c541p2-notifier-vacancy",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 541p2 requires the priest who temporarily governs the parish to inform the local ordinary of the vacancy as soon as possible. The predicate only says temporary governance implies immediate notice."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:542:main@archive-be259afe3e25",
+      "issue_id": "W4-c542-cross-scope-main",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 542 main is the lead-in identifying priests entrusted with pastoral care in solidum. Its mapped predicate also requires suitability, appointment/installation, possession, moderator installation, and profession of faith from the subdivisions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:542:maini1@archive-be259afe3e25",
+      "issue_id": "W4-c542-cross-scope-i1",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 542 maini1 requires priests entrusted in solidum to possess the qualities of canon 521. The mapped predicate imports appointment/installation, possession, and profession of faith conditions from other subitems."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:542:maini2@archive-be259afe3e25",
+      "issue_id": "W4-c542-cross-scope-i2",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 542 maini2 concerns appointment or installation according to canons 522 and 524. The mapped predicate also imports possession and profession-of-faith rules from maini3."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:542:maini3@archive-be259afe3e25",
+      "issue_id": "W4-c542-cross-scope-i3",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 542 maini3 combines three rules: care begins only at possession; the moderator is placed in possession under canon 527 ?2; for other priests a legitimate profession of faith replaces possession. The shared predicate combines this item with appointment/suitability rules."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:543:p2@archive-be259afe3e25",
+      "issue_id": "W4-c543-cross-scope-leadin",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 543p2 is the lead-in ?all priests who belong to the group?; the mapped predicate imports residence and common Mass arrangement from its subitems."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:543:p2i1@archive-be259afe3e25",
+      "issue_id": "W4-c543p2i1-wrong-mapping",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 543p2i1 requires all priests in the group to reside. Its prepared mapping prints ModeratorRepresentationByCanon543p2i3, which concerns juridic representation and does not represent residence."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:543:p2i2@archive-be259afe3e25",
+      "issue_id": "W4-c543p2i2-cross-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 543p2i2 requires common counsel to set the arrangement under which one priest celebrates Mass for the people according to canon 534. The mapped predicate also imports the residence duty from p2i1."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:543:p2i3@archive-be259afe3e25",
+      "issue_id": "W4-c543p2i3-exclusivity",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 543p2i3 says only the moderator represents the entrusted parish or parishes in juridic affairs. The mapped predicate assumes both moderator designation and that only the moderator represents, then derives that the moderator represents the parish."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:545:p1@archive-be259afe3e25",
+      "issue_id": "W4-c545p1-cooperator-role",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 545p1 allows one or more vicars to be added when necessary or opportune; it also specifies their cooperator role, shared counsel/study, and service under the pastor?s authority. The model only represents appointment after pastoral need/opportunity and bishop judgment."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:547:main@archive-be259afe3e25",
+      "issue_id": "W4-c547main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 547 makes the diocesan bishop the free appointing actor and includes hearing the pastor or pastors when the bishop judges it opportune, hearing the vicar forane, and the canon 682 ?1 reservation. The predicate only states a conditional pastor hearing and does not encode the appointing actor, the vicar forane, or reservation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:548:p3@archive-be259afe3e25",
+      "issue_id": "W4-c548p3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 548 ?3 requires the vicar to report pastoral initiatives undertaken or planned to the pastor and to maintain joint pastoral care. The mapped predicate only says reports to pastor."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:549:main@archive-be259afe3e25",
+      "issue_id": "W4-c549main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 549 provides for the vicar to assume rights and duties during the pastor?s absence, but preserves diocesan administrator appointment, contrary provision by the bishop, and the specified Mass exception. The model captures only absence leading to assumption."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:550:p1@archive-be259afe3e25",
+      "issue_id": "W4-c550p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 550 ?1 imposes an obligation to reside in a served parish and permits a justified alternative residence with local ordinary permission, especially a common priest house, provided pastoral work is not harmed. The supplement makes residence an antecedent to its exception condition rather than a required condition, so it does not encode that residence obligation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:552:main@archive-be259afe3e25",
+      "issue_id": "W4-c552main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 552 permits removal by the diocesan bishop or diocesan administrator for just cause, while preserving canon 682 ?2. The predicate captures the actors and just-cause condition but omits the canon 682 ?2 reservation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:553:p1@archive-be259afe3e25",
+      "issue_id": "W4-c553p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 553 ?1 defines the vicar forane as a priest placed over a vicariate. The mapped predicate also imports appointment by the diocesan bishop and consultation, while ?2 separately gives that process and its particular-law exception. The combined declaration prevents a clean clause-level account."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:553:p2@archive-be259afe3e25",
+      "issue_id": "W4-c553p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 553 ?2 makes diocesan-bishop appointment after prudent consultation the default unless particular law provides otherwise. The mapped predicate omits the particular-law exception."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:554:p1@archive-be259afe3e25",
+      "issue_id": "W4-c554p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 554 ?1 states that the office is not tied to the pastorate of a particular parish and that the bishop selects a priest deemed suitable in view of circumstances of place and time. The predicate instead supplies doctrine and zeal as criteria and does not encode the bishop?s selection or the stated circumstance test."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:554:p3@archive-be259afe3e25",
+      "issue_id": "W4-c554p3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 554 ?3 allows the diocesan bishop, at prudent discretion, to remove the vicar forane freely for just cause. The predicate represents bishop removal and just cause but omits the discretionary/free-removal condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:555:p1@archive-be259afe3e25",
+      "issue_id": "W4-c555p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 555 ?1 grants the vicar forane rights and duties in addition to faculties legitimately granted by particular law. The aggregate predicate lists several duties but does not represent the additional granted faculties or the rights-and-duties framing."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:555:p1i3@archive-be259afe3e25",
+      "issue_id": "W4-c555p1i3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 555 ?1, 3? covers liturgical celebrations under liturgical prescriptions, church and sacred-furnishing care especially for Eucharist and reservation of the Sacrament, parish books, ecclesiastical goods, and the parish house. The model?s broad liturgy and church-care predicates do not preserve the specific Eucharistic and sacramental-care conditions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:555:p2i1@archive-be259afe3e25",
+      "issue_id": "W4-c555p2i1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 555 ?2, 1? requires the vicar forane to promote clergy attendance at prescribed times at lectures, theological meetings, or conferences, according to particular law and canon 279 ?2. The predicate only requires attendance at meetings at times set by particular law."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:555:p3@archive-be259afe3e25",
+      "issue_id": "W4-c555p3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 555 ?3 addresses known seriously ill pastors, worthy funerals for deceased pastors, and preservation of books, documents, sacred furnishings, and other church property at illness or death. The model only represents spiritual and material aid to known seriously ill clergy."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:555:p4@archive-be259afe3e25",
+      "issue_id": "W4-c555p4-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 555 ?4 requires parish visits according to the determination made by the diocesan bishop. The predicate states visits without the episcopal determination condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:556:main@archive-be259afe3e25",
+      "issue_id": "W4-c556main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 556 defines rectors as priests charged with care of a church that is neither parish nor capitular and is not attached to a religious community or society of apostolic life whose members celebrate offices there. The predicate excludes parish and religious-house churches but omits capitular churches and apostolic societies."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:557:p1@archive-be259afe3e25",
+      "issue_id": "W4-c557p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 557 ?1 provides free appointment by the diocesan bishop, subject to a legitimate right of election or presentation; in that case the bishop confirms or institutes the rector. The predicate records appointment and observes the right but does not distinguish the confirm/institute route."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:557:p2@archive-be259afe3e25",
+      "issue_id": "W4-c557p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 557 ?2 assigns the diocesan bishop institution of a rector presented by the superior even when the church belongs to a pontifical clerical religious institute. The predicate says the superior is consulted, which changes the source rule and omits institution."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:557:p3@archive-be259afe3e25",
+      "issue_id": "W4-c557p3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 557 ?3 makes the seminary or college rector the church rector unless the diocesan bishop provides otherwise. The predicate encodes only the default assignment and omits the bishop?s exception."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:558:main@archive-be259afe3e25",
+      "issue_id": "W4-c558main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 558, preserving canon 262, bars the rector from performing the listed parish functions unless the pastor consents or, where appropriate, delegates. The predicate instead permits them when the rector is also pastor and they are allowed by law, with no pastor consent/delegation or canon 262 boundary."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:559:main@archive-be259afe3e25",
+      "issue_id": "W4-c559main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 559 allows liturgical celebrations, including solemn ones, subject to legitimate foundation laws and only when, in the judgment of the local ordinary, they do not harm parish ministry. The predicate refers generically to legitimate restrictions but does not state either condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:560:main@archive-be259afe3e25",
+      "issue_id": "W4-c560main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 560 allows the local ordinary to order specified functions, including parish functions, and to require opening the church for groups of faithful intending liturgical celebrations. The predicate only links an order to opening the church and does not encode the specified functions or groups/celebrations."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:561:main@archive-be259afe3e25",
+      "issue_id": "W4-c561main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 561 prohibits Eucharist, sacrament administration, and other sacred functions without consent of the rector or another legitimate superior; consent is given or denied according to law. The predicate captures consent but omits the according-to-law condition and enumerated scope."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:562:main@archive-be259afe3e25",
+      "issue_id": "W4-c562main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 562 requires the rector, under authority of the local ordinary and respecting legitimate statutes and acquired rights, to ensure dignified celebration of sacred functions, faithful fulfillment of obligations, careful administration of goods, conservation and decor of furnishings/buildings, and conduct befitting the place?s sanctity. The model has only generic worship/maintenance and ordinary-authority fields."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:564:main@archive-be259afe3e25",
+      "issue_id": "W4-c564main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 564 defines a chaplain as a priest stably entrusted with pastoral care, at least in part, of a community or particular group of the faithful, exercised according to universal and particular law. The predicate only represents priesthood and stable pastoral care of a community."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:566:p2@archive-be259afe3e25",
+      "issue_id": "W4-c566p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 566 ?2 grants, only in hospitals, prisons, and on sea journeys, authority to absolve from latae sententiae censures that are neither reserved nor declared, preserving canon 976. The predicate only limits an expanded faculty to people in context and omits censure scope and canon 976."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:567:p1@archive-be259afe3e25",
+      "issue_id": "W4-c567p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 567 ?1 says the local ordinary is not to proceed with appointment of a chaplain for a house of a lay religious institute unless the superior is consulted; the superior has the right, after hearing the community, to propose a priest. The predicate captures consultation only."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:568:main@archive-be259afe3e25",
+      "issue_id": "W4-c568main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 568 provides that chaplains should be established, insofar as possible, for people unable to benefit from ordinary pastoral care because of their condition, such as migrants, exiles, refugees, nomads, or travelers at sea. The model omits the feasibility qualifier and the source?s population/condition boundary."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:570:main@archive-be259afe3e25",
+      "issue_id": "W4-c570main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 570 makes the chaplain rector of a nonparochial church attached to a community or group, unless the care of the community or church requires otherwise. The predicate states the default but omits the exception."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:572:main@archive-be259afe3e25",
+      "issue_id": "W4-c572main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 572 directs that removal of a chaplain follow canon 563. The mapped predicate only says just cause permits removal by the local ordinary; it does not carry canon 563?s prudent-discretion and canon 682 ?2 conditions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:573:p1@archive-be259afe3e25",
+      "issue_id": "W4-c573p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 573 ?1 defines consecrated life as a stable form of life by profession of evangelical counsels, in which the faithful follow Christ more closely under the Spirit, dedicate themselves wholly to God, pursue charity in service of the Kingdom, and become a sign anticipating heavenly glory. The model captures stable canonical state and dedication but omits these defining purposes and characteristics."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:573:p2@archive-be259afe3e25",
+      "issue_id": "W4-c573p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 573 ?2 says the faithful freely assume this way of life in canonically erected institutes through vows or other sacred bonds under institute law, and are specially joined to the Church and its mystery through charity. The model records institute charism, proper law, authority approval, and mission but does not encode these conditions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:574:p1@archive-be259afe3e25",
+      "issue_id": "W4-c574p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 574 ?1 states that this state belongs to the life and holiness of the Church and is to be fostered and promoted by everyone in the Church. The model records ecclesial place and contribution but omits the obligation on all to promote it."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:575:main@archive-be259afe3e25",
+      "issue_id": "W4-c575main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 575 identifies the evangelical counsels as a divine gift founded on Christ?s teaching and example, received by the Church from the Lord and preserved by grace. The model captures a divine gift and Church reception/approval of stable forms but omits the doctrinal basis and preservation by grace."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:576:main@archive-be259afe3e25",
+      "issue_id": "W4-c576main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 576 assigns competent Church authority the interpretation of the counsels, regulation of their practice, canonical approval of stable forms, and care that institutes grow according to founders? spirit and sound traditions. The predicate captures the first three tasks but omits the growth/care duty."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:577:main@archive-be259afe3e25",
+      "issue_id": "W4-c577main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 577 describes many institutes with different gifts of grace and different ways of following Christ, including prayer, preaching the Kingdom, benefitting people, and living among them, always doing the Father?s will. The predicate only states multiple forms and different charisms/grace."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:578:main@archive-be259afe3e25",
+      "issue_id": "W4-c578main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 578 requires all faithfully to observe founders? mind and projects, as approved by competent ecclesiastical authority concerning nature, purpose, spirit, and character, as well as sound traditions that form institute patrimony. The predicate omits faithful observance by all and the character/patrimony scope."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:581:main@archive-be259afe3e25",
+      "issue_id": "W4-c581main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 581 assigns to the competent institute authority, according to constitutions, division into parts, erection of new parts, joining erected parts, or other delimitation. The predicate only states competent authority for part division and omits the operations and constitutions condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:586:p1@archive-be259afe3e25",
+      "issue_id": "W4-c586p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 586 ?1 recognizes each institute?s just autonomy, especially in governance, so it may preserve its own discipline and patrimony. The predicate includes autonomy and internal governance/discipline but omits patrimony preservation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:587:p1@archive-be259afe3e25",
+      "issue_id": "W4-c587p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 587 ?1 requires constitutions to contain fundamental norms on governance and member discipline, incorporation and formation, and the proper object of sacred bonds, in addition to canon 578 matters. The predicate omits member discipline and does not clearly preserve the canon 578 addition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:587:p2@archive-be259afe3e25",
+      "issue_id": "W4-c587p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 587 ?2 requires competent-authority approval of the code and says it may be changed only with that authority?s consent. The predicate represents approval but omits the consent requirement for amendment."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:587:p4@archive-be259afe3e25",
+      "issue_id": "W4-c587p4-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 587 ?4 requires other norms to be collected in other codes and suitably reviewed and adapted according to the needs of places and times. The shared predicate represents supplementary norms in proper law and conformity to constitutions but omits review/adaptation to place and time."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:588:p2@archive-be259afe3e25",
+      "issue_id": "W4-c588p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 588 ?2 defines a clerical institute by founder-intended purpose or legitimate tradition, governance under clerics, assumption of sacred-order exercise, and recognition as such by Church authority. The shared type predicate only says clerical by purpose/tradition or lay by recognition/nature."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:588:p3@archive-be259afe3e25",
+      "issue_id": "W4-c588p3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 588 ?3 defines a lay institute as recognized by Church authority whose nature, character, and purpose, defined by founder or legitimate tradition, do not include exercise of sacred order. The shared type predicate compresses these elements into a generic lay classification."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:589:main@archive-be259afe3e25",
+      "issue_id": "W4-c589main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 589 distinguishes pontifical-right institutes erected or formally approved by the Apostolic See from diocesan-right institutes erected by a diocesan bishop without Apostolic See approval. The predicate only states an either/or status and does not preserve the source?s criteria for the diocesan-right branch."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:590:p1@archive-be259afe3e25",
+      "issue_id": "W4-c590p1-institute-vs-member-authority",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 590 ?1 subjects institutes of consecrated life to the supreme authority of the Church. The mapped predicate instead says institute members are subject to the Supreme Pontiff, shifting the subject and collapsing this paragraph with ?2, which separately states each member?s obedience to the Pope."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:590:p2@archive-be259afe3e25",
+      "issue_id": "W4-c590p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 590 ?2 binds each member to obey the Supreme Pontiff as supreme superior, also by reason of the sacred bond of obedience. The predicate only states individual obedience to the Pontiff."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:591:main@archive-be259afe3e25",
+      "issue_id": "W4-c591main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 591 permits the Supreme Pontiff, for the common good, to exempt institutes from local ordinaries? governance and subject them to himself alone or another ecclesiastical authority. The predicate only maps exemption to direct subjection to the Apostolic See."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:592:p1@archive-be259afe3e25",
+      "issue_id": "W4-c592p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 592 ?1 requires each supreme moderator to send the Apostolic See a brief account of institute status and life, in the manner and at the time set by the See. The predicate only records reporting."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:592:p2@archive-be259afe3e25",
+      "issue_id": "W4-c592p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 592 ?2 requires moderators to promote knowledge of Holy See documents affecting members and ensure their observance. The predicate only says members receive documents."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:593:main@archive-be259afe3e25",
+      "issue_id": "W4-c593main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 593 places pontifical-right institutes, with canon 586 preserved, immediately and exclusively under the Apostolic See for internal governance and discipline. The predicate captures direct subjection but not exclusivity or the canon 586 boundary."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:594:main@archive-be259afe3e25",
+      "issue_id": "W4-c594main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 594 keeps a diocesan-right institute under the diocesan bishop?s special care, preserving canon 586. The predicate states special care but omits that autonomy boundary."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:595:p1@archive-be259afe3e25",
+      "issue_id": "W4-c595p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 595 ?1 assigns the principal-see bishop approval of constitutions, confirmation of legitimate changes, and major matters beyond internal authority; if the institute extends across dioceses, the other diocesan bishops must be consulted. The predicate only encodes approval and confirmation."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:596:p1@archive-be259afe3e25",
+      "issue_id": "W4-c596p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 596 ?1 grants superiors and chapters the power defined by universal law and constitutions. The mapped predicate also includes governance by the general canons on power from ?3, so the shared predicate does not isolate this paragraph?s rule."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:596:p2@archive-be259afe3e25",
+      "issue_id": "W4-c596p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 596 ?2 gives ecclesiastical governance power in both external and internal forum to pontifical-right clerical religious institutes. The predicate only records a general ecclesiastical governance power and omits the institute qualification and forums."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:596:p3@archive-be259afe3e25",
+      "issue_id": "W4-c596p3-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 596 ?3 applies canons 131, 133, and 137?144 to the power in ?1. The shared predicate says only that the power is governed by general power canons and does not identify this scope."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:597:p1@archive-be259afe3e25",
+      "issue_id": "W4-c597p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 597 ?1 permits admission of any Catholic with right intention, required qualities under universal and proper law, and no impediment. The shared predicate records Catholic status and intention/qualities but does not represent the no-impediment condition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:598:p1@archive-be259afe3e25",
+      "issue_id": "W4-c598p1-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 598 ?1 requires each institute, considering its nature and proper ends, to define in its constitutions how the evangelical counsels are to be observed according to its way of life. The shared predicate includes a generic constitutional definition but not the nature/ends and manner conditions."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:598:p2@archive-be259afe3e25",
+      "issue_id": "W4-c598p2-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 598 ?2 requires all members faithfully and fully to observe the counsels and order their lives according to proper law, thereby striving for perfection of their state. The predicate includes counsel observance and proper law but omits full/fidelity and pursuit of perfection."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:599:main@archive-be259afe3e25",
+      "issue_id": "W4-c599main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 599 describes chastity for the Kingdom as a sign of the future world and source of greater fruitfulness in an undivided heart, entailing perfect continence in celibacy. The predicate only says chastity for the Kingdom."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:600:main@archive-be259afe3e25",
+      "issue_id": "W4-c600main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 600 describes poverty in imitation of Christ, including a materially and spiritually poor, sober life detached from earthly riches, and dependence/limitation in use and disposition of goods under proper law. The predicate only models limitations on use and disposition."
+    },
+    {
+      "worker": 4,
+      "stable_id": "CIC:601:main@archive-be259afe3e25",
+      "issue_id": "W4-c601main-scope",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Canon 601 grounds obedience in faith and love while following Christ obedient unto death; it requires submission of will to legitimate superiors acting in God?s place when they command according to proper constitutions. The predicate only says obedience to lawful superiors."
     },
     {
       "worker": 5,
@@ -9879,8 +10831,8 @@
       "stable_id": "CIC:1654:p2@archive-7eb4bdf06c28",
       "issue_id": "W6-C1654-P2-001",
       "category": "CATEGORY_3",
-      "state": "open",
-      "reason": "external blocker lacks retrieval or resolution attempts"
+      "state": "blocked_external",
+      "reason": "The mapped predicate classifies manner/force versus merits and the response enum bundles abstention/notice/referral, but it omits the issuing authority relation and the linkage between the exception and discovered nullity/manifest injustice."
     },
     {
       "worker": 6,
@@ -9913,13 +10865,133 @@
       "category": "CATEGORY_1",
       "state": "review_pending",
       "reason": "independent canonical review not accepted"
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1673:p1@CIC:1673:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1673-P1-WHOLE-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The model reduces bishop identity and personal/through-another action to one lawful-action Boolean."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1673:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1673-P1-ARCHIVE-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The model reduces bishop identity and personal/through-another action to one lawful-action Boolean."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1673:p2@CIC:1673:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1673-P2-WHOLE-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The OR predicate represents tribunal presence only and omits the source?s bishop duty/actor relation."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1673:p2@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1673-P2-ARCHIVE-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The OR predicate represents tribunal presence only and omits the source?s bishop duty/actor relation."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1673:p4@CIC:1673:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1673-P4-WHOLE-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The fallback model omits the source qualifiers on assessor use and assigned-function authority."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1673:p4@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1673-P4-ARCHIVE-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The fallback model omits the source qualifiers on assessor use and assigned-function authority."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1673:p5@CIC:1673:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1673-P5-WHOLE-001",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The Boolean model omits the referenced three-judge and clerical-presider conditions from ?3."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1676:p5@CIC:1676:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1676-P5-GROUND-LINK-275",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source-to-model identifier link must be represented or otherwise independently verified before this provision can pass."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1676:p5@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1676-P5-GROUND-LINK-276",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The source-to-model identifier link must be represented or otherwise independently verified before this provision can pass."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1682:p1@CIC:1682:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1682-P1-SUBJECT-SCOPE-307",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Add an explicit party-identity/scope input or document a reviewed abstraction that constrains this predicate to the named parties; preserve qualified review for any legal effect."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1682:p1@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1682-P1-SUBJECT-SCOPE-308",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Add an explicit party-identity/scope input or document a reviewed abstraction that constrains this predicate to the named parties; preserve qualified review for any legal effect."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1683:maini2@CIC:1683:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1683-I2-SUPPORT-EVIDENCE-315",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "Add explicit source-linked inputs for circumstances and testimonial/documentary support; then show the gate?s positive and missing-support negative cases."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1687:p1@CIC:1687:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1687-P1-WHOLE-REVIEW-INPUTS-331",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The whole-version mapping omits source conditions for receipt of acts and consideration of any party defenses; these cannot be inferred from the three modeled review booleans."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1687:p4@CIC:1687:whole:mitis_iudex_2015",
+      "issue_id": "W6-C1687-P4-AUTHORITY-DECREE-337",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The formal disposition predicate omits the source?s named decision-maker and decree requirement for threshold rejection."
+    },
+    {
+      "worker": 6,
+      "stable_id": "CIC:1687:p4@archive-7eb4bdf06c28",
+      "issue_id": "W6-C1687-P4-AUTHORITY-DECREE-338",
+      "category": "CATEGORY_3",
+      "state": "blocked_external",
+      "reason": "The formal disposition predicate omits the source?s named decision-maker and decree requirement for threshold rejection."
     }
   ],
   "unresolved_policy_errors": [],
   "unresolved_policy_review_errors": [],
   "receipt_errors": [
     "worker 5, line 147: invalid severity",
-    "worker 5: checkpoint count 250 differs from receipt count 146"
+    "worker 5: checkpoint count 390 differs from receipt count 146"
   ],
   "full_verification_complete": false,
   "limits": "Worker receipts are provisional until reviewed, built and integrated. Untriaged and pending Category 1 findings are completion failures. Category 2 and 3 findings require repair and re-verification. Rates include startup and interruptions."

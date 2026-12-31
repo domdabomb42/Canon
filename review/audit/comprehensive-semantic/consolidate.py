@@ -192,7 +192,7 @@ def main():
         f"Residual non-PASS grades are retained in unresolved.json: {summary['residual_nonpass_grades']}.",
         f"Distinct reported repair identifiers: {len(repair_ids)} ({summary['corrected_receipts_without_repair_id']} corrected receipts awaiting a repair identifier).",
         f"Reported primary repair kinds by receipt: {dict(repair_kinds)}. Distinct repair IDs, including related repair references: {dict(distinct_kind_counts)}. Distinct substantive-model repair IDs with explicit type: {len(semantic_ids)}.",
-        f"Integrated and main-verified batch provisions: {summary['integrated_provisions']}.",
+        f"Integrated and centrally verified batch provisions: {summary['integrated_provisions']}.",
         f"Integrated provisions with final PASS or independently reviewed closure and no open issues: {policy_counts.get('integrated_semantically_verified_provisions', 0)}. Corrected and reverified within that scope: {policy_counts.get('integrated_corrected_reverified_provisions', 0)}.",
         f"Unresolved policy issue counts: {policy_counts}. Unclassified or otherwise blocked records: {len(policy_failures)}; journal errors: {len(triage_errors) + len(review_errors)}.",
         f"Explicitly structured translation discrepancies: {len(translation_discrepancies)}. Further differences are documented in individual receipt comparisons.",
