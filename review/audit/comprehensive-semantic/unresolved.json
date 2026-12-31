@@ -37789,6 +37789,470 @@
     "completed_utc": "2026-12-31T20:29:46.698035+00:00"
   },
   {
+    "worker": 3,
+    "stable_id": "CIC:1385:main@1983-aas-85cd71a9fcf1",
+    "canon": 1385,
+    "clause": "main",
+    "source_witness": {
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "pdf_page_start_zero_based": 270,
+      "pdf_page_end_zero_based": 270,
+      "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+      "ocr_clause_start": 28592,
+      "ocr_clause_end": 28682,
+      "canon_pdf_page_start_zero_based": 270,
+      "canon_pdf_page_end_zero_based": 270,
+      "canon_extracted_text_sha256": "f6211cfe4390778b8468f0dbe4d8642e2b832137b8014556e85b25fcd0c41a92",
+      "ocr_clause_fragment_sha256": "f6211cfe4390778b8468f0dbe4d8642e2b832137b8014556e85b25fcd0c41a92",
+      "visual_correction": null,
+      "normalized_clause_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
+      "clause_text_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b"
+    },
+    "latin_text": "Qui quaestum illegitime facit ex Missae stipe, censura vel alia iusta poena puniatur.",
+    "english_text": null,
+    "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+    "lean_declarations": [
+      "OriginalMassStipendProfitByCanon1385",
+      "OriginalCensureOrJustPenaltyDutyByCanon1385",
+      "canon1385_1983_illegitimate_mass_stipend_profit_requires_censure_or_just_penalty"
+    ],
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "source_verification": "Locked original AAS p240 idx270 and the separately headed Dicastery 1983 Latin p25 idx24 reproduce the exact clause. Dicastery 1983 English p29 idx28 preserves illegitimately makes a profit and a censure or another just penalty. The revised c1383 English trafficking wording and specified c1336 §§2–4 alternative belong to a separate source version. Original cc947, 1312, 1347 and 1349 reviewed as separate conditions.",
+    "translation_status": "Official Dicastery historical comparative English candidate is exact and aligned on this clause; unregistered in central coverage pending independent review. No English text was synthesized.",
+    "meaning": "A person who actually makes an illegitimate gain from a Mass offering is to receive a censure or another just penalty. General penal eligibility is separate. Actual payment source and gain bind to the same actor and act; an appearance of trade may violate a separate norm but does not establish this source trigger.",
+    "lean_analysis": "The old Boolean neither linked actual gain to a particular Mass offering and actor nor distinguished the censure and other just-penalty routes, qualified historic general screens or actual fulfillment. Exact shared trigger words justify reusing only the conduct predicate. The historical indeterminate route uses a reviewed competent judge, original c1349 operative scope, matching gravity review where required, c1347 warning where applicable, linked selected penalty, and actual imposition for fulfillment.",
+    "counterexamples": [
+      "Appearance of commerce without any actual gain; historical c947 alone must not establish this duty.",
+      "An exempt beneficiary, or a warning or gravity review against a different delict/penalty, must not support the candidate.",
+      "A penance, automatic censure, unqualified censure, or perpetual penalty cannot satisfy the reviewed indeterminate route. Source duty can exist without actual imposition or the adjudicative proof."
+    ],
+    "correction": "Replaced historical Boolean duty wrapper with exact factual, general qualification, typed sanction, procedure-sensitive candidate and actual imposition gates. Reused only the exact shared conduct and explicitly qualified the historical c1349 scope.",
+    "qualification": "The source-level duty, conditional judicial indeterminate route, and actual imposition are separate. A different law providing otherwise, canonical validity, actual penalty and law-in-force require qualified review. Historical English exact source registration is a source gap.",
+    "corrected": true,
+    "repair_id": "c1385-1983-mass-offering-gain-and-historical-sanction",
+    "repair_kind": "combined",
+    "unresolved": "The historical English coverage shows unavailable. A reproduced exact historical comparison-column translation is proposed but awaits independent registration for this stable_id.",
+    "specific_reason": "The historical English coverage shows unavailable. A reproduced exact historical comparison-column translation is proposed but awaits independent registration for this stable_id.",
+    "supporting_evidence": [
+      {
+        "source_witness": {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+          "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+          "pdf_page_start_zero_based": 270,
+          "pdf_page_end_zero_based": 270,
+          "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+          "ocr_clause_start": 28592,
+          "ocr_clause_end": 28682,
+          "canon_pdf_page_start_zero_based": 270,
+          "canon_pdf_page_end_zero_based": 270,
+          "canon_extracted_text_sha256": "f6211cfe4390778b8468f0dbe4d8642e2b832137b8014556e85b25fcd0c41a92",
+          "ocr_clause_fragment_sha256": "f6211cfe4390778b8468f0dbe4d8642e2b832137b8014556e85b25fcd0c41a92",
+          "visual_correction": null,
+          "normalized_clause_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
+          "clause_text_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b"
+        },
+        "independent_page_replay": {
+          "path": "data/editions/book6_1983_aas.pdf",
+          "printed_page": 240,
+          "start": 668,
+          "end": 757,
+          "page_zero_based": 270,
+          "page_text_sha256": "031b64e9a4947b596078be40deea9cdaf501fa9f8924c6dfdeedf2d52bbcca22",
+          "raw_text_sha256": "2193b2c3100a82651d3b6962ca7e3ae5a2dabee91f8c872fa95e134558348c96",
+          "normalized_clause_sha256": "d81593c3ca117e45ae4270bd37a95a0166fa6ead1966771ad25d84502453110b",
+          "coordinate": "PyMuPDF get_text(sort=False) raw page text; independent of cumulative extraction buffer"
+        }
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1385-1983-synopsis-translation-proposal.json",
+        "sha256": "1ac91219eea9154ee2a329a62faa3947db15c0962d763cd91c5f16687433ec0b",
+        "english_clause_sha256": "5f666ef817d935d419adc17e6e60ed1018a4087c16196eb92f75b0d568f4253c"
+      }
+    ],
+    "attempted_repairs": [
+      "Compared raw locked AAS and exact official 1983 Latin/English comparison-column clips and headings, verified visuals/hashes, and prepared a zero-credit English registration proposal."
+    ],
+    "recommended_resolution": "Independently replay and register only the distinct historical English witness for CIC:1385:main@1983-aas-85cd71a9fcf1. Preserve historical Latin, revised witness and older grades.",
+    "cross_source_witnesses": [
+      {
+        "id": "original_c947",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "page_zero_based": 199,
+        "start": 2184,
+        "end": 2284,
+        "page_text_sha256": "acf021ae8d108d38ab09d0fdac7e30756714c86e0f436f1f933ac5cfcf703cd5",
+        "text_sha256": "edb3ac5f0c63d9b8a27c96c0c7e2871b0872b5f72fe7d52c2d1ae121d26b7d1c",
+        "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+        "qualification": "Exclusion of even the appearance of trade from offerings is broader than actual illegitimate gain."
+      },
+      {
+        "id": "original_c1312",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "page_zero_based": 257,
+        "start": 246,
+        "end": 767,
+        "page_text_sha256": "03b76176d7f40168bc3779111372e469af5e73d87882ba77f005ee177a4b6113",
+        "text_sha256": "8cb8240a6082e6918f9450026bc1d96f58b5a468c90e8f05b6a834f96d5f1b4a",
+        "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+        "qualification": "Censure or expiatory penal sanction is distinct from penal remedy and penance."
+      },
+      {
+        "id": "original_c1347",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "page_zero_based": 264,
+        "start": 2302,
+        "end": 2460,
+        "page_text_sha256": "92ea9f1dc93db939dfefccde57b7e2c040fae52ee19c3cd723794d6f78536ed9",
+        "text_sha256": "464b657fba3ad90851929f57df1dac11c222fe39c9538741eebfa953940e31cc",
+        "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+        "qualification": "Prior same-case warning and genuine repentance opportunity are conditions on censure."
+      },
+      {
+        "id": "original_c1349",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "page_zero_based": 265,
+        "start": 474,
+        "end": 681,
+        "page_text_sha256": "7bcad1d81fac4bc1893a56f2be9d30220242cea350dd71616ea72a646a391e5f",
+        "text_sha256": "ab4f7210eb35dee346e7862ba1a2960a809ebcbf4c06d09c04f33a20b4a48e20",
+        "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+        "qualification": "Separate reviewed antecedent, requisite gravity for serious penalties particularly censures, and no perpetual penalty on this indeterminate route."
+      }
+    ],
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.PenalLaw.OriginalMassStipendProfitByCanon1385",
+      "CanonLaw.Stage4.PenalLaw.OriginalMassStipendOffenseByCanon1385",
+      "CanonLaw.Stage4.PenalLaw.OriginalCensureOrJustPenaltyDutyByCanon1385",
+      "CanonLaw.Stage4.PenalLaw.OriginalMassStipendPenaltyKindByCanon1385",
+      "CanonLaw.Stage4.PenalLaw.OriginalIndeterminateConformingPenaltyByCanon1385",
+      "CanonLaw.Stage4.PenalLaw.OriginalIndeterminatePenaltyDutyFulfilledByCanon1385",
+      "CanonLaw.Stage4.PenalLaw.canon1385_1983_illegitimate_mass_stipend_profit_requires_censure_or_just_penalty",
+      "CanonLaw.Stage4.PenalLaw.canon1385_1983_no_actual_stipend_gain_blocks_duty",
+      "CanonLaw.Stage4.PenalLaw.canon1385_1983_indeterminate_censure_requires_same_case_whole_gravity"
+    ],
+    "test_file": "review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "proof_dependencies": {
+      "mapped_declarations_checked": 9,
+      "unexpected_axioms": [],
+      "observed_axioms": []
+    },
+    "verification_logs": [
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal406-axioms.log",
+        "sha256": "5123b1dddfffdbe9e12b581950215d8cefd89d6b415263579e818a8117713dcd",
+        "exit_code": 0
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal406-module.log",
+        "sha256": "be6f8c6f4730039bf608ecd5e80b7c0551c68b68ee821bf2a52a80d0fa060cff",
+        "exit_code": 0
+      }
+    ],
+    "post_repair_source_mapping_verification": "Regenerated exact Book VI coverage; stable identity, source witness and mapped exact declaration names checked. Source comparison detailed in receipt.",
+    "compile_status": "passed",
+    "compile_command": "LEAN_PATH=worktree cache; lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "completed_utc": "2026-12-31T20:40:57.518159+00:00"
+  },
+  {
+    "worker": 3,
+    "stable_id": "CIC:1386:main@1983-aas-85cd71a9fcf1",
+    "canon": 1386,
+    "clause": "main",
+    "source_witness": {
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "pdf_page_start_zero_based": 270,
+      "pdf_page_end_zero_based": 270,
+      "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+      "ocr_clause_start": 28693,
+      "ocr_clause_end": 28871,
+      "canon_pdf_page_start_zero_based": 270,
+      "canon_pdf_page_end_zero_based": 270,
+      "canon_extracted_text_sha256": "24e307676aa0924fc7fdb3606e1f4a38e5d093f37c8d25a2511ff3aac361d769",
+      "ocr_clause_fragment_sha256": "24e307676aa0924fc7fdb3606e1f4a38e5d093f37c8d25a2511ff3aac361d769",
+      "visual_correction": null,
+      "normalized_clause_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
+      "clause_text_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43"
+    },
+    "latin_text": "Qui quidvis donat vel pollicetur ut quis, munus in Ecclesia exercens, illegitime quid agat vel omittat, iusta poena puniatur; item qui ea dona vel pollicitationes acceptat.",
+    "english_text": null,
+    "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+    "lean_declarations": [
+      "OriginalEcclesiasticalBriberyByCanon1386",
+      "OriginalBriberyOfferByCanon1386",
+      "OriginalBriberyAcceptanceByCanon1386",
+      "OriginalBriberyConsequenceByCanon1386",
+      "canon1386_1983_illicit_office_gift_or_promise_has_penalty_route",
+      "canon1386_1983_acceptance_of_such_gift_or_promise_has_penalty_route"
+    ],
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "source_verification": "Locked AAS 1983 p240 idx270, normalized cumulative [28693,28871), compared against exact official Dicastery historical Latin p24 idx23 and comparative English p27 idx26. Latin ut ... agat vel omittat expresses conduct sought by the gift or promise. Item qui ea dona vel pollicitationes acceptat identifies acceptance of those same gifts or promises. Only the original 1983 just-penalty consequence is credited.",
+    "translation_status": "Historical comparison-column English available as source-exact unregistered candidate. 'Will do or omit' is subordinate to 'so that' and therefore does not require completed target misconduct. The separate revised c1377 §1 translation and penalty changes are not imported.",
+    "meaning": "The active route concerns actual gift-giving or promise-making to induce an ecclesiastical function-holder to act or omit illicitly. The separate passive route concerns actual acceptance of that same gift or promise. The requested act or omission need not occur for either source route. Each party's operative penalty duty depends on independently reviewed conditions.",
+    "lean_analysis": "The old four booleans allowed the acceptance of a non-existent or unrelated offer, narrowed munus to formal office, and treated both roles as one unindexed consequence. Typed source facts now distinguish gift given/promise made and act/omission. Same benefit, transaction, role and delict matter without requiring a completed induced act or active-party guilt for acceptance.",
+    "counterexamples": [
+      "Someone may accept a different gift, or a request may be entirely unrelated to the proven benefit; both were admitted by unrelated flags.",
+      "Only an act intended to improperly influence reviewed ecclesiastical exercise meets this source condition; accepting an ordinary lawful gift or mistaking a private capacity for Church function is insufficient.",
+      "A giver's exemption does not exonerate an otherwise qualified accepting actor, and a penalty imposed on the accepting actor does not discharge a giver's separate duty. No actual acceptance is required for the giving route."
+    ],
+    "correction": "Added exact actor/delict/transaction/benefit/function/target binding, independent original qualification for giver and acceptor, and distinct reviewed just-penalty candidate and actual imposition.",
+    "qualification": "What counts as illicit inducement, substantial imputability, applicable exemption, competent authority and the actual just penalty remain canonical and factual inputs. The accepting actor need not be identified with the target without source-supported case facts. The model does not decide current law or a particular sanction.",
+    "corrected": true,
+    "repair_id": "c1386-1983-same-benefit-and-role-specific-just-penalty",
+    "repair_kind": "combined",
+    "unresolved": "The historical English coverage is unavailable until the reproduced exact Dicastery comparison-column translation is centrally registered.",
+    "specific_reason": "The historical English coverage is unavailable until the reproduced exact Dicastery comparison-column translation is centrally registered.",
+    "supporting_evidence": [
+      {
+        "source_witness": {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+          "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+          "pdf_page_start_zero_based": 270,
+          "pdf_page_end_zero_based": 270,
+          "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+          "ocr_clause_start": 28693,
+          "ocr_clause_end": 28871,
+          "canon_pdf_page_start_zero_based": 270,
+          "canon_pdf_page_end_zero_based": 270,
+          "canon_extracted_text_sha256": "24e307676aa0924fc7fdb3606e1f4a38e5d093f37c8d25a2511ff3aac361d769",
+          "ocr_clause_fragment_sha256": "24e307676aa0924fc7fdb3606e1f4a38e5d093f37c8d25a2511ff3aac361d769",
+          "visual_correction": null,
+          "normalized_clause_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
+          "clause_text_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43"
+        },
+        "independent_normalized_aas_replay": {
+          "source_path": "data/editions/book6_1983_aas.pdf",
+          "printed_page": 240,
+          "page_zero_based": 270,
+          "start": 769,
+          "end": 946,
+          "raw_page_text_sha256": "031b64e9a4947b596078be40deea9cdaf501fa9f8924c6dfdeedf2d52bbcca22",
+          "raw_span_sha256": "2f0382315052b0ce13a140a92480a439ab24e5cf902d71cedf616c22ebe0d22b",
+          "normalization": "PyMuPDF get_text(sort=False), exact raw page span, then tools/book6_1983_witnesses.normalize_fragment"
+        }
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1386-1983-synopsis-translation-proposal.json",
+        "sha256": "b16adc8dda674203e0c61ee615b3751b9861a0a4dd952c7d1b209ba3df870bba",
+        "historical_english_clause_sha256": "6f519218ba6bb9cfa0ff91fd2d691b1f96c942ee0afc40b17a646c83ca9d9006"
+      }
+    ],
+    "attempted_repairs": [
+      "Replayed the exact historical Latin and English columns and locked AAS provision. Native PDF graphics and dehyphenation were compared, and a narrowly scoped historical English candidate prepared."
+    ],
+    "recommended_resolution": "Independently verify and register the separate historical translation for this exact identity, with its purposive reading qualifier. Preserve 1983 Latin and original review history.",
+    "cross_source_witnesses": [
+      {
+        "canon": 1321,
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "page_zero_based": 258,
+        "start": 1837,
+        "end": 2263,
+        "page_text_sha256": "521ae46c5b84edacf988e95f73a1d0a6ef9268f495cab0e4d9d3a2ec1e8df962",
+        "text_sha256": "611b4361a9a177d1ed948b251de40f76bda9b054dc403b9d2c43ed8caac5780b",
+        "qualification": "Role-specific actual conduct, applicable imputability and separate adjudicative evidence."
+      },
+      {
+        "canon": 1349,
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "page_zero_based": 265,
+        "start": 474,
+        "end": 681,
+        "page_text_sha256": "7bcad1d81fac4bc1893a56f2be9d30220242cea350dd71616ea72a646a391e5f",
+        "text_sha256": "ab4f7210eb35dee346e7862ba1a2960a809ebcbf4c06d09c04f33a20b4a48e20",
+        "qualification": "Indeterminate just penalty constraints remain part of supplied legal applicability rather than an automatic sanction."
+      }
+    ],
+    "additional_fixture": {
+      "fixture": "tests/fixtures/book6_versioned_remediation_cases.lean",
+      "exit_code": 0,
+      "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal408-shared-fixture.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.PenalLaw.OriginalBriberyBenefitKindByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.OriginalEcclesiasticalBriberyByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.OriginalBriberyOfferByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.OriginalBriberyAcceptanceByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.OriginalBriberyOffenderDelictByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.OriginalBriberyPartyOffenseByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.OriginalBriberyConsequenceByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.OriginalBriberyJustPenaltyCandidateByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.OriginalBriberyPenaltyDutyFulfilledByCanon1386",
+      "CanonLaw.Stage4.PenalLaw.canon1386_1983_illicit_office_gift_or_promise_has_penalty_route",
+      "CanonLaw.Stage4.PenalLaw.canon1386_1983_acceptance_of_such_gift_or_promise_has_penalty_route",
+      "CanonLaw.Stage4.PenalLaw.canon1386_1983_acceptance_requires_same_actual_gift_or_promise"
+    ],
+    "test_file": "review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "proof_dependencies": {
+      "mapped_declarations_checked": 12,
+      "unexpected_axioms": [],
+      "observed_axioms": []
+    },
+    "verification_logs": [
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal408-axioms.log",
+        "sha256": "be083e285b34d7b27533aaeb5449c4ca1ddff44e3f868d27636cf336f48436b6",
+        "exit_code": 0
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal408-module.log",
+        "sha256": "be6f8c6f4730039bf608ecd5e80b7c0551c68b68ee821bf2a52a80d0fa060cff",
+        "exit_code": 0
+      }
+    ],
+    "post_repair_source_mapping_verification": "Regenerated exact Book VI coverage; stable identity, source witness and mapped exact declaration names checked. Source comparison detailed in receipt.",
+    "compile_status": "passed",
+    "compile_command": "LEAN_PATH=worktree cache; lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "completed_utc": "2026-12-31T20:53:42.510955+00:00"
+  },
+  {
+    "worker": 3,
+    "stable_id": "CIC:1387:main@1983-aas-85cd71a9fcf1",
+    "canon": 1387,
+    "clause": "main",
+    "source_witness": {
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "pdf_page_start_zero_based": 270,
+      "pdf_page_end_zero_based": 270,
+      "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+      "ocr_clause_start": 28882,
+      "ocr_clause_end": 29155,
+      "canon_pdf_page_start_zero_based": 270,
+      "canon_pdf_page_end_zero_based": 270,
+      "canon_extracted_text_sha256": "09603459c2916a25173680375ada26f0db5fb13feef018a118522a769f8b914a",
+      "ocr_clause_fragment_sha256": "09603459c2916a25173680375ada26f0db5fb13feef018a118522a769f8b914a",
+      "visual_correction": null,
+      "normalized_clause_sha256": "636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
+      "clause_text_sha256": "636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064"
+    },
+    "latin_text": "Sacerdos, qui in actu vel occasione vel praetextu confessionis paenitentem ad peccatum contra sextum Decalogi praeceptum sollicitat, pro delicti gravitate, suspensione, prohibitionibus, privationibus puniatur, et in casibus gravioribus dimittatur e statu clericali.",
+    "english_text": null,
+    "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+    "lean_declarations": [
+      "OriginalConfessionalSolicitationByCanon1387",
+      "OriginalSolicitationOffenseByCanon1387",
+      "OriginalSolicitationPenaltyKindByCanon1387",
+      "OriginalSolicitationGravityAssessmentByCanon1387",
+      "OriginalSolicitationPenaltyConsequenceByCanon1387",
+      "OriginalSolicitationDismissalConsequenceByCanon1387",
+      "canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+      "canon1387_1983_graver_solicitation_case_requires_clerical_dismissal"
+    ],
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "source_verification": "Locked original AAS p240 idx270 raw [958,1230) and historical comparative Latin p25 idx24 match normalized Latin SHA 636b4e68…. 2010 AAS 102 p423 footnote 26 independently repeats the complete Latin. The exact historical English at Dicastery p30 idx29 includes the operative gravity and dismissal phrases. Revised c1385 text shares the Latin words but is a separate stable identity.",
+    "translation_status": "Historical English comparative witness is exact, separately headed, and unregistered in central inventory. Historical English is preserved and is not replaced by revised c1385 English.",
+    "meaning": "Actual priestly solicitation of a penitent to a sin against the sixth commandment in the act, on the occasion, or under the pretext of confession qualifies the same local source trigger. Historically qualified suspension, prohibitions, or privations are gravity-selected; in graver qualifying cases the source additionally states dismissal duty.",
+    "lean_analysis": "The previous free-standing gravity Boolean and generic outcome type could transfer unrelated penalty choice and did not expose original-case applicability or fulfillment. The repair reuses only the same Latin conduct predicate with bound priest/penitent/context, plus separately supplied original general conditions, named original penalty forms, warning when needed, competent proportional selection and actual dismissal distinct from other penalties.",
+    "counterexamples": [
+      "Intent without an actual solicitation, or a request in a different confession/pretext, cannot satisfy this source offense.",
+      "A different penalty's gravity review, or actual suspension without a same-case warning and opportunity to withdraw, cannot support the selected route.",
+      "Verbally dismissing a proposed penalty or actually imposing a privation cannot discharge a separately established graver-case clerical dismissal duty."
+    ],
+    "correction": "Replaced abstract unlinked gravity Boolean and sanction dependencies with exact fact linkage, original conditional penalty duties, and distinct candidate/actual fulfillment. Kept original or revised case qualification apart despite exact Latin identity.",
+    "qualification": "NSST art.4 §1 n.4 concerning solicitation to sin with the confessor is separate reserved jurisdiction, not an extra element of the general codal offense. Source-level conditions and actual canonical assessment remain distinct.",
+    "corrected": true,
+    "repair_id": "c1387-1983-confessional-solicitation-gravity-and-fulfillment",
+    "repair_kind": "combined",
+    "unresolved": "The historical English coverage remains unavailable until central registration of the independently reproduced exact Dicastery 1983 comparative translation.",
+    "specific_reason": "The historical English coverage remains unavailable until central registration of the independently reproduced exact Dicastery 1983 comparative translation.",
+    "supporting_evidence": [
+      {
+        "path": "data/editions/book6_1983_aas.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "printed_page": 240,
+        "page_zero_based": 270,
+        "start": 958,
+        "end": 1230,
+        "page_text_sha256": "031b64e9a4947b596078be40deea9cdaf501fa9f8924c6dfdeedf2d52bbcca22",
+        "raw_text_sha256": "65fa69b2f3e9842bfc4ba812b7a56c62a723f62585acb92981235ca9848df1c5",
+        "normalized_clause_sha256": "636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
+        "coordinate": "PyMuPDF get_text(sort=False) raw page text and historical normalize_fragment"
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/c1387-1983-synopsis-translation-proposal.json",
+        "sha256": "c3d10433dc6f5b144c30efdd7883a41cf06928854e78ec35ddfbf8b1da3a52b2",
+        "historical_english_clause_sha256": "290910a27c6ffc3610ab1c0e4007edaededc248f0abcce3ac721dffd424440d2"
+      }
+    ],
+    "attempted_repairs": [
+      "Replayed original AAS, both separate right-column witnesses and exact 2010 official footnote. Verified rendered clause and heading alignment and prepared a separate translation candidate."
+    ],
+    "recommended_resolution": "Independently register this exact historical comparative English source. Preserve both source-version identities and historical assessments, and no unwarranted current-law inference.",
+    "cross_source_witnesses": [
+      {
+        "path": "data/raw/instruments/aas_102_2010_july.pdf",
+        "source_url": "https://press.vatican.va/archive/aas/documents/2010/luglio%202010.pdf",
+        "source_sha256": "82b3a618e6544c478323af0c9efdaeaa0dc2c2ff41525a5f1bfca98cacde82c8",
+        "printed_page": 423,
+        "page_zero_based": 54,
+        "page_text_sha256": "e4f5fde5f2c6f7ab3bf7f283f293d767993468684e0ee48dcce4a9bcf5a76d1c",
+        "coordinate": "PyMuPDF get_text(sort=False) raw page text",
+        "spans": [
+          {
+            "start": 181,
+            "end": 448,
+            "text_sha256": "061ff8b81a9c45dd81dc30fcadd7ec8b207b8992dbad292b6456262a5a9f5eec",
+            "qualification": "Special 2010 jurisdiction for the narrower solicitation toward the confessor himself."
+          },
+          {
+            "start": 1658,
+            "end": 1965,
+            "text_sha256": "2d81469b32492c22ca8902ea58d5033f9bd030929c5784cb2803f4df95f1b2fd",
+            "qualification": "Footnote 26 repeats original c1387; corroborates exact Latin without determining individual penal application."
+          }
+        ]
+      }
+    ],
+    "additional_fixture": {
+      "fixture": "tests/fixtures/book6_versioned_remediation_cases.lean",
+      "exit_code": 0,
+      "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal412-shared-fixture.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.PenalLaw.OriginalConfessionalSolicitationByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.OriginalSolicitationOffenseByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.OriginalSolicitationPenaltyKindByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.OriginalSolicitationPenaltyDutyByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.OriginalSolicitationSanctionScopeByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.OriginalSolicitationPenaltyConsequenceByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.OriginalSolicitationDismissalConsequenceByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.OriginalSolicitationSelectedPenaltyImposedByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.OriginalSolicitationDismissalDutyFulfilledByCanon1387",
+      "CanonLaw.Stage4.PenalLaw.canon1387_1983_solicitation_has_gravity_selected_penalty_route",
+      "CanonLaw.Stage4.PenalLaw.canon1387_1983_graver_solicitation_case_requires_clerical_dismissal",
+      "CanonLaw.Stage4.PenalLaw.canon1387_1983_dismissal_selection_requires_same_graver_case"
+    ],
+    "test_file": "review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "proof_dependencies": {
+      "mapped_declarations_checked": 12,
+      "unexpected_axioms": [],
+      "observed_axioms": []
+    },
+    "verification_logs": [
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal412-axioms.log",
+        "sha256": "f223847e9f585ad6a214662fd931c875165b138806132b8daa43b640cdc67718",
+        "exit_code": 0
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal412-module.log",
+        "sha256": "be6f8c6f4730039bf608ecd5e80b7c0551c68b68ee821bf2a52a80d0fa060cff",
+        "exit_code": 0
+      }
+    ],
+    "post_repair_source_mapping_verification": "Regenerated exact Book VI coverage; stable identity, source witness and mapped exact declaration names checked. Source comparison detailed in receipt.",
+    "compile_status": "passed",
+    "compile_command": "LEAN_PATH=worktree cache; lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "completed_utc": "2026-12-31T21:11:45.735990+00:00"
+  },
+  {
     "worker": 4,
     "stable_id": "CIC:409:p2@archive-be259afe3e25",
     "initial_severity": "MAJOR",
@@ -78937,5 +79401,74 @@
     "source_link_verification_status": "direct_pinned_raw_hash_span_verified",
     "source_link_checker": "Worker 6 direct pinned raw-source check",
     "source_link_checker_result": "Direct pinned Latin raw SHA 7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688 span [110410, 110649] clause SHA fa36528352f2c3835c11991ba512da10f8a39a23bea4dd73668d86eeec90488d; English raw SHA 165b07b668e154f0ff0eb767de5321cfc61fc332418b30e97c0c32c12c9fa587 span [5220, 5523] clause SHA 921cd2fb5c63d85c8654205b6082e404f85c7a305864797bc202588001ad27dc. Exact witnesses retained in evidence fields."
+  },
+  {
+    "worker": 6,
+    "stable_id": "CIC:1742:p1@archive-7eb4bdf06c28",
+    "meaning": "Si ex instructione peracta constiterit adesse causam de qua in can. 1740, Episcopus rem discutiat cum duobus parochis e coetu ad hoc stabiliter, a consilio presbyterali constituto, Episcopo proponente, selectis; quod si exinde censeat ad amotionem esse deveniendum, causa et argumentis ad validitatem indicatis, parocho paterne suadeat ut intra tempus quindecim dierum renuntiet.",
+    "comparison": "The source requires completed instruction, consultation with two selected priests, the bishop?s decision to proceed, disclosure of cause and arguments, a paternal invitation to resign, and a 15-day period. The mapped predicate has four Boolean inputs for instruction, cause, consultation, and disclosure; it has no inputs for the invitation or response period.",
+    "counterexample": "The compiled typed case pastorRemovalProcedureReady true true true true = true passes with no invitation or 15-day period represented in the predicate inputs.",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "repair": "No production source changes.",
+    "regression": "Fixture W6-456-CIC_1742_p1.lean prints mapped declaration axioms and includes prepared typed checks where present.",
+    "verification": "PASS: lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/W6-456-CIC_1742_p1.lean (exit 0); compile log compile-456.log.",
+    "unresolved_reason": "The mapped gate omits the source-required paternal invitation to resign and the 15-day response period, and does not encode the bishop?s decision-to-proceed condition separately. Preserve the source actor and timing gates pending a source-aligned model change and independent procedural review.",
+    "specific_reason": "The mapped gate omits the source-required paternal invitation to resign and the 15-day response period, and does not encode the bishop?s decision-to-proceed condition separately. Preserve the source actor and timing gates pending a source-aligned model change and independent procedural review.",
+    "supporting_evidence": [
+      "Direct pinned Latin raw SHA 7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688 span [117419, 117798] clause SHA e50884d6b7ef8224783a46f8e9046a23dc192bdc81176729dd1388218cc8eea7; English raw SHA 7a488f2f4667cfb1a4d886d73766145c0421578b473e4b0ccbe1fb79a374487b span [6747, 7251] clause SHA 41e89987439f601b265801c6b16e6e1e44c98eb0191d75ecd39433a98931310c. Exact witnesses retained in evidence fields.",
+      "Mapped declarations ['canon1742_removal_procedure_requires_each_gate', 'canon1742_unfinished_instruction_blocks_procedure']; axiom dependencies ['propext'] per compile log.",
+      "No individual removal or current-law conclusion is made."
+    ],
+    "attempted_repairs": [
+      "Compared direct pinned source spans with the mapped procedural predicate and declarations.",
+      "Compiled the fixture and the typed all-inputs-positive case.",
+      "Kept source-required actor and timing gates unresolved pending source-aligned model review."
+    ],
+    "recommended_resolution": "The mapped gate omits the source-required paternal invitation to resign and the 15-day response period, and does not encode the bishop?s decision-to-proceed condition separately. Preserve the source actor and timing gates pending a source-aligned model change and independent procedural review.",
+    "canon": 1742,
+    "clause": "p1",
+    "book": 7,
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/BookVII/ProceduralRules.lean",
+    "mapped_declarations": [
+      "canon1742_removal_procedure_requires_each_gate",
+      "canon1742_unfinished_instruction_blocks_procedure"
+    ],
+    "latin_evidence": {
+      "status": "direct pinned raw page check PASS",
+      "raw_sha256": "7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688",
+      "coordinate": "normalized_page_text",
+      "span": [
+        117419,
+        117798
+      ],
+      "clause_sha256": "e50884d6b7ef8224783a46f8e9046a23dc192bdc81176729dd1388218cc8eea7",
+      "exact_span": "Si ex instructione peracta constiterit adesse causam de qua in can. 1740, Episcopus rem discutiat cum duobus parochis e coetu ad hoc stabiliter, a consilio presbyterali constituto, Episcopo proponente, selectis; quod si exinde censeat ad amotionem esse deveniendum, causa et argumentis ad validitatem indicatis, parocho paterne suadeat ut intra tempus quindecim dierum renuntiet."
+    },
+    "english_evidence": {
+      "status": "direct pinned raw page check PASS",
+      "raw_sha256": "7a488f2f4667cfb1a4d886d73766145c0421578b473e4b0ccbe1fb79a374487b",
+      "coordinate": "normalized_page_text",
+      "span": [
+        6747,
+        7251
+      ],
+      "clause_sha256": "41e89987439f601b265801c6b16e6e1e44c98eb0191d75ecd39433a98931310c",
+      "exact_span": "If the instruction which was carried out has established the existence of one of the causes mentioned in can. 1740, the bishop is to discuss the matter with two pastors selected from the group established for this purpose in a stable manner by the presbyteral council at the proposal of the bishop. If the bishop then judges that removal must take place, he paternally is to persuade the pastor to resign within fifteen days, after having explained, for validity, the cause and arguments for the removal."
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:10:00Z",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-6/W6-456-CIC_1742_p1.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-6/W6-456-CIC_1742_p1.lean",
+    "verified_axiom_dependencies": [
+      "propext"
+    ],
+    "source_link_verification_status": "direct_pinned_raw_hash_span_verified",
+    "source_link_checker": "Worker 6 direct pinned raw-source check",
+    "source_link_checker_result": "Direct pinned Latin raw SHA 7eb4bdf06c284705ffcb26470d50b059b64bc6bce420224b5ee665a1cf4ec688 span [117419, 117798] clause SHA e50884d6b7ef8224783a46f8e9046a23dc192bdc81176729dd1388218cc8eea7; English raw SHA 7a488f2f4667cfb1a4d886d73766145c0421578b473e4b0ccbe1fb79a374487b span [6747, 7251] clause SHA 41e89987439f601b265801c6b16e6e1e44c98eb0191d75ecd39433a98931310c. Exact witnesses retained in evidence fields."
   }
 ]
