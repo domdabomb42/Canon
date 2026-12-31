@@ -1,0 +1,41 @@
+{
+  "reviewer": "coordinator",
+  "worker": 1,
+  "primary_batch": 1,
+  "primary_credit_delta": 0,
+  "decision_scope": "Four previously pending Category 2 issue proposals only; the rest of the 50-provision retrospective pass remains open",
+  "reviews": [
+    {
+      "stable_id": "CIC:12:p3@reconciled",
+      "issue_id": "source-CIC:12:p3@reconciled",
+      "decision": "accepted_resolved",
+      "source_check": "The registered professional English PDF is present locally at its pinned SHA256 3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4, and verify_witness replayed the exact c12 p3 page and slice successfully. Book I coverage retains Vatican English separately and records the potentially misleading conjunction scope; the Latin source controls the source-relative model.",
+      "limit": "The professional translation is a comparative witness, not a certified legal interpretation; a concrete territorial-law application still requires review."
+    },
+    {
+      "stable_id": "CIC:17:main@reconciled",
+      "issue_id": "source-CIC:17:main@reconciled",
+      "decision": "accepted_resolved",
+      "source_check": "The same pinned professional English PDF and exact c17 page/slice passed verify_witness. Coverage records its disjunctive translation against the Vatican English and Latin conjunctive dubia et obscura without replacing either source. The model follows the Latin conjunction.",
+      "limit": "This closes the missing comparative-witness registration, not any independent authority for the disjunctive English reading."
+    },
+    {
+      "stable_id": "CIC:20:main@reconciled",
+      "issue_id": "source-WEB-20-MAIN",
+      "decision": "accepted_resolved",
+      "source_check": "The previously registered exact two-page AAS OCR witness and coordinator source correction WEB-20-MAIN replace archive ili with source illi while preserving raw archive bytes. Book I coverage shows the correction ID and guarded source status; the prior offline ingest, regeneration, Stage 5 identity sync, focused tests and full build passed.",
+      "limit": "This is a transcription repair only; canon 20's separate abrogation/derogation interpretation remains conditional."
+    },
+    {
+      "stable_id": "CIC:26:main@reconciled",
+      "issue_id": "source-WEB-26-MAIN",
+      "decision": "accepted_resolved",
+      "source_check": "The previously registered exact AAS OCR page witness and coordinator source correction WEB-26-MAIN replace raw archive competendi with source competenti while preserving the raw archive. Book I coverage shows the correction ID and guarded source status; the prior offline ingest, regeneration, Stage 5 identity sync, focused tests and full build passed.",
+      "limit": "This fixes transcription, not the legal classification of a concrete custom or its effective date."
+    }
+  ],
+  "mechanical_preflight": "review/audit/comprehensive-semantic/integration/retrospective-worker-1-batch-001-preflight.json",
+  "source_url_for_professional_english": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+  "source_cache_limit": "The exact PDF is held in the local source cache and excluded from Git; a fresh checkout must retrieve the URL and verify the pinned SHA256 before replaying exact page checks.",
+  "remaining": "Thirty-one Category 3 findings still require individual retrospective central semantic review before this 50-provision pass can close."
+}

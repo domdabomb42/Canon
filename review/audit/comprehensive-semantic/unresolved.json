@@ -37695,6 +37695,100 @@
     "completed_utc": "2026-12-31T18:03:52.948023+00:00"
   },
   {
+    "worker": 3,
+    "stable_id": "CIC:1384:main@1983-aas-85cd71a9fcf1",
+    "canon": 1384,
+    "clause": "main",
+    "source_witness": {
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "pdf_page_start_zero_based": 270,
+      "pdf_page_end_zero_based": 270,
+      "ocr_text_coordinate": "concatenated_PyMuPDF_page_text",
+      "ocr_clause_start": 28429,
+      "ocr_clause_end": 28581,
+      "canon_pdf_page_start_zero_based": 270,
+      "canon_pdf_page_end_zero_based": 270,
+      "canon_extracted_text_sha256": "5c863d23a3402a86a8a1f37e1a55b2bc7ab26c6fc213f38cd1edffe3fe0f9a1c",
+      "ocr_clause_fragment_sha256": "5c863d23a3402a86a8a1f37e1a55b2bc7ab26c6fc213f38cd1edffe3fe0f9a1c",
+      "visual_correction": null,
+      "normalized_clause_sha256": "dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb",
+      "clause_text_sha256": "dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb"
+    },
+    "latin_text": "Qui, praeter casus, de quibus in cann. 1378-1383, sacerdotale munus vel aliud sacrum ministerium illegitime exsequitur, iusta poena puniri potest.",
+    "english_text": null,
+    "lean_module": "CanonLaw/Stage4/PenalLaw.lean",
+    "lean_declarations": [
+      "OriginalIllicitMinistryByCanon1384",
+      "OriginalJustPenaltyPermittedByCanon1384",
+      "canon1384_1983_other_illicit_sacred_ministry_permits_just_penalty"
+    ],
+    "initial_severity": "MAJOR",
+    "final_severity": "UNRESOLVED",
+    "source_verification": "Locked 1983 AAS p240 idx270 cumulative [28429,28581) with normalized SHA dc305608… reads praeter and puniri potest. Official DLT historical Latin p26 right column matches with only line-break spacing after canon range 1378-. Historical English p31 right column retains can be punished. Revised c1389 concerns a different range and mandatory penalty, while revised c1384 concerns absolution; neither is the historical source. Canon18 supplies strict penal-law context without expanding the historical exception.",
+    "translation_status": "Exact official historical English recorded separately. Its In addition to can sound additive, while praeter excludes same cases in cc1378–1383 and leaves the historical residual category. Historical English registration awaits central review.",
+    "meaning": "Actual illegitimate exercise of a priestly function or another sacred ministry in an outside case may receive a just penalty. The text provides permission, not a universal duty. A known applicable specific case affecting this actual conduct defeats this residual route.",
+    "lean_analysis": "A single compound exercise Boolean and unrestricted outside flag omit actual identity, source category alternatives, and a confirmed exception that can contradict the outside flag. Typed same offender, delict and act; affirmative outside review and absence of known matching specific case; separate just-penalty permission, reviewed candidate and actual imposition.",
+    "counterexamples": [
+      "A plan or claim to act without actually exercising a classified sacred ministry fails.",
+      "Known same cc1378–1383 applicable case blocks residual even if a contradictory outside assessment is asserted; an unrelated covered incident does not do so.",
+      "Without positive outside review or without qualified illegitimacy, the residual offense cannot be established.",
+      "A permitted just response neither compels nor establishes the actual imposition of that candidate."
+    ],
+    "correction": "Exact historical optional route gated by actual same ministry act, applicable historical exception range and reviewed legal conditions. Separate translation proposal preserves comparative English and Latin boundary.",
+    "qualification": "Qualification of a sacred ministry and all legal exemptions and validity findings require proper review. No automatic penalty, actual imposition, or law-in-force conclusion inferred.",
+    "corrected": true,
+    "repair_id": "c1384-1983-actual-uncovered-sacred-ministry-optional-penalty",
+    "repair_kind": "combined",
+    "unresolved": "Category 2 historical English comparative registration awaits independent central handling.",
+    "specific_reason": "The frozen historical ID lacks a registered English witness. Exact official comparative right-column English is isolated and reproducible. The residual-language caveat follows original Latin and does not leave further Category 1 scope ambiguity.",
+    "supporting_evidence": [
+      "review/audit/comprehensive-semantic/worker-3/c1384-1983-synopsis-translation-proposal.json",
+      {
+        "proposal_sha256": "7b8edfa95273d9306145d61a15e2f41958deb6254ecb92765a320c56f50c9e71",
+        "historical_AAS_clause_sha256": "dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb",
+        "synopsis_clause_sha256": "2831902d57c484ebac43fe07ab02dca185b474f9a0815cf35def94a2579f2902"
+      }
+    ],
+    "attempted_repairs": [
+      "Pinned and compared exact original 1983 AAS and right-column DLT historical Latin/English witness and separated the revised re-numbered text. Prepared source-specific registration proposal."
+    ],
+    "recommended_resolution": "Reproduce and register historical English exact without replacing original 1983 Latin or conflating it with revised c1384 and c1389.",
+    "post_repair_mapping": [
+      "CanonLaw.Stage4.PenalLaw.SacredMinistryKindByCanon1384",
+      "CanonLaw.Stage4.PenalLaw.OriginalSpecificCaseByCanon1384",
+      "CanonLaw.Stage4.PenalLaw.OriginalIllicitMinistryByCanon1384",
+      "CanonLaw.Stage4.PenalLaw.OriginalIllicitResidualMinistryOffenseByCanon1384",
+      "CanonLaw.Stage4.PenalLaw.OriginalJustPenaltyPermittedByCanon1384",
+      "CanonLaw.Stage4.PenalLaw.OriginalJustPenaltyCandidateByCanon1384",
+      "CanonLaw.Stage4.PenalLaw.OriginalPermittedJustPenaltyActuallyImposedByCanon1384",
+      "CanonLaw.Stage4.PenalLaw.canon1384_1983_other_illicit_sacred_ministry_permits_just_penalty",
+      "CanonLaw.Stage4.PenalLaw.canon1384_1983_known_same_specific_case_blocks_residual_route"
+    ],
+    "test_file": "review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "proof_dependencies": {
+      "mapped_declarations_checked": 9,
+      "unexpected_axioms": [],
+      "observed_axioms": []
+    },
+    "verification_logs": [
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal404-axioms.log",
+        "sha256": "a0dbb3a79609435f5cbeb4e3edb848297cbd34cfee4db69123fc7363c68056f5",
+        "exit_code": 0
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/worker-3/batch009-item-verification/ordinal404-module.log",
+        "sha256": "be6f8c6f4730039bf608ecd5e80b7c0551c68b68ee821bf2a52a80d0fa060cff",
+        "exit_code": 0
+      }
+    ],
+    "post_repair_source_mapping_verification": "Regenerated exact Book VI coverage; stable identity, source witness and mapped exact declaration names checked. Source comparison detailed in receipt.",
+    "compile_status": "passed",
+    "compile_command": "LEAN_PATH=worktree cache; lean -j 1 review/audit/comprehensive-semantic/worker-3/Batch009.lean",
+    "completed_utc": "2026-12-31T20:29:46.698035+00:00"
+  },
+  {
     "worker": 4,
     "stable_id": "CIC:409:p2@archive-be259afe3e25",
     "initial_severity": "MAJOR",
@@ -61288,6 +61382,874 @@
     "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
     "verified_mapping_axiom_dependencies": {
       "OrdinaryVisitationByCanon628p2": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:629:main@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 629 requires each superior to reside in their own house and permits departure only according to proper law; the mapped residence predicate omits that exception.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-629-main-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve the proper-law exception for departure.",
+    "specific_reason": "Preserve the proper-law exception for departure.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 181513:181622 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 10681:10836 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.ResidenceByCanon629.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve the proper-law exception for departure.",
+    "canon": 629,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.ResidenceByCanon629"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 181513,
+      "end": 181622,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 10681,
+      "end": 10836,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-629-main-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-629-main-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.ResidenceByCanon629": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:630:p1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 630 ?1 protects due freedom regarding penance and direction of conscience, subject to institute discipline; the mapped predicate does not state that qualification.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-630-p1-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve freedom subject to institute discipline.",
+    "specific_reason": "Preserve freedom subject to institute discipline.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 181622:182451 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 10836:11805 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve freedom subject to institute discipline.",
+    "canon": 630,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 181622,
+      "end": 182451,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 10836,
+      "end": 11805,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-630-p1-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-630-p1-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:630:p2@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 630 ?2 requires superiors, according to proper law, to ensure suitable confessors are available for frequent confession; the predicate omits the proper-law qualifier and frequency.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-630-p2-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve proper-law and frequent-confession qualifiers.",
+    "specific_reason": "Preserve proper-law and frequent-confession qualifiers.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 181622:182451 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 10836:11805 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve proper-law and frequent-confession qualifiers.",
+    "canon": 630,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 181622,
+      "end": 182451,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 10836,
+      "end": 11805,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-630-p2-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-630-p2-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:630:p3@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 630 ?3 specifies nun monasteries, formation houses, and larger lay communities; ordinary confessors are approved by the local ordinary after community consultation, and members need not approach them. The predicate omits settings and consultation.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-630-p3-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve the specified settings, approval after consultation, and no-obligation rule.",
+    "specific_reason": "Preserve the specified settings, approval after consultation, and no-obligation rule.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 181622:182451 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 10836:11805 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve the specified settings, approval after consultation, and no-obligation rule.",
+    "canon": 630,
+    "clause": "p3",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 181622,
+      "end": 182451,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 10836,
+      "end": 11805,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-630-p3-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-630-p3-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.ConscienceRightsByCanon630": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:631:p1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 631 ?1 specifies representation, unity, authority under constitutions, patrimony protection and renewal, moderator election, major business, and binding norms. The predicate omits several listed functions.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-631-p1-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Represent the chapter?s listed functions and constitution-governed authority.",
+    "specific_reason": "Represent the chapter?s listed functions and constitution-governed authority.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 182471:183321 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 11822:12779 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.GeneralChapterByCanon631.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Represent the chapter?s listed functions and constitution-governed authority.",
+    "canon": 631,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.GeneralChapterByCanon631"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 182471,
+      "end": 183321,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 11822,
+      "end": 12779,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-631-p1-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-631-p1-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.GeneralChapterByCanon631": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:631:p2@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 631 ?2 requires constitutions to define chapter composition and power, and proper law to set chapter order, especially elections and handling of business. The predicate covers only generic chapter scope.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-631-p2-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve composition, power, procedure, elections, and business handling.",
+    "specific_reason": "Preserve composition, power, procedure, elections, and business handling.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 182471:183321 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 11822:12779 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.ChapterConstitutionByCanon631p2p3.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve composition, power, procedure, elections, and business handling.",
+    "canon": 631,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.ChapterConstitutionByCanon631p2p3"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 182471,
+      "end": 183321,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 11822,
+      "end": 12779,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-631-p2-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-631-p2-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.ChapterConstitutionByCanon631p2p3": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:632:main@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 632 requires proper law to determine nature, authority, composition, procedure, and time of celebration of other chapters and similar assemblies. The declaration only says proper law defines other chapters and assemblies.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-632-main-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Name all five dimensions required by the source.",
+    "specific_reason": "Name all five dimensions required by the source.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 183321:183530 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 12779:13019 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.OtherAssembliesByCanon632.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Name all five dimensions required by the source.",
+    "canon": 632,
+    "clause": "main",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.OtherAssembliesByCanon632"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 183321,
+      "end": 183530,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 12779,
+      "end": 13019,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-632-main-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-632-main-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.OtherAssembliesByCanon632": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:634:p1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 634 ?1 grants institutes, provinces, and houses capacity to acquire, possess, administer, and alienate temporal goods unless constitutions exclude or restrict it. The predicate states juridic personality only.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-634-p1-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Represent the listed capacities and constitutions exception.",
+    "specific_reason": "Represent the listed capacities and constitutions exception.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 184008:184327 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 13553:13898 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.InstituteJuridicPersonByCanon634p1.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Represent the listed capacities and constitutions exception.",
+    "canon": 634,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.InstituteJuridicPersonByCanon634p1"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 184008,
+      "end": 184327,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 13553,
+      "end": 13898,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-634-p1-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-634-p1-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.InstituteJuridicPersonByCanon634p1": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:635:p1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 635 ?1 classifies institute goods as ecclesiastical and applies Book V unless other provision is expressly made. The predicate only generically references temporal-goods law.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-635-p1-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve the classification, Book V default, and express-provision exception.",
+    "specific_reason": "Preserve the classification, Book V default, and express-provision exception.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 184327:184656 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 13898:14294 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.InstituteGoodsByCanon635.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve the classification, Book V default, and express-provision exception.",
+    "canon": 635,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.InstituteGoodsByCanon635"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 184327,
+      "end": 184656,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 13898,
+      "end": 14294,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-635-p1-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-635-p1-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.InstituteGoodsByCanon635": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:635:p2@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 635 ?2 requires suitable norms on use and administration of goods by which proper poverty is fostered, protected, and expressed. The predicate does not encode these poverty requirements.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-635-p2-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Represent institute norms and the three poverty functions.",
+    "specific_reason": "Represent institute norms and the three poverty functions.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 184327:184656 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 13898:14294 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.InstituteGoodsByCanon635.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Represent institute norms and the three poverty functions.",
+    "canon": 635,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.InstituteGoodsByCanon635"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 184327,
+      "end": 184656,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 13898,
+      "end": 14294,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-635-p2-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-635-p2-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.InstituteGoodsByCanon635": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:636:p1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 636 ?1 requires institute and province finance officers distinct from the major superior and, insofar as possible, a local-community officer distinct from the local superior. The predicate omits the local-community qualifier.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-636-p1-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve local-community distinction and its possibility qualifier.",
+    "specific_reason": "Preserve local-community distinction and its possibility qualifier.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 184656:185179 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 14294:14906 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.InstituteEconomistByCanon636.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve local-community distinction and its possibility qualifier.",
+    "canon": 636,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.InstituteEconomistByCanon636"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 184656,
+      "end": 185179,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 14294,
+      "end": 14906,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-636-p1-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-636-p1-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.InstituteEconomistByCanon636": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:636:p2@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 636 ?2 requires administrators to account to competent authority at the time and in the manner set by proper law. The predicate omits timing and manner.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-636-p2-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve proper-law time and manner.",
+    "specific_reason": "Preserve proper-law time and manner.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 184656:185179 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 14294:14906 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.InstituteEconomistByCanon636.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve proper-law time and manner.",
+    "canon": 636,
+    "clause": "p2",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.InstituteEconomistByCanon636"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 184656,
+      "end": 185179,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 14294,
+      "end": 14906,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-636-p2-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-636-p2-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.InstituteEconomistByCanon636": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:638:p1@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 638 ?1 assigns proper law to determine acts exceeding the limit and manner of ordinary administration and what is necessary for validity of extraordinary acts. The predicate omits manner and extraordinary-validity conditions.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-638-p1-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Preserve ordinary limits and manner and extraordinary-validity requirements.",
+    "specific_reason": "Preserve ordinary limits and manner and extraordinary-validity requirements.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 185411:186441 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 15172:16260 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.InstituteAdministrationByCanon638.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Preserve ordinary limits and manner and extraordinary-validity requirements.",
+    "canon": 638,
+    "clause": "p1",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.InstituteAdministrationByCanon638"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 185411,
+      "end": 186441,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 15172,
+      "end": 16260,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-638-p1-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-638-p1-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.InstituteAdministrationByCanon638": []
+    }
+  },
+  {
+    "worker": 4,
+    "stable_id": "CIC:638:p3@archive-be259afe3e25",
+    "initial_severity": "UNRESOLVED",
+    "final_severity": "UNRESOLVED",
+    "corrected": false,
+    "semantic_comparison": "Canon 638 ?3 requires written competent-superior permission with council consent for alienation or patrimonial worsening. Extra Holy See permission applies to regional-threshold affairs, goods donated by vow, and things precious for art or history. The predicate omits vowed and art/history classes.",
+    "boundary_case": "Pinned archive source-to-model comparison at this clause only; translation language remains unverified, and no law-in-force claim is made.",
+    "regression": "CIC-638-p3-regression.lean compiled exit 0; #print axioms reports no dependencies.",
+    "unresolved": "Add vowed-goods and art/history classes to reserved-permission rule.",
+    "specific_reason": "Add vowed-goods and art/history classes to reserved-permission rule.",
+    "supporting_evidence": [
+      "Pinned Latin page hash be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0 and exact normalized span 185411:186441 verified.",
+      "Pinned English page hash 60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1 and exact normalized span 15172:16260 verified; language remains unverified.",
+      "Mapped declaration inspected: CanonLaw.Stage4.ConsecratedLife.AlienationByCanon638p3.",
+      "Individual fixture compiled exit 0; mapped declaration has no axiom dependencies.",
+      "Production declaration is Worker 1-owned; no production edit made."
+    ],
+    "attempted_repairs": [
+      "Checked exact pinned source spans and mapped declaration.",
+      "Compiled individual fixture and inspected #print axioms.",
+      "No production edit made; unresolved source/model omissions remain assigned for external review."
+    ],
+    "recommended_resolution": "Add vowed-goods and art/history classes to reserved-permission rule.",
+    "canon": 638,
+    "clause": "p3",
+    "version_track": "pinned_archive_page_witness",
+    "module": "CanonLaw/Stage4/ConsecratedLife.lean",
+    "mapped_declarations": [
+      "CanonLaw.Stage4.ConsecratedLife.AlienationByCanon638p3"
+    ],
+    "latin_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "source_lock_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "coordinate": "normalized_page_text",
+      "start": 185411,
+      "end": 186441,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "english_evidence": {
+      "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann607-709_en.html",
+      "source_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "source_lock_sha256": "60839e8584666f8e22371736cb358412f68c979ebe7faabf0a6e18372aa6a3a1",
+      "coordinate": "normalized_page_text",
+      "start": 15172,
+      "end": 16260,
+      "status": "raw page SHA and exact recorded source span verified"
+    },
+    "translation_status": "language_unverified",
+    "law_in_force_certified": false,
+    "assessed_at": "2026-12-31T20:00:00+00:00",
+    "verification_status": "passed",
+    "regression_file": "review/audit/comprehensive-semantic/worker-4/CIC-638-p3-regression.lean",
+    "verification_command": "lake env lean -j 1 review/audit/comprehensive-semantic/worker-4/CIC-638-p3-regression.lean (exit 0)",
+    "verified_axiom_dependencies": [],
+    "source_link_verification_status": "raw page hashes and exact normalized source spans passed",
+    "batch_proof_verification": "individual mapped declaration inspected with #print axioms; no dependencies",
+    "verified_mapping_axiom_dependencies": {
+      "CanonLaw.Stage4.ConsecratedLife.AlienationByCanon638p3": []
     }
   },
   {

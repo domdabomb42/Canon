@@ -1,0 +1,47 @@
+{
+  "reviewer": "coordinator",
+  "scope": "Retrospective independent Category 1 review of three previously integrated Book I provisions; remaining findings in this 50-receipt batch stay pending",
+  "worker": 1,
+  "primary_batch": 1,
+  "primary_credit_delta": 0,
+  "source_evidence": [
+    "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberI_la.html",
+    "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann7-22_en.html",
+    "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann23-28_en.html"
+  ],
+  "reviewed_uncertainties": [
+    {
+      "stable_id": "CIC:14:main@reconciled",
+      "issue_id": "interpretation-CIC:14:main@reconciled",
+      "decision": "accept_genuine_conditional_uncertainty",
+      "exact_uncertainty": "Whether non urgent in doubt of law suspends only obligation or also the invalidating/disqualifying effect of that doubtful law.",
+      "competing_readings": ["Nonobligation only; separate validity analysis remains required.", "The invalidating or disqualifying effect of the same doubtful law is suspended."],
+      "resolution_attempts": "Compared AAS/Vatican Latin and official English, canon 10's express-invalidity rule, canon 15's ignorance distinction and the cited Eastern parallel and commentary. The text expressly includes invalidating and disqualifying laws but does not supply an act-validity judgment for a concrete case.",
+      "model_boundary": "DoubtCase.invalidityReading is supplied externally; InvalidatingEffectSuspendedByCanon14 requires the same law, classified effect and explicit wider choice. No default validity certificate follows from law doubt.",
+      "reason_remaining": "Choosing whether the broader legal effect applies requires qualified canonical interpretation, not a missing Lean proof."
+    },
+    {
+      "stable_id": "CIC:20:main@reconciled",
+      "issue_id": "interpretation-CIC:20:main@reconciled",
+      "decision": "accept_genuine_conditional_uncertainty",
+      "exact_uncertainty": "Whether the second sentence's minime derogat protection of particular or special law covers complete abrogation as well as partial derogation.",
+      "competing_readings": ["Protection applies to either kind of displacement absent express provision.", "The narrow derogation term protects against partial change; a complete-abrogation route remains possible if the first sentence's separate ground is met."],
+      "resolution_attempts": "Compared the corrected AAS Latin illi, retained erroneous archive ili, official and professional English, canon 21's harmony presumption and canon 28's express protection. Both translations retain the distinction; no controlling authentic determination of this exact extent was identified.",
+      "model_boundary": "LawSuccessionCase.protectionReading and affectedExtent are explicit inputs. The same later/earlier law, express provision, operative time and particular or special classification are required; no law-in-force status is inferred.",
+      "reason_remaining": "The alternative changes statutory displacement and requires qualified canonical construction before a concrete applicability claim."
+    },
+    {
+      "stable_id": "CIC:27:main@reconciled",
+      "issue_id": "interpretation-CIC:27:main@reconciled",
+      "decision": "accept_genuine_conditional_uncertainty",
+      "exact_uncertainty": "Whether consuetudo as optima legum interpres requires a legally binding custom and mandatory preference or can include legitimate interpretive practice with substantial evidentiary weight.",
+      "competing_readings": ["A qualified legally binding custom receives priority when relevant.", "A legitimate related practice may be relevant even without independent force of law; best interpreter expresses evidentiary weight rather than automatic priority."],
+      "resolution_attempts": "Compared AAS/Vatican text, canon 17's interpretive method and canons 23–26's custom formation requirements with the recorded customary-interpretation literature. The enacted sentence does not state the precise eligibility or consequence threshold.",
+      "model_boundary": "CustomInterpretationCase requires the same law and proposed reading, explicit scope and interpretive-role selection. The practice branch requires legitimate observation and separate interpretive qualification; no unreviewed practice gets legal force.",
+      "reason_remaining": "The legal status and weight of a concrete practice require qualified canonical and factual review."
+    }
+  ],
+  "technical_review_status": "The other 35 Category 2 and 3 issues in this primary batch are not accepted by this record; retrospective preflight inventory remains a mechanical evidence check.",
+  "limits": "The three decisions preserve conditional alternatives only. They do not certify a particular legal outcome, law in force, or the 50-item retrospective pass as complete."
+}
