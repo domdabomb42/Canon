@@ -1,0 +1,57 @@
+{
+  "worker": 3,
+  "batch": 9,
+  "primary_credit_delta": 0,
+  "central_source_commit": "8dcc129668c2f6a8eaf9a243d4df6364fbb798f6",
+  "central_immutable_artifacts_git_blob_sha256": {
+    "review/audit/comprehensive-semantic/integration/worker-3-batch-009-central-source-registration.json": "9ae2be40ae8a4fea6472ee4d874b1d59498d28f6974955444a753ddb878d213c",
+    "data/historical_translation_witnesses.json": "ce7920192c135d39a1ebe6e98e0e900d440f16cbed95e2c5e6300bcbd2686aa0",
+    "review/stage4/book6-coverage.json": "f6dfadda01eb36024864baa4e5cdf64f9ed96a1c4856a5215df1fa569320577d",
+    "review/stage5/progress.json": "3fd38a16a2aa4f1895e10d317bc4d8da156d5b3c5e0964f3e099890348d2b77a"
+  },
+  "central_focused_tests_passed": 90,
+  "checked_case_count": 2,
+  "frozen_primary_count": 3770,
+  "entries": [
+    {
+      "stable_id": "CIC:1383:main@1983-aas-85cd71a9fcf1",
+      "english_clause_sha256": "8554ad91668b8791f2584aaa70e43277ab845b6c03cf352fd26d3905c4d952c8",
+      "latin_original_clause_sha256": "194799eab8ebcbe652ffed384eb199649346cd559691418fb08182d4310c9f92",
+      "english_raw_clip_sha256": "a6556ffdee3434292ef11175a08af687bb52f123eb3c91b4df871af8f0a9d1c5",
+      "worker_proposal_git_blob_sha256": "d3c71f3e0fb05eb7e13aefd342033e826ebe2cb02373a77b849902d93f5b5048",
+      "shifted_clip_rejected": true,
+      "stage4_and_stage5_exact_source": true,
+      "translation_difference": {
+        "status": "documented_source_scope_difference",
+        "latin_clause_sha256": "194799eab8ebcbe652ffed384eb199649346cd559691418fb08182d4310c9f92",
+        "latin_phrases": [
+          "prohibetur per annum ordinem conferre",
+          "a recepto ordine suspensus"
+        ],
+        "english_phrases": [
+          "prohibited for a year from conferring the order",
+          "suspended from the order received"
+        ],
+        "qualification": "The first expression denotes the bishop’s one-year bar on conferring orders, which the Holy See public historical report confirms. The explicit received-order limitation belongs to the separate recipient suspension. The literal historical English remains unchanged."
+      },
+      "retained_source_qualification": "The first expression denotes the bishop’s one-year bar on conferring orders, which the Holy See public historical report confirms. The explicit received-order limitation belongs to the separate recipient suspension. The literal historical English remains unchanged."
+    },
+    {
+      "stable_id": "CIC:1384:main@1983-aas-85cd71a9fcf1",
+      "english_clause_sha256": "03692769bb76d9b98a409e8b301d094bf363ede7e0318f8ae041c19d8c4b1af9",
+      "latin_original_clause_sha256": "dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb",
+      "english_raw_clip_sha256": "887730d62503dedf305552fb1159e19667d1443d86e0b235c4e9e38882a8041b",
+      "worker_proposal_git_blob_sha256": "fc1bbcd8f03f79bc48244a9e551ffcfa14455a3e88ae1733c1b99c8ad52ee59b",
+      "shifted_clip_rejected": true,
+      "stage4_and_stage5_exact_source": true,
+      "translation_difference": {
+        "status": "documented_source_scope_difference",
+        "latin_clause_sha256": "dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb",
+        "latin_phrase": "praeter casus",
+        "english_phrase": "In addition to the cases",
+        "qualification": "Keep both exact source witnesses and do not infer that covered earlier cases acquire an additional c1384 penalty."
+      },
+      "retained_source_qualification": "Latin synopsis and original AAS match in words after printed line-wrap recovery; synopsis extraction inserts a space after 1378- before 1383. This mechanical reference-spacing difference is preserved."
+    }
+  ]
+}
