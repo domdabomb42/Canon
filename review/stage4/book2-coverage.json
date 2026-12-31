@@ -15,8 +15,8 @@
     "complete_clause_witnesses": 1127,
     "partial_clause_witnesses": 0,
     "coverage_rate": 1.0,
-    "stage4_module_theorem_declarations": 1185,
-    "distinct_mapped_theorems": 1154
+    "stage4_module_theorem_declarations": 1186,
+    "distinct_mapped_theorems": 1155
   },
   "source_certification": {
     "pinned_archive_hashes_verified": true,
@@ -1330,7 +1330,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "ReputationAndPrivacy",
         "ReputationAndPrivacyProtectionByCanon220",
+        "GoodReputationProtectionByCanon220",
+        "PrivacyRightByCanon220",
+        "IllegitimateReputationalHarmProhibitedByCanon220",
+        "ActualActionByCanon220",
+        "ActualReputationalViolationByCanon220",
+        "ActualPrivacyViolationByCanon220",
         "illegitimate_reputational_harm_is_excluded"
       ],
       "proved_theorem_declarations": [
@@ -1379,11 +1386,17 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "CanonicalRightVindicationCase",
         "VindicationByCanon221p1",
-        "faithful_rights_are_vindicated_in_competent_forum"
+        "CompetentForumByCanon221p1",
+        "LawfulVindicationPermittedByCanon221p1",
+        "LawfulDefensePermittedByCanon221p1",
+        "ActualLawfulVindicationByCanon221p1",
+        "ActualLawfulDefenseByCanon221p1",
+        "canon221p1_faithful_has_right_to_lawful_vindication_and_defense"
       ],
       "proved_theorem_declarations": [
-        "faithful_rights_are_vindicated_in_competent_forum"
+        "canon221p1_faithful_has_right_to_lawful_vindication_and_defense"
       ],
       "blocker": null
     },
@@ -1428,11 +1441,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "CanonicalJudgmentCase",
         "JudgmentByCanon221p2",
-        "summoned_faithful_is_judged_by_law_applied_with_equity"
+        "ActualJudgmentByCanon221p2",
+        "JudgmentRightObservedByCanon221p2",
+        "actual_judgment_observes_right_when_law_and_equity_applied"
       ],
       "proved_theorem_declarations": [
-        "summoned_faithful_is_judged_by_law_applied_with_equity"
+        "actual_judgment_observes_right_when_law_and_equity_applied"
       ],
       "blocker": null
     },
@@ -1477,11 +1493,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "CanonicalPenaltyProtectionCase",
         "PenaltyByCanon221p3",
-        "canonical_penalty_requires_legal_norm"
+        "NonconformingCanonicalPenaltyProhibitedByCanon221p3",
+        "ActualCanonicalPenaltyTreatmentByCanon221p3",
+        "ActualPenaltyRightViolationByCanon221p3",
+        "PenaltyConstraintObservedByCanon221p3",
+        "canon221p3_prohibits_canonical_penalty_outside_legal_norm"
       ],
       "proved_theorem_declarations": [
-        "canonical_penalty_requires_legal_norm"
+        "canon221p3_prohibits_canonical_penalty_outside_legal_norm"
       ],
       "blocker": null
     },
@@ -1526,13 +1547,55 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "ChurchSupportPurpose",
+        "ChurchSupportCase",
         "ChurchSupportByCanon222p1",
-        "church_support_duty_names_worship_apostolate_and_ministers"
+        "ChurchNeedByCanon222p1",
+        "ChurchNeedWithinSupportDutyByCanon222p1",
+        "ActualChurchNeedAssistanceByCanon222p1",
+        "canon222p1_identified_purpose_within_support_duty"
       ],
       "proved_theorem_declarations": [
-        "church_support_duty_names_worship_apostolate_and_ministers"
+        "canon222p1_identified_purpose_within_support_duty"
       ],
-      "blocker": null
+      "blocker": null,
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-222-P1",
+        "canon": 222,
+        "provision": "p1",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 65,
+          "page_text_sha256": "672d0f3376d0f2cf9af9eec090254e54d7089da772576a8b3d062c29c32a538e",
+          "start": 1723,
+          "end": 1937,
+          "clause_text_sha256": "7eb8431b4c7295a41a3c99082d6f2f35e75b29aa16c1594b172b8d0a203905ff",
+          "text": "Christifideles obligatione tenentur necessitatibus subveniendi Ecclesiae, ut eidem praesto sint quae ad cultum divinum, ad opera apostolica et caritatis atque ad honestam ministrorum sustentationem necessaria sunt."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 679,
+          "end": 696,
+          "clause_text_sha256": "9390c2665c09fcd6e346ef556afe5e5ccbf37717b25b7c097668291e875061a4",
+          "text": "opera apostolatus"
+        },
+        "original_reading": "opera apostolica",
+        "corrected_reading": "opera apostolatus",
+        "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Visual original and appendix row c222 confirmed. Vatican HTML already corrected. Raw appendix column association confirmed visually; sorted normalized appendix row [605,631) explicitly associates c222 with opera apostolatus. Physical print, effect date applicability and interpretation pending.",
+        "central_source_review": {
+          "reviewer": "coordinator",
+          "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+          "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+          "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+        }
+      }
     },
     {
       "stable_id": "CIC:222:p2@archive-be259afe3e25",
@@ -1575,11 +1638,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "SocialJusticeAndPoorAssistanceCase",
         "SocialJusticeByCanon222p2",
-        "poor_assistance_is_conditioned_on_own_income"
+        "PoorAssistanceDutyByCanon222p2",
+        "ActualSocialJusticePromotionByCanon222p2",
+        "OwnIncomeAssistanceMeansByCanon222p2",
+        "ActualPoorAssistanceFromOwnIncomeByCanon222p2",
+        "canon222p2_faithful_owes_social_justice_and_poor_assistance"
       ],
       "proved_theorem_declarations": [
-        "poor_assistance_is_conditioned_on_own_income"
+        "canon222p2_faithful_owes_social_justice_and_poor_assistance"
       ],
       "blocker": null
     },
@@ -1624,11 +1692,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "RightsExerciseMode",
+        "ResponsibleRightsExerciseCase",
+        "RightsExerciseModeSupportedByCanon223p1",
         "ResponsibleRightsExerciseByCanon223p1",
-        "private_rights_exercise_retains_common_good_constraints"
+        "ActualRightsExerciseByCanon223p1",
+        "ResponsibleRightsExerciseObservedByCanon223p1",
+        "canon223p1_observance_accounts_for_all_three_considerations"
       ],
       "proved_theorem_declarations": [
-        "private_rights_exercise_retains_common_good_constraints"
+        "canon223p1_observance_accounts_for_all_three_considerations"
       ],
       "blocker": null
     },
@@ -1673,7 +1746,10 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "EcclesiasticalRightsRegulationCase",
         "EcclesiasticalRegulationByCanon223p2",
+        "ActualEcclesiasticalRegulationByCanon223p2",
+        "AuthorizedRegulationPerformedByCanon223p2",
         "authority_regulation_is_conditioned_by_competence_and_common_good"
       ],
       "proved_theorem_declarations": [
@@ -1722,7 +1798,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LayTitleScope",
         "LayTitleScopeByCanon224",
+        "CommonFaithfulEntitlementSourceByCanon224",
+        "OtherCanonEntitlementSourceByCanon224",
+        "LayTitleEntitlementSourceByCanon224",
+        "CumulativeLayEntitlementByCanon224",
         "lay_title_adds_to_common_faithful_rights"
       ],
       "proved_theorem_declarations": [
@@ -1771,11 +1852,19 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LayApostolateCase",
         "LayApostolateByCanon225p1",
-        "lay_apostolate_is_rooted_in_baptism_and_confirmation"
+        "LayApostolateRightByCanon225p1",
+        "LayApostolateDutyByCanon225p1",
+        "RecognizedConfirmationForLayApostolateByCanon225p1",
+        "LayApostolateSacramentalBasisByCanon225p1",
+        "LayApostolateModeSupportedByCanon225p1",
+        "ActualLayApostolicWorkByCanon225p1",
+        "MorePressingLayApostolateDutyByCanon225p1",
+        "lay_apostolate_general_right_and_duty_by_canon225p1"
       ],
       "proved_theorem_declarations": [
-        "lay_apostolate_is_rooted_in_baptism_and_confirmation"
+        "lay_apostolate_general_right_and_duty_by_canon225p1"
       ],
       "blocker": null
     },
@@ -1820,7 +1909,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LayTemporalActivityKind",
+        "LayTemporalApostolateCase",
         "LayTemporalApostolateByCanon225p2",
+        "TemporalActivityWithinOwnConditionByCanon225p2",
+        "ScopedLayTemporalApostolateDutyByCanon225p2",
+        "ActualLayTemporalActivityByCanon225p2",
+        "ActualLayTemporalApostolateByCanon225p2",
         "canon225p2_lay_temporal_apostolate_imbues_and_witnesses_in_secular_work"
       ],
       "proved_theorem_declarations": [
@@ -1869,11 +1964,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "MaritalVocationSubjectReading",
+        "MaritalVocationCase",
+        "MaritalVocationSubjectByCanon226p1",
         "FamilyVocationByCanon226p1",
-        "marital_vocation_builds_up_people_of_god"
+        "ActualMaritalVocationWorkByCanon226p1",
+        "marital_vocation_duty_for_subject_living_in_marital_state"
       ],
       "proved_theorem_declarations": [
-        "marital_vocation_builds_up_people_of_god"
+        "marital_vocation_duty_for_subject_living_in_marital_state"
       ],
       "blocker": null
     },
@@ -1918,7 +2017,19 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "ParentalEducationSubjectReading",
+        "ParentalEducationCase",
+        "ParentRelationshipAtByCanon226p2",
+        "ChristianParentContextAtByCanon226p2",
+        "ParentalSubjectAtByCanon226p2",
+        "ParentalEducationAtByCanon226p2",
         "ParentalEducationByCanon226p2",
+        "ParentalEducationRightByCanon226p2",
+        "GravestParentalEducationDutyByCanon226p2",
+        "PrimaryChristianEducationDutyAtByCanon226p2",
+        "PrimaryChristianEducationDutyByCanon226p2",
+        "ActualParentalEducationByCanon226p2",
+        "ActualChristianEducationCareByCanon226p2",
         "parents_hold_both_education_right_and_duty"
       ],
       "proved_theorem_declarations": [
@@ -1967,7 +2078,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "CivilFreedomCase",
         "CivilFreedomByCanon227",
+        "ActualCivilFreedomRecognitionByCanon227",
+        "CivilFreedomUseDutyByCanon227",
+        "ActualCivilFreedomUseByCanon227",
+        "CivilFreedomCareObservedByCanon227",
+        "OpinionAttributionProhibitionByCanon227",
+        "ActualOpinionAttributionViolationByCanon227",
         "lay_opinion_must_not_be_falsely_attributed_to_church"
       ],
       "proved_theorem_declarations": [
@@ -2016,7 +2134,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LayEcclesiasticalServiceKind",
+        "LayOfficeAdmissionCase",
         "LayOfficeAdmissionByCanon228p1",
+        "ActualAdmissionBySacredPastorByCanon228p1",
+        "QualifiedAdmissionPerformedByCanon228p1",
         "lay_office_requires_suitability_and_legal_openness"
       ],
       "proved_theorem_declarations": [
@@ -2065,7 +2187,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LayAdvisoryRole",
+        "LayAdvisorySetting",
+        "LayAdvisoryCase",
         "LayAdvisorQualificationByCanon228p2",
+        "LayAdvisorySettingSupportedByCanon228p2",
+        "QualifiedLayPastoralAssistanceByCanon228p2",
+        "ActualLayPastoralAssistanceByCanon228p2",
+        "QualifiedLayPastoralAssistancePerformedByCanon228p2",
         "qualified_laypersons_can_assist_as_experts_or_advisors"
       ],
       "proved_theorem_declarations": [
@@ -2114,7 +2243,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LayDoctrineFormationAim",
+        "LayDoctrineFormationCase",
         "DoctrineFormationByCanon229p1",
+        "DoctrineFormationRightByCanon229p1",
+        "DoctrineFormationDutyByCanon229p1",
+        "AdaptedDoctrineKnowledgeByCanon229p1",
+        "DoctrineFormationPurposesByCanon229p1",
+        "ActualDoctrineKnowledgeAcquisitionByCanon229p1",
         "lay_doctrine_formation_serves_life_and_apostolate"
       ],
       "proved_theorem_declarations": [
@@ -2163,7 +2299,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "SacredStudiesInstitutionKind",
+        "SacredStudiesCase",
         "SacredStudiesByCanon229p2",
+        "SacredStudiesInstitutionalScopeByCanon229p2",
+        "SacredLectureAttendanceRightByCanon229p2",
+        "SacredDegreePursuitRightByCanon229p2",
+        "ActualSacredLectureAttendanceByCanon229p2",
+        "ActualSacredDegreeConferralByCanon229p2",
+        "QualifiedSacredDegreeConferralByCanon229p2",
         "layperson_may_acquire_fuller_sacred_studies"
       ],
       "proved_theorem_declarations": [
@@ -2225,7 +2369,10 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "SacredTeachingMandateCase",
         "TeachingMandateByCanon229p3",
+        "ActualTeachingMandateReceiptByCanon229p3",
+        "QualifiedTeachingMandateReceiptByCanon229p3",
         "sacred_teaching_mandate_requires_suitability"
       ],
       "proved_theorem_declarations": [
@@ -2253,22 +2400,97 @@
           "end": 10148
         }
       },
-      "translation_witness": null,
+      "translation_witness": {
+        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "source_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+        "source_lock_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+        "coordinate": "normalized_page_text_slices",
+        "slices": [
+          {
+            "start": 9131,
+            "end": 9346,
+            "slice_sha256": "93f85394a4bedb3201a2fb788251501aa48475a3c2b91139b59cbff1a9bb546d"
+          },
+          {
+            "start": 9529,
+            "end": 9657,
+            "slice_sha256": "1551a8e3d87be0b8411133fc646ab53e3558b8b98b1296a96df949533a0837e8"
+          }
+        ],
+        "join_rule": "single_ASCII_space_between_page_slices",
+        "clause_text_sha256": "60fcd39737f5c725cc13690029be52e77886bc3c4d36bc8e1d886dd94179125f",
+        "containing_canon_span": {
+          "start": 9116,
+          "end": 10222,
+          "coordinate": "normalized_page_text"
+        },
+        "editorial_interruption": {
+          "start": 9346,
+          "end": 9529,
+          "slice_sha256": "47106c52bf3e9bcbc8d187d577a7f86f1432110bdb2e2c4ce8a805705c306341",
+          "text": " [Cf. Letter of the Holy Father to the Prefect of the Congregation for the Doctrine of the Faith regarding access of women to the ministries of Lector and Acolyte (10 January 2021) ] "
+        },
+        "language_status": "verified_updated_archive_witness_not_original"
+      },
       "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "english_language_status": "versioned_translation_available",
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "StableLayMinistryKind",
+        "StableMinistrySexClassification",
+        "StableMinistryFinancialBasis",
+        "StableMinistryFinancialKind",
+        "StableLayMinistryCase",
         "StableLectorAcolyteByCanon230p1",
-        "stable_ministry_requires_conference_age_qualifications_and_liturgy"
+        "ActualStableMinistryConferralByCanon230p1",
+        "QualifiedStableMinistryConferralBySpiritusDomini2021",
+        "FinancialEntitlementExcludedBySpiritusDomini2021",
+        "archive_2021_stable_ministry_matches_spiritus_domini"
       ],
       "proved_theorem_declarations": [
-        "stable_ministry_requires_conference_age_qualifications_and_liturgy"
+        "archive_2021_stable_ministry_matches_spiritus_domini"
       ],
-      "blocker": null
+      "blocker": null,
+      "historical_source_inventory_candidate": {
+        "proposed_stable_id": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_coordinates": [
+          {
+            "coordinate": "raw_PyMuPDF_page_text",
+            "page_zero_based": 67,
+            "page_text_sha256": "56f690f6fd8da22f7f476bd1a1cc319ecf449bc6eab65b5c3a5d1ab5bc8a9005",
+            "start": 1023,
+            "end": 1327,
+            "clause_text_sha256": "983fe07003c27913c2f972a4a9deacca18f14abdd5e5ba07a60d12dc6906678b",
+            "text": "Viri laici, qui aetate dotibusque pollent Episcopo-\nrum conferentiae decreto statutis, per ritum liturgicum praescriptum \nad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen \nministeriorum collatio eisdem ius non confert ad sustentationem remu-\nnerationemve ab Ecclesia praestandam."
+          },
+          {
+            "coordinate": "normalized_pdf_page_text",
+            "page_zero_based": 67,
+            "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+            "start": 974,
+            "end": 1272,
+            "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+            "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+          },
+          {
+            "coordinate": "normalized_pymupdf_sorted_page_text",
+            "page_zero_based": 67,
+            "page_text_sha256": "66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a",
+            "start": 970,
+            "end": 1268,
+            "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+            "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+          }
+        ],
+        "status": "requires_separate_assignment_and_1983_direct_model_review",
+        "law_in_force_certified": false
+      }
     },
     {
       "stable_id": "CIC:230:p2@archive-be259afe3e25",
@@ -2311,13 +2533,136 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "TemporaryLiturgicalRole",
+        "TemporaryLiturgicalCase",
+        "ActualTemporaryDesignationByCanon230p2",
+        "TemporaryLectorPermissionByCanon230p2",
+        "AltarServicePermissionByAuthenticInterpretation230p2",
+        "OtherLiturgicalFunctionPermissionByCanon230p2",
         "TemporaryLiturgicalFunctionByCanon230p2",
+        "ActualTemporaryLiturgicalFunctionByCanon230p2",
+        "AltarServiceEntitlementBasis",
+        "AltarServiceEntitlementExcludedByAuthenticInterpretation230p2",
+        "MaleServerGroupSupportDutyByCircular230p2",
+        "FemaleAltarPermissionExplanationDutyByCircular230p2",
         "canon230p2_temporary_lector_designation_and_other_lawful_functions"
       ],
       "proved_theorem_declarations": [
         "canon230p2_temporary_lector_designation_and_other_lawful_functions"
       ],
-      "blocker": null
+      "blocker": null,
+      "supplementary_authentic_interpretations": [
+        {
+          "effect_id": "authentic_interpretation_230p2_1992",
+          "declarations": [
+            "AltarServicePermissionByAuthenticInterpretation230p2",
+            "AltarServiceEntitlementExcludedByAuthenticInterpretation230p2",
+            "MaleServerGroupSupportDutyByCircular230p2",
+            "FemaleAltarPermissionExplanationDutyByCircular230p2",
+            "canon230p2_temporary_lector_designation_and_other_lawful_functions"
+          ],
+          "source_verified": true,
+          "applicability": "qualified_review_pending",
+          "law_in_force_certified": false,
+          "subsequent_application_witness": {
+            "id": "c230p2_notitiae_2451_00_l_2001",
+            "kind": "published_congregation_application_letter",
+            "signed_date": "2001-07-27",
+            "citation": "Notitiae 37 (2001), nn. 421–422, pp. 397–399",
+            "law_in_force_certified": false,
+            "textual_replacement": false,
+            "source_witnesses": [
+              {
+                "source_url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-37-%282001%29/Notitiae-421-422-2001.pdf",
+                "cache_path": "data/raw/instruments/notitiae_37_2001_421_422.pdf",
+                "source_sha256": "085afb782f4d515708ba9f0cdae24a958f7172f88aacd80cee8b8c592ec42e7e",
+                "coordinates": {
+                  "coordinate": "normalized_pdf_page_text",
+                  "page_index": 94,
+                  "printed_page": 397,
+                  "page_text_sha256": "bd6c4e6389f558332d7c2cadaee7c92b78f7041a4d8a42003ddde96b8c2bc16d",
+                  "slices": [
+                    {
+                      "label": "protocol",
+                      "start": 785,
+                      "end": 794,
+                      "slice_sha256": "b6fb319c340f25195ea1fd83f2aa11adba12133330c5c7703d1120de5e6ba258"
+                    },
+                    {
+                      "label": "letter_date",
+                      "start": 795,
+                      "end": 808,
+                      "slice_sha256": "263c03795a46c94171412716ca9c135967661039740e8784ca08446e0a2fec40"
+                    },
+                    {
+                      "label": "application_distinction",
+                      "start": 1571,
+                      "end": 1601,
+                      "slice_sha256": "f5b982508ea95956757151e050d7a1622e64ec8d2752e30fca843c5585d189d7"
+                    }
+                  ]
+                },
+                "visual_page_sha256": "ea0dea08be22ebd1c78867d72e5aca69ce31330b41e58a708c6e2de0db02f9ab"
+              },
+              {
+                "source_url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-37-%282001%29/Notitiae-421-422-2001.pdf",
+                "cache_path": "data/raw/instruments/notitiae_37_2001_421_422.pdf",
+                "source_sha256": "085afb782f4d515708ba9f0cdae24a958f7172f88aacd80cee8b8c592ec42e7e",
+                "coordinates": {
+                  "coordinate": "normalized_pdf_page_text",
+                  "page_index": 95,
+                  "printed_page": 398,
+                  "page_text_sha256": "46d4391b9733a11d01e8f4a0703710ee43f96cba9f8b9da55974aa9713d2044d",
+                  "slices": [
+                    {
+                      "label": "bishop_permission",
+                      "start": 1139,
+                      "end": 1162,
+                      "slice_sha256": "402a454599bdd21bc69719860fbe3755f2d89a069d60106a35ef148ec01e4f55"
+                    },
+                    {
+                      "label": "limit_on_compulsion",
+                      "start": 2246,
+                      "end": 2285,
+                      "slice_sha256": "fd17fa149d607b7322f8db5ba1193d6a637ebbcefa42180476ca94e806e74a21"
+                    },
+                    {
+                      "label": "non_exclusion",
+                      "start": 2166,
+                      "end": 2194,
+                      "slice_sha256": "857a795b0a3325e9865598e61c3c240ceee8d787e22143f0f91c203ae6ead800"
+                    }
+                  ]
+                },
+                "visual_page_sha256": "5c68734690d9f12ba32f6ad844b7faa34ddd0890e427b5406518b3c9a4706040"
+              },
+              {
+                "source_url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-37-%282001%29/Notitiae-421-422-2001.pdf",
+                "cache_path": "data/raw/instruments/notitiae_37_2001_421_422.pdf",
+                "source_sha256": "085afb782f4d515708ba9f0cdae24a958f7172f88aacd80cee8b8c592ec42e7e",
+                "coordinates": {
+                  "coordinate": "normalized_pdf_page_text",
+                  "page_index": 96,
+                  "printed_page": 399,
+                  "page_text_sha256": "d30668c75a32028951165f2171d681507657dd38b02a66661ee002fe34bbe8cf",
+                  "slices": [
+                    {
+                      "label": "individual_entitlement",
+                      "start": 624,
+                      "end": 667,
+                      "slice_sha256": "439ac93ab721e10872833c4c183b9d42ca58b5c20344a0a35c858742e4e8de33"
+                    }
+                  ]
+                },
+                "visual_page_sha256": "787717526168d7e76373be55dd56b57ef0ddb8ac554ea9ade697e5f7a2594276"
+              }
+            ],
+            "summary": "Within the diocesan territory permission can be given by the diocesan bishop after hearing the conference opinion. The authorization may neither exclude men or boys nor require diocesan priests to use female servers. The absence of an individual entitlement and the obligation to support boys’ server groups are recalled.",
+            "independent_reference_limit": "The published letter reports a 23 July 2001 Pontifical Council reply. This verifies the report within the letter only; no independently published witness of that reply is identified.",
+            "declaration_mapping_limit": "Supplementary application evidence only. The noncompulsion and nonexclusion limits are queued for separate Category 3 verification; no current applicability asserted."
+          }
+        }
+      ]
     },
     {
       "stable_id": "CIC:230:p3@archive-be259afe3e25",
@@ -2360,7 +2705,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LaySupplyFunction",
+        "LaySupplyCase",
+        "LaySupplyPrescriptsByCanon230p3",
         "LaySupplyByCanon230p3",
+        "ActualLaySupplyByCanon230p3",
+        "QualifiedActualLaySupplyByCanon230p3",
         "lay_supply_requires_need_lack_and_legal_prescript"
       ],
       "proved_theorem_declarations": [
@@ -2409,7 +2759,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LayChurchServiceDuration",
+        "LayChurchServiceCase",
+        "LaySpecialChurchServiceByCanon231p1",
         "FormationDutyByCanon231p1",
+        "FormationAcquisitionDutyByCanon231p1",
+        "ServicePerformanceDutyByCanon231p1",
+        "ActualAppropriateFormationAcquisitionByCanon231p1",
+        "SpecifiedFormationDutyFulfilledByCanon231p1",
+        "ActualServicePerformanceByCanon231p1",
+        "ServicePerformanceDutyFulfilledByCanon231p1",
         "special_church_service_requires_formation_and_diligence"
       ],
       "proved_theorem_declarations": [
@@ -2458,13 +2817,51 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
+        "LayServiceRemunerationBasis",
+        "LayServiceBenefitKind",
+        "LayServiceRemunerationCase",
         "RemunerationByCanon231p2",
+        "AdequateLawfulRemunerationByCanon231p2",
+        "ActualRemunerationPaymentByCanon231p2",
+        "RemunerationRightFulfilledByCanon231p2",
+        "LayServiceBenefitRightByCanon231p2",
+        "ActualDueBenefitProvisionByCanon231p2",
+        "BenefitRightFulfilledByCanon231p2",
         "lay_service_remuneration_respects_civil_law_condition"
       ],
       "proved_theorem_declarations": [
         "lay_service_remuneration_respects_civil_law_condition"
       ],
-      "blocker": null
+      "blocker": null,
+      "alternate_english_witness": {
+        "stable_id": "CIC:231:p2@archive-be259afe3e25",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 42,
+            "start": 1745,
+            "end": 2125,
+            "page_text_sha256": "b588ac19b624a028c6ceda7fec9640a70a8c9ff225d37cc79e30d8201b510754",
+            "slice_sha256": "ff0a0767c89f907fe6a7f8fa910de5b2e2e0ba0bed726262374e03a5be115b3f"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+      },
+      "translation_semantic_discrepancy": {
+        "status": "exact_translation_scope_discrepancy",
+        "source_based_reading": "Firmo praescripto can. 230 paragraph 1 governs the entitlement; servatis quoque iuris civilis praescriptis occurs inside the relative clause beginning qua, describing adequate remuneration which permits meeting personal/family needs with due observance of civil law. Separate social-benefit rights follow.",
+        "english_reading": "Vatican English places observance of civil law before the statement of remuneration right, potentially implying an antecedent prerequisite. CLSGBI preserves the relative-clause position and conveys civil law as relevant to adequacy and lawful provision.",
+        "qualification": "No inferred statutory entitlement where civil law forbids a particular payment, no conflict-of-laws or legal effect certification. Distinct abstract entitlement route and legally compliant actual provision; any concrete civil-law prescript and benefit requirement remains supplied. Source correction by flag and exact alternate witness, no invention or replacement of Vatican English.",
+        "evidence_file_sha256": "9aa32f859c116fe142af7fa990d26c008a9bc6a5e4fdcc5fe9435d7077c362fc"
+      }
     },
     {
       "stable_id": "CIC:232:main@archive-be259afe3e25",
@@ -2507,7 +2904,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SacredFormationAuthorityBasis",
+        "SacredMinisterFormationRight",
+        "SacredFormationSubjectByCanon232",
+        "FormationDutyByCanon232",
         "FormationRightByCanon232",
+        "FormationAuthorityExcludedByCanon232",
+        "QualifiedFormationProviderByCanon232",
+        "ActualSacredMinistryFormationByCanon232",
+        "QualifiedActualSacredMinistryFormationByCanon232",
         "church_formation_right_is_proper_and_exclusive"
       ],
       "proved_theorem_declarations": [
@@ -2556,7 +2961,20 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "VocationDutySubject",
+        "VocationDutyEmphasis",
+        "VocationPromotionCase",
+        "VocationDutyEmphasisByCanon233p1",
         "CommunityVocationDutyByCanon233p1",
+        "ActualVocationPromotionByCanon233p1",
+        "BishopVocationCareDutyByCanon233p1",
+        "BishopVocationTeachingDutyByCanon233p1",
+        "ActualBishopVocationTeachingByCanon233p1",
+        "BishopVocationInitiativeDutyByCanon233p1",
+        "IdentifiedVocationInitiativeDutyByCanon233p1",
+        "EspeciallyInstitutedVocationProjectByCanon233p1",
+        "ActualBishopEncouragementByCanon233p1",
+        "ActualBishopSupportByCanon233p1",
         "christian_community_fosters_sacred_vocations"
       ],
       "proved_theorem_declarations": [
@@ -2605,7 +3023,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "MatureVocationCareRole",
+        "MatureVocationCareCase",
         "MatureCandidateCareByCanon233p2",
+        "SpecialBishopMatureCandidateCareByCanon233p2",
+        "ActualPrudentWordAssistanceByCanon233p2",
+        "ActualPrudentDeedAssistanceByCanon233p2",
+        "ActualDueCandidatePreparationByCanon233p2",
+        "MatureCandidateCareFulfilledByCanon233p2",
         "mature_candidate_is_prudently_assisted_and_prepared"
       ],
       "proved_theorem_declarations": [
@@ -2654,8 +3079,19 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "MinorSeminaryInstitutionKind",
+        "MinorSeminaryInstitutionCase",
         "ExistingMinorSeminaryByCanon234p1",
+        "MinorSeminaryPreservationDutyByCanon234p1",
+        "MinorSeminaryFosteringDutyByCanon234p1",
+        "MinorSeminaryFormationProvisionDutyByCanon234p1",
+        "ActualMinorSeminaryPreservationByCanon234p1",
+        "ActualMinorSeminaryFosteringByCanon234p1",
+        "ActualMinorSeminaryFormationByCanon234p1",
+        "ExpedientErectionJudgmentByCanon234p1",
         "ErectionByCanon234p1",
+        "ActualProvisionForErectionByCanon234p1",
+        "ActualInstitutionErectionByCanon234p1",
         "existing_minor_seminary_is_preserved_and_fostered",
         "bishop_erects_minor_seminary_when_judged_expedient"
       ],
@@ -2663,7 +3099,49 @@
         "existing_minor_seminary_is_preserved_and_fostered",
         "bishop_erects_minor_seminary_when_judged_expedient"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-234-P1",
+      "controlling_latin_text": "Serventur, ubi exsistunt, atque foveantur seminaria minora aliave instituta id genus, in quibus nempe, vocationum fovendarum gratia, provideatur ut peculiaris formatio religiosa una cum institutione humanistica et scientifica tradatur; immo, ubi id expedire iudicaverit Episcopus dioecesanus, seminarii minoris similisve instituti erectioni prospiciat.",
+      "controlling_source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 68,
+        "page_text_sha256": "31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79",
+        "start": 952,
+        "end": 1304,
+        "clause_text_sha256": "be45b390eadc01b53438b94269eb6f9f6826eacc0bf59e24ce91c32c59282316",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span.",
+      "alternate_english_witness": {
+        "stable_id": "CIC:234:p1@archive-be259afe3e25",
+        "source_id": "CLSGI-EN-UPDATED-EDITION",
+        "classification": "separate_professional_english_translation_witness",
+        "edition": "The Code of Canon Law in English translation, Canon Law Society of Great Britain and Ireland in association with Australian/New Zealand and Canadian Canon Law Societies, copyright 1983 Canon Law Society Trust; updated edition amendment roster on PDF p2",
+        "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+        "retrieval_date": "2026-12-20",
+        "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+        "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "slices": [
+          {
+            "page_index": 43,
+            "start": 1066,
+            "end": 1426,
+            "page_text_sha256": "dbf3cd4add46dd40dda96491d2256fa708533ece3e9e27944b5868dc328a0516",
+            "slice_sha256": "a1fc6894405e1afd7c3d5b57fbafed3e0e94b9feb34b98558720ceef52095c5a"
+          }
+        ],
+        "law_in_force_certified": false,
+        "limits": "Corroborating professional translation, not the locked Vatican archive English and not controlling Latin. Copyrighted full source kept in ignored local cache; metadata commits exact coordinates/hashes but no full text. No individual law-in-force/effect-date certification."
+      },
+      "translation_semantic_discrepancy": {
+        "status": "exact_translation_scope_discrepancy",
+        "source_based_reading": "Provideatur ut ... tradatur is a duty to provide for the delivery of special religious formation together with humanistic and scientific instruction. Erectioni prospiciat is duty of diocesan bishop to see to or provide for institution erection upon his judgment of expediency.",
+        "english_reading": "Vatican English says these institutions provide formation (can be read as actual performance) and he is to erect (personal performance). CLSGBI wording provide for establishment preserves the latter scope; education wording also descriptive.",
+        "qualification": "The Latin is controlling. Separate duty to ensure provision/arrange erection from actual delivery and erection; no universal institutional duty holder or legal validity of act inferred. Both English witnesses retained.",
+        "evidence_file_sha256": "53983628d58737dfbfb3296a89a39bbc75739ec4744ff1eecb1730b8584e8460"
+      }
     },
     {
       "stable_id": "CIC:234:p2@archive-be259afe3e25",
@@ -2706,7 +3184,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "PriesthoodPreparatoryStudiesCase",
+        "PreparatoryStudiesSubjectByCanon234p2",
+        "ParticularStudiesExceptionByCanon234p2",
+        "OrdinaryPreparatoryStudiesDutyByCanon234p2",
         "PreparatoryStudiesByCanon234p2",
+        "ActualPreparatoryStudiesByCanon234p2",
+        "PreparatoryStudiesDutyFulfilledByCanon234p2",
         "canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies",
         "exception_does_not_trigger_universal_local_curriculum_rule"
       ],
@@ -2714,7 +3198,20 @@
         "canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies",
         "exception_does_not_trigger_universal_local_curriculum_rule"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-234-P2",
+      "controlling_latin_text": "Nisi certis in casibus adiuncta aliud suadeant, iuvenes quibus animus est ad sacerdotium ascendere, ea ornentur humanistica et scientifica formatione, qua iuvenes in sua quisque regione ad studia superiora peragenda praeparantur.",
+      "controlling_source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 68,
+        "page_text_sha256": "31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79",
+        "start": 1310,
+        "end": 1539,
+        "clause_text_sha256": "48ba368eb87ec7e5a0dbf1b498a02a4b050ce3e812c90844109a8b97a7ce023e",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:235:p1@archive-be259afe3e25",
@@ -2757,7 +3254,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "MajorSeminaryTrainingPeriod",
+        "MajorSeminaryTrainingCase",
+        "MajorSeminaryFormationDutyByCanon235p1",
+        "QualifiedMajorSeminaryTrainingPeriodsByCanon235p1",
+        "WholeCourseMajorSeminaryFormationByCanon235p1",
+        "BishopShorterFormationJudgmentByCanon235p1",
+        "ShorterMajorSeminaryFormationByCanon235p1",
         "MajorSeminaryDurationByCanon235p1",
+        "MajorSeminaryFormationDutyFulfilledByCanon235p1",
         "shorter_major_formation_route_never_falls_below_four_years"
       ],
       "proved_theorem_declarations": [
@@ -2806,7 +3311,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "OutsideSeminaryFormationCase",
+        "LegitimateOutsideSeminaryResidenceByCanon235p2",
         "OutsideSeminaryFormationByCanon235p2",
+        "ActualOutsideSeminaryEntrustmentByCanon235p2",
+        "QualifiedOutsideSeminaryEntrustmentByCanon235p2",
+        "OutsideSeminarySupervisionDutyByCanon235p2",
+        "ActualOutsideSeminarySupervisionByCanon235p2",
+        "ActualOutsideSeminaryFormationOutcomeByCanon235p2",
         "priest_supervises_legitimately_external_candidate"
       ],
       "proved_theorem_declarations": [
@@ -2855,7 +3367,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "PermanentDeaconFormationCase",
         "PermanentDeaconGeneralFormationByCanon236",
+        "PermanentDeaconSpiritualFormationDutyByCanon236",
+        "PermanentDeaconProperDutiesInstructionDutyByCanon236",
+        "GoverningPermanentDeaconConferencePrescriptByCanon236",
+        "ConferenceConformingDeaconProgramByCanon236",
+        "ActualPermanentDeaconSpiritualFormationByCanon236",
+        "ActualPermanentDeaconProperDutiesInstructionByCanon236",
+        "PermanentDeaconGeneralFormationFulfilledByCanon236",
         "permanent_deacon_formation_is_governed_by_conference_norms"
       ],
       "proved_theorem_declarations": [
@@ -2904,7 +3424,18 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "PermanentDeaconTrainingDurationCase",
+        "ThreeYearPermanentDeaconTrainingByRatio1998",
+        "YoungPermanentDeaconFormationCase",
+        "YoungPermanentDiaconateAspirantByCanon236i1",
+        "QualifiedHouseFormationExceptionDecisionByCanon236i1",
+        "BishopHouseFormationExceptionByCanon236i1",
+        "AnyHouseFormationExceptionByCanon236i1",
         "YoungDeaconFormationByCanon236i1",
+        "ActualThreeYearHouseResidenceByCanon236i1",
+        "OrdinaryHouseFormationFulfilledByCanon236i1",
+        "AlternativeHouseFormationFulfilledByCanon236i1",
+        "YoungDeaconFormationFulfilledUnderRatio1998",
         "young_deacon_candidate_has_three_year_house_formation_unless_excepted",
         "grave_reason_exception_is_reserved_to_bishop"
       ],
@@ -2955,13 +3486,56 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "MatureDeaconStateOfLife",
+        "MaturePermanentDeaconFormationCase",
         "MatureDeaconFormationByCanon236i2",
+        "ConferenceDefinedMatureDeaconProgramByCanon236i2",
+        "ThreeYearMatureDeaconProgramByCanon236i2",
+        "LongerMatureDeaconProgramByRatio1998",
+        "MatureDeaconFormationFulfilledUnderRatio1998",
         "mature_deacon_candidate_follows_conference_program"
       ],
       "proved_theorem_declarations": [
         "mature_deacon_candidate_follows_conference_program"
       ],
-      "blocker": null
+      "blocker": null,
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-236-MAINI2",
+        "canon": 236,
+        "provision": "maini2",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 69,
+          "page_text_sha256": "bc1e81b5e6b14d9357c55d52a5c8e8ca14f3ce874bc4430d960e05e9440e360b",
+          "start": 340,
+          "end": 472,
+          "clause_text_sha256": "b1aab2a9f0abc24bbaacf298fc43bed889317b8465dca90a06da7677de599fed",
+          "text": "maturioris aetatis viri, sive coelibes sive coniugati, ratione ad tres annos protracta et ab eadem Episcoporum conferentia definita."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 698,
+          "end": 706,
+          "clause_text_sha256": "1f9e7369c8480ecc127dd100872aadc7d7737bb44bc78844c902997d95a1f229",
+          "text": "caelibes"
+        },
+        "original_reading": "coelibes",
+        "corrected_reading": "caelibes",
+        "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+        "current_law_certified": false,
+        "review_limit": "Visually confirmed c236 n2 and caelibes on the same official AAS OCR retypeset appendix row. Orthographic correction only; Vatican Latin archive is already aligned. No amended semantic scope, physical print or independent current applicability certification.",
+        "central_source_review": {
+          "reviewer": "coordinator",
+          "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+          "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+          "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+        }
+      }
     },
     {
       "stable_id": "CIC:237:p1@archive-be259afe3e25",
@@ -3004,7 +3578,16 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "DiocesanSeminaryProvisionCase",
         "DiocesanSeminaryProvisionByCanon237p1",
+        "AlternativeSeminaryProvisionDutyByCanon237p1",
+        "ActualDiocesanMajorSeminaryByCanon237p1",
+        "DiocesanSeminaryDutyFulfilledByCanon237p1",
+        "ActualOtherSeminaryEntrustmentByCanon237p1",
+        "OtherSeminaryEntrustmentsForStudentsByCanon237p1",
+        "ActualInterdiocesanErectionByCanon237p1",
+        "QualifiedInterdiocesanAlternativeByCanon237p1",
+        "AlternativeSeminaryDutyFulfilledByCanon237p1",
         "seminary_provision_observes_feasibility_and_expediency"
       ],
       "proved_theorem_declarations": [
@@ -3018,7 +3601,7 @@
       "clause": "p2",
       "version_track": "pinned_archive_page_witness",
       "latin_text": "Seminarium interdioecesanum ne erigatur nisi prius approbatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest.",
-      "english_text": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+      "english_text": null,
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
         "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
@@ -3032,34 +3615,54 @@
           "end": 13769
         }
       },
-      "translation_witness": {
-        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
-        "source_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
-        "source_lock_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
-        "coordinate": "normalized_page_text",
-        "start": 13850,
-        "end": 14113,
-        "clause_text_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b",
-        "containing_canon_span": {
-          "start": 13589,
-          "end": 14114
-        }
-      },
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "translation_witness": null,
+      "alignment_status": "archived_english_matches_later_registered_replacement",
+      "english_language_status": "translation_unavailable",
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryApostolicInterventionKind",
+        "SeminaryApostolicInterventionObject",
+        "InterdiocesanSeminaryApplicant",
+        "ApostolicSeminaryInterventionReceipt",
+        "InterdiocesanSeminaryErectionCase",
+        "InterdiocesanSeminaryApplicantByCanon237p2",
+        "PriorApostolicSeminaryInterventionByCanon237p2",
+        "HasPriorApostolicSeminaryInterventionByCanon237p2",
         "InterdiocesanErectionByCanon237p2Archive",
+        "ErectionProhibitedByArchiveCanon237p2",
+        "ActualInterdiocesanSeminaryErectionByCanon237p2",
+        "ActualErectionMeetsArchiveCanon237p2Gate",
         "archived_interdiocesan_seminary_needs_prior_approval_and_statutes"
       ],
       "proved_theorem_declarations": [
         "archived_interdiocesan_seminary_needs_prior_approval_and_statutes"
       ],
-      "blocker": null
+      "blocker": null,
+      "translation_semantic_discrepancy": {
+        "status": "archive_english_is_later_registered_wording",
+        "source_based_reading": "Older Latin requires prior Apostolic See approval of erection and statutes.",
+        "english_reading": "Exact archived English confirmation is the registered 2022 replacement clause.",
+        "qualification": "The frozen archived English witness is retained as a later witness, not attributed to the older Latin. No aligned historical Vatican English verified.",
+        "later_version_id": "CIC:237:p2:competentias_2022",
+        "later_english_text": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+        "later_english_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+          "source_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+          "source_lock_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+          "coordinate": "normalized_page_text",
+          "start": 13850,
+          "end": 14113,
+          "clause_text_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b",
+          "containing_canon_span": {
+            "start": 13589,
+            "end": 14114
+          }
+        }
+      }
     },
     {
       "stable_id": "CIC:238:p1@archive-be259afe3e25",
@@ -3102,7 +3705,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryPersonalityAcquisitionCase",
+        "ActualSeminaryErectionByCanon238p1",
+        "LegitimateSeminaryErectionByCanon238p1",
         "SeminaryPersonalityByCanon238p1",
+        "IdentifiedSeminaryJuridicPersonByCanon238p1",
+        "ContinuingSeminaryPersonalityByCanon238p1",
         "legitimate_erection_confers_seminary_personality_by_law"
       ],
       "proved_theorem_declarations": [
@@ -3151,7 +3759,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryRectorRepresentationCase",
+        "SeminaryAffairRepresentationScopeByCanon238p2",
+        "ParticularSeminaryRepresentationExceptionByCanon238p2",
+        "AnySeminaryRepresentationExceptionByCanon238p2",
         "RectorRepresentationByCanon238p2",
+        "ActualRectorRepresentationByCanon238p2",
+        "ActualRepresentationOnOrdinaryRectorRouteByCanon238p2",
         "rector_represents_seminary_unless_competent_exception"
       ],
       "proved_theorem_declarations": [
@@ -3200,7 +3814,15 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryStaffOffice",
+        "SeminaryStaffingCase",
         "SeminaryStaffingByCanon239p1",
+        "SeminaryOfficeProvidedByCanon239p1",
+        "SeminaryRectorPresidingDutyByCanon239p1",
+        "ActualSeminaryRectorPresidingByCanon239p1",
+        "SeminaryTeachersDutyByCanon239p1",
+        "SeminaryTeachingProvidedByCanon239p1",
+        "SeminaryTeachersDutyFulfilledByCanon239p1",
         "seminary_required_staff_is_provided"
       ],
       "proved_theorem_declarations": [
@@ -3249,7 +3871,13 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminarySpiritualDirectionCase",
         "SeminarySpiritualDirectionByCanon239p2",
+        "SpiritualDirectorProvidedByCanon239p2",
+        "SpiritualDirectorDutyFulfilledByCanon239p2",
+        "QualifiedSpiritualDirectionDesignationByCanon239p2",
+        "StudentSpiritualDirectionFreedomByCanon239p2",
+        "ActualSpiritualDirectionApproachByCanon239p2",
         "student_may_approach_bishop_designated_other_priest"
       ],
       "proved_theorem_declarations": [
@@ -3298,7 +3926,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryParticipationRole",
+        "SeminaryParticipationMatter",
+        "SeminaryParticipationCase",
         "SeminaryParticipationByCanon239p3",
+        "SeminaryParticipationMethodByCanon239p3",
+        "SeminaryParticipationStatutesFulfilledByCanon239p3",
+        "SeminaryParticipationRouteByCanon239p3",
+        "ActualSeminaryParticipationByCanon239p3",
         "seminary_statutes_provide_participation_routes"
       ],
       "proved_theorem_declarations": [
@@ -3347,7 +3982,14 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryConfessorLocation",
+        "SeminaryConfessorVisit",
+        "SeminaryConfessorAccessCase",
+        "RegularVisitingConfessorsDutyByCanon240p1",
+        "RegularVisitingConfessorsProvidedByCanon240p1",
         "ConfessorAccessByCanon240p1",
+        "DisciplineCompliantConfessorApproachByCanon240p1",
+        "ActualConfessorApproachByCanon240p1",
         "seminary_students_retain_confessor_choice"
       ],
       "proved_theorem_declarations": [
@@ -3396,7 +4038,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryFormationDecisionKind",
+        "ProtectedFormationOpinionRole",
+        "SeminaryDecisionNonconsultationCase",
         "ConfessorNonconsultationByCanon240p2",
+        "ActualProtectedOpinionRequestedByCanon240p2",
+        "ProtectedOpinionConsultationViolationByCanon240p2",
         "confessor_opinion_must_not_be_sought_for_admission_or_dismissal"
       ],
       "proved_theorem_declarations": [
@@ -3445,7 +4092,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryAdmissionConsideration",
+        "MajorSeminaryAdmissionCase",
+        "ConsideredMajorSeminaryAdmissionFactorsByCanon241p1",
         "AdmissionByCanon241p1",
+        "ActualMajorSeminaryAdmissionByCanon241p1",
+        "ActualAdmissionMeetsCanon241p1Gate",
         "seminary_admission_considers_all_stated_qualifications"
       ],
       "proved_theorem_declarations": [
@@ -3494,13 +4146,55 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryAdmissionDocumentKind",
+        "SeminaryAdmissionDocumentCase",
+        "SeminaryAdmissionDocumentsDutyByCanon241p2",
+        "AdmissionDocumentPresentedBeforeAcceptanceByCanon241p2",
+        "FormationProgramDocumentsByCanon241p2",
         "AdmissionDocumentsByCanon241p2",
         "seminary_admission_requires_baptism_confirmation_and_program_documents"
       ],
       "proved_theorem_declarations": [
         "seminary_admission_requires_baptism_confirmation_and_program_documents"
       ],
-      "blocker": null
+      "blocker": null,
+      "official_erratum_witness": {
+        "id": "AAS-1983-ERRATUM-241-P2",
+        "canon": 241,
+        "provision": "p2",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+        "original_text": {
+          "coordinate": "normalized_pdf_page_text",
+          "page_zero_based": 70,
+          "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+          "start": 208,
+          "end": 378,
+          "clause_text_sha256": "05a2efa4bad3a7403c3622b8d5f9407a2310f0d71ec2936459c75f9aec2097d4",
+          "text": "Antequam recipiantur, documenta exhibere debent de susceptis baptismo et confirmatione aliaque quae, secundum praescripta institutionis sacerdotalis Rationis requiruntur."
+        },
+        "erratum": {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 351,
+          "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+          "start": 708,
+          "end": 721,
+          "clause_text_sha256": "dbc262d30c67ae689f54e6a1ca8f03df6c1b229bf0074e34d02d47dd1cb98731",
+          "text": "quae secundum"
+        },
+        "original_reading": "quae, secundum",
+        "corrected_reading": "quae secundum",
+        "status": "official_erratum_exact_locked_ocr_worker_rendered_text_collated",
+        "current_law_certified": false,
+        "review_limit": "Rendered original p40 and appendix row independently checked; archival Latin incorporates punctuation correction. No material semantic effect or current applicability determination.",
+        "central_source_review": {
+          "reviewer": "coordinator",
+          "decision": "accepted_as_exact_locked_AAS_OCR_source_history",
+          "worker_proposal_sha256": "20d4f1fcb11003036b998d96b92ff53d8f69ce06bf50ce7bc234faa1a49e84e5",
+          "review_evidence": "Independently recomputed locked AAS PDF SHA-256, page text hash, exact source span and clause hash against the committed proposal; worker visual collation and focused source tests passed. Preserves archive wording and does not certify physical print or current law."
+        }
+      }
     },
     {
       "stable_id": "CIC:241:p3@archive-be259afe3e25",
@@ -3543,7 +4237,12 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryPriorInstitutionKind",
+        "SeminaryTestimonySubject",
+        "SeminaryPriorDismissalCase",
         "PriorDismissalTestimonyByCanon241p3",
+        "ActualPriorSuperiorTestimonyByCanon241p3",
+        "PriorDismissalTestimonyRequirementFulfilledByCanon241p3",
         "prior_dismissal_requires_superior_testimony"
       ],
       "proved_theorem_declarations": [
@@ -3557,7 +4256,7 @@
       "clause": "p1",
       "version_track": "pinned_archive_page_witness",
       "latin_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda novis quoque adiunctis, approb ante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae.",
-      "english_text": "Each nation is to have a programme of priestly formation which is to be established by the conference of bishops, attentive to the norms issued by the supreme authority of the Church, and which is to be confirmed by the Holy See. This programme is to be adapted to new circumstances, also with the confirmation of the Holy See, and is to define the main principles of the instruction to be given in the seminary and general norms adapted to the pastoral needs of each region or province.",
+      "english_text": null,
       "source_witness": {
         "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
         "source_sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
@@ -3571,34 +4270,61 @@
           "end": 16212
         }
       },
-      "translation_witness": {
-        "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
-        "source_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
-        "source_lock_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
-        "coordinate": "normalized_page_text",
-        "start": 16198,
-        "end": 16685,
-        "clause_text_sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81",
-        "containing_canon_span": {
-          "start": 16183,
-          "end": 16796
-        }
-      },
-      "alignment_status": "unreviewed_same_id",
-      "english_language_status": "language_unverified",
+      "translation_witness": null,
+      "alignment_status": "archived_english_matches_later_registered_replacement",
+      "english_language_status": "translation_unavailable",
       "source_transcription_status": "exact_clause_span_hash_verified",
       "source_inventory_snapshot_verified": false,
       "legislative_applicability": "not_certified",
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "FormationProgramAction",
+        "NationalFormationProgramCase",
+        "NationalFormationProgramDutyByCanon242p1",
+        "ActualNationalFormationProgramActionByCanon242p1",
+        "ActualHolySeeProgramInterventionByCanon242p1",
         "FormationProgramByCanon242p1Archive",
         "archived_new_formation_program_circumstances_need_approval"
       ],
       "proved_theorem_declarations": [
         "archived_new_formation_program_circumstances_need_approval"
       ],
-      "blocker": null
+      "blocker": null,
+      "source_correction_id": "WEB-242-P1",
+      "controlling_latin_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda, novis quoque adiunctis, approbante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae.",
+      "controlling_source_witness": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 70,
+        "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+        "start": 601,
+        "end": 1030,
+        "clause_text_sha256": "dd1d229b4a0b70078ede324f36e6276ea0638477cf0e9286393734a416aa19d8",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf"
+      },
+      "translation_semantic_discrepancy": {
+        "status": "archive_english_is_later_registered_wording",
+        "source_based_reading": "Older Latin requires Holy See approval of the national formation program and its adaptation.",
+        "english_reading": "Exact archived English confirmation is the registered 2022 replacement clause.",
+        "qualification": "The frozen archived English witness is retained as a later witness, not attributed to the older Latin. No aligned historical Vatican English verified.",
+        "later_version_id": "CIC:242:p1:competentias_2022",
+        "later_english_text": "Each nation is to have a programme of priestly formation which is to be established by the conference of bishops, attentive to the norms issued by the supreme authority of the Church, and which is to be confirmed by the Holy See. This programme is to be adapted to new circumstances, also with the confirmation of the Holy See, and is to define the main principles of the instruction to be given in the seminary and general norms adapted to the pastoral needs of each region or province.",
+        "later_english_witness": {
+          "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+          "source_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+          "source_lock_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+          "coordinate": "normalized_page_text",
+          "start": 16198,
+          "end": 16685,
+          "clause_text_sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81",
+          "containing_canon_span": {
+            "start": 16183,
+            "end": 16796
+          }
+        }
+      },
+      "source_context_note": "The formal model uses the corrected reading from the verified AAS alternate and its registered official erratum where applicable. The raw Vatican HTML witness retains its exact pinned hash and span."
     },
     {
       "stable_id": "CIC:242:p2@archive-be259afe3e25",
@@ -55451,6 +56177,7 @@
       "version_track": "registered_amendment_witness",
       "latin_text": "Laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam",
       "english_text": "Lay persons who possess the age and qualifications established by decree of the conference of bishops can be admitted on a stable basis through the prescribed liturgical rite to the ministries of lector and acolyte. Nevertheless, the conferral of these ministries does not grant them the right to obtain support or remuneration from the Church",
+      "english_language_status": "versioned_translation_available",
       "source_witness": {
         "source_id": "spiritus_domini_2021_la",
         "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
@@ -55482,6 +56209,37 @@
         "id": "CIC:230:p1:spiritus_domini_2021",
         "instrument_id": "spiritus_domini_2021",
         "effective_date": "2021-01-11",
+        "promulgation_date": "2021-01-11",
+        "date_basis": "same_day_effect_clause_and_official_newspaper",
+        "date_evidence": [
+          {
+            "source_id": "spiritus_domini_2021",
+            "slice": {
+              "paragraph_index": 14,
+              "start": 0,
+              "end": 353,
+              "sha256": "e8a8a9c4a2fabfb9dd8a0bb60bc0159accd81029b5a05354782623c101c12176"
+            }
+          },
+          {
+            "source_id": "spiritus_domini_2021_publication",
+            "slice": {
+              "paragraph_index": 224,
+              "start": 0,
+              "end": 15,
+              "sha256": "cee1dd6282edaa006e87c465da1b38e2a7db77aba8bb5fb007539b63c3aa7594"
+            }
+          },
+          {
+            "source_id": "spiritus_domini_2021_publication",
+            "slice": {
+              "paragraph_index": 226,
+              "start": 0,
+              "end": 810,
+              "sha256": "263ecff9d2c5a1678e371a5fdb4e226b63b388931057639e23ad2c1db34766bd"
+            }
+          }
+        ],
         "earlier_history_complete": false,
         "supersedes": [],
         "law_in_force_certified": false
@@ -55490,11 +56248,19 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/FaithfulRights.lean",
       "lean_declarations": [
-        "StableLectorAcolyteByCanon230p1",
-        "stable_ministry_requires_conference_age_qualifications_and_liturgy"
+        "StableLayMinistryKind",
+        "StableMinistrySexClassification",
+        "StableMinistryFinancialBasis",
+        "StableMinistryFinancialKind",
+        "StableLayMinistryCase",
+        "StableLectorAcolyteBySpiritusDomini2021",
+        "ActualStableMinistryConferralByCanon230p1",
+        "QualifiedStableMinistryConferralBySpiritusDomini2021",
+        "FinancialEntitlementExcludedBySpiritusDomini2021",
+        "spiritus_domini_2021_qualification_requires_conference_decree_age_and_qualities"
       ],
       "proved_theorem_declarations": [
-        "stable_ministry_requires_conference_age_qualifications_and_liturgy"
+        "spiritus_domini_2021_qualification_requires_conference_decree_age_and_qualities"
       ],
       "blocker": null
     },
@@ -55614,8 +56380,20 @@
         "registered_slice_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
       },
       "translation_witness": {
+        "source_id": "competentias_2022",
         "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
-        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+        "coordinate": "normalized_registered_block_text",
+        "slices": [
+          {
+            "paragraph_index": 10,
+            "start": 4,
+            "end": 267,
+            "slice_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b"
+          }
+        ],
+        "witness_text_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b",
+        "clause_text_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b"
       },
       "english_language_status": "versioned_translation_available",
       "source_version": {
@@ -55627,7 +56405,7 @@
         "earlier_history_complete": false,
         "law_in_force_certified": false
       },
-      "alignment_status": "registered_translation_unreviewed",
+      "alignment_status": "registered_bilingual_witness_span_verified",
       "source_transcription_status": "registered_slice_and_clause_hash_verified",
       "stage5_registered_addition": true,
       "model_reuse": null,
@@ -55640,7 +56418,18 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "SeminaryApostolicInterventionKind",
+        "SeminaryApostolicInterventionObject",
+        "InterdiocesanSeminaryApplicant",
+        "ApostolicSeminaryInterventionReceipt",
+        "InterdiocesanSeminaryErectionCase",
+        "InterdiocesanSeminaryApplicantByCanon237p2",
+        "PriorApostolicSeminaryInterventionByCanon237p2",
+        "HasPriorApostolicSeminaryInterventionByCanon237p2",
         "InterdiocesanErectionByCanon237p2Revised2022",
+        "ErectionProhibitedByRevisedCanon237p2",
+        "ActualInterdiocesanSeminaryErectionByCanon237p2",
+        "ActualErectionMeetsRevisedCanon237p2Gate",
         "revised_interdiocesan_seminary_needs_confirmation_and_statutes"
       ],
       "proved_theorem_declarations": [
@@ -55649,7 +56438,84 @@
       "substantive_theorem_declarations": [
         "revised_interdiocesan_seminary_needs_confirmation_and_statutes"
       ],
-      "blocker": null
+      "blocker": null,
+      "instrument_publication_witnesses": {
+        "instrument_id": "competentias_2022",
+        "signed_date": "2022-02-11",
+        "named_publication_date": "2022-02-15",
+        "date_basis": "express_instrument_publication_method_and_dated_named_publication",
+        "express_effective_date": "2022-02-15",
+        "later_aas_issue_date": "2022-03-04",
+        "source_witnesses": [
+          {
+            "url": "https://www.osservatoreromano.va/it/news/2022-02/quo-037/assegnare-alcune-competenze.html",
+            "cache_path": "data/raw/supplemental/competentias-2022-osservatore-quo037-it.html",
+            "sha256": "8ae8e83b0fc8dfcfac527e8b96797faa28a640e4307c77111a3ffa372227cf53",
+            "coordinate": "normalized_beautifulsoup_html_text",
+            "page_sha256": "411b9a5851b8d15b7ff331fd12ac06d3bda904a400e4ddc4c9ef872764406fc0",
+            "slices": [
+              {
+                "label": "publication_date",
+                "start": 824,
+                "end": 840,
+                "sha256": "4b9b2e65f894ecbb6e2c115efde0f0a016b46b0d31dc6c952d3fca2d2b42789a"
+              },
+              {
+                "label": "article_1_replacement",
+                "start": 2694,
+                "end": 3025,
+                "sha256": "569f9b33c65cd88190120a1cb680ef80b4d7d4ea289e4f4c4e1a3f6dd0e380a0"
+              },
+              {
+                "label": "article_2_replacement",
+                "start": 3221,
+                "end": 3655,
+                "sha256": "c342de8d3df2caf5e22f6668bacfecfd1952431e7081532d192292ba1b94427f"
+              },
+              {
+                "label": "promulgation_publisher_and_effect_clause",
+                "start": 12980,
+                "end": 13152,
+                "sha256": "329fc6e3fdadc8ac7fff207cfcce5a0f321760fafbb40828f6d320e2ddc79939"
+              }
+            ]
+          },
+          {
+            "url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/02/15/0109/00219.html",
+            "cache_path": "data/raw/supplemental/competentias-2022-press-bulletin-0109.html",
+            "sha256": "d141c080b36b95cd51036491411171a16beb961e1fe85d709e44b57b143878a7",
+            "coordinate": "normalized_beautifulsoup_html_text",
+            "page_sha256": "fa9894bf81db71b2e62ff87828ad731afd52af208e1720cdc68aeea0584dcfde",
+            "slices": [
+              {
+                "label": "bulletin_date",
+                "start": 492,
+                "end": 502,
+                "sha256": "1c95b4431b55c8fba3714f211b592b43ee09372c336e1c938113f2d1f5822da9"
+              },
+              {
+                "label": "article_1_replacement",
+                "start": 2537,
+                "end": 2817,
+                "sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+              },
+              {
+                "label": "article_2_replacement",
+                "start": 3041,
+                "end": 3474,
+                "sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007"
+              },
+              {
+                "label": "promulgation_publisher_and_effect_clause",
+                "start": 12011,
+                "end": 12158,
+                "sha256": "a1c8d69918f31bc563aee2a872555eb3e1af868e0b4d5c719872ea337080ee1c"
+              }
+            ]
+          }
+        ],
+        "law_in_force_certified": false
+      }
     },
     {
       "canon": 242,
@@ -55670,8 +56536,20 @@
         "registered_slice_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007"
       },
       "translation_witness": {
+        "source_id": "competentias_2022",
         "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
-        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f"
+        "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+        "coordinate": "normalized_registered_block_text",
+        "slices": [
+          {
+            "paragraph_index": 13,
+            "start": 4,
+            "end": 491,
+            "slice_sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81"
+          }
+        ],
+        "witness_text_sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81",
+        "clause_text_sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81"
       },
       "english_language_status": "versioned_translation_available",
       "source_version": {
@@ -55683,7 +56561,7 @@
         "earlier_history_complete": false,
         "law_in_force_certified": false
       },
-      "alignment_status": "registered_translation_unreviewed",
+      "alignment_status": "registered_bilingual_witness_span_verified",
       "source_transcription_status": "registered_slice_and_clause_hash_verified",
       "stage5_registered_addition": true,
       "model_reuse": null,
@@ -55696,6 +56574,11 @@
       "mathematical_formalization": "complete",
       "lean_module": "CanonLaw/Stage4/SeminaryFormation.lean",
       "lean_declarations": [
+        "FormationProgramAction",
+        "NationalFormationProgramCase",
+        "NationalFormationProgramDutyByCanon242p1",
+        "ActualNationalFormationProgramActionByCanon242p1",
+        "ActualHolySeeProgramInterventionByCanon242p1",
         "FormationProgramByCanon242p1Revised2022",
         "revised_new_formation_program_circumstances_need_confirmation"
       ],
@@ -55705,7 +56588,116 @@
       "substantive_theorem_declarations": [
         "revised_new_formation_program_circumstances_need_confirmation"
       ],
-      "blocker": null
+      "blocker": null,
+      "instrument_publication_witnesses": {
+        "instrument_id": "competentias_2022",
+        "signed_date": "2022-02-11",
+        "named_publication_date": "2022-02-15",
+        "date_basis": "express_instrument_publication_method_and_dated_named_publication",
+        "express_effective_date": "2022-02-15",
+        "later_aas_issue_date": "2022-03-04",
+        "source_witnesses": [
+          {
+            "url": "https://www.osservatoreromano.va/it/news/2022-02/quo-037/assegnare-alcune-competenze.html",
+            "cache_path": "data/raw/supplemental/competentias-2022-osservatore-quo037-it.html",
+            "sha256": "8ae8e83b0fc8dfcfac527e8b96797faa28a640e4307c77111a3ffa372227cf53",
+            "coordinate": "normalized_beautifulsoup_html_text",
+            "page_sha256": "411b9a5851b8d15b7ff331fd12ac06d3bda904a400e4ddc4c9ef872764406fc0",
+            "slices": [
+              {
+                "label": "publication_date",
+                "start": 824,
+                "end": 840,
+                "sha256": "4b9b2e65f894ecbb6e2c115efde0f0a016b46b0d31dc6c952d3fca2d2b42789a"
+              },
+              {
+                "label": "article_1_replacement",
+                "start": 2694,
+                "end": 3025,
+                "sha256": "569f9b33c65cd88190120a1cb680ef80b4d7d4ea289e4f4c4e1a3f6dd0e380a0"
+              },
+              {
+                "label": "article_2_replacement",
+                "start": 3221,
+                "end": 3655,
+                "sha256": "c342de8d3df2caf5e22f6668bacfecfd1952431e7081532d192292ba1b94427f"
+              },
+              {
+                "label": "promulgation_publisher_and_effect_clause",
+                "start": 12980,
+                "end": 13152,
+                "sha256": "329fc6e3fdadc8ac7fff207cfcce5a0f321760fafbb40828f6d320e2ddc79939"
+              }
+            ]
+          },
+          {
+            "url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/02/15/0109/00219.html",
+            "cache_path": "data/raw/supplemental/competentias-2022-press-bulletin-0109.html",
+            "sha256": "d141c080b36b95cd51036491411171a16beb961e1fe85d709e44b57b143878a7",
+            "coordinate": "normalized_beautifulsoup_html_text",
+            "page_sha256": "fa9894bf81db71b2e62ff87828ad731afd52af208e1720cdc68aeea0584dcfde",
+            "slices": [
+              {
+                "label": "bulletin_date",
+                "start": 492,
+                "end": 502,
+                "sha256": "1c95b4431b55c8fba3714f211b592b43ee09372c336e1c938113f2d1f5822da9"
+              },
+              {
+                "label": "article_1_replacement",
+                "start": 2537,
+                "end": 2817,
+                "sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+              },
+              {
+                "label": "article_2_replacement",
+                "start": 3041,
+                "end": 3474,
+                "sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007"
+              },
+              {
+                "label": "promulgation_publisher_and_effect_clause",
+                "start": 12011,
+                "end": 12158,
+                "sha256": "a1c8d69918f31bc563aee2a872555eb3e1af868e0b4d5c719872ea337080ee1c"
+              }
+            ]
+          }
+        ],
+        "law_in_force_certified": false
+      },
+      "published_latin_variant": {
+        "status": "exact_published_latin_variant_requires_source_review",
+        "registered_html_reading": "Ratio , […] provinciale,",
+        "named_press_bulletin_latin_reading": "Ratio , […] provinciale,",
+        "later_aas_reading": "Ratio, […] provinciae,",
+        "verification_basis": "Exact registration and Press Bulletin Latin agree; visually reviewed official AAS later text has provinciae. Italian named publication and exact official English retain region or province. Difference does not alter the confirmation transition or regional/provincial purpose scope.",
+        "source_review_pending": true,
+        "later_aas_render_sha256": "70a662ec00d680d0dadc6a2995b48ee279da482322ed093e18bc84038999cd0f",
+        "witness_precedence": "No automatic replacement of registered variant.",
+        "later_aas_evidence_file": "supplemental-sources/c242p1-competentias-2022-aas-art2.json",
+        "registered_text_sha256": "5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007",
+        "later_aas_witness": {
+          "stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+          "official_aas_issue": "AAS 114 (2022) no. 3, 4 March 2022, pp. 290?295",
+          "source_url": "https://www.vatican.va/archive/aas/documents/2022/acta-marzo2022.pdf",
+          "raw_cache_path": "data/raw/supplemental/competentias-2022-official-aas114-03.pdf",
+          "pdf_bytes_sha256": "030466eeff14b30dc204f15c621c5cfbda9cc3bbaa168199bc4027d2ab34cc92",
+          "printed_page": 291,
+          "zero_based_page": 4,
+          "extraction": "PyMuPDF page.get_text() default order, Unicode codepoint offsets; end exclusive.",
+          "raw_page_sha256": "ff22ab36c3a6f6709dfdf78f7c0b917e8edcc9193570f3fde204f4fd18695841",
+          "raw_start": 253,
+          "raw_end": 691,
+          "raw_span_sha256": "7a5962aa15a32464ae4b08cacb6a3bcfe29d1656cc98fbc6a57d76eda1a1dff1",
+          "raw_span_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, \nab Episcoporum conferentia, attentis quidem normis a suprema Eccle­\nsiae auctoritate latis, statuenda et a Sancta Sede confirmanda, novis \nquoque adiunctis, confirmante item Sancta Sede, accommodanda, qua \ninstitutionis in seminario tradendae definiantur summa principia atque \nnormae generales necessitatibus pastoralibus uniuscuiusque regionis vel \nprovinciae, aptatae.",
+          "compare_normalization": "Remove soft hyphen + linebreak; collapse whitespace. Preserve punctuation.",
+          "normalized_span_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede confirmanda, novis quoque adiunctis, confirmante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae.",
+          "prior_instrument_publication_evidence": "c237p2-competentias-2022-aas-publication.json",
+          "evidence_limits": "Later official AAS issue corroborates Article 2 only. Instrument's named publisher and stated date evidence are separate. No current legal applicability or amendment survey."
+        },
+        "law_in_force_certified": false
+      }
     },
     {
       "canon": 265,

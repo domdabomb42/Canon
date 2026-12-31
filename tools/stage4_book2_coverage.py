@@ -2109,6 +2109,13 @@ def build() -> dict:
         if entry.get("anchor_stable_id"):
             authentic_by_anchor.setdefault(entry["anchor_stable_id"], []).append(entry)
     authentic_declarations = {
+        "authentic_interpretation_230p2_1992": [
+            "AltarServicePermissionByAuthenticInterpretation230p2",
+            "AltarServiceEntitlementExcludedByAuthenticInterpretation230p2",
+            "MaleServerGroupSupportDutyByCircular230p2",
+            "FemaleAltarPermissionExplanationDutyByCircular230p2",
+            "canon230p2_temporary_lector_designation_and_other_lawful_functions",
+        ],
         "authentic_interpretation_684p3_1987": [
             "AutonomousMonasteryTransferScopeByCanon684p3",
             "autonomous_monastery_transfer_scope_includes_temporary_and_perpetual_profession",
@@ -2130,16 +2137,21 @@ def build() -> dict:
             declarations = authentic_declarations.get(entry["id"])
             if not declarations:
                 raise ValueError(f"No Stage 4 declaration mapping for {entry['id']}")
-            module = "ReligiousGovernanceAndTransfer" if row["canon"] == 684 else "ReligiousSeparation"
+            module = Path(row["lean_module"]).stem
             if any(name not in declaration_kinds[module] for name in declarations) or not any(
                     declaration_kinds[module][name] in {"theorem", "lemma"} for name in declarations):
                 raise ValueError(f"Authentic-interpretation declaration mapping is not theorem-backed: {entry['id']}")
+            application = entry.get("subsequent_application")
+            if application:
+                from book2_source_supplements import verify_published_application_letter
+                verify_published_application_letter(ROOT, application)
             row.setdefault("supplementary_authentic_interpretations", []).append({
                 "effect_id": entry["id"],
                 "declarations": declarations,
                 "source_verified": True,
                 "applicability": "qualified_review_pending",
                 "law_in_force_certified": False,
+                **({"subsequent_application_witness": application} if application else {}),
             })
     historical_effects = [entry["id"] for entry in authentic_registry["effects"]
                           if entry.get("current_applicability") == "not_established_no_1983_provision_version_in_frozen_inventory"]

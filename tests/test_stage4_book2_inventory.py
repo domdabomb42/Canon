@@ -213,7 +213,8 @@ class Book2InventoryRegressionTests(unittest.TestCase):
             old = next(r for r in rows if r["version_track"] == "pinned_archive_page_witness")
             new = self.by_id[f"CIC:{canon}:{clause}@{version}"]
             self.assertNotEqual(old["latin_text"], new["latin_text"])
-            self.assertTrue(set(old["lean_declarations"]).isdisjoint(new["lean_declarations"]))
+            self.assertTrue(set(old["proved_theorem_declarations"]).isdisjoint(
+                new["proved_theorem_declarations"]))
             self.assertEqual(new["mathematical_formalization"], "complete")
             self.assertTrue(new["version_specific_model"]["registered_slice_hash_verified"])
             self.assertFalse(new["source_version"]["law_in_force_certified"])

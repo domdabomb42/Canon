@@ -322,6 +322,10 @@ def translation_metadata(row: dict) -> dict:
             if key in witness:
                 span[key] = witness[key]
     result = {"translation_span": span}
+    for key in ("instrument_publication_witnesses", "published_latin_variant",
+                "historical_source_inventory_candidate", "supplementary_authentic_interpretations"):
+        if row.get(key):
+            result[key] = row[key]
     discrepancy = row.get("translation_semantic_discrepancy")
     if discrepancy:
         result["translation_semantic_discrepancy"] = discrepancy
@@ -343,11 +347,16 @@ def sync_translation_metadata(provision: dict, row: dict) -> dict:
     metadata = translation_metadata(row)
     updated.update(metadata)
     for key in ("translation_semantic_discrepancy", "alternate_english_witness",
-                "alternate_english_span_verified", "alternate_english_witness_status"):
+                "alternate_english_span_verified", "alternate_english_witness_status",
+                "instrument_publication_witnesses", "published_latin_variant",
+                "historical_source_inventory_candidate", "supplementary_authentic_interpretations"):
         if key not in metadata:
             updated.pop(key, None)
     issues = set(updated.get("unresolved_applicability", []))
     issues.discard("alternate_english_witness_verification_pending")
+    issues.discard("published_latin_variant_review_pending")
+    if row.get("published_latin_variant"):
+        issues.add("published_latin_variant_review_pending")
     if metadata.get("alternate_english_witness") and not metadata.get("alternate_english_span_verified"):
         issues.add("alternate_english_witness_verification_pending")
     updated["unresolved_applicability"] = sorted(issues)
@@ -1012,6 +1021,8 @@ def assess_clause(row: dict, roster: dict, book: int) -> dict:
     if translation_discrepancy:
         issues.append("translation_semantic_discrepancy_requires_review")
     translation_evidence = translation_metadata(row)
+    if row.get("published_latin_variant"):
+        issues.append("published_latin_variant_review_pending")
     if translation_evidence.get("alternate_english_witness") and not translation_evidence.get("alternate_english_span_verified"):
         issues.append("alternate_english_witness_verification_pending")
     if row.get("registered_version_comparison"):
@@ -1607,6 +1618,11 @@ def main() -> None:
         }
         registered_by_id = {row["stable_id"]: row
                             for rows in registered.values() for row in rows}
+        book1_registered_stage4 = {
+            row["stable_id"]: row
+            for row in load(ROOT / "review/stage4/coverage.json")["provisions"]
+            if row.get("stable_id") and row["canon"] <= 203
+        }
         source_text_reconciliations = []
         for record in state["records"]:
             canon = record["canon"]
@@ -1620,6 +1636,12 @@ def main() -> None:
             for previous in record["provisions"]:
                 stage4_raw = raw_by_id.get(previous["stable_id"])
                 registered_raw = registered_by_id.get(previous["stable_id"])
+                if registered_raw and previous["stable_id"] in book1_registered_stage4:
+                    stage4_raw = book1_registered_stage4[previous["stable_id"]]
+                    if ((stage4_raw.get("source_version") or {}).get("id") !=
+                            (registered_raw.get("source_version") or {}).get("id") or
+                            stage4_raw.get("latin_text") != registered_raw.get("latin_text")):
+                        raise SystemExit(f"Book I registered Stage 4 source changed: {previous['stable_id']}")
                 raw = stage4_raw
                 alignment = None
                 if registered_raw and stage4_raw:
@@ -1675,6 +1697,25 @@ def main() -> None:
                     provision["unresolved_applicability"] = sorted(issues)
                 else:
                     provision = assess_clause(raw, roster[canon - 1], record["book"])
+                    repair = CENTRAL_SOURCE_REPAIRS.get(previous["stable_id"])
+                    if repair:
+                        review_path = ROOT / repair["review_record"]
+                        review_record = json.loads(review_path.read_text(encoding="utf-8"))
+                        if (review_record.get("stable_id") != previous["stable_id"] or
+                                review_record.get("decision") !=
+                                "source punctuation normalized against exact same-byte PyMuPDF page extraction; translation omission documented separately; no replacement English translation invented" or
+                                (raw.get("source_witness") or {}).get("clause_text_sha256") !=
+                                repair["corrected_clause_sha256"] or
+                                provision["source"].get("source_text_sha256") !=
+                                repair["corrected_clause_sha256"] or
+                                provision.get("source_witness_status") !=
+                                "exact_clause_span_verified_in_locked_pdf"):
+                            raise SystemExit(f"Central source repair evidence no longer matches {previous['stable_id']}")
+                        provision["source"]["source_repair_review"] = {
+                            "review_record": repair["review_record"],
+                            "review_record_sha256": hashlib.sha256(review_path.read_bytes()).hexdigest(),
+                            "status": "central_exact_source_recovery_reviewed",
+                        }
                     if alignment:
                         provision["stage4_source_text_reconciliation"] = alignment
                         if alignment["resolution_status"] == "stage4_proof_to_text_alignment_pending":

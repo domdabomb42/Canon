@@ -1,0 +1,100 @@
+{
+  "review": "independent_coordinator_source_inventory_reassessment",
+  "worker": 1,
+  "batch": 9,
+  "primary_credit": 0,
+  "prior_verified_inventory_sha256": "ff7696b0b9fedd880e055c4ff502d7b0c2fd2fa5659d4b49a2edf2c739e8fb56",
+  "regenerated_inventory_sha256": "192d7772ff679d2d0020eb0be56cd0a7bf19b6a2020e3875eb661b38763b9c04",
+  "regenerated_corpus_sha256": "1c16011ec7b9b0edb1d185fe9b1b6ab23a5085ee8731ba7a768141ea8949c464",
+  "identity_count": 3442,
+  "identity_set_unchanged": true,
+  "latin_differences": [
+    {
+      "canon": 229,
+      "clause": "p2",
+      "source_correction_id": "WEB-229-P2",
+      "prior_latin_sha256": "0137f9f7e5d8be5e0dda84fecce7bcca1a2a111d99ee91c8af40962f9e590cdc",
+      "regenerated_latin_sha256": "18f01e7f4c5a6c5883c6b25ff89b0dc47c7dd29e39610d7f2621a2f278afc269",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "accepted"
+    },
+    {
+      "canon": 234,
+      "clause": "p1",
+      "source_correction_id": "WEB-234-P1",
+      "prior_latin_sha256": "fb8343cd71d200ea86c3f84f4e834053282bc0419022a6ad4bddab6ed47440ad",
+      "regenerated_latin_sha256": "be45b390eadc01b53438b94269eb6f9f6826eacc0bf59e24ce91c32c59282316",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "accepted_as_exact_locked_AAS_OCR_source_history"
+    },
+    {
+      "canon": 234,
+      "clause": "p2",
+      "source_correction_id": "WEB-234-P2",
+      "prior_latin_sha256": "d6352f42cd59c23ddd20312492000acf373c146add76e1abc1775ce0b824e73a",
+      "regenerated_latin_sha256": "48ba368eb87ec7e5a0dbf1b498a02a4b050ce3e812c90844109a8b97a7ce023e",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "accepted_as_exact_locked_AAS_OCR_source_history"
+    },
+    {
+      "canon": 242,
+      "clause": "p1",
+      "source_correction_id": "WEB-242-P1",
+      "prior_latin_sha256": "fc87ef0ba6eb0d7292c1bef20f8c971ab761922f9f14e0d8349af53d01e0069f",
+      "regenerated_latin_sha256": "dd1d229b4a0b70078ede324f36e6276ea0638477cf0e9286393734a416aa19d8",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "accepted_as_exact_locked_AAS_OCR_source_history"
+    },
+    {
+      "canon": 844,
+      "clause": "p4",
+      "source_correction_id": "WEB-844-P4",
+      "prior_latin_sha256": "e5e82d824f71c9eb603b3de13f3521ea9586947c3519854e70f8a3d3da57b802",
+      "regenerated_latin_sha256": "9d5d61ec460660cb159a7570248dfd773463dc43ea54601f12e0de6cfdad6c21",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "accepted"
+    },
+    {
+      "canon": 844,
+      "clause": "p5",
+      "source_correction_id": "WEB-844-P5",
+      "prior_latin_sha256": "1b51df298893c101fcebda44caf7884b4d66d8b0b35cf9a15852d6cf5c11a354",
+      "regenerated_latin_sha256": "86d55efa06bcb087ebb0a71547c280d40dd4c7ccdc4d198e88aee63dda93d930",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "accepted"
+    },
+    {
+      "canon": 861,
+      "clause": "p2",
+      "source_correction_id": "WEB-861-P2",
+      "prior_latin_sha256": "3910c1ea57df4030a395bb5d33a1a25c71bf298d563f2c6c1ad8162f3fda6472",
+      "regenerated_latin_sha256": "61fd3987fd3af8b2d346cc2b8abd12693df18d3db159a61d66019ee75d47b108",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "prior_central_commit_05d4bab"
+    },
+    {
+      "canon": 863,
+      "clause": "main",
+      "source_correction_id": "WEB-863-MAIN",
+      "prior_latin_sha256": "72fe7fb979b6432c2521e057aaa8b0d97afed7e62a821037982db528851f9a9b",
+      "regenerated_latin_sha256": "2e417f7a090bcb4037f24be5ee0a56ea74626e45c489594ec2d6bd441d3b3d48",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "prior_central_commit_05d4bab"
+    },
+    {
+      "canon": 889,
+      "clause": "p1",
+      "source_correction_id": "WEB-889-P1",
+      "prior_latin_sha256": "b77f5f11c7e3e6586c6e6a1d825bc2072fb81f9104fae02e8ca0ea6fe292cd67",
+      "regenerated_latin_sha256": "994c76285b85be546487ea368a6386ab920a1b48f8a4d5fc0d943ddb59314217",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "central_source_review": "prior_central_commit_41a124d"
+    }
+  ],
+  "other_reconciled_clause_fields_unchanged": true,
+  "stage5_saved_identities_reassessed": 3770,
+  "stage5_latin_text_hash_changes": 8,
+  "stage5_latin_source_page_hash_changes": 7,
+  "stage5_exact_source_verification_for_changes": true,
+  "review_limit": "Exact cached witness correspondence and generated source consistency only. Historical c230 p1 remains a separate open inventory/assignment issue; c230 p2 supplementary model gap remains Category 3 until Lean verification; no individual applicability or current law certification."
+}

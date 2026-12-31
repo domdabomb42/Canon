@@ -491,6 +491,19 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 self.assertIn("official_erratum_applicability_review_pending",
                               reviewed["unresolved_applicability"])
 
+    def test_registered_book1_stage4_proof_survives_source_refresh(self):
+        stable = "CIC:111:p1@CIC:111:whole:de_concordia_2016"
+        row = next(p for p in self.state["records"][110]["provisions"]
+                   if p["stable_id"] == stable)
+        source = next(p for p in json.loads(
+            (ROOT / "review/stage4/coverage.json").read_text(encoding="utf-8"))["provisions"]
+            if p.get("stable_id") == stable)
+        self.assertEqual(row["stage4_formalization_status"], "complete")
+        self.assertTrue(row["stage4_theorems"])
+        self.assertEqual(row["latin_excerpt_sha256"],
+                         hashlib.sha256(source["latin_text"].encode("utf-8")).hexdigest())
+        self.assertFalse(row["fully_integrated"])
+
     def test_canon_695_latin_in_english_page_is_not_counted_as_translation(self):
         coverage = json.loads((ROOT / "review/stage4/book2-coverage.json").read_text(encoding="utf-8"))["provisions"]
         roster = json.loads((ROOT / "review/all-canons.json").read_text(encoding="utf-8"))

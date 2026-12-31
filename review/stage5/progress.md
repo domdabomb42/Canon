@@ -19,24 +19,25 @@ Fully integrated: **0 canons, 0 provisions**. Partially integrated provisions: *
 
 ## Registered source text reconciliation
 
-Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amendment identities. 11 identities have a different Latin text hash in Stage 4 coverage; 0 proof-to-text mappings remain pending, and known alternate-extractor cases are separately identified. Identity-level hashes, source URLs, and prior Stage 4 source witnesses are in `progress.json`. No interpretive or law-in-force conclusion is recorded.
+Stage 5 reconciles exact pinned registered-instrument Latin slices for 446 amendment identities. 12 identities have a different Latin text hash in Stage 4 coverage; 0 proof-to-text mappings remain pending, and known alternate-extractor cases are separately identified. Identity-level hashes, source URLs, and prior Stage 4 source witnesses are in `progress.json`. No interpretive or law-in-force conclusion is recorded.
 
 ## Unresolved applicability issues
 
 - legislative_history_and_effective_scope_unverified: 3770 provision witnesses
-- english_witness_status_requires_review: 3025 provision witnesses
+- english_witness_status_requires_review: 3024 provision witnesses
 - authority_requires_case_review: 722 provision witnesses
 - exception_or_dispensation_requires_case_review: 637 provision witnesses
 - jurisdiction_requires_case_review: 502 provision witnesses
-- temporal_requires_case_review: 438 provision witnesses
+- temporal_requires_case_review: 437 provision witnesses
 - earlier_version_history_incomplete: 381 provision witnesses
 - english_translation_unavailable: 242 provision witnesses
 - precedence_or_conflict_requires_case_review: 142 provision witnesses
-- source_transcription_review_pending: 96 provision witnesses
-- source_witness_conflict_review_pending: 85 provision witnesses
-- translation_semantic_discrepancy_requires_review: 36 provision witnesses
-- official_erratum_applicability_review_pending: 20 provision witnesses
+- source_transcription_review_pending: 103 provision witnesses
+- source_witness_conflict_review_pending: 91 provision witnesses
+- translation_semantic_discrepancy_requires_review: 41 provision witnesses
+- official_erratum_applicability_review_pending: 23 provision witnesses
 - supplementary_authority_effective_scope_review_pending: 2 provision witnesses
+- published_latin_variant_review_pending: 1 provision witnesses
 - english_page_contains_latin_not_english_translation: 1 provision witnesses
 
 ## Book IV and VII Step 5 revisit
@@ -50,8 +51,8 @@ Source and theorem status is taken from the current main-branch Stage 4 coverage
 
 ## Source inventory change review
 
-Source inventory SHA-256 changed from `f1354dc83efb71195f2e9bc84dd2026728835d34d5009eafa1a5e7159dc2bca4` to `ff7696b0b9fedd880e055c4ff502d7b0c2fd2fa5659d4b49a2edf2c739e8fb56` after source reconciliation.
-All 3770 saved identities were reassessed; Latin text hash changes: 0; Latin source page hash changes: 0.
+Source inventory SHA-256 changed from `ff7696b0b9fedd880e055c4ff502d7b0c2fd2fa5659d4b49a2edf2c739e8fb56` to `192d7772ff679d2d0020eb0be56cd0a7bf19b6a2020e3875eb661b38763b9c04` after source reconciliation.
+All 3770 saved identities were reassessed; Latin text hash changes: 8; Latin source page hash changes: 7.
 English witness changes are recorded separately and do not certify translation quality or law in force.
 - CIC:1685:main@archive-7eb4bdf06c28: English text hash `f7ba54c43bff6727f97f0dd7651737662dafbaddb2e4c96aad9b4f6c19e62732` to `92cf216d9ca2cd88d1a85275192309d7b68e27d6a878a4d45d7d77c06fe9318c`; The earlier embedded c.1685 notification/register text was replaced by the translation under the revised Briefer Process heading.
 
@@ -84,7 +85,7 @@ English witness changes are recorded separately and do not certify translation q
 - Canons 151–175 (Book 1 at end): 25 mechanically assessed; 49 provisions; 15 with specific condition cues; 0 fully integrated.
 - Canons 176–200 (Book 1 at end): 25 mechanically assessed; 60 provisions; 18 with specific condition cues; 0 fully integrated.
 - Canons 201–225 (Book 2 at end): 25 mechanically assessed; 39 provisions; 5 with specific condition cues; 0 fully integrated.
-- Canons 226–250 (Book 2 at end): 25 mechanically assessed; 54 provisions; 14 with specific condition cues; 0 fully integrated.
+- Canons 226–250 (Book 2 at end): 25 mechanically assessed; 54 provisions; 13 with specific condition cues; 0 fully integrated.
 - Canons 251–275 (Book 2 at end): 25 mechanically assessed; 47 provisions; 16 with specific condition cues; 0 fully integrated.
 - Canons 276–300 (Book 2 at end): 25 mechanically assessed; 56 provisions; 21 with specific condition cues; 0 fully integrated.
 - Canons 301–325 (Book 2 at end): 25 mechanically assessed; 47 provisions; 16 with specific condition cues; 0 fully integrated.

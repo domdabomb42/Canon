@@ -225,7 +225,15 @@
           }
         }
       ],
-      "promulgation_date": null
+      "promulgation_date": "2022-02-15",
+      "publication_date": "2022-02-15",
+      "publication_evidence": {
+        "source_proposal": "review/audit/comprehensive-semantic/worker-1/batch-009-source-remediation-proposal.json",
+        "source_proposal_sha256": "fb73915330b567a6136691730a5f97bc79135de18a6b170c4275736ab2ddae76",
+        "named_publication": "L?Osservatore Romano",
+        "vatican_bulletin": "15 February 2022",
+        "review_limit": "Instrument publication provenance; no individual provision applicability or later law-in-force certification."
+      }
     },
     "expedit_2023": {
       "effective_date": "2023-05-07",

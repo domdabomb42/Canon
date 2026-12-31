@@ -388,6 +388,11 @@ def build() -> dict:
         and entry.get("controlling_witness", "").endswith("AAS-75-1983-II-ocr.pdf")
         and 747 <= int(entry["canon"]) <= 833
     }
+    official_errata = {
+        (int(entry["canon"]), entry["provision"]): entry
+        for entry in read("data/source_corrections.json")["official_errata_witnesses"]
+        if 747 <= int(entry["canon"]) <= 833
+    }
     rows = []
     for n, canon in canon_by_num.items():
         selected = {c["id"]: c for c in rec_by_id[canon["id"]]["clauses"]}
@@ -466,6 +471,8 @@ def build() -> dict:
                     "and its registered official erratum where applicable. The archive remains pinned "
                     "to its exact raw HTML witness."
                 )
+            if (n, clause["id"]) in official_errata:
+                row["official_erratum_witness"] = official_errata[(n, clause["id"])]
             rows.append(row)
 
     version = next(v for v in versions if v["id"] == "CIC:750:whole:ad_tuendam_fidem_1998")

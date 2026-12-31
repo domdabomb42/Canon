@@ -416,6 +416,216 @@
       "law_in_force_certified": false,
       "effective_date_status": "The source records the 1988 decision and its 1989 AAS publication; this record does not determine an effective date or certify present law-in-force status.",
       "application_status": "Historical authentic-interpretation source is individually collated; Stage 4 modeling and present applicability remain under central review."
+    },
+    {
+      "id": "authentic_interpretation_230p2_1992",
+      "effect_kind": "authentic_interpretation",
+      "related_cic_canons": [
+        230
+      ],
+      "anchor_stable_id": "CIC:230:p2@archive-be259afe3e25",
+      "textual_replacement": false,
+      "law_in_force_certified": false,
+      "plenary_date": "1992-06-30",
+      "pontifical_approval_and_order_of_promulgation": "1992-07-11",
+      "publication_citation": "AAS 86 (1994), pp. 541–542",
+      "effective_date": null,
+      "summary": "Temporary liturgical functions under c.230 §2 include service at the altar for lay men and women, subject to Apostolic See instructions.",
+      "source_witnesses": [
+        {
+          "source_url": "https://www.delegumtextibus.va/content/testilegislativi/it/interpretazioni-autentiche/can230-par2.html",
+          "cache_path": "data/raw/instruments/interpretation_230p2_1992.html",
+          "source_sha256": "80e9321400c183dc7eceb994d7d3311388c23984f145f1b784e7edcbd2e22b3d",
+          "coordinates": {
+            "coordinate": "normalized_page_text",
+            "page_text_sha256": "dd3647a906e81d9d25fff099b53d67764e5ef3630dc4653d429e5dcecc12b5cc",
+            "start": 668,
+            "end": 728,
+            "slice_sha256": "9dd142684abb84871f1c4cc7419f5a94ed3a78f064343d44d6a49fb9ebab8be7",
+            "slice_text": "Affirmative et iuxta instructiones a Sede Apostolica dandas."
+          }
+        },
+        {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-86-1994-ocr.pdf",
+          "cache_path": "data/raw/supplemental/AAS-86-1994-ocr.pdf",
+          "source_sha256": "c79d5da590d1124444a90b1acb56778fd8ad054e45013852666eb99722c34b1b",
+          "coordinates": {
+            "coordinate": "normalized_pdf_page_text",
+            "page_index": 540,
+            "printed_page": 541,
+            "page_text_sha256": "afee87a5844d15ab9e9a56d33668ddd61b6380c05aae9db4a41ee6a0a62b4cdc",
+            "slices": [
+              {
+                "label": "response",
+                "start": 494,
+                "end": 554,
+                "slice_sha256": "9dd142684abb84871f1c4cc7419f5a94ed3a78f064343d44d6a49fb9ebab8be7",
+                "slice_text": "Affirmative et iuxta instructiones a Sede Apostolica dandas."
+              },
+              {
+                "label": "approval",
+                "start": 707,
+                "end": 724,
+                "slice_sha256": "83cf6864de6eddbb9ef65159d22add408dd033bb636541f99622a3db14c2901f",
+                "slice_text": "promulgari iussit"
+              },
+              {
+                "label": "audience",
+                "start": 606,
+                "end": 619,
+                "slice_sha256": "088e807d654d31496fb16e4cefcb0cbaf2ffebc8cf20db60616e0fdd5fb65c6a",
+                "slice_text": "11 Iulii 1992"
+              }
+            ]
+          }
+        },
+        {
+          "source_url": "https://www.vatican.va/archive/aas/documents/AAS-86-1994-ocr.pdf",
+          "cache_path": "data/raw/supplemental/AAS-86-1994-ocr.pdf",
+          "source_sha256": "c79d5da590d1124444a90b1acb56778fd8ad054e45013852666eb99722c34b1b",
+          "coordinates": {
+            "coordinate": "normalized_pdf_page_text",
+            "page_index": 541,
+            "printed_page": 542,
+            "page_text_sha256": "62159a3326b357ab2d5f3b79bb38b0820335d6542cc4f0e95913e05e6d3b6a65",
+            "slices": [
+              {
+                "label": "permissive_scope",
+                "start": 68,
+                "end": 106,
+                "slice_sha256": "666a156561acdde48e13758cea4be4e2737371d9c7386958b83c7b81d2c13fd8",
+                "slice_text": "vim habet permittendi non praecipiendi"
+              },
+              {
+                "label": "diocesan_consultation",
+                "start": 288,
+                "end": 329,
+                "slice_sha256": "0b0c5d25cf2c23f67981c85d1f664c6b351f7cffdd7a57f76a941bb46224cdc8",
+                "slice_text": "Conferentiae Episcoporum audita sententia"
+              },
+              {
+                "label": "temporary_deputation",
+                "start": 1386,
+                "end": 1411,
+                "slice_sha256": "cbdd1d0f7778e0e6decb6b008dafb9aace4cc304fb70a9be5d875ef71cc4eef1",
+                "slice_text": "ex temporanea deputatione"
+              }
+            ]
+          }
+        }
+      ],
+      "prior_full_source_collation": "supplemental-sources/c230p2-authentic-interpretation-evidence.json",
+      "subsequent_application": {
+        "id": "c230p2_notitiae_2451_00_l_2001",
+        "kind": "published_congregation_application_letter",
+        "signed_date": "2001-07-27",
+        "citation": "Notitiae 37 (2001), nn. 421–422, pp. 397–399",
+        "law_in_force_certified": false,
+        "textual_replacement": false,
+        "source_witnesses": [
+          {
+            "source_url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-37-%282001%29/Notitiae-421-422-2001.pdf",
+            "cache_path": "data/raw/instruments/notitiae_37_2001_421_422.pdf",
+            "source_sha256": "085afb782f4d515708ba9f0cdae24a958f7172f88aacd80cee8b8c592ec42e7e",
+            "coordinates": {
+              "coordinate": "normalized_pdf_page_text",
+              "page_index": 94,
+              "printed_page": 397,
+              "page_text_sha256": "bd6c4e6389f558332d7c2cadaee7c92b78f7041a4d8a42003ddde96b8c2bc16d",
+              "slices": [
+                {
+                  "label": "protocol",
+                  "start": 785,
+                  "end": 794,
+                  "slice_sha256": "b6fb319c340f25195ea1fd83f2aa11adba12133330c5c7703d1120de5e6ba258"
+                },
+                {
+                  "label": "letter_date",
+                  "start": 795,
+                  "end": 808,
+                  "slice_sha256": "263c03795a46c94171412716ca9c135967661039740e8784ca08446e0a2fec40"
+                },
+                {
+                  "label": "application_distinction",
+                  "start": 1571,
+                  "end": 1601,
+                  "slice_sha256": "f5b982508ea95956757151e050d7a1622e64ec8d2752e30fca843c5585d189d7"
+                }
+              ]
+            },
+            "visual_page_sha256": "ea0dea08be22ebd1c78867d72e5aca69ce31330b41e58a708c6e2de0db02f9ab"
+          },
+          {
+            "source_url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-37-%282001%29/Notitiae-421-422-2001.pdf",
+            "cache_path": "data/raw/instruments/notitiae_37_2001_421_422.pdf",
+            "source_sha256": "085afb782f4d515708ba9f0cdae24a958f7172f88aacd80cee8b8c592ec42e7e",
+            "coordinates": {
+              "coordinate": "normalized_pdf_page_text",
+              "page_index": 95,
+              "printed_page": 398,
+              "page_text_sha256": "46d4391b9733a11d01e8f4a0703710ee43f96cba9f8b9da55974aa9713d2044d",
+              "slices": [
+                {
+                  "label": "bishop_permission",
+                  "start": 1139,
+                  "end": 1162,
+                  "slice_sha256": "402a454599bdd21bc69719860fbe3755f2d89a069d60106a35ef148ec01e4f55"
+                },
+                {
+                  "label": "limit_on_compulsion",
+                  "start": 2246,
+                  "end": 2285,
+                  "slice_sha256": "fd17fa149d607b7322f8db5ba1193d6a637ebbcefa42180476ca94e806e74a21"
+                },
+                {
+                  "label": "non_exclusion",
+                  "start": 2166,
+                  "end": 2194,
+                  "slice_sha256": "857a795b0a3325e9865598e61c3c240ceee8d787e22143f0f91c203ae6ead800"
+                }
+              ]
+            },
+            "visual_page_sha256": "5c68734690d9f12ba32f6ad844b7faa34ddd0890e427b5406518b3c9a4706040"
+          },
+          {
+            "source_url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-37-%282001%29/Notitiae-421-422-2001.pdf",
+            "cache_path": "data/raw/instruments/notitiae_37_2001_421_422.pdf",
+            "source_sha256": "085afb782f4d515708ba9f0cdae24a958f7172f88aacd80cee8b8c592ec42e7e",
+            "coordinates": {
+              "coordinate": "normalized_pdf_page_text",
+              "page_index": 96,
+              "printed_page": 399,
+              "page_text_sha256": "d30668c75a32028951165f2171d681507657dd38b02a66661ee002fe34bbe8cf",
+              "slices": [
+                {
+                  "label": "individual_entitlement",
+                  "start": 624,
+                  "end": 667,
+                  "slice_sha256": "439ac93ab721e10872833c4c183b9d42ca58b5c20344a0a35c858742e4e8de33"
+                }
+              ]
+            },
+            "visual_page_sha256": "787717526168d7e76373be55dd56b57ef0ddb8ac554ea9ade697e5f7a2594276"
+          }
+        ],
+        "summary": "Within the diocesan territory permission can be given by the diocesan bishop after hearing the conference opinion. The authorization may neither exclude men or boys nor require diocesan priests to use female servers. The absence of an individual entitlement and the obligation to support boys’ server groups are recalled.",
+        "independent_reference_limit": "The published letter reports a 23 July 2001 Pontifical Council reply. This verifies the report within the letter only; no independently published witness of that reply is identified.",
+        "declaration_mapping_limit": "Supplementary application evidence only. The noncompulsion and nonexclusion limits are queued for separate Category 3 verification; no current applicability asserted."
+      },
+      "proposed_stage4_declarations": [
+        "AltarServicePermissionByAuthenticInterpretation230p2",
+        "AltarServiceEntitlementExcludedByAuthenticInterpretation230p2",
+        "MaleServerGroupSupportDutyByCircular230p2",
+        "FemaleAltarPermissionExplanationDutyByCircular230p2",
+        "canon230p2_temporary_lector_designation_and_other_lawful_functions"
+      ],
+      "review_limits": "Keep the authentic response, 15 March 1994 Circular, 27 July 2001 supplementary application, 2004 instruction and c.230 §1 stable ministry distinct. Individual operative diocesan regulations and legal effect dates remain qualified.",
+      "central_source_review": {
+        "reviewer": "coordinator",
+        "decision": "accepted_as_nontextual_source_effect",
+        "proposal_sha256": "fb73915330b567a6136691730a5f97bc79135de18a6b170c4275736ab2ddae76",
+        "limit": "Historical source association only. No effective-date or present law-in-force certification; supplementary 2001 application retained separately."
+      }
     }
   ]
 }
