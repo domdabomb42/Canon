@@ -30414,6 +30414,26 @@
               }
             }
           ],
+          "supplementary_application_effects": [
+            {
+              "application_id": "c230p2_notitiae_2451_00_l_2001",
+              "distinct_from_authentic_interpretation_id": "authentic_interpretation_230p2_1992",
+              "declarations": [
+                "MaleAltarServerGroup",
+                "FemaleAltarServiceAuthorizationCase",
+                "LimitsApplyByAltarServiceLetter2001",
+                "CompulsionProhibitedByAltarServiceLetter2001",
+                "ExclusionProhibitedByAltarServiceLetter2001",
+                "AuthorizationMeetsAltarServiceLetter2001Limits",
+                "altar_service_letter_2001_forbids_compulsion_and_exclusion",
+                "FemaleAltarServiceMeetsLetter2001Limits",
+                "female_altar_service_letter_2001_scope_preserves_distinct_permission"
+              ],
+              "source_spans_verified": 7,
+              "individual_applicability": "qualified_review_pending",
+              "law_in_force_certified": false
+            }
+          ],
           "source_span": {
             "coordinate": "normalized_page_text",
             "start": 9659,

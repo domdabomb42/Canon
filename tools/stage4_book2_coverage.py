@@ -2144,7 +2144,31 @@ def build() -> dict:
             application = entry.get("subsequent_application")
             if application:
                 from book2_source_supplements import verify_published_application_letter
-                verify_published_application_letter(ROOT, application)
+                checked = verify_published_application_letter(ROOT, application)
+                if entry["id"] == "authentic_interpretation_230p2_1992":
+                    application_declarations = [
+                        "MaleAltarServerGroup", "FemaleAltarServiceAuthorizationCase",
+                        "LimitsApplyByAltarServiceLetter2001",
+                        "CompulsionProhibitedByAltarServiceLetter2001",
+                        "ExclusionProhibitedByAltarServiceLetter2001",
+                        "AuthorizationMeetsAltarServiceLetter2001Limits",
+                        "altar_service_letter_2001_forbids_compulsion_and_exclusion",
+                        "FemaleAltarServiceMeetsLetter2001Limits",
+                        "female_altar_service_letter_2001_scope_preserves_distinct_permission",
+                    ]
+                    if (checked < 1 or
+                            any(name not in declaration_kinds[module] for name in application_declarations) or
+                            not any(declaration_kinds[module][name] in {"theorem", "lemma"}
+                                    for name in application_declarations)):
+                        raise ValueError("2001 c230 p2 application mapping or source verification missing")
+                    row.setdefault("supplementary_application_effects", []).append({
+                        "application_id": application["id"],
+                        "distinct_from_authentic_interpretation_id": entry["id"],
+                        "declarations": application_declarations,
+                        "source_spans_verified": checked,
+                        "individual_applicability": "qualified_review_pending",
+                        "law_in_force_certified": False,
+                    })
             row.setdefault("supplementary_authentic_interpretations", []).append({
                 "effect_id": entry["id"],
                 "declarations": declarations,

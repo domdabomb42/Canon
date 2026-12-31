@@ -50,3 +50,24 @@ def test_c242_earlier_archive_english_is_not_attributed_to_1983_latin():
     assert row["translation_semantic_discrepancy"]["later_version_id"] == (
         "CIC:242:p1:competentias_2022"
     )
+
+
+def test_c230_2001_application_maps_separately_from_1992_interpretation():
+    rows = {row["stable_id"]: row for row in coverage.build()["provisions"]}
+    row = rows["CIC:230:p2@archive-be259afe3e25"]
+    interpretation = row["supplementary_authentic_interpretations"][0]
+    application = row["supplementary_application_effects"][0]
+    assert interpretation["effect_id"] == "authentic_interpretation_230p2_1992"
+    assert application["application_id"] != interpretation["effect_id"]
+    assert application["distinct_from_authentic_interpretation_id"] == interpretation["effect_id"]
+    assert application["source_spans_verified"] == 7
+    assert "altar_service_letter_2001_forbids_compulsion_and_exclusion" in application["declarations"]
+    assert application["individual_applicability"] == "qualified_review_pending"
+    assert application["law_in_force_certified"] is False
+    stage5 = coverage.read("review/stage5/progress.json")
+    saved = next(p for p in stage5["records"][229]["provisions"]
+                 if p["stable_id"] == row["stable_id"])
+    assert saved["supplementary_application_effects"][0]["application_id"] == (
+        application["application_id"]
+    )
+    assert saved["fully_integrated"] is False

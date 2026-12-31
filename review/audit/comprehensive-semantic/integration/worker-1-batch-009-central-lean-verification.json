@@ -1,0 +1,53 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "integration_branch": "integration/worker1-batch009",
+  "verification_scope": "central isolated worktree after source refresh and supplemental c230 models",
+  "merged_batch_fixture": {
+    "log": "review/audit/comprehensive-semantic/integration/worker-1-batch-009-merged-fixture.log",
+    "log_sha256": "551619a082bed49d5dde162347d7aa5d0b68d02d12175fe65fc39efb168d8df3",
+    "inspected_declarations": 343,
+    "axiom_free": 318,
+    "propext_only": 19,
+    "propext_and_quot_sound": 6,
+    "unapproved_axioms": 0,
+    "lean_errors": 0
+  },
+  "supplemental_c230p1_original_1983": {
+    "log": "review/audit/comprehensive-semantic/integration/worker-1-b009-c230p1-1983-fixture.log",
+    "log_sha256": "25c900ec38b346cdccc09e29e35f2b60c7f900b68d29fe4f0cfd89182cd5e515",
+    "inspected_declarations": 20,
+    "axiom_free": 20,
+    "lean_errors": 0,
+    "primary_credit": 0
+  },
+  "supplemental_c230p2_2001": {
+    "log": "review/audit/comprehensive-semantic/integration/worker-1-b009-c230p2-2001-fixture.log",
+    "log_sha256": "477630e0b82e37aab1f37b20ccaadd0632f05a4a1bf955871394ca2ba0a1d539",
+    "inspected_declarations": 20,
+    "axiom_free": 20,
+    "lean_errors": 0,
+    "primary_credit": 0
+  },
+  "full_build": {
+    "log": "review/audit/comprehensive-semantic/integration/worker-1-b009-central-lake-build.log",
+    "log_sha256": "10c2d494df7ff9c352e298ef142660a6488d91dae77598889186685e4406ea0d",
+    "jobs": 1986,
+    "result": "success"
+  },
+  "proof_integrity": {
+    "artifact": "results/proof_dependencies.json",
+    "artifact_sha256": "432a0fdc2b15e400057753220476d1361eacb6c8e70b64ef6f6e3b309a147fc5",
+    "declarations": 22304,
+    "theorems": 9978,
+    "violations": 0,
+    "lean_exit_code": 0,
+    "allowed_foundational_axioms": ["propext", "Quot.sound"]
+  },
+  "focused_python_regressions": {
+    "command": "python -m pytest -q tests/test_worker1_batch009_central_source_registration.py tests/test_stage4_book2_inventory.py tests/test_stage5_applicability_review.py",
+    "passed": 52,
+    "failed": 0
+  },
+  "acceptance_limit": "This proves compilation and reported axiom dependencies for the tested declarations. It does not certify source transcription, legal interpretation, individual applicability, or acceptance of Batch 009. Existing Category 2 source/version findings remain under review."
+}

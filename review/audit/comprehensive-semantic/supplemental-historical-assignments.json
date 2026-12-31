@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "generation": "six-worker-v2-20261220-supplement-1",
+  "assignment_kind": "separate_historical_supplement",
+  "owner_worker": 1,
+  "queue": [
+    "CIC:230:p1@1983-aas-85cd71a9fcf1"
+  ],
+  "status": "assigned_for_independent_historical_model_and_source_review",
+  "primary_credit": 0,
+  "frozen_primary_denominator": 3770,
+  "frozen_assignment_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "frozen_inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6",
+  "immutable_proposal_sha256": "3028e52127461a2a6741ac2a558b78582256e73bd5edbe67c08d69da13e4c9ee",
+  "controlling_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "controlling_clause_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+  "checkpoint_completed": 0,
+  "required_gates": [
+    "separate 1983 male-specific source and model assessment",
+    "positive negative and boundary regressions",
+    "Lean kernel and axiom dependency checks",
+    "central source/version review",
+    "separate downstream provenance without changing fixed 3770 primary credits"
+  ],
+  "decision_limit": "This assigns one discovered historical witness outside the frozen primary roster. It neither declares the existing 2021 archive wording false nor certifies 1983 text as current law. Category 2 remains open until review and downstream propagation."
+}

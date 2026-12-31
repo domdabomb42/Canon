@@ -323,7 +323,8 @@ def translation_metadata(row: dict) -> dict:
                 span[key] = witness[key]
     result = {"translation_span": span}
     for key in ("instrument_publication_witnesses", "published_latin_variant",
-                "historical_source_inventory_candidate", "supplementary_authentic_interpretations"):
+                "historical_source_inventory_candidate", "supplementary_authentic_interpretations",
+                "supplementary_application_effects"):
         if row.get(key):
             result[key] = row[key]
     discrepancy = row.get("translation_semantic_discrepancy")
@@ -349,7 +350,8 @@ def sync_translation_metadata(provision: dict, row: dict) -> dict:
     for key in ("translation_semantic_discrepancy", "alternate_english_witness",
                 "alternate_english_span_verified", "alternate_english_witness_status",
                 "instrument_publication_witnesses", "published_latin_variant",
-                "historical_source_inventory_candidate", "supplementary_authentic_interpretations"):
+                "historical_source_inventory_candidate", "supplementary_authentic_interpretations",
+                "supplementary_application_effects"):
         if key not in metadata:
             updated.pop(key, None)
     issues = set(updated.get("unresolved_applicability", []))

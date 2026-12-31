@@ -127,7 +127,7 @@ theorem worker1_c230p1_1983_unique_actual_event_cannot_be_retimed
     (different : otherTime ≠ c.role.baptismalPerson.assessedAt)
     (occurred : c.role.baptismalPerson.facts.facts.eventOccurred c.conferralEvent otherTime) :
     ¬ QualifiedStableMinistryConferralByCanon230p1Original1983 c :=
-  fun h => different (c.role.baptismalPerson.facts.event_unique c.conferralEvent otherTime
+  fun h => different (event_unique c.role.baptismalPerson.facts c.conferralEvent otherTime
     c.role.baptismalPerson.assessedAt occurred h.2.2.2.1)
 #print axioms worker1_c230p1_1983_unique_actual_event_cannot_be_retimed
 

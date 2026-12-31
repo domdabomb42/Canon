@@ -1,0 +1,49 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "stable_id": "CIC:230:p2@archive-be259afe3e25",
+  "issue_category": "CATEGORY_3",
+  "finding": "2001 published application limits on female altar service authorization needed a separate conditional model",
+  "source_review": {
+    "authentic_interpretation_id": "authentic_interpretation_230p2_1992",
+    "application_id": "c230p2_notitiae_2451_00_l_2001",
+    "application_kind": "published_congregation_application_letter",
+    "source_url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-37-%282001%29/Notitiae-421-422-2001.pdf",
+    "locked_pdf_sha256": "085afb782f4d515708ba9f0cdae24a958f7172f88aacd80cee8b8c592ec42e7e",
+    "independently_read_source_points": [
+      "diocesan bishop permission within his territory",
+      "authorization may not require priests of the diocese to use female altar servers",
+      "authorization may not exclude men or boys",
+      "no individual entitlement to altar service"
+    ],
+    "source_evidence": "Official Notitiae 37 (2001) pp397-399, Prot. 2451/00/L; exact locked slices verified by the Book II source supplement tests."
+  },
+  "model_review": {
+    "commit": "6d45e382e1e7288231c77ac294b47952469b8db4",
+    "declarations_mapped": 9,
+    "distinct_1992_permission_and_2001_application": true,
+    "conditional_case_assumptions": [
+      "issued authorization and time",
+      "bishop/diocese match",
+      "letter application established",
+      "contents reviewed"
+    ],
+    "no_actual_case_or_current_law_conclusion": true,
+    "positive_negative_boundary_fixture": "tests/fixtures/comprehensive_semantic_worker_1_c230p2_letter_2001_supplement.lean"
+  },
+  "status": "source_model_and_lean_proof_gates_verified_pending_batch_integration",
+  "central_verification": {
+    "fixture_axiom_inspections": 20,
+    "fixture_unapproved_axiom_dependencies": 0,
+    "fixture_log": "review/audit/comprehensive-semantic/integration/worker-1-b009-c230p2-2001-fixture.log",
+    "fixture_log_sha256": "477630e0b82e37aab1f37b20ccaadd0632f05a4a1bf955871394ca2ba0a1d539",
+    "full_build_jobs": 1986,
+    "full_build_success": true,
+    "proof_dependency_declarations": 22304,
+    "proof_dependency_theorems": 9978,
+    "proof_dependency_violations": 0,
+    "proof_dependency_lean_exit_code": 0
+  },
+  "primary_credit": 0,
+  "review_limit": "The source-relative model and its Lean/proof gates are verified, without determining whether a particular diocesan authorization is governed, compliant or in force. This supplemental repair carries zero primary or integrated batch credit pending resolution of all Batch 009 gates."
+}
