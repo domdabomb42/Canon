@@ -1,0 +1,42 @@
+{
+  "stable_id": "CIC:1378:p2@1983-aas-85cd71a9fcf1",
+  "disposition": "historical_translation_witness_independently_verified_pending_batch_integration",
+  "primary_credit_delta": 0,
+  "source_scope": "Historical 1983 comparative translation only. The witness does not certify current law-in-force or settle application to a case.",
+  "latin_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+    "sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+    "page_zero_based": 23,
+    "clip": [306, 552, 556, 583],
+    "raw_sha256": "06ab596a7e4c9736c5beecb3f968a2e0746194a8394f78e2615bb83e93d44673",
+    "raw_marker_codepoints": ["U+00A7", "U+0032", "U+002E", "U+0020"],
+    "normalization": "Remove only the leading structural label '§2. ' after preserving raw clip bytes/hash; collapse line wrapping and whitespace.",
+    "normalized_text": "In poenam latae sententiae interdicti vel, si sit clericus, suspensionis incurrit:",
+    "normalized_sha256": "6a60a7a6278cbc12ae10ad2e62b30fb95a0276a2442b808183fa7d30e32da34e",
+    "comparison_note": "The synopsis prints 'incurrit:'; the AAS identity uses 'incurrit :'. Both exact punctuation forms remain preserved."
+  },
+  "english_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+    "sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+    "page_zero_based": 27,
+    "clip": [326, 486, 540, 529],
+    "raw_sha256": "64837def89abf477e464a436e2fc7536cb462d6517f1ea037ba225bf61a5aadf",
+    "normalized_text": "The following incur a latae sententiae penalty of interdict or, if a cleric, a latae sententiae penalty of suspension:",
+    "normalized_sha256": "821bc136d36cd75a150d251553a669f18263b6d1b36f40ff9ec0edde1e108efc"
+  },
+  "visual_evidence": [
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p2-synopsis-la.png",
+      "sha256": "bf5c6dfbab1080e2706d31b96731e375ab321784a31f2e7bf862decc6a4f3f4b"
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p2-synopsis-en.png",
+      "sha256": "f5efb001f17cfed4a20d7b2b7a36be9ccab9445c153f9190877fcb8ce31961a3"
+    }
+  ],
+  "review_checks": [
+    "Recomputed source PDF hashes and clipped extraction hashes from the local official synopsis PDFs.",
+    "Verified exact §2 marker code points rather than relying on terminal-rendered glyphs.",
+    "Visually inspected both Latin and English clause crops."
+  ]
+}
