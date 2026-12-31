@@ -37,15 +37,16 @@
   "primary_checkpoint": 450,
   "primary_next_id": "CIC:242:p2@archive-be259afe3e25",
   "supplemental_checkpoint": {
-    "verified": 0,
+    "verified": 1,
     "drafted": 1,
     "assigned": 1,
-    "next_unverified_id": "CIC:230:p1@1983-aas-85cd71a9fcf1"
+    "next_unverified_id": null,
+    "centrally_integrated": 0
   },
   "initial_severity": "MAJOR",
   "current_severity": "UNRESOLVED",
   "severity_reason": "The preceding 2021 implementation matches only the 2021 archive and official replacement. A direct historical 1983 model was absent. The version-specific missing male qualification has been drafted; the historical draft is not yet kernel-verified or centrally attached.",
-  "status": "source_verified_and_model_drafted_pending_kernel_and_central_review",
+  "status": "kernel_verified_historical_supplement_pending_central_acceptance",
   "historical_latin": {
     "document": "AAS LXXV, Pars II (1983), printed p37",
     "pdf_path": "data/editions/book6_1983_aas.pdf",
@@ -231,9 +232,18 @@
     "original_1983_conferral_alone_excludes_support_and_remuneration_entitlement"
   ],
   "remaining_gates": [
-    "Targeted compilation of FaithfulRights and historical fixture",
-    "Direct proof and dependency checks for historical mappings and retained 2021 interoperability",
-    "Coordinator verifies supplemental historical source and separate source-to-declaration mapping",
-    "Independent historical reporting without altering frozen primary denominator or creating primary credit"
-  ]
+    "Separate downstream historical provenance and coordinator acceptance with zero primary credit"
+  ],
+  "subsequent_verification": {
+    "evidence_file": "batch-009-c230p1-historical-only-verification.json",
+    "source": "coordinator central integration kernel run independently checked in W1",
+    "proofs_verified": 14,
+    "mapped_declarations_verified": 6,
+    "verification_changes_grade_history": false,
+    "coordinator_disposition": "pending"
+  },
+  "lean_run_scope": {
+    "worker_supplement_draft_compiled_locally": false,
+    "central_gate_verified": true
+  }
 }

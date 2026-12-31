@@ -1,0 +1,114 @@
+{
+  "stage4": {
+    "proposed_stable_id": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "source_coordinates": [
+      {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "56f690f6fd8da22f7f476bd1a1cc319ecf449bc6eab65b5c3a5d1ab5bc8a9005",
+        "start": 1023,
+        "end": 1327,
+        "clause_text_sha256": "983fe07003c27913c2f972a4a9deacca18f14abdd5e5ba07a60d12dc6906678b",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcopo-\nrum conferentiae decreto statutis, per ritum liturgicum praescriptum \nad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen \nministeriorum collatio eisdem ius non confert ad sustentationem remu-\nnerationemve ab Ecclesia praestandam."
+      },
+      {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+        "start": 974,
+        "end": 1272,
+        "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+      },
+      {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a",
+        "start": 970,
+        "end": 1268,
+        "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+      }
+    ],
+    "status": "kernel_verified_historical_supplement_pending_central_acceptance",
+    "law_in_force_certified": false,
+    "historical_official_english_status": "translation_unavailable",
+    "supplemental_model_verification": {
+      "scope": "separate_historical_assignment",
+      "primary_credit": 0,
+      "assignment_generation": "six-worker-v2-20261220-supplement-1",
+      "verified_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayCandidateMeetsStableMinistryDecree",
+        "CanonLaw.Stage4.FaithfulRights.StableLectorAcolyteByCanon230p1Original1983",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedStableMinistryConferralByCanon230p1Original1983",
+        "CanonLaw.Stage4.FaithfulRights.FinancialEntitlementExcludedByCanon230p1Original1983",
+        "CanonLaw.Stage4.FaithfulRights.original_1983_stable_ministry_conferral_requires_male_lay_candidate",
+        "CanonLaw.Stage4.FaithfulRights.original_1983_conferral_alone_excludes_support_and_remuneration_entitlement"
+      ],
+      "verified_regression_count": 14,
+      "verified_latin_clause_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+      "proof_model_normalized_sha256": "4fc860e82184689c85b803674ae932302544ad62175e84b09d7ee59b6c66c72e",
+      "evidence_path": "review/audit/comprehensive-semantic/worker-1/batch-009-c230p1-historical-only-verification.json",
+      "evidence_normalized_sha256": "c04c898fac1bccf8eaee664b9ab78b8ef5b096a9dab7a86a5d18d183e8020ae2",
+      "coordinator_acceptance_pending": true
+    }
+  },
+  "stage5": {
+    "proposed_stable_id": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "source_coordinates": [
+      {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "56f690f6fd8da22f7f476bd1a1cc319ecf449bc6eab65b5c3a5d1ab5bc8a9005",
+        "start": 1023,
+        "end": 1327,
+        "clause_text_sha256": "983fe07003c27913c2f972a4a9deacca18f14abdd5e5ba07a60d12dc6906678b",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcopo-\nrum conferentiae decreto statutis, per ritum liturgicum praescriptum \nad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen \nministeriorum collatio eisdem ius non confert ad sustentationem remu-\nnerationemve ab Ecclesia praestandam."
+      },
+      {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+        "start": 974,
+        "end": 1272,
+        "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+      },
+      {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a",
+        "start": 970,
+        "end": 1268,
+        "clause_text_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+        "text": "Viri laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt ; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam."
+      }
+    ],
+    "status": "kernel_verified_historical_supplement_pending_central_acceptance",
+    "law_in_force_certified": false,
+    "historical_official_english_status": "translation_unavailable",
+    "supplemental_model_verification": {
+      "scope": "separate_historical_assignment",
+      "primary_credit": 0,
+      "assignment_generation": "six-worker-v2-20261220-supplement-1",
+      "verified_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayCandidateMeetsStableMinistryDecree",
+        "CanonLaw.Stage4.FaithfulRights.StableLectorAcolyteByCanon230p1Original1983",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedStableMinistryConferralByCanon230p1Original1983",
+        "CanonLaw.Stage4.FaithfulRights.FinancialEntitlementExcludedByCanon230p1Original1983",
+        "CanonLaw.Stage4.FaithfulRights.original_1983_stable_ministry_conferral_requires_male_lay_candidate",
+        "CanonLaw.Stage4.FaithfulRights.original_1983_conferral_alone_excludes_support_and_remuneration_entitlement"
+      ],
+      "verified_regression_count": 14,
+      "verified_latin_clause_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+      "proof_model_normalized_sha256": "4fc860e82184689c85b803674ae932302544ad62175e84b09d7ee59b6c66c72e",
+      "evidence_path": "review/audit/comprehensive-semantic/worker-1/batch-009-c230p1-historical-only-verification.json",
+      "evidence_normalized_sha256": "c04c898fac1bccf8eaee664b9ab78b8ef5b096a9dab7a86a5d18d183e8020ae2",
+      "coordinator_acceptance_pending": true
+    }
+  }
+}

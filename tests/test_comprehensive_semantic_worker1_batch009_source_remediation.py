@@ -1,4 +1,4 @@
-﻿"""Source-only regression tests for the Worker 1 Batch 009 supplemental handoff."""
+"""Source-only regression tests for the Worker 1 Batch 009 supplemental handoff."""
 import copy
 import json
 import sys
@@ -54,6 +54,15 @@ def test_exact_historical_c230p1_source_does_not_increase_frozen_credit(proposal
     assert original["proposed_stable_id"] not in rows
     row = rows[original["archive_identity"]]
     assert row["historical_source_inventory_candidate"]["proposed_stable_id"] == original["proposed_stable_id"]
+    provenance = row["historical_source_inventory_candidate"]
+    assert provenance["historical_official_english_status"] == "translation_unavailable"
+    verification = provenance["supplemental_model_verification"]
+    assert verification["scope"] == "separate_historical_assignment"
+    assert verification["assignment_generation"] == "six-worker-v2-20261220-supplement-1"
+    assert verification["verified_regression_count"] == 14
+    assert len(verification["verified_declarations"]) == 6
+    assert verification["primary_credit"] == 0
+    assert verification["coordinator_acceptance_pending"]
     assert row["latin_text"].startswith("Laici")
     assert rows[original["registered_replacement_identity"]]["latin_text"].startswith("Laici")
     assert original["controlling_witness"]["coordinate_variants"][1]["text"].startswith("Viri laici")

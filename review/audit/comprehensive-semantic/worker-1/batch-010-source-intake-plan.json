@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "worker": 1,
+  "batch": 10,
+  "primary_credit": 0,
+  "kind": "queue_and_source_intake_only",
+  "status": "waiting_for_batch009_acceptance_and_serial_compiler_slot",
+  "assignment_generation": "six-worker-v2-20261220",
+  "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
+  "frozen_inventory_sha256": "20d2d4a384484aa45cddae19c2c0f2ee4ed0f814b93d8d43ffcb10560dbc3fe6",
+  "frozen_primary_denominator": 3770,
+  "worker_primary_checkpoint": 450,
+  "worker_assigned_count": 792,
+  "ordinals": [
+    451,
+    500
+  ],
+  "exact_queue": [
+    {
+      "ordinal": 451,
+      "stable_id": "CIC:242:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 452,
+      "stable_id": "CIC:243:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 453,
+      "stable_id": "CIC:244:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 454,
+      "stable_id": "CIC:245:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 455,
+      "stable_id": "CIC:245:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 456,
+      "stable_id": "CIC:246:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 457,
+      "stable_id": "CIC:246:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 458,
+      "stable_id": "CIC:246:p3@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 459,
+      "stable_id": "CIC:246:p4@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 460,
+      "stable_id": "CIC:246:p5@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 461,
+      "stable_id": "CIC:247:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 462,
+      "stable_id": "CIC:247:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 463,
+      "stable_id": "CIC:248:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 464,
+      "stable_id": "CIC:249:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 465,
+      "stable_id": "CIC:250:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 466,
+      "stable_id": "CIC:251:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 467,
+      "stable_id": "CIC:252:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 468,
+      "stable_id": "CIC:252:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 469,
+      "stable_id": "CIC:252:p3@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 470,
+      "stable_id": "CIC:253:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 471,
+      "stable_id": "CIC:253:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 472,
+      "stable_id": "CIC:253:p3@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 473,
+      "stable_id": "CIC:254:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 474,
+      "stable_id": "CIC:254:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 475,
+      "stable_id": "CIC:255:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 476,
+      "stable_id": "CIC:256:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 477,
+      "stable_id": "CIC:256:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 478,
+      "stable_id": "CIC:257:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 479,
+      "stable_id": "CIC:257:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 480,
+      "stable_id": "CIC:258:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 481,
+      "stable_id": "CIC:259:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 482,
+      "stable_id": "CIC:259:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 483,
+      "stable_id": "CIC:260:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 484,
+      "stable_id": "CIC:261:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 485,
+      "stable_id": "CIC:261:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 486,
+      "stable_id": "CIC:262:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 487,
+      "stable_id": "CIC:263:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 488,
+      "stable_id": "CIC:264:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 489,
+      "stable_id": "CIC:264:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 490,
+      "stable_id": "CIC:265:main@CIC:265:whole:competentias_2022",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "registered_amendment_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 491,
+      "stable_id": "CIC:265:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 492,
+      "stable_id": "CIC:266:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 493,
+      "stable_id": "CIC:266:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 494,
+      "stable_id": "CIC:266:p3@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 495,
+      "stable_id": "CIC:267:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 496,
+      "stable_id": "CIC:267:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 497,
+      "stable_id": "CIC:268:p1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 498,
+      "stable_id": "CIC:268:p2@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 499,
+      "stable_id": "CIC:269:main@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    },
+    {
+      "ordinal": 500,
+      "stable_id": "CIC:269:maini1@archive-be259afe3e25",
+      "frozen_module": "CanonLaw/Stage4/ClericalIncardination.lean",
+      "frozen_version_track": "pinned_archive_page_witness",
+      "state": "queued_unclaimed"
+    }
+  ],
+  "frozen_module_counts": {
+    "CanonLaw/Stage4/SeminaryFormation.lean": 39,
+    "CanonLaw/Stage4/ClericalIncardination.lean": 11
+  },
+  "first_provision_source_intake": {
+    "stable_id": "CIC:242:p2@archive-be259afe3e25",
+    "latin_witness": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "cache": "data/raw/866548292b71c90c.html",
+      "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+      "locked": true,
+      "span": {
+        "start": 16109,
+        "end": 16211
+      },
+      "exact_span": "Normae Rationis, de qua in § 1, serventur in omnibus seminariis, tum dioecesanis tum interdioecesanis.",
+      "text": "Normae Rationis, de qua in § 1, serventur in omnibus seminariis, tum dioecesanis tum interdioecesanis."
+    },
+    "english_witness": {
+      "status": "pinned_page_clause_verified",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+      "cache": "data/raw/61e2579983c889b1.html",
+      "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+      "locked": true,
+      "span": {
+        "start": 16690,
+        "end": 16795
+      },
+      "exact_span": "All seminaries, both diocesan and interdiocesan, are to observe the norms of the program mentioned in §1.",
+      "text": "All seminaries, both diocesan and interdiocesan, are to observe the norms of the program mentioned in §1."
+    },
+    "flags_for_later_assessment": [
+      "Both diocesan and interdiocesan seminaries are explicit; scope to the legitimately applicable norms of the program referenced in c242 p1.",
+      "Compare the duty to follow program norms with actual observance. Check same seminary, diocesan or interdiocesan kind, exact governing version and specified norms.",
+      "Confirm how both separate c242 p1 approved and confirmed versions feed c242 p2 for the respective selected text; no automatic law-in-force assumption.",
+      "Prepare boundary cases for mismatch, missing performance, and both express institution types before any primary receipt."
+    ]
+  },
+  "process": "Begin only after Batch009 acceptance. Work one assigned identity at a time with exact source semantics, typed counterexamples, regressions, and proof checks. Do not claim receipt credit until individual verification."
+}

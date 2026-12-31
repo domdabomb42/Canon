@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "worker": 1,
+  "primary_credit": 0,
+  "historical_identity": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+  "assignment_generation": "six-worker-v2-20261220-supplement-1",
+  "assignment_raw_sha256": "f1b08912f50630038a1794b8ed160bd8d75f9ce9b17f51163d81efe2e514f3da",
+  "frozen_primary_denominator": 3770,
+  "primary_checkpoint": 450,
+  "status": "kernel_verified_historical_supplement_pending_central_acceptance",
+  "proof_model": "CanonLaw/Stage4/FaithfulRights.lean",
+  "proof_model_normalized_sha256": "4fc860e82184689c85b803674ae932302544ad62175e84b09d7ee59b6c66c72e",
+  "worker_source_handoff_commit": "fad44d9ea7b464ba3b422d2103e50b6aff60f13e",
+  "central_tree_head_at_log_review": "815cb70ba8b1fb6154a9a990dc0ccdfd0c69d931",
+  "original_worker_assessment_blob_sha256": "68aafff73ea30a5dd6a8c3e51eb78b24fd062ef709790258c41b68b46324c0d4",
+  "central_gate_log_validation": {
+    "tool_ran_in_central_tree": true,
+    "tool_ran_in_worker_tree": false,
+    "lake_build": {
+      "path": "review/audit/comprehensive-semantic/integration/worker-1-b009-central-lake-build.log",
+      "raw_sha256": "10c2d494df7ff9c352e298ef142660a6488d91dae77598889186685e4406ea0d",
+      "job_count": 1986,
+      "success": true
+    },
+    "fixtures": [
+      {
+        "path": "review/audit/comprehensive-semantic/integration/worker-1-batch-009-merged-fixture.log",
+        "raw_sha256": "551619a082bed49d5dde162347d7aa5d0b68d02d12175fe65fc39efb168d8df3",
+        "fixture": "tests/fixtures/comprehensive_semantic_worker_1_batch_009.lean",
+        "fixture_normalized_sha256": "6bb93cc5c645a97d6b8710ddcbd7152e27940c757c24c89eca3ad7ee0ed49847",
+        "total": 343,
+        "axiom_free": 318,
+        "foundational_dependencies": {
+          "propext, Quot.sound": 6,
+          "propext": 19
+        }
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/integration/worker-1-b009-c230p2-2001-fixture.log",
+        "raw_sha256": "477630e0b82e37aab1f37b20ccaadd0632f05a4a1bf955871394ca2ba0a1d539",
+        "fixture": "tests/fixtures/comprehensive_semantic_worker_1_c230p2_letter_2001_supplement.lean",
+        "fixture_normalized_sha256": "d48d4dec2efb92b72d6bbcd6e7af919107e0e4ec9d19c680adced9ad2ae9f8f4",
+        "total": 20,
+        "axiom_free": 20,
+        "foundational_dependencies": {}
+      },
+      {
+        "path": "review/audit/comprehensive-semantic/integration/worker-1-b009-c230p1-1983-fixture.log",
+        "raw_sha256": "25c900ec38b346cdccc09e29e35f2b60c7f900b68d29fe4f0cfd89182cd5e515",
+        "fixture": "tests/fixtures/comprehensive_semantic_worker_1_c230p1_original_1983.lean",
+        "fixture_normalized_sha256": "d6ebcb95895c2995e04e67e68cd0291e4980ff635d676142603a8e50f193efbc",
+        "total": 20,
+        "axiom_free": 20,
+        "foundational_dependencies": {}
+      }
+    ],
+    "repository_audit": {
+      "path": "results/proof_dependencies.json",
+      "raw_sha256": "432a0fdc2b15e400057753220476d1361eacb6c8e70b64ef6f6e3b309a147fc5",
+      "declaration_count": 22304,
+      "theorem_count": 9978,
+      "violation_count": 0,
+      "lean_exit_code": 0
+    }
+  },
+  "verified_historical_regressions": [
+    "worker1_c230p1_1983_matching_stable_conferral_can_qualify",
+    "worker1_c230p1_1983_female_candidate_separates_historical_and_2021_routes",
+    "worker1_c230p1_1983_unknown_classification_cannot_establish_historical_scope",
+    "worker1_c230p1_1983_exact_supplied_minimum_age_meets_age_gate",
+    "worker1_c230p1_1983_below_supplied_minimum_age_fails_age_gate",
+    "worker1_c230p1_1983_male_without_governing_decree_cannot_qualify",
+    "worker1_c230p1_1983_male_without_qualifications_cannot_qualify",
+    "worker1_c230p1_1983_qualification_does_not_supply_conferral",
+    "worker1_c230p1_1983_performed_act_with_wrong_rite_not_qualified",
+    "worker1_c230p1_1983_performed_act_with_unqualified_authority_not_qualified",
+    "worker1_c230p1_1983_lector_conferral_does_not_supply_acolyte_conferral",
+    "worker1_c230p1_1983_unique_actual_event_cannot_be_retimed",
+    "worker1_c230p1_1983_conferral_alone_exclusion_does_not_deny_independent_bases",
+    "worker1_c230p1_1983_temporary_lector_permission_does_not_admit_female_stable_candidate"
+  ],
+  "verified_historical_mappings": {
+    "CanonLaw.Stage4.FaithfulRights.LayCandidateMeetsStableMinistryDecree": [],
+    "CanonLaw.Stage4.FaithfulRights.StableLectorAcolyteByCanon230p1Original1983": [],
+    "CanonLaw.Stage4.FaithfulRights.QualifiedStableMinistryConferralByCanon230p1Original1983": [],
+    "CanonLaw.Stage4.FaithfulRights.FinancialEntitlementExcludedByCanon230p1Original1983": [],
+    "CanonLaw.Stage4.FaithfulRights.original_1983_stable_ministry_conferral_requires_male_lay_candidate": [],
+    "CanonLaw.Stage4.FaithfulRights.original_1983_conferral_alone_excludes_support_and_remuneration_entitlement": []
+  },
+  "confirmed_c230p2_application_mappings": {
+    "CanonLaw.Stage4.FaithfulRights.MaleAltarServerGroup": [],
+    "CanonLaw.Stage4.FaithfulRights.FemaleAltarServiceAuthorizationCase": [],
+    "CanonLaw.Stage4.FaithfulRights.LimitsApplyByAltarServiceLetter2001": [],
+    "CanonLaw.Stage4.FaithfulRights.CompulsionProhibitedByAltarServiceLetter2001": [],
+    "CanonLaw.Stage4.FaithfulRights.ExclusionProhibitedByAltarServiceLetter2001": [],
+    "CanonLaw.Stage4.FaithfulRights.AuthorizationMeetsAltarServiceLetter2001Limits": [],
+    "CanonLaw.Stage4.FaithfulRights.altar_service_letter_2001_forbids_compulsion_and_exclusion": [],
+    "CanonLaw.Stage4.FaithfulRights.FemaleAltarServiceMeetsLetter2001Limits": [],
+    "CanonLaw.Stage4.FaithfulRights.female_altar_service_letter_2001_scope_preserves_distinct_permission": []
+  },
+  "fixture_correction": {
+    "previous_call": "c.role.baptismalPerson.facts.event_unique c.conferralEvent otherTime",
+    "verified_call": "event_unique c.role.baptismalPerson.facts c.conferralEvent otherTime",
+    "changes_proof_statement_or_model": false
+  },
+  "historical_source_comparison": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "pdf_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "clause_sha256": "8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc",
+    "historical_official_english_status": "translation_unavailable"
+  },
+  "assessment_grade_fields_preserved": {
+    "initial_severity": "MAJOR",
+    "current_severity": "UNRESOLVED"
+  },
+  "law_in_force_certified": false,
+  "scope_limit": "Kernel and local source verification are substantiated by exact matching log and source bytes. Central acceptance of historical supplemental and primary Batch 009 integration remains separate.",
+  "immutable_central_verification_commit": "0a757622d5a4d7d1db7a1e6d876d3efb7cfb0356",
+  "immutable_central_gate_blob_sha256": {
+    "review/audit/comprehensive-semantic/integration/worker-1-b009-central-lake-build.log": "10c2d494df7ff9c352e298ef142660a6488d91dae77598889186685e4406ea0d",
+    "results/proof_dependencies.json": "4f30385fe1a7682591dcb2301adbb67ed96f57f668e66f60f431552d5f490f55",
+    "review/audit/comprehensive-semantic/integration/worker-1-batch-009-merged-fixture.log": "551619a082bed49d5dde162347d7aa5d0b68d02d12175fe65fc39efb168d8df3",
+    "review/audit/comprehensive-semantic/integration/worker-1-b009-c230p2-2001-fixture.log": "477630e0b82e37aab1f37b20ccaadd0632f05a4a1bf955871394ca2ba0a1d539",
+    "review/audit/comprehensive-semantic/integration/worker-1-b009-c230p1-1983-fixture.log": "25c900ec38b346cdccc09e29e35f2b60c7f900b68d29fe4f0cfd89182cd5e515",
+    "tests/fixtures/comprehensive_semantic_worker_1_c230p1_original_1983.lean": "d6ebcb95895c2995e04e67e68cd0291e4980ff635d676142603a8e50f193efbc"
+  },
+  "immutable_central_python_report": {
+    "path": "review/audit/comprehensive-semantic/integration/worker-1-batch-009-central-lean-verification.json",
+    "blob_sha256": "8302f11a11868805c5f62f58e7e649ed61eff236940f1f63c69e20539f9f2f14"
+  }
+}

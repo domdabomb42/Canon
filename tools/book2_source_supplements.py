@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 FOLDER = Path("review/audit/comprehensive-semantic/worker-1")
 PROPOSAL = FOLDER / "batch-009-source-remediation-proposal.json"
+HISTORICAL_VERIFICATION = FOLDER / "batch-009-c230p1-historical-only-verification.json"
 
 
 def digest(value: str | bytes) -> str:
@@ -163,7 +164,7 @@ def attach_book2_source_supplements(root: Path, rows: list[dict]) -> None:
     historical = proposal["historical_1983_c230p1"]
     original = json.loads(locked_bytes(root, FOLDER / historical["path"], historical["sha256"]))
     verify_historical_230p1(root, original)
-    by_id[original["archive_identity"]]["historical_source_inventory_candidate"] = {
+    attachment = {
         "proposed_stable_id": original["proposed_stable_id"],
         "source_url": original["controlling_witness"]["source_url"],
         "source_sha256": original["controlling_witness"]["source_sha256"],
@@ -171,3 +172,38 @@ def attach_book2_source_supplements(root: Path, rows: list[dict]) -> None:
         "status": historical["direct_mapping_status"],
         "law_in_force_certified": False,
     }
+    gate_path = root / HISTORICAL_VERIFICATION
+    if gate_path.is_file():
+        raw = gate_path.read_bytes()
+        gate = json.loads(raw)
+        source = gate["historical_source_comparison"]
+        normalized_latin = next(
+            witness for witness in original["controlling_witness"]["coordinate_variants"]
+            if witness["coordinate"] == "normalized_pdf_page_text"
+        )
+        if (gate["historical_identity"] != original["proposed_stable_id"]
+                or source["pdf_sha256"] != attachment["source_sha256"]
+                or source["clause_sha256"] != normalized_latin["clause_text_sha256"]
+                or gate["primary_credit"] != 0 or gate["law_in_force_certified"] is not False
+                or gate["status"] != "kernel_verified_historical_supplement_pending_central_acceptance"):
+            raise ValueError("Historical c.230 p1 supplemental verification identity mismatch")
+        mappings = gate["verified_historical_mappings"]
+        if len(mappings) != 6 or any(mappings.values()) or len(gate["verified_historical_regressions"]) != 14:
+            raise ValueError("Historical c.230 p1 supplemental model gate mismatch")
+        attachment.update({
+            "status": gate["status"],
+            "historical_official_english_status": source["historical_official_english_status"],
+            "supplemental_model_verification": {
+                "scope": "separate_historical_assignment",
+                "primary_credit": 0,
+                "assignment_generation": gate["assignment_generation"],
+                "verified_declarations": list(mappings),
+                "verified_regression_count": len(gate["verified_historical_regressions"]),
+                "verified_latin_clause_sha256": source["clause_sha256"],
+                "proof_model_normalized_sha256": gate["proof_model_normalized_sha256"],
+                "evidence_path": HISTORICAL_VERIFICATION.as_posix(),
+                "evidence_normalized_sha256": digest(raw.decode("utf-8-sig").replace("\r\n", "\n")),
+                "coordinator_acceptance_pending": True,
+            },
+        })
+    by_id[original["archive_identity"]]["historical_source_inventory_candidate"] = attachment

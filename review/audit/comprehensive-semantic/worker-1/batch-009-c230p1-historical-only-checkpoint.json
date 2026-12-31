@@ -1,0 +1,15 @@
+{
+  "worker": 1,
+  "primary_credit": 0,
+  "generation": "six-worker-v2-20261220-supplement-1",
+  "assigned": 1,
+  "drafted": 1,
+  "verified": 1,
+  "centrally_integrated": 0,
+  "next_unverified_id": null,
+  "stable_id": "CIC:230:p1@1983-aas-85cd71a9fcf1",
+  "primary_checkpoint": 450,
+  "primary_next_id": "CIC:242:p2@archive-be259afe3e25",
+  "validation_evidence": "batch-009-c230p1-historical-only-verification.json",
+  "validation_evidence_normalized_sha256": "c04c898fac1bccf8eaee664b9ab78b8ef5b096a9dab7a86a5d18d183e8020ae2"
+}
