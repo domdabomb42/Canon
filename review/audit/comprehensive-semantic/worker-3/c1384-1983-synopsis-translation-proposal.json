@@ -1,0 +1,160 @@
+{
+  "stable_id": "CIC:1384:main@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Separate historical 1983 c1384 main comparative English translation.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "dc305608e6d8846f1dd5234d656c8b8aa58d703e2b02ee4ae58caf68d9a984eb",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 26,
+      "page_zero_based": 25,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        306,
+        558,
+        556,
+        616
+      ],
+      "heading_bbox": [
+        306,
+        542,
+        556,
+        558
+      ],
+      "heading_raw": " \nCan. 1384 \n",
+      "heading_raw_sha256": "580f927d8c157a5aff2bc6baae01a133ee16e982d755ac3e343981953b50a3a0",
+      "raw_clause_text": " Qui, praeter casus, de quibus in cann. 1378-\n1383, sacerdotale munus vel aliud sacrum mi-\nnisterium illegitime exsequitur, iusta poena pu-\nniri potest.\n",
+      "raw_clause_sha256": "34b78088576f2827fce55106c6ef4e7b6f1923d473f0d3ba25ed3afbf6169004",
+      "normalized_text": "Qui, praeter casus, de quibus in cann. 1378- 1383, sacerdotale munus vel aliud sacrum ministerium illegitime exsequitur, iusta poena puniri potest.",
+      "normalized_clause_sha256": "2831902d57c484ebac43fe07ab02dca185b474f9a0815cf35def94a2579f2902",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1384-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1384-synopsis-visual/c1384-synopsis-la-crop.png",
+          "page_zero_based": 25,
+          "sha256": "cf287663c479f8e4b3df122bac766b2b112b7915d753c988e6704b6b9a03c943",
+          "pixel_dimensions": [
+            750,
+            222
+          ],
+          "clip_points": [
+            306,
+            542,
+            556,
+            616
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": null
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 31,
+      "page_zero_based": 30,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        325,
+        151,
+        540,
+        223
+      ],
+      "heading_bbox": [
+        325,
+        134,
+        540,
+        151
+      ],
+      "heading_raw": "Can. 1384 \n",
+      "heading_raw_sha256": "7a382f52e1b01b05ffd36e425d851e31772e434e6f31418460840d9a8cd41616",
+      "raw_clause_text": "In addition to the cases mentioned in cann. \n1378-1383, a person who illegitimately \nperforms a priestly function or another sa-\ncred ministry can be punished with a just \npenalty.\n",
+      "raw_clause_sha256": "887730d62503dedf305552fb1159e19667d1443d86e0b235c4e9e38882a8041b",
+      "normalized_text": "In addition to the cases mentioned in cann. 1378-1383, a person who illegitimately performs a priestly function or another sacred ministry can be punished with a just penalty.",
+      "normalized_clause_sha256": "03692769bb76d9b98a409e8b301d094bf363ede7e0318f8ae041c19d8c4b1af9",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1384-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1384-synopsis-visual/c1384-synopsis-en-crop.png",
+          "page_zero_based": 30,
+          "sha256": "d751fd350a77b118f45941591e5866a3474281bbb37b41093a9c03a58e836bd0",
+          "pixel_dimensions": [
+            645,
+            267
+          ],
+          "clip_points": [
+            325,
+            134,
+            540,
+            223
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": null
+    }
+  ],
+  "comparison": "The AAS historical Latin remains 1983 c1384 and is corroborated by the historical Latin Synopsis exact apart from printed line-break spacing after 1378-. The English comparative phrase In addition to does not rule out an additive reading in isolation; the authoritative Latin praeter expresses a residual other-case scope. Historical English supports the priestly-function / other-sacred-ministry alternatives and permissive just penalty."
+}
