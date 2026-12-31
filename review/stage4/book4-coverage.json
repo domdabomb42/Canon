@@ -4922,6 +4922,19 @@
         "canon861p2_substitute_minister_route_requires_absence_and_deputation",
         "canon861p2_any_person_may_baptize_in_necessity_with_right_intention"
       ],
+      "source_correction_id": "WEB-861-P2",
+      "controlling_latin_text": "Absente aut impedito ministro ordinario, licite baptismum confert catechista aliusve ad hoc munus ab Ordinario loci deputatus, immo, in casu necessitatis, quilibet homo debita intentione motus; solliciti sint animarum pastores, praesertim parochus, ut christifideles de recto baptizandi modo edoceantur.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 187,
+        "page_text_sha256": "cc79e356f01d50cc4ca24b96927cb3114954912614f512be050e4e0b303c5549",
+        "start": 617,
+        "end": 920,
+        "clause_text_sha256": "61fd3987fd3af8b2d346cc2b8abd12693df18d3db159a61d66019ee75d47b108"
+      },
+      "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
       "blocker": null,
       "source_anomaly": null,
       "agent_visual_collation": null
@@ -5132,6 +5145,19 @@
       "substantive_theorem_declarations": [
         "canon863_adult_at_fourteen_is_referred_for_bishop_judgment"
       ],
+      "source_correction_id": "WEB-863-MAIN",
+      "controlling_latin_text": "Baptismus adultorum, saltem eorum qui aetatem quattuordecim annorum expleverunt, ad Episcopum dioecesanum deferatur ut, si id expedire iudicaverit, ab ipso administretur.",
+      "controlling_source_witness": {
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 187,
+        "page_text_sha256": "cc79e356f01d50cc4ca24b96927cb3114954912614f512be050e4e0b303c5549",
+        "start": 1072,
+        "end": 1242,
+        "clause_text_sha256": "2e417f7a090bcb4037f24be5ee0a56ea74626e45c489594ec2d6bd441d3b3d48"
+      },
+      "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
       "blocker": null,
       "source_anomaly": null,
       "agent_visual_collation": null

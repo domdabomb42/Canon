@@ -1,0 +1,563 @@
+{
+  "worker_commit": "17f770b745be541725d320b077e6411ce46dd567",
+  "books": [
+    4
+  ],
+  "steps": [
+    {
+      "name": "lake-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "log_sha256": "55b51d7b6e95c831ae529355934db52eaf9f9dbea93954dbf12265143317acac",
+      "finished_utc": "2026-12-31T15:54:29.103503+00:00"
+    },
+    {
+      "name": "proof-audit",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/audit.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "16e98c9298fe554129b0bfa98afe69cad94ec1ef6c8ab05e494a0d444beee96d",
+      "finished_utc": "2026-12-31T15:55:19.620825+00:00"
+    },
+    {
+      "name": "regression-01",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c844p3-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ad7aa79966561e5b62a30abc27fe5e1356360e90646a4b25e9c19c8643e3c890",
+      "finished_utc": "2026-12-31T15:55:23.504073+00:00"
+    },
+    {
+      "name": "regression-02",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c844p4-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "88cc3b6cf6559941a1c192f129da4ac37af3c02cbad39cdc1c7021d833268ddf",
+      "finished_utc": "2026-12-31T15:55:27.408507+00:00"
+    },
+    {
+      "name": "regression-03",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c844p5-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e4956d80cc6b7358d0fcbb285618e567ca64b8faeaf65d1a4f7f282f35974405",
+      "finished_utc": "2026-12-31T15:55:31.267735+00:00"
+    },
+    {
+      "name": "regression-04",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c845p1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "9b31be2c0b778622201e8d58e16c237bef9bdfabf415aa479828b19525a7935d",
+      "finished_utc": "2026-12-31T15:55:35.079890+00:00"
+    },
+    {
+      "name": "regression-05",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c845p2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "1624d292eb1a9f4e345f18ea505057e86576aaf6ae15f44f6bd58c7788cac40c",
+      "finished_utc": "2026-12-31T15:55:38.947997+00:00"
+    },
+    {
+      "name": "regression-06",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c846p1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "65f89966814e593106d085362b4996042c3f8c54a358810672e78be2974d251a",
+      "finished_utc": "2026-12-31T15:55:42.737044+00:00"
+    },
+    {
+      "name": "regression-07",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c846p2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "51366894714372851abfb0a5df81e10516938704745fc3f1b557f9e3a15b583b",
+      "finished_utc": "2026-12-31T15:55:46.522734+00:00"
+    },
+    {
+      "name": "regression-08",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c847p1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3b5dd689d826650ee6fbf07d71424dae412d9ac6d5c8b3e539a613c11fb86c83",
+      "finished_utc": "2026-12-31T15:55:50.304046+00:00"
+    },
+    {
+      "name": "regression-09",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c847p2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "25eee11109384762c58c50b1d259204c63174cb5e56d694176da7840c680b1cd",
+      "finished_utc": "2026-12-31T15:55:54.102831+00:00"
+    },
+    {
+      "name": "regression-10",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c848-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "aeb935c062f6deee47a0fb23b10811fd14d5a605b8fcd47ef0e976910b3aa7f9",
+      "finished_utc": "2026-12-31T15:55:57.905462+00:00"
+    },
+    {
+      "name": "regression-11",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c849-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "73b6f6ddc6e12bf0bbf40b7ffea2020396f38b8a3840ccd8e0cc76a08701b210",
+      "finished_utc": "2026-12-31T15:56:01.717718+00:00"
+    },
+    {
+      "name": "regression-12",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c850-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "33e613ecb8f153905493e34febd6cc7b1c7b011b8bdc6114d975a990151b3376",
+      "finished_utc": "2026-12-31T15:56:05.558297+00:00"
+    },
+    {
+      "name": "regression-13",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c851-i1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ed9961a38a0423a86ae97cfd3d4ff7f2b246429b7df88f307d1faaeff700e9f1",
+      "finished_utc": "2026-12-31T15:56:09.423026+00:00"
+    },
+    {
+      "name": "regression-14",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c851-i2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2cf1d8a04aa8b1b459500321fa7b976cdd29a2a5737b54206abe5681f623f8e8",
+      "finished_utc": "2026-12-31T15:56:13.239075+00:00"
+    },
+    {
+      "name": "regression-15",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c851-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5d756b7bc205b0ed623c348bc73fa91ae78b8a14794fac9f6310ea89079720ef",
+      "finished_utc": "2026-12-31T15:56:17.064823+00:00"
+    },
+    {
+      "name": "regression-16",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c852-p1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3de3310d6b0a0fc2021d39a2240521b3090cfb68b7b4a7538df05bb52457e8c1",
+      "finished_utc": "2026-12-31T15:56:20.859016+00:00"
+    },
+    {
+      "name": "regression-17",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c852-p2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "f8768aa71c52357389f6bd2282bd8f2d8b25d48dedfbdf9d69086f6a22a8ddd7",
+      "finished_utc": "2026-12-31T15:56:24.693125+00:00"
+    },
+    {
+      "name": "regression-18",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c853-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a4d712f498e1d05fde1f531107727443d992d58de00c71f2686d9c7e6024c6d2",
+      "finished_utc": "2026-12-31T15:56:28.539836+00:00"
+    },
+    {
+      "name": "regression-19",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c854-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "6245b3e3fb90c93db062847a33200b4e239edf96c3363a8f2d354ba5eac10f75",
+      "finished_utc": "2026-12-31T15:56:32.372878+00:00"
+    },
+    {
+      "name": "regression-20",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c855-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5fc588bbab3aae300eb7cc5dc3e85bd746108b1cb0f1bf89aa7f2d123f67dad9",
+      "finished_utc": "2026-12-31T15:56:36.186237+00:00"
+    },
+    {
+      "name": "regression-21",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c856-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "43cac5a6487aeded0ebfd771ab212691b26928bd7b66d5830e94be9bd959d09e",
+      "finished_utc": "2026-12-31T15:56:40.035037+00:00"
+    },
+    {
+      "name": "regression-22",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c857-p1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "0ed00f0502f7f9cf0ed5ab287c0ab04c0dc090b91811278d3c6d4295da21668e",
+      "finished_utc": "2026-12-31T15:56:43.849145+00:00"
+    },
+    {
+      "name": "regression-23",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c857-p2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8e4e067fd5f94227e10d2eb245347f57f75f15fb698be4ae188c5678301d0726",
+      "finished_utc": "2026-12-31T15:56:47.682900+00:00"
+    },
+    {
+      "name": "regression-24",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c858-p1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "92efc2330dd90d1aaea81781593da39f8d70f33f6e1008257ee6c35f1afbcc29",
+      "finished_utc": "2026-12-31T15:56:51.480585+00:00"
+    },
+    {
+      "name": "regression-25",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c858-p2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "43a66dc80b29c9327e7ee0b12bfc7a498dde1750ab9e32bf93568d952875470c",
+      "finished_utc": "2026-12-31T15:56:55.295391+00:00"
+    },
+    {
+      "name": "regression-26",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c859-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "99db09102512c4a0cef81f2a40a1a98c2d90fa2f7ba8bedbc285a71f361fd738",
+      "finished_utc": "2026-12-31T15:56:59.143493+00:00"
+    },
+    {
+      "name": "regression-27",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c860-p1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "0a39ad67c0f5abe65711f3acedbda7ed903305dfc20b14bcc712ca15b24832d5",
+      "finished_utc": "2026-12-31T15:57:03.016973+00:00"
+    },
+    {
+      "name": "regression-28",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c860-p2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e765f3b67530b7c9ebb40407386711ff917ac5c6d45f104a4cccad78315252ec",
+      "finished_utc": "2026-12-31T15:57:06.841526+00:00"
+    },
+    {
+      "name": "regression-29",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c861-p1-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3a32fcca2a15ef5f762f30c0855a24d094403a02804eb4d3cbe90e9430e7c7f8",
+      "finished_utc": "2026-12-31T15:57:10.690278+00:00"
+    },
+    {
+      "name": "regression-30",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c861-p2-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2b3753911f902fe48f97b6302a10982f72d4badb666dd26a3ff377285efd70ff",
+      "finished_utc": "2026-12-31T15:57:14.498030+00:00"
+    },
+    {
+      "name": "regression-31",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c862-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "83329a388b6fe436b1d629e87265473d3eb7af613403b74586f65d225dbb6953",
+      "finished_utc": "2026-12-31T15:57:18.290886+00:00"
+    },
+    {
+      "name": "regression-32",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c863-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2a68974a3870d0b592951120a85d3f162e37a995634b3e5c50c3df626a17eae4",
+      "finished_utc": "2026-12-31T15:57:22.136307+00:00"
+    },
+    {
+      "name": "regression-33",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "review/audit/comprehensive-semantic/worker-2/c864-main-Proof.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "962c25adc6e1b0b4c3dd5a24ca072882436ec0ccdba5a54b706daf075b5fe46f",
+      "finished_utc": "2026-12-31T15:57:25.984348+00:00"
+    },
+    {
+      "name": "regression-34",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "tests/fixtures/stage4_source_omission_cases.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-31T15:57:30.336059+00:00"
+    },
+    {
+      "name": "book-4-coverage",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/stage4_book4_coverage.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3b1d4cc0304d54ffadbdf27e8387a23ef47c6c0bb900e281db7b94ad825b5190",
+      "finished_utc": "2026-12-31T15:57:32.894090+00:00"
+    },
+    {
+      "name": "reconciliation",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/reconcile_stage4_witnesses.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-31T15:57:33.823222+00:00"
+    },
+    {
+      "name": "seven-book-assessment",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "tools/stage4_seven_book_assessment.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-31T15:57:34.731726+00:00"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\Program Files\\Python310\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_stage4_book4_inventory.py",
+        "tests/test_stage4_declaration_provenance.py",
+        "tests/test_stage4_reconciliation.py",
+        "tests/test_worker2_book4_aas_alternate.py",
+        "tests/test_worker2_joined_aas_witness.py",
+        "tests/test_worker2_multi_fragment_aas_erratum.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "eb13c9b89314110d644427fe50245e832b67b719b97a259fff037175e01ab125",
+      "finished_utc": "2026-12-31T15:58:01.423309+00:00"
+    }
+  ],
+  "passed": true
+}

@@ -104,9 +104,9 @@
   "evidence_manifest_sha256": "e671baec0cf520035df8cd048cffe31acdc7f652b046d2fad187313844eee950",
   "central_dispositions": {
     "CATEGORY_1": "c861p2 deputatus scope accepted as conditional-only in central-c861p2-category1-review.json; no actual legal conclusion.",
-    "CATEGORY_2": "c861p2 AAS/archive and c863 AAS/archive source corrections independently collated; c861 Article 11 AAS/official-English role discrepancy remains BLOCKED_SOURCE and is excluded from model premises.",
-    "CATEGORY_3": "Worker report states all technical defects fixed and per-item gates passed; the central full build, proof audit, 34 focused Lean regressions, source reconciliation, seven-book assessment, and 40 Python tests passed."
+    "CATEGORY_2": "c861p2 and c863 AAS alternates are independently collated, registered, and regenerated while raw archive witnesses remain separate. The c861 Article 11 AAS/official-English role discrepancy remains BLOCKED_SOURCE and is excluded from model premises.",
+    "CATEGORY_3": "Worker report states all technical defects fixed and per-item gates passed; after source registration, the central full build, proof audit, 34 focused Lean regressions, source reconciliation, seven-book assessment, and 44 Python tests passed."
   },
   "central_verification": "review/audit/comprehensive-semantic/integration/worker-2-batch-009/main-verification.json",
-  "central_verification_sha256": "01653e61113d366e704ada5b9ebb156ffee33a3876e23eda05250ae40853c52e"
+  "central_verification_sha256": "5b3fdd24d210ea29cf5f30b3e7ce7011e895bcd4b6949daebca178d8f6d393bc"
 }

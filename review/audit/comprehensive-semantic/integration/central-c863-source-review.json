@@ -1,0 +1,30 @@
+{
+  "stable_id": "CIC:863:main@archive-853b93dd0ad7",
+  "proposal_id": "WEB-863-MAIN",
+  "disposition": "source_correction_independently_verified_pending_batch_integration",
+  "primary_credit_delta": 0,
+  "finding": "The pinned Latin archive reads 'Baptismum adultorum' (accusative) while the locked AAS OCR source reads 'Baptismus adultorum' (nominative) before passive 'deferatur'. The rendered AAS page visibly supports the nominative form.",
+  "controlling_witness": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "page_zero_based": 187,
+    "raw_page_sha256": "11244c1c27583fb94610c7dd5532670074e9d18bec100723743a67058edee8c7",
+    "normalized_page_sha256": "cc79e356f01d50cc4ca24b96927cb3114954912614f512be050e4e0b303c5549",
+    "normalized_span": [1072, 1242],
+    "clause_sha256": "2e417f7a090bcb4037f24be5ee0a56ea74626e45c489594ec2d6bd441d3b3d48",
+    "text": "Baptismus adultorum, saltem eorum qui aetatem quattuordecim annorum expleverunt, ad Episcopum dioecesanum deferatur ut, si id expedire iudicaverit, ab ipso administretur.",
+    "visual_excerpt": {
+      "path": "review/audit/comprehensive-semantic/integration/central-c863-aas-p157.png",
+      "sha256": "39db793b028ade5094ddc946bcf81a37e13a6fde64a25b633d2373d13c8edac0"
+    }
+  },
+  "archive_witness": {
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "observed_variant": "Baptismum adultorum"
+  },
+  "limits": [
+    "The AAS document is a Vatican-hosted OCR-retypeset PDF; the original physical print was not independently checked.",
+    "The source correction does not decide how the referral duty applies to an individual case or establish current law-in-force status."
+  ]
+}
