@@ -871,6 +871,151 @@
         "worker_proposal": "review/audit/comprehensive-semantic/worker-3/c1385-1983-synopsis-translation-proposal.json",
         "qualification": "The separate 1983 Latin column reproduces the locked AAS text. The aligned 1983 English preserves actual illegitimate profit and either a censure or another just penalty."
       }
+    },
+    {
+      "stable_id": "CIC:1386:main@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        324,
+        633,
+        540,
+        722
+      ],
+      "raw_text": "A person who gives or promises something \nso that someone who exercises a function \nin the Church will do or omit something il-\nlegitimately is to be punished with a just \npenalty; likewise, the one who accepts \nsuch gifts or promises. \n",
+      "raw_text_sha256": "c26437f988f843632447d83ac70fc321e7a434706021253c0f2ad8798c0cb2d0",
+      "normalization": "tools/book6_1983_witnesses.py normalize_fragment; source-verified historical clause clip.",
+      "text": "A person who gives or promises something so that someone who exercises a function in the Church will do or omit something illegitimately is to be punished with a just penalty; likewise, the one who accepts such gifts or promises.",
+      "text_sha256": "6f519218ba6bb9cfa0ff91fd2d691b1f96c942ee0afc40b17a646c83ca9d9006",
+      "scope": "Separate comparative historical English only; no current-law or individual penalty conclusion.",
+      "translation_difference": null,
+      "source_comparison": {
+        "retained_model_latin_clause_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
+        "historical_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "historical_AAS_raw_clause_sha256": "24e307676aa0924fc7fdb3606e1f4a38e5d093f37c8d25a2511ff3aac361d769",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 23,
+        "latin_synopsis_clause_bbox": [
+          309,
+          92,
+          555,
+          152
+        ],
+        "latin_synopsis_clause_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
+        "worker_proposal": "review/audit/comprehensive-semantic/worker-3/c1386-1983-synopsis-translation-proposal.json",
+        "comparison": {
+          "historical_latin_alignment": "Exact official 1983 Latin synopsis matches locked AAS after source whitespace normalization.",
+          "historical_english_alignment": "Official historical English retains given or promised anything, office-function target, illicit act or omission, just sanction and 'such' acceptance. The future consequence phrasing 'will do or omit' can suggest success if isolated, but the conditional 'so that' expresses inducement purpose; neither actual requested misconduct nor giver punishment is textually required for passive acceptance.",
+          "source_effect": "Historical registry candidate only; no current-law conclusion and no adoption of revised c1377 §1 penalty classifications."
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1387:main@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 30,
+      "page_zero_based": 29,
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        325,
+        92,
+        540,
+        207
+      ],
+      "raw_text": "A priest who in the act, on the occasion, or \nunder the pretext of confession solicits a \npenitent to sin against the sixth command-\nment of the Decalogue is to be punished, \naccording to the gravity of the delict, by \nsuspension, prohibitions, and privations; in \ngraver cases he is to be dismissed from the \nclerical state.\n",
+      "raw_text_sha256": "bee727d340a78f149e9d3cd93c179be5e125011ce572107e9ec92eadcbc53d1b",
+      "normalization": "tools/book6_1983_witnesses.py normalize_fragment; source-verified historical clause clip.",
+      "text": "A priest who in the act, on the occasion, or under the pretext of confession solicits a penitent to sin against the sixth commandment of the Decalogue is to be punished, according to the gravity of the delict, by suspension, prohibitions, and privations; in graver cases he is to be dismissed from the clerical state.",
+      "text_sha256": "290910a27c6ffc3610ab1c0e4007edaededc248f0abcce3ac721dffd424440d2",
+      "scope": "Separate comparative historical English only; no current-law or individual penalty conclusion.",
+      "translation_difference": null,
+      "source_comparison": {
+        "retained_model_latin_clause_sha256": "636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
+        "historical_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "historical_AAS_raw_clause_sha256": "09603459c2916a25173680375ada26f0db5fb13feef018a118522a769f8b914a",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 24,
+        "latin_synopsis_clause_bbox": [
+          309,
+          661,
+          554,
+          749
+        ],
+        "latin_synopsis_clause_sha256": "636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
+        "worker_proposal": "review/audit/comprehensive-semantic/worker-3/c1387-1983-synopsis-translation-proposal.json",
+        "comparison": {
+          "historical_latin_alignment": "Historical official Dicastery Latin column matches locked 1983 AAS after mechanical dehyphenation. Same normalized clause and hash as separately registered revised c1385.",
+          "historical_english_alignment": "Historical English keeps all three confessional contexts, actual solicitation, gravity-selected suspension/prohibitions/privations, and serious-case dismissal. This is the separate CIC 1983 English comparison column, not the revised c1385 translation.",
+          "source_effect": "Preserve individual original/revised general penalty qualifications, exact source history, and no case-applicability or current-law certification."
+        }
+      }
+    },
+    {
+      "stable_id": "CIC:1388:p1@1983-aas-85cd71a9fcf1",
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 30,
+      "page_zero_based": 29,
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        324,
+        227,
+        540,
+        314
+      ],
+      "raw_text": "A confessor who directly violates the sac-\nramental seal incurs a latae sententiae ex-\ncommunication reserved to the Apostolic \nSee; one who does so only indirectly is to \nbe punished according to the gravity of the \ndelict.\n",
+      "raw_text_sha256": "5039bab5290cb01ff970f1046cbd77e7a410410bad04633d4f894d24d4083b55",
+      "normalization": "tools/book6_1983_witnesses.py normalize_fragment; source-verified historical clause clip.",
+      "text": "A confessor who directly violates the sacramental seal incurs a latae sententiae excommunication reserved to the Apostolic See; one who does so only indirectly is to be punished according to the gravity of the delict.",
+      "text_sha256": "5e60f159a2822a0d8a53a9032857aeb4ae9e7ae4f96ac1b769983b720b4fbb3e",
+      "scope": "Separate comparative historical English only; no current-law or individual penalty conclusion.",
+      "translation_difference": null,
+      "source_comparison": {
+        "retained_model_latin_clause_sha256": "0d928166cb2f52acfc77071c109d274daa57d7bcf98fe37cb5dffc4e5e9b1af9",
+        "historical_AAS_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "historical_AAS_raw_clause_sha256": "54d1d1383ed1a8598ee8ffa5cb314c83e67b801b96145faf92ad6fe70fdb2995",
+        "latin_synopsis_pdf_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+        "latin_synopsis_page_zero_based": 25,
+        "latin_synopsis_clause_bbox": [
+          308,
+          86,
+          555,
+          144
+        ],
+        "latin_synopsis_clause_sha256": "f1dd5124a63d44bd74bc912ad5c8ac6a0c7d5867bbb44f89b7782f998ea022cd",
+        "worker_proposal": "review/audit/comprehensive-semantic/worker-3/c1388p1-1983-synopsis-translation-proposal.json",
+        "comparison": {
+          "historical_latin_alignment": "Exact comparison Latin differs only in the source-specific space before the semicolon: AAS 1983 incurrit ;, comparison incurrit;. Both retained separately.",
+          "historical_english_alignment": "English preserves the direct reserved automatic sanction and only-indirect gravity limb. Separate historical comparison witness.",
+          "source_effect": "No current law or canonical applicability claim; no source wording changed."
+        },
+        "retained_printed_marker_clip": {
+          "clause_bbox": [
+            306,
+            227,
+            540,
+            315
+          ],
+          "raw_text_sha256": "47a966b4e401851cad43ff717acdbda3ef337f3f69dbd96119ce62fd1af31622",
+          "qualification": "Print and visual evidence preserve §1. Registry clip excludes the isolated column marker; normalized content matches the markup-separated extraction."
+        }
+      }
     }
   ]
 }

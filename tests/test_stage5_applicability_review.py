@@ -248,7 +248,7 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
             )["witnesses"]
         }
-        self.assertEqual(len(historical_ids), 18)
+        self.assertEqual(len(historical_ids), 21)
         self.assertTrue(all(p["english_language_status"] == "verified_historical_comparative_translation"
                             and p["source"]["english_url"] for p in original
                             if p["stable_id"] in historical_ids))

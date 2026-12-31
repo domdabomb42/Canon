@@ -63,7 +63,7 @@ class Book6InventoryRegressionTests(unittest.TestCase):
                 (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
             )["witnesses"]
         }
-        self.assertEqual(len(registered_historical), 18)
+        self.assertEqual(len(registered_historical), 21)
         original = []
         for row in self.rows:
             if row["version_track"] != "pinned_1983_archive_witness":
@@ -158,6 +158,34 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertEqual(registered["CIC:1384:main@1983-aas-85cd71a9fcf1"]
                          ["translation_difference"]["status"],
                          "documented_source_scope_difference")
+
+    def test_canons1386_1387_1388p1_historical_comparative_english_is_exact(self):
+        registered = {
+            entry["stable_id"]: entry for entry in json.loads(
+                (ROOT / "data/historical_translation_witnesses.json").read_text(encoding="utf-8")
+            )["witnesses"]
+        }
+        for canon, clause, expected_hash in (
+            (1386, "main", "6f519218ba6bb9cfa0ff91fd2d691b1f96c942ee0afc40b17a646c83ca9d9006"),
+            (1387, "main", "290910a27c6ffc3610ab1c0e4007edaededc248f0abcce3ac721dffd424440d2"),
+            (1388, "p1", "5e60f159a2822a0d8a53a9032857aeb4ae9e7ae4f96ac1b769983b720b4fbb3e"),
+        ):
+            stable = f"CIC:{canon}:{clause}@1983-aas-85cd71a9fcf1"
+            with self.subTest(stable_id=stable):
+                witness = registered[stable]
+                row = self.by_id[stable]
+                self.assertEqual(witness["text_sha256"], expected_hash)
+                self.assertEqual(verify_historical_translation(ROOT, witness), witness["text"])
+                self.assertEqual(row["english_text"], witness["text"])
+                self.assertEqual(row["translation_witness"]["text_sha256"], expected_hash)
+                self.assertEqual(witness["source_comparison"]["retained_model_latin_clause_sha256"],
+                                 digest(row["latin_text"]))
+                self.assertNotEqual(row["legislative_applicability"], "certified_in_force")
+                shifted = dict(witness)
+                shifted["clause_bbox"] = [witness["clause_bbox"][0] + 65,
+                                          *witness["clause_bbox"][1:]]
+                with self.assertRaises(ValueError):
+                    verify_historical_translation(ROOT, shifted)
 
     def test_canon1373_historical_comparative_translation_rebuilds_exactly(self):
         row = next(r for r in self.rows if r["stable_id"] ==

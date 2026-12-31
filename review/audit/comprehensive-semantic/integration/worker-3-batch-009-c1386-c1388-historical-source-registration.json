@@ -1,0 +1,37 @@
+{
+  "worker": 3,
+  "batch": 9,
+  "primary_credit_delta": 0,
+  "status": "three_exact_historical_comparative_english_witnesses_registered",
+  "registered": [
+    {
+      "stable_id": "CIC:1386:main@1983-aas-85cd71a9fcf1",
+      "worker_commit": "aec51ac76ee888c43d5e3af1a3dd6b4a4c52e0ab",
+      "latin_clause_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
+      "english_clause_sha256": "6f519218ba6bb9cfa0ff91fd2d691b1f96c942ee0afc40b17a646c83ca9d9006"
+    },
+    {
+      "stable_id": "CIC:1387:main@1983-aas-85cd71a9fcf1",
+      "worker_commit": "1be6b2ef20738c563882341032c016949da89e55",
+      "latin_clause_sha256": "636b4e689481205d7bbadf4b08461f23c008317e09330225d42eff4c741f8064",
+      "english_clause_sha256": "290910a27c6ffc3610ab1c0e4007edaededc248f0abcce3ac721dffd424440d2"
+    },
+    {
+      "stable_id": "CIC:1388:p1@1983-aas-85cd71a9fcf1",
+      "worker_commit": "f09cddc306b2543a5b5272acbbee61e6b1998183",
+      "latin_clause_sha256": "0d928166cb2f52acfc77071c109d274daa57d7bcf98fe37cb5dffc4e5e9b1af9",
+      "english_clause_sha256": "5e60f159a2822a0d8a53a9032857aeb4ae9e7ae4f96ac1b769983b720b4fbb3e"
+    }
+  ],
+  "review": "For each provision independently replayed the locked Latin and English synopsis PDFs, exact clipped bytes, normalized clause hashes and separate historical headings. Inspected all six visual crops. The registered English extraction passes verify_historical_translation; a shifted clip is rejected for each. Original AAS Latin and primary stable identities remain unchanged.",
+  "verification": {
+    "historical_english_witness_total": 21,
+    "frozen_primary_identities": 3770,
+    "focused_python_tests_passed": 95,
+    "focused_tests_command": "python -m pytest -q tests/test_stage4_book6_inventory.py tests/test_stage5_applicability_review.py",
+    "historical_translation_registry_sha256": "707e1c71d59aeb6b5a7b36364335235d9b523a12365856a845719674667cfc5b",
+    "stage4_book6_coverage_sha256": "821eb1aebd5621a969a3600019239a82b880a423b2a2789569d7c41e331e6d1b",
+    "stage5_progress_sha256": "df8fc8f68e8686cdf27a8e7a5ca2871e8120cfcd868cba45b0c9221e8665e991"
+  },
+  "limits": "Exact historical comparative translations only. No new primary assessment, individual penalty determination, law-in-force status or full semantic-verification credit. Category 2 issue closure requires separately hash-bound triage and policy review."
+}
