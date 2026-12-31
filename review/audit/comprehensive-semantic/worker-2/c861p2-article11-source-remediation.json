@@ -1,0 +1,25 @@
+{
+  "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+  "primary_credit": 0,
+  "base_commit_for_isolated_patch": "41a124db508cff47042f82383930d9c438306ff2",
+  "coverage_regeneration": {
+    "command": "tools.stage4_book4_coverage.build()",
+    "provisions": 741,
+    "source_mapping_for_supplementary_authority": "review/audit/comprehensive-semantic/worker-2/c861p2-article11-coverage-row.json"
+  },
+  "tests": {
+    "command": "python -X utf8 -m pytest -q tests/test_worker2_c861p2_article11_sources.py tests/test_worker2_book4_aas_alternate.py",
+    "passed": 10,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "verification_scope": "Primary statutory witnesses, declarations and grades are unchanged by this source-only supplement. Original AAS Latin and conflicting official English are preserved separately; the example supplies no formal case classification.",
+  "artifact_sha256s": {
+    "review/audit/comprehensive-semantic/worker-2/c861p2-article11-coverage.patch": "cb9ddbfce601d6b43944bb0743a7f132715df4b647e4996c52171e38be0e7482",
+    "review/audit/comprehensive-semantic/worker-2/c861p2-article11-coverage-row.json": "e2994cff8258ad17b6e8198de00c5323ec92581feed0840e556440034995115a",
+    "tests/test_worker2_c861p2_article11_sources.py": "2c19bf186671bca9efd6cd0610019967bbdf1ac643841151fabf3fc00b51ad7b",
+    "review/audit/comprehensive-semantic/worker-2/c861p2-article11-source-verification.log": "9c627d6e414e08a796afb2e4e3b05a95e7e960c9e229a998d12795855834abff",
+    "review/audit/comprehensive-semantic/worker-2/c861p2-supplementary-authority-evidence.json": "e448a0ac5794002fec8dd94a5ca06e7c1c81ef0e70c5892160a800516030a74d"
+  },
+  "local_source_evidence_checkout_sha256": "79ccfe989b841a89925dd6bb2321dc31628136596d2e3ded1903ba67024c0813"
+}

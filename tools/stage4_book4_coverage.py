@@ -2401,6 +2401,76 @@ def registered_translation(version: dict, registry: dict, clause: dict) -> dict 
             "language_status": "language_unverified"}
 
 
+ARTICLE11_C861P2 = "CIC:861:p2@archive-853b93dd0ad7"
+ARTICLE11_SOURCE_EVIDENCE = "review/audit/comprehensive-semantic/worker-2/c861p2-supplementary-authority-evidence.json"
+ARTICLE11_OPENING_DECLARATIONS = {
+    "NonOrdainedDeputationByEcclesiaeDeMysterioArticle11": "def",
+    "ecclesiae_de_mysterio_article11_covered_nonordained_route_needs_deputation": "theorem",
+}
+
+
+def article11_c861p2_provenance(declarations: dict[str, str]) -> dict:
+    evidence = read(ARTICLE11_SOURCE_EVIDENCE)
+    if evidence["stable_id"] != ARTICLE11_C861P2:
+        raise ValueError("Article 11 evidence is bound to a different provision")
+    if any(declarations.get(name) != kind for name, kind in ARTICLE11_OPENING_DECLARATIONS.items()):
+        raise ValueError("Article 11 opening paragraph has missing or mistyped declaration links")
+
+    original, translation = evidence["source_witnesses"][:2]
+    witnesses = {}
+    for role, witness, example_phrase in (
+        ("promulgated_aas_latin_original", original, "ministri extraordinarii"),
+        ("official_conflicting_english_translation", translation, "ordinary minister's excessive workload"),
+    ):
+        cache = Path("data/raw/instruments") / Path(witness["cache_path"]).name
+        opening, example, approval = witness["slices"]
+        if example_phrase not in example["text"]:
+            raise ValueError(f"Article 11 example omits the attested minister role: {role}")
+        checked = (ROOT / cache).is_file()
+        if checked:
+            raw = (ROOT / cache).read_bytes()
+            if digest(raw) != witness["sha256"]:
+                raise ValueError(f"Article 11 source hash mismatch: {role}")
+            if role == "promulgated_aas_latin_original":
+                with pymupdf.open(stream=raw, filetype="pdf") as document:
+                    for span in witness["slices"]:
+                        page = re.sub(r"\s+", " ", document[span["page_zero_based"]].get_text()).strip()
+                        if (digest(page) != span["page_text_sha256"]
+                                or page[span["start"]:span["end"]] != span["text"]
+                                or digest(span["text"]) != span["sha256"]):
+                            raise ValueError(f"Article 11 source slice mismatch: {role}")
+            else:
+                soup = BeautifulSoup(raw.decode(witness["encoding"]), "html.parser")
+                blocks = [normalize(node.get_text(" ", strip=True))
+                          for node in soup.select(witness["block_selector"])]
+                for span in witness["slices"]:
+                    text = blocks[span["paragraph_index"]][span["start"]:span["end"]]
+                    if text != span["text"] or digest(text) != span["sha256"]:
+                        raise ValueError(f"Article 11 source slice mismatch: {role}")
+        witnesses[role] = {
+            "url": witness["url"], "sha256": witness["sha256"],
+            "cache_path": cache.as_posix(),
+            "coordinate": witness.get("coordinate", "normalized_html_block_text"),
+            **{key: witness[key] for key in ("encoding", "block_selector") if key in witness},
+            "verification": "exact_document_and_slices_verified" if checked else "local_cache_unavailable",
+            "opening_paragraph": opening, "example_paragraph": example, "approval_notice": approval,
+        }
+
+    return {
+        "instrument": "Ecclesiae de mysterio (1997)", "article": 11,
+        "evidence_path": ARTICLE11_SOURCE_EVIDENCE,
+        "source_witnesses": witnesses,
+        "minister_role_translation_status": "conflicting_in_example_paragraph",
+        "original_example_minister_role": "ministri extraordinarii",
+        "english_example_minister_role": "ordinary minister",
+        "opening_paragraph_model_declarations": list(ARTICLE11_OPENING_DECLARATIONS),
+        "example_paragraph_model_declarations": [],
+        "example_translation_usable_for_model": False,
+        "example_use": "preserved_as_source_evidence_excluded_from_formal_case_claims",
+        "case_applicability": "qualified_review_pending",
+    }
+
+
 def build() -> dict:
     corpus = read("data/processed/corpus.json")
     reconciled = read("data/processed/reconciled-candidate-inventory.json")
@@ -2559,6 +2629,8 @@ def build() -> dict:
                 "agent_visual_collation": (source_anomaly or {}).get("agent_visual_collation")})
             if split_recovery:
                 rows[-1]["source_split_recovery"] = split_recovery
+            if rows[-1]["stable_id"] == ARTICLE11_C861P2:
+                rows[-1]["article11_supplementary_source_provenance"] = article11_c861p2_provenance(available)
     registered = []
     for version in versions:
         latin_clauses = registered_clauses(version, registry)

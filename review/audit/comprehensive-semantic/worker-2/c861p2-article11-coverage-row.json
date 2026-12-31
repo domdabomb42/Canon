@@ -1,0 +1,239 @@
+{
+  "stable_id": "CIC:861:p2@archive-853b93dd0ad7",
+  "canon": 861,
+  "clause": "p2",
+  "version_track": "pinned_archive_page_witness",
+  "latin_text": "Absente aut impedito ministro ordinario, licite baptismus confert catechista aliusve ad hoc munus ab Ordinario loci deputatus, immo, in casu necessitatis, quilibet homo debita intentione motus solliciti sint animarum pastores, praesertim parochus, ut christifideles de recto baptizandi modo edoceantur.",
+  "english_text": "When an ordinary minister is absent or impeded, a catechist or another person designated for this function by the local ordinary, or in a case of necessity any person with the right intention, confers baptism licitly. Pastors of souls, especially the pastor of a parish, are to be concerned that the Christian faithful are taught the correct way to baptize.",
+  "source_witness": {
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberIV_la.html",
+    "source_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "source_lock_sha256": "853b93dd0ad7417575ef9048ef67061543edc5a5799a3f46530049fb9b4e4b27",
+    "coordinate": "normalized_page_text",
+    "start": 11336,
+    "end": 11638,
+    "clause_text_sha256": "3910c1ea57df4030a395bb5d33a1a25c71bf298d563f2c6c1ad8162f3fda6472",
+    "containing_canon_span": {
+      "start": 11214,
+      "end": 11639
+    }
+  },
+  "translation_witness": {
+    "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann834-878_en.html",
+    "source_sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "source_lock_sha256": "1c587118f6cba4f95cdf75cb8bd9b3d725408980a3545ae80c0123356b6f6ba2",
+    "coordinate": "normalized_page_text",
+    "start": 13019,
+    "end": 13376,
+    "clause_text_sha256": "9c6f5ff3fa6023b6c6465558558ef6f0f69cc59d1cfea9a50cb13fb3a1a8adef",
+    "containing_canon_span": {
+      "start": 12876,
+      "end": 13377
+    }
+  },
+  "alignment_status": "unreviewed_same_id",
+  "source_transcription_status": "exact_clause_span_hash_verified",
+  "source_inventory_snapshot_verified": false,
+  "legislative_applicability": "not_certified",
+  "mathematical_formalization": "complete",
+  "source_linked_clause_model": true,
+  "lean_module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+  "supporting_lean_modules": [
+    "CanonLaw/Stage4/BaptismAndConfirmation.lean"
+  ],
+  "lean_declarations": [
+    "BaptismDeputationReadingByCanon861p2",
+    "SubstituteBaptismCaseByCanon861p2",
+    "SubstituteBaptismCaseByCanon861p2.ordinaryUnavailable",
+    "SubstituteBaptismCaseByCanon861p2.qualifyingDeputation",
+    "SubstituteBaptismCaseByCanon861p2.wasDeputized",
+    "SubstituteBaptismCaseByCanon861p2.substituteRoute",
+    "SubstituteBaptismCaseByCanon861p2.necessityRoute",
+    "BaptismInstructionCareByCanon861p2",
+    "SubstituteBaptismMinisterByCanon861p2",
+    "canon861p2_substitute_minister_route_requires_absence_and_deputation",
+    "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
+    "canon861p2_other_only_reading_preserves_distinct_catechist_route",
+    "canon861p2_claimed_actual_minister_needs_one_source_route",
+    "canon861p2_pastoral_instruction_care_applies_independently"
+  ],
+  "declaration_locations": [
+    {
+      "name": "BaptismDeputationReadingByCanon861p2",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "inductive"
+    },
+    {
+      "name": "SubstituteBaptismCaseByCanon861p2",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "structure"
+    },
+    {
+      "name": "SubstituteBaptismCaseByCanon861p2.ordinaryUnavailable",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "def"
+    },
+    {
+      "name": "SubstituteBaptismCaseByCanon861p2.qualifyingDeputation",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "def"
+    },
+    {
+      "name": "SubstituteBaptismCaseByCanon861p2.wasDeputized",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "def"
+    },
+    {
+      "name": "SubstituteBaptismCaseByCanon861p2.substituteRoute",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "def"
+    },
+    {
+      "name": "SubstituteBaptismCaseByCanon861p2.necessityRoute",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "def"
+    },
+    {
+      "name": "BaptismInstructionCareByCanon861p2",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "def"
+    },
+    {
+      "name": "SubstituteBaptismMinisterByCanon861p2",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "def"
+    },
+    {
+      "name": "canon861p2_substitute_minister_route_requires_absence_and_deputation",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "canon861p2_other_only_reading_preserves_distinct_catechist_route",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "canon861p2_claimed_actual_minister_needs_one_source_route",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "theorem"
+    },
+    {
+      "name": "canon861p2_pastoral_instruction_care_applies_independently",
+      "module": "CanonLaw/Stage4/BaptismAndConfirmation.lean",
+      "kind": "theorem"
+    }
+  ],
+  "proved_theorem_declarations": [
+    "canon861p2_substitute_minister_route_requires_absence_and_deputation",
+    "canon861p2_any_person_may_baptize_in_necessity_with_right_intention",
+    "canon861p2_other_only_reading_preserves_distinct_catechist_route",
+    "canon861p2_claimed_actual_minister_needs_one_source_route",
+    "canon861p2_pastoral_instruction_care_applies_independently"
+  ],
+  "assumed_rule_theorem_declarations": [],
+  "substantive_theorem_declarations": [
+    "canon861p2_substitute_minister_route_requires_absence_and_deputation",
+    "canon861p2_any_person_may_baptize_in_necessity_with_right_intention"
+  ],
+  "source_correction_id": "WEB-861-P2",
+  "controlling_latin_text": "Absente aut impedito ministro ordinario, licite baptismum confert catechista aliusve ad hoc munus ab Ordinario loci deputatus, immo, in casu necessitatis, quilibet homo debita intentione motus; solliciti sint animarum pastores, praesertim parochus, ut christifideles de recto baptizandi modo edoceantur.",
+  "controlling_source_witness": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 187,
+    "page_text_sha256": "cc79e356f01d50cc4ca24b96927cb3114954912614f512be050e4e0b303c5549",
+    "start": 617,
+    "end": 920,
+    "clause_text_sha256": "61fd3987fd3af8b2d346cc2b8abd12693df18d3db159a61d66019ee75d47b108"
+  },
+  "source_context_note": "The corrected AAS alternate controls the model. The raw archive witness and stable ID are preserved.",
+  "blocker": null,
+  "source_anomaly": null,
+  "agent_visual_collation": null,
+  "article11_supplementary_source_provenance": {
+    "instrument": "Ecclesiae de mysterio (1997)",
+    "article": 11,
+    "evidence_path": "review/audit/comprehensive-semantic/worker-2/c861p2-supplementary-authority-evidence.json",
+    "source_witnesses": {
+      "promulgated_aas_latin_original": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-89-1997-ocr.pdf",
+        "sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+        "cache_path": "data/raw/instruments/ecclesiae_de_mysterio_1997_aas89.pdf",
+        "coordinate": "whitespace_collapsed_pdf_page_text",
+        "verification": "exact_document_and_slices_verified",
+        "opening_paragraph": {
+          "page_zero_based": 873,
+          "page_text_sha256": "b6e9cfeeb72b7e90dd36c47f7c8c726fa893c6c210aa6faebfc7d52da39de7b0",
+          "start": 52,
+          "end": 351,
+          "text": "Praeter necessitatis casum, canonicae normae, absente aut impedito mi­ nistro ordinario, 109 permittunt ut fidelis non ordinatus possit designari bapti­ smi minister extraordinarius. 110 Cavendum est tamen ne nimis latae interpre­ tationes irrepant neve eiusmodi facultas concedatur ex consuetudine.",
+          "sha256": "0f21b07cd5e1e89a1bcbcc2de8dff75d61e7bc66ee8a17cc330396774b844fe8"
+        },
+        "example_paragraph": {
+          "page_zero_based": 873,
+          "page_text_sha256": "b6e9cfeeb72b7e90dd36c47f7c8c726fa893c6c210aa6faebfc7d52da39de7b0",
+          "start": 352,
+          "end": 716,
+          "text": "Sic, exempli gratia, absentia vel impedimentum, quae licitam reddunt deputationem fidelium non ordinatorum ad baptismum administrandum, minime derivari possunt e nimia operositate ministri extraordinarii vel ab eius non commoratione in paroeciae finibus, neque ab ipsius incommoditate ad diem a familia definitum. Eiusmodi argumenta iustae causae non sunt habenda.",
+          "sha256": "b8c5c5c927afe834eb93c30cdcf721d56a0248d8771f8fd1f914aed12ab3f6e8"
+        },
+        "approval_notice": {
+          "page_zero_based": 875,
+          "page_text_sha256": "4e02b7c0310f2a9eecc49874f4951fafb2382e5d2a32101416f2fc9df38b4d1c",
+          "start": 2041,
+          "end": 2137,
+          "text": "Summus Pontifex in forma specifica hanc Instructionem approbavit atque promulgari publice iussit",
+          "sha256": "cdcdd7970b01d4c8565be72c04b6f872ff1b045ca9ff12611d259c7fd58db0ac"
+        }
+      },
+      "official_conflicting_english_translation": {
+        "url": "https://www.vatican.va/roman_curia/congregations/cclergy/documents/rc_con_interdic_doc_15081997_en.html",
+        "sha256": "981aa4de64e61b10ea54b8fa06695116db3c5a0aabb48f462d016925fd9c8cc6",
+        "cache_path": "data/raw/instruments/ecclesiae_de_mysterio_1997_en.html",
+        "coordinate": "normalized_html_block_text",
+        "encoding": "utf-8",
+        "block_selector": "body",
+        "verification": "exact_document_and_slices_verified",
+        "opening_paragraph": {
+          "paragraph_index": 0,
+          "start": 48130,
+          "end": 48497,
+          "text": "Apart from cases of necessity, canonical norms permit the non ordained faithful to be designated as extraordinary ministers of Baptism (109) should there be no ordinary minister or in cases where he is impeded. (110) Care should be taken however to avoid too extensive an interpretation of this provision and such a faculty should not be conceded in an habitual form.",
+          "sha256": "e24c7c04ca7a2fe3bee5fbb75c291a0255f81847bf7e36d941f421cdd2cf4b93"
+        },
+        "example_paragraph": {
+          "paragraph_index": 0,
+          "start": 48498,
+          "end": 49011,
+          "text": "Thus, for example, that absence or the impediment of a sacred minister which renders licit the deputation of the lay faithful to act as an extraordinary minister of Baptism, cannot be defined in terms of the ordinary minister's excessive workload, or his non-residence in the territory of the parish, nor his non-availability on the day on which the parents wish the Baptism to take place. Such reasons are insufficient for the delegation of the non ordained faithful to act as extraordinary ministers of Baptism.",
+          "sha256": "3568e9cca6609acd14dac0d15e48a110df118b325d2cf21f3fe72675db951495"
+        },
+        "approval_notice": {
+          "paragraph_index": 0,
+          "start": 54463,
+          "end": 54694,
+          "text": "The Supreme Pontiff, in Audience of the 13th of August 1997 approved in forma specifica this present Instruction and ordered its promulgation. Vatican City 15 August 1997, the Solemnity of the Assumption of the Blessed Virgin Mary.",
+          "sha256": "66a901f0c04a4b84228d5f429e7b7ded36ac075dedfffaa27731844dfbcb2e33"
+        }
+      }
+    },
+    "minister_role_translation_status": "conflicting_in_example_paragraph",
+    "original_example_minister_role": "ministri extraordinarii",
+    "english_example_minister_role": "ordinary minister",
+    "opening_paragraph_model_declarations": [
+      "NonOrdainedDeputationByEcclesiaeDeMysterioArticle11",
+      "ecclesiae_de_mysterio_article11_covered_nonordained_route_needs_deputation"
+    ],
+    "example_paragraph_model_declarations": [],
+    "example_translation_usable_for_model": false,
+    "example_use": "preserved_as_source_evidence_excluded_from_formal_case_claims",
+    "case_applicability": "qualified_review_pending"
+  }
+}
