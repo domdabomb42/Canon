@@ -1,0 +1,41 @@
+{
+  "stable_id": "CIC:1378:p2i2@1983-aas-85cd71a9fcf1",
+  "disposition": "historical_translation_witness_independently_verified_pending_batch_integration",
+  "primary_credit_delta": 0,
+  "source_scope": "1983 comparative English only; does not certify sacramental validity or current applicability.",
+  "latin_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+    "sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+    "page_zero_based": 23,
+    "clip": [306, 628, 556, 685],
+    "raw_sha256": "833e2530fd1442f26a15917a554b720236cd767aa25c8ed13dab4a0590aff090",
+    "item_marker_codepoints": ["U+0032", "U+00B0", "U+0020"],
+    "normalized_clause_sha256_after_marker_removal": "1037ba8fb74bffbbbdf2065f10c22bab363688c06c66be6e2aad44937516e452",
+    "normalized_text": "qui, praeter casum de quo in §1, cum sacramentalem absolutionem dare valide nequeat, eam impertire attentat, vel sacramentalem confessionem audit.",
+    "comparison_note": "The historical synopsis and AAS source retain different spacing around the §1 reference; both exact source extractions and hashes remain preserved."
+  },
+  "english_witness": {
+    "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+    "sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+    "page_zero_based": 27,
+    "clip": [326, 574, 540, 643],
+    "raw_sha256": "0ecbc1a311cc176ad779696486db33acc405d8ef4c4bd6d403de82422099fc87",
+    "normalized_clause_sha256_after_marker_removal": "83cde28efe6249aeb8af7230550f4d1f697702a83fb6500f41b6b02078d0ff13",
+    "normalized_text": "apart from the case mentioned in §1, a person who, though unable to give sacramental absolution validly, attempts to impart it or who hears sacramental confession."
+  },
+  "visual_evidence": [
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p2i2-synopsis-la.png",
+      "sha256": "50acd5b5279d050bac4858f226d76cd33a6ac9452bbcd25dd2273b62a1ccf75a"
+    },
+    {
+      "path": "review/audit/comprehensive-semantic/integration/central-c1378p2i2-synopsis-en.png",
+      "sha256": "a1e63e4dfac5124cd318ef12f741b5b19d8fdde284c5783502a97f4411db9131"
+    }
+  ],
+  "review_checks": [
+    "Recomputed both official PDF hashes and exact clipped raw extraction hashes from local bytes.",
+    "Verified the structural item marker is U+0032 U+00B0 U+0020 and removed only that marker for clause comparison.",
+    "Visually inspected both official synopsis crops and preserved the exact section-reference spacing difference."
+  ]
+}
