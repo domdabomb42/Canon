@@ -38,8 +38,6 @@ def main():
     assigned = [sid for worker in assignments["workers"] for sid in worker["provision_ids"]]
     if len(ids) != len(set(ids)) or len(assigned) != len(set(assigned)) or set(ids) != set(assigned):
         raise ValueError("Inventory and worker assignments do not form an exact partition")
-    baseline = load(HERE / "baseline.json")
-    elapsed_hours = max((now - datetime.fromisoformat(baseline["frozen_at_utc"])).total_seconds() / 3600, 1 / 3600)
     workers, receipts, pending, errors = [], [], [], []
     source_snapshots = {}
     folders = {}
@@ -87,7 +85,6 @@ def main():
         if checkpoint.get("completed") != recorded:
             errors.append(f"worker {number}: checkpoint count {checkpoint.get('completed')} differs from receipt count {recorded}")
         remaining = assignment["count"] - count
-        rate = count / elapsed_hours
         workers.append({
             "worker": number, "assigned": assignment["count"], "recorded": recorded,
             "individually_compile_verified": count,
@@ -97,8 +94,9 @@ def main():
             "corrections_reported": sum(row["corrected"] for row in verified),
             "unresolved": sum(row["final_severity"] == "UNRESOLVED" for row in verified),
             "verified_batches": checkpoint.get("verified_batches", []),
-            "provisional_rate_per_hour": round(rate, 2),
-            "estimated_remaining_hours": round(remaining / rate, 2) if rate else None,
+            "provisional_rate_per_hour": None,
+            "estimated_remaining_hours": 0 if remaining == 0 else None,
+            "estimate_basis": "No reliable active-work duration has been captured for this worker; baseline wall time includes idle and shared compiler waits.",
         })
         receipts.extend({"worker": number, **row} for row in verified)
     # A worker may append or amend evidence while consolidation is reading.
@@ -174,7 +172,7 @@ def main():
         "unresolved_policy_review_errors": review_errors,
         "receipt_errors": errors,
         "full_verification_complete": False,
-        "limits": "Worker receipts are provisional until reviewed, built and integrated. Untriaged and pending Category 1 findings are completion failures. Category 2 and 3 findings require repair and re-verification. Rates include startup and interruptions.",
+        "limits": "Worker receipts are provisional until reviewed, built and integrated. Untriaged and pending Category 1 findings are completion failures. Category 2 and 3 findings require repair and re-verification. Per-worker ETA is unavailable without active-work timing; baseline wall time includes idle and shared compiler waits.",
     }
     save(HERE / "summary.json", summary)
     save(HERE / "unresolved.json", residual)
@@ -197,12 +195,12 @@ def main():
         f"Unresolved policy issue counts: {policy_counts}. Unclassified or otherwise blocked records: {len(policy_failures)}; journal errors: {len(triage_errors) + len(review_errors)}.",
         f"Explicitly structured translation discrepancies: {len(translation_discrepancies)}. Further differences are documented in individual receipt comparisons.",
         f"Initial grades: {summary['initial_severities']}. Final grades: {summary['final_severities']}.",
-        "", "| Worker | Assigned | Compile-verified receipts | Corrected (reported) | Unresolved | Batches | Provisions/hour | Remaining hours (provisional) |",
+        "", "| Worker | Assigned | Compile-verified receipts | Remaining | Corrected (reported) | Unresolved | Batches | Remaining hours |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for w in workers:
         eta = w["estimated_remaining_hours"] if w["estimated_remaining_hours"] is not None else "Unavailable"
-        lines.append(f"| {w['worker']} | {w['assigned']} | {w['individually_compile_verified']} | {w['corrections_reported']} | {w['unresolved']} | {len(w['verified_batches'])} | {w['provisional_rate_per_hour']} | {eta} |")
+        lines.append(f"| {w['worker']} | {w['assigned']} | {w['individually_compile_verified']} | {w['remaining']} | {w['corrections_reported']} | {w['unresolved']} | {len(w['verified_batches'])} | {eta} |")
     lines += ["", summary["limits"], "", "Final integration, downstream rebuild, 30 scenarios and independent 390-item audit remain pending."]
     if errors:
         lines += ["", "Receipt consistency checks requiring attention", ""] + [f"- {error}" for error in errors]
