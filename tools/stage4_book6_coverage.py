@@ -3337,6 +3337,19 @@ REVISED_ENGLISH_SPACING_RECOVERY = {
 
 
 REVISED_TRANSLATION_SEMANTIC_DISCREPANCIES = {
+    ("CIC:1386:whole:pascite_gregem_dei_2021", "p3"): {
+        "status": "documented_translation_omission",
+        "latin_text_sha256": "77bb78ecf3e6f951414df4e2f97b64a3efce7e7bf58b50d92fc93c3accc0484f",
+        "english_text_sha256": "942860ec2d7a40dfa97708fa30f8e4b63f21f889cc6d2358777e88f3ddc2db60",
+        "latin_phrase": "in communicationis socialis mediis malitiose evulgat",
+        "english_phrase": "divulges it through the means of social communication",
+        "latin_pdf_pages_zero_based": [12],
+        "english_pdf_pages_zero_based": [17],
+        "source_based_reading": "Technical recording and malicious divulgation through social communications are alternative acts. The express malice condition attaches to the divulgation route.",
+        "english_reading": "The registered English omits the express malice condition for the social-communication divulgation route.",
+        "qualification": "Promulgated AAS 113 p553 preserves malitiose. Keep the exact official English bytes and follow the qualified Latin route. Separate earlier and special-norm instruments do not certify current incurrence, applicability or any case-specific culpability.",
+        "source_evidence": "review/audit/comprehensive-semantic/worker-3/c1386p3-2021-english-omission-source-proposal.json",
+    },
     ("CIC:1378:whole:pascite_gregem_dei_2021", "p2"): {
         "status": "documented_source_scope_difference",
         "latin_text_sha256": "9dc1415677591cd695547445a479303c99a8e6e49929d57cc56cab34e4e7adbb",

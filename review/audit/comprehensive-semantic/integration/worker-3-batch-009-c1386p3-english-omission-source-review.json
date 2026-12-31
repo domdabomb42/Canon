@@ -1,0 +1,20 @@
+{
+  "worker": 3,
+  "batch": 9,
+  "stable_id": "CIC:1386:p3@CIC:1386:whole:pascite_gregem_dei_2021",
+  "primary_credit_delta": 0,
+  "worker_source_proposal_commit": "f0bab984fdd109a5cfef255188682956647570fa",
+  "worker_source_proposal_sha256": "ff8716e2bf9a7c3bab74b197e3e2dc4fd6a18867a9799409db5bd3f29e430c96",
+  "source_status": "exact_official_english_omission_documented_in_stage4_and_stage5",
+  "latin_clause_sha256": "77bb78ecf3e6f951414df4e2f97b64a3efce7e7bf58b50d92fc93c3accc0484f",
+  "english_clause_sha256": "942860ec2d7a40dfa97708fa30f8e4b63f21f889cc6d2358777e88f3ddc2db60",
+  "independent_source_review": "The locked 2021 promulgated Latin AAS page and registered Latin PDF independently contain malitiose in the social-communication publication branch. The exact official English PDF omits that adverb in its corresponding branch. All three PDF source hashes, normalized page hashes and exact clause-span hashes replayed; the AAS Latin and official English crops were visually inspected. Both source strings remain unchanged. Stage 4 records the discrepancy and Stage 5 retains a translation review flag.",
+  "verification": {
+    "focused_python_tests_passed": 142,
+    "focused_tests_command": "python -m pytest -q tests/test_stage4_book6_inventory.py tests/test_stage5_applicability_review.py tests/test_stage4_book6_batch008_category2.py",
+    "stage4_book6_coverage_sha256": "dfc15847d713eb872efc07bec7d368aeebc301b4c17b345d71f62baab49d6bc9",
+    "stage5_progress_sha256": "e73563f17f742d98ea9e10991b81b27444ea6d99787a449ba5f01829c41459db"
+  },
+  "pending": "The worker's Batch009 Lean model and named regressions are not yet centrally integrated. Its Category 2 disposition remains open until the model is independently checked and the latest triage proposal receives a hash-bound policy review.",
+  "limits": "No translated word was invented, no automatic penalty or subjective culpability was inferred, and no primary receipt, current-law certification or full semantic-verification credit was added."
+}

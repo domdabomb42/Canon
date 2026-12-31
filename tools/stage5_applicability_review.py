@@ -1510,6 +1510,10 @@ def main() -> None:
                 provision.update(translation_provenance)
                 if "translation_semantic_discrepancy" not in translation_provenance:
                     provision.pop("translation_semantic_discrepancy", None)
+                else:
+                    provision["unresolved_applicability"] = sorted(
+                        set(provision["unresolved_applicability"]) |
+                        {"translation_semantic_discrepancy_requires_review"})
                 if stable == "CIC:835:p4@archive-853b93dd0ad7":
                     registry = load(ROOT / "data/source_corrections.json")
                     withdrawn = next((entry for entry in registry["corrections"]

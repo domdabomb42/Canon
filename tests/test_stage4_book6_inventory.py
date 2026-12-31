@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stage4_book6_coverage import (registered_clauses, registered_translation,
     REVISED_SPACING_RECOVERY, REVISED_ENGLISH_SPACING_RECOVERY,
-    ORIGINAL_AUTHENTIC_INTERPRETATION_WITNESSES, verified_original_authentic_interpretation_witness)  # noqa: E402
+    ORIGINAL_AUTHENTIC_INTERPRETATION_WITNESSES, verified_original_authentic_interpretation_witness,
+    verified_translation_semantic_discrepancy)  # noqa: E402
 from book6_1983_witnesses import (SOURCE, SOURCE_SHA256, PAGE_RANGE, digest,
     normalize_fragment, AGENT_VISUALLY_COLLATED, EDITORIALLY_NORMALIZED_TEXT)  # noqa: E402
 from book6_translation_witness import verify_historical_translation  # noqa: E402
@@ -1361,6 +1362,37 @@ class Book6InventoryRegressionTests(unittest.TestCase):
         self.assertIn("RevisedAbicereScopeByCanon1382p1", revised["lean_declarations"])
         self.assertIn("OriginalUnmandatedEpiscopalConsecrationByCanon1382", original["lean_declarations"])
         self.assertNotIn("RevisedAbicereScopeByCanon1382p1", original["lean_declarations"])
+
+    def test_canon1386p3_official_english_omission_is_source_bound(self):
+        row = self.by_id["CIC:1386:p3@CIC:1386:whole:pascite_gregem_dei_2021"]
+        discrepancy = row["translation_semantic_discrepancy"]
+        self.assertEqual(discrepancy["status"], "documented_translation_omission")
+        self.assertIn(discrepancy["latin_phrase"], row["latin_text"])
+        self.assertIn(discrepancy["english_phrase"], row["english_text"])
+        self.assertNotIn("maliciously", row["english_text"].lower())
+        self.assertEqual(digest(row["latin_text"]), discrepancy["latin_text_sha256"])
+        self.assertEqual(digest(row["english_text"]), discrepancy["english_text_sha256"])
+        proposal = json.loads((ROOT / discrepancy["source_evidence"]).read_text(encoding="utf-8"))
+        self.assertEqual(proposal["proposed_metadata"]["latin_phrase"], discrepancy["latin_phrase"])
+        for source in proposal["exact_source_spans"]:
+            with self.subTest(source=source["path"]):
+                path = ROOT / source["path"]
+                self.assertEqual(digest(path.read_bytes()), source["source_sha256"])
+                with pymupdf.open(path) as pdf:
+                    page = normalize_fragment(pdf[source["page_zero_based"]].get_text(sort=False))
+                self.assertEqual(digest(page), source["page_text_sha256"])
+                self.assertEqual(digest(page[source["start"]:source["end"]]), source["text_sha256"])
+        version = {"id": "CIC:1386:whole:pascite_gregem_dei_2021"}
+        clause = {"clause": "p3", "latin_text": row["latin_text"]}
+        self.assertEqual(verified_translation_semantic_discrepancy(
+            version, clause, {"text": row["english_text"]}), discrepancy)
+        with self.assertRaises(ValueError):
+            verified_translation_semantic_discrepancy(
+                version, {**clause, "latin_text": row["latin_text"].replace("malitiose ", "")},
+                {"text": row["english_text"]})
+        with self.assertRaises(ValueError):
+            verified_translation_semantic_discrepancy(
+                version, clause, {"text": row["english_text"] + " maliciously"})
 
 
 if __name__ == "__main__":

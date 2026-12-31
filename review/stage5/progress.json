@@ -211664,7 +211664,8 @@
           "unresolved_applicability": [
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ],
           "translation_semantic_discrepancy": {
             "status": "documented_source_scope_difference",
@@ -211931,7 +211932,8 @@
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
         "precedence_or_conflict_requires_case_review",
-        "temporal_requires_case_review"
+        "temporal_requires_case_review",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -212485,7 +212487,8 @@
           "unresolved_applicability": [
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ],
           "translation_semantic_discrepancy": {
             "status": "documented_source_scope_difference",
@@ -212566,7 +212569,8 @@
       "unresolved_applicability": [
         "earlier_version_history_incomplete",
         "english_witness_status_requires_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -213627,7 +213631,8 @@
           "unresolved_applicability": [
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ],
           "translation_semantic_discrepancy": {
             "status": "documented_source_scope_difference",
@@ -213845,7 +213850,8 @@
         "authority_requires_case_review",
         "earlier_version_history_incomplete",
         "english_witness_status_requires_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -213942,7 +213948,8 @@
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
             "legislative_history_and_effective_scope_unverified",
-            "precedence_or_conflict_requires_case_review"
+            "precedence_or_conflict_requires_case_review",
+            "translation_semantic_discrepancy_requires_review"
           ],
           "translation_semantic_discrepancy": {
             "status": "documented_source_scope_difference",
@@ -214042,7 +214049,8 @@
           "unresolved_applicability": [
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ],
           "translation_semantic_discrepancy": {
             "status": "documented_source_scope_difference",
@@ -214349,7 +214357,8 @@
         "english_translation_unavailable",
         "english_witness_status_requires_review",
         "legislative_history_and_effective_scope_unverified",
-        "precedence_or_conflict_requires_case_review"
+        "precedence_or_conflict_requires_case_review",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -215298,7 +215307,8 @@
           "unresolved_applicability": [
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ],
           "translation_semantic_discrepancy": {
             "status": "documented_source_scope_difference",
@@ -215499,7 +215509,8 @@
         "legislative_history_and_effective_scope_unverified",
         "source_transcription_review_pending",
         "source_witness_conflict_review_pending",
-        "temporal_requires_case_review"
+        "temporal_requires_case_review",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -215586,7 +215597,8 @@
           "unresolved_applicability": [
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
           ],
           "translation_semantic_discrepancy": {
             "status": "documented_source_scope_difference",
@@ -215749,7 +215761,8 @@
         "earlier_version_history_incomplete",
         "english_translation_unavailable",
         "english_witness_status_requires_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },
@@ -216474,8 +216487,26 @@
           "unresolved_applicability": [
             "earlier_version_history_incomplete",
             "english_witness_status_requires_review",
-            "legislative_history_and_effective_scope_unverified"
-          ]
+            "legislative_history_and_effective_scope_unverified",
+            "translation_semantic_discrepancy_requires_review"
+          ],
+          "translation_semantic_discrepancy": {
+            "status": "documented_translation_omission",
+            "latin_text_sha256": "77bb78ecf3e6f951414df4e2f97b64a3efce7e7bf58b50d92fc93c3accc0484f",
+            "english_text_sha256": "942860ec2d7a40dfa97708fa30f8e4b63f21f889cc6d2358777e88f3ddc2db60",
+            "latin_phrase": "in communicationis socialis mediis malitiose evulgat",
+            "english_phrase": "divulges it through the means of social communication",
+            "latin_pdf_pages_zero_based": [
+              12
+            ],
+            "english_pdf_pages_zero_based": [
+              17
+            ],
+            "source_based_reading": "Technical recording and malicious divulgation through social communications are alternative acts. The express malice condition attaches to the divulgation route.",
+            "english_reading": "The registered English omits the express malice condition for the social-communication divulgation route.",
+            "qualification": "Promulgated AAS 113 p553 preserves malitiose. Keep the exact official English bytes and follow the qualified Latin route. Separate earlier and special-norm instruments do not certify current incurrence, applicability or any case-specific culpability.",
+            "source_evidence": "review/audit/comprehensive-semantic/worker-3/c1386p3-2021-english-omission-source-proposal.json"
+          }
         },
         {
           "provision": "main",
@@ -216540,7 +216571,8 @@
         "earlier_version_history_incomplete",
         "english_translation_unavailable",
         "english_witness_status_requires_review",
-        "legislative_history_and_effective_scope_unverified"
+        "legislative_history_and_effective_scope_unverified",
+        "translation_semantic_discrepancy_requires_review"
       ],
       "individually_assessed": true
     },

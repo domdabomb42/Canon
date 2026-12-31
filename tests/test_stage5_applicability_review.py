@@ -127,6 +127,18 @@ class Stage5ApplicabilityReviewTests(unittest.TestCase):
                 self.assertFalse(verify_official_erratum(tampered_visual, canon, "main",
                                                          row["latin_text"], row["source_witness"]))
 
+    def test_c1386p3_english_omission_is_retained_without_latin_scope_loss(self):
+        provision = next(p for record in self.state["records"]
+                         for p in record["provisions"]
+                         if p["stable_id"] == "CIC:1386:p3@CIC:1386:whole:pascite_gregem_dei_2021")
+        discrepancy = provision["translation_semantic_discrepancy"]
+        self.assertEqual(discrepancy["status"], "documented_translation_omission")
+        self.assertIn("malitiose", discrepancy["latin_phrase"])
+        self.assertNotIn("maliciously", discrepancy["english_phrase"])
+        self.assertIn("translation_semantic_discrepancy_requires_review",
+                      provision["unresolved_applicability"])
+        self.assertFalse(provision["fully_integrated"])
+
     def test_recovered_source_spans_are_distinct_from_independent_review(self):
         rows = self.state["records"]
         self.assertTrue(all(not r["fully_integrated"] for r in rows))
