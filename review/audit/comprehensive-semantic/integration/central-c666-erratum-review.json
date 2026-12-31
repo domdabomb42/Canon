@@ -1,0 +1,26 @@
+{
+  "stable_id": "CIC:666:main@archive-be259afe3e25",
+  "disposition": "historical_erratum_independently_collated",
+  "worker_proposal": "review/audit/comprehensive-semantic/worker-2/c666-retrospective-source-proposal.json",
+  "worker_proposal_sha256": "0df7bfb0610d70994a77da05a022720d136e8aeb48b4d20d5a1cbe2e7a35849d",
+  "primary_credit_delta": 0,
+  "grade_change": false,
+  "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "original": {
+    "page_zero_based": 152,
+    "normalized_page_sha256": "fbc788cc520a7a6d57de4c20e305c97b9d816189e12099718e07f9d1bd727c8d",
+    "span": [1660, 1818],
+    "span_sha256": "207521c65e8f9e3859163f01fcc5cd620743bcc9d065fd9bcbb3804ebf4bebba",
+    "reading": "communicationis servetur"
+  },
+  "official_erratum": {
+    "page_zero_based": 353,
+    "raw_sorted_page_sha256": "37e0917e1624e4040087db061a6cad09bea43c40c1c8170fbfaa29ee55c864c7",
+    "span": [401, 467],
+    "span_sha256": "c615ce17e810a50612ca8098b1da778b40e229546f835244cdf055af42c6aed2",
+    "reading": "communicationis socialis servetur"
+  },
+  "composed_and_pinned_archive_sha256": "6e82d7305c5ed3105c44ed2f91b97fb708f2f238f9f95515c499c8af7d68b452",
+  "independent_checks": "Coordinator rehashed the locked AAS PDF, normalized the original page, extracted the erratum from the sorted PDF text, checked both exact span hashes, inspected the rendered erratum crop, and compared the composed correction with the processed archive clause.",
+  "limits": "This resolves the source-history discrepancy for this wording. It does not establish a new legislative version, current law-in-force status, a legal interpretation of the conjunctive rule, or any new primary assessment."
+}
