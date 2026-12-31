@@ -1,0 +1,54 @@
+{
+  "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+  "prior_locked_bilingual_promulgation_evidence_sha256": "984044d4a10512e2193feb2eeb1da19a65f6acaf836cd2f0fa4228877e5abb4f",
+  "later_aas_publication": {
+    "volume": 114,
+    "issue": 3,
+    "printed_date": "2022-03-04",
+    "instrument_printed_pages": [
+      290,
+      295
+    ],
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/2022/acta-marzo2022.pdf",
+      "cache_path": "data/raw/supplemental/competentias-2022-official-aas114-03.pdf",
+      "sha256": "030466eeff14b30dc204f15c621c5cfbda9cc3bbaa168199bc4027d2ab34cc92",
+      "coordinate": "raw_PyMuPDF_page_text",
+      "spans": [
+        {
+          "label": "later AAS issue date",
+          "page_zero_based": 0,
+          "page_text_sha256": "25e82503f6a4a2b4a855e7c2b246c71fca6ee869ca225bba8278473abf2c79c2",
+          "start": 1515,
+          "end": 1552,
+          "sha256": "88988e289312a59c498d0b9232958678636ba886f7eeda224503d5384dca9294"
+        },
+        {
+          "label": "Latin article 1 replacement",
+          "page_zero_based": 3,
+          "page_text_sha256": "6234b6e4ffe45c75d315d13260601c21d071381e2bfc6bb8430d5e87bc274064",
+          "start": 1791,
+          "end": 2076,
+          "sha256": "cc3ab09d35e21c5e77975442a5dbca6bdc957fcc83872fcb5a9d62611cd108f0"
+        },
+        {
+          "label": "express effective date and later AAS publication",
+          "page_zero_based": 8,
+          "page_text_sha256": "afc7000a0c68616cc3be27a991c7c1f8e73d09773ad801f412f75dc8baca43d7",
+          "start": 1171,
+          "end": 1553,
+          "sha256": "6698534ec788bbc18d65403a329da07a64e7ac7bcac674a89053f8e5c5d38263"
+        },
+        {
+          "label": "signature date",
+          "page_zero_based": 8,
+          "page_text_sha256": "afc7000a0c68616cc3be27a991c7c1f8e73d09773ad801f412f75dc8baca43d7",
+          "start": 1554,
+          "end": 1705,
+          "sha256": "440dbef02e4d3027a583e1e6fc33fd7ba969ad753979d314099a83356630980f"
+        }
+      ]
+    }
+  },
+  "scope": "Official PDF confirms text and express 15 February effective date, and later AAS issue dated 4 March. Named L Osservatore issue 037 15 February is separately dated publication medium specified in instrument; do not substitute March issue date for February publication/effect or assert general current applicability. Soft-hyphen line wraps resolved by joining U+00AD and adjacent newline in the same clause before whitespace collapse."
+}

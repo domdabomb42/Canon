@@ -1,13 +1,11 @@
 # Worker 1
 
-400/792 provision comparisons recorded.
+450/792 provision comparisons recorded.
 
-Initial severity counts: {'MINOR': 11, 'PASS': 20, 'MAJOR': 314, 'UNRESOLVED': 24, 'CRITICAL': 31}.
+Initial severity counts: {'MINOR': 11, 'PASS': 20, 'MAJOR': 364, 'UNRESOLVED': 24, 'CRITICAL': 31}.
 
-Corrections: 356. Pending compilation: 0.
+Corrections: 406. Pending compilation: 0.
 
-Next: CIC:220:main@archive-be259afe3e25.
+Next: CIC:242:p2@archive-be259afe3e25.
 
-Batch 008 at 50 individually verified provisions; cumulative build, direct mappings, proof audit and central source integration pending. No next provision claimed.
-
-Batch 008 zero-credit c199n7/c203p2 remediation: 233 cumulative and 11 supplemental proofs, 424 direct mapping names, 527 scoped declarations and nine source regressions passed, with central full-build/integration gate pending. No next provision claimed.
+Batch 009 worker gates passed for all 50 individually verified receipts, 343 fixture proofs, 565 scoped declaration inspections and 21 focused source tests. 13 source/history issue proposals remain open pending central remediation and verification. Central integration remains pending.

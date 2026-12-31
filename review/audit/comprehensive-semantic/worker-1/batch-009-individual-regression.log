@@ -1,0 +1,373 @@
+'worker1_c220_actual_illegitimate_reputational_harm_violation' does not depend on any axioms
+'worker1_c220_privacy_protection_independent_of_reputation' does not depend on any axioms
+tests/fixtures/comprehensive_semantic_worker_1_batch_009.lean:35:5: warning: Variable name `actual` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _actual
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'worker1_c220_harm_without_illegitimacy_not_proven_violation' does not depend on any axioms
+'worker1_c220_future_action_not_actual_violation' does not depend on any axioms
+'worker1_c221p1_both_permissions_without_actual_exercise' does not depend on any axioms
+'worker1_c221p1_vindication_independent_of_defense_classification' does not depend on any axioms
+'worker1_c221p1_incompetent_forum_blocks_route_preserves_right' does not depend on any axioms
+'worker1_c221p1_no_possessed_right_blocks_permission' does not depend on any axioms
+'worker1_c221p1_actual_lawful_exercise_identified' does not depend on any axioms
+'worker1_c221p2_entitlement_without_actual_judgment' does not depend on any axioms
+'worker1_c221p2_same_trial_law_equity_observance' does not depend on any axioms
+'worker1_c221p2_law_without_equity_not_observance' does not depend on any axioms
+'worker1_c221p2_incompetent_authority_blocks_summons_route' does not depend on any axioms
+'worker1_c221p2_hypothetical_summons_not_entitlement_route' does not depend on any axioms
+'worker1_c221p2_other_trial_judgment_not_observance' does not depend on any axioms
+'worker1_c221p2_future_judgment_not_observance' does not depend on any axioms
+'worker1_c221p3_right_independent_of_penalty' does not depend on any axioms
+'worker1_c221p3_actual_nonconforming_penalty_violates_right' does not depend on any axioms
+'worker1_c221p3_proposed_nonconforming_penalty_barred_without_occurrence' does not depend on any axioms
+'worker1_c221p3_law_conforming_penalty_observes_local_constraint' does not depend on any axioms
+'worker1_c221p3_noncanonical_treatment_no_this_specific_prohibition' does not depend on any axioms
+'worker1_c221p3_prebaptismal_act_outside_faithful_right_route' does not depend on any axioms
+'worker1_c221p3_future_penalty_no_actual_violation' does not depend on any axioms
+'worker1_c222p1_general_duty_without_actual_assistance' does not depend on any axioms
+'worker1_c222p1_four_distinct_purposes_within_duty' does not depend on any axioms
+'worker1_c222p1_specific_assistance_matches_need' does not depend on any axioms
+'worker1_c222p1_unestablished_specific_need_preserves_general_duty' does not depend on any axioms
+'worker1_c222p1_future_assistance_not_actual_at_assessment' does not depend on any axioms
+'worker1_c222p1_no_matching_assistance_no_actual_contribution_for_need' does not depend on any axioms
+'worker1_c222p2_general_duties_without_income_route_or_actual_promotion' does not depend on any axioms
+'worker1_c222p2_actual_promotion_independent_of_poor_assistance' does not depend on any axioms
+'worker1_c222p2_actual_poor_assistance_from_identified_owned_income' does not depend on any axioms
+'worker1_c222p2_no_owned_income_at_event_blocks_this_means' does not depend on any axioms
+'worker1_c222p2_no_poor_beneficiaries_blocks_this_actual_assistance_route' does not depend on any axioms
+'worker1_c222p2_future_contribution_not_actual_assistance' does not depend on any axioms
+'worker1_c223p1_individual_exercise_subject_to_duty_before_performance' does not depend on any axioms
+'worker1_c223p1_joined_association_exercise_subject_to_duty' does not depend on any axioms
+'worker1_c223p1_association_mode_needs_actual_joining' does not depend on any axioms
+'worker1_c223p1_observance_all_three_considerations' does not depend on any axioms
+'worker1_c223p1_omitting_own_duties_consideration_not_observed' does not depend on any axioms
+'worker1_c223p1_unrelated_action_not_own_right_exercise' does not depend on any axioms
+'worker1_c223p1_future_exercise_not_actual_observance' does not depend on any axioms
+'worker1_c223p2_permission_independent_of_actual_regulation' does not depend on any axioms
+'worker1_c223p2_authorized_actual_same_regulation' does not depend on any axioms
+'worker1_c223p2_actual_regulation_without_competence_not_authorized' does not depend on any axioms
+'worker1_c223p2_no_common_good_aim_no_authorization_route' does not depend on any axioms
+'worker1_c223p2_nonproper_right_or_nonexercise_measure_outside_route' does not depend on any axioms
+'worker1_c223p2_future_regulation_not_actual_performance' does not depend on any axioms
+'worker1_c224_common_right_retained' does not depend on any axioms
+'worker1_c224_other_canon_duty_retained' does not depend on any axioms
+tests/fixtures/comprehensive_semantic_worker_1_batch_009.lean:563:42: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [last]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+tests/fixtures/comprehensive_semantic_worker_1_batch_009.lean:564:42: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [last]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'worker1_c224_title_entitlement_at_last_canon_boundary' depends on axioms: [propext, Quot.sound]
+'worker1_c224_outside_title_range_cannot_enter_via_title_source' does not depend on any axioms
+'worker1_c224_general_scope_persists_despite_missing_particular_conditions' does not depend on any axioms
+'worker1_c224_clerical_subject_no_lay_specific_route' does not depend on any axioms
+'worker1_c224_unreviewed_ministerial_status_no_lay_classification' does not depend on any axioms
+'worker1_c225p1_general_right_duty_without_confirmation_or_work' does not depend on any axioms
+'worker1_c225p1_same_person_recognized_confirmation_retains_sacramental_basis' does not depend on any axioms
+'worker1_c225p1_actual_individual_purpose_directed_work' does not depend on any axioms
+'worker1_c225p1_actual_association_purpose_directed_work' does not depend on any axioms
+'worker1_c225p1_not_joined_no_association_work_route' does not depend on any axioms
+'worker1_c225p1_only_through_laity_relevant_audience_heightens_duty' does not depend on any axioms
+'worker1_c225p1_no_urgency_evidence_retains_general_duty' does not depend on any axioms
+'worker1_c225p1_future_confirmation_no_evidenced_sacramental_basis' does not depend on any axioms
+'worker1_c225p2_general_duty_independent_of_specific_condition_route' does not depend on any axioms
+'worker1_c225p2_temporal_affair_without_secular_function_qualifies' does not depend on any axioms
+'worker1_c225p2_secular_function_qualifies' does not depend on any axioms
+'worker1_c225p2_scoped_duty_without_actual_activity' does not depend on any axioms
+'worker1_c225p2_actual_activity_contributes_and_witnesses' does not depend on any axioms
+'worker1_c225p2_missing_perfection_contribution_not_full_observance' does not depend on any axioms
+'worker1_c225p2_future_work_not_actual_apostolate' does not depend on any axioms
+'worker1_c226p1_same_married_lay_subject_both_readings' does not depend on any axioms
+'worker1_c226p1_same_married_cleric_distinguishes_readings' does not depend on any axioms
+'worker1_c226p1_no_marital_state_no_specific_duty' does not depend on any axioms
+'worker1_c226p1_duty_independent_of_actual_work' does not depend on any axioms
+'worker1_c226p1_actual_work_own_vocation_same_marriage_family' does not depend on any axioms
+'worker1_c226p1_unrelated_family_work_cannot_show_observed_duty' does not depend on any axioms
+'worker1_c226p1_future_work_not_actual' does not depend on any axioms
+'worker1_c226p2_general_parent_right_duty_without_christian_context' does not depend on any axioms
+'worker1_c226p2_same_lay_christian_parent_both_direct_readings' does not depend on any axioms
+'worker1_c226p2_same_clerical_christian_parent_distinguishes_readings' does not depend on any axioms
+'worker1_c226p2_same_lawfully_adopted_child_establishes_parent_route' does not depend on any axioms
+'worker1_c226p2_other_adopted_child_cannot_establish_relation' does not depend on any axioms
+'worker1_c226p2_future_adoption_cannot_establish_current_parent_relation' does not depend on any axioms
+'worker1_c226p2_right_duties_persist_without_actual_education_or_care' does not depend on any axioms
+'worker1_c226p2_actual_care_according_to_doctrine_same_child_and_event' does not depend on any axioms
+'worker1_c226p2_actual_general_education_not_necessarily_christian_care' does not depend on any axioms
+'worker1_c227_freedom_right_without_recognition_or_use' does not depend on any axioms
+'worker1_c227_actual_recognition_same_freedom' does not depend on any axioms
+'worker1_c227_same_freedom_use_duty_without_actual_recognition' does not depend on any axioms
+'worker1_c227_actual_use_gospel_care_magisterium_observance' does not depend on any axioms
+'worker1_c227_no_magisterial_attention_does_not_extinguish_right' does not depend on any axioms
+'worker1_c227_actual_own_opinion_misrepresentation_possible_violation' does not depend on any axioms
+'worker1_c227_own_opinion_without_doctrine_attribution_not_violation' does not depend on any axioms
+'worker1_c227_nonopinionable_question_outside_specific_prohibition' does not depend on any axioms
+'worker1_c227_other_action_does_not_establish_same_freedom_use' does not depend on any axioms
+'worker1_c228p1_eligible_without_actual_admission' does not depend on any axioms
+'worker1_c228p1_office_and_function_each_eligible' does not depend on any axioms
+'worker1_c228p1_not_found_suitable_no_eligibility' does not depend on any axioms
+'worker1_c228p1_service_not_lawfully_exercisable_no_eligibility' does not depend on any axioms
+'worker1_c228p1_qualified_actual_same_service_admission' does not depend on any axioms
+'worker1_c228p1_incompetent_actual_pastor_no_qualified_admission' does not depend on any axioms
+'worker1_c228p1_different_service_admission_not_matched' does not depend on any axioms
+'worker1_c228p2_direct_qualified_expert_no_actual_assistance_required' does not depend on any axioms
+'worker1_c228p2_council_advisor_with_specific_legal_route' does not depend on any axioms
+'worker1_c228p2_council_outside_law_not_this_qualified_route' does not depend on any axioms
+'worker1_c228p2_missing_required_integrity_blocks_qualification' does not depend on any axioms
+'worker1_c228p2_missing_knowledge_or_prudence_blocks_qualification' does not depend on any axioms
+'worker1_c228p2_actual_qualified_matched_assistance' does not depend on any axioms
+'worker1_c228p2_other_assistance_does_not_count_as_this_role' does not depend on any axioms
+'worker1_c229p1_right_and_duty_without_actual_acquisition' does not depend on any axioms
+'worker1_c229p1_adapted_knowledge_both_capacity_and_condition' does not depend on any axioms
+'worker1_c229p1_missing_capacity_or_condition_blocks_specific_knowledge' does not depend on any axioms
+'worker1_c229p1_four_source_purposes_without_actual_acquisition' does not depend on any axioms
+'worker1_c229p1_missing_apostolic_aim_not_complete_purposes' does not depend on any axioms
+'worker1_c229p1_actual_acquisition_identified_knowledge' does not depend on any axioms
+'worker1_c229p1_unrelated_acquisition_no_same_knowledge_result' does not depend on any axioms
+'worker1_c229p2_general_right_without_actual_study_or_degree' does not depend on any axioms
+'worker1_c229p2_each_three_eligible_teaching_institution_types' does not depend on any axioms
+'worker1_c229p2_missing_recognized_institution_blocks_route_not_right' does not depend on any axioms
+'worker1_c229p2_attend_lecture_without_degree_route' does not depend on any axioms
+'worker1_c229p2_degree_pursuit_right_without_award' does not depend on any axioms
+'worker1_c229p2_qualified_actual_degree_conferral' does not depend on any axioms
+'worker1_c229p2_actual_grant_without_requirements_not_qualified' does not depend on any axioms
+'worker1_c229p2_different_program_lecture_not_this_attendance' does not depend on any axioms
+'worker1_c229p3_eligible_without_actual_teaching_mandate' does not depend on any axioms
+'worker1_c229p3_undetermined_requirements_no_eligibility' does not depend on any axioms
+'worker1_c229p3_unsatisfied_requirements_no_eligibility' does not depend on any axioms
+'worker1_c229p3_actual_legitimate_mandate_received_same_scope' does not depend on any axioms
+'worker1_c229p3_actual_receipt_from_nonlegitimate_authority_not_qualified' does not depend on any axioms
+'worker1_c229p3_different_scope_receipt_no_actual_matching_mandate' does not depend on any axioms
+'worker1_c230p1_2021_female_male_unclassified_same_eligibility' does not depend on any axioms
+'worker1_c230p1_2021_female_candidate_both_ministries_under_same_scope' does not depend on any axioms
+'worker1_c230p1_2021_exact_threshold_in_supplied_minimum_age_policy' depends on axioms: [propext, Quot.sound]
+'worker1_c230p1_2021_below_supplied_minimum_age_no_eligibility' does not depend on any axioms
+'worker1_c230p1_2021_missing_qualities_no_eligibility' does not depend on any axioms
+'worker1_c230p1_2021_eligibility_independent_of_actual_institution' does not depend on any axioms
+'worker1_c230p1_2021_actual_qualified_institution_same_rite_ministry' does not depend on any axioms
+'worker1_c230p1_2021_actual_without_prescribed_rite_not_qualified' does not depend on any axioms
+'worker1_c230p1_2021_only_conferral_basis_excludes_support_and_remuneration' does not depend on any axioms
+'worker1_c230p1_archive_current_text_matches_2021_rule' does not depend on any axioms
+'worker1_c230p1_archive_female_eligibility_both_ministries' does not depend on any axioms
+'worker1_c230p1_archive_missing_age_or_qualities_no_eligibility' does not depend on any axioms
+'worker1_c230p1_archive_eligibility_without_actual_institution' does not depend on any axioms
+'worker1_c230p1_archive_actual_prescribed_rite_and_competence' does not depend on any axioms
+'worker1_c230p1_archive_conferral_alone_financial_denial_scoped' does not depend on any axioms
+'worker1_c230p2_lector_permission_without_performance' does not depend on any axioms
+'worker1_c230p2_lector_without_matching_deputation_no_permission' does not depend on any axioms
+'worker1_c230p2_commentator_cantor_scoped_lawfulness' does not depend on any axioms
+'worker1_c230p2_other_function_cannot_bypass_classification' depends on axioms: [propext]
+'worker1_c230p2_same_diocese_operatively_permits_male_and_female' does not depend on any axioms
+tests/fixtures/comprehensive_semantic_worker_1_batch_009.lean:1754:5: warning: Variable name `different` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _different
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+tests/fixtures/comprehensive_semantic_worker_1_batch_009.lean:1755:5: warning: Variable name `other` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _other
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'worker1_c230p2_other_diocese_permission_not_sufficient' depends on axioms: [propext]
+'worker1_c230p2_missing_consultation_or_deputation_or_decision' does not depend on any axioms
+'worker1_c230p2_altar_permission_no_entitlement_or_actual_performance' does not depend on any axioms
+'worker1_c230p2_circular_group_support_and_explanation_without_actual_compliance' does not depend on any axioms
+'worker1_c230p3_supply_permission_without_performance' does not depend on any axioms
+'worker1_c230p3_lack_or_need_or_law_absence_blocks_permission' does not depend on any axioms
+'worker1_c230p3_nonreserved_word_and_prayer_prescripts' does not depend on any axioms
+'worker1_c230p3_reserved_homily_and_priestly_prayer_excluded' does not depend on any axioms
+'worker1_c230p3_baptism_requires_same_licit_substitute_route' does not depend on any axioms
+'worker1_c230p3_communion_nonacolyte_deputation_suffices_for_special_prescript' does not depend on any axioms
+'worker1_c230p3_communion_other_deputation_not_enough' does not depend on any axioms
+'worker1_c230p3_actual_supply_without_legal_permission_not_qualified' does not depend on any axioms
+'worker1_c231p1_both_durations_give_independent_duties' does not depend on any axioms
+'worker1_c231p1_duties_even_without_acquisition_or_performance' does not depend on any axioms
+'worker1_c231p1_not_special_service_no_duty_route' does not depend on any axioms
+'worker1_c231p1_no_specific_formation_does_not_erase_general_duties' does not depend on any axioms
+'worker1_c231p1_actual_same_required_formation_fulfills_specified_duty' does not depend on any axioms
+'worker1_c231p1_different_formation_not_same_target' does not depend on any axioms
+'worker1_c231p1_full_duty_fulfillment_requires_three_same_act_qualities' does not depend on any axioms
+'worker1_c231p1_missing_earnestness_not_full_compliance' does not depend on any axioms
+'worker1_c231p2_service_right_survives_nonpayment_and_civil_defect' does not depend on any axioms
+'worker1_c231p2_conferral_alone_does_not_defeat_independent_same_service_right' does not depend on any axioms
+'worker1_c231p2_no_special_service_no_direct_remuneration_or_benefit_right' does not depend on any axioms
+'worker1_c231p2_adequate_lawful_actual_payment_fulfills_right' does not depend on any axioms
+'worker1_c231p2_paid_without_family_needs_or_civil_compliance_not_fulfilled' does not depend on any axioms
+'worker1_c231p2_different_amount_does_not_pay_this_amount' does not depend on any axioms
+'worker1_c231p2_three_independent_benefit_rights_without_actual_provision' does not depend on any axioms
+'worker1_c231p2_one_duly_provided_benefit_not_the_other_two' does not depend on any axioms
+'worker1_c232_church_has_duty_right_and_exclusivity_without_formation' does not depend on any axioms
+'worker1_c232_nonchurch_entity_or_missing_designation_blocks_direct_route' does not depend on any axioms
+'worker1_c232_exclusivity_does_not_exclude_ecclesial_authorization' does not depend on any axioms
+'worker1_c232_same_authorized_actual_formation_qualified' does not depend on any axioms
+'worker1_c232_other_candidate_authority_cannot_qualify_this_formation' does not depend on any axioms
+'worker1_c233p1_source_emphasis_all_six_subjects' does not depend on any axioms
+'worker1_c233p1_all_qualified_subjects_foster_vocations' does not depend on any axioms
+'worker1_c233p1_duty_not_automatic_actual_promotion_or_result' does not depend on any axioms
+'worker1_c233p1_educator_duty_not_diocesan_bishop_duty' does not depend on any axioms
+'worker1_c233p1_bishop_teaching_and_initiative_duties_without_performance' does not depend on any axioms
+'worker1_c233p1_different_entrusted_community_not_same_teaching_route' does not depend on any axioms
+'worker1_c233p1_teaching_one_topic_incomplete' does not depend on any axioms
+'worker1_c233p1_ordinary_initiative_and_instituted_project' does not depend on any axioms
+'worker1_c233p1_encouragement_not_support' does not depend on any axioms
+'worker1_c233p2_priest_and_bishop_duties_same_self_called_candidate' does not depend on any axioms
+'worker1_c233p2_priest_ordinary_care_not_bishop_emphasis' does not depend on any axioms
+'worker1_c233p2_missing_mature_man_or_self_call_blocks_specific_route' does not depend on any axioms
+'worker1_c233p2_duty_without_actual_word_deed_preparation' does not depend on any axioms
+'worker1_c233p2_word_deed_and_preparation_together' does not depend on any axioms
+'worker1_c233p2_word_without_same_candidate_deed_not_fulfilled' does not depend on any axioms
+'worker1_c234p1_both_existing_institution_kinds_have_duties' does not depend on any axioms
+'worker1_c234p1_duties_without_actual_preservation_fostering_formation' does not depend on any axioms
+'worker1_c234p1_formation_three_subjects_and_vocation_purpose_same_program' does not depend on any axioms
+'worker1_c234p1_other_program_science_not_same_program_formation' does not depend on any axioms
+'worker1_c234p1_prospective_erection_duty_without_existing_institution_or_action' does not depend on any axioms
+'worker1_c234p1_wrong_or_nonoperative_or_unqualified_judgment_blocks_duty' does not depend on any axioms
+'worker1_c234p1_bishop_provides_for_erection_before_actual_erection' does not depend on any axioms
+'worker1_c234p2_default_reviewed_duty_with_regional_curriculum_without_actual_delivery' does not depend on any axioms
+'worker1_c234p2_same_case_exception_blocks_only_ordinary_route' does not depend on any axioms
+'worker1_c234p2_unsurveyed_case_establishes_neither_route' does not depend on any axioms
+'worker1_c234p2_other_region_curriculum_does_not_establish_local_standard' does not depend on any axioms
+'worker1_c234p2_youth_or_priesthood_intention_or_own_region_missing' does not depend on any axioms
+'worker1_c234p2_distinct_instruction_events_can_fulfill_same_curriculum' does not depend on any axioms
+'worker1_c234p2_other_candidate_science_cannot_fulfill_this_curriculum' does not depend on any axioms
+'worker1_c235p1_duty_without_actual_course_and_lowering_judgment' does not depend on any axioms
+'worker1_c235p1_whole_course_without_exceptional_judgment' does not depend on any axioms
+'worker1_c235p1_actual_coverage_gap_blocks_whole_course' does not depend on any axioms
+'worker1_c235p1_exact_four_distinct_verified_years_shorter_route' does not depend on any axioms
+'worker1_c235p1_even_approved_three_years_do_not_qualify' depends on axioms: [propext, Quot.sound]
+'worker1_c235p1_no_actual_competent_operative_judgment_no_exception' does not depend on any axioms
+'worker1_c235p1_unverified_distinct_years_no_shorter_route' does not depend on any axioms
+'worker1_c235p1_duration_without_same_course_spiritual_or_duties_formation_not_fulfilled' does not depend on any axioms
+'worker1_c235p2_bishop_duty_without_actual_entrustment' does not depend on any axioms
+'worker1_c235p2_no_legitimate_external_residence_no_bishop_duty_route' does not depend on any axioms
+'worker1_c235p2_no_piety_or_suitability_no_qualified_entrustment' does not depend on any axioms
+'worker1_c235p2_priest_duty_from_actual_operative_same_candidate_assignment' does not depend on any axioms
+'worker1_c235p2_other_candidate_or_expired_mandate_not_enough' does not depend on any axioms
+'worker1_c235p2_actual_distinct_spiritual_and_discipline_oversight_without_outcome' does not depend on any axioms
+'worker1_c235p2_spiritual_oversight_alone_insufficient' does not depend on any axioms
+'worker1_c236_main_duties_without_delivered_formation_or_governing_norm' does not depend on any axioms
+'worker1_c236_main_no_permanent_diaconal_aspiration_no_specific_duty' does not depend on any axioms
+'worker1_c236_main_other_conference_or_wrong_prescript_not_governing' does not depend on any axioms
+'worker1_c236_main_governing_prescript_must_be_followed' does not depend on any axioms
+'worker1_c236_main_conforming_program_both_delivered_components' does not depend on any axioms
+'worker1_c236_main_other_candidate_instruction_not_same_scope' does not depend on any axioms
+'worker1_c236n1_house_duty_without_actual_residence' does not depend on any axioms
+'worker1_c236n1_three_verified_years_in_same_qualifying_house_meets_floor' does not depend on any axioms
+'worker1_c236n1_two_house_years_do_not_meet_residence_floor' depends on axioms: [propext, Quot.sound]
+'worker1_c236n1_unselected_actual_exception_also_blocks_ordinary_duty' does not depend on any axioms
+'worker1_c236n1_grave_reason_decision_needs_actual_competent_operative_act' does not depend on any axioms
+'worker1_c236n1_alternative_residence_does_not_waive_three_formal_years' depends on axioms: [propext, Quot.sound]
+'worker1_c236n1_both_residence_routes_still_need_general_formation' does not depend on any axioms
+'worker1_c236n1_unreviewed_grave_reason_scope_no_ordinary_duty_inference' does not depend on any axioms
+'worker1_c236n2_mature_states_celibate_and_married_both_qualify' does not depend on any axioms
+'worker1_c236n2_duty_without_actual_completion_or_identified_prescript' does not depend on any axioms
+'worker1_c236n2_different_conference_duration_fact_no_same_program' does not depend on any axioms
+'worker1_c236n2_exact_three_year_plan_and_three_actual_years' does not depend on any axioms
+'worker1_c236n2_three_year_plan_without_at_least_three_actual_years' depends on axioms: [propext, Quot.sound]
+'worker1_c236n2_longer_plan_needs_qualified_difficulty_and_conference_permission' does not depend on any axioms
+'worker1_c236n2_qualified_longer_plan_does_not_reduce_its_actual_duration' does not depend on any axioms
+'worker1_c237p1_local_duty_even_if_no_seminary_or_existing_external_route' does not depend on any axioms
+'worker1_c237p1_either_reviewed_failure_triggers_fallback' does not depend on any axioms
+'worker1_c237p1_incomplete_review_not_evidence_of_otherwise' does not depend on any axioms
+'worker1_c237p1_fallback_duty_without_either_performance' does not depend on any axioms
+'worker1_c237p1_either_qualified_alternative_suffices' does not depend on any axioms
+'worker1_c237p1_no_witness_for_one_student_blocks_collective_placement' does not depend on any axioms
+'worker1_c237p1_actual_interdiocesan_erection_needs_same_authorized_scope' does not depend on any axioms
+'worker1_c237p1_actual_same_diocesan_major_seminary_fulfills_local_duty' does not depend on any axioms
+'worker1_c237p2_2022_full_territory_correct_conference_and_wrong_group' depends on axioms: [propext]
+'worker1_c237p2_2022_partial_territory_exact_bishops_group' depends on axioms: [propext]
+'worker1_c237p2_2022_incomplete_or_unverified_bishops_group_rejected' depends on axioms: [propext]
+'worker1_c237p2_2022_received_at_erection_not_prior' depends on axioms: [propext]
+'worker1_c237p2_2022_prior_issue_without_receipt_or_operativeness_not_enough' depends on axioms: [propext]
+'worker1_c237p2_2022_prior_confirmation_both_targets_without_actual_erection' depends on axioms: [propext]
+'worker1_c237p2_2022_approval_of_erection_or_different_statutes_no_confirmed_erection' depends on axioms: [propext]
+'worker1_c237p2_2022_actual_erection_missing_confirmation_unsatisfied_gate' depends on axioms: [propext]
+'worker1_c237p2_archive_prior_approval_both_targets_before_actual_erection' depends on axioms: [propext]
+'worker1_c237p2_archive_revised_confirmation_not_substitute_for_prior_approval' depends on axioms: [propext]
+'worker1_c237p2_archive_prior_approval_not_substitute_for_revised_confirmation' depends on axioms: [propext]
+'worker1_c237p2_archive_neither_wrong_statutes_nor_actual_erection_fills_gate' depends on axioms: [propext]
+'worker1_c237p2_archive_approval_obtained_at_erection_not_prior' depends on axioms: [propext]
+'worker1_c237p2_archive_wrong_recipients_or_unissued_act_no_receipt_witness' depends on axioms: [propext]
+'worker1_c237p2_archive_complete_actual_erection_meets_only_its_gate' depends on axioms: [propext]
+'worker1_c238p1_ipso_iure_personality_without_separate_grant' does not depend on any axioms
+'worker1_c238p1_proposal_gate_not_a_completed_erection_for_personality' depends on axioms: [propext]
+'worker1_c238p1_actual_erection_without_qualified_legitimacy_insufficient' does not depend on any axioms
+'worker1_c238p1_other_seminary_erection_cannot_confer_this_personality' does not depend on any axioms
+'worker1_c238p1_personhood_and_canonical_identity_are_separate' does not depend on any axioms
+'worker1_c238p1_later_personality_requires_continuity_without_rewriting_erection' does not depend on any axioms
+'worker1_c238p2_ordinary_rectorship_without_exercise' does not depend on any axioms
+'worker1_c238p2_any_operative_same_affair_exception_blocks_ordinary_route' does not depend on any axioms
+'worker1_c238p2_operative_exception_is_specific_to_its_affair' does not depend on any axioms
+'worker1_c238p2_unreviewed_not_default_even_when_one_exception_inoperative' does not depend on any axioms
+'worker1_c238p2_unqualified_authority_or_expired_exception_no_exception_witness' does not depend on any axioms
+'worker1_c238p2_another_seminary_rectorship_not_ordinary_route' does not depend on any axioms
+'worker1_c238p2_actual_acts_with_operative_exception_not_qualified_ordinary' does not depend on any axioms
+'worker1_c239p1_rectorship_and_finance_office_duties_before_provision' does not depend on any axioms
+'worker1_c239p1_vice_rector_only_need_condition' does not depend on any axioms
+'worker1_c239p1_same_seminary_rector_presiding_duty_without_performance' does not depend on any axioms
+'worker1_c239p1_in_house_study_requires_teachers_without_automatic_delivery' does not depend on any axioms
+'worker1_c239p1_only_external_study_does_not_trigger_in_house_teachers' does not depend on any axioms
+'worker1_c239p1_all_coordinated_disciplines_actual_teaching_fulfills' does not depend on any axioms
+'worker1_c239p1_missing_coordination_or_one_another_discipline_blocks_full_delivery' does not depend on any axioms
+'worker1_c239p2_director_duty_before_actual_staffing' does not depend on any axioms
+'worker1_c239p2_one_available_same_seminary_director_satisfies_minimum' does not depend on any axioms
+'worker1_c239p2_freedom_without_actual_approach_or_current_director' does not depend on any axioms
+'worker1_c239p2_other_priest_actual_approach_not_same_program_freedom' does not depend on any axioms
+'worker1_c239p2_no_current_priest_or_actual_bishop_designation_no_specific_route' does not depend on any axioms
+'worker1_c239p2_other_student_alternative_role_not_freedom_for_this_student' does not depend on any axioms
+'worker1_c239p3_statute_duty_before_actual_provision' does not depend on any axioms
+'worker1_c239p3_all_three_roles_with_distinct_methods' does not depend on any axioms
+'worker1_c239p3_missing_student_channel_blocks_fulfillment' does not depend on any axioms
+'worker1_c239p3_discipline_emphasis_not_automatic_from_general_channel' does not depend on any axioms
+'worker1_c239p3_other_rector_care_matter_can_have_route_without_actual_act' does not depend on any axioms
+'worker1_c239p3_actual_participation_without_operative_statutes_not_route' does not depend on any axioms
+'worker1_c240p1_visiting_duty_survives_empty_visits' does not depend on any axioms
+'worker1_c240p1_regular_other_actual_visits_provide_scope' does not depend on any axioms
+'worker1_c240p1_one_wrong_or_ordinary_visitor_cannot_count' does not depend on any axioms
+'worker1_c240p1_both_locations_same_choice_under_discipline' does not depend on any axioms
+'worker1_c240p1_discipline_violation_not_compliant_exercise_choice_stays' does not depend on any axioms
+'worker1_c240p1_actual_approach_does_not_supply_confessor_qualification' does not depend on any axioms
+'worker1_c240p2_both_protected_roles_for_both_decision_kinds' does not depend on any axioms
+'worker1_c240p2_prohibition_with_no_actual_violation' does not depend on any axioms
+'worker1_c240p2_actual_request_violates_even_without_final_decision' does not depend on any axioms
+'worker1_c240p2_other_decision_kind_not_this_prohibition' depends on axioms: [propext]
+'worker1_c240p2_other_candidate_opinion_request_not_same_violation' does not depend on any axioms
+'worker1_c241p1_gate_without_actual_admission' does not depend on any axioms
+'worker1_c241p1_any_one_missing_consideration_blocks_gate' does not depend on any axioms
+'worker1_c241p1_all_factors_without_affirmative_fit_no_gate' does not depend on any axioms
+'worker1_c241p1_other_candidate_judgment_and_actual_admission_not_enough' does not depend on any axioms
+'worker1_c241p1_unqualified_bishop_blocks_approval_route' does not depend on any axioms
+'worker1_c241p2_duty_with_missing_confirmation_before_acceptance' does not depend on any axioms
+'worker1_c241p2_document_times_strict_and_candidate_scoped' does not depend on any axioms
+'worker1_c241p2_no_presented_document_if_only_acceptance_time' does not depend on any axioms
+'worker1_c241p2_program_requirements_not_vacuous_on_incomplete_review' does not depend on any axioms
+'worker1_c241p2_both_sacramental_and_additional_documents_meet_document_gate' does not depend on any axioms
+'worker1_c241p3_dismissal_without_testimony_keeps_requirement' does not depend on any axioms
+'worker1_c241p3_same_institution_does_not_trigger' does not depend on any axioms
+'worker1_c241p3_no_trigger_from_voluntary_departure_alone' does not depend on any axioms
+'worker1_c241p3_late_testimony_cannot_satisfy' does not depend on any axioms
+'worker1_c241p3_generic_testimony_without_reason_insufficient' does not depend on any axioms
+'worker1_c241p3_religious_institute_departure_reason_can_satisfy' does not depend on any axioms
+'worker1_c242p1_2022_initial_duty_without_performance' does not depend on any axioms
+'worker1_c242p1_2022_adaptation_and_same_version_confirmation' does not depend on any axioms
+'worker1_c242p1_2022_confirmation_cannot_substitute_for_local_enactment' does not depend on any axioms
+'worker1_c242p1_2022_another_version_confirmation_cannot_satisfy' does not depend on any axioms
+'worker1_c242p1_2022_establishment_confirmation_does_not_cover_adaptation' does not depend on any axioms
+'worker1_c242p1_2022_same_instant_confirmation_in_scope' does not depend on any axioms
+'worker1_c242p1_2022_approval_alone_cannot_satisfy' does not depend on any axioms
+'worker1_c242p1_archive_same_program_approval_can_satisfy' does not depend on any axioms
+'worker1_c242p1_archive_confirmation_cannot_replace_approval' does not depend on any axioms
+'worker1_c242p1_archive_adaptation_duty_when_approval_missing' does not depend on any axioms
+'worker1_c242p1_archive_pastoral_adaptation_required' does not depend on any axioms
+'worker1_c242p1_archive_future_approval_cannot_satisfy' does not depend on any axioms
+'worker1_c242p1_archive_initial_approval_does_not_cover_adaptation' does not depend on any axioms

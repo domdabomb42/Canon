@@ -1,0 +1,34 @@
+{
+  "stable_id": "CIC:230:p1@archive-be259afe3e25",
+  "source_url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+  "cache_path": "data/raw/61e2579983c889b1.html",
+  "source_sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+  "coordinate": "normalized_page_text_slices",
+  "slices": [
+    {
+      "start": 9131,
+      "end": 9346,
+      "slice_sha256": "93f85394a4bedb3201a2fb788251501aa48475a3c2b91139b59cbff1a9bb546d"
+    },
+    {
+      "start": 9529,
+      "end": 9657,
+      "slice_sha256": "1551a8e3d87be0b8411133fc646ab53e3558b8b98b1296a96df949533a0837e8"
+    }
+  ],
+  "join_rule": "single_ASCII_space_between_page_slices",
+  "clause_text_sha256": "60fcd39737f5c725cc13690029be52e77886bc3c4d36bc8e1d886dd94179125f",
+  "containing_canon_span": {
+    "start": 9116,
+    "end": 10222
+  },
+  "editorial_interruption": {
+    "start": 9346,
+    "end": 9529,
+    "slice_sha256": "47106c52bf3e9bcbc8d187d577a7f86f1432110bdb2e2c4ce8a805705c306341",
+    "text": " [Cf. Letter of the Holy Father to the Prefect of the Congregation for the Doctrine of the Faith regarding access of women to the ministries of Lector and Acolyte (10 January 2021) ] "
+  },
+  "full_page_sha256": "562a8d5b67c967a902b86cfc120be88b3582f90295f4eaa91ca333bbb9dc283c",
+  "language_status": "verified_updated_archive_witness_not_original",
+  "status": "worker_split_verified_pending_central_generator_and_stage5"
+}

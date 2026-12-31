@@ -1,0 +1,125 @@
+{
+  "stable_id": "CIC:230:p2@archive-be259afe3e25",
+  "status": "pending_central_authentic_interpretation_registry_review",
+  "primary_credit": 0,
+  "extraction": {
+    "pymupdf_version": "1.28.2",
+    "normalizer": "tools/book6_1983_witnesses.py::normalize_fragment(page.get_text())"
+  },
+  "original_statute": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "span": {
+      "label": "1983 statutory text",
+      "coordinate": "normalized_pdf_page_text",
+      "page_zero_based": 67,
+      "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+      "start": 1278,
+      "end": 1456,
+      "text": "Laici ex temporanea deputatione in actionibus liturgicis munus lectoris implere possunt; item omnes laici muneribus commentatoris, cantoris aliisve ad normam iuris fungi possunt.",
+      "text_sha256": "8a0531858cb424098439d015b178fd7895c4248d0fe8ae15f1feeb95846690a7"
+    }
+  },
+  "authentic_interpretation": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-86-1994-ocr.pdf",
+    "sha256": "c79d5da590d1124444a90b1acb56778fd8ad054e45013852666eb99722c34b1b",
+    "spans": [
+      {
+        "label": "dubium",
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 540,
+        "page_text_sha256": "44f01c7f3f7fe2a0fc66241fec77459ec5458e6c56a45e0400669adac47b6042",
+        "start": 342,
+        "end": 503,
+        "text": "D. Utrum inter munera liturgica quibus laici, sive viri sive mulieres, \niuxta C.I.C. can. 230, § 2 fungi possunt, adnumerari etiam possit servitium \nad altare. \n",
+        "text_sha256": "f3e5176c7bccd380033fc8528f26c1e01263e9d020496d342d42e17ecff4bab2"
+      },
+      {
+        "label": "responsum",
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 540,
+        "page_text_sha256": "44f01c7f3f7fe2a0fc66241fec77459ec5458e6c56a45e0400669adac47b6042",
+        "start": 503,
+        "end": 566,
+        "text": "R. Affirmative et iuxta instructiones a Sede Apostolica dandas.",
+        "text_sha256": "3f1d9269ccc45bd8fcc3e9592c7158b65c669031d3a3be6331f9b3ce3e2e8b05"
+      },
+      {
+        "label": "pontifical approval and order of promulgation",
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 540,
+        "page_text_sha256": "44f01c7f3f7fe2a0fc66241fec77459ec5458e6c56a45e0400669adac47b6042",
+        "start": 568,
+        "end": 738,
+        "text": "Summus Pontifex Ioannes Paulus II in Audientia die 11 Iulii 1992 in­\nfrascripto impertita, de supradicta decisione certior factus, eam confirma­\nvit et promulgari iussit.",
+        "text_sha256": "43a6253f24db6a32c1bdf5398849819fb25626e71ab9133b9264534792992fa6"
+      },
+      {
+        "label": "March 15 1994 circular letter introduction",
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 540,
+        "page_text_sha256": "44f01c7f3f7fe2a0fc66241fec77459ec5458e6c56a45e0400669adac47b6042",
+        "start": 868,
+        "end": 1261,
+        "text": "Cum quidem Summus Pontifex mandaverit ut quaedam indicarentur et \ncollustrarentur circa quae can. 230, § 2 C.I.C. praecipit aeque ac circa huius \ncanonis authenticam interpretationem, Congregatio de Cultu Divino et Disci­\nplina \nSacramentorum \nConferentiarum \nEpiscoporum \nPraesidibus \nLitteras \ncir­\nculares misit quae sequuntur, die 15 mensis Martii a.D. 1994, significans et \ndemonstrans: \n",
+        "text_sha256": "80841ee9fff675a997f87e4c48a08e3481f865beee440965b9ecf298f2582130"
+      },
+      {
+        "label": "circular condition 1",
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 541,
+        "page_text_sha256": "49090a5a3c9aab17b199e40bdeaadd5a9f7fd3da695415880e7c80404d9e55bc",
+        "start": 54,
+        "end": 461,
+        "text": "1. Can. 230 § 2 vim habet permittendi non praecipiendi: «Laici... pos­\nsunt ». Itaque licentia ab aliquo Episcopo concessa hac in re nullo pacto \nhaberi potest pro ceteris Episcopis obstringens. Quisque igitur Episcopus \nin \ndioecesi sua, Conferentiae Episcoporum audita \nsententia, facultatem \nhabet prudenter iudicandi et disponendi quid sit faciendum ad vitam litur­\ngicam in sua dicione recte agendam. \n",
+        "text_sha256": "bafb99207f34e5aa917182dd411257bc6e1e51e698a4092dcf4d2c7984d97ad8"
+      },
+      {
+        "label": "circular condition 2",
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 541,
+        "page_text_sha256": "49090a5a3c9aab17b199e40bdeaadd5a9f7fd3da695415880e7c80404d9e55bc",
+        "start": 461,
+        "end": 881,
+        "text": "2. Sancta Sedes servat quae attentis locorum rerum adiunctis nonnulli \nEpiscopi iusserunt, can. 230 § 2 spectato, at Eadem simul commonefacit \nperopportunum esse, ut clara teneatur traditio quod attinet ad munus ad \naltare ex parte puerorum. Notum enim est hoc effecisse ut sacerdotales \nvocationes feliciter augerentur. Semper igitur manebit officium ut puero­\nrum ministrantium manipuli continuentur et sustententur. \n",
+        "text_sha256": "b7abf8adbdc64bdb97227c1d7251eca270eed2288818d31a0ee6958f07adb39d"
+      },
+      {
+        "label": "circular condition 3",
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 541,
+        "page_text_sha256": "49090a5a3c9aab17b199e40bdeaadd5a9f7fd3da695415880e7c80404d9e55bc",
+        "start": 881,
+        "end": 1346,
+        "text": "3. Si autem in aliqua dioecesi, prae oculis can. 230 § 2 habito, Episco­\npus sinet ut peculiares ob rationes ad altare munus etiam mulieribus per­\nmittatur, hoc, ad normam quam supra diximus, plane fidelibus explicari \ndebet, et pariter ostendendum mulieres saepe munus lectoris in liturgia \ncomplere easque Sacram Communionem distribuere posse, tamquam ex­\ntraordinarias Eucharistiae ministras, atque alia officia praestare, quemad­\nmodum can. 230 § 3 prospicit. \n",
+        "text_sha256": "59f1cd9d7c3e15363681367f0147e9e2bea323a9470aaefbe39475d5e9f6ec8c"
+      },
+      {
+        "label": "circular condition 4",
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 541,
+        "page_text_sha256": "49090a5a3c9aab17b199e40bdeaadd5a9f7fd3da695415880e7c80404d9e55bc",
+        "start": 1346,
+        "end": 1532,
+        "text": "4. Perspicuum exinde esse debet haec liturgica munera « ex temporanea \ndeputatione » obiri, ad Episcopi iudicium, nullo exsistente iure ut laici, sive \nviri sive mulieres, ea expleant. \n",
+        "text_sha256": "252c467169bb67e7397244f62142033fb9151b5a47f43cece95885e21d636e98"
+      }
+    ]
+  },
+  "subsequent_instruction": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-96-2004-ocr.pdf",
+    "sha256": "1cd32c687cc099f8ae9f4d7f0eb7e1eed8a429e8f84b62a335f7b28db21260f6",
+    "span": {
+      "label": "Redemptionis Sacramentum n47 latter sentence",
+      "coordinate": "raw_PyMuPDF_page_text",
+      "page_zero_based": 45,
+      "page_text_sha256": "f1e3adc86daf63d35ed373118ac835ab32610f66c79b52f3ef4d652e0caf0b21",
+      "start": 641,
+      "end": 772,
+      "text": "Ad\nhuiusmodi altaris servitium puellae vel mulieres admitti possunt, de iudicio\nEpiscopi dioecesani et attentis normis statutis.122",
+      "text_sha256": "3eb306269d6511e27a570dde488b9709d151576fbff4f3dbac08b5623206b00c"
+    }
+  },
+  "visual_review": "AAS86 printed pp541?542 OCR pages rendered and read; no physical-print certification.",
+  "source_effect": "Distinct nontextual authentic interpretation: altar service included for laymen and laywomen, subject to Holy See instructions. Diocesan bishop determines norms after conference opinion, permission does not bind other dioceses, existing male server tradition remains supported, if women admitted explain to faithful, temporary deputation at bishop judgment without right to exercise. Subsequent n47 confirms episcopal discretion and established norms. Original text unchanged. No general legal effect-date or current applicability certification. Published AAS1994; approval and promulgation order 11 July 1992 distinct from publication. Subsequent 2001 letter cited by n47 but not independently collated in this proposal."
+}

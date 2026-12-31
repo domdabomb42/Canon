@@ -1,0 +1,92 @@
+{
+  "stable_id": "CIC:237:p2@archive-be259afe3e25",
+  "related_revised_stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+  "status": "source_only_preparation_pending_primary_and_central_review",
+  "primary_credit": 0,
+  "latin_archive": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "cache": "data/raw/866548292b71c90c.html",
+    "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "locked": true,
+    "span": {
+      "start": 13489,
+      "end": 13768
+    },
+    "exact_span": "Seminarium interdioecesanum ne erigatur nisi prius approbatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest.",
+    "text": "Seminarium interdioecesanum ne erigatur nisi prius approbatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest."
+  },
+  "english_archive_later_wording": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "cache": "data/raw/61e2579983c889b1.html",
+    "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "locked": true,
+    "span": {
+      "start": 13850,
+      "end": 14113
+    },
+    "exact_span": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+    "text": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes."
+  },
+  "revised_registered_english": {
+    "status": "pinned_registered_clause_verified",
+    "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+    "cache": "data/raw/instruments/competentias_2022.html",
+    "sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+    "locked": true,
+    "exact_span": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+    "text": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+    "registered_coordinates": {
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+      "source_id": "competentias_2022",
+      "coordinate": "normalized_registered_block_text",
+      "slices": [
+        {
+          "paragraph_index": 10,
+          "start": 4,
+          "end": 267,
+          "slice_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b"
+        }
+      ],
+      "witness_text_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b"
+    }
+  },
+  "aas_1983": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "cache_path": "data/editions/book6_1983_aas.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 69,
+    "page_text_sha256": "bc1e81b5e6b14d9357c55d52a5c8e8ca14f3ce874bc4430d960e05e9440e360b",
+    "start": 703,
+    "end": 982,
+    "clause_text_sha256": "534b3940737553d793e5e3bb68bcec242b7bc01937487624a98be7207923a159",
+    "text": "Seminarium interdioecesanum ne erigatur nisi prius approbatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest."
+  },
+  "historical_english_candidate": {
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/9033",
+    "cache_path": "data/raw/supplemental/c230p1-wipolex-historical-en.html",
+    "source_sha256": "8379552e08b85a4b1269b696711a8b59b3d6064a524231073298bb5bb7c0228f",
+    "coordinate": "normalized_beautifulsoup_html_text",
+    "page_text_sha256": "011ab9080d71212da70385c89c644e93271153efe188a4c40f2550a3be958f40",
+    "start": 94417,
+    "end": 94676,
+    "clause_text_sha256": "2262a43ef301c026e31fe4906c91f27e81da1db87e4858bca396c3fbf87ded82",
+    "status": "historical_wording_secondary_repository_not_controlling"
+  },
+  "professional_english_revised": {
+    "url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+    "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+    "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+    "coordinate": "normalized_pymupdf_sorted_page_text",
+    "page_zero_based": 44,
+    "page_text_sha256": "1e3b2c74e201301b61bc577e2dfb901829abeacfbcaf937c490cf86f043a48a4",
+    "start": 684,
+    "end": 1026,
+    "clause_text_sha256": "79e46669b5d1c5b824a36914e711ae3be347f7c302a38d102293a339ebb56f16",
+    "status": "alternate_professional_english_explicit_2022_version_label"
+  },
+  "qualification": "Preserve frozen Latin and archived English witnesses and stable identity. The Vatican English source actually uses the revised 2022 wording with exact matching registered clause; it must not serve as historical translation of older approval wording. WIPO Lex reproduction of prior English wording is a separately pinned secondary corroborating witness, not an official Vatican historical translation certification. No source invention or current law claim."
+}

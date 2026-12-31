@@ -1,0 +1,118 @@
+{
+  "provision_id": "CIC:226:p1@archive-be259afe3e25",
+  "scope": "Source-relative competing subject-scope readings, no authentic interpretation established. Current individual applicability, marriage validity and qualified disposition pending.",
+  "sources": {
+    "commission": {
+      "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/ARCHIVIO/CIC%20Archivio/depopulodei/depopuloDei-SeriesAltera-Sessio-8.pdf",
+      "cache_path": "data/raw/supplemental/c226-commission-session8.pdf",
+      "sha256": "13f113447d946b20a5464417ab58b828909dfee22453bcd76d60f8927baaac91",
+      "coordinate": "normalized_pymupdf_sorted_page_text",
+      "page_zero_based": 47,
+      "page_text_sha256": "74f96eeff34ba18036b7eb73404901e70a59ac68c994be400d680246fc9fb059",
+      "start": 1729,
+      "end": 1992,
+      "slice_sha256": "e1819fca72dec253acf78044e28c17e1655bf3e2561ce820afc53d32a4074d04",
+      "authority": "Official legislative-history proposed draft, not enacted text"
+    },
+    "schema1982": {
+      "url": "https://www.delegumtextibus.va/content/dam/testilegislativi/ARCHIVIO/CIC%20Archivio/schemata-canonumcic/schemaNovissimumCIC1982.pdf",
+      "cache_path": "data/raw/supplemental/c226-schema1982.pdf",
+      "sha256": "2c10e0a96d21a29aea9448405e2eca23e5d2ef07d3e7f2b7949144e4470e0450",
+      "coordinate": "normalized_pymupdf_sorted_page_text",
+      "page_zero_based": 56,
+      "page_text_sha256": "cc51bc849f1ce2ba69c00dde48689eb4cc313dd346454b703a2a93ee046433ba",
+      "start": 1510,
+      "end": 1775,
+      "slice_sha256": "e9145e5745843fb114421d6c9497359c52581191fcf341eec613870588125cc8",
+      "authority": "Official 1982 Schema Novissimum draft c226, not enacted text"
+    },
+    "olejnik2017": {
+      "url": "https://ojs.tnkul.pl/index.php/kip/article/download/10052/9981/",
+      "cache_path": "data/raw/supplemental/c226-olejnik2017.pdf",
+      "sha256": "753ed6a4ce269652da66031a04ea6ab380d932f433c2c896182c3f0025b91e3d",
+      "coordinate": "normalized_pymupdf_sorted_page_text",
+      "page_zero_based": 7,
+      "page_text_sha256": "b5bc77a885977f428da98941a265384f5d006e333bb1a5bc4a1fcaa12a478d22",
+      "start": 458,
+      "end": 791,
+      "slice_sha256": "641997b15c04bf83ffd0fdadecb9ee7717974d5d7f4bafe26bd8dc308165cd9e",
+      "authority": "Bogumila Olejnik, 2017, canon-specific academic commentary, not authentic interpretation"
+    },
+    "ecclesiae1997_paragraph": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-89-1997-ocr.pdf",
+      "cache_path": "data/raw/supplemental/c226-ecclesiae-de-mysterio1997.pdf",
+      "sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+      "coordinate": "normalized_pymupdf_sorted_page_text",
+      "page_zero_based": 859,
+      "page_text_sha256": "e242661e7af53b4926a865e764a30ad1bbee318e0871da66eb477483132ca759",
+      "start": 1581,
+      "end": 2061,
+      "slice_sha256": "cac12ac76f482a09994a20f04843507f476a1f0470bed493245c0ac93353a5cf",
+      "authority": "Official 1997 interdicasterial instruction contextual classification, not authentic interpretation of c226 direct applicability"
+    },
+    "ecclesiae1997_footnotes": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-89-1997-ocr.pdf",
+      "cache_path": "data/raw/supplemental/c226-ecclesiae-de-mysterio1997.pdf",
+      "sha256": "cbb6cdfd43c01d198a62a74b8091ca62a2086e778fe92c0cc1f8e802133487b5",
+      "coordinate": "normalized_pymupdf_sorted_page_text",
+      "page_zero_based": 859,
+      "page_text_sha256": "e242661e7af53b4926a865e764a30ad1bbee318e0871da66eb477483132ca759",
+      "start": 2528,
+      "end": 2652,
+      "slice_sha256": "34a3c958156e6ec20ef56fe467a496180cc3857754068b179368e52def652ada",
+      "authority": "Official instruction notes 47-48 associate c226 with secular condition and list other common provisions"
+    },
+    "directory2004": {
+      "url": "https://www.vatican.va/roman_curia/congregations/cbishops/documents/rc_con_cbishops_doc_20040222_apostolorum-successores_en.html",
+      "cache_path": "data/raw/supplemental/c226-apostolorum-successores-en.html",
+      "sha256": "35b393d5396f75cea587234db16727f4a5470a53ec82f4c1b83f8025f28fca6f",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_text_sha256": "4084b77327e1636db394b5e2464ca59ccb1c36d7c718cb1e9a0d591a3b9ce6c9",
+      "start": 174800,
+      "end": 174924,
+      "slice_sha256": "4a019c785832bb5cebe0599e3a590062fdb77d6f2d7e8668ccc59a7b84722dbb",
+      "authority": "Apostolorum Successores n96. Married deacon family witness, not determination that c226 directly applies."
+    }
+  },
+  "reading_narrow": "Title II and c224 identify lay faithful; c225 immediately preceding explicitly names laici. Official Coetus VIII and 1982 Schema explicitly read Laici qui. Olejnik argues final qui continues the c225 lay antecedent. 1997 Ecclesiae de mysterio principle 4 footnote 47 contextualizes c226 among matters proper to secular condition while footnote48 names shared provisions. Strong direct textual and contextual support for lay-specific statutory subject scope.",
+  "reading_broad": "Promulgated c226 p1 drops draft Laici and states Qui in statu coniugali vivunt without explicit lay qualifier. Canon 207 p1 separates lay and cleric while cc281 p3 and 1031 p2 recognize married clergy candidates/deacons and c1134/c1135 marital status duties for spouses. Apostolorum Successores n96 affirms married deacon family witness, showing substantive duty can be shared, but does not determine whether directly under c226. Wording permits broader married-faithful subject reading; historical and instructional contextual evidence favors narrow reading.",
+  "limits": "Neither cited instruction establishes an authentic c226 subject determination; no such interpretation identified in the locked Dicastery 2002/current direct list. Both readings agree for lay married faithful, distinguish for same married cleric. Preserve conditional source routes; no inference of no family obligation for clerics outside narrow c226 route. Qualified canonical review required.",
+  "cross_canons": [
+    {
+      "stable_id": "CIC:207:p1@archive-be259afe3e25",
+      "scope": "Lay/clerical classification"
+    },
+    {
+      "stable_id": "CIC:224:main@archive-be259afe3e25",
+      "scope": "Title II cumulative lay rights and duties"
+    },
+    {
+      "stable_id": "CIC:281:p3@archive-be259afe3e25",
+      "scope": "Married deacons and family support"
+    },
+    {
+      "stable_id": "CIC:1031:p2@archive-853b93dd0ad7",
+      "scope": "Married candidates for permanent diaconate"
+    },
+    {
+      "stable_id": "CIC:1134:main@archive-853b93dd0ad7",
+      "scope": "Marital status sacramental strengthening and duties"
+    },
+    {
+      "stable_id": "CIC:1135:main@archive-853b93dd0ad7",
+      "scope": "Equal spousal duty and right in marital life"
+    },
+    {
+      "stable_id": "CIC:1136:main@archive-853b93dd0ad7",
+      "scope": "Parental grave duty and primary right of education independent of lay membership"
+    }
+  ],
+  "visual_collation": {
+    "promulgated": "6015e380e3cb3134a5f94422a9c192f4d8819f376702862dac8a14106d8192ad",
+    "commission": "af79a4b1f24758719a933052b4a9904ecc9a46343e7ffc9ff062f754e0c208d5",
+    "schema": "fa40d6982668ffb6393350778e5b3e95bb4a1149822efb8baf2fd7ca5ffaa2db",
+    "instruction": "2dea2c6875fdb077310cb7e8b507ff3dd15cf543060e6c15c401a28a74063101",
+    "instruction_notes": "84ff121db63bdc5fd25bd93b8ed6abce5c1a801ade0c334644d23f78c90b14f3"
+  },
+  "visual_limit": "Visual comparison of rendered PDF witnesses, not independent physical-print certification."
+}

@@ -1,0 +1,37 @@
+{
+  "stable_id": "CIC:236:maini2@archive-be259afe3e25",
+  "status": "supplemental_ratio_source_condition_not_unconditional_longer_program",
+  "prior_exact_n49_51_evidence_sha256": "84712c60508e66b05e8bf994e503e0f43b90d47c0bad35eb7c2207d0a07ca782",
+  "aas": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-90-1998-ocr.pdf",
+    "cache_path": "data/raw/supplemental/AAS-90-1998-ocr.pdf",
+    "sha256": "c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415",
+    "coordinate": "raw_PyMuPDF_page_text",
+    "start": 1605,
+    "end": 1782,
+    "page_text_sha256": "02e8cac2f7714a23a6cdcad9e939564eef4fa234d98640905be2a0168eb4c46a",
+    "slice_sha256": "a01fc688ba2b1a2e94ecc4cdfec61f775898f9ca0a362386ada3e944856b533b",
+    "page_zero_based": 864
+  },
+  "latin_html": {
+    "url": "https://www.vatican.va/roman_curia/congregations/cclergy/documents/rc_con_ccatheduc_doc_19980331_directorium-diaconi_lt.html",
+    "cache_path": "data/raw/supplemental/c236-ratio-diaconorum-1998-la.html",
+    "sha256": "f85a5e914183c4d0c909a35c21d8e091c7b6d3b7f74925988a73f99316c5711d",
+    "coordinate": "normalized_beautifulsoup_html_text",
+    "start": 55726,
+    "end": 55899,
+    "page_text_sha256": "79cf2ec3e446e8e1a638354c029d56710250758b1d632eaf61d751c66c66fe30",
+    "slice_sha256": "7577595c82ab4277cc31b77c25bc625082e0285b3d98a0d853501c17a86aec2e"
+  },
+  "english_html": {
+    "url": "https://press.vatican.va/roman_curia/congregations/ccatheduc/documents/rc_con_ccatheduc_doc_31031998_directorium-diaconi_en.html",
+    "cache_path": "data/raw/supplemental/c236-ratio-diaconorum-1998-en.html",
+    "sha256": "2d8abc9d49350a1e1cd0b1ba75034d97d84a8ccfba43472c342a7b75c3c143ff",
+    "coordinate": "normalized_beautifulsoup_html_text",
+    "start": 54392,
+    "end": 54587,
+    "page_text_sha256": "684f7ec2769e270bed2a2332f5da95aae8bb11b56cf3018ce2d151e61722e761",
+    "slice_sha256": "f1e4aecb2a123abf6d50260a21c459c8cea8277e65e9562dafcdbd1bdfc22bd6"
+  },
+  "source_scope": "n51 under particular contextual difficulty allows other formation arrangements extending over a longer period or use of communications. The prior sentence states the three-year program for mature candidates; n49 sets independent at-least-three-year formation excluding propaedeutic stage. Longer model is a qualified supplemental route, not automatic under statutory wording and not a current-law determination."
+}

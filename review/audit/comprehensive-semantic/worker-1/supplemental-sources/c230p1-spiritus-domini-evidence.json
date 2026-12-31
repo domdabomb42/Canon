@@ -1,0 +1,100 @@
+{
+  "stable_id": "CIC:230:p1@CIC:230:p1:spiritus_domini_2021",
+  "instrument": "Spiritus Domini",
+  "version_id": "CIC:230:p1:spiritus_domini_2021",
+  "latin": {
+    "status": "pinned_registered_clause_verified",
+    "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+    "cache": "data/raw/instruments/spiritus_domini_2021_la.html",
+    "sha256": "492a8fd057d0533d88667c313683819ad2601a83ad299f0885f5ce6e30d8edd7",
+    "locked": true,
+    "exact_span": "Laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam",
+    "text": "Laici, qui aetate dotibusque pollent Episcoporum conferentiae decreto statutis, per ritum liturgicum praescriptum ad ministeria lectoris et acolythi stabiliter assumi possunt; quae tamen ministeriorum collatio eisdem ius non confert ad sustentationem remunerationemve ab Ecclesia praestandam",
+    "registered_coordinates": {
+      "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "source_sha256": "492a8fd057d0533d88667c313683819ad2601a83ad299f0885f5ce6e30d8edd7",
+      "source_lock_sha256": "492a8fd057d0533d88667c313683819ad2601a83ad299f0885f5ce6e30d8edd7",
+      "coordinate": "normalized_registered_block_text_slices",
+      "slices": [
+        {
+          "source_id": "spiritus_domini_2021_la",
+          "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+          "source_sha256": "492a8fd057d0533d88667c313683819ad2601a83ad299f0885f5ce6e30d8edd7",
+          "paragraph_index": 11,
+          "start": 1,
+          "end": 292,
+          "slice_sha256": "e924bec34ec14d18c107904f263aab19c358744d15d14ba1e94b3857e35c2c5e"
+        }
+      ],
+      "join_rule": "single_ASCII_space_between_registered_slices",
+      "clause_text_sha256": "e924bec34ec14d18c107904f263aab19c358744d15d14ba1e94b3857e35c2c5e",
+      "registered_provision_text_sha256": "e924bec34ec14d18c107904f263aab19c358744d15d14ba1e94b3857e35c2c5e"
+    }
+  },
+  "english": {
+    "status": "pinned_registered_clause_verified",
+    "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+    "cache": "data/raw/instruments/spiritus_domini_2021.html",
+    "sha256": "b42735242ac25cd6b70f5796931256d905607cdad4ed50fd78e74eb9ac6975d2",
+    "locked": true,
+    "exact_span": "Lay persons who possess the age and qualifications established by decree of the conference of bishops can be admitted on a stable basis through the prescribed liturgical rite to the ministries of lector and acolyte. Nevertheless, the conferral of these ministries does not grant them the right to obtain support or remuneration from the Church",
+    "text": "Lay persons who possess the age and qualifications established by decree of the conference of bishops can be admitted on a stable basis through the prescribed liturgical rite to the ministries of lector and acolyte. Nevertheless, the conferral of these ministries does not grant them the right to obtain support or remuneration from the Church",
+    "registered_coordinates": {
+      "source_id": "spiritus_domini_2021",
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "source_sha256": "b42735242ac25cd6b70f5796931256d905607cdad4ed50fd78e74eb9ac6975d2",
+      "coordinate": "normalized_registered_block_text",
+      "slices": [
+        {
+          "paragraph_index": 12,
+          "start": 2,
+          "end": 345,
+          "slice_sha256": "28338d19e23c11ab126b1929f9a12871088a23d175f48758e03fd84f9bc6fee9"
+        }
+      ],
+      "witness_text_sha256": "28338d19e23c11ab126b1929f9a12871088a23d175f48758e03fd84f9bc6fee9"
+    }
+  },
+  "promulgation_date": "2021-01-11",
+  "effective_date": "2021-01-11",
+  "date_basis": "same_day_effect_clause_and_official_newspaper",
+  "date_evidence": [
+    {
+      "source_id": "spiritus_domini_2021",
+      "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+      "source_sha256": "b42735242ac25cd6b70f5796931256d905607cdad4ed50fd78e74eb9ac6975d2",
+      "cache_path": "data/raw/instruments/spiritus_domini_2021.html",
+      "coordinates": {
+        "paragraph_index": 14,
+        "start": 0,
+        "end": 353,
+        "sha256": "e8a8a9c4a2fabfb9dd8a0bb60bc0159accd81029b5a05354782623c101c12176"
+      }
+    },
+    {
+      "source_id": "spiritus_domini_2021_publication",
+      "url": "https://www.osservatoreromano.va/it/news/2021-01/quo-007/aperti-alle-donne-i-ministeri-istituiti-del-lettorato-br-e-dell.html",
+      "source_sha256": "b8c1592e526b60b9b6dc61ff76a037886f46b8683f8f226f3cd01c8a991416b6",
+      "cache_path": "data/raw/instruments/spiritus_domini_2021_publication.html",
+      "coordinates": {
+        "paragraph_index": 224,
+        "start": 0,
+        "end": 15,
+        "sha256": "cee1dd6282edaa006e87c465da1b38e2a7db77aba8bb5fb007539b63c3aa7594"
+      }
+    },
+    {
+      "source_id": "spiritus_domini_2021_publication",
+      "url": "https://www.osservatoreromano.va/it/news/2021-01/quo-007/aperti-alle-donne-i-ministeri-istituiti-del-lettorato-br-e-dell.html",
+      "source_sha256": "b8c1592e526b60b9b6dc61ff76a037886f46b8683f8f226f3cd01c8a991416b6",
+      "cache_path": "data/raw/instruments/spiritus_domini_2021_publication.html",
+      "coordinates": {
+        "paragraph_index": 226,
+        "start": 0,
+        "end": 810,
+        "sha256": "263ecff9d2c5a1678e371a5fdb4e226b63b388931057639e23ad2c1db34766bd"
+      }
+    }
+  ],
+  "qualification": "Instrument-specific same-day effect evidence and publication date verified against locked primary source and official newspaper. No blanket current-law or individual applicability determination. 2021 replacement separately tracked from prior male-specific text."
+}

@@ -1,0 +1,92 @@
+{
+  "stable_id": "CIC:242:p1@archive-be259afe3e25",
+  "related_revised_stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+  "status": "source_only_preparation_pending_primary_and_central_review",
+  "primary_credit": 0,
+  "latin_archive": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "cache": "data/raw/866548292b71c90c.html",
+    "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "locked": true,
+    "span": {
+      "start": 15674,
+      "end": 16103
+    },
+    "exact_span": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda novis quoque adiunctis, approb ante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae.",
+    "text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda novis quoque adiunctis, approb ante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae."
+  },
+  "english_archive_later_wording": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "cache": "data/raw/61e2579983c889b1.html",
+    "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "locked": true,
+    "span": {
+      "start": 16198,
+      "end": 16685
+    },
+    "exact_span": "Each nation is to have a programme of priestly formation which is to be established by the conference of bishops, attentive to the norms issued by the supreme authority of the Church, and which is to be confirmed by the Holy See. This programme is to be adapted to new circumstances, also with the confirmation of the Holy See, and is to define the main principles of the instruction to be given in the seminary and general norms adapted to the pastoral needs of each region or province.",
+    "text": "Each nation is to have a programme of priestly formation which is to be established by the conference of bishops, attentive to the norms issued by the supreme authority of the Church, and which is to be confirmed by the Holy See. This programme is to be adapted to new circumstances, also with the confirmation of the Holy See, and is to define the main principles of the instruction to be given in the seminary and general norms adapted to the pastoral needs of each region or province."
+  },
+  "revised_registered_english": {
+    "status": "pinned_registered_clause_verified",
+    "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+    "cache": "data/raw/instruments/competentias_2022.html",
+    "sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+    "locked": true,
+    "exact_span": "Each nation is to have a programme of priestly formation which is to be established by the conference of bishops, attentive to the norms issued by the supreme authority of the Church, and which is to be confirmed by the Holy See. This programme is to be adapted to new circumstances, also with the confirmation of the Holy See, and is to define the main principles of the instruction to be given in the seminary and general norms adapted to the pastoral needs of each region or province.",
+    "text": "Each nation is to have a programme of priestly formation which is to be established by the conference of bishops, attentive to the norms issued by the supreme authority of the Church, and which is to be confirmed by the Holy See. This programme is to be adapted to new circumstances, also with the confirmation of the Holy See, and is to define the main principles of the instruction to be given in the seminary and general norms adapted to the pastoral needs of each region or province.",
+    "registered_coordinates": {
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+      "source_id": "competentias_2022",
+      "coordinate": "normalized_registered_block_text",
+      "slices": [
+        {
+          "paragraph_index": 13,
+          "start": 4,
+          "end": 491,
+          "slice_sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81"
+        }
+      ],
+      "witness_text_sha256": "5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81"
+    }
+  },
+  "aas_1983": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "cache_path": "data/editions/book6_1983_aas.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 70,
+    "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+    "start": 601,
+    "end": 1030,
+    "clause_text_sha256": "dd1d229b4a0b70078ede324f36e6276ea0638477cf0e9286393734a416aa19d8",
+    "text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda, novis quoque adiunctis, approbante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae."
+  },
+  "historical_english_candidate": {
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/9033",
+    "cache_path": "data/raw/supplemental/c230p1-wipolex-historical-en.html",
+    "source_sha256": "8379552e08b85a4b1269b696711a8b59b3d6064a524231073298bb5bb7c0228f",
+    "coordinate": "normalized_beautifulsoup_html_text",
+    "page_text_sha256": "011ab9080d71212da70385c89c644e93271153efe188a4c40f2550a3be958f40",
+    "start": 96759,
+    "end": 97237,
+    "clause_text_sha256": "f3849ec2b9d35f0a687bfca8bbef5d931edeb3694f0b6838954c1a42cf430653",
+    "status": "historical_wording_secondary_repository_not_controlling"
+  },
+  "professional_english_revised": {
+    "url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+    "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+    "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+    "coordinate": "normalized_pymupdf_sorted_page_text",
+    "page_zero_based": 45,
+    "page_text_sha256": "0e013b92b131e47dd1c2315991b34e98263a864605467432dc2bbb5f1266cc4b",
+    "start": 1387,
+    "end": 1953,
+    "clause_text_sha256": "1569343a9f706cec8a8d5a9d73e8c2eef76f85d3afd7715b8b2b3e594b376bd7",
+    "status": "alternate_professional_english_explicit_2022_version_label"
+  },
+  "qualification": "Preserve frozen Latin and archived English witnesses and stable identity. The Vatican English source actually uses the revised 2022 wording with exact matching registered clause; it must not serve as historical translation of older approval wording. WIPO Lex reproduction of prior English wording is a separately pinned secondary corroborating witness, not an official Vatican historical translation certification. No source invention or current law claim."
+}

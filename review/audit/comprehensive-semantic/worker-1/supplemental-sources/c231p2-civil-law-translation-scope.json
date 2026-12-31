@@ -1,0 +1,55 @@
+{
+  "stable_id": "CIC:231:p2@archive-be259afe3e25",
+  "status": "exact_translation_scope_discrepancy",
+  "latin_archive": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "cache": "data/raw/866548292b71c90c.html",
+    "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "locked": true,
+    "span": {
+      "start": 10399,
+      "end": 10741
+    },
+    "exact_span": "Firmo praescripto can. 230, § 1, ius habent ad honestam remunerationem suae condicioni aptatam, qua decenter, servatis quoque iuris civilis praescriptis, necessitatibus propriis ac familiae providere valeant; itemque iis ius competit ut ipsorum praevidentiae et securitati sociali et assistentiae sanitariae, quam dicunt, debite prospiciatur.",
+    "text": "Firmo praescripto can. 230, § 1, ius habent ad honestam remunerationem suae condicioni aptatam, qua decenter, servatis quoque iuris civilis praescriptis, necessitatibus propriis ac familiae providere valeant; itemque iis ius competit ut ipsorum praevidentiae et securitati sociali et assistentiae sanitariae, quam dicunt, debite prospiciatur."
+  },
+  "vatican_english": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "cache": "data/raw/61e2579983c889b1.html",
+    "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "locked": true,
+    "span": {
+      "start": 10499,
+      "end": 10887
+    },
+    "exact_span": "Without prejudice to the prescript of can. 230, §1 and with the prescripts of civil law having been observed, lay persons have the right to decent remuneration appropriate to their condition so that they are able to provide decently for their own needs and those of their family. They also have a right for their social provision, social security, and health benefits to be duly provided.",
+    "text": "Without prejudice to the prescript of can. 230, §1 and with the prescripts of civil law having been observed, lay persons have the right to decent remuneration appropriate to their condition so that they are able to provide decently for their own needs and those of their family. They also have a right for their social provision, social security, and health benefits to be duly provided."
+  },
+  "aas": {
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 67,
+    "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+    "start": 2019,
+    "end": 2361,
+    "slice_sha256": "e320f9847106486ef31f0c651380ae4953619177dba510f5f0c92935f5b2d829"
+  },
+  "cls_gbi": {
+    "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+    "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+    "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+    "coordinate": "normalized_pymupdf_sorted_page_text",
+    "page_zero_based": 42,
+    "page_text_sha256": "b588ac19b624a028c6ceda7fec9640a70a8c9ff225d37cc79e30d8201b510754",
+    "start": 1745,
+    "end": 2125,
+    "slice_sha256": "ff0a0767c89f907fe6a7f8fa910de5b2e2e0ba0bed726262374e03a5be115b3f",
+    "status": "alternate_professional_english_matches_latin_relative_clause_scope"
+  },
+  "source_based_reading": "Firmo praescripto can. 230 paragraph 1 governs the entitlement; servatis quoque iuris civilis praescriptis occurs inside the relative clause beginning qua, describing adequate remuneration which permits meeting personal/family needs with due observance of civil law. Separate social-benefit rights follow.",
+  "english_reading": "Vatican English places observance of civil law before the statement of remuneration right, potentially implying an antecedent prerequisite. CLSGBI preserves the relative-clause position and conveys civil law as relevant to adequacy and lawful provision.",
+  "qualification": "No inferred statutory entitlement where civil law forbids a particular payment, no conflict-of-laws or legal effect certification. Distinct abstract entitlement route and legally compliant actual provision; any concrete civil-law prescript and benefit requirement remains supplied. Source correction by flag and exact alternate witness, no invention or replacement of Vatican English."
+}

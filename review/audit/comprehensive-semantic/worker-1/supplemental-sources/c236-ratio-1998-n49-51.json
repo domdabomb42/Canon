@@ -1,0 +1,97 @@
+{
+  "stable_id": "CIC:236:maini1@archive-be259afe3e25",
+  "related_stable_id": "CIC:236:maini2@archive-be259afe3e25",
+  "source_role": "Supplemental 1998 Ratio fundamentalis, promulgated instrument independently identified, no frozen identity or applicability finding.",
+  "publication": "Congregatio de Institutione Catholica, Ratio fundamentalis institutionis Diaconorum permanentium, 22 February 1998, AAS 90 (1998) pp843-879, specific pp864-865",
+  "aas": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-90-1998-ocr.pdf",
+    "cache_path": "data/raw/supplemental/AAS-90-1998-ocr.pdf",
+    "sha256": "c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415",
+    "coordinate": "raw_PyMuPDF_page_text",
+    "spans": [
+      {
+        "label": "n49 post-propaedeutic three-year minimum",
+        "start": 1625,
+        "end": 1742,
+        "page_text_sha256": "df780766ec835fa7ca946e2051c518cdf19b452f6fe4307dd556c0c935aed870",
+        "slice_sha256": "a242d7f910e105affd103163ad0574a6c50a8ca101d552479cb318cbebb59dca",
+        "page_zero_based": 863
+      },
+      {
+        "label": "n50 young candidates and exceptional house residence",
+        "start": 90,
+        "end": 299,
+        "page_text_sha256": "02e8cac2f7714a23a6cdcad9e939564eef4fa234d98640905be2a0168eb4c46a",
+        "slice_sha256": "7daa6ce12cd2c5cdccc90fe7d7c693e38529ef6b9141ae4ddf965625ebca56f9",
+        "page_zero_based": 864
+      },
+      {
+        "label": "n51 mature candidate conference program",
+        "start": 778,
+        "end": 1012,
+        "page_text_sha256": "02e8cac2f7714a23a6cdcad9e939564eef4fa234d98640905be2a0168eb4c46a",
+        "slice_sha256": "c680dc4f955f7fc838b954d87deed9383f89637bbc1cfa6a0765383e58fa142e",
+        "page_zero_based": 864
+      }
+    ]
+  },
+  "latin_html": {
+    "url": "https://www.vatican.va/roman_curia/congregations/cclergy/documents/rc_con_ccatheduc_doc_19980331_directorium-diaconi_lt.html",
+    "cache_path": "data/raw/supplemental/c236-ratio-diaconorum-1998-la.html",
+    "sha256": "f85a5e914183c4d0c909a35c21d8e091c7b6d3b7f74925988a73f99316c5711d",
+    "coordinate": "normalized_beautifulsoup_html_text",
+    "spans": [
+      {
+        "label": "n49",
+        "start": 54149,
+        "end": 54265,
+        "page_text_sha256": "79cf2ec3e446e8e1a638354c029d56710250758b1d632eaf61d751c66c66fe30",
+        "slice_sha256": "ff92bbe783531f61ca531e2a53e0cebaa89bdbc33b27176957c855b0425b1433"
+      },
+      {
+        "label": "n50",
+        "start": 54270,
+        "end": 54476,
+        "page_text_sha256": "79cf2ec3e446e8e1a638354c029d56710250758b1d632eaf61d751c66c66fe30",
+        "slice_sha256": "54adc80901fc8a4aedb4f7b3f84be33cae05297425d32a9b02073d0cf8e0c966"
+      },
+      {
+        "label": "n51",
+        "start": 54918,
+        "end": 55139,
+        "page_text_sha256": "79cf2ec3e446e8e1a638354c029d56710250758b1d632eaf61d751c66c66fe30",
+        "slice_sha256": "deb8d804b5c0d1b93f181a8e67b34d0fb187c639196b97a56e4007353c700923"
+      }
+    ]
+  },
+  "english_html": {
+    "url": "https://press.vatican.va/roman_curia/congregations/ccatheduc/documents/rc_con_ccatheduc_doc_31031998_directorium-diaconi_en.html",
+    "cache_path": "data/raw/supplemental/c236-ratio-diaconorum-1998-en.html",
+    "sha256": "2d8abc9d49350a1e1cd0b1ba75034d97d84a8ccfba43472c342a7b75c3c143ff",
+    "coordinate": "normalized_beautifulsoup_html_text",
+    "spans": [
+      {
+        "label": "n49",
+        "start": 52865,
+        "end": 52984,
+        "page_text_sha256": "684f7ec2769e270bed2a2332f5da95aae8bb11b56cf3018ce2d151e61722e761",
+        "slice_sha256": "81a4de6265e934d1c34973aecf38ba5aacc207743fbfe9d1117a2fff30c5341a"
+      },
+      {
+        "label": "n50",
+        "start": 52989,
+        "end": 53189,
+        "page_text_sha256": "684f7ec2769e270bed2a2332f5da95aae8bb11b56cf3018ce2d151e61722e761",
+        "slice_sha256": "032a8f6aa79e1d5d407556b896ae775dc40cb880575b12d438c092e8cefdb3d8"
+      },
+      {
+        "label": "n51",
+        "start": 53640,
+        "end": 53823,
+        "page_text_sha256": "684f7ec2769e270bed2a2332f5da95aae8bb11b56cf3018ce2d151e61722e761",
+        "slice_sha256": "6d9651016c2bd7aa9c8bf3bc56b41a1f2593c77039324f0330602023e78f0310"
+      }
+    ]
+  },
+  "scope": "n49 expressly sets three years of formation beyond initial preparation for all candidates; n50 separately states the ordinary special-house residence and diocesan-bishop exception on grave grounds; n51 restates conference program route for mature men. No conclusion that a special-house exception waives independent general duration or confers ordination eligibility. No automatic current applicability."
+}

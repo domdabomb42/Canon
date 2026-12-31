@@ -2,9 +2,9 @@
   "worker": 1,
   "assignment_generation": "six-worker-v2-20261220",
   "assignment_manifest_sha256": "ed9f324238bef117a4c2e49fc2c0aade1ea435747fe3c313aead990942835a33",
-  "completed": 400,
-  "assessed": 400,
-  "next_id": "CIC:220:main@archive-be259afe3e25",
+  "completed": 450,
+  "assessed": 450,
+  "next_id": "CIC:242:p2@archive-be259afe3e25",
   "assigned": 792,
   "verified_batches": [
     {
@@ -99,5 +99,22 @@
       "report": "batch-008-remediation-report.md",
       "evidence_manifest": "batch-008-remediation-evidence-manifest.json"
     }
-  }
+  },
+  "partial_batch_preparation": {
+    "batch": 9,
+    "count": 50,
+    "start_id": "CIC:220:main@archive-be259afe3e25",
+    "end_id": "CIC:242:p1@archive-be259afe3e25",
+    "individual_compiles_passed": 50,
+    "regression_proofs": 343,
+    "status": "worker_batch_gates_passed_central_source_and_integration_pending",
+    "distinct_regression_proofs": 343,
+    "source_tests_passed": 21,
+    "batch_declarations_inspected": 565,
+    "report": "batch-009-report.md",
+    "evidence_manifest": "batch-009-evidence-manifest.json",
+    "pending_source_issues": "batch-009-pending-source-issues.json"
+  },
+  "assessments_sha256": "08b0402b2677e3bede8968764f84556a8bf629f86d7afd1375d36268205cf1f5",
+  "latest_regression_fixture_sha256": "1419dc613af3253fed12ce9ee1a57fdcb228ee630c1b6105bf6035d0c4ea9fa4"
 }

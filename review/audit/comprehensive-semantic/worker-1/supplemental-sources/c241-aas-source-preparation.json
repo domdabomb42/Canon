@@ -1,0 +1,83 @@
+{
+  "status": "source_only_preparation_unclaimed",
+  "primary_credit": 0,
+  "pdf_source": {
+    "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "cache_path": "data/editions/book6_1983_aas.pdf",
+    "sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+  },
+  "findings": [
+    {
+      "stable_id": "CIC:241:p1@archive-be259afe3e25",
+      "kind": "split_statutory_source",
+      "spans": [
+        {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 69,
+          "page_text_sha256": "a0eab4687e813e89f9b5eeface6f3610f3c44c46bf83ff600964520b20fb5f8d",
+          "start": 2289,
+          "end": 2403,
+          "clause_text_sha256": "d8305e9b26b31364a3d3d84edc8122fe0bb91b51b9c10b34589196b2ae3e5dec",
+          "text": "Ad seminarium maius ab Episcopo dioecesano ad-\nmittantur tantummodo ii qui, attentis eorum dotibus humanis et mo-\n"
+        },
+        {
+          "coordinate": "raw_PyMuPDF_page_text",
+          "page_zero_based": 70,
+          "page_text_sha256": "c123b919dc1381a5a636f5dc4bb7fc6066c72851964a649c5a19dcfc2e881be9",
+          "start": 33,
+          "end": 206,
+          "clause_text_sha256": "398d2acd142b814abbca7d4a9d84b1cd638f5c2cc74f0c20db33f6ebd47b4393",
+          "text": "ralibus, spiritualibus et intellectualibus, eorum valetudine physica et \npsychica necnon recta voluntate, habiles aestimantur qui ministeriis \nsacris perpetuo sese dedicent."
+        }
+      ],
+      "join": "join exact raw slices, dropping page header then applying normalize_fragment; moralibus hyphen across page",
+      "reconstructed_clause_sha256": "398e691516887bcc8d147e664f9211435d4645cee1333e5d899f8d6d14645588"
+    },
+    {
+      "stable_id": "CIC:241:p2@archive-be259afe3e25",
+      "kind": "candidate_official_punctuation_erratum",
+      "original": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 70,
+        "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+        "start": 208,
+        "end": 378,
+        "clause_text_sha256": "05a2efa4bad3a7403c3622b8d5f9407a2310f0d71ec2936459c75f9aec2097d4",
+        "text": "Antequam recipiantur, documenta exhibere debent de susceptis baptismo et confirmatione aliaque quae, secundum praescripta institutionis sacerdotalis Rationis requiruntur."
+      },
+      "appendix": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 708,
+        "end": 721,
+        "clause_text_sha256": "dbc262d30c67ae689f54e6a1ca8f03df6c1b229bf0074e34d02d47dd1cb98731",
+        "text": "quae secundum"
+      },
+      "appendix_sorted_context": {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "7b535ea847c1ac53a212c778379469201b1e26b19b8f95b2feb062a84ae48a8b",
+        "start": 657,
+        "end": 679,
+        "clause_text_sha256": "dfc0b9ae85f1d009165553191f1198ec88cba04e91273563a919c6f6fa620f25",
+        "text": "241, § 2 quae secundum"
+      },
+      "archive_match_after_erratum": true
+    },
+    {
+      "stable_id": "CIC:241:p3@archive-be259afe3e25",
+      "kind": "exact_alignment",
+      "span": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 70,
+        "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+        "start": 384,
+        "end": 584,
+        "clause_text_sha256": "176f743cffd4ad0bb10373822f04a8a9d88bf45061ce87991f3979086468ff9a",
+        "text": "Si agatur de iis admittendis, qui ex alieno seminario vel instituto religioso dimissi fuerint, requiritur insuper testimonium respectivi superioris praesertim de causa eorum dimissionis vel discessus."
+      }
+    }
+  ],
+  "qualification": "Only archival witness collation. Formal source and semantic assessments remain scheduled by frozen provision order. All source links and official erratum applicability need central review."
+}

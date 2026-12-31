@@ -1,0 +1,1505 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "count": 50,
+  "generated_book_ii_provisions": 1127,
+  "row_declaration_links": 449,
+  "unique_declarations": 427,
+  "fixture_regressions": 343,
+  "independent_declaration_proof_audit_path": "batch-009-proof-inspection.json",
+  "scope_limit": "Exact generated mapping and frozen witness statuses. The generated mathematical coverage label is structural, not a source or canonical disposition.",
+  "mappings": [
+    {
+      "ordinal": 401,
+      "stable_id": "CIC:220:main@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "d384c535352cb325f7fdfd97b6a2c6d28001d83b0ca3ff80fb6747932d755089",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacy",
+        "CanonLaw.Stage4.FaithfulRights.ReputationAndPrivacyProtectionByCanon220",
+        "CanonLaw.Stage4.FaithfulRights.GoodReputationProtectionByCanon220",
+        "CanonLaw.Stage4.FaithfulRights.PrivacyRightByCanon220",
+        "CanonLaw.Stage4.FaithfulRights.IllegitimateReputationalHarmProhibitedByCanon220",
+        "CanonLaw.Stage4.FaithfulRights.ActualActionByCanon220",
+        "CanonLaw.Stage4.FaithfulRights.ActualReputationalViolationByCanon220",
+        "CanonLaw.Stage4.FaithfulRights.ActualPrivacyViolationByCanon220",
+        "CanonLaw.Stage4.FaithfulRights.illegitimate_reputational_harm_is_excluded"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c220_actual_illegitimate_reputational_harm_violation",
+        "worker1_c220_privacy_protection_independent_of_reputation",
+        "worker1_c220_harm_without_illegitimacy_not_proven_violation",
+        "worker1_c220_future_action_not_actual_violation"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 402,
+      "stable_id": "CIC:221:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "886969d6dd1f46cb2e6650162e079df2724635780767606ad5fddeb50f561fff",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.CanonicalRightVindicationCase",
+        "CanonLaw.Stage4.FaithfulRights.VindicationByCanon221p1",
+        "CanonLaw.Stage4.FaithfulRights.CompetentForumByCanon221p1",
+        "CanonLaw.Stage4.FaithfulRights.LawfulVindicationPermittedByCanon221p1",
+        "CanonLaw.Stage4.FaithfulRights.LawfulDefensePermittedByCanon221p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualLawfulVindicationByCanon221p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualLawfulDefenseByCanon221p1",
+        "CanonLaw.Stage4.FaithfulRights.canon221p1_faithful_has_right_to_lawful_vindication_and_defense"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c221p1_both_permissions_without_actual_exercise",
+        "worker1_c221p1_vindication_independent_of_defense_classification",
+        "worker1_c221p1_incompetent_forum_blocks_route_preserves_right",
+        "worker1_c221p1_no_possessed_right_blocks_permission",
+        "worker1_c221p1_actual_lawful_exercise_identified"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 403,
+      "stable_id": "CIC:221:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "5a020d4390e81e85ce449e597407a4aef82d49e0cd7560639f60f26876c8af0e",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.CanonicalJudgmentCase",
+        "CanonLaw.Stage4.FaithfulRights.JudgmentByCanon221p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualJudgmentByCanon221p2",
+        "CanonLaw.Stage4.FaithfulRights.JudgmentRightObservedByCanon221p2",
+        "CanonLaw.Stage4.FaithfulRights.actual_judgment_observes_right_when_law_and_equity_applied"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c221p2_entitlement_without_actual_judgment",
+        "worker1_c221p2_same_trial_law_equity_observance",
+        "worker1_c221p2_law_without_equity_not_observance",
+        "worker1_c221p2_incompetent_authority_blocks_summons_route",
+        "worker1_c221p2_hypothetical_summons_not_entitlement_route",
+        "worker1_c221p2_other_trial_judgment_not_observance",
+        "worker1_c221p2_future_judgment_not_observance"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 404,
+      "stable_id": "CIC:221:p3@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "18609ec7c4c43b21e1ab72c24b51644894974a940cd63eda800c98e141cb8d79",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.CanonicalPenaltyProtectionCase",
+        "CanonLaw.Stage4.FaithfulRights.PenaltyByCanon221p3",
+        "CanonLaw.Stage4.FaithfulRights.NonconformingCanonicalPenaltyProhibitedByCanon221p3",
+        "CanonLaw.Stage4.FaithfulRights.ActualCanonicalPenaltyTreatmentByCanon221p3",
+        "CanonLaw.Stage4.FaithfulRights.ActualPenaltyRightViolationByCanon221p3",
+        "CanonLaw.Stage4.FaithfulRights.PenaltyConstraintObservedByCanon221p3",
+        "CanonLaw.Stage4.FaithfulRights.canon221p3_prohibits_canonical_penalty_outside_legal_norm"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c221p3_right_independent_of_penalty",
+        "worker1_c221p3_actual_nonconforming_penalty_violates_right",
+        "worker1_c221p3_proposed_nonconforming_penalty_barred_without_occurrence",
+        "worker1_c221p3_law_conforming_penalty_observes_local_constraint",
+        "worker1_c221p3_noncanonical_treatment_no_this_specific_prohibition",
+        "worker1_c221p3_prebaptismal_act_outside_faithful_right_route",
+        "worker1_c221p3_future_penalty_no_actual_violation"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 405,
+      "stable_id": "CIC:222:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "7f7b0ad67be17965795fd4e5454aaa3043db316448fa366033621a661de16bd3",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.ChurchSupportPurpose",
+        "CanonLaw.Stage4.FaithfulRights.ChurchSupportCase",
+        "CanonLaw.Stage4.FaithfulRights.ChurchSupportByCanon222p1",
+        "CanonLaw.Stage4.FaithfulRights.ChurchNeedByCanon222p1",
+        "CanonLaw.Stage4.FaithfulRights.ChurchNeedWithinSupportDutyByCanon222p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualChurchNeedAssistanceByCanon222p1",
+        "CanonLaw.Stage4.FaithfulRights.canon222p1_identified_purpose_within_support_duty"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c222p1_general_duty_without_actual_assistance",
+        "worker1_c222p1_four_distinct_purposes_within_duty",
+        "worker1_c222p1_specific_assistance_matches_need",
+        "worker1_c222p1_unestablished_specific_need_preserves_general_duty",
+        "worker1_c222p1_future_assistance_not_actual_at_assessment",
+        "worker1_c222p1_no_matching_assistance_no_actual_contribution_for_need"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 406,
+      "stable_id": "CIC:222:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "8a5649cd901d8eb0c1d42b87f71b586f7b4e4cd634d65ffdf98061ff23f99cd9",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.SocialJusticeAndPoorAssistanceCase",
+        "CanonLaw.Stage4.FaithfulRights.SocialJusticeByCanon222p2",
+        "CanonLaw.Stage4.FaithfulRights.PoorAssistanceDutyByCanon222p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualSocialJusticePromotionByCanon222p2",
+        "CanonLaw.Stage4.FaithfulRights.OwnIncomeAssistanceMeansByCanon222p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualPoorAssistanceFromOwnIncomeByCanon222p2",
+        "CanonLaw.Stage4.FaithfulRights.canon222p2_faithful_owes_social_justice_and_poor_assistance"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c222p2_general_duties_without_income_route_or_actual_promotion",
+        "worker1_c222p2_actual_promotion_independent_of_poor_assistance",
+        "worker1_c222p2_actual_poor_assistance_from_identified_owned_income",
+        "worker1_c222p2_no_owned_income_at_event_blocks_this_means",
+        "worker1_c222p2_no_poor_beneficiaries_blocks_this_actual_assistance_route",
+        "worker1_c222p2_future_contribution_not_actual_assistance"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 407,
+      "stable_id": "CIC:223:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "80f61e35330a409563319eb7907eb88b022b6a4c744e99806ffaa0c0429536de",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.RightsExerciseMode",
+        "CanonLaw.Stage4.FaithfulRights.ResponsibleRightsExerciseCase",
+        "CanonLaw.Stage4.FaithfulRights.RightsExerciseModeSupportedByCanon223p1",
+        "CanonLaw.Stage4.FaithfulRights.ResponsibleRightsExerciseByCanon223p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualRightsExerciseByCanon223p1",
+        "CanonLaw.Stage4.FaithfulRights.ResponsibleRightsExerciseObservedByCanon223p1",
+        "CanonLaw.Stage4.FaithfulRights.canon223p1_observance_accounts_for_all_three_considerations"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c223p1_individual_exercise_subject_to_duty_before_performance",
+        "worker1_c223p1_joined_association_exercise_subject_to_duty",
+        "worker1_c223p1_association_mode_needs_actual_joining",
+        "worker1_c223p1_observance_all_three_considerations",
+        "worker1_c223p1_omitting_own_duties_consideration_not_observed",
+        "worker1_c223p1_unrelated_action_not_own_right_exercise",
+        "worker1_c223p1_future_exercise_not_actual_observance"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 408,
+      "stable_id": "CIC:223:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "22525bd6293aeace79d433d576f3369ba0d6d7a858822ffa0d9a870886b47988",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.EcclesiasticalRightsRegulationCase",
+        "CanonLaw.Stage4.FaithfulRights.EcclesiasticalRegulationByCanon223p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualEcclesiasticalRegulationByCanon223p2",
+        "CanonLaw.Stage4.FaithfulRights.AuthorizedRegulationPerformedByCanon223p2",
+        "CanonLaw.Stage4.FaithfulRights.authority_regulation_is_conditioned_by_competence_and_common_good"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c223p2_permission_independent_of_actual_regulation",
+        "worker1_c223p2_authorized_actual_same_regulation",
+        "worker1_c223p2_actual_regulation_without_competence_not_authorized",
+        "worker1_c223p2_no_common_good_aim_no_authorization_route",
+        "worker1_c223p2_nonproper_right_or_nonexercise_measure_outside_route",
+        "worker1_c223p2_future_regulation_not_actual_performance"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 409,
+      "stable_id": "CIC:224:main@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "fd1627d10cb8a2a385e70288eaea5a934a5d64a6351c6829e5cdfd256e162ab4",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayTitleScope",
+        "CanonLaw.Stage4.FaithfulRights.LayTitleScopeByCanon224",
+        "CanonLaw.Stage4.FaithfulRights.CommonFaithfulEntitlementSourceByCanon224",
+        "CanonLaw.Stage4.FaithfulRights.OtherCanonEntitlementSourceByCanon224",
+        "CanonLaw.Stage4.FaithfulRights.LayTitleEntitlementSourceByCanon224",
+        "CanonLaw.Stage4.FaithfulRights.CumulativeLayEntitlementByCanon224",
+        "CanonLaw.Stage4.FaithfulRights.lay_title_adds_to_common_faithful_rights"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c224_common_right_retained",
+        "worker1_c224_other_canon_duty_retained",
+        "worker1_c224_title_entitlement_at_last_canon_boundary",
+        "worker1_c224_outside_title_range_cannot_enter_via_title_source",
+        "worker1_c224_general_scope_persists_despite_missing_particular_conditions",
+        "worker1_c224_clerical_subject_no_lay_specific_route",
+        "worker1_c224_unreviewed_ministerial_status_no_lay_classification"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 410,
+      "stable_id": "CIC:225:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "3607650bc0441f6b023339b5350cd4eb2a2ff9805a6fa750ce22a11135b41cd1",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayApostolateCase",
+        "CanonLaw.Stage4.FaithfulRights.LayApostolateByCanon225p1",
+        "CanonLaw.Stage4.FaithfulRights.LayApostolateRightByCanon225p1",
+        "CanonLaw.Stage4.FaithfulRights.LayApostolateDutyByCanon225p1",
+        "CanonLaw.Stage4.FaithfulRights.RecognizedConfirmationForLayApostolateByCanon225p1",
+        "CanonLaw.Stage4.FaithfulRights.LayApostolateSacramentalBasisByCanon225p1",
+        "CanonLaw.Stage4.FaithfulRights.LayApostolateModeSupportedByCanon225p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualLayApostolicWorkByCanon225p1",
+        "CanonLaw.Stage4.FaithfulRights.MorePressingLayApostolateDutyByCanon225p1",
+        "CanonLaw.Stage4.FaithfulRights.lay_apostolate_general_right_and_duty_by_canon225p1"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c225p1_general_right_duty_without_confirmation_or_work",
+        "worker1_c225p1_same_person_recognized_confirmation_retains_sacramental_basis",
+        "worker1_c225p1_actual_individual_purpose_directed_work",
+        "worker1_c225p1_actual_association_purpose_directed_work",
+        "worker1_c225p1_not_joined_no_association_work_route",
+        "worker1_c225p1_only_through_laity_relevant_audience_heightens_duty",
+        "worker1_c225p1_no_urgency_evidence_retains_general_duty",
+        "worker1_c225p1_future_confirmation_no_evidenced_sacramental_basis"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 411,
+      "stable_id": "CIC:225:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "94b5e70299ccdf26397ab8ff95bf27e854d46c3412971f56ae2b73ee99944892",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayTemporalActivityKind",
+        "CanonLaw.Stage4.FaithfulRights.LayTemporalApostolateCase",
+        "CanonLaw.Stage4.FaithfulRights.LayTemporalApostolateByCanon225p2",
+        "CanonLaw.Stage4.FaithfulRights.TemporalActivityWithinOwnConditionByCanon225p2",
+        "CanonLaw.Stage4.FaithfulRights.ScopedLayTemporalApostolateDutyByCanon225p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualLayTemporalActivityByCanon225p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualLayTemporalApostolateByCanon225p2",
+        "CanonLaw.Stage4.FaithfulRights.canon225p2_lay_temporal_apostolate_imbues_and_witnesses_in_secular_work"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c225p2_general_duty_independent_of_specific_condition_route",
+        "worker1_c225p2_temporal_affair_without_secular_function_qualifies",
+        "worker1_c225p2_secular_function_qualifies",
+        "worker1_c225p2_scoped_duty_without_actual_activity",
+        "worker1_c225p2_actual_activity_contributes_and_witnesses",
+        "worker1_c225p2_missing_perfection_contribution_not_full_observance",
+        "worker1_c225p2_future_work_not_actual_apostolate"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 412,
+      "stable_id": "CIC:226:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "7d44de8aad47a7c4f05023397c24d913f644bfd850884ebeff81674bb1a194a5",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.MaritalVocationSubjectReading",
+        "CanonLaw.Stage4.FaithfulRights.MaritalVocationCase",
+        "CanonLaw.Stage4.FaithfulRights.MaritalVocationSubjectByCanon226p1",
+        "CanonLaw.Stage4.FaithfulRights.FamilyVocationByCanon226p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualMaritalVocationWorkByCanon226p1",
+        "CanonLaw.Stage4.FaithfulRights.marital_vocation_duty_for_subject_living_in_marital_state"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c226p1_same_married_lay_subject_both_readings",
+        "worker1_c226p1_same_married_cleric_distinguishes_readings",
+        "worker1_c226p1_no_marital_state_no_specific_duty",
+        "worker1_c226p1_duty_independent_of_actual_work",
+        "worker1_c226p1_actual_work_own_vocation_same_marriage_family",
+        "worker1_c226p1_unrelated_family_work_cannot_show_observed_duty",
+        "worker1_c226p1_future_work_not_actual"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 413,
+      "stable_id": "CIC:226:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "66d2fe34445b1d5bcbeac4eae85990ec030ca5f701d0227c8b53e8cb8c73d359",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.ParentalEducationSubjectReading",
+        "CanonLaw.Stage4.FaithfulRights.ParentalEducationCase",
+        "CanonLaw.Stage4.FaithfulRights.ParentRelationshipAtByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.ChristianParentContextAtByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.ParentalSubjectAtByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.ParentalEducationAtByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.ParentalEducationByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.ParentalEducationRightByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.GravestParentalEducationDutyByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.PrimaryChristianEducationDutyAtByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.PrimaryChristianEducationDutyByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualParentalEducationByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualChristianEducationCareByCanon226p2",
+        "CanonLaw.Stage4.FaithfulRights.parents_hold_both_education_right_and_duty"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c226p2_general_parent_right_duty_without_christian_context",
+        "worker1_c226p2_same_lay_christian_parent_both_direct_readings",
+        "worker1_c226p2_same_clerical_christian_parent_distinguishes_readings",
+        "worker1_c226p2_same_lawfully_adopted_child_establishes_parent_route",
+        "worker1_c226p2_other_adopted_child_cannot_establish_relation",
+        "worker1_c226p2_future_adoption_cannot_establish_current_parent_relation",
+        "worker1_c226p2_right_duties_persist_without_actual_education_or_care",
+        "worker1_c226p2_actual_care_according_to_doctrine_same_child_and_event",
+        "worker1_c226p2_actual_general_education_not_necessarily_christian_care"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 414,
+      "stable_id": "CIC:227:main@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "72f95629f131e07628710d73902141374512ffda206f8a19f72861ef34852774",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.CivilFreedomCase",
+        "CanonLaw.Stage4.FaithfulRights.CivilFreedomByCanon227",
+        "CanonLaw.Stage4.FaithfulRights.ActualCivilFreedomRecognitionByCanon227",
+        "CanonLaw.Stage4.FaithfulRights.CivilFreedomUseDutyByCanon227",
+        "CanonLaw.Stage4.FaithfulRights.ActualCivilFreedomUseByCanon227",
+        "CanonLaw.Stage4.FaithfulRights.CivilFreedomCareObservedByCanon227",
+        "CanonLaw.Stage4.FaithfulRights.OpinionAttributionProhibitionByCanon227",
+        "CanonLaw.Stage4.FaithfulRights.ActualOpinionAttributionViolationByCanon227",
+        "CanonLaw.Stage4.FaithfulRights.lay_opinion_must_not_be_falsely_attributed_to_church"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c227_freedom_right_without_recognition_or_use",
+        "worker1_c227_actual_recognition_same_freedom",
+        "worker1_c227_same_freedom_use_duty_without_actual_recognition",
+        "worker1_c227_actual_use_gospel_care_magisterium_observance",
+        "worker1_c227_no_magisterial_attention_does_not_extinguish_right",
+        "worker1_c227_actual_own_opinion_misrepresentation_possible_violation",
+        "worker1_c227_own_opinion_without_doctrine_attribution_not_violation",
+        "worker1_c227_nonopinionable_question_outside_specific_prohibition",
+        "worker1_c227_other_action_does_not_establish_same_freedom_use"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 415,
+      "stable_id": "CIC:228:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "16405fca6efae5c93ca4a70aeee258a209c9449538c40997516ccc05dcfaefa3",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayEcclesiasticalServiceKind",
+        "CanonLaw.Stage4.FaithfulRights.LayOfficeAdmissionCase",
+        "CanonLaw.Stage4.FaithfulRights.LayOfficeAdmissionByCanon228p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualAdmissionBySacredPastorByCanon228p1",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedAdmissionPerformedByCanon228p1",
+        "CanonLaw.Stage4.FaithfulRights.lay_office_requires_suitability_and_legal_openness"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c228p1_eligible_without_actual_admission",
+        "worker1_c228p1_office_and_function_each_eligible",
+        "worker1_c228p1_not_found_suitable_no_eligibility",
+        "worker1_c228p1_service_not_lawfully_exercisable_no_eligibility",
+        "worker1_c228p1_qualified_actual_same_service_admission",
+        "worker1_c228p1_incompetent_actual_pastor_no_qualified_admission",
+        "worker1_c228p1_different_service_admission_not_matched"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 416,
+      "stable_id": "CIC:228:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "f6dbe0cb620451c132c064d5c2c8f3e49da117494f852d1f9d7f2b66f44b3376",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayAdvisoryRole",
+        "CanonLaw.Stage4.FaithfulRights.LayAdvisorySetting",
+        "CanonLaw.Stage4.FaithfulRights.LayAdvisoryCase",
+        "CanonLaw.Stage4.FaithfulRights.LayAdvisorQualificationByCanon228p2",
+        "CanonLaw.Stage4.FaithfulRights.LayAdvisorySettingSupportedByCanon228p2",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedLayPastoralAssistanceByCanon228p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualLayPastoralAssistanceByCanon228p2",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedLayPastoralAssistancePerformedByCanon228p2",
+        "CanonLaw.Stage4.FaithfulRights.qualified_laypersons_can_assist_as_experts_or_advisors"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c228p2_direct_qualified_expert_no_actual_assistance_required",
+        "worker1_c228p2_council_advisor_with_specific_legal_route",
+        "worker1_c228p2_council_outside_law_not_this_qualified_route",
+        "worker1_c228p2_missing_required_integrity_blocks_qualification",
+        "worker1_c228p2_missing_knowledge_or_prudence_blocks_qualification",
+        "worker1_c228p2_actual_qualified_matched_assistance",
+        "worker1_c228p2_other_assistance_does_not_count_as_this_role"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 417,
+      "stable_id": "CIC:229:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "822684f3f894f1a1d6d8fd53ab5fd29242fe80073b104dde272e6a09c685c5ba",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayDoctrineFormationAim",
+        "CanonLaw.Stage4.FaithfulRights.LayDoctrineFormationCase",
+        "CanonLaw.Stage4.FaithfulRights.DoctrineFormationByCanon229p1",
+        "CanonLaw.Stage4.FaithfulRights.DoctrineFormationRightByCanon229p1",
+        "CanonLaw.Stage4.FaithfulRights.DoctrineFormationDutyByCanon229p1",
+        "CanonLaw.Stage4.FaithfulRights.AdaptedDoctrineKnowledgeByCanon229p1",
+        "CanonLaw.Stage4.FaithfulRights.DoctrineFormationPurposesByCanon229p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualDoctrineKnowledgeAcquisitionByCanon229p1",
+        "CanonLaw.Stage4.FaithfulRights.lay_doctrine_formation_serves_life_and_apostolate"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c229p1_right_and_duty_without_actual_acquisition",
+        "worker1_c229p1_adapted_knowledge_both_capacity_and_condition",
+        "worker1_c229p1_missing_capacity_or_condition_blocks_specific_knowledge",
+        "worker1_c229p1_four_source_purposes_without_actual_acquisition",
+        "worker1_c229p1_missing_apostolic_aim_not_complete_purposes",
+        "worker1_c229p1_actual_acquisition_identified_knowledge",
+        "worker1_c229p1_unrelated_acquisition_no_same_knowledge_result"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 418,
+      "stable_id": "CIC:229:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "08ba609a4d76711772dc74e0a5c994507a2125daa4255c019ff626ae504f0dce",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.SacredStudiesInstitutionKind",
+        "CanonLaw.Stage4.FaithfulRights.SacredStudiesCase",
+        "CanonLaw.Stage4.FaithfulRights.SacredStudiesByCanon229p2",
+        "CanonLaw.Stage4.FaithfulRights.SacredStudiesInstitutionalScopeByCanon229p2",
+        "CanonLaw.Stage4.FaithfulRights.SacredLectureAttendanceRightByCanon229p2",
+        "CanonLaw.Stage4.FaithfulRights.SacredDegreePursuitRightByCanon229p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualSacredLectureAttendanceByCanon229p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualSacredDegreeConferralByCanon229p2",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedSacredDegreeConferralByCanon229p2",
+        "CanonLaw.Stage4.FaithfulRights.layperson_may_acquire_fuller_sacred_studies"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c229p2_general_right_without_actual_study_or_degree",
+        "worker1_c229p2_each_three_eligible_teaching_institution_types",
+        "worker1_c229p2_missing_recognized_institution_blocks_route_not_right",
+        "worker1_c229p2_attend_lecture_without_degree_route",
+        "worker1_c229p2_degree_pursuit_right_without_award",
+        "worker1_c229p2_qualified_actual_degree_conferral",
+        "worker1_c229p2_actual_grant_without_requirements_not_qualified",
+        "worker1_c229p2_different_program_lecture_not_this_attendance"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 419,
+      "stable_id": "CIC:229:p3@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "af1785ff91ff3082e2c2eea44c4263c776ea89903582004eff69893a57cb1666",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.SacredTeachingMandateCase",
+        "CanonLaw.Stage4.FaithfulRights.TeachingMandateByCanon229p3",
+        "CanonLaw.Stage4.FaithfulRights.ActualTeachingMandateReceiptByCanon229p3",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedTeachingMandateReceiptByCanon229p3",
+        "CanonLaw.Stage4.FaithfulRights.sacred_teaching_mandate_requires_suitability"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c229p3_eligible_without_actual_teaching_mandate",
+        "worker1_c229p3_undetermined_requirements_no_eligibility",
+        "worker1_c229p3_unsatisfied_requirements_no_eligibility",
+        "worker1_c229p3_actual_legitimate_mandate_received_same_scope",
+        "worker1_c229p3_actual_receipt_from_nonlegitimate_authority_not_qualified",
+        "worker1_c229p3_different_scope_receipt_no_actual_matching_mandate"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 420,
+      "stable_id": "CIC:230:p1@CIC:230:p1:spiritus_domini_2021",
+      "receipt_line_sha256_excluding_terminator": "14b2944408f20920c2c2ae483d7e7acd35b1673313ee2efbb0564fb11a4c43c6",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.StableLayMinistryKind",
+        "CanonLaw.Stage4.FaithfulRights.StableMinistrySexClassification",
+        "CanonLaw.Stage4.FaithfulRights.StableMinistryFinancialBasis",
+        "CanonLaw.Stage4.FaithfulRights.StableMinistryFinancialKind",
+        "CanonLaw.Stage4.FaithfulRights.StableLayMinistryCase",
+        "CanonLaw.Stage4.FaithfulRights.StableLectorAcolyteBySpiritusDomini2021",
+        "CanonLaw.Stage4.FaithfulRights.ActualStableMinistryConferralByCanon230p1",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedStableMinistryConferralBySpiritusDomini2021",
+        "CanonLaw.Stage4.FaithfulRights.FinancialEntitlementExcludedBySpiritusDomini2021",
+        "CanonLaw.Stage4.FaithfulRights.spiritus_domini_2021_qualification_requires_conference_decree_age_and_qualities"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c230p1_2021_female_male_unclassified_same_eligibility",
+        "worker1_c230p1_2021_female_candidate_both_ministries_under_same_scope",
+        "worker1_c230p1_2021_exact_threshold_in_supplied_minimum_age_policy",
+        "worker1_c230p1_2021_below_supplied_minimum_age_no_eligibility",
+        "worker1_c230p1_2021_missing_qualities_no_eligibility",
+        "worker1_c230p1_2021_eligibility_independent_of_actual_institution",
+        "worker1_c230p1_2021_actual_qualified_institution_same_rite_ministry",
+        "worker1_c230p1_2021_actual_without_prescribed_rite_not_qualified",
+        "worker1_c230p1_2021_only_conferral_basis_excludes_support_and_remuneration"
+      ],
+      "latin_witness_verification": "pinned_registered_clause_verified",
+      "english_witness_verification": "pinned_registered_clause_verified",
+      "generated_translation_status": "versioned_translation_available",
+      "generated_alignment_status": null
+    },
+    {
+      "ordinal": 421,
+      "stable_id": "CIC:230:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "8746b31074c5622fdcf2a30e35a1e466040205f70361de6ccaa93b7e97bd3615",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.StableLayMinistryKind",
+        "CanonLaw.Stage4.FaithfulRights.StableMinistrySexClassification",
+        "CanonLaw.Stage4.FaithfulRights.StableMinistryFinancialBasis",
+        "CanonLaw.Stage4.FaithfulRights.StableMinistryFinancialKind",
+        "CanonLaw.Stage4.FaithfulRights.StableLayMinistryCase",
+        "CanonLaw.Stage4.FaithfulRights.StableLectorAcolyteByCanon230p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualStableMinistryConferralByCanon230p1",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedStableMinistryConferralBySpiritusDomini2021",
+        "CanonLaw.Stage4.FaithfulRights.FinancialEntitlementExcludedBySpiritusDomini2021",
+        "CanonLaw.Stage4.FaithfulRights.archive_2021_stable_ministry_matches_spiritus_domini"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c230p1_archive_current_text_matches_2021_rule",
+        "worker1_c230p1_archive_female_eligibility_both_ministries",
+        "worker1_c230p1_archive_missing_age_or_qualities_no_eligibility",
+        "worker1_c230p1_archive_eligibility_without_actual_institution",
+        "worker1_c230p1_archive_actual_prescribed_rite_and_competence",
+        "worker1_c230p1_archive_conferral_alone_financial_denial_scoped"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_split_clause_verified",
+      "generated_translation_status": "versioned_translation_available",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 422,
+      "stable_id": "CIC:230:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "95ae6a7f6659995d06ed03cbe9f7de6e2d62b58c4fa5606d9e8f0443a5267c31",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.TemporaryLiturgicalRole",
+        "CanonLaw.Stage4.FaithfulRights.TemporaryLiturgicalCase",
+        "CanonLaw.Stage4.FaithfulRights.ActualTemporaryDesignationByCanon230p2",
+        "CanonLaw.Stage4.FaithfulRights.TemporaryLectorPermissionByCanon230p2",
+        "CanonLaw.Stage4.FaithfulRights.AltarServicePermissionByAuthenticInterpretation230p2",
+        "CanonLaw.Stage4.FaithfulRights.OtherLiturgicalFunctionPermissionByCanon230p2",
+        "CanonLaw.Stage4.FaithfulRights.TemporaryLiturgicalFunctionByCanon230p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualTemporaryLiturgicalFunctionByCanon230p2",
+        "CanonLaw.Stage4.FaithfulRights.AltarServiceEntitlementBasis",
+        "CanonLaw.Stage4.FaithfulRights.AltarServiceEntitlementExcludedByAuthenticInterpretation230p2",
+        "CanonLaw.Stage4.FaithfulRights.MaleServerGroupSupportDutyByCircular230p2",
+        "CanonLaw.Stage4.FaithfulRights.FemaleAltarPermissionExplanationDutyByCircular230p2",
+        "CanonLaw.Stage4.FaithfulRights.canon230p2_temporary_lector_designation_and_other_lawful_functions"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c230p2_lector_permission_without_performance",
+        "worker1_c230p2_lector_without_matching_deputation_no_permission",
+        "worker1_c230p2_commentator_cantor_scoped_lawfulness",
+        "worker1_c230p2_other_function_cannot_bypass_classification",
+        "worker1_c230p2_same_diocese_operatively_permits_male_and_female",
+        "worker1_c230p2_other_diocese_permission_not_sufficient",
+        "worker1_c230p2_missing_consultation_or_deputation_or_decision",
+        "worker1_c230p2_altar_permission_no_entitlement_or_actual_performance",
+        "worker1_c230p2_circular_group_support_and_explanation_without_actual_compliance"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 423,
+      "stable_id": "CIC:230:p3@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "8fb792ac787b729715cf5270b14d5bf9db201614825ca4707449ba3ef6bafd70",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LaySupplyFunction",
+        "CanonLaw.Stage4.FaithfulRights.LaySupplyCase",
+        "CanonLaw.Stage4.FaithfulRights.LaySupplyPrescriptsByCanon230p3",
+        "CanonLaw.Stage4.FaithfulRights.LaySupplyByCanon230p3",
+        "CanonLaw.Stage4.FaithfulRights.ActualLaySupplyByCanon230p3",
+        "CanonLaw.Stage4.FaithfulRights.QualifiedActualLaySupplyByCanon230p3",
+        "CanonLaw.Stage4.FaithfulRights.lay_supply_requires_need_lack_and_legal_prescript"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c230p3_supply_permission_without_performance",
+        "worker1_c230p3_lack_or_need_or_law_absence_blocks_permission",
+        "worker1_c230p3_nonreserved_word_and_prayer_prescripts",
+        "worker1_c230p3_reserved_homily_and_priestly_prayer_excluded",
+        "worker1_c230p3_baptism_requires_same_licit_substitute_route",
+        "worker1_c230p3_communion_nonacolyte_deputation_suffices_for_special_prescript",
+        "worker1_c230p3_communion_other_deputation_not_enough",
+        "worker1_c230p3_actual_supply_without_legal_permission_not_qualified"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 424,
+      "stable_id": "CIC:231:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "6685f02a439b6d8fbc03138f994899aefb97eedc723b15a552b916fa64567040",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayChurchServiceDuration",
+        "CanonLaw.Stage4.FaithfulRights.LayChurchServiceCase",
+        "CanonLaw.Stage4.FaithfulRights.LaySpecialChurchServiceByCanon231p1",
+        "CanonLaw.Stage4.FaithfulRights.FormationDutyByCanon231p1",
+        "CanonLaw.Stage4.FaithfulRights.FormationAcquisitionDutyByCanon231p1",
+        "CanonLaw.Stage4.FaithfulRights.ServicePerformanceDutyByCanon231p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualAppropriateFormationAcquisitionByCanon231p1",
+        "CanonLaw.Stage4.FaithfulRights.SpecifiedFormationDutyFulfilledByCanon231p1",
+        "CanonLaw.Stage4.FaithfulRights.ActualServicePerformanceByCanon231p1",
+        "CanonLaw.Stage4.FaithfulRights.ServicePerformanceDutyFulfilledByCanon231p1",
+        "CanonLaw.Stage4.FaithfulRights.special_church_service_requires_formation_and_diligence"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c231p1_both_durations_give_independent_duties",
+        "worker1_c231p1_duties_even_without_acquisition_or_performance",
+        "worker1_c231p1_not_special_service_no_duty_route",
+        "worker1_c231p1_no_specific_formation_does_not_erase_general_duties",
+        "worker1_c231p1_actual_same_required_formation_fulfills_specified_duty",
+        "worker1_c231p1_different_formation_not_same_target",
+        "worker1_c231p1_full_duty_fulfillment_requires_three_same_act_qualities",
+        "worker1_c231p1_missing_earnestness_not_full_compliance"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 425,
+      "stable_id": "CIC:231:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "ac27cbc330cf470788c323bcccfc4a81f3170885924607903e0c5360cfbdb452",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.FaithfulRights.LayServiceRemunerationBasis",
+        "CanonLaw.Stage4.FaithfulRights.LayServiceBenefitKind",
+        "CanonLaw.Stage4.FaithfulRights.LayServiceRemunerationCase",
+        "CanonLaw.Stage4.FaithfulRights.RemunerationByCanon231p2",
+        "CanonLaw.Stage4.FaithfulRights.AdequateLawfulRemunerationByCanon231p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualRemunerationPaymentByCanon231p2",
+        "CanonLaw.Stage4.FaithfulRights.RemunerationRightFulfilledByCanon231p2",
+        "CanonLaw.Stage4.FaithfulRights.LayServiceBenefitRightByCanon231p2",
+        "CanonLaw.Stage4.FaithfulRights.ActualDueBenefitProvisionByCanon231p2",
+        "CanonLaw.Stage4.FaithfulRights.BenefitRightFulfilledByCanon231p2",
+        "CanonLaw.Stage4.FaithfulRights.lay_service_remuneration_respects_civil_law_condition"
+      ],
+      "generated_module": "CanonLaw/Stage4/FaithfulRights.lean",
+      "regression_names": [
+        "worker1_c231p2_service_right_survives_nonpayment_and_civil_defect",
+        "worker1_c231p2_conferral_alone_does_not_defeat_independent_same_service_right",
+        "worker1_c231p2_no_special_service_no_direct_remuneration_or_benefit_right",
+        "worker1_c231p2_adequate_lawful_actual_payment_fulfills_right",
+        "worker1_c231p2_paid_without_family_needs_or_civil_compliance_not_fulfilled",
+        "worker1_c231p2_different_amount_does_not_pay_this_amount",
+        "worker1_c231p2_three_independent_benefit_rights_without_actual_provision",
+        "worker1_c231p2_one_duly_provided_benefit_not_the_other_two"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 426,
+      "stable_id": "CIC:232:main@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "fb39fc4b5c0b9741b7bd3026c1a16a09615804fc5fe287b4879be2e65e0b2a3a",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SacredFormationAuthorityBasis",
+        "CanonLaw.Stage4.SeminaryFormation.SacredMinisterFormationRight",
+        "CanonLaw.Stage4.SeminaryFormation.SacredFormationSubjectByCanon232",
+        "CanonLaw.Stage4.SeminaryFormation.FormationDutyByCanon232",
+        "CanonLaw.Stage4.SeminaryFormation.FormationRightByCanon232",
+        "CanonLaw.Stage4.SeminaryFormation.FormationAuthorityExcludedByCanon232",
+        "CanonLaw.Stage4.SeminaryFormation.QualifiedFormationProviderByCanon232",
+        "CanonLaw.Stage4.SeminaryFormation.ActualSacredMinistryFormationByCanon232",
+        "CanonLaw.Stage4.SeminaryFormation.QualifiedActualSacredMinistryFormationByCanon232",
+        "CanonLaw.Stage4.SeminaryFormation.church_formation_right_is_proper_and_exclusive"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c232_church_has_duty_right_and_exclusivity_without_formation",
+        "worker1_c232_nonchurch_entity_or_missing_designation_blocks_direct_route",
+        "worker1_c232_exclusivity_does_not_exclude_ecclesial_authorization",
+        "worker1_c232_same_authorized_actual_formation_qualified",
+        "worker1_c232_other_candidate_authority_cannot_qualify_this_formation"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 427,
+      "stable_id": "CIC:233:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "141d105a251fd678ae9cb19b297d0c30a456075bc12d0128b027f6ffdec3c1d8",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.VocationDutySubject",
+        "CanonLaw.Stage4.SeminaryFormation.VocationDutyEmphasis",
+        "CanonLaw.Stage4.SeminaryFormation.VocationPromotionCase",
+        "CanonLaw.Stage4.SeminaryFormation.VocationDutyEmphasisByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.CommunityVocationDutyByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualVocationPromotionByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.BishopVocationCareDutyByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.BishopVocationTeachingDutyByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualBishopVocationTeachingByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.BishopVocationInitiativeDutyByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.IdentifiedVocationInitiativeDutyByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.EspeciallyInstitutedVocationProjectByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualBishopEncouragementByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualBishopSupportByCanon233p1",
+        "CanonLaw.Stage4.SeminaryFormation.christian_community_fosters_sacred_vocations"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c233p1_source_emphasis_all_six_subjects",
+        "worker1_c233p1_all_qualified_subjects_foster_vocations",
+        "worker1_c233p1_duty_not_automatic_actual_promotion_or_result",
+        "worker1_c233p1_educator_duty_not_diocesan_bishop_duty",
+        "worker1_c233p1_bishop_teaching_and_initiative_duties_without_performance",
+        "worker1_c233p1_different_entrusted_community_not_same_teaching_route",
+        "worker1_c233p1_teaching_one_topic_incomplete",
+        "worker1_c233p1_ordinary_initiative_and_instituted_project",
+        "worker1_c233p1_encouragement_not_support"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 428,
+      "stable_id": "CIC:233:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "606384f5e8e03c2e60c36c8612eaea6c5df0fa1e68a24665f595b9f8aaf7c17a",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.MatureVocationCareRole",
+        "CanonLaw.Stage4.SeminaryFormation.MatureVocationCareCase",
+        "CanonLaw.Stage4.SeminaryFormation.MatureCandidateCareByCanon233p2",
+        "CanonLaw.Stage4.SeminaryFormation.SpecialBishopMatureCandidateCareByCanon233p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualPrudentWordAssistanceByCanon233p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualPrudentDeedAssistanceByCanon233p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualDueCandidatePreparationByCanon233p2",
+        "CanonLaw.Stage4.SeminaryFormation.MatureCandidateCareFulfilledByCanon233p2",
+        "CanonLaw.Stage4.SeminaryFormation.mature_candidate_is_prudently_assisted_and_prepared"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c233p2_priest_and_bishop_duties_same_self_called_candidate",
+        "worker1_c233p2_priest_ordinary_care_not_bishop_emphasis",
+        "worker1_c233p2_missing_mature_man_or_self_call_blocks_specific_route",
+        "worker1_c233p2_duty_without_actual_word_deed_preparation",
+        "worker1_c233p2_word_deed_and_preparation_together",
+        "worker1_c233p2_word_without_same_candidate_deed_not_fulfilled"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 429,
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "f399dda1cb9a0e8b4dbe29e5a8d0e88877944c6e89d76cd021cbaa6a92f9f690",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.MinorSeminaryInstitutionKind",
+        "CanonLaw.Stage4.SeminaryFormation.MinorSeminaryInstitutionCase",
+        "CanonLaw.Stage4.SeminaryFormation.ExistingMinorSeminaryByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.MinorSeminaryPreservationDutyByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.MinorSeminaryFosteringDutyByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.MinorSeminaryFormationProvisionDutyByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualMinorSeminaryPreservationByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualMinorSeminaryFosteringByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualMinorSeminaryFormationByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.ExpedientErectionJudgmentByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.ErectionByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualProvisionForErectionByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualInstitutionErectionByCanon234p1",
+        "CanonLaw.Stage4.SeminaryFormation.existing_minor_seminary_is_preserved_and_fostered",
+        "CanonLaw.Stage4.SeminaryFormation.bishop_erects_minor_seminary_when_judged_expedient"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c234p1_both_existing_institution_kinds_have_duties",
+        "worker1_c234p1_duties_without_actual_preservation_fostering_formation",
+        "worker1_c234p1_formation_three_subjects_and_vocation_purpose_same_program",
+        "worker1_c234p1_other_program_science_not_same_program_formation",
+        "worker1_c234p1_prospective_erection_duty_without_existing_institution_or_action",
+        "worker1_c234p1_wrong_or_nonoperative_or_unqualified_judgment_blocks_duty",
+        "worker1_c234p1_bishop_provides_for_erection_before_actual_erection"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 430,
+      "stable_id": "CIC:234:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "e0e81924ca539eb18cdeaa454b8eecda092cc687a1ca3b94fc46c341c3d3d5d8",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.PriesthoodPreparatoryStudiesCase",
+        "CanonLaw.Stage4.SeminaryFormation.PreparatoryStudiesSubjectByCanon234p2",
+        "CanonLaw.Stage4.SeminaryFormation.ParticularStudiesExceptionByCanon234p2",
+        "CanonLaw.Stage4.SeminaryFormation.OrdinaryPreparatoryStudiesDutyByCanon234p2",
+        "CanonLaw.Stage4.SeminaryFormation.PreparatoryStudiesByCanon234p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualPreparatoryStudiesByCanon234p2",
+        "CanonLaw.Stage4.SeminaryFormation.PreparatoryStudiesDutyFulfilledByCanon234p2",
+        "CanonLaw.Stage4.SeminaryFormation.canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies",
+        "CanonLaw.Stage4.SeminaryFormation.exception_does_not_trigger_universal_local_curriculum_rule"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c234p2_default_reviewed_duty_with_regional_curriculum_without_actual_delivery",
+        "worker1_c234p2_same_case_exception_blocks_only_ordinary_route",
+        "worker1_c234p2_unsurveyed_case_establishes_neither_route",
+        "worker1_c234p2_other_region_curriculum_does_not_establish_local_standard",
+        "worker1_c234p2_youth_or_priesthood_intention_or_own_region_missing",
+        "worker1_c234p2_distinct_instruction_events_can_fulfill_same_curriculum",
+        "worker1_c234p2_other_candidate_science_cannot_fulfill_this_curriculum"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 431,
+      "stable_id": "CIC:235:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "c5dbf9e0a16f220f11384f92afa3eb06a58834b0c04d031a9e22f9cc44bd343b",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.MajorSeminaryTrainingPeriod",
+        "CanonLaw.Stage4.SeminaryFormation.MajorSeminaryTrainingCase",
+        "CanonLaw.Stage4.SeminaryFormation.MajorSeminaryFormationDutyByCanon235p1",
+        "CanonLaw.Stage4.SeminaryFormation.QualifiedMajorSeminaryTrainingPeriodsByCanon235p1",
+        "CanonLaw.Stage4.SeminaryFormation.WholeCourseMajorSeminaryFormationByCanon235p1",
+        "CanonLaw.Stage4.SeminaryFormation.BishopShorterFormationJudgmentByCanon235p1",
+        "CanonLaw.Stage4.SeminaryFormation.ShorterMajorSeminaryFormationByCanon235p1",
+        "CanonLaw.Stage4.SeminaryFormation.MajorSeminaryDurationByCanon235p1",
+        "CanonLaw.Stage4.SeminaryFormation.MajorSeminaryFormationDutyFulfilledByCanon235p1",
+        "CanonLaw.Stage4.SeminaryFormation.shorter_major_formation_route_never_falls_below_four_years"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c235p1_duty_without_actual_course_and_lowering_judgment",
+        "worker1_c235p1_whole_course_without_exceptional_judgment",
+        "worker1_c235p1_actual_coverage_gap_blocks_whole_course",
+        "worker1_c235p1_exact_four_distinct_verified_years_shorter_route",
+        "worker1_c235p1_even_approved_three_years_do_not_qualify",
+        "worker1_c235p1_no_actual_competent_operative_judgment_no_exception",
+        "worker1_c235p1_unverified_distinct_years_no_shorter_route",
+        "worker1_c235p1_duration_without_same_course_spiritual_or_duties_formation_not_fulfilled"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 432,
+      "stable_id": "CIC:235:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "4bfc60eb329124a8614b4d633d1c8827e44b779988e1a7719fe6b4d0e38ab26c",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.OutsideSeminaryFormationCase",
+        "CanonLaw.Stage4.SeminaryFormation.LegitimateOutsideSeminaryResidenceByCanon235p2",
+        "CanonLaw.Stage4.SeminaryFormation.OutsideSeminaryFormationByCanon235p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualOutsideSeminaryEntrustmentByCanon235p2",
+        "CanonLaw.Stage4.SeminaryFormation.QualifiedOutsideSeminaryEntrustmentByCanon235p2",
+        "CanonLaw.Stage4.SeminaryFormation.OutsideSeminarySupervisionDutyByCanon235p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualOutsideSeminarySupervisionByCanon235p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualOutsideSeminaryFormationOutcomeByCanon235p2",
+        "CanonLaw.Stage4.SeminaryFormation.priest_supervises_legitimately_external_candidate"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c235p2_bishop_duty_without_actual_entrustment",
+        "worker1_c235p2_no_legitimate_external_residence_no_bishop_duty_route",
+        "worker1_c235p2_no_piety_or_suitability_no_qualified_entrustment",
+        "worker1_c235p2_priest_duty_from_actual_operative_same_candidate_assignment",
+        "worker1_c235p2_other_candidate_or_expired_mandate_not_enough",
+        "worker1_c235p2_actual_distinct_spiritual_and_discipline_oversight_without_outcome",
+        "worker1_c235p2_spiritual_oversight_alone_insufficient"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 433,
+      "stable_id": "CIC:236:main@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "25a711ad28834dd096a1ea4e87a817faf4e1dfe7e491d83b011a7edfd71fb8bd",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.PermanentDeaconFormationCase",
+        "CanonLaw.Stage4.SeminaryFormation.PermanentDeaconGeneralFormationByCanon236",
+        "CanonLaw.Stage4.SeminaryFormation.PermanentDeaconSpiritualFormationDutyByCanon236",
+        "CanonLaw.Stage4.SeminaryFormation.PermanentDeaconProperDutiesInstructionDutyByCanon236",
+        "CanonLaw.Stage4.SeminaryFormation.GoverningPermanentDeaconConferencePrescriptByCanon236",
+        "CanonLaw.Stage4.SeminaryFormation.ConferenceConformingDeaconProgramByCanon236",
+        "CanonLaw.Stage4.SeminaryFormation.ActualPermanentDeaconSpiritualFormationByCanon236",
+        "CanonLaw.Stage4.SeminaryFormation.ActualPermanentDeaconProperDutiesInstructionByCanon236",
+        "CanonLaw.Stage4.SeminaryFormation.PermanentDeaconGeneralFormationFulfilledByCanon236",
+        "CanonLaw.Stage4.SeminaryFormation.permanent_deacon_formation_is_governed_by_conference_norms"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c236_main_duties_without_delivered_formation_or_governing_norm",
+        "worker1_c236_main_no_permanent_diaconal_aspiration_no_specific_duty",
+        "worker1_c236_main_other_conference_or_wrong_prescript_not_governing",
+        "worker1_c236_main_governing_prescript_must_be_followed",
+        "worker1_c236_main_conforming_program_both_delivered_components",
+        "worker1_c236_main_other_candidate_instruction_not_same_scope"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 434,
+      "stable_id": "CIC:236:maini1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "fd14d83b01f75c71e4902308d9229e3d040fb7bee762186dc2241d68dedf02db",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.PermanentDeaconTrainingDurationCase",
+        "CanonLaw.Stage4.SeminaryFormation.ThreeYearPermanentDeaconTrainingByRatio1998",
+        "CanonLaw.Stage4.SeminaryFormation.YoungPermanentDeaconFormationCase",
+        "CanonLaw.Stage4.SeminaryFormation.YoungPermanentDiaconateAspirantByCanon236i1",
+        "CanonLaw.Stage4.SeminaryFormation.QualifiedHouseFormationExceptionDecisionByCanon236i1",
+        "CanonLaw.Stage4.SeminaryFormation.BishopHouseFormationExceptionByCanon236i1",
+        "CanonLaw.Stage4.SeminaryFormation.AnyHouseFormationExceptionByCanon236i1",
+        "CanonLaw.Stage4.SeminaryFormation.YoungDeaconFormationByCanon236i1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualThreeYearHouseResidenceByCanon236i1",
+        "CanonLaw.Stage4.SeminaryFormation.OrdinaryHouseFormationFulfilledByCanon236i1",
+        "CanonLaw.Stage4.SeminaryFormation.AlternativeHouseFormationFulfilledByCanon236i1",
+        "CanonLaw.Stage4.SeminaryFormation.YoungDeaconFormationFulfilledUnderRatio1998",
+        "CanonLaw.Stage4.SeminaryFormation.young_deacon_candidate_has_three_year_house_formation_unless_excepted",
+        "CanonLaw.Stage4.SeminaryFormation.grave_reason_exception_is_reserved_to_bishop"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c236n1_house_duty_without_actual_residence",
+        "worker1_c236n1_three_verified_years_in_same_qualifying_house_meets_floor",
+        "worker1_c236n1_two_house_years_do_not_meet_residence_floor",
+        "worker1_c236n1_unselected_actual_exception_also_blocks_ordinary_duty",
+        "worker1_c236n1_grave_reason_decision_needs_actual_competent_operative_act",
+        "worker1_c236n1_alternative_residence_does_not_waive_three_formal_years",
+        "worker1_c236n1_both_residence_routes_still_need_general_formation",
+        "worker1_c236n1_unreviewed_grave_reason_scope_no_ordinary_duty_inference"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 435,
+      "stable_id": "CIC:236:maini2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "dbe41c47e1e902c817e31fcf06e23c154d68fec7a77f859c8b4f4faef1953e4d",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.MatureDeaconStateOfLife",
+        "CanonLaw.Stage4.SeminaryFormation.MaturePermanentDeaconFormationCase",
+        "CanonLaw.Stage4.SeminaryFormation.MatureDeaconFormationByCanon236i2",
+        "CanonLaw.Stage4.SeminaryFormation.ConferenceDefinedMatureDeaconProgramByCanon236i2",
+        "CanonLaw.Stage4.SeminaryFormation.ThreeYearMatureDeaconProgramByCanon236i2",
+        "CanonLaw.Stage4.SeminaryFormation.LongerMatureDeaconProgramByRatio1998",
+        "CanonLaw.Stage4.SeminaryFormation.MatureDeaconFormationFulfilledUnderRatio1998",
+        "CanonLaw.Stage4.SeminaryFormation.mature_deacon_candidate_follows_conference_program"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c236n2_mature_states_celibate_and_married_both_qualify",
+        "worker1_c236n2_duty_without_actual_completion_or_identified_prescript",
+        "worker1_c236n2_different_conference_duration_fact_no_same_program",
+        "worker1_c236n2_exact_three_year_plan_and_three_actual_years",
+        "worker1_c236n2_three_year_plan_without_at_least_three_actual_years",
+        "worker1_c236n2_longer_plan_needs_qualified_difficulty_and_conference_permission",
+        "worker1_c236n2_qualified_longer_plan_does_not_reduce_its_actual_duration"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 436,
+      "stable_id": "CIC:237:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "cb29a27b6ed691820e13c699d1a7086919e711fa0c35815deade3cb7aba1d153",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.DiocesanSeminaryProvisionCase",
+        "CanonLaw.Stage4.SeminaryFormation.DiocesanSeminaryProvisionByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.AlternativeSeminaryProvisionDutyByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualDiocesanMajorSeminaryByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.DiocesanSeminaryDutyFulfilledByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualOtherSeminaryEntrustmentByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.OtherSeminaryEntrustmentsForStudentsByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualInterdiocesanErectionByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.QualifiedInterdiocesanAlternativeByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.AlternativeSeminaryDutyFulfilledByCanon237p1",
+        "CanonLaw.Stage4.SeminaryFormation.seminary_provision_observes_feasibility_and_expediency"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c237p1_local_duty_even_if_no_seminary_or_existing_external_route",
+        "worker1_c237p1_either_reviewed_failure_triggers_fallback",
+        "worker1_c237p1_incomplete_review_not_evidence_of_otherwise",
+        "worker1_c237p1_fallback_duty_without_either_performance",
+        "worker1_c237p1_either_qualified_alternative_suffices",
+        "worker1_c237p1_no_witness_for_one_student_blocks_collective_placement",
+        "worker1_c237p1_actual_interdiocesan_erection_needs_same_authorized_scope",
+        "worker1_c237p1_actual_same_diocesan_major_seminary_fulfills_local_duty"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 437,
+      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "receipt_line_sha256_excluding_terminator": "4567de7374e6c60e01c794b09809705313e98c83e81930fedff386b7946c8d8b",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryApostolicInterventionKind",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryApostolicInterventionObject",
+        "CanonLaw.Stage4.SeminaryFormation.InterdiocesanSeminaryApplicant",
+        "CanonLaw.Stage4.SeminaryFormation.ApostolicSeminaryInterventionReceipt",
+        "CanonLaw.Stage4.SeminaryFormation.InterdiocesanSeminaryErectionCase",
+        "CanonLaw.Stage4.SeminaryFormation.InterdiocesanSeminaryApplicantByCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.PriorApostolicSeminaryInterventionByCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.HasPriorApostolicSeminaryInterventionByCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.InterdiocesanErectionByCanon237p2Revised2022",
+        "CanonLaw.Stage4.SeminaryFormation.ErectionProhibitedByRevisedCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualInterdiocesanSeminaryErectionByCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualErectionMeetsRevisedCanon237p2Gate",
+        "CanonLaw.Stage4.SeminaryFormation.revised_interdiocesan_seminary_needs_confirmation_and_statutes"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c237p2_2022_full_territory_correct_conference_and_wrong_group",
+        "worker1_c237p2_2022_partial_territory_exact_bishops_group",
+        "worker1_c237p2_2022_incomplete_or_unverified_bishops_group_rejected",
+        "worker1_c237p2_2022_received_at_erection_not_prior",
+        "worker1_c237p2_2022_prior_issue_without_receipt_or_operativeness_not_enough",
+        "worker1_c237p2_2022_prior_confirmation_both_targets_without_actual_erection",
+        "worker1_c237p2_2022_approval_of_erection_or_different_statutes_no_confirmed_erection",
+        "worker1_c237p2_2022_actual_erection_missing_confirmation_unsatisfied_gate"
+      ],
+      "latin_witness_verification": "pinned_registered_clause_verified",
+      "english_witness_verification": "pinned_registered_clause_verified",
+      "generated_translation_status": "versioned_translation_available",
+      "generated_alignment_status": "registered_bilingual_witness_span_verified"
+    },
+    {
+      "ordinal": 438,
+      "stable_id": "CIC:237:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "fde0662b7da658eb7e67b966ee1530c01fa4ab8ade1c8207a07d4f3923795241",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryApostolicInterventionKind",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryApostolicInterventionObject",
+        "CanonLaw.Stage4.SeminaryFormation.InterdiocesanSeminaryApplicant",
+        "CanonLaw.Stage4.SeminaryFormation.ApostolicSeminaryInterventionReceipt",
+        "CanonLaw.Stage4.SeminaryFormation.InterdiocesanSeminaryErectionCase",
+        "CanonLaw.Stage4.SeminaryFormation.InterdiocesanSeminaryApplicantByCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.PriorApostolicSeminaryInterventionByCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.HasPriorApostolicSeminaryInterventionByCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.InterdiocesanErectionByCanon237p2Archive",
+        "CanonLaw.Stage4.SeminaryFormation.ErectionProhibitedByArchiveCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualInterdiocesanSeminaryErectionByCanon237p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualErectionMeetsArchiveCanon237p2Gate",
+        "CanonLaw.Stage4.SeminaryFormation.archived_interdiocesan_seminary_needs_prior_approval_and_statutes"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c237p2_archive_prior_approval_both_targets_before_actual_erection",
+        "worker1_c237p2_archive_revised_confirmation_not_substitute_for_prior_approval",
+        "worker1_c237p2_archive_prior_approval_not_substitute_for_revised_confirmation",
+        "worker1_c237p2_archive_neither_wrong_statutes_nor_actual_erection_fills_gate",
+        "worker1_c237p2_archive_approval_obtained_at_erection_not_prior",
+        "worker1_c237p2_archive_wrong_recipients_or_unissued_act_no_receipt_witness",
+        "worker1_c237p2_archive_complete_actual_erection_meets_only_its_gate"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "translation_unavailable",
+      "generated_alignment_status": "archived_english_matches_later_registered_replacement"
+    },
+    {
+      "ordinal": 439,
+      "stable_id": "CIC:238:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "7ced0189768afadca9e35e7dc6620e19c2e504d02dcffb88a101bab0ec03eb47",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryPersonalityAcquisitionCase",
+        "CanonLaw.Stage4.SeminaryFormation.ActualSeminaryErectionByCanon238p1",
+        "CanonLaw.Stage4.SeminaryFormation.LegitimateSeminaryErectionByCanon238p1",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryPersonalityByCanon238p1",
+        "CanonLaw.Stage4.SeminaryFormation.IdentifiedSeminaryJuridicPersonByCanon238p1",
+        "CanonLaw.Stage4.SeminaryFormation.ContinuingSeminaryPersonalityByCanon238p1",
+        "CanonLaw.Stage4.SeminaryFormation.legitimate_erection_confers_seminary_personality_by_law"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c238p1_ipso_iure_personality_without_separate_grant",
+        "worker1_c238p1_proposal_gate_not_a_completed_erection_for_personality",
+        "worker1_c238p1_actual_erection_without_qualified_legitimacy_insufficient",
+        "worker1_c238p1_other_seminary_erection_cannot_confer_this_personality",
+        "worker1_c238p1_personhood_and_canonical_identity_are_separate",
+        "worker1_c238p1_later_personality_requires_continuity_without_rewriting_erection"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 440,
+      "stable_id": "CIC:238:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "fee8f4e223d89fe9e321ba0e182a66228763ba0954a00e89a0132f1902e51081",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryRectorRepresentationCase",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryAffairRepresentationScopeByCanon238p2",
+        "CanonLaw.Stage4.SeminaryFormation.ParticularSeminaryRepresentationExceptionByCanon238p2",
+        "CanonLaw.Stage4.SeminaryFormation.AnySeminaryRepresentationExceptionByCanon238p2",
+        "CanonLaw.Stage4.SeminaryFormation.RectorRepresentationByCanon238p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualRectorRepresentationByCanon238p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualRepresentationOnOrdinaryRectorRouteByCanon238p2",
+        "CanonLaw.Stage4.SeminaryFormation.rector_represents_seminary_unless_competent_exception"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c238p2_ordinary_rectorship_without_exercise",
+        "worker1_c238p2_any_operative_same_affair_exception_blocks_ordinary_route",
+        "worker1_c238p2_operative_exception_is_specific_to_its_affair",
+        "worker1_c238p2_unreviewed_not_default_even_when_one_exception_inoperative",
+        "worker1_c238p2_unqualified_authority_or_expired_exception_no_exception_witness",
+        "worker1_c238p2_another_seminary_rectorship_not_ordinary_route",
+        "worker1_c238p2_actual_acts_with_operative_exception_not_qualified_ordinary"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 441,
+      "stable_id": "CIC:239:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "c7897b403fd5b93e8549de4c3aec920df4da1fec10e4414bd008066793522c3a",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryStaffOffice",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryStaffingCase",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryStaffingByCanon239p1",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryOfficeProvidedByCanon239p1",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryRectorPresidingDutyByCanon239p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualSeminaryRectorPresidingByCanon239p1",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryTeachersDutyByCanon239p1",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryTeachingProvidedByCanon239p1",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryTeachersDutyFulfilledByCanon239p1",
+        "CanonLaw.Stage4.SeminaryFormation.seminary_required_staff_is_provided"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c239p1_rectorship_and_finance_office_duties_before_provision",
+        "worker1_c239p1_vice_rector_only_need_condition",
+        "worker1_c239p1_same_seminary_rector_presiding_duty_without_performance",
+        "worker1_c239p1_in_house_study_requires_teachers_without_automatic_delivery",
+        "worker1_c239p1_only_external_study_does_not_trigger_in_house_teachers",
+        "worker1_c239p1_all_coordinated_disciplines_actual_teaching_fulfills",
+        "worker1_c239p1_missing_coordination_or_one_another_discipline_blocks_full_delivery"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 442,
+      "stable_id": "CIC:239:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "c95e7c90b76e4c9fbecb425be691b43c6620e82f915ea251a3b23a67764ab42b",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminarySpiritualDirectionCase",
+        "CanonLaw.Stage4.SeminaryFormation.SeminarySpiritualDirectionByCanon239p2",
+        "CanonLaw.Stage4.SeminaryFormation.SpiritualDirectorProvidedByCanon239p2",
+        "CanonLaw.Stage4.SeminaryFormation.SpiritualDirectorDutyFulfilledByCanon239p2",
+        "CanonLaw.Stage4.SeminaryFormation.QualifiedSpiritualDirectionDesignationByCanon239p2",
+        "CanonLaw.Stage4.SeminaryFormation.StudentSpiritualDirectionFreedomByCanon239p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualSpiritualDirectionApproachByCanon239p2",
+        "CanonLaw.Stage4.SeminaryFormation.student_may_approach_bishop_designated_other_priest"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c239p2_director_duty_before_actual_staffing",
+        "worker1_c239p2_one_available_same_seminary_director_satisfies_minimum",
+        "worker1_c239p2_freedom_without_actual_approach_or_current_director",
+        "worker1_c239p2_other_priest_actual_approach_not_same_program_freedom",
+        "worker1_c239p2_no_current_priest_or_actual_bishop_designation_no_specific_route",
+        "worker1_c239p2_other_student_alternative_role_not_freedom_for_this_student"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 443,
+      "stable_id": "CIC:239:p3@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "4f35d5ef3773aa8e904765bd12962b300b26cb70e099b2d07afe4be432a1766e",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryParticipationRole",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryParticipationMatter",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryParticipationCase",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryParticipationByCanon239p3",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryParticipationMethodByCanon239p3",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryParticipationStatutesFulfilledByCanon239p3",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryParticipationRouteByCanon239p3",
+        "CanonLaw.Stage4.SeminaryFormation.ActualSeminaryParticipationByCanon239p3",
+        "CanonLaw.Stage4.SeminaryFormation.seminary_statutes_provide_participation_routes"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c239p3_statute_duty_before_actual_provision",
+        "worker1_c239p3_all_three_roles_with_distinct_methods",
+        "worker1_c239p3_missing_student_channel_blocks_fulfillment",
+        "worker1_c239p3_discipline_emphasis_not_automatic_from_general_channel",
+        "worker1_c239p3_other_rector_care_matter_can_have_route_without_actual_act",
+        "worker1_c239p3_actual_participation_without_operative_statutes_not_route"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 444,
+      "stable_id": "CIC:240:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "7fac627a6cfbf7a1f66ae37fcb6cb020ef376e43e0d5dca50db7ad61531a0d40",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryConfessorLocation",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryConfessorVisit",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryConfessorAccessCase",
+        "CanonLaw.Stage4.SeminaryFormation.RegularVisitingConfessorsDutyByCanon240p1",
+        "CanonLaw.Stage4.SeminaryFormation.RegularVisitingConfessorsProvidedByCanon240p1",
+        "CanonLaw.Stage4.SeminaryFormation.ConfessorAccessByCanon240p1",
+        "CanonLaw.Stage4.SeminaryFormation.DisciplineCompliantConfessorApproachByCanon240p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualConfessorApproachByCanon240p1",
+        "CanonLaw.Stage4.SeminaryFormation.seminary_students_retain_confessor_choice"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c240p1_visiting_duty_survives_empty_visits",
+        "worker1_c240p1_regular_other_actual_visits_provide_scope",
+        "worker1_c240p1_one_wrong_or_ordinary_visitor_cannot_count",
+        "worker1_c240p1_both_locations_same_choice_under_discipline",
+        "worker1_c240p1_discipline_violation_not_compliant_exercise_choice_stays",
+        "worker1_c240p1_actual_approach_does_not_supply_confessor_qualification"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 445,
+      "stable_id": "CIC:240:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "40b05b7dab49bca1846a237902b387726156904aad2ef14ea98802b58d1e3eaa",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryFormationDecisionKind",
+        "CanonLaw.Stage4.SeminaryFormation.ProtectedFormationOpinionRole",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryDecisionNonconsultationCase",
+        "CanonLaw.Stage4.SeminaryFormation.ConfessorNonconsultationByCanon240p2",
+        "CanonLaw.Stage4.SeminaryFormation.ActualProtectedOpinionRequestedByCanon240p2",
+        "CanonLaw.Stage4.SeminaryFormation.ProtectedOpinionConsultationViolationByCanon240p2",
+        "CanonLaw.Stage4.SeminaryFormation.confessor_opinion_must_not_be_sought_for_admission_or_dismissal"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c240p2_both_protected_roles_for_both_decision_kinds",
+        "worker1_c240p2_prohibition_with_no_actual_violation",
+        "worker1_c240p2_actual_request_violates_even_without_final_decision",
+        "worker1_c240p2_other_decision_kind_not_this_prohibition",
+        "worker1_c240p2_other_candidate_opinion_request_not_same_violation"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 446,
+      "stable_id": "CIC:241:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "5c41e40d5c0ef5585f156e85c02d4b470a5e6fe5ccaf1084d2e9e1fbc25c825d",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionConsideration",
+        "CanonLaw.Stage4.SeminaryFormation.MajorSeminaryAdmissionCase",
+        "CanonLaw.Stage4.SeminaryFormation.ConsideredMajorSeminaryAdmissionFactorsByCanon241p1",
+        "CanonLaw.Stage4.SeminaryFormation.AdmissionByCanon241p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualMajorSeminaryAdmissionByCanon241p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualAdmissionMeetsCanon241p1Gate",
+        "CanonLaw.Stage4.SeminaryFormation.seminary_admission_considers_all_stated_qualifications"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c241p1_gate_without_actual_admission",
+        "worker1_c241p1_any_one_missing_consideration_blocks_gate",
+        "worker1_c241p1_all_factors_without_affirmative_fit_no_gate",
+        "worker1_c241p1_other_candidate_judgment_and_actual_admission_not_enough",
+        "worker1_c241p1_unqualified_bishop_blocks_approval_route"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 447,
+      "stable_id": "CIC:241:p2@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "6dd9f5406911ef899795d1e4671a7b0d0f9f2926ceb0182d2e4b229722d283d4",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionDocumentKind",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionDocumentCase",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryAdmissionDocumentsDutyByCanon241p2",
+        "CanonLaw.Stage4.SeminaryFormation.AdmissionDocumentPresentedBeforeAcceptanceByCanon241p2",
+        "CanonLaw.Stage4.SeminaryFormation.FormationProgramDocumentsByCanon241p2",
+        "CanonLaw.Stage4.SeminaryFormation.AdmissionDocumentsByCanon241p2",
+        "CanonLaw.Stage4.SeminaryFormation.seminary_admission_requires_baptism_confirmation_and_program_documents"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c241p2_duty_with_missing_confirmation_before_acceptance",
+        "worker1_c241p2_document_times_strict_and_candidate_scoped",
+        "worker1_c241p2_no_presented_document_if_only_acceptance_time",
+        "worker1_c241p2_program_requirements_not_vacuous_on_incomplete_review",
+        "worker1_c241p2_both_sacramental_and_additional_documents_meet_document_gate"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 448,
+      "stable_id": "CIC:241:p3@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "1df12a24db083fe672f07c3f48f5cfbf46cee17a395f5e2480a15ad5d42a053f",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryPriorInstitutionKind",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryTestimonySubject",
+        "CanonLaw.Stage4.SeminaryFormation.SeminaryPriorDismissalCase",
+        "CanonLaw.Stage4.SeminaryFormation.PriorDismissalTestimonyByCanon241p3",
+        "CanonLaw.Stage4.SeminaryFormation.ActualPriorSuperiorTestimonyByCanon241p3",
+        "CanonLaw.Stage4.SeminaryFormation.PriorDismissalTestimonyRequirementFulfilledByCanon241p3",
+        "CanonLaw.Stage4.SeminaryFormation.prior_dismissal_requires_superior_testimony"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c241p3_dismissal_without_testimony_keeps_requirement",
+        "worker1_c241p3_same_institution_does_not_trigger",
+        "worker1_c241p3_no_trigger_from_voluntary_departure_alone",
+        "worker1_c241p3_late_testimony_cannot_satisfy",
+        "worker1_c241p3_generic_testimony_without_reason_insufficient",
+        "worker1_c241p3_religious_institute_departure_reason_can_satisfy"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "language_unverified",
+      "generated_alignment_status": "unreviewed_same_id"
+    },
+    {
+      "ordinal": 449,
+      "stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+      "receipt_line_sha256_excluding_terminator": "39c8abd9b03371f863c75fafd9236a15fe0dae63c9f72bd53c45786f22032ca0",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.FormationProgramAction",
+        "CanonLaw.Stage4.SeminaryFormation.NationalFormationProgramCase",
+        "CanonLaw.Stage4.SeminaryFormation.NationalFormationProgramDutyByCanon242p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualNationalFormationProgramActionByCanon242p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualHolySeeProgramInterventionByCanon242p1",
+        "CanonLaw.Stage4.SeminaryFormation.FormationProgramByCanon242p1Revised2022",
+        "CanonLaw.Stage4.SeminaryFormation.revised_new_formation_program_circumstances_need_confirmation"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c242p1_2022_initial_duty_without_performance",
+        "worker1_c242p1_2022_adaptation_and_same_version_confirmation",
+        "worker1_c242p1_2022_confirmation_cannot_substitute_for_local_enactment",
+        "worker1_c242p1_2022_another_version_confirmation_cannot_satisfy",
+        "worker1_c242p1_2022_establishment_confirmation_does_not_cover_adaptation",
+        "worker1_c242p1_2022_same_instant_confirmation_in_scope",
+        "worker1_c242p1_2022_approval_alone_cannot_satisfy"
+      ],
+      "latin_witness_verification": "pinned_registered_clause_verified",
+      "english_witness_verification": "pinned_registered_clause_verified",
+      "generated_translation_status": "versioned_translation_available",
+      "generated_alignment_status": "registered_bilingual_witness_span_verified"
+    },
+    {
+      "ordinal": 450,
+      "stable_id": "CIC:242:p1@archive-be259afe3e25",
+      "receipt_line_sha256_excluding_terminator": "4038b74112cadf06c0b7ca5bad30733a8b5e5a60c5318b56fd684af869723d91",
+      "mapped_declarations": [
+        "CanonLaw.Stage4.SeminaryFormation.FormationProgramAction",
+        "CanonLaw.Stage4.SeminaryFormation.NationalFormationProgramCase",
+        "CanonLaw.Stage4.SeminaryFormation.NationalFormationProgramDutyByCanon242p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualNationalFormationProgramActionByCanon242p1",
+        "CanonLaw.Stage4.SeminaryFormation.ActualHolySeeProgramInterventionByCanon242p1",
+        "CanonLaw.Stage4.SeminaryFormation.FormationProgramByCanon242p1Archive",
+        "CanonLaw.Stage4.SeminaryFormation.archived_new_formation_program_circumstances_need_approval"
+      ],
+      "generated_module": "CanonLaw/Stage4/SeminaryFormation.lean",
+      "regression_names": [
+        "worker1_c242p1_archive_same_program_approval_can_satisfy",
+        "worker1_c242p1_archive_confirmation_cannot_replace_approval",
+        "worker1_c242p1_archive_adaptation_duty_when_approval_missing",
+        "worker1_c242p1_archive_pastoral_adaptation_required",
+        "worker1_c242p1_archive_future_approval_cannot_satisfy",
+        "worker1_c242p1_archive_initial_approval_does_not_cover_adaptation"
+      ],
+      "latin_witness_verification": "pinned_page_clause_verified",
+      "english_witness_verification": "pinned_page_clause_verified",
+      "generated_translation_status": "translation_unavailable",
+      "generated_alignment_status": "archived_english_matches_later_registered_replacement"
+    }
+  ]
+}

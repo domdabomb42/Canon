@@ -1,0 +1,132 @@
+{
+  "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+  "instrument": "Competentias quasdam decernere, article 1",
+  "latin": {
+    "status": "pinned_registered_clause_verified",
+    "url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+    "cache": "data/raw/instruments/competentias_2022_la.html",
+    "sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+    "locked": true,
+    "exact_span": "Seminarium interdioecesanum ne erigatur nisi prius confirmatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest.",
+    "text": "Seminarium interdioecesanum ne erigatur nisi prius confirmatio Apostolicae Sedis, tum ipsius seminarii erectionis tum eiusdem statutorum, obtenta fuerit, et quidem ab Episcoporum conferentia, si agatur de seminario pro universo eius territorio, secus ab Episcopis quorum interest.",
+    "registered_coordinates": {
+      "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+      "source_lock_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+      "coordinate": "normalized_registered_block_text_slices",
+      "slices": [
+        {
+          "source_id": "competentias_2022_la",
+          "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+          "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+          "paragraph_index": 11,
+          "start": 5,
+          "end": 285,
+          "slice_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+        }
+      ],
+      "join_rule": "single_ASCII_space_between_registered_slices",
+      "clause_text_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965",
+      "registered_provision_text_sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+    }
+  },
+  "english": {
+    "status": "pinned_registered_clause_verified",
+    "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+    "cache": "data/raw/instruments/competentias_2022.html",
+    "sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+    "locked": true,
+    "exact_span": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+    "text": "An interdiocesan seminary is not to be erected unless the conference of bishops, if the seminary is for its entire territory, or the bishops involved have obtained the prior confirmation of the Apostolic See for both the erection of the seminary and its statutes.",
+    "registered_coordinates": {
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+      "source_id": "competentias_2022",
+      "coordinate": "normalized_registered_block_text",
+      "slices": [
+        {
+          "paragraph_index": 10,
+          "start": 4,
+          "end": 267,
+          "slice_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b"
+        }
+      ],
+      "witness_text_sha256": "46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b"
+    }
+  },
+  "signed_date": "2022-02-11",
+  "express_effective_date": "2022-02-15",
+  "effective_date_evidence": [
+    {
+      "source_id": "competentias_2022_la",
+      "cache_path": "data/raw/instruments/competentias_2022_la.html",
+      "source_url": "https://www.vatican.va/content/francesco/la/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "source_sha256": "84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7",
+      "coordinates": {
+        "paragraph_index": 58,
+        "start": 0,
+        "end": 375,
+        "sha256": "ba80e8b4b0903163c45e04cff333a9be637cbf6d2f50bdb39ee34341eb29af9a"
+      }
+    },
+    {
+      "source_id": "competentias_2022",
+      "cache_path": "data/raw/instruments/competentias_2022.html",
+      "source_url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+      "source_sha256": "37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f",
+      "coordinates": {
+        "paragraph_index": 57,
+        "start": 0,
+        "end": 391,
+        "sha256": "c81f96c625bfc47325891301e1a3655dde6e0c58a7ae7ac70962259ba2224e9c"
+      }
+    }
+  ],
+  "promulgation_medium": "L?Osservatore Romano",
+  "publication_witnesses": [
+    {
+      "url": "https://www.osservatoreromano.va/it/news/2022-02/quo-037/assegnare-alcune-competenze.html",
+      "cache_path": "data/raw/supplemental/competentias-2022-osservatore-quo037-it.html",
+      "sha256": "8ae8e83b0fc8dfcfac527e8b96797faa28a640e4307c77111a3ffa372227cf53",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_sha256": "411b9a5851b8d15b7ff331fd12ac06d3bda904a400e4ddc4c9ef872764406fc0",
+      "slices": [
+        {
+          "label": "publication_date",
+          "start": 824,
+          "end": 840,
+          "sha256": "4b9b2e65f894ecbb6e2c115efde0f0a016b46b0d31dc6c952d3fca2d2b42789a"
+        },
+        {
+          "label": "article_1_replacement",
+          "start": 2694,
+          "end": 3025,
+          "sha256": "569f9b33c65cd88190120a1cb680ef80b4d7d4ea289e4f4c4e1a3f6dd0e380a0"
+        }
+      ]
+    },
+    {
+      "url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/02/15/0109/00219.html",
+      "cache_path": "data/raw/supplemental/competentias-2022-press-bulletin-0109.html",
+      "sha256": "d141c080b36b95cd51036491411171a16beb961e1fe85d709e44b57b143878a7",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_sha256": "fa9894bf81db71b2e62ff87828ad731afd52af208e1720cdc68aeea0584dcfde",
+      "slices": [
+        {
+          "label": "bulletin_date",
+          "start": 492,
+          "end": 502,
+          "sha256": "1c95b4431b55c8fba3714f211b592b43ee09372c336e1c938113f2d1f5822da9"
+        },
+        {
+          "label": "article_1_replacement",
+          "start": 2537,
+          "end": 2817,
+          "sha256": "4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965"
+        }
+      ]
+    }
+  ],
+  "source_role": "The instrument expressly provides date and medium of its effectiveness; dated named publisher web issue QUO-037 and same-day Holy See Press Bulletin independently corroborate publication on 15 February 2022. No physical print edition reviewed, no conclusion about individual application, any earlier or subsequent amendment, or law in force for a given event.",
+  "proposal_status": "pending_independent_central_promulgation_metadata_and_coverage_propagation"
+}

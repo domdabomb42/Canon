@@ -1,0 +1,54 @@
+{
+  "stable_id": "CIC:234:p1@archive-be259afe3e25",
+  "status": "exact_translation_scope_discrepancy",
+  "latin_archive": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+    "cache": "data/raw/866548292b71c90c.html",
+    "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+    "locked": true,
+    "span": {
+      "start": 11749,
+      "end": 12100
+    },
+    "exact_span": "Serventur, ubi exsistunt, atque foveantur seminaria minora aliave instituta id genus, in quibus nempe, vocationum fovendarum gratia, provideatur ut peculiaris formatio religiosa una cum institutione humanística et scientifica tradatur; immo ubi id expedire iudicaverit Episcopus dioecesanus, seminarii minoris similisve instituti erectioni prospiciat.",
+    "text": "Serventur, ubi exsistunt, atque foveantur seminaria minora aliave instituta id genus, in quibus nempe, vocationum fovendarum gratia, provideatur ut peculiaris formatio religiosa una cum institutione humanística et scientifica tradatur; immo ubi id expedire iudicaverit Episcopus dioecesanus, seminarii minoris similisve instituti erectioni prospiciat."
+  },
+  "vatican_english": {
+    "status": "pinned_page_clause_verified",
+    "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+    "cache": "data/raw/61e2579983c889b1.html",
+    "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+    "locked": true,
+    "span": {
+      "start": 11974,
+      "end": 12326
+    },
+    "exact_span": "Minor seminaries and other similar institutions are to be preserved, where they exist, and fostered; for the sake of fostering vocations, these institutions provide special religious formation together with instruction in the humanities and science. Where the diocesan bishop judges it expedient, he is to erect a minor seminary or similar institution.",
+    "text": "Minor seminaries and other similar institutions are to be preserved, where they exist, and fostered; for the sake of fostering vocations, these institutions provide special religious formation together with instruction in the humanities and science. Where the diocesan bishop judges it expedient, he is to erect a minor seminary or similar institution."
+  },
+  "aas": {
+    "coordinate": "normalized_pdf_page_text",
+    "page_zero_based": 68,
+    "page_text_sha256": "31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79",
+    "start": 952,
+    "end": 1304,
+    "clause_text_sha256": "be45b390eadc01b53438b94269eb6f9f6826eacc0bf59e24ce91c32c59282316",
+    "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+    "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+  },
+  "cls_gbi": {
+    "source_url": "https://canonlawabstracts.uk/html/code_of_canon_law.pdf",
+    "cache_path": "data/raw/supplemental/canon-law-society-english-edition.pdf",
+    "source_sha256": "3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4",
+    "coordinate": "normalized_pymupdf_sorted_page_text",
+    "page_zero_based": 43,
+    "page_text_sha256": "dbf3cd4add46dd40dda96491d2256fa708533ece3e9e27944b5868dc328a0516",
+    "start": 1066,
+    "end": 1426,
+    "slice_sha256": "a1fc6894405e1afd7c3d5b57fbafed3e0e94b9feb34b98558720ceef52095c5a"
+  },
+  "source_based_reading": "Provideatur ut ... tradatur is a duty to provide for the delivery of special religious formation together with humanistic and scientific instruction. Erectioni prospiciat is duty of diocesan bishop to see to or provide for institution erection upon his judgment of expediency.",
+  "english_reading": "Vatican English says these institutions provide formation (can be read as actual performance) and he is to erect (personal performance). CLSGBI wording provide for establishment preserves the latter scope; education wording also descriptive.",
+  "qualification": "The Latin is controlling. Separate duty to ensure provision/arrange erection from actual delivery and erection; no universal institutional duty holder or legal validity of act inferred. Both English witnesses retained."
+}

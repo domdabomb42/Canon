@@ -45,30 +45,30 @@ DECLARATIONS = {
     (217, "main"): ["ChristianEducationAim", "ChristianEducationRight", "QualifyingChristianEducationByCanon217", "ActualChristianEducationByCanon217", "ChristianEducationByCanon217", "canon217_education_has_human_and_salvific_ends"],
     (218, "main"): ["SacredInquiryActivity", "SacredInquiryCase", "ActualSacredInquiryActivityByCanon218", "SacredInquiryFreedomByCanon218", "inquiry_right_requires_expertise_and_retains_submission"],
     (219, "main"): ["StateOfLifeFreedom", "ActualCoercionByCanon219", "FreedomViolatedByCanon219", "FreedomObservedByCanon219", "FreedomByCanon219", "coercion_not_permitted_in_state_selection"],
-    (220, "main"): ["ReputationAndPrivacyProtectionByCanon220", "illegitimate_reputational_harm_is_excluded"],
-    (221, "p1"): ["VindicationByCanon221p1", "faithful_rights_are_vindicated_in_competent_forum"],
-    (221, "p2"): ["JudgmentByCanon221p2", "summoned_faithful_is_judged_by_law_applied_with_equity"],
-    (221, "p3"): ["PenaltyByCanon221p3", "canonical_penalty_requires_legal_norm"],
-    (222, "p1"): ["ChurchSupportByCanon222p1", "church_support_duty_names_worship_apostolate_and_ministers"],
-    (222, "p2"): ["SocialJusticeByCanon222p2", "poor_assistance_is_conditioned_on_own_income"],
-    (223, "p1"): ["ResponsibleRightsExerciseByCanon223p1", "private_rights_exercise_retains_common_good_constraints"],
-    (223, "p2"): ["EcclesiasticalRegulationByCanon223p2", "authority_regulation_is_conditioned_by_competence_and_common_good"],
-    (224, "main"): ["LayTitleScopeByCanon224", "lay_title_adds_to_common_faithful_rights"],
-    (225, "p1"): ["LayApostolateByCanon225p1", "lay_apostolate_is_rooted_in_baptism_and_confirmation"],
-    (225, "p2"): ["LayTemporalApostolateByCanon225p2", "canon225p2_lay_temporal_apostolate_imbues_and_witnesses_in_secular_work"],
-    (226, "p1"): ["FamilyVocationByCanon226p1", "marital_vocation_builds_up_people_of_god"],
-    (226, "p2"): ["ParentalEducationByCanon226p2", "parents_hold_both_education_right_and_duty"],
-    (227, "main"): ["CivilFreedomByCanon227", "lay_opinion_must_not_be_falsely_attributed_to_church"],
-    (228, "p1"): ["LayOfficeAdmissionByCanon228p1", "lay_office_requires_suitability_and_legal_openness"],
-    (228, "p2"): ["LayAdvisorQualificationByCanon228p2", "qualified_laypersons_can_assist_as_experts_or_advisors"],
-    (229, "p1"): ["DoctrineFormationByCanon229p1", "lay_doctrine_formation_serves_life_and_apostolate"],
-    (229, "p2"): ["SacredStudiesByCanon229p2", "layperson_may_acquire_fuller_sacred_studies"],
-    (229, "p3"): ["TeachingMandateByCanon229p3", "sacred_teaching_mandate_requires_suitability"],
-    (230, "p1"): ["StableLectorAcolyteByCanon230p1", "stable_ministry_requires_conference_age_qualifications_and_liturgy"],
-    (230, "p2"): ["TemporaryLiturgicalFunctionByCanon230p2", "canon230p2_temporary_lector_designation_and_other_lawful_functions"],
-    (230, "p3"): ["LaySupplyByCanon230p3", "lay_supply_requires_need_lack_and_legal_prescript"],
-    (231, "p1"): ["FormationDutyByCanon231p1", "special_church_service_requires_formation_and_diligence"],
-    (231, "p2"): ["RemunerationByCanon231p2", "lay_service_remuneration_respects_civil_law_condition"],
+    (220, "main"): ["ReputationAndPrivacy", "ReputationAndPrivacyProtectionByCanon220", "GoodReputationProtectionByCanon220", "PrivacyRightByCanon220", "IllegitimateReputationalHarmProhibitedByCanon220", "ActualActionByCanon220", "ActualReputationalViolationByCanon220", "ActualPrivacyViolationByCanon220", "illegitimate_reputational_harm_is_excluded"],
+    (221, "p1"): ["CanonicalRightVindicationCase", "VindicationByCanon221p1", "CompetentForumByCanon221p1", "LawfulVindicationPermittedByCanon221p1", "LawfulDefensePermittedByCanon221p1", "ActualLawfulVindicationByCanon221p1", "ActualLawfulDefenseByCanon221p1", "canon221p1_faithful_has_right_to_lawful_vindication_and_defense"],
+    (221, "p2"): ["CanonicalJudgmentCase", "JudgmentByCanon221p2", "ActualJudgmentByCanon221p2", "JudgmentRightObservedByCanon221p2", "actual_judgment_observes_right_when_law_and_equity_applied"],
+    (221, "p3"): ["CanonicalPenaltyProtectionCase", "PenaltyByCanon221p3", "NonconformingCanonicalPenaltyProhibitedByCanon221p3", "ActualCanonicalPenaltyTreatmentByCanon221p3", "ActualPenaltyRightViolationByCanon221p3", "PenaltyConstraintObservedByCanon221p3", "canon221p3_prohibits_canonical_penalty_outside_legal_norm"],
+    (222, "p1"): ["ChurchSupportPurpose", "ChurchSupportCase", "ChurchSupportByCanon222p1", "ChurchNeedByCanon222p1", "ChurchNeedWithinSupportDutyByCanon222p1", "ActualChurchNeedAssistanceByCanon222p1", "canon222p1_identified_purpose_within_support_duty"],
+    (222, "p2"): ["SocialJusticeAndPoorAssistanceCase", "SocialJusticeByCanon222p2", "PoorAssistanceDutyByCanon222p2", "ActualSocialJusticePromotionByCanon222p2", "OwnIncomeAssistanceMeansByCanon222p2", "ActualPoorAssistanceFromOwnIncomeByCanon222p2", "canon222p2_faithful_owes_social_justice_and_poor_assistance"],
+    (223, "p1"): ["RightsExerciseMode", "ResponsibleRightsExerciseCase", "RightsExerciseModeSupportedByCanon223p1", "ResponsibleRightsExerciseByCanon223p1", "ActualRightsExerciseByCanon223p1", "ResponsibleRightsExerciseObservedByCanon223p1", "canon223p1_observance_accounts_for_all_three_considerations"],
+    (223, "p2"): ["EcclesiasticalRightsRegulationCase", "EcclesiasticalRegulationByCanon223p2", "ActualEcclesiasticalRegulationByCanon223p2", "AuthorizedRegulationPerformedByCanon223p2", "authority_regulation_is_conditioned_by_competence_and_common_good"],
+    (224, "main"): ["LayTitleScope", "LayTitleScopeByCanon224", "CommonFaithfulEntitlementSourceByCanon224", "OtherCanonEntitlementSourceByCanon224", "LayTitleEntitlementSourceByCanon224", "CumulativeLayEntitlementByCanon224", "lay_title_adds_to_common_faithful_rights"],
+    (225, "p1"): ["LayApostolateCase", "LayApostolateByCanon225p1", "LayApostolateRightByCanon225p1", "LayApostolateDutyByCanon225p1", "RecognizedConfirmationForLayApostolateByCanon225p1", "LayApostolateSacramentalBasisByCanon225p1", "LayApostolateModeSupportedByCanon225p1", "ActualLayApostolicWorkByCanon225p1", "MorePressingLayApostolateDutyByCanon225p1", "lay_apostolate_general_right_and_duty_by_canon225p1"],
+    (225, "p2"): ["LayTemporalActivityKind", "LayTemporalApostolateCase", "LayTemporalApostolateByCanon225p2", "TemporalActivityWithinOwnConditionByCanon225p2", "ScopedLayTemporalApostolateDutyByCanon225p2", "ActualLayTemporalActivityByCanon225p2", "ActualLayTemporalApostolateByCanon225p2", "canon225p2_lay_temporal_apostolate_imbues_and_witnesses_in_secular_work"],
+    (226, "p1"): ["MaritalVocationSubjectReading", "MaritalVocationCase", "MaritalVocationSubjectByCanon226p1", "FamilyVocationByCanon226p1", "ActualMaritalVocationWorkByCanon226p1", "marital_vocation_duty_for_subject_living_in_marital_state"],
+    (226, "p2"): ["ParentalEducationSubjectReading", "ParentalEducationCase", "ParentRelationshipAtByCanon226p2", "ChristianParentContextAtByCanon226p2", "ParentalSubjectAtByCanon226p2", "ParentalEducationAtByCanon226p2", "ParentalEducationByCanon226p2", "ParentalEducationRightByCanon226p2", "GravestParentalEducationDutyByCanon226p2", "PrimaryChristianEducationDutyAtByCanon226p2", "PrimaryChristianEducationDutyByCanon226p2", "ActualParentalEducationByCanon226p2", "ActualChristianEducationCareByCanon226p2", "parents_hold_both_education_right_and_duty"],
+    (227, "main"): ["CivilFreedomCase", "CivilFreedomByCanon227", "ActualCivilFreedomRecognitionByCanon227", "CivilFreedomUseDutyByCanon227", "ActualCivilFreedomUseByCanon227", "CivilFreedomCareObservedByCanon227", "OpinionAttributionProhibitionByCanon227", "ActualOpinionAttributionViolationByCanon227", "lay_opinion_must_not_be_falsely_attributed_to_church"],
+    (228, "p1"): ["LayEcclesiasticalServiceKind", "LayOfficeAdmissionCase", "LayOfficeAdmissionByCanon228p1", "ActualAdmissionBySacredPastorByCanon228p1", "QualifiedAdmissionPerformedByCanon228p1", "lay_office_requires_suitability_and_legal_openness"],
+    (228, "p2"): ["LayAdvisoryRole", "LayAdvisorySetting", "LayAdvisoryCase", "LayAdvisorQualificationByCanon228p2", "LayAdvisorySettingSupportedByCanon228p2", "QualifiedLayPastoralAssistanceByCanon228p2", "ActualLayPastoralAssistanceByCanon228p2", "QualifiedLayPastoralAssistancePerformedByCanon228p2", "qualified_laypersons_can_assist_as_experts_or_advisors"],
+    (229, "p1"): ["LayDoctrineFormationAim", "LayDoctrineFormationCase", "DoctrineFormationByCanon229p1", "DoctrineFormationRightByCanon229p1", "DoctrineFormationDutyByCanon229p1", "AdaptedDoctrineKnowledgeByCanon229p1", "DoctrineFormationPurposesByCanon229p1", "ActualDoctrineKnowledgeAcquisitionByCanon229p1", "lay_doctrine_formation_serves_life_and_apostolate"],
+    (229, "p2"): ["SacredStudiesInstitutionKind", "SacredStudiesCase", "SacredStudiesByCanon229p2", "SacredStudiesInstitutionalScopeByCanon229p2", "SacredLectureAttendanceRightByCanon229p2", "SacredDegreePursuitRightByCanon229p2", "ActualSacredLectureAttendanceByCanon229p2", "ActualSacredDegreeConferralByCanon229p2", "QualifiedSacredDegreeConferralByCanon229p2", "layperson_may_acquire_fuller_sacred_studies"],
+    (229, "p3"): ["SacredTeachingMandateCase", "TeachingMandateByCanon229p3", "ActualTeachingMandateReceiptByCanon229p3", "QualifiedTeachingMandateReceiptByCanon229p3", "sacred_teaching_mandate_requires_suitability"],
+    (230, "p1"): ["StableLayMinistryKind", "StableMinistrySexClassification", "StableMinistryFinancialBasis", "StableMinistryFinancialKind", "StableLayMinistryCase", "StableLectorAcolyteByCanon230p1", "ActualStableMinistryConferralByCanon230p1", "QualifiedStableMinistryConferralBySpiritusDomini2021", "FinancialEntitlementExcludedBySpiritusDomini2021", "archive_2021_stable_ministry_matches_spiritus_domini"],
+    (230, "p2"): ["TemporaryLiturgicalRole", "TemporaryLiturgicalCase", "ActualTemporaryDesignationByCanon230p2", "TemporaryLectorPermissionByCanon230p2", "AltarServicePermissionByAuthenticInterpretation230p2", "OtherLiturgicalFunctionPermissionByCanon230p2", "TemporaryLiturgicalFunctionByCanon230p2", "ActualTemporaryLiturgicalFunctionByCanon230p2", "AltarServiceEntitlementBasis", "AltarServiceEntitlementExcludedByAuthenticInterpretation230p2", "MaleServerGroupSupportDutyByCircular230p2", "FemaleAltarPermissionExplanationDutyByCircular230p2", "canon230p2_temporary_lector_designation_and_other_lawful_functions"],
+    (230, "p3"): ["LaySupplyFunction", "LaySupplyCase", "LaySupplyPrescriptsByCanon230p3", "LaySupplyByCanon230p3", "ActualLaySupplyByCanon230p3", "QualifiedActualLaySupplyByCanon230p3", "lay_supply_requires_need_lack_and_legal_prescript"],
+    (231, "p1"): ["LayChurchServiceDuration", "LayChurchServiceCase", "LaySpecialChurchServiceByCanon231p1", "FormationDutyByCanon231p1", "FormationAcquisitionDutyByCanon231p1", "ServicePerformanceDutyByCanon231p1", "ActualAppropriateFormationAcquisitionByCanon231p1", "SpecifiedFormationDutyFulfilledByCanon231p1", "ActualServicePerformanceByCanon231p1", "ServicePerformanceDutyFulfilledByCanon231p1", "special_church_service_requires_formation_and_diligence"],
+    (231, "p2"): ["LayServiceRemunerationBasis", "LayServiceBenefitKind", "LayServiceRemunerationCase", "RemunerationByCanon231p2", "AdequateLawfulRemunerationByCanon231p2", "ActualRemunerationPaymentByCanon231p2", "RemunerationRightFulfilledByCanon231p2", "LayServiceBenefitRightByCanon231p2", "ActualDueBenefitProvisionByCanon231p2", "BenefitRightFulfilledByCanon231p2", "lay_service_remuneration_respects_civil_law_condition"],
     (265, "main"): ["PermittedAttachmentByCanon265Archive", "IncardinatedClericByCanon265Archive", "archived_cleric_must_have_pre2022_attachment", "association_is_not_an_archived_canon265_channel"],
     (266, "p1"): ["ParticularChurchRouteByCanon266p1", "diaconate_route_establishes_clerical_status_and_attachment"],
     (266, "p2"): ["ReligiousInstituteRouteByCanon266p2", "SocietyRouteByCanon266p2", "perpetual_profession_route_confers_clerical_status", "definitive_society_incorporation_route_confers_attachment"],
@@ -86,29 +86,29 @@ DECLARATIONS = {
     (271, "p2"): ["TemporaryMigrationByCanon271p2", "temporary_migration_does_not_transfer_incardination"],
     (271, "p3"): ["RecallMigrationByCanon271p3", "recall_requires_cause_and_observance_of_agreement_and_equity"],
     (272, "main"): ["AdministratorLimitByCanon272", "diocesan_administrator_needs_year_vacancy_and_consent"],
-    (232, "main"): ["FormationRightByCanon232", "church_formation_right_is_proper_and_exclusive"],
-    (233, "p1"): ["CommunityVocationDutyByCanon233p1", "christian_community_fosters_sacred_vocations"],
-    (233, "p2"): ["MatureCandidateCareByCanon233p2", "mature_candidate_is_prudently_assisted_and_prepared"],
-    (234, "p1"): ["ExistingMinorSeminaryByCanon234p1", "ErectionByCanon234p1", "existing_minor_seminary_is_preserved_and_fostered", "bishop_erects_minor_seminary_when_judged_expedient"],
-    (234, "p2"): ["PreparatoryStudiesByCanon234p2", "canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies", "exception_does_not_trigger_universal_local_curriculum_rule"],
-    (235, "p1"): ["MajorSeminaryDurationByCanon235p1", "shorter_major_formation_route_never_falls_below_four_years"],
-    (235, "p2"): ["OutsideSeminaryFormationByCanon235p2", "priest_supervises_legitimately_external_candidate"],
-    (236, "main"): ["PermanentDeaconGeneralFormationByCanon236", "permanent_deacon_formation_is_governed_by_conference_norms"],
-    (236, "maini1"): ["YoungDeaconFormationByCanon236i1", "young_deacon_candidate_has_three_year_house_formation_unless_excepted", "grave_reason_exception_is_reserved_to_bishop"],
-    (236, "maini2"): ["MatureDeaconFormationByCanon236i2", "mature_deacon_candidate_follows_conference_program"],
-    (237, "p1"): ["DiocesanSeminaryProvisionByCanon237p1", "seminary_provision_observes_feasibility_and_expediency"],
-    (237, "p2"): ["InterdiocesanErectionByCanon237p2Archive", "archived_interdiocesan_seminary_needs_prior_approval_and_statutes"],
-    (238, "p1"): ["SeminaryPersonalityByCanon238p1", "legitimate_erection_confers_seminary_personality_by_law"],
-    (238, "p2"): ["RectorRepresentationByCanon238p2", "rector_represents_seminary_unless_competent_exception"],
-    (239, "p1"): ["SeminaryStaffingByCanon239p1", "seminary_required_staff_is_provided"],
-    (239, "p2"): ["SeminarySpiritualDirectionByCanon239p2", "student_may_approach_bishop_designated_other_priest"],
-    (239, "p3"): ["SeminaryParticipationByCanon239p3", "seminary_statutes_provide_participation_routes"],
-    (240, "p1"): ["ConfessorAccessByCanon240p1", "seminary_students_retain_confessor_choice"],
-    (240, "p2"): ["ConfessorNonconsultationByCanon240p2", "confessor_opinion_must_not_be_sought_for_admission_or_dismissal"],
-    (241, "p1"): ["AdmissionByCanon241p1", "seminary_admission_considers_all_stated_qualifications"],
-    (241, "p2"): ["AdmissionDocumentsByCanon241p2", "seminary_admission_requires_baptism_confirmation_and_program_documents"],
-    (241, "p3"): ["PriorDismissalTestimonyByCanon241p3", "prior_dismissal_requires_superior_testimony"],
-    (242, "p1"): ["FormationProgramByCanon242p1Archive", "archived_new_formation_program_circumstances_need_approval"],
+    (232, "main"): ["SacredFormationAuthorityBasis", "SacredMinisterFormationRight", "SacredFormationSubjectByCanon232", "FormationDutyByCanon232", "FormationRightByCanon232", "FormationAuthorityExcludedByCanon232", "QualifiedFormationProviderByCanon232", "ActualSacredMinistryFormationByCanon232", "QualifiedActualSacredMinistryFormationByCanon232", "church_formation_right_is_proper_and_exclusive"],
+    (233, "p1"): ["VocationDutySubject", "VocationDutyEmphasis", "VocationPromotionCase", "VocationDutyEmphasisByCanon233p1", "CommunityVocationDutyByCanon233p1", "ActualVocationPromotionByCanon233p1", "BishopVocationCareDutyByCanon233p1", "BishopVocationTeachingDutyByCanon233p1", "ActualBishopVocationTeachingByCanon233p1", "BishopVocationInitiativeDutyByCanon233p1", "IdentifiedVocationInitiativeDutyByCanon233p1", "EspeciallyInstitutedVocationProjectByCanon233p1", "ActualBishopEncouragementByCanon233p1", "ActualBishopSupportByCanon233p1", "christian_community_fosters_sacred_vocations"],
+    (233, "p2"): ["MatureVocationCareRole", "MatureVocationCareCase", "MatureCandidateCareByCanon233p2", "SpecialBishopMatureCandidateCareByCanon233p2", "ActualPrudentWordAssistanceByCanon233p2", "ActualPrudentDeedAssistanceByCanon233p2", "ActualDueCandidatePreparationByCanon233p2", "MatureCandidateCareFulfilledByCanon233p2", "mature_candidate_is_prudently_assisted_and_prepared"],
+    (234, "p1"): ["MinorSeminaryInstitutionKind", "MinorSeminaryInstitutionCase", "ExistingMinorSeminaryByCanon234p1", "MinorSeminaryPreservationDutyByCanon234p1", "MinorSeminaryFosteringDutyByCanon234p1", "MinorSeminaryFormationProvisionDutyByCanon234p1", "ActualMinorSeminaryPreservationByCanon234p1", "ActualMinorSeminaryFosteringByCanon234p1", "ActualMinorSeminaryFormationByCanon234p1", "ExpedientErectionJudgmentByCanon234p1", "ErectionByCanon234p1", "ActualProvisionForErectionByCanon234p1", "ActualInstitutionErectionByCanon234p1", "existing_minor_seminary_is_preserved_and_fostered", "bishop_erects_minor_seminary_when_judged_expedient"],
+    (234, "p2"): ["PriesthoodPreparatoryStudiesCase", "PreparatoryStudiesSubjectByCanon234p2", "ParticularStudiesExceptionByCanon234p2", "OrdinaryPreparatoryStudiesDutyByCanon234p2", "PreparatoryStudiesByCanon234p2", "ActualPreparatoryStudiesByCanon234p2", "PreparatoryStudiesDutyFulfilledByCanon234p2", "canon234p2_preparation_includes_humanities_sciences_and_regional_higher_studies", "exception_does_not_trigger_universal_local_curriculum_rule"],
+    (235, "p1"): ["MajorSeminaryTrainingPeriod", "MajorSeminaryTrainingCase", "MajorSeminaryFormationDutyByCanon235p1", "QualifiedMajorSeminaryTrainingPeriodsByCanon235p1", "WholeCourseMajorSeminaryFormationByCanon235p1", "BishopShorterFormationJudgmentByCanon235p1", "ShorterMajorSeminaryFormationByCanon235p1", "MajorSeminaryDurationByCanon235p1", "MajorSeminaryFormationDutyFulfilledByCanon235p1", "shorter_major_formation_route_never_falls_below_four_years"],
+    (235, "p2"): ["OutsideSeminaryFormationCase", "LegitimateOutsideSeminaryResidenceByCanon235p2", "OutsideSeminaryFormationByCanon235p2", "ActualOutsideSeminaryEntrustmentByCanon235p2", "QualifiedOutsideSeminaryEntrustmentByCanon235p2", "OutsideSeminarySupervisionDutyByCanon235p2", "ActualOutsideSeminarySupervisionByCanon235p2", "ActualOutsideSeminaryFormationOutcomeByCanon235p2", "priest_supervises_legitimately_external_candidate"],
+    (236, "main"): ["PermanentDeaconFormationCase", "PermanentDeaconGeneralFormationByCanon236", "PermanentDeaconSpiritualFormationDutyByCanon236", "PermanentDeaconProperDutiesInstructionDutyByCanon236", "GoverningPermanentDeaconConferencePrescriptByCanon236", "ConferenceConformingDeaconProgramByCanon236", "ActualPermanentDeaconSpiritualFormationByCanon236", "ActualPermanentDeaconProperDutiesInstructionByCanon236", "PermanentDeaconGeneralFormationFulfilledByCanon236", "permanent_deacon_formation_is_governed_by_conference_norms"],
+    (236, "maini1"): ["PermanentDeaconTrainingDurationCase", "ThreeYearPermanentDeaconTrainingByRatio1998", "YoungPermanentDeaconFormationCase", "YoungPermanentDiaconateAspirantByCanon236i1", "QualifiedHouseFormationExceptionDecisionByCanon236i1", "BishopHouseFormationExceptionByCanon236i1", "AnyHouseFormationExceptionByCanon236i1", "YoungDeaconFormationByCanon236i1", "ActualThreeYearHouseResidenceByCanon236i1", "OrdinaryHouseFormationFulfilledByCanon236i1", "AlternativeHouseFormationFulfilledByCanon236i1", "YoungDeaconFormationFulfilledUnderRatio1998", "young_deacon_candidate_has_three_year_house_formation_unless_excepted", "grave_reason_exception_is_reserved_to_bishop"],
+    (236, "maini2"): ["MatureDeaconStateOfLife", "MaturePermanentDeaconFormationCase", "MatureDeaconFormationByCanon236i2", "ConferenceDefinedMatureDeaconProgramByCanon236i2", "ThreeYearMatureDeaconProgramByCanon236i2", "LongerMatureDeaconProgramByRatio1998", "MatureDeaconFormationFulfilledUnderRatio1998", "mature_deacon_candidate_follows_conference_program"],
+    (237, "p1"): ["DiocesanSeminaryProvisionCase", "DiocesanSeminaryProvisionByCanon237p1", "AlternativeSeminaryProvisionDutyByCanon237p1", "ActualDiocesanMajorSeminaryByCanon237p1", "DiocesanSeminaryDutyFulfilledByCanon237p1", "ActualOtherSeminaryEntrustmentByCanon237p1", "OtherSeminaryEntrustmentsForStudentsByCanon237p1", "ActualInterdiocesanErectionByCanon237p1", "QualifiedInterdiocesanAlternativeByCanon237p1", "AlternativeSeminaryDutyFulfilledByCanon237p1", "seminary_provision_observes_feasibility_and_expediency"],
+    (237, "p2"): ["SeminaryApostolicInterventionKind", "SeminaryApostolicInterventionObject", "InterdiocesanSeminaryApplicant", "ApostolicSeminaryInterventionReceipt", "InterdiocesanSeminaryErectionCase", "InterdiocesanSeminaryApplicantByCanon237p2", "PriorApostolicSeminaryInterventionByCanon237p2", "HasPriorApostolicSeminaryInterventionByCanon237p2", "InterdiocesanErectionByCanon237p2Archive", "ErectionProhibitedByArchiveCanon237p2", "ActualInterdiocesanSeminaryErectionByCanon237p2", "ActualErectionMeetsArchiveCanon237p2Gate", "archived_interdiocesan_seminary_needs_prior_approval_and_statutes"],
+    (238, "p1"): ["SeminaryPersonalityAcquisitionCase", "ActualSeminaryErectionByCanon238p1", "LegitimateSeminaryErectionByCanon238p1", "SeminaryPersonalityByCanon238p1", "IdentifiedSeminaryJuridicPersonByCanon238p1", "ContinuingSeminaryPersonalityByCanon238p1", "legitimate_erection_confers_seminary_personality_by_law"],
+    (238, "p2"): ["SeminaryRectorRepresentationCase", "SeminaryAffairRepresentationScopeByCanon238p2", "ParticularSeminaryRepresentationExceptionByCanon238p2", "AnySeminaryRepresentationExceptionByCanon238p2", "RectorRepresentationByCanon238p2", "ActualRectorRepresentationByCanon238p2", "ActualRepresentationOnOrdinaryRectorRouteByCanon238p2", "rector_represents_seminary_unless_competent_exception"],
+    (239, "p1"): ["SeminaryStaffOffice", "SeminaryStaffingCase", "SeminaryStaffingByCanon239p1", "SeminaryOfficeProvidedByCanon239p1", "SeminaryRectorPresidingDutyByCanon239p1", "ActualSeminaryRectorPresidingByCanon239p1", "SeminaryTeachersDutyByCanon239p1", "SeminaryTeachingProvidedByCanon239p1", "SeminaryTeachersDutyFulfilledByCanon239p1", "seminary_required_staff_is_provided"],
+    (239, "p2"): ["SeminarySpiritualDirectionCase", "SeminarySpiritualDirectionByCanon239p2", "SpiritualDirectorProvidedByCanon239p2", "SpiritualDirectorDutyFulfilledByCanon239p2", "QualifiedSpiritualDirectionDesignationByCanon239p2", "StudentSpiritualDirectionFreedomByCanon239p2", "ActualSpiritualDirectionApproachByCanon239p2", "student_may_approach_bishop_designated_other_priest"],
+    (239, "p3"): ["SeminaryParticipationRole", "SeminaryParticipationMatter", "SeminaryParticipationCase", "SeminaryParticipationByCanon239p3", "SeminaryParticipationMethodByCanon239p3", "SeminaryParticipationStatutesFulfilledByCanon239p3", "SeminaryParticipationRouteByCanon239p3", "ActualSeminaryParticipationByCanon239p3", "seminary_statutes_provide_participation_routes"],
+    (240, "p1"): ["SeminaryConfessorLocation", "SeminaryConfessorVisit", "SeminaryConfessorAccessCase", "RegularVisitingConfessorsDutyByCanon240p1", "RegularVisitingConfessorsProvidedByCanon240p1", "ConfessorAccessByCanon240p1", "DisciplineCompliantConfessorApproachByCanon240p1", "ActualConfessorApproachByCanon240p1", "seminary_students_retain_confessor_choice"],
+    (240, "p2"): ["SeminaryFormationDecisionKind", "ProtectedFormationOpinionRole", "SeminaryDecisionNonconsultationCase", "ConfessorNonconsultationByCanon240p2", "ActualProtectedOpinionRequestedByCanon240p2", "ProtectedOpinionConsultationViolationByCanon240p2", "confessor_opinion_must_not_be_sought_for_admission_or_dismissal"],
+    (241, "p1"): ["SeminaryAdmissionConsideration", "MajorSeminaryAdmissionCase", "ConsideredMajorSeminaryAdmissionFactorsByCanon241p1", "AdmissionByCanon241p1", "ActualMajorSeminaryAdmissionByCanon241p1", "ActualAdmissionMeetsCanon241p1Gate", "seminary_admission_considers_all_stated_qualifications"],
+    (241, "p2"): ["SeminaryAdmissionDocumentKind", "SeminaryAdmissionDocumentCase", "SeminaryAdmissionDocumentsDutyByCanon241p2", "AdmissionDocumentPresentedBeforeAcceptanceByCanon241p2", "FormationProgramDocumentsByCanon241p2", "AdmissionDocumentsByCanon241p2", "seminary_admission_requires_baptism_confirmation_and_program_documents"],
+    (241, "p3"): ["SeminaryPriorInstitutionKind", "SeminaryTestimonySubject", "SeminaryPriorDismissalCase", "PriorDismissalTestimonyByCanon241p3", "ActualPriorSuperiorTestimonyByCanon241p3", "PriorDismissalTestimonyRequirementFulfilledByCanon241p3", "prior_dismissal_requires_superior_testimony"],
+    (242, "p1"): ["FormationProgramAction", "NationalFormationProgramCase", "NationalFormationProgramDutyByCanon242p1", "ActualNationalFormationProgramActionByCanon242p1", "ActualHolySeeProgramInterventionByCanon242p1", "FormationProgramByCanon242p1Archive", "archived_new_formation_program_circumstances_need_approval"],
     (242, "p2"): ["SeminaryObservanceByCanon242p2", "every_seminary_observes_approved_formation_program"],
     (243, "main"): ["SeminaryRuleByCanon243", "approved_seminary_rule_adapts_general_program"],
     (244, "main"): ["IntegratedFormationByCanon244", "seminary_formation_integrates_doctrine_spiritual_life_and_maturity"],
@@ -1417,6 +1417,42 @@ def exact_clause_span(text: str, parent: dict, page: str, source: dict) -> dict 
     }
 
 
+def exact_c230_p1_english_split(text: str, parent: dict, page: str, source: dict) -> dict | None:
+    # The updated English archive separates its two sentences by a bracketed
+    # editorial reference to the accompanying 10 January 2021 papal letter.
+    first, separator, rest = text.partition(" Nevertheless,")
+    if not separator:
+        return None
+    second = "Nevertheless," + rest
+    spans = [exact_clause_span(piece, parent, page, source) for piece in (first, second)]
+    if any(span is None for span in spans):
+        return None
+    left, right = spans
+    gap = page[left["end"]:right["start"]]
+    expected = (" [Cf. Letter of the Holy Father to the Prefect of the Congregation for the "
+                "Doctrine of the Faith regarding access of women to the ministries of "
+                "Lector and Acolyte (10 January 2021) ] ")
+    if gap != expected:
+        return None
+    return {
+        "source_url": source["url"],
+        "source_sha256": source["sha256"],
+        "source_lock_sha256": source["lock_sha256"],
+        "coordinate": "normalized_page_text_slices",
+        "slices": [{"start": span["start"], "end": span["end"],
+                    "slice_sha256": span["clause_text_sha256"]}
+                   for span in (left, right)],
+        "join_rule": "single_ASCII_space_between_page_slices",
+        "clause_text_sha256": digest(text),
+        "containing_canon_span": parent,
+        "editorial_interruption": {
+            "start": left["end"], "end": right["start"],
+            "slice_sha256": digest(gap), "text": gap,
+        },
+        "language_status": "verified_updated_archive_witness_not_original",
+    }
+
+
 def recover_verified_split_text(canon_number: int, clause_id: str, selected: dict, canon: dict) -> tuple[dict, dict | None]:
     """Recover c.279 §2 from its pinned parent Latin witness when the legacy
     subdivision parser swallowed the explicit §2 marker after a nonterminal
@@ -1593,6 +1629,8 @@ def build() -> dict:
                     if url not in page_cache:
                         page_cache[url] = pinned_page(source)
                     span = exact_clause_span(text, edition_lang["source_span"], page_cache[url], source)
+                    if not span and lang == "english" and (n, cid) == (230, "p1"):
+                        span = exact_c230_p1_english_split(text, edition_lang["source_span"], page_cache[url], source)
                     if span:
                         source_spans[lang] = span
                     else:
@@ -1633,7 +1671,9 @@ def build() -> dict:
                 "alignment_status": ("unreviewed_same_id_after_pinned_split_recovery"
                                       if split_recovery and selected.get("english_text") else
                                       selected.get("alignment_status")),
-                "english_language_status": selected.get("english_language_status"),
+                "english_language_status": ("versioned_translation_available"
+                    if (n, cid) == (230, "p1") and source_spans.get("english", {}).get("coordinate") == "normalized_page_text_slices"
+                    else selected.get("english_language_status")),
                 "source_transcription_status": "exact_clause_span_hash_verified" if "latin" in source_spans else "unverified_clause_span",
                 "source_inventory_snapshot_verified": reconciled.get("snapshot_verified"),
                 "legislative_applicability": "not_certified",
@@ -1725,6 +1765,32 @@ def build() -> dict:
                     "controlling_witness": "Latin",
                     "note": "Exact pinned English preserved; cannot control final crossreference.",
                 }
+            if (n, cid) in {(237, "p2"), (242, "p1")}:
+                revised = next(v for v in versions if v["id"] == f"CIC:{n}:{cid}:competentias_2022")
+                older_marker, older_reading = {
+                    (237, "p2"): ("approbatio", "Older Latin requires prior Apostolic See approval of erection and statutes."),
+                    (242, "p1"): ("approbanda", "Older Latin requires Holy See approval of the national formation program and its adaptation."),
+                }[(n, cid)]
+                revised_english = next(w for w in revised["witnesses"] if w["language"] == "en")
+                legacy_latin = row["latin_text"] or ""
+                archived_english = row["english_text"] or ""
+                if (older_marker in legacy_latin and archived_english == revised_english["text"] and
+                        source_spans.get("english") and digest(archived_english) == revised_english["text_sha256"]):
+                    row.update({
+                        "english_text": None,
+                        "translation_witness": None,
+                        "english_language_status": "translation_unavailable",
+                        "alignment_status": "archived_english_matches_later_registered_replacement",
+                        "translation_semantic_discrepancy": {
+                            "status": "archive_english_is_later_registered_wording",
+                            "source_based_reading": older_reading,
+                            "english_reading": "Exact archived English confirmation is the registered 2022 replacement clause.",
+                            "qualification": "The frozen archived English witness is retained as a later witness, not attributed to the older Latin. No aligned historical Vatican English verified.",
+                            "later_version_id": revised["id"],
+                            "later_english_text": archived_english,
+                            "later_english_witness": source_spans["english"],
+                        },
+                    })
             if (n, cid) == (463, "p1"):
                 row["source_context_note"] = (
                     "The p1 lead-in requires the listed people to be summoned as synod members and binds them "
@@ -1812,6 +1878,7 @@ def build() -> dict:
 
     replacement = next(v for v in versions if v["id"] == "CIC:230:p1:spiritus_domini_2021")
     replacement_data = registered_replacement(replacement, edition)
+    instrument = edition["instruments"][replacement["instrument_id"]]
     english_witness = next(w for w in replacement["witnesses"] if w["language"] == "en")
     english_source = edition["sources"][english_witness["source_id"]]
     english_raw = (ROOT / english_source["cache_path"]).read_bytes()
@@ -1834,13 +1901,21 @@ def build() -> dict:
     if registered_english_text != english_witness["text"] or digest(registered_english_text) != english_witness["text_sha256"]:
         raise ValueError("Registered c.230 English witness mismatch")
     for clause in replacement_data["clauses"]:
-        decls = DECLARATIONS.get((230, "p1"), [])
+        decls = [
+            "StableLayMinistryKind", "StableMinistrySexClassification",
+            "StableMinistryFinancialBasis", "StableMinistryFinancialKind", "StableLayMinistryCase",
+            "StableLectorAcolyteBySpiritusDomini2021", "ActualStableMinistryConferralByCanon230p1",
+            "QualifiedStableMinistryConferralBySpiritusDomini2021",
+            "FinancialEntitlementExcludedBySpiritusDomini2021",
+            "spiritus_domini_2021_qualification_requires_conference_decree_age_and_qualities",
+        ]
         module = "FaithfulRights"
         kinds = declaration_kinds[module]
         rows.append({
             "stable_id": f"CIC:230:p1@{replacement['id']}", "canon": 230,
             "clause": "p1", "version_track": "registered_amendment_witness",
             "latin_text": clause["latin_text"], "english_text": registered_english_text,
+            "english_language_status": "versioned_translation_available",
             "source_witness": clause["source_witness"],
             "translation_witness": {
                 "source_id": english_witness["source_id"], "source_url": english_source["url"],
@@ -1852,7 +1927,10 @@ def build() -> dict:
             "source_transcription_status": "registered_slice_and_clause_hash_verified",
             "source_version": {
                 "id": replacement["id"], "instrument_id": replacement["instrument_id"],
-                "effective_date": replacement.get("effective_date"),
+                "effective_date": instrument.get("effective_date"),
+                "promulgation_date": instrument.get("promulgation_date"),
+                "date_basis": instrument.get("date_basis"),
+                "date_evidence": instrument.get("date_evidence", []),
                 "earlier_history_complete": replacement.get("earlier_history_complete", False),
                 "supersedes": replacement.get("supersedes", []),
                 "law_in_force_certified": False,

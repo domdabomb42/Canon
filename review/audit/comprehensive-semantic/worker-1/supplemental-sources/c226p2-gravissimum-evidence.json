@@ -1,0 +1,30 @@
+{
+  "provision_id": "CIC:226:p2@archive-be259afe3e25",
+  "instrument": "Second Vatican Council Gravissimum educationis (28 October 1965), no.3",
+  "witnesses": {
+    "lt": {
+      "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_gravissimum-educationis_lt.html",
+      "cache_path": "data/raw/supplemental/gravissimum-educationis-1965-lt.html",
+      "sha256": "55ae87de007adfde735fa9cd920d6f25a221ad8246a913e1210f2b809a3423d1",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_sha256": "2741995fae4d851f44f8cd3c32e4b70064eb447ad6b6c5180b7028f7b2237447",
+      "start": 5448,
+      "end": 6306,
+      "slice_sha256": "da50f102fe493600bc1b47dd83d10754de1e664a62b01cd204395eb20f6cac91",
+      "retrieved_local_date": "2026-12-21"
+    },
+    "en": {
+      "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_gravissimum-educationis_en.html",
+      "cache_path": "data/raw/supplemental/gravissimum-educationis-1965-en.html",
+      "sha256": "ada7f0b7bb6c9cb82d312035d5c522423bef331d0a0c5f8fa01eade25a2ea126",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_sha256": "01185098f7b032b7491b431c870dc24536e6dfddcbd99c02bc5f53e4e2ae7bdf",
+      "start": 6099,
+      "end": 7167,
+      "slice_sha256": "4edef43ff9623565a6ac4072300bbc41a09ad9bb6beec2d42e0447234808e050",
+      "retrieved_local_date": "2026-12-21"
+    }
+  },
+  "reading": "The conciliar source states general parental education duty and primary role, then especially Christian family education. It supports distinct general parent and Christian-specific care, without establishing direct statutory scope or legal enforcement.",
+  "other_scope_evidence": "Same contextual c226 classification in Ecclesiae de mysterio 1997 footnote47 recorded in c226p1-subject-scope-evidence.json. Separately c1136 and c793 p1 state general parental education duties and rights; c110 recognizes children of civil-law-compliant adopter(s)."
+}

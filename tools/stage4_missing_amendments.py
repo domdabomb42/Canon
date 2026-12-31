@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 from stage5_applicability_review import registered_version_rows
-from stage4_book4_coverage import registered_clauses
+from stage4_book4_coverage import registered_clauses, registered_translation
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -163,10 +163,17 @@ VERSIONED_MODELS = {
             "ordinary_declared_transfer_takes_effect_at_declaration",
             "unrecorded_effective_transfer_violates_register_duty"]),
     "CIC:237:p2@CIC:237:p2:competentias_2022": (
-        "SeminaryFormation", ["InterdiocesanErectionByCanon237p2Revised2022",
+        "SeminaryFormation", ["SeminaryApostolicInterventionKind", "SeminaryApostolicInterventionObject",
+            "InterdiocesanSeminaryApplicant", "ApostolicSeminaryInterventionReceipt", "InterdiocesanSeminaryErectionCase",
+            "InterdiocesanSeminaryApplicantByCanon237p2", "PriorApostolicSeminaryInterventionByCanon237p2",
+            "HasPriorApostolicSeminaryInterventionByCanon237p2", "InterdiocesanErectionByCanon237p2Revised2022",
+            "ErectionProhibitedByRevisedCanon237p2",
+            "ActualInterdiocesanSeminaryErectionByCanon237p2", "ActualErectionMeetsRevisedCanon237p2Gate",
             "revised_interdiocesan_seminary_needs_confirmation_and_statutes"]),
     "CIC:242:p1@CIC:242:p1:competentias_2022": (
-        "SeminaryFormation", ["FormationProgramByCanon242p1Revised2022",
+        "SeminaryFormation", ["FormationProgramAction", "NationalFormationProgramCase",
+            "NationalFormationProgramDutyByCanon242p1", "ActualNationalFormationProgramActionByCanon242p1",
+            "ActualHolySeeProgramInterventionByCanon242p1", "FormationProgramByCanon242p1Revised2022",
             "revised_new_formation_program_circumstances_need_confirmation"]),
     "CIC:265:main@CIC:265:whole:competentias_2022": (
         "ClericalIncardination", ["PermittedAttachmentByCanon265Revised2022",
@@ -239,9 +246,30 @@ def append_missing(rows: list[dict], first_canon: int, last_canon: int) -> int:
             else:
                 module, names, version_theorems = None, [], []
             mapped = list(reuse.get("proved_theorem_declarations", [])) if reuse else version_theorems
+            translation = version.get("translation_witness")
+            verified_registered_english = False
+            if source_verified and stable_id in {
+                "CIC:237:p2@CIC:237:p2:competentias_2022",
+                "CIC:242:p1@CIC:242:p1:competentias_2022",
+            }:
+                registered = versions_by_id[version["source_version"]["id"]]
+                english = registered_translation(registered, registry, source_verified)
+                if not english or english["text"] != version.get("english_text"):
+                    raise ValueError(f"Version-specific registered English text mismatch: {stable_id}")
+                witness = next(w for w in registered["witnesses"] if w["source_id"] == english["source_id"] and w["language"] == "en")
+                translation = {
+                    "source_id": english["source_id"], "source_url": english["source_url"],
+                    "source_sha256": english["source_sha256"], "coordinate": "normalized_registered_block_text",
+                    "slices": [{"paragraph_index": s["paragraph_index"], "start": s["start"],
+                                "end": s["end"], "slice_sha256": s["sha256"]} for s in witness["slices"]],
+                    "witness_text_sha256": english["text_sha256"], "clause_text_sha256": english["text_sha256"],
+                }
+                verified_registered_english = True
             rows.append({**version,
                 "source_witness": source_verified["source_witness"] if source_verified else version["source_witness"],
-                "alignment_status": "registered_translation_unreviewed" if version.get("english_text") else "registered_latin_only",
+                "translation_witness": translation,
+                "alignment_status": ("registered_bilingual_witness_span_verified" if verified_registered_english else
+                    "registered_translation_unreviewed" if version.get("english_text") else "registered_latin_only"),
                 "source_transcription_status": ("registered_whole_witness_slices_and_hash_verified"
                     if source_verified and version["clause"] == "main" else
                     "registered_slice_and_clause_hash_verified") if source_verified else

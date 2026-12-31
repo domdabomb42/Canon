@@ -1,0 +1,19 @@
+{
+  "stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+  "official_aas_issue": "AAS 114 (2022) no. 3, 4 March 2022, pp. 290?295",
+  "source_url": "https://www.vatican.va/archive/aas/documents/2022/acta-marzo2022.pdf",
+  "raw_cache_path": "data/raw/supplemental/competentias-2022-official-aas114-03.pdf",
+  "pdf_bytes_sha256": "030466eeff14b30dc204f15c621c5cfbda9cc3bbaa168199bc4027d2ab34cc92",
+  "printed_page": 291,
+  "zero_based_page": 4,
+  "extraction": "PyMuPDF page.get_text() default order, Unicode codepoint offsets; end exclusive.",
+  "raw_page_sha256": "ff22ab36c3a6f6709dfdf78f7c0b917e8edcc9193570f3fde204f4fd18695841",
+  "raw_start": 253,
+  "raw_end": 691,
+  "raw_span_sha256": "7a5962aa15a32464ae4b08cacb6a3bcfe29d1656cc98fbc6a57d76eda1a1dff1",
+  "raw_span_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, \nab Episcoporum conferentia, attentis quidem normis a suprema Eccle­\nsiae auctoritate latis, statuenda et a Sancta Sede confirmanda, novis \nquoque adiunctis, confirmante item Sancta Sede, accommodanda, qua \ninstitutionis in seminario tradendae definiantur summa principia atque \nnormae generales necessitatibus pastoralibus uniuscuiusque regionis vel \nprovinciae, aptatae.",
+  "compare_normalization": "Remove soft hyphen + linebreak; collapse whitespace. Preserve punctuation.",
+  "normalized_span_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede confirmanda, novis quoque adiunctis, confirmante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae.",
+  "prior_instrument_publication_evidence": "c237p2-competentias-2022-aas-publication.json",
+  "evidence_limits": "Later official AAS issue corroborates Article 2 only. Instrument's named publisher and stated date evidence are separate. No current legal applicability or amendment survey."
+}

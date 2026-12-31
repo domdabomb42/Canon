@@ -1,0 +1,240 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "count": 13,
+  "issues": [
+    {
+      "stable_id": "CIC:222:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c222p1-official-1983-erratum-unregistered-history",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Archive corrected wording matches authoritative 1983 erratum but central historical source map must include original and official appendix witness.",
+      "supporting_evidence": [
+        "AAS-1983-ERRATUM-222-P1: original locked AAS OCR PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3, p65 normalized [1723,1937), clause SHA 7eb8431b4c7295a41a3c99082d6f2f35e75b29aa16c1594b172b8d0a203905ff uses opera apostolica; official erratum 22 September 1983 p351 raw [679,696) SHA 9390c2665c09fcd6e346ef556afe5e5ccbf37717b25b7c097668291e875061a4 corrects to opera apostolatus. Visual original and appendix row checked; archive and English already align with corrected reading. Exact registry proposal and original/erratum hashes in batch-009-source-proposals.json. Current law remains uncertified.",
+        "review\\audit\\comprehensive-semantic\\worker-1\\batch-009-source-proposals.json SHA256 790c4f13f9d2514d465056070918b7735908e271e3e7a7a8241526bc35a26044"
+      ],
+      "attempted_resolutions": [
+        "Independently exact-hash checked original AAS p65 and raw appendix p351, visually confirmed both and same row association; compared archive Latin and English with corrected reading.",
+        "Provided source proposal AAS-1983-ERRATUM-222-P1 to central registry owner for independent collation and regeneration."
+      ],
+      "competing_interpretations": [],
+      "reason_resolution_unjustified": "Registration and downstream source mapping are centrally owned and not yet verified; cannot close the source/history gap on private proof results.",
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:229:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c229p2-archive-scientiarium-spelling",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Archive spelling scientiarium vs authoritative scientiarum source proposal remains pending central registry/coverage verification, separate from corrected semantic model.",
+      "supporting_evidence": [
+        "Vatican archive Latin p2 contains scientiarium (extra i); visually collated locked AAS OCR PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 p67 normalized [530,781), page SHA 66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a, clause SHA 18f01e7f4c5a6c5883c6b25ff89b0dc47c7dd29e39610d7f2621a2f278afc269 reads scientiarum; English institutes of religious sciences corroborates. Raw archive preserved and proposed WEB-229-P2 in batch-009-source-proposals.json, SHA 02a394637c9010eef9acd3cbaf43779fdfcfe53bd7b9381f76784395476703da. No physical-print or current law certification.",
+        "Private source regression exact spans and rejection of shift in tests/test_comprehensive_semantic_worker1_batch009_sources.py",
+        "review\\audit\\comprehensive-semantic\\worker-1\\batch-009-source-proposals.json SHA256 02a394637c9010eef9acd3cbaf43779fdfcfe53bd7b9381f76784395476703da"
+      ],
+      "attempted_resolutions": [
+        "Verified exact archive/AAS source discrepancy with visual rendering and English corroboration, preserved archived wording and supplied WEB-229-P2 candidate.",
+        "Repaired right vs actual teaching/degree routes in Stage4 and scoped regression checks."
+      ],
+      "competing_interpretations": [],
+      "reason_resolution_unjustified": "Coordinator owns central source registry, coverage propagation and Stage5 verification. Exact correction candidate independently prepared; central source linkage not yet verified.",
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:230:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c230p1-missing-original-1983-version-inventory-proposal",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Both frozen c230p1 IDs represent 2021 wording; original male-specific 1983 AAS source missing as separate historical version. This source inventory issue is recorded without creating a new assigned or reviewed identity.",
+      "supporting_evidence": [
+        "Distinct missing historical 1983 witness proposal (no new primary identity/credit): locked AAS OCR PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 p67 normalized raw [974,1272), page SHA da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896, full clause SHA 8e2b5ad77e0762bee059b4053ae44415677735f665c1916d0dbde9750e838dfc, visually confirmed Viri laici historical text. Raw and sorted coordinate variants and independent WIPO Lex earlier English candidate exact history in supplemental-sources/c230p1-missing-original-version-proposal.json SHA 15ceb4d45e7717db4ac36af0d4c633b0a78655f4915c7b53795bdb5646912c00. Proposed CIC:230:p1@1983-aas-85cd71a9fcf1 is not assigned or claimed. Do not apply historical male qualifier to updated archive."
+      ],
+      "attempted_resolutions": [
+        "Independent source collation against both private and central pinned PDF caches using exact raw/normalized/sorted extraction chains, visual confirmation and hash provenance.",
+        "Historical secondary WIPO Lex English earlier wording candidate locked and marked noncontrolling; proposed stable ID and sent to coordinator for inventory reconciliation."
+      ],
+      "competing_interpretations": [],
+      "reason_resolution_unjustified": "Coordinator owns inventory reconciliation, independent review and six-way assignment change; no new assignment or primary credit allowed before that approval and version evidence verification.",
+      "coordinator_review": "pending",
+      "primary_credit_for_new_identity": 0
+    },
+    {
+      "stable_id": "CIC:230:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c230p2-nontextual-authentic-interpretation-registration",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Exact authoritative nontextual effect missing from central registry and verified coverage; later 2001 letter identified but not independently locked.",
+      "supporting_evidence": [
+        "Exact archive Latin [9659,9837) and English [9662,9879) aligned; AAS75-II PDF 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 normalized raw p67 [1278,1456), page da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896, slice 8a0531858cb424098439d015b178fd7895c4248d0fe8ae15f1feeb95846690a7. Same temporary lector deputation in liturgical actions; lay commentator, cantor and other functions according to law. No stable conferral requirement. Permission not actual performance.",
+        "Authentic interpretation AAS86 (1994) pp541–542, PDF SHA c79d5da590d1124444a90b1acb56778fd8ad054e45013852666eb99722c34b1b, p540 raw dubium [342,503), response [503,566), approval and order of promulgation [568,738); 15 March 1994 circular p541 [54,1532), exact separate four-condition slices. Rendered pages visually read. Approval 11 July 1992 but AAS publication 1994; no independent specific effective-date certification. Includes altar service for both men and women subject to instructions. Continued boys groups, diocesan bishop discretion after conference consultation, temporary deputation, no right to exercise, explanatory duty when female permission for particular reasons. RS n47 AAS96 p566 raw [641,772) SHA 3eb306269d6511e27a570dde488b9709d151576fbff4f3dbac08b5623206b00c corroborates bishop discretion and established norms; 2001 letter cited there not independently collated. Exact original and alternate witness coordinates/hashes in supplemental-sources/c230p2-authentic-interpretation-evidence.json SHA 74c9451bfd01ee4a89bfdafe4b6a1d5dd1bebd31f3390c24e2661f7042438862. No text replacement or applicability certification."
+      ],
+      "attempted_resolutions": [
+        "Locked exact AAS original/interpretation/circular and 2004 n47 corroboration; rendered official pages",
+        "Submitted independent witness metadata to coordinator"
+      ],
+      "reason_resolution_unjustified": "Coordinator owns central registry and verified downstream source propagation. The 2001 letter cited by n47 remains to be collated; no current-law certification.",
+      "competing_interpretations": [],
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:231:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c231p2-civil-law-relative-clause-translation-scope",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Vatican English front-loads civil-law condition versus Latin relative clause; exact alternate CLSGBI corroborating witness and scope flag verified locally but central propagation pending.",
+      "supporting_evidence": [
+        "Pinned archive Latin [10399,10741) and English [10499,10887), same Latin as locked AAS75-II PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 normalized raw p67 [2019,2361), page SHA da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896, clause SHA e320f9847106486ef31f0c651380ae4953619177dba510f5f0c92935f5b2d829. Firmo praescripto can. 230 paragraph 1, ius habent ... remunerationem suae condicioni aptatam, qua decenter, servatis quoque iuris civilis praescriptis ... providere valeant. Right to worthy remuneration suitable to condition and enabling decent provision for personal and family needs with civil law duly observed. Separate right to duly safeguarded social provision, social security, health assistance. Subject is laypersons engaged in special Church service as paragraph 1. Stable ministry conferral alone excluded by c230p1, does not erase independent special service grounds.",
+        "No conflict-of-laws resolution or asserted enforceable payment contrary to civil law; all actual applicable requirements and condition/needs facts supplied. Preserve both English witnesses; flag scope discrepancy. Alternate PDF SHA 3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4, normalized sorted page SHA b588ac19b624a028c6ceda7fec9640a70a8c9ff225d37cc79e30d8201b510754 [1745,2125) SHA ff0a0767c89f907fe6a7f8fa910de5b2e2e0ba0bed726262374e03a5be115b3f. Evidence supplemental-sources/c231p2-civil-law-translation-scope.json SHA 9aa32f859c116fe142af7fa990d26c008a9bc6a5e4fdcc5fe9435d7077c362fc."
+      ],
+      "attempted_resolutions": [
+        "Verified exact controlling Latin/AAS, pinned Vatican English and alternate professional CLSGBI page/slice hash and source scope.",
+        "Verified 11/11 Batch009 source tests including comparative syntax exact hash checks.",
+        "Added structured translation_semantic_discrepancy; preserved original witnesses and regulatory condition for actual provision."
+      ],
+      "reason_resolution_unjustified": "Coordinator central registry and downstream mapping propagation required; no concrete civil-law entitlement/current applicability certification.",
+      "competing_interpretations": [],
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c234p1-archive-accent-punctuation-WEB-234-P1",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Vatican archive spelling accent and comma differ from visually confirmed AAS source; precise registry proposal awaiting central integration.",
+      "supporting_evidence": [
+        "Archive Latin [11749,12100), English [11974,12326); visual rendered AAS75-II locked PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 normalized raw p68 [952,1304), page SHA 31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79, clause SHA be45b390eadc01b53438b94269eb6f9f6826eacc0bf59e24ce91c32c59282316. Archive erroneously accented humanistica and omitted comma after immo. Proposed WEB-234-P1 in batch-009-source-proposals.json SHA 28b146219393ef032b87c131197f3ceb53bf0fc3937f4419a18c7d558371b666 keeps raw identity and both exact AAS corrections. Source: existing minor seminaries or similar institutions are to be preserved and fostered, provision of special religious formation together with humanistic and scientific instruction for fostering vocations. Where diocesan bishop judged expedient, provide for erection of minor seminary or similar institution. No requirement of already existing institution for that separate duty."
+      ],
+      "attempted_resolutions": [
+        "Verified exact rendered AAS p68, normalized raw clause span and hash, exact archive difference and separate translation.",
+        "12/12 Batch009 source tests pass including exact WEB-234-P1 source and tamper regression."
+      ],
+      "reason_resolution_unjustified": "Coordinator owns registry update and downstream propagation; preserves original archive text and identity.",
+      "competing_interpretations": [],
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "issue_id": "worker1-c234p1-formation-and-erection-duty-translation-scope",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "English descriptive formation and personal erection wording differ semantically from Latin provide-for duty, exact alternate CLSGBI corroboration on erection scope awaiting central propagation.",
+      "supporting_evidence": [
+        "Archive Latin [11749,12100), English [11974,12326); visual rendered AAS75-II locked PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 normalized raw p68 [952,1304), page SHA 31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79, clause SHA be45b390eadc01b53438b94269eb6f9f6826eacc0bf59e24ce91c32c59282316. Archive erroneously accented humanistica and omitted comma after immo. Proposed WEB-234-P1 in batch-009-source-proposals.json SHA 28b146219393ef032b87c131197f3ceb53bf0fc3937f4419a18c7d558371b666 keeps raw identity and both exact AAS corrections. Source: existing minor seminaries or similar institutions are to be preserved and fostered, provision of special religious formation together with humanistic and scientific instruction for fostering vocations. Where diocesan bishop judged expedient, provide for erection of minor seminary or similar institution. No requirement of already existing institution for that separate duty.",
+        "Both English witnesses preserved, no invented translation. CLSGBI locked PDF SHA 3d6d9602493f43b6df06a385c1d6e0ce66fd932ef225ff5620e70677a764f8a4 normalized sorted p43 [1066,1426), page SHA dbf3cd4add46dd40dda96491d2256fa708533ece3e9e27944b5868dc328a0516, clause SHA a1fc6894405e1afd7c3d5b57fbafed3e0e94b9feb34b98558720ceef52095c5a. Metadata supplemental-sources/c234p1-translation-scope.json SHA 53983628d58737dfbfb3296a89a39bbc75739ec4744ff1eecb1730b8584e8460."
+      ],
+      "attempted_resolutions": [
+        "Verified locked Vatican and alternate CLSGBI English with exact alternate page and slice hashes.",
+        "Structured translation_semantic_discrepancy included; modeled duty separately from actual performance."
+      ],
+      "reason_resolution_unjustified": "Central coverage/Stage5 propagation required, both source witnesses preserved. No current applicability claim.",
+      "competing_interpretations": [],
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:234:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c234p2-missing-aliud-WEB-234-P2",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Pinned archive Latin omitted aliud in case-specific exception. Exact AAS alternate witness requires central source correction and regeneration.",
+      "supporting_evidence": [
+        "Archive Latin [12106,12329) omits aliud in exception. Pinned English [12331,12572) has indicate otherwise. Rendered AAS75-II PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 normalized raw p68 [1310,1539), page SHA 31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79, clause SHA 48ba368eb87ec7e5a0dbf1b498a02a4b050ce3e812c90844109a8b97a7ce023e, raw p68 [1432,1666) clause SHA fa82b0fe41aa87013de449fff396d492c43c62b23d12b5b0770824923460dc7f. Exact `adiuncta aliud suadeant`, proposal WEB-234-P2 with raw archive identity, batch-009-source-proposals.json SHA 1e56b8d32c1ef223cc6eadf5528ebe5b30f312fc76939dbbb44681301ca98918. Source requires youth intending priesthood to be given same humanistic AND scientific preparation by which youth in their own region prepare for higher study, unless circumstances in particular cases indicate otherwise. Latin iuvenes in priesthood context; Vatican English young men. This is no qualification for ordination, no independently prescribed age threshold or ascertainment of c1024 eligibility. Case-specific aspiration classification supplied."
+      ],
+      "attempted_resolutions": [
+        "Verified raw and normalized exact AAS OCR source slice, visually read printed p38 and aligned English indicates otherwise.",
+        "Proposed WEB-234-P2 and source tests 13/13 passed, including exact archived vs controlling source and tamper negative."
+      ],
+      "reason_resolution_unjustified": "Coordinator owns registry and downstream coverage propagation. Raw Latin archive and frozen identity to be preserved.",
+      "competing_interpretations": [],
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:236:maini2@archive-be259afe3e25",
+      "issue_id": "worker1-c236n2-official-orthographic-erratum-mapping",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Official appendix 1983 c236 n2 coelibes to caelibes exact historical source linkage pending central integration; archive already reflects corrected orthography.",
+      "supporting_evidence": [
+        "Archive Latin [13126,13258) and English [13458,13588); official 22 Sep 1983 1983 AAS75-II erratum c236 n2 corrected coelibes to caelibes orthography, archive already exact corrected. Original PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 normalized raw p69 [340,472), page SHA bc1e81b5e6b14d9357c55d52a5c8e8ca14f3ce874bc4430d960e05e9440e360b, slice SHA b1aab2a9f0abc24bbaacf298fc43bed889317b8465dca90a06da7677de599fed. Appendix p351 raw [698,706) caelibes, page SHA 731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c, slice SHA 1f9e7369c8480ecc127dd100872aadc7d7737bb44bc78844c902997d95a1f229. Confirmed visual association and sorted appendix line exact. Proposed AAS-1983-ERRATUM-236-MAINI2 in batch-009-source-proposals.json SHA 0a0a40a9c8b6b369114c0dbc8e4b8983168188f2edf575cbaa0eb259753f39da. More mature men whether celibate or married undergo three-year program defined by same conference. English aligns. No invented age threshold or canonical fitness finding.",
+        "Separate 1998 Ratio AAS90 PDF SHA c38af29b5277c399d9e824d4e72647e78f670ef6422a56513d48401f36859415 n49 post-propaedeutic three-year minimum, n51 printed p865 initial restatement and separate difficult-circumstance provision for longer arrangements. Exact n51 supplemental AAS p864 [1605,1782) slice SHA a01fc688ba2b1a2e94ecc4cdfec61f775898f9ca0a362386ada3e944856b533b, actual visual page plus official locked Latin and English corroboration, metadata c236n2-ratio-1998-longer-context.json SHA 9a230d9e38026636b73b2cf85d9a87c3d70d6f1ea94e8f2ae030a350539a3e19. Preserve distinction from the Code rule, no unconditional longer plan or current applicability certification."
+      ],
+      "attempted_resolutions": [
+        "Verified original and corrected archive exact witnesses plus visual AAS appendix link, raw and normalized hashes.",
+        "Added AAS-1983-ERRATUM-236-MAINI2 proposal and verified exact 15/15 source tests including erratum identity."
+      ],
+      "reason_resolution_unjustified": "Independent coordinator source registration and coverage regeneration required. No material lexical legal consequence asserted.",
+      "competing_interpretations": [],
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:237:p2@CIC:237:p2:competentias_2022",
+      "issue_id": "worker1-c237p2-2022-exact-english-and-publication-propagation",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Exact official bilingual clause and February publication/effect plus later AAS publication verified locally. Central rebuild and independent instrument promulgation metadata propagation remain pending.",
+      "supporting_evidence": [
+        "Competentias quasdam decernere art1, separately registered revised 2022 clause. Exact Latin bytes SHA 84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7 paragraph11 [5,285) slice SHA 4989b9b58c06448a43e4f2a4f070a81df2494b36a9cbeef42b6f9ec10f6c9965; official registered English SHA 37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f paragraph10 [4,267) SHA 46bb98a024a3022cbfd5674628a04ecc931fa3b31697471dab8db7bdb0a1233b. Art1 expressly replaces approval with confirmation; Apostolic See actual prior confirmation for both same erection and same statutes obtained by the bishops conference for entire territory, otherwise interested bishops. English aligns. Strict priority actual obtaining, not issue date alone, no guarantee of actual erection or legal validity.",
+        "Instrument signed 11 Feb 2022, both exact date paragraphs state effect 15 Feb 2022 and publication in L Osservatore Romano. Named publisher dated QUO-037 raw SHA 8ae8e83b0fc8dfcfac527e8b96797faa28a640e4307c77111a3ffa372227cf53 and same-day Holy See Press Bulletin raw SHA d141c080b36b95cd51036491411171a16beb961e1fe85d709e44b57b143878a7 exact Art1 Latin and dated independent timeline. Metadata supplemental-sources/c237p2-competentias-2022-source-and-publication-evidence.json SHA 984044d4a10512e2193feb2eeb1da19a65f6acaf836cd2f0fa4228877e5abb4f. Central promulgation_date null pending integration of dated named publisher evidence. Official later AAS 114 n3 PDF SHA 030466eeff14b30dc204f15c621c5cfbda9cc3bbaa168199bc4027d2ab34cc92 issue dated 4 March 2022. Exact Art1 Latin p290 and effect/signature p295 corroborate earlier dates. Companion supplemental-sources/c237p2-competentias-2022-aas-publication.json SHA 6276a67ee4be94b2343ec3625b435f7334dfd1430139bda6af70eb87fc4b4974. No physical print audit, subsequent amendment survey or case-specific law-in-force certification. Revised text does not establish legal applicability beyond elected source context."
+      ],
+      "attempted_resolutions": [
+        "Verified locked exact English wrapper slices and partial batch source tests 17/17.",
+        "Scoped Book II shared amendment-generator update to c237p2 2022 and verified 1127-row in-memory generator, exact bilingual witness returned.",
+        "Hash-locked exact dated named publisher, same-day press, and later official AAS span."
+      ],
+      "reason_resolution_unjustified": "Coordinator owns central evidence registration and independent date source review. The signed, promulgated, effect and later AAS dates are distinct records; no current case applicability asserted.",
+      "competing_interpretations": [],
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:241:p2@archive-be259afe3e25",
+      "issue_id": "worker1-c241p2-official-punctuation-erratum-link",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Exact official punctuation erratum already applied in archive still requires central source linkage.",
+      "supporting_evidence": [
+        "Pinned archive Latin [15282,15451) English [15778,15961). AAS75-II PDF SHA 85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3 normal p70 [208,378) original (SHA 05a2efa4bad3a7403c3622b8d5f9407a2310f0d71ec2936459c75f9aec2097d4), official 22 Sep 1983 erratum raw p351 [708,721) quae secundum (SHA dbc262d30c67ae689f54e6a1ca8f03df6c1b229bf0074e34d02d47dd1cb98731), already adopted in Vatican archive. Exact visual and indexed coordinates AAS-1983-ERRATUM-241-P2 proposal SHA b31d80112142c18482a0c75c510a34a5d329568a921b12b5ee4c5b3307e43867. Punctuation only, no semantic effect. Before acceptance candidates must present documents of baptism and confirmation and additional things required by the priestly formation Ratio. English aligns. Proof of document submission does not certify sacramental validity."
+      ],
+      "attempted_resolutions": [
+        "Independently rendered AAS p40 and appendix table, exact raw/normal hashes, added proposal AAS-1983-ERRATUM-241-P2."
+      ],
+      "reason_resolution_unjustified": "Central independent registration and derived source link regeneration required.",
+      "competing_interpretations": [],
+      "coordinator_review": "pending"
+    },
+    {
+      "stable_id": "CIC:242:p1@CIC:242:p1:competentias_2022",
+      "coordinator_review": "pending",
+      "competing_interpretations": [],
+      "reason_resolution_unjustified": "Coordinator collate exact 2022 bilingual section and dated publisher metadata, regenerate Stage4/5; keep archive and revised version/applicability distinct.",
+      "issue_id": "worker1-c242p1-2022-exact-english-and-publication-propagation",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Category2 exact official registered English verified and propagated in private generator; central version/source coverage regeneration and inherited document publication metadata review pending. Category3 local semantics fixed and verified.",
+      "supporting_evidence": [
+        "Competentias quasdam decernere Art. 2 replaces c242 §1. Registered Latin HTML SHA 84968b4cfecc7a5b193963e3ff94f08fffd1c2fe5d599724f37a7254c5f662d7, p14 [5,438) SHA 5d24341b6c20a5dba8319bbb75800725c4f67394a35cd901078448542993f007; official English HTML SHA 37dd61657799df47a17368a0c986e55133c9171ff8fd6beaa089e4744635845f p13 [4,491) SHA 5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81. Official AAS 114 (2022) issue 3 printed p291, PDF SHA 030466eeff14b30dc204f15c621c5cfbda9cc3bbaa168199bc4027d2ab34cc92, raw page4 [253,691) SHA 7a5962aa15a32464ae4b08cacb6a3bcfe29d1656cc98fbc6a57d76eda1a1dff1, evidence file c242p1-competentias-2022-aas-art2.json SHA 17f89dab54c2e25e2225b0231a5c94b0df6481c625e234044642f1cdae3aa5b2.",
+        "Instrument signed 11 Feb 2022 and states effect 15 Feb and publication in L Osservatore Romano. Locked dated named issue QUO-037 and same-day Holy See Press Bulletin are recorded in c237p2-competentias-2022-source-and-publication-evidence.json; the later official AAS issue separately corroborates exact Art. 2 and the common instrument. No current-law or case applicability conclusion."
+      ],
+      "attempted_resolutions": [
+        "Verified separately registered Latin and English pages and exact Official AAS Article 2 slice.",
+        "Scoped exact English propagation and typed revised confirmation qualification, plus positive, negative and boundary regressions."
+      ]
+    },
+    {
+      "stable_id": "CIC:242:p1@archive-be259afe3e25",
+      "coordinator_review": "pending",
+      "competing_interpretations": [],
+      "reason_resolution_unjustified": "Coordinator verify rendered locked AAS and proposal before central registration and rebuild Stage4/5; retain secondary historical translation as corroboration only with exact version and status, and no aligned official archive English claim.",
+      "issue_id": "worker1-c242p1-archive-text-WEB-242-P1",
+      "category": "CATEGORY_2",
+      "status": "open",
+      "specific_reason": "Raw Latin archive has two lexical and two punctuation defects relative to rendered locked AAS OCR. Exact proposal requires central registration and regenerated Stage4/5 witness provenance.",
+      "supporting_evidence": [
+        "Pinned archived Latin [15674,16103) raw Vatican Latin page SHA be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0. Rendered locked AAS75-II printed p40, zero-based p70, normalized [601,1030) page SHA 9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc and clause SHA dd1d229b4a0b70078ede324f36e6276ea0638477cf0e9286393734a416aa19d8. Isolated two lexical errors (approb ante, provinciale) and the two omitted commas in WEB-242-P1, source proposals SHA 57746006d55331f6fa149277616abf6d83f5d0947f3da2b2c9d9c5bd5327a728. Archive English [16198,16685) is exact later 2022 confirmation SHA 5963640c34411e8bb4492686565782ea09a6e3c8bc9958930a8d9065c61d1c81. Exact historical WIPO English secondary witness [96759,97237) SHA f3849ec2b9d35f0a687bfca8bbef5d931edeb3694f0b6838954c1a42cf430653 corroborates approval; no aligned official English is attributed. CLSGBI later revision marker, exact metadata c242p1-archive-later-english-source-evidence.json SHA 35a4d9ca8509a52ffefea4e7409f850343b10b9175f0a01e2f8fadc030b04fe7. Latin controls this historical source-relative analysis."
+      ],
+      "attempted_resolutions": [
+        "Visually and digitally collated locked AAS OCR and exact archived bilingual sources; independently checked WIPO and version-marked CLSGBI.",
+        "Added exact source registry proposal and Book II historical-versus-later translation propagation; retained archive stable identity.",
+        "Reused shared national-program typing with distinct archived approval, positive/negative/boundary regressions and no current applicability conclusion."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "worker": 1,
+  "batch": 9,
+  "official_errata_witnesses": [
+    {
+      "id": "AAS-1983-ERRATUM-222-P1",
+      "canon": 222,
+      "provision": "p1",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 65,
+        "page_text_sha256": "672d0f3376d0f2cf9af9eec090254e54d7089da772576a8b3d062c29c32a538e",
+        "start": 1723,
+        "end": 1937,
+        "clause_text_sha256": "7eb8431b4c7295a41a3c99082d6f2f35e75b29aa16c1594b172b8d0a203905ff",
+        "text": "Christifideles obligatione tenentur necessitatibus subveniendi Ecclesiae, ut eidem praesto sint quae ad cultum divinum, ad opera apostolica et caritatis atque ad honestam ministrorum sustentationem necessaria sunt."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 679,
+        "end": 696,
+        "clause_text_sha256": "9390c2665c09fcd6e346ef556afe5e5ccbf37717b25b7c097668291e875061a4",
+        "text": "opera apostolatus"
+      },
+      "original_reading": "opera apostolica",
+      "corrected_reading": "opera apostolatus",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Visual original and appendix row c222 confirmed. Vatican HTML already corrected. Raw appendix column association confirmed visually; sorted normalized appendix row [605,631) explicitly associates c222 with opera apostolatus. Physical print, effect date applicability and interpretation pending."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-236-MAINI2",
+      "canon": 236,
+      "provision": "maini2",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 69,
+        "page_text_sha256": "bc1e81b5e6b14d9357c55d52a5c8e8ca14f3ce874bc4430d960e05e9440e360b",
+        "start": 340,
+        "end": 472,
+        "clause_text_sha256": "b1aab2a9f0abc24bbaacf298fc43bed889317b8465dca90a06da7677de599fed",
+        "text": "maturioris aetatis viri, sive coelibes sive coniugati, ratione ad tres annos protracta et ab eadem Episcoporum conferentia definita."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 698,
+        "end": 706,
+        "clause_text_sha256": "1f9e7369c8480ecc127dd100872aadc7d7737bb44bc78844c902997d95a1f229",
+        "text": "caelibes"
+      },
+      "original_reading": "coelibes",
+      "corrected_reading": "caelibes",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_page_collated",
+      "current_law_certified": false,
+      "review_limit": "Visually confirmed c236 n2 and caelibes on the same official AAS OCR retypeset appendix row. Orthographic correction only; Vatican Latin archive is already aligned. No amended semantic scope, physical print or independent current applicability certification."
+    },
+    {
+      "id": "AAS-1983-ERRATUM-241-P2",
+      "canon": 241,
+      "provision": "p2",
+      "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "publication": "AAS LXXV, Pars II, Appendix, 22 Septembris 1983",
+      "original_text": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 70,
+        "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+        "start": 208,
+        "end": 378,
+        "clause_text_sha256": "05a2efa4bad3a7403c3622b8d5f9407a2310f0d71ec2936459c75f9aec2097d4",
+        "text": "Antequam recipiantur, documenta exhibere debent de susceptis baptismo et confirmatione aliaque quae, secundum praescripta institutionis sacerdotalis Rationis requiruntur."
+      },
+      "erratum": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "731bad36bb8d6123e0a48acf1c2487c34875f2eb3bee2d4a5861cda6925c065c",
+        "start": 708,
+        "end": 721,
+        "clause_text_sha256": "dbc262d30c67ae689f54e6a1ca8f03df6c1b229bf0074e34d02d47dd1cb98731",
+        "text": "quae secundum"
+      },
+      "original_reading": "quae, secundum",
+      "corrected_reading": "quae secundum",
+      "status": "official_erratum_exact_locked_ocr_worker_rendered_text_collated",
+      "current_law_certified": false,
+      "review_limit": "Rendered original p40 and appendix row independently checked; archival Latin incorporates punctuation correction. No material semantic effect or current applicability determination."
+    }
+  ],
+  "corrections": [
+    {
+      "id": "WEB-229-P2",
+      "canon": "229",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "scientiarium",
+      "editorial_reading": "scientiarum",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF zero-based p67, printed page 37",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Visual rendered locked AAS OCR confirms scientiarum; archive raw scientiarium preserved. English religious sciences corroborates. No physical-print certification or individual law-in-force interpretation.",
+      "controlling_witness_latin_text": "Iure quoque gaudent pleniorem illam in scientiis sacris acquirendi cognitionem, quae in ecclesiasticis universitatibus facultatibusve aut in institutis scientiarum religiosarum traduntur, ibidem lectiones frequentando et gradus academicos consequendo.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "da717fa5d81ade7266e42e84bef31bd29d98c8517506885e881f4bafa1863896",
+        "start": 534,
+        "end": 785,
+        "clause_text_sha256": "18f01e7f4c5a6c5883c6b25ff89b0dc47c7dd29e39610d7f2621a2f278afc269",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    {
+      "id": "WEB-234-P1",
+      "canon": "234",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "humanística et scientifica tradatur; immo ubi",
+      "editorial_reading": "humanistica et scientifica tradatur; immo, ubi",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF zero-based p68, printed p38",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR confirms unaccented humanistica and comma after immo; archival accent and missing comma preserved. No physical-print or individual law-in-force certification.",
+      "controlling_witness_latin_text": "Serventur, ubi exsistunt, atque foveantur seminaria minora aliave instituta id genus, in quibus nempe, vocationum fovendarum gratia, provideatur ut peculiaris formatio religiosa una cum institutione humanistica et scientifica tradatur; immo, ubi id expedire iudicaverit Episcopus dioecesanus, seminarii minoris similisve instituti erectioni prospiciat.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 68,
+        "page_text_sha256": "31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79",
+        "start": 952,
+        "end": 1304,
+        "clause_text_sha256": "be45b390eadc01b53438b94269eb6f9f6826eacc0bf59e24ce91c32c59282316",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    {
+      "id": "WEB-234-P2",
+      "canon": "234",
+      "provision": "p2",
+      "language": "latin",
+      "observed": "adiuncta suadeant",
+      "editorial_reading": "adiuncta aliud suadeant",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF zero-based p68, printed p38",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR confirms omitted aliud; the pinned Vatican English indicate otherwise corroborates. Raw HTML and stable identity retained; no physical print or applicability certification.",
+      "controlling_witness_latin_text": "Nisi certis in casibus adiuncta aliud suadeant, iuvenes quibus animus est ad sacerdotium ascendere, ea ornentur humanistica et scientifica formatione, qua iuvenes in sua quisque regione ad studia superiora peragenda praeparantur.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 68,
+        "page_text_sha256": "31f07fd17e71a8fb1deb000770bc91365db09c3b17e6418188b291ca2427bd79",
+        "start": 1310,
+        "end": 1539,
+        "clause_text_sha256": "48ba368eb87ec7e5a0dbf1b498a02a4b050ce3e812c90844109a8b97a7ce023e",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    {
+      "id": "WEB-242-P1",
+      "canon": "242",
+      "provision": "p1",
+      "language": "latin",
+      "observed": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda novis quoque adiunctis, approb ante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae.",
+      "editorial_reading": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda, novis quoque adiunctis, approbante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae.",
+      "web_source": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+      "controlling_witness": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+      "controlling_witness_location": "PDF zero-based p70, printed p40",
+      "controlling_witness_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+      "corroborating_witness": "https://www.wipo.int/wipolex/en/legislation/details/9033",
+      "status": "vatican_aas_ocr_pdf_worker_rendered_text_collated_raw_html_preserved",
+      "review_limit": "Rendered locked AAS OCR confirms two punctuation changes, approbante and provinciae. Keep exact archive Latin independently; the archive English matches the later official 2022 replacement and is not historical corroboration. No physical print or applicability certification.",
+      "controlling_witness_latin_text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda, novis quoque adiunctis, approbante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae.",
+      "controlling_witness_coordinates": {
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 70,
+        "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+        "start": 601,
+        "end": 1030,
+        "clause_text_sha256": "dd1d229b4a0b70078ede324f36e6276ea0638477cf0e9286393734a416aa19d8",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf"
+      }
+    }
+  ],
+  "worker_evidence": {
+    "AAS-1983-ERRATUM-222-P1": {
+      "stable_id": "CIC:222:p1@archive-be259afe3e25",
+      "archive_latin_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "locked": true,
+        "span": {
+          "start": 5663,
+          "end": 5878
+        },
+        "exact_span": "Christifideles obligatione tenentur necessitatibus subveniendi Ecclesiae, ut eidem praesto sint quae ad cultum divinum, ad opera apostolatus et caritatis atque ad honestam ministrorum sustentationem necessaria sunt.",
+        "text": "Christifideles obligatione tenentur necessitatibus subveniendi Ecclesiae, ut eidem praesto sint quae ad cultum divinum, ad opera apostolatus et caritatis atque ad honestam ministrorum sustentationem necessaria sunt."
+      },
+      "archive_english_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "cache": "data/raw/61e2579983c889b1.html",
+        "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+        "locked": true,
+        "span": {
+          "start": 5138,
+          "end": 5361
+        },
+        "exact_span": "The Christian faithful are obliged to assist with the needs of the Church so that the Church has what is necessary for divine worship, for the works of the apostolate and of charity, and for the decent support of ministers.",
+        "text": "The Christian faithful are obliged to assist with the needs of the Church so that the Church has what is necessary for divine worship, for the works of the apostolate and of charity, and for the decent support of ministers."
+      },
+      "sorted_appendix_row": {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "7b535ea847c1ac53a212c778379469201b1e26b19b8f95b2feb062a84ae48a8b",
+        "start": 605,
+        "end": 631,
+        "text": "222, § 1 opera apostolatus",
+        "clause_text_sha256": "e7d8c92a1778f0e082a5fc0ccb55e31876eac5497f6eb857d2d7091207231430"
+      },
+      "visual_collation": {
+        "aas65": "f4b6201cf34834b4858539993357e846a19ddad0752fa15ba99efc904ea03c2f",
+        "errata351": "8c136e486a49233fbb7fb0ad852a3b9fda31eaee5b7f7015e978d40dab45b280"
+      },
+      "coordinator_registration": "pending"
+    },
+    "WEB-229-P2": {
+      "stable_id": "CIC:229:p2@archive-be259afe3e25",
+      "archive_latin_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "locked": true,
+        "span": {
+          "start": 8918,
+          "end": 9170
+        },
+        "exact_span": "Iure quoque gaudent pleniorem illam in scientiis sacris acquirendi cognitionem, quae in ecclesiasticis universitatibus facultatibusve aut in institutis scientiarium religiosarum traduntur, ibidem lectiones frequentando et gradus academicos consequendo.",
+        "text": "Iure quoque gaudent pleniorem illam in scientiis sacris acquirendi cognitionem, quae in ecclesiasticis universitatibus facultatibusve aut in institutis scientiarium religiosarum traduntur, ibidem lectiones frequentando et gradus academicos consequendo."
+      },
+      "archive_english_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "cache": "data/raw/61e2579983c889b1.html",
+        "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+        "locked": true,
+        "span": {
+          "start": 8678,
+          "end": 8921
+        },
+        "exact_span": "They also possess the right to acquire that fuller knowledge of the sacred sciences which are taught in ecclesiastical universities and faculties or in institutes of religious sciences, by attending classes there and pursuing academic degrees.",
+        "text": "They also possess the right to acquire that fuller knowledge of the sacred sciences which are taught in ecclesiastical universities and faculties or in institutes of religious sciences, by attending classes there and pursuing academic degrees."
+      },
+      "visual_collation": {
+        "aas67": "77914079489dc36da7bc27a053a40785fdbaaa63d674baae550e1d551206719a"
+      },
+      "coordinator_registration": "pending",
+      "alternate_sorted_coordinate": {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 67,
+        "page_text_sha256": "66202a73d74e024bf59851c6162d05d51edb1c5a5eb71289761915d4beee7e3a",
+        "start": 530,
+        "end": 781,
+        "clause_text_sha256": "18f01e7f4c5a6c5883c6b25ff89b0dc47c7dd29e39610d7f2621a2f278afc269",
+        "source_url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3"
+      }
+    },
+    "WEB-234-P1": {
+      "stable_id": "CIC:234:p1@archive-be259afe3e25",
+      "archive_latin_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "locked": true,
+        "span": {
+          "start": 11749,
+          "end": 12100
+        },
+        "exact_span": "Serventur, ubi exsistunt, atque foveantur seminaria minora aliave instituta id genus, in quibus nempe, vocationum fovendarum gratia, provideatur ut peculiaris formatio religiosa una cum institutione humanística et scientifica tradatur; immo ubi id expedire iudicaverit Episcopus dioecesanus, seminarii minoris similisve instituti erectioni prospiciat.",
+        "text": "Serventur, ubi exsistunt, atque foveantur seminaria minora aliave instituta id genus, in quibus nempe, vocationum fovendarum gratia, provideatur ut peculiaris formatio religiosa una cum institutione humanística et scientifica tradatur; immo ubi id expedire iudicaverit Episcopus dioecesanus, seminarii minoris similisve instituti erectioni prospiciat."
+      },
+      "archive_english_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "cache": "data/raw/61e2579983c889b1.html",
+        "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+        "locked": true,
+        "span": {
+          "start": 11974,
+          "end": 12326
+        },
+        "exact_span": "Minor seminaries and other similar institutions are to be preserved, where they exist, and fostered; for the sake of fostering vocations, these institutions provide special religious formation together with instruction in the humanities and science. Where the diocesan bishop judges it expedient, he is to erect a minor seminary or similar institution.",
+        "text": "Minor seminaries and other similar institutions are to be preserved, where they exist, and fostered; for the sake of fostering vocations, these institutions provide special religious formation together with instruction in the humanities and science. Where the diocesan bishop judges it expedient, he is to erect a minor seminary or similar institution."
+      },
+      "visual_collation": {
+        "aas68": "2588398d9180107bb175ae5adf96348a3c5b5113a5e8e1df0ba7f9dc7d74efd5"
+      },
+      "coordinator_registration": "pending"
+    },
+    "WEB-234-P2": {
+      "stable_id": "CIC:234:p2@archive-be259afe3e25",
+      "archive_latin_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "locked": true,
+        "span": {
+          "start": 12106,
+          "end": 12329
+        },
+        "exact_span": "Nisi certis in casibus adiuncta suadeant, iuvenes quibus animus est ad sacerdotium ascendere, ea ornentur humanistica et scientifica formatione, qua iuvenes in sua quisque regione ad studia superiora peragenda praeparantur.",
+        "text": "Nisi certis in casibus adiuncta suadeant, iuvenes quibus animus est ad sacerdotium ascendere, ea ornentur humanistica et scientifica formatione, qua iuvenes in sua quisque regione ad studia superiora peragenda praeparantur."
+      },
+      "archive_english_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "cache": "data/raw/61e2579983c889b1.html",
+        "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+        "locked": true,
+        "span": {
+          "start": 12331,
+          "end": 12572
+        },
+        "exact_span": "Unless in certain cases circumstances indicate otherwise, young men disposed to the priesthood are to be provided with that formation in the humanities and science by which the youth in their own region are prepared to pursue higher studies.",
+        "text": "Unless in certain cases circumstances indicate otherwise, young men disposed to the priesthood are to be provided with that formation in the humanities and science by which the youth in their own region are prepared to pursue higher studies."
+      },
+      "visual_collation": {
+        "aas68": "2588398d9180107bb175ae5adf96348a3c5b5113a5e8e1df0ba7f9dc7d74efd5"
+      },
+      "raw_pdf_coordinates": {
+        "coordinate": "raw_PyMuPDF_page_text",
+        "page_zero_based": 68,
+        "start": 1432,
+        "end": 1666,
+        "page_text_sha256": "94ad077b9a915da7ea595406c20f462b220022d511b6c42adab6fadbedc60ab6",
+        "clause_text_sha256": "fa82b0fe41aa87013de449fff396d492c43c62b23d12b5b0770824923460dc7f",
+        "text": "Nisi certis in casibus adiuncta aliud suadeant, iuvenes quibus \nanimus est ad sacerdotium ascendere, ea ornentur humanistica et scien-\ntifica formatione, qua iuvenes in sua quisque regione ad studia supe-\nriora peragenda praeparantur."
+      },
+      "coordinator_registration": "pending"
+    },
+    "AAS-1983-ERRATUM-236-MAINI2": {
+      "stable_id": "CIC:236:maini2@archive-be259afe3e25",
+      "archive_latin_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "locked": true,
+        "span": {
+          "start": 13126,
+          "end": 13258
+        },
+        "exact_span": "maturioris aetatis viri, sive caelibes sive coniugati, ratione ad tres annos protracta et ab eadem Episcoporum conferentia definita.",
+        "text": "maturioris aetatis viri, sive caelibes sive coniugati, ratione ad tres annos protracta et ab eadem Episcoporum conferentia definita."
+      },
+      "archive_english_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "cache": "data/raw/61e2579983c889b1.html",
+        "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+        "locked": true,
+        "span": {
+          "start": 13458,
+          "end": 13588
+        },
+        "exact_span": "men of a more mature age, whether celibate or married, are to spend three years in a program defined by the conference of bishops.",
+        "text": "men of a more mature age, whether celibate or married, are to spend three years in a program defined by the conference of bishops."
+      },
+      "visual_collation": {
+        "aas69": "064a641831b02a1c11ccc7459490252f3df768fd9c06e06585c805c885457a90",
+        "aas351": "09b970ef9587d030260fb6e05e4b4f321b003f694aecfc3ca5d927cb220605b3"
+      },
+      "sorted_appendix_line": {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "7b535ea847c1ac53a212c778379469201b1e26b19b8f95b2feb062a84ae48a8b",
+        "start": 635,
+        "end": 653,
+        "clause_text_sha256": "de324d76b94de124afa4933cd2912d7b1107dc1e033b105f9b188439e8e3910f",
+        "text": "236, n. 2 caelibes"
+      },
+      "coordinator_registration": "pending"
+    },
+    "AAS-1983-ERRATUM-241-P2": {
+      "stable_id": "CIC:241:p2@archive-be259afe3e25",
+      "archive_latin_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "locked": true,
+        "span": {
+          "start": 15282,
+          "end": 15451
+        },
+        "exact_span": "Antequam recipiantur, documenta exhibere debent de susceptis baptismo et confirmatione aliaque quae secundum praescripta institutionis sacerdotalis Rationis requiruntur.",
+        "text": "Antequam recipiantur, documenta exhibere debent de susceptis baptismo et confirmatione aliaque quae secundum praescripta institutionis sacerdotalis Rationis requiruntur."
+      },
+      "archive_english_evidence": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann208-329_en.html",
+        "cache": "data/raw/61e2579983c889b1.html",
+        "sha256": "39e0954d1763cd6caa5fab2764532ff34e4349bbc23cb762df074717011c3697",
+        "locked": true,
+        "span": {
+          "start": 15778,
+          "end": 15961
+        },
+        "exact_span": "Before they are accepted, they must submit documents of the reception of baptism and confirmation and any other things required by the prescripts of the program of priestly formation.",
+        "text": "Before they are accepted, they must submit documents of the reception of baptism and confirmation and any other things required by the prescripts of the program of priestly formation."
+      },
+      "sorted_appendix_line": {
+        "coordinate": "normalized_pymupdf_sorted_page_text",
+        "page_zero_based": 351,
+        "page_text_sha256": "7b535ea847c1ac53a212c778379469201b1e26b19b8f95b2feb062a84ae48a8b",
+        "start": 657,
+        "end": 679,
+        "clause_text_sha256": "dfc0b9ae85f1d009165553191f1198ec88cba04e91273563a919c6f6fa620f25",
+        "text": "241, § 2 quae secundum"
+      },
+      "coordinator_registration": "pending"
+    },
+    "WEB-242-P1": {
+      "stable_id": "CIC:242:p1@archive-be259afe3e25",
+      "archive_witness": {
+        "status": "pinned_page_clause_verified",
+        "url": "https://www.vatican.va/archive/cod-iuris-canonici/latin/documents/cic_liberII_la.html",
+        "cache": "data/raw/866548292b71c90c.html",
+        "sha256": "be259afe3e25a6ec512eb88816a1adae496dccb7f03b176bde7f50c77951bdc0",
+        "locked": true,
+        "span": {
+          "start": 15674,
+          "end": 16103
+        },
+        "exact_span": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda novis quoque adiunctis, approb ante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae.",
+        "text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda novis quoque adiunctis, approb ante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciale, aptatae."
+      },
+      "source_changes": [
+        [
+          "conferentia attentis",
+          "conferentia, attentis"
+        ],
+        [
+          "approbanda novis",
+          "approbanda, novis"
+        ],
+        [
+          "approb ante",
+          "approbante"
+        ],
+        [
+          "provinciale",
+          "provinciae"
+        ]
+      ],
+      "versioned_translation_evidence": "supplemental-sources/c242p1-archive-later-english-source-evidence.json",
+      "pinned_latin_witness": {
+        "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf",
+        "cache_path": "data/editions/book6_1983_aas.pdf",
+        "source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+        "coordinate": "normalized_pdf_page_text",
+        "page_zero_based": 70,
+        "page_text_sha256": "9c3169f373bb3d4631d7c94194c15a222ec413b7e27e50820d135ac0156c32dc",
+        "start": 601,
+        "end": 1030,
+        "clause_text_sha256": "dd1d229b4a0b70078ede324f36e6276ea0638477cf0e9286393734a416aa19d8",
+        "text": "In singulis nationibus habeatur institutionis sacerdotalis Ratio, ab Episcoporum conferentia, attentis quidem normis a suprema Ecclesiae auctoritate latis, statuenda et a Sancta Sede approbanda, novis quoque adiunctis, approbante item Sancta Sede, accommodanda, qua institutionis in seminario tradendae definiantur summa principia atque normae generales necessitatibus pastoralibus uniuscuiusque regionis vel provinciae, aptatae."
+      }
+    }
+  },
+  "coordinate_revision_history": [
+    {
+      "prior_proposal_sha256": "02a394637c9010eef9acd3cbaf43779fdfcfe53bd7b9381f76784395476703da",
+      "reason": "Distinguish normalized raw from sorted PDF page coordinates; Stage5 normalized_pdf_page_text uses normalize_fragment(page.get_text()) without sort. Preserve prior sorted exact evidence and identical clause text SHA."
+    },
+    {
+      "prior_proposal_sha256": "e762ad2adf7d9a6eb218ab81c8f4d1f336da9ef126abe468160197ad1f1b36fb",
+      "reason": "Append WEB-234-P1 without changing existing source proposals."
+    },
+    {
+      "prior_proposal_sha256": "28b146219393ef032b87c131197f3ceb53bf0fc3937f4419a18c7d558371b666",
+      "reason": "Append WEB-234-P2 without changing prior exact witness entries."
+    },
+    {
+      "prior_proposal_sha256": "1e56b8d32c1ef223cc6eadf5528ebe5b30f312fc76939dbbb44681301ca98918",
+      "reason": "Append scoped c236 n2 official orthographic erratum without changing prior exact witness entries."
+    },
+    {
+      "prior_proposal_sha256": "0a0a40a9c8b6b369114c0dbc8e4b8983168188f2edf575cbaa0eb259753f39da",
+      "reason": "Append exact c241 p2 punctuation erratum without changing existing records."
+    },
+    {
+      "prior_proposal_sha256": "b31d80112142c18482a0c75c510a34a5d329568a921b12b5ee4c5b3307e43867",
+      "reason": "Append c242 ?1 exact archival transcription correction; preserve previous source proposals."
+    }
+  ]
+}

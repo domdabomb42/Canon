@@ -1,0 +1,30 @@
+{
+  "provision_id": "CIC:225:p1@archive-be259afe3e25",
+  "scope": "Supplemental authoritative doctrinal background, not an authentic interpretation or amendment or current-law certification.",
+  "instrument": "Second Vatican Council, Apostolicam actuositatem (18 November 1965), no.3",
+  "witnesses": {
+    "lt": {
+      "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decree_19651118_apostolicam-actuositatem_lt.html",
+      "cache_path": "data/raw/supplemental/apostolicam-actuositatem-1965-lt.html",
+      "retrieved_local_date": "2026-12-21",
+      "sha256": "62d8cb3eb52c6c53fdeae38ae7bb178ef0fc80764d99212c1b7255ccced0a075",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_sha256": "bcb0216de91fb42e0775b24d6d1c6ac5c1afb9f9048fde53b49f81e1dedfe5bb",
+      "start": 4060,
+      "end": 4291,
+      "slice_sha256": "457ab915e6f35216c09c503bd6d6cfbd5a57d4bf4e7799309fc5be66b082db2a"
+    },
+    "en": {
+      "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decree_19651118_apostolicam-actuositatem_en.html",
+      "cache_path": "data/raw/supplemental/apostolicam-actuositatem-1965-en.html",
+      "retrieved_local_date": "2026-12-21",
+      "sha256": "6e6010392f67424f085dfe2b52d3cdc25f96af392998130c76ca8b15950effd2",
+      "coordinate": "normalized_beautifulsoup_html_text",
+      "page_sha256": "3cfe00c648c3d37356ba0a119943a8a995b5b4d9080ac5c4c6ddafc320e110fb",
+      "start": 4359,
+      "end": 4636,
+      "slice_sha256": "d00914451e2ee9971b1693e5a44dc5a72b4ed4bbe3dc45fa255da8cca564e4f3"
+    }
+  },
+  "reading": "Lay apostolic duty and right originate in union with Christ; baptism incorporates and confirmation strengthens. Canon 211 speaks of all the faithful, and canon 879 describes confirmation as strengthening and binding more closely. These source-relative premises weigh against interpreting the mention of confirmation as an exhaustive constitutive gate for the general right and duty. Actual sacramental confirmation evidence and doctrinal strengthening remain distinct from the general scope; no individual sacramental validity adjudication."
+}
