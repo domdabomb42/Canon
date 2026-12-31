@@ -1,0 +1,164 @@
+{
+  "stable_id": "CIC:1386:main@1983-aas-85cd71a9fcf1",
+  "proposal_status": "pending_central_registration",
+  "primary_credit_delta": 0,
+  "source_scope": "Separate historical 1983 c1386 main comparative English translation.",
+  "existing_latin_source_sha256": "85cd71a9fcf1086ec348e345201f2541cb47289ce5e7ff4a63b9da0b8a2543e3",
+  "existing_latin_clause_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
+  "registered_english_text": null,
+  "witnesses": [
+    {
+      "language": "la",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/LA%20Libro%20VI%20_5%20col.pdf",
+      "source_sha256": "839a272c63746a7a30a0578b4cfa457ade50e32368e9a49539ee520f87bede21",
+      "source_byte_count": 321435,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_la.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 24,
+      "page_zero_based": 23,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        309,
+        92,
+        555,
+        152
+      ],
+      "heading_bbox": [
+        309,
+        69,
+        555,
+        92
+      ],
+      "heading_raw": " \nCan. 1386 \n",
+      "heading_raw_sha256": "87e8b1df40efcf3ca45220876af774726c33e210b94119c781f12569b90d1d6f",
+      "raw_clause_text": " Qui quidvis donat vel pollicetur ut quis, munus \nin Ecclesia exercens, illegitime quid agat vel \nomittat, iusta poena puniatur; item qui ea dona \nvel pollicitationes acceptat. \n",
+      "raw_clause_sha256": "f3ae78f7de5f04a81b664b35efbfface8a8c566790a2588f300bd2f35d1caf33",
+      "normalized_text": "Qui quidvis donat vel pollicetur ut quis, munus in Ecclesia exercens, illegitime quid agat vel omittat, iusta poena puniatur; item qui ea dona vel pollicitationes acceptat.",
+      "normalized_clause_sha256": "de18e62fef64a0f623d46f337284df6aa658696f2dc68f63282bf0cdd2a6ef43",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021 1983",
+      "title_page_text_sha256": "e438bcae755a7b7eb10ef9428b553ade2d114725335cc44b7650c9b8632c6278",
+      "date_page_text_sha256": "0019b4aad74566d08084cea86b12f9c2bf2830e83f57f76561d978c4787d435f",
+      "visual_evidence": [
+        {
+          "filename": "c1386-synopsis-la-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1386-synopsis-visual/c1386-synopsis-la-crop.png",
+          "page_zero_based": 23,
+          "sha256": "bf994155ee622241f0ef5e13be7210760952050a944d9ca1c8cdffe04ee3dfff",
+          "pixel_dimensions": [
+            738,
+            249
+          ],
+          "clip_points": [
+            309,
+            69,
+            555,
+            152
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-la-title.png",
+          "page_zero_based": 0,
+          "sha256": "46c8e5e7e887d115d9527feeb8705d77e4c94f26253842f9ab2f4fddc1abe077",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-la-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": null
+    },
+    {
+      "language": "en",
+      "source_url": "https://www.delegumtextibus.va/content/dam/testilegislativi/TESTI%20NORMATIVI/Testi%20Norm%20CIC/Libro%20VI/LibroVI_Sinossi/EN%20libro%20VI_4col.pdf",
+      "source_sha256": "da11ef4f9d0b6664baf221cd3043df98794188b4b39015b222e713a3d4087f3b",
+      "source_byte_count": 287445,
+      "local_raw_path": "data/raw/instruments/book6_synopsis_en.pdf",
+      "document_title": "Book VI Synopsis 2021 1983, June 2022, Dicastery for Legislative Texts",
+      "column": "CIC 1983 historical right comparison column",
+      "printed_page": 27,
+      "page_zero_based": 26,
+      "page_dimensions_pt": [
+        0.0,
+        0.0,
+        595.219970703125,
+        842.0
+      ],
+      "coordinate": "PyMuPDF page clip bbox, points from top left",
+      "clause_bbox": [
+        324,
+        633,
+        540,
+        722
+      ],
+      "heading_bbox": [
+        324,
+        611,
+        540,
+        633
+      ],
+      "heading_raw": "Can. 1386 \n",
+      "heading_raw_sha256": "081c9a1cd72cef01087849ae5f5e6e38f5a07282d0c683fd2a078fe68e72bd9f",
+      "raw_clause_text": "A person who gives or promises something \nso that someone who exercises a function \nin the Church will do or omit something il-\nlegitimately is to be punished with a just \npenalty; likewise, the one who accepts \nsuch gifts or promises. \n",
+      "raw_clause_sha256": "c26437f988f843632447d83ac70fc321e7a434706021253c0f2ad8798c0cb2d0",
+      "normalized_text": "A person who gives or promises something so that someone who exercises a function in the Church will do or omit something illegitimately is to be punished with a just penalty; likewise, the one who accepts such gifts or promises.",
+      "normalized_clause_sha256": "6f519218ba6bb9cfa0ff91fd2d691b1f96c942ee0afc40b17a646c83ca9d9006",
+      "title_page_index": 0,
+      "title_date_page_index": 1,
+      "title_comparison_label": "2021   1983",
+      "title_page_text_sha256": "dd655eed9a5c1ba4a4d87d5f95eca81225e947c496bde427309cb6c75f93e1eb",
+      "date_page_text_sha256": "77ac24353b2f29163d69617ffcb1b78a87f3db5f48a670d8e5c4aeef45e5caeb",
+      "visual_evidence": [
+        {
+          "filename": "c1386-synopsis-en-crop.png",
+          "file": "review/audit/comprehensive-semantic/worker-3/c1386-synopsis-visual/c1386-synopsis-en-crop.png",
+          "page_zero_based": 26,
+          "sha256": "2e30b1db28e219bc64b9d88b15cbbc1fba4bae45549745fb27c077c5412408bc",
+          "pixel_dimensions": [
+            648,
+            333
+          ],
+          "clip_points": [
+            324,
+            611,
+            540,
+            722
+          ],
+          "scale": 3
+        },
+        {
+          "filename": "c1373-synopsis-en-title.png",
+          "page_zero_based": 0,
+          "sha256": "affab51430e233c9d3c9308f031fe8b3e6cfef5ef3c9704503a374e06ff2863c",
+          "pixel_dimensions": [
+            774,
+            1095
+          ],
+          "file": "review/audit/comprehensive-semantic/worker-3/c1373-synopsis-visual/c1373-synopsis-en-title.png"
+        }
+      ],
+      "raw_extraction_call": "page.get_text(clip=pymupdf.Rect(clause_bbox), sort=False), default text flags, PyMuPDF 1.28.2",
+      "normalization_function": "tools/book6_1983_witnesses.py normalize_fragment(raw), then remove the initial exact section marker where present.",
+      "normalization_function_sha256": "4340458c826489897c2f353989064b8269961ce28057ae1c579e217650b63ba6",
+      "section_marker_regex": null
+    }
+  ],
+  "comparison": {
+    "historical_latin_alignment": "Exact official 1983 Latin synopsis matches locked AAS after source whitespace normalization.",
+    "historical_english_alignment": "Official historical English retains given or promised anything, office-function target, illicit act or omission, just sanction and 'such' acceptance. The future consequence phrasing 'will do or omit' can suggest success if isolated, but the conditional 'so that' expresses inducement purpose; neither actual requested misconduct nor giver punishment is textually required for passive acceptance.",
+    "source_effect": "Historical registry candidate only; no current-law conclusion and no adoption of revised c1377 §1 penalty classifications."
+  }
+}
